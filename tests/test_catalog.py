@@ -2,9 +2,14 @@
 
     python3 -m unittest discover tests
 """
+import argparse
+import contextlib
+import io
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import aeo  # noqa: E402
@@ -63,6 +68,64 @@ class September(unittest.TestCase):
                 self.assertAlmostEqual(ours[pid], score, places=6, msg=f"{f.stem} {pid}")
             valid += sum(a["valid"] for a in wave["answers"])
         self.assertEqual(valid, 6742)
+
+
+class Schedule(unittest.TestCase):
+    def test_next_wave(self):
+        n = catalog.next_wave
+        self.assertEqual(n(None, False, "2026-12-22", 14), "2026-12-22")                # first ever
+        self.assertEqual(n("2026-12-22", False, "2027-01-20", 14), "2026-12-22")        # unfinished: continue
+        self.assertIsNone(n("2026-12-22", True, "2027-01-04", 14))                      # finished, 13 days
+        self.assertEqual(n("2026-12-22", True, "2027-01-05", 14), "2027-01-05")         # finished, 14 days
+
+    def test_waves_end_to_end(self):
+        """Two made-up waves: a usage limit cuts the first short, the next tick finishes it, nothing
+        is built until it is complete, and the report then serves the newest wave."""
+        q = catalog.questions()
+        small = {**q, "categories": [c for c in q["categories"] if c["id"] in ("ai-sandbox", "ai-podcasts")]}
+        calls, limit = [], [5]
+
+        def fake_backend(model, prompt):
+            if len(calls) >= limit[0]:
+                raise aeo.SubscriptionLimited("rate limited")
+            calls.append(model["id"])
+            return {"text": "Use E2B. Modal is an alternative.", "served_by": "fake", "provider": "fake",
+                    "usage": {}, "finish_reason": "stop"}
+
+        def fake_extract(job):
+            job["path"].parent.mkdir(parents=True, exist_ok=True)
+            catalog.save(job["path"], {
+                "answer_hash": aeo.sha(job["answer"]["answer"]), "valid": True,
+                "extract_prompt": aeo.sha(catalog.EXTRACT + aeo.EXTRACT_VERSION),
+                "products": [{"name": "E2B", "role": "first", "quote": "Use E2B."},
+                             {"name": "Modal", "role": "alternative", "quote": "Modal is an alternative."}]})
+
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()), \
+                contextlib.redirect_stderr(io.StringIO()):
+            tmp = Path(tmp)
+            args = argparse.Namespace(every=14, model=None, category=None, frame=None, force=False)
+            with mock.patch.multiple(catalog, DATA=tmp / "data", SITE=tmp / "site", questions=lambda: small), \
+                    mock.patch.object(catalog, "today", side_effect=lambda: day[0]), \
+                    mock.patch.object(aeo, "extract_one", fake_extract), mock.patch.object(aeo, "WORKERS", 1), \
+                    mock.patch.dict(aeo.BACKENDS, {k: fake_backend for k in aeo.BACKENDS}):
+                day = ["2026-12-22"]
+                self.assertEqual(catalog.cmd_tick(args), 75)
+                self.assertFalse((tmp / "site").exists())
+                limit[0], day[0] = 10_000, "2026-12-23"
+                self.assertEqual(catalog.cmd_tick(args), 0)
+                self.assertEqual(len(calls), 7 * 2 * 6)          # no answer was asked twice
+                self.assertEqual(catalog.cmd_tick(args), 0)      # not due: asks nothing
+                self.assertEqual(len(calls), 7 * 2 * 6)
+                day[0] = "2027-01-05"
+                self.assertEqual(catalog.cmd_tick(args), 0)
+                self.assertEqual(len(calls), 2 * 7 * 2 * 6)
+            index = catalog.load(tmp / "site/data/catalog/index.json")
+            self.assertEqual([w["id"] for w in index["waves"]], ["2026-09", "2026-12-22", "2027-01-05"])
+            report = catalog.unpack(catalog.load(tmp / "site/data/report/ai-sandbox.json"))
+            self.assertEqual({c["model"] for c in report["cells"]}, {m["id"] for m in catalog.lineup()})
+            top, second = report["ranks"][:2]
+            self.assertEqual((top["name"], top["score"], top["primary"], top["validated"]), ("E2B", 100, 42, 42))
+            self.assertAlmostEqual(second["score"], 100 * (25 + 10) / 60)  # alternative, named second
 
 
 class Packing(unittest.TestCase):

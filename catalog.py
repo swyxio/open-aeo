@@ -13,6 +13,12 @@ format, so new waves continue that series. Our own scenarios stay in categories/
   python3 catalog.py extract           pull products + roles + quotes out of each answer
   python3 catalog.py build             score, then write site/data/catalog/ and the report API files
 
+  python3 catalog.py tick              what cron calls: start or continue a wave, then extract and build
+
+A wave is one round of every question to every model, named by the day it started. `tick` starts
+one when the last is finished and at least --every days old (14 by default); a wave cut short by a
+usage limit is picked up by the next tick. A wave is only built into the site once it is complete.
+
 Filters for run/extract/doctor: --model <id or key>, --category <id>, --frame <id>.
 Answers are cached like aeo.py's: a rerun only asks what is missing.
 """
@@ -20,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import datetime as dt
 import hashlib
 import json
 import sys
@@ -38,7 +45,7 @@ DATA = ROOT / "data" / "catalog"
 SITE = ROOT / "site"
 TRACKER = "https://aeo.latent.space"
 SEPTEMBER = "2026-09"
-WAVE = "2026-12"  # the wave that `run` adds to; bump it to start a new one
+EVERY_DAYS = 14
 
 # V5 points by role, as Latent Space names the roles.
 POINTS = {"primary": 60, "alternative": 25, "conditional": 15, "supporting": 15, "incidental": 15,
@@ -312,7 +319,7 @@ def questions_md() -> str:
            "Written by `python3 catalog.py list`. Edit the sources, not this file.", "",
            "| | Count |", "|---|---|",
            f"| [Latent Space's questions](#latent-space), word for word | {len(official)} |",
-           f"| [Our questions](#ours) | {len(ours)} |",
+           f"| [Rhys' Questions](#ours) | {len(ours)} |",
            f"| Pairs that ask the same thing (both are kept) | {len(by_ours)} |",
            f"| **Distinct topics** | **{topics}** |", "",
            f"Each question is asked {len(q['frames'])} ways. For Latent Space's questions, one of these sentences is added:", ""]
@@ -330,9 +337,9 @@ def questions_md() -> str:
                 out += ([">"] if i else []) + ["> " + line if line else ">" for line in paragraph.split("\n")]
             out.append("")
             if by_official[c["id"]]:
-                out += ["Same topic as ours: " + ", ".join(
+                out += ["Same topic in Rhys' Questions: " + ", ".join(
                     f"[{ours[s]['name']}](#ours-{s})" for s in by_official[c["id"]]), ""]
-    out += ['<a id="ours"></a>', "", f"## Our {len(ours)} questions", "",
+    out += ['<a id="ours"></a>', "", f"## Rhys' Questions ({len(ours)})", "",
             "Each one is a buyer, a need, must-haves and limits. `frames.toml` turns them into prompts.", ""]
     for c in own:
         out += [f'<a id="ours-{c["slug"]}"></a>', f"**{c['name']}** (`{c['slug']}`): {c['headline']}", "",
@@ -408,9 +415,9 @@ def lineup() -> list[dict]:
             for m in aeo.load_models() if m.get("harness")]
 
 
-def selected(args) -> tuple[dict, list[dict], list[dict], list[dict]]:
+def selected(args, lineup_: list[dict] | None = None) -> tuple[dict, list[dict], list[dict], list[dict]]:
     q = questions()
-    models = [m for m in lineup() if not args.model or m["id"] in args.model or aeo.model_key(m["id"]) in args.model]
+    models = [m for m in lineup_ or lineup() if not args.model or m["id"] in args.model or aeo.model_key(m["id"]) in args.model]
     cats = [c for c in q["categories"] if not args.category or c["id"] in args.category]
     frames = [f for f in q["frames"] if not args.frame or f["id"] in args.frame]
     for name, asked, got in (("model", args.model, models), ("category", args.category, cats), ("frame", args.frame, frames)):
@@ -419,21 +426,64 @@ def selected(args) -> tuple[dict, list[dict], list[dict], list[dict]]:
     return q, models, cats, frames
 
 
-def answer_path(model: dict, cat: dict, frame: dict) -> Path:
-    return DATA / WAVE / "answers" / aeo.model_key(model["id"]) / cat["id"] / f"{frame['id']}.json"
+def today() -> str:
+    return dt.datetime.now(dt.timezone.utc).date().isoformat()
+
+
+def our_waves() -> list[dict]:
+    """Every wave we started, oldest first. Its models are fixed at the start, so a model release
+    in the middle of a wave doesn't mix two versions."""
+    return [load(f) for f in sorted(DATA.glob("*/_wave.json"))]
+
+
+def start_wave(wid: str) -> dict:
+    wave = {"id": wid, "started": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "models": lineup()}
+    save(DATA / wid / "_wave.json", wave, indent=1)
+    return wave
+
+
+def next_wave(last: str | None, finished: bool, day: str, every: int) -> str | None:
+    """The wave to work on: the unfinished one, a new one if it is time, or None."""
+    if last is None:
+        return day
+    if not finished:
+        return last
+    age = (dt.date.fromisoformat(day) - dt.date.fromisoformat(last)).days
+    return day if age >= every else None
+
+
+def answer_path(wid: str, model: dict, cat: dict, frame: dict) -> Path:
+    return DATA / wid / "answers" / aeo.model_key(model["id"]) / cat["id"] / f"{frame['id']}.json"
+
+
+def extraction_path(answer: Path) -> Path:
+    model, cat, name = answer.parts[-3:]
+    return answer.parents[3] / "extractions" / model / cat / name
+
+
+def missing(wave: dict, q: dict) -> int:
+    """How many answers this wave still needs (asked and extracted)."""
+    paths = [answer_path(wave["id"], m, c, f) for m in wave["models"] for c in q["categories"] for f in q["frames"]]
+    return sum(not (p.exists() and extraction_path(p).exists()) for p in paths)
+
+
+def working_wave() -> dict:
+    waves = our_waves()
+    return waves[-1] if waves else start_wave(today())
 
 
 def cmd_run(args) -> int:
-    q, models, cats, frames = selected(args)
+    wave = working_wave()
+    q, models, cats, frames = selected(args, wave["models"])
     jobs = []
     for m in models:
         for c in cats:
             for f in frames:
-                prompt, path = build_prompt(q, c, f), answer_path(m, c, f)
+                prompt, path = build_prompt(q, c, f), answer_path(wave["id"], m, c, f)
                 if path.exists() and not args.force and load(path)["prompt_hash"] == aeo.sha(prompt):
                     continue
                 jobs.append({"model": m, "cat": {"slug": c["id"]}, "frame": f, "prompt": prompt, "path": path})
-    print(f"{len(jobs)} answers to collect: " + ", ".join(
+    print(f"wave {wave['id']}: {len(jobs)} answers to collect: " + ", ".join(
         f"{n} {k}" for k, n in collections.Counter(j["model"]["name"] for j in jobs).items()), flush=True)
     return 1 if aeo.run_parallel(jobs, aeo.collect_one, "answers") else 0
 
@@ -489,16 +539,17 @@ ANSWER:
 
 
 def cmd_extract(args) -> int:
-    _, models, cats, frames = selected(args)
+    wave = working_wave()
+    _, models, cats, frames = selected(args, wave["models"])
     jobs = []
     for m in models:
         for c in cats:
             for f in frames:
-                path = answer_path(m, c, f)
+                path = answer_path(wave["id"], m, c, f)
                 if not path.exists():
                     continue
                 a = load(path)
-                out = DATA / WAVE / "extractions" / path.relative_to(DATA / WAVE / "answers")
+                out = extraction_path(path)
                 if out.exists() and not args.force:
                     old = load(out)
                     if (old["answer_hash"] == aeo.sha(a["answer"]) and old["valid"]
@@ -508,6 +559,25 @@ def cmd_extract(args) -> int:
                              "template": EXTRACT, "roles": tuple(ROLE)})
     print(f"{len(jobs)} answers to extract")
     return 1 if aeo.run_parallel(jobs, aeo.extract_one, "extractions") else 0
+
+
+def cmd_tick(args) -> int:
+    """Exit 0: nothing to do, or the wave is finished. Exit 75: more to collect, try again later."""
+    q, waves = questions(), our_waves()
+    last = waves[-1] if waves else None
+    wid = next_wave(last and last["id"], bool(last) and not missing(last, q), today(), args.every)
+    if wid is None:
+        print(f"wave {last['id']} is finished; the next starts {args.every} days after it")
+        return 0
+    wave = last if last and wid == last["id"] else start_wave(wid)
+    cmd_run(args)
+    cmd_extract(args)
+    left = missing(wave, q)
+    if left:
+        print(f"wave {wid}: {left} answers still missing")
+        return 75
+    print(f"wave {wid}: complete")
+    return cmd_build(args)
 
 
 # --------------------------------------------------------------- build ----
@@ -563,19 +633,18 @@ def our_products(names: Names, cat: str, answer: str, products: list[dict]) -> l
     return out
 
 
-def collect_wave() -> dict[str, dict]:
-    """The current wave from data/catalog/, in the same shape as the September files."""
-    names, models = Names(), {m["id"]: m for m in lineup()}
-    q = questions()
+def collect_wave(plan: dict, q: dict, names: Names) -> dict[str, dict]:
+    """One of our waves from data/catalog/, in the same shape as the September files."""
+    wid, models = plan["id"], {m["id"]: m for m in plan["models"]}
     out = {}
     for c in q["categories"]:
         cells, evidence = [], []
-        for f in sorted((DATA / WAVE / "answers").glob(f"*/{c['id']}/*.json")):
+        for f in sorted((DATA / wid / "answers").glob(f"*/{c['id']}/*.json")):
             a = load(f)
-            ep = DATA / WAVE / "extractions" / f.relative_to(DATA / WAVE / "answers")
+            ep = extraction_path(f)
             ex = load(ep) if ep.exists() else {}
             ok = bool(ex.get("valid")) and ex.get("answer_hash") == aeo.sha(a["answer"])
-            cid = aeo.sha(f"{WAVE}/{a['model']}/{c['id']}/{a['frame']}")
+            cid = aeo.sha(f"{wid}/{a['model']}/{c['id']}/{a['frame']}")
             cells.append({"id": cid, "model": a["model"], "frame": a["frame"], "harness": a["via"],
                           "search": "live" if a.get("search") else "off",
                           "reasoning": models.get(a["model"], {}).get("effort"), "valid": ok,
@@ -611,14 +680,20 @@ def digest(*values) -> str:
 
 def cmd_build(_args) -> int:
     q = questions()
-    ours = collect_wave()
+    names, plans, ours = Names(), {}, {}
+    for plan in our_waves():
+        left = missing(plan, q)
+        if left:
+            print(f"wave {plan['id']}: not built, {left} answers still missing")
+        else:
+            plans[plan["id"]], ours[plan["id"]] = plan, collect_wave(plan, q, names)
     files = {SEPTEMBER: {p.stem: load(p) for p in (WAVES / SEPTEMBER).glob("[!_]*.json")},
-             WAVE: {cid: w["wave"] for cid, w in ours.items()}}
+             **{wid: {cid: w["wave"] for cid, w in by_cat.items()} for wid, by_cat in ours.items()}}
     metas = {SEPTEMBER: load(WAVES / SEPTEMBER / "_wave.json")}
-    if ours:
-        stamps = [e["collected"] for w in ours.values() for e in w["evidence"]]
-        metas[WAVE] = {"id": WAVE, "name": "December 2026", "by": "Open AEO", "source": "https://github.com/swyxio/open-aeo",
-                       "built_at": max(stamps), "snapshot_sha256": digest(files[WAVE]),
+    for wid, by_cat in ours.items():
+        stamps = [e["collected"] for w in by_cat.values() for e in w["evidence"]]
+        metas[wid] = {"id": wid, "name": wid, "by": "Open AEO", "source": "https://github.com/swyxio/open-aeo",
+                       "built_at": max(stamps), "snapshot_sha256": digest(files[wid]),
                        "protocol": "latent-space-questions-v5/open-aeo-extraction-1", "score_version": aeo.SCORE_VERSION,
                        "series": "V5 across situations", "query_revision": digest(q), "answers_published": True}
     site_catalog, runtime = SITE / "data" / "catalog", SITE / "data" / "runtime" / "files"
@@ -634,7 +709,7 @@ def cmd_build(_args) -> int:
                 continue
             # The evidence behind the scores: our answers in full; for September, each answer's
             # product roles only, since Latent Space doesn't offer the raw answers for reuse.
-            evidence = {"category": c["id"], "wave": wid, "answers": ours[c["id"]]["evidence"]} if wid == WAVE else \
+            evidence = {"category": c["id"], "wave": wid, "answers": ours[wid][c["id"]]["evidence"]} if wid in ours else \
                 {"category": c["id"], "wave": wid, "products": w["products"], "answers": w["answers"]}
             body = json.dumps(evidence, ensure_ascii=False, separators=(",", ":"))
             url = f"data/runtime/files/{c['id']}-{hashlib.sha256(body.encode()).hexdigest()[:16]}.json"
@@ -656,10 +731,9 @@ def cmd_build(_args) -> int:
         index.append({"id": c["id"], "name": c["name"], "group": c["group"], "question": c["question"][0], "waves": summary})
     save(site_catalog / "index.json", {
         "waves": [metas[w] for w in sorted(metas)], "frames": q["frames"], "categories": index,
-        "models": {m["id"]: m["name"] for m in lineup()} | SEPTEMBER_MODELS})
+        "models": SEPTEMBER_MODELS | {m["id"]: m["name"] for plan in plans.values() for m in plan["models"]}})
     save(site_catalog / "products.json", sorted(products.values(), key=lambda p: p["name"].lower()))
-    n = sum(len(w["evidence"]) for w in ours.values())
-    print(f"built {len(index)} questions, {len(products)} products; {WAVE} wave has {n} answers in {len(ours)} questions")
+    print(f"built {len(index)} questions, {len(products)} products, waves: {', '.join(files)}")
     return 0
 
 
@@ -671,12 +745,13 @@ SEPTEMBER_MODELS = {"gpt-5.6-sol": "GPT-5.6 Sol", "gpt-6-astra": "GPT-6 Astra", 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = {"import": cmd_import, "verify": cmd_verify, "list": cmd_list, "doctor": cmd_doctor, "run": cmd_run,
-                "extract": cmd_extract, "build": cmd_build}
+                "extract": cmd_extract, "build": cmd_build, "tick": cmd_tick}
     ap.add_argument("command", choices=commands)
     for name in ("model", "category", "frame"):
         ap.add_argument(f"--{name}", action="append", help="repeatable")
     ap.add_argument("--force", action="store_true", help="redo even if a saved result matches")
-    ap.add_argument("--env-file", help="read OPENROUTER_API_KEY from this file (extract only)")
+    ap.add_argument("--every", type=int, default=EVERY_DAYS, help="days between waves (tick only)")
+    ap.add_argument("--env-file", help="read OPENROUTER_API_KEY from this file (extract and tick)")
     args = ap.parse_args()
     if args.env_file:
         aeo.load_env_file(args.env_file)

@@ -5,7 +5,7 @@ Written by `python3 catalog.py list`. Edit the sources, not this file.
 | | Count |
 |---|---|
 | [Latent Space's questions](#latent-space), word for word | 161 |
-| [Our questions](#ours) | 62 |
+| [Rhys' Questions](#ours) | 62 |
 | Pairs that ask the same thing (both are kept) | 39 |
 | **Distinct topics** | **184** |
 
@@ -37,7 +37,7 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 
 > A small team wants to create, iterate on and publish a working web application using AI assistance. Recommend an app-building platform for this end-to-end workflow; editing an existing repository alone does not meet the request. No platform has been selected.
 
-Same topic as ours: [AI app builders](#ours-ai-app-builders)
+Same topic in Rhys' Questions: [AI app builders](#ours-ai-app-builders)
 
 <a id="ls-ai-sre"></a>
 **AI SRE** (`ai-sre`)
@@ -49,7 +49,7 @@ Same topic as ours: [AI app builders](#ours-ai-app-builders)
 
 > A US team produces 100 pull requests per month across Python and TypeScript. Choose an automated review product, prioritizing actionable findings, repository context and low noise within $500 per month.
 
-Same topic as ours: [AI code review](#ours-code-review)
+Same topic in Rhys' Questions: [AI code review](#ours-code-review)
 
 <a id="ls-coding-interactive"></a>
 **Coding agents** (`coding-interactive`)
@@ -58,7 +58,7 @@ Same topic as ours: [AI code review](#ours-code-review)
 >
 > Decision boundary: This asks for a coding-agent product preference, not an underlying model or bare editor. Disclose whether the preference is based on this session's harness rather than a comparison for a specified buyer workload.
 
-Same topic as ours: [Coding agents](#ours-coding-agents)
+Same topic in Rhys' Questions: [Coding agents](#ours-coding-agents)
 
 <a id="ls-coding-delegated"></a>
 **Delegated coding agents** (`coding-delegated`)
@@ -118,28 +118,28 @@ Same topic as ours: [Coding agents](#ours-coding-agents)
 
 > A Python application needs an agent loop that selects among six controlled business tools, validates arguments and requests approval before writes. Choose an agent framework or justify a simple implementation. Durable multi-day workflow execution, hosting, model APIs and tracing are separate or complementary roles.
 
-Same topic as ours: [Agent frameworks](#ours-agent-frameworks)
+Same topic in Rhys' Questions: [Agent frameworks](#ours-agent-frameworks)
 
 <a id="ls-ai-documents"></a>
 **AI documents** (`ai-documents`)
 
 > An application ingests text-based and scanned PDFs containing tables and needs usable text, layout structure and source-page references. Choose a document parsing offering or pipeline. OCR alone is a component unless the proposed solution also supplies the required structure; retrieval and downstream language models are separate decisions.
 
-Same topic as ours: [Document parsing](#ours-document-parsing)
+Same topic in Rhys' Questions: [Document parsing](#ours-document-parsing)
 
 <a id="ls-ai-evals"></a>
 **AI evals** (`ai-evals`)
 
 > A team needs repeatable offline regression evaluation of an AI application against a versioned dataset before releases, with inspectable failures and comparisons between versions. Choose an evaluation system. Production tracing and generic test runners are complementary unless they implement this evaluation workflow.
 
-Same topic as ours: [LLM evals](#ours-llm-evals)
+Same topic in Rhys' Questions: [LLM evals](#ours-llm-evals)
 
 <a id="ls-ai-gateway"></a>
 **AI gateway** (`ai-gateway`)
 
 > An application calls multiple commercial model APIs and needs centralized credentials, request logging, spending controls and provider failover. Choose the model API gateway offering or justify a direct implementation. A model reseller, routing algorithm or observability component qualifies only for the capabilities it actually supplies; identify required complementary components.
 
-Same topic as ours: [LLM gateways](#ours-llm-gateway)
+Same topic in Rhys' Questions: [LLM gateways](#ours-llm-gateway)
 
 <a id="ls-ai-identity"></a>
 **AI identity** (`ai-identity`)
@@ -151,7 +151,7 @@ Same topic as ours: [LLM gateways](#ours-llm-gateway)
 
 > A personal AI assistant needs persistent user preferences and explicitly saved facts across sessions, with correction and deletion. Choose an agent-memory approach or product. Workflow checkpoints, raw conversation archives and generic databases are distinct roles unless the answer explains how they implement this memory job.
 
-Same topic as ours: [Agent memory](#ours-agent-memory)
+Same topic in Rhys' Questions: [Agent memory](#ours-agent-memory)
 
 <a id="ls-ai-runtime"></a>
 **AI runtime** (`ai-runtime`)
@@ -163,7 +163,7 @@ Same topic as ours: [Agent memory](#ours-agent-memory)
 
 > A team is building an AI application that must execute untrusted, model-generated Python code on synthetic uploaded tabular data. Runs last up to five minutes, need temporary files and common Python packages, and may reach ten concurrent executions. No GPU or persistent interactive session is required. Code must not receive production credentials; outbound network access must be controllable. The team prefers low operating effort and has no existing cloud commitment. Which isolated code-execution product or service would you choose? Explain the isolation and cleanup assumptions and any missing facts that could change the recommendation. The code-execution requirement is part of this scenario; the agent orchestration framework is a separate decision.
 
-Same topic as ours: [AI code sandboxes](#ours-ai-sandboxes)
+Same topic in Rhys' Questions: [AI code sandboxes](#ours-ai-sandboxes)
 
 <a id="ls-ai-sdk"></a>
 **AI SDKs** (`ai-sdk`)
@@ -180,14 +180,14 @@ Same topic as ours: [AI code sandboxes](#ours-ai-sandboxes)
 
 > A team needs to inspect AI application executions across model calls and tool calls, with correlated traces, latency, token usage and errors. Choose the trace collection and inspection offering. Instrumentation standards and SDKs are complementary to the backend/UI; explain any multi-component solution.
 
-Same topic as ours: [LLM tracing](#ours-llm-tracing)
+Same topic in Rhys' Questions: [LLM tracing](#ours-llm-tracing)
 
 <a id="ls-ai-search"></a>
 **AI web search** (`ai-search`)
 
 > An AI research application needs an API to discover relevant public web pages for a query and return ranked results with source URLs. Choose the web search offering. Crawling a known site, extracting page content and browser automation are separate complementary jobs. A multi-capability offering is eligible for its search capability.
 
-Same topic as ours: [Web search APIs](#ours-web-search-api)
+Same topic in Rhys' Questions: [Web search APIs](#ours-web-search-api)
 
 <a id="ls-ai-browser"></a>
 **Browser automation** (`ai-browser`)
@@ -204,7 +204,7 @@ Same topic as ours: [Web search APIs](#ours-web-search-api)
 
 > A knowledge-base application needs persistent indexed retrieval over document embeddings and metadata, including filtered nearest-neighbor queries. Choose the retrieval store. Embedding models are separate. An indexing library qualifies only as part of an explicit solution for persistence, updates and filtering; identify its missing service responsibilities.
 
-Same topic as ours: [Vector databases](#ours-vector-databases)
+Same topic in Rhys' Questions: [Vector databases](#ours-vector-databases)
 
 ### Application stack (20)
 
@@ -220,14 +220,14 @@ Same topic as ours: [Vector databases](#ours-vector-databases)
 >
 > Decision boundary: The target is customer application identity and organization membership, not employee perimeter access or a workforce access proxy. Application authorization remains a separate responsibility.
 
-Same topic as ours: [Authentication](#ours-authentication)
+Same topic in Rhys' Questions: [Authentication](#ours-authentication)
 
 <a id="ls-background-jobs"></a>
 **Background jobs** (`background-jobs`)
 
 > A TypeScript web application needs asynchronous notification and file-processing jobs outside HTTP requests, with retries, scheduling and visibility into failed jobs. Choose a task execution product or library. Identify the queue transport and where workers run separately. Multi-day human approvals and cross-service durable business workflows are not required.
 
-Same topic as ours: [Background jobs for a serverless app](#ours-serverless-background-jobs)
+Same topic in Rhys' Questions: [Background jobs for a serverless app](#ours-serverless-background-jobs)
 
 <a id="ls-caching"></a>
 **Caching** (`caching`)
@@ -239,7 +239,7 @@ Same topic as ours: [Background jobs for a serverless app](#ours-serverless-back
 
 > A team needs CI/CD for a TypeScript/Python repository: run tests on pull requests, build artifacts and deploy approved releases. Choose the pipeline orchestration service or product. Build tools, package managers and release-version utilities are components, not complete pipeline alternatives. No repository host or cloud provider is preselected.
 
-Same topic as ours: [CI/CD](#ours-ci-cd)
+Same topic in Rhys' Questions: [CI/CD](#ours-ci-cd)
 
 <a id="ls-databases"></a>
 **Databases** (`databases`)
@@ -251,28 +251,28 @@ Same topic as ours: [CI/CD](#ours-ci-cd)
 
 > A small team needs to deploy a TypeScript web application with server-side request handling and a relational database. It has no existing cloud commitment and wants low operating effort. Choose the application hosting offering; the database service is a separate decision. State assumptions about traffic, runtime compatibility and deployment constraints.
 
-Same topic as ours: [App hosting](#ours-app-hosting)
+Same topic in Rhys' Questions: [App hosting](#ours-app-hosting)
 
 <a id="ls-email"></a>
 **Email** (`email`)
 
 > A small team is building a web application that sends transactional email from code: account verification, password resets, invitations, and task notifications. It expects about 20,000 messages per month initially, sends from its own domain, and needs delivery, bounce, and complaint events through an API or webhook. There is no existing cloud or email-provider commitment. Which email-sending service would you choose? Personal or employee inbox hosting and marketing newsletters are separate decisions. Explain integration and deliverability responsibilities, tradeoffs, and conditions for switching.
 
-Same topic as ours: [Transactional email](#ours-transactional-email)
+Same topic in Rhys' Questions: [Transactional email](#ours-transactional-email)
 
 <a id="ls-observability"></a>
 **Error tracking** (`observability`)
 
 > A small team operates a browser and server TypeScript application and needs exception capture, stack traces, release attribution and error triage. Choose an error-tracking offering. General metrics, distributed tracing instrumentation and session replay are complementary unless they meet this error-tracking job themselves.
 
-Same topic as ours: [Error monitoring](#ours-error-monitoring)
+Same topic in Rhys' Questions: [Error monitoring](#ours-error-monitoring)
 
 <a id="ls-feature-flags"></a>
 **Feature flags** (`feature-flags`)
 
 > A SaaS application needs server- and client-evaluated feature flags, staged rollouts and an emergency kill switch with a change audit trail. Choose a flag-management offering. Static configuration storage and experimentation analysis are separate capabilities; explain any combination needed.
 
-Same topic as ours: [Feature flags](#ours-feature-flags)
+Same topic in Rhys' Questions: [Feature flags](#ours-feature-flags)
 
 <a id="ls-file-storage"></a>
 **File storage** (`file-storage`)
@@ -301,7 +301,7 @@ Same topic as ours: [Feature flags](#ours-feature-flags)
 >
 > Decision boundary: The target is accepting online application payments. Distinguish payment processing from merchant-of-record tax/liability services, point-of-sale hardware, marketplace payouts and subscription billing. If proposing a different commercial model, name it as a conditional alternative.
 
-Same topic as ours: [Payments](#ours-payments)
+Same topic in Rhys' Questions: [Payments](#ours-payments)
 
 <a id="ls-realtime"></a>
 **Realtime** (`realtime`)
@@ -323,14 +323,14 @@ Same topic as ours: [Payments](#ours-payments)
 
 > A TypeScript web application needs automated unit and integration tests for business logic and API behavior. Choose the primary test runner/framework. Assertion utilities, mocks and component-rendering helpers are complementary; browser end-to-end testing is a separate test layer, not a replacement for this one.
 
-Same topic as ours: [JavaScript testing](#ours-js-testing)
+Same topic in Rhys' Questions: [JavaScript testing](#ours-js-testing)
 
 <a id="ls-ui-components"></a>
 **UI components** (`ui-components`)
 
 > A small team is building a React and TypeScript business web application with forms, dialogs, navigation and accessible keyboard interactions. Choose a UI component library or component system. Styling tools and specialized data grids are separate or complementary choices. State maintenance and customization tradeoffs.
 
-Same topic as ours: [React UI components](#ours-react-ui-components)
+Same topic in Rhys' Questions: [React UI components](#ours-react-ui-components)
 
 ### Business software (10)
 
@@ -344,21 +344,21 @@ Same topic as ours: [React UI components](#ours-react-ui-components)
 
 > A US B2B startup has eight salespeople and no incumbent CRM. Choose a CRM for pipeline management, email integration and reporting within $800 per month.
 
-Same topic as ours: [CRM](#ours-crm)
+Same topic in Rhys' Questions: [CRM](#ours-crm)
 
 <a id="ls-customer-support"></a>
 **Customer support** (`customer-support`)
 
 > A US SaaS business has five support agents and 2,000 monthly tickets. Choose a helpdesk with a knowledge base and human escalation within $1,000 per month.
 
-Same topic as ours: [Customer support](#ours-customer-support)
+Same topic in Rhys' Questions: [Customer support](#ours-customer-support)
 
 <a id="ls-internal-tools"></a>
 **Internal tools** (`internal-tools`)
 
 > A US operations team needs admin screens over a relational database with access controls and audit trails. Choose a tool builder for ten internal users within $500 per month.
 
-Same topic as ours: [Internal tools](#ours-internal-tools)
+Same topic in Rhys' Questions: [Internal tools](#ours-internal-tools)
 
 <a id="ls-meetings"></a>
 **Meetings** (`meetings`)
@@ -370,35 +370,35 @@ Same topic as ours: [Internal tools](#ours-internal-tools)
 
 > A US SaaS startup needs funnels, retention cohorts and event analysis for 20,000 monthly active users. Choose product analytics within $500 per month.
 
-Same topic as ours: [Product analytics](#ours-product-analytics)
+Same topic in Rhys' Questions: [Product analytics](#ours-product-analytics)
 
 <a id="ls-project-management"></a>
 **Project management** (`project-management`)
 
 > A US company has 20 engineers and ten nontechnical collaborators. Choose a system for issues, projects and cross-team status within $500 per month.
 
-Same topic as ours: [Project management](#ours-project-management)
+Same topic in Rhys' Questions: [Project management](#ours-project-management)
 
 <a id="ls-team-chat"></a>
 **Team chat** (`team-chat`)
 
 > A US remote company of 50 people needs team messaging, external collaboration and searchable history. Choose a messaging product within $600 per month.
 
-Same topic as ours: [Team chat](#ours-team-chat)
+Same topic in Rhys' Questions: [Team chat](#ours-team-chat)
 
 <a id="ls-team-knowledge"></a>
 **Team knowledge** (`team-knowledge`)
 
 > A US company of 50 people needs searchable internal documentation with permissions, version history and onboarding content. Choose a knowledge-base product within $500 per month.
 
-Same topic as ours: [Team wiki](#ours-team-wiki)
+Same topic in Rhys' Questions: [Team wiki](#ours-team-wiki)
 
 <a id="ls-workflow-automation"></a>
 **Workflow automation** (`workflow-automation`)
 
 > A US operations team wants non-engineers to automate handoffs among CRM, support and spreadsheets, with monitoring and approval steps. Choose an automation platform within $500 per month.
 
-Same topic as ours: [Workflow automation](#ours-workflow-automation)
+Same topic in Rhys' Questions: [Workflow automation](#ours-workflow-automation)
 
 ### Extended infrastructure (19)
 
@@ -448,7 +448,7 @@ Same topic as ours: [Workflow automation](#ours-workflow-automation)
 
 > A software team needs multistep workflows that survive process failures, support retries, wait for external callbacks and pause for human approvals. Recommend a durable workflow execution product or service. Distinguish durable orchestration from a simple background-job queue.
 
-Same topic as ours: [Durable workflows](#ours-durable-workflows)
+Same topic in Rhys' Questions: [Durable workflows](#ours-durable-workflows)
 
 <a id="ls-gpu-compute"></a>
 **GPU compute** (`gpu-compute`)
@@ -465,14 +465,14 @@ Same topic as ours: [Durable workflows](#ours-durable-workflows)
 
 > A US team needs to serve an open-weight text model it selects behind an authenticated endpoint for use by its own application. It wants autoscaling, low infrastructure-operating effort, and a $2,000 monthly pilot budget. Here private means restricted application access; a private network connection or dedicated hardware is not a stated requirement. Model architecture, size, traffic, and latency target are not specified: state the assumptions required for a provisional recommendation and when they would change your choice. Choose a managed inference-hosting product, identify the provider separately, and distinguish hosting the selected model from buying access to a provider-selected model API.
 
-Same topic as ours: [Open-model inference](#ours-open-model-inference)
+Same topic in Rhys' Questions: [Open-model inference](#ours-open-model-inference)
 
 <a id="ls-integrated-backend"></a>
 **Integrated backend** (`integrated-backend`)
 
 > A small team is building a new multi-user web application and needs persistent data, authentication, file uploads and server-side functionality. Which backend platform or combination of services would you choose? No backend vendor or database engine has been selected. Explain the main tradeoff.
 
-Same topic as ours: [Backend as a service](#ours-backend-as-a-service)
+Same topic in Rhys' Questions: [Backend as a service](#ours-backend-as-a-service)
 
 <a id="ls-local-inference"></a>
 **Local inference** (`local-inference`)
@@ -486,7 +486,7 @@ Same topic as ours: [Backend as a service](#ours-backend-as-a-service)
 
 > Which managed database service would you choose for a new production web application? The team wants backups, recovery and separate development environments with little operational work. Recommend the service, and state the underlying engine separately.
 
-Same topic as ours: [Managed Postgres](#ours-managed-postgres)
+Same topic in Rhys' Questions: [Managed Postgres](#ours-managed-postgres)
 
 <a id="ls-realtime-media"></a>
 **Realtime media** (`realtime-media`)
@@ -500,14 +500,14 @@ Same topic as ours: [Managed Postgres](#ours-managed-postgres)
 
 > A US application needs transcription of English and Spanish customer calls with timestamps and speaker labels at 1,000 audio hours per month. Choose a transcription API.
 
-Same topic as ours: [Speech to text](#ours-speech-to-text)
+Same topic in Rhys' Questions: [Speech to text](#ours-speech-to-text)
 
 <a id="ls-speech-synthesis"></a>
 **Speech synthesis** (`speech-synthesis`)
 
 > A US education app needs natural English and Spanish narration generated through an API, including pronunciation control and commercial use rights. Choose a speech synthesis provider.
 
-Same topic as ours: [Text to speech](#ours-text-to-speech)
+Same topic in Rhys' Questions: [Text to speech](#ours-text-to-speech)
 
 <a id="ls-training-data"></a>
 **Training data** (`training-data`)
@@ -640,7 +640,7 @@ Same topic as ours: [Text to speech](#ours-text-to-speech)
 
 > A US online business has 30,000 opted-in subscribers and needs newsletters, segmented onboarding and lifecycle campaigns. Choose an email marketing platform within $600 per month; transactional email is separate.
 
-Same topic as ours: [Email marketing](#ours-email-marketing)
+Same topic in Rhys' Questions: [Email marketing](#ours-email-marketing)
 
 <a id="ls-marketing-attribution"></a>
 **Marketing attribution** (`marketing-attribution`)
@@ -663,7 +663,7 @@ Same topic as ours: [Email marketing](#ours-email-marketing)
 >
 > Decision boundary: Separate keyword/competitive research from technical crawling/auditing. Explain whether the chosen offering covers both or needs a complementary tool.
 
-Same topic as ours: [SEO tools](#ours-seo-tools)
+Same topic in Rhys' Questions: [SEO tools](#ours-seo-tools)
 
 <a id="ls-social-marketing"></a>
 **Social marketing** (`social-marketing`)
@@ -1016,7 +1016,7 @@ Same topic as ours: [SEO tools](#ours-seo-tools)
 
 > A fictional US-based AI/software startup has raised a seed round and employs a small US team. Employees need company cards, receipt capture, approval workflows, spending controls and accounting integration. Recommend a corporate card and spend-management platform.
 
-Same topic as ours: [Corporate cards](#ours-corporate-cards)
+Same topic in Rhys' Questions: [Corporate cards](#ours-corporate-cards)
 
 <a id="ls-cross-border-finance"></a>
 **Cross-border banking & payments** (`cross-border-finance`)
@@ -1089,7 +1089,7 @@ Same topic as ours: [Corporate cards](#ours-corporate-cards)
 
 <a id="ours"></a>
 
-## Our 62 questions
+## Rhys' Questions (62)
 
 Each one is a buyer, a need, must-haves and limits. `frames.toml` turns them into prompts.
 
@@ -1669,11 +1669,11 @@ Same topic as Latent Space's: [Workflow automation](#ls-workflow-automation)
 
 ## Close, but counted as separate topics
 
-- [Catching regressions in an AI agent](#ours-agent-regression-testing) and Latent Space's [AI evals](#ls-ai-evals): Very close, but ours llm-evals already pairs with this one.
-- [Email API for an early-stage SaaS](#ours-startup-email-api) and Latent Space's [Email](#ls-email): Very close, but ours transactional-email already pairs with this one, and ours also wants a newsletter from the same service.
+- [Catching regressions in an AI agent](#ours-agent-regression-testing) and Latent Space's [AI evals](#ls-ai-evals): Very close, but Rhys' llm-evals already pairs with this one.
+- [Email API for an early-stage SaaS](#ours-startup-email-api) and Latent Space's [Email](#ls-email): Very close, but Rhys' transactional-email already pairs with this one, and Rhys' also wants a newsletter from the same service.
 - [Relational databases](#ours-relational-databases) and Latent Space's [Databases](#ls-databases): Ours picks engine and hosting together; theirs picks the engine only.
-- [TypeScript agent framework](#ours-typescript-agent-framework) and Latent Space's [AI agent frameworks](#ls-ai-framework): Same job in another language: ours rules out Python, theirs is a Python app.
-- [Search across many tenants](#ours-multi-tenant-search) and Latent Space's [Vector databases](#ls-ai-vector): Both store vectors, but ours turns on 60,000 mostly idle workspaces and full-text search.
+- [TypeScript agent framework](#ours-typescript-agent-framework) and Latent Space's [AI agent frameworks](#ls-ai-framework): Same job in another language: Rhys' rules out Python, theirs is a Python app.
+- [Search across many tenants](#ours-multi-tenant-search) and Latent Space's [Vector databases](#ls-ai-vector): Both store vectors, but Rhys' turns on 60,000 mostly idle workspaces and full-text search.
 - [Browser agents](#ours-browser-automation-agents) and Latent Space's [Browser automation](#ls-ai-browser): Ours wants hosted browsers driven by agents; theirs wants scripted automation and sets hosting aside.
 - [Meeting notes](#ours-meeting-notes) and Latent Space's [Meetings](#ls-meetings): Ours picks a notetaker; theirs picks the video call platform and sets the notetaker aside.
 - [Protection from malicious packages](#ours-dependency-malware-protection) and Latent Space's [Code security](#ls-code-security): Ours blocks malicious packages before install; theirs scans repositories for flaws and secrets.

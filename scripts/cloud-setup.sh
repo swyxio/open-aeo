@@ -18,7 +18,7 @@ RUN_USER=aeo
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -q
-apt-get install -yq git tmux curl ca-certificates python3 bubblewrap rsync
+apt-get install -yq git tmux curl ca-certificates python3 bubblewrap cron
 
 # The agents run as this user, so nothing they do can change the system.
 id "$RUN_USER" >/dev/null 2>&1 || adduser --disabled-password --gecos "" "$RUN_USER"
@@ -71,5 +71,5 @@ Done. Next, in order (docs/harnesses.md has the details):
   1. tailscale up --ssh          join your private network (prints a link to open)
   2. su - $RUN_USER              then log in to each CLI
   3. cd ~/open-aeo && python3 catalog.py doctor
-  4. tmux new -s aeo scripts/cloud-run.sh
+  4. crontab -e                  then add: 0 * * * * \$HOME/open-aeo/scripts/cloud-run.sh
 EOF

@@ -25,15 +25,31 @@ A clean machine also keeps your own files, memories and skills out of the answer
 2. Run `tailscale up --ssh` and open the link it prints. Once you can reach the server over
    Tailscale, close port 22 in your provider's firewall.
 3. `su - aeo`, then log in to each CLI with the commands above.
-4. `cd ~/open-aeo && python3 catalog.py doctor` asks each model one tiny question. Fix any FAIL first.
-5. Try one question: `scripts/cloud-run.sh --category ai-sandbox`. Read the answers.
-6. Start everything: `tmux new -s aeo scripts/cloud-run.sh`. Press Ctrl-b then d to leave it running;
-   `tmux attach -t aeo` brings it back. When a subscription hits its limit it waits and retries.
+4. Reading the answers uses a cheap model on OpenRouter. Put `OPENROUTER_API_KEY=...` in
+   `~/.config/keys.env` and run `chmod 600` on it.
+5. `cd ~/open-aeo && python3 catalog.py doctor` asks each model one tiny question. Fix any FAIL first.
+6. Try one question: `python3 catalog.py run --category ai-sandbox`. Read the answers in
+   `data/catalog/`. They count toward the first wave.
+7. Turn on the schedule with `crontab -e`:
 
-Copy the answers home from your own computer, then extract and build there:
-
-```bash
-rsync -a aeo@<server>:open-aeo/data/catalog/ data/catalog/
+```
+0 * * * * $HOME/open-aeo/scripts/cloud-run.sh
 ```
 
-Delete the server when you are done. It holds your logins, so log out of each CLI first.
+## The schedule
+
+Cron runs `scripts/cloud-run.sh` every hour, and most hours it stops at once. It starts a new wave
+14 days after the last one started, once that one is complete. For weekly, put `EVERY=7` before the
+command. A wave is 6,762 answers, so expect subscription limits to interrupt it: finished answers
+are kept and the next hour carries on. A wave's models are fixed when it starts, so to move to a
+newer model, edit `models.toml` before the next one.
+
+Nothing is published from a half-finished wave. If one login expires, the wave waits, so look at
+`tail logs/run.log` now and then; nobody is notified.
+
+When a wave is complete its answers are committed on the server. To publish them too, give the
+`aeo` user a GitHub deploy key with write access to this one repo, switch `origin` to its SSH
+address, and put `PUSH=1` before the command. It pulls before it pushes, so anyone who can push to
+this repo can change what runs on the server that holds your logins.
+
+If you retire the server, log out of each CLI before you delete it.

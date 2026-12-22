@@ -36,7 +36,7 @@ model and rerun it.
 ## Latent Space's 161 questions
 
 `catalog.py` asks the questions from [Latent Space's tracker](https://aeo.latent.space), word for
-word, next to our own. [Read them all](catalog/QUESTIONS.md): 161 of theirs and 62 of ours, which
+word, next to our own. [Read them all](catalog/QUESTIONS.md): 161 of theirs and 62 of Rhys', which
 cover 184 distinct topics.
 
 ```bash
@@ -48,7 +48,7 @@ python3 scripts/serve.py      # serve the site plus /api/report on http://localh
 `catalog/waves/2026-09/` holds the role each product played in each of their September answers,
 from their public report API. Their raw answers are not included. The next wave asks the newest
 version of the same seven models, each through its maker's own coding agent with web search on:
-see [docs/harnesses.md](docs/harnesses.md). **Its answers have not been collected yet.**
+see [docs/harnesses.md](docs/harnesses.md). A cron job starts a new wave every two weeks. **Its answers have not been collected yet.**
 
 ## Run it
 
