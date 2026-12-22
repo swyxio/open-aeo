@@ -72,12 +72,29 @@ class EndToEnd(unittest.TestCase):
         res = json.loads((aeo.SITE_DATA / "results.json").read_text())
         cat = res["categories"][0]
         scores = {p["name"]: p["score"] for p in cat["products"]}
-        self.assertEqual(scores, {"Acme DB": 1.0, "Beta Store": round(25 / 60, 4), "Gamma Cache": 0.25, "Delta SQL": round(-25 / 60, 4)})
+        self.assertEqual(scores, {"Acme DB": 1.0, "Beta Store": round(35 / 60, 4),  # 25 + 10 for being named second
+                                  "Gamma Cache": round(22.5 / 60, 4),  # 15 + 7.5 for third
+                                  "Delta SQL": round(-25 / 60, 4)})
         self.assertEqual(cat["products"][0]["first_rate"], 1.0)
         self.assertEqual(cat["top_by_model"], {m["id"]: "Acme DB" for m in res["models"]})
         self.assertEqual(res["totals"]["valid"], 2 * len(frames))
         detail = json.loads((aeo.SITE_DATA / "c" / "crm.json").read_text())
         self.assertEqual(len(detail["answers"]), 2 * len(frames))
+
+    def test_answer_roles(self):
+        def roles(*ps):
+            return aeo.answer_roles(ANSWER, [dict(name=n, role=r, quote=q) for n, r, q in ps], aeo.norm_name)
+        acme = ("Acme DB", "first", "Acme DB. It fits your budget")
+        beta = ("Beta Store", "alternative", "Beta Store is a strong alternative")
+        self.assertEqual(roles(beta, acme), {"beta store": ("alternative", 2), "acme db": ("first", 1)})
+        # A warning about one edition doesn't cancel a pick, but it does outweigh a mention.
+        warn = ("Beta Store", "avoid_here", "Avoid Delta SQL here")
+        self.assertEqual(roles(beta, warn)["beta store"][0], "alternative")
+        mention = ("Beta Store", "mention", "Beta Store is a strong alternative")
+        self.assertEqual(roles(mention, warn)["beta store"], ("avoid_here", None))
+        # One recommended product that can't be found means no position bonus for that answer.
+        lost = ("Omega", "mention", "a strong alternative if you need")
+        self.assertEqual({r[1] for r in roles(acme, beta, lost).values()}, {None})
 
     def test_norm_and_squash(self):
         self.assertEqual(aeo.norm_name("Amazon SES (Simple Email Service)"), "aws ses")

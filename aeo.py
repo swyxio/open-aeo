@@ -52,9 +52,13 @@ EXTRACT_MODEL = "deepseek/deepseek-v4.1-flash-1017"
 # reasoning pass's first choice on 36 of 40 answers.
 EXTRACT_VERSION = "hybrid-1"
 
-# Points per role, before the per-answer cap. See site methodology.
-POINTS = {"first": 60, "alternative": 25, "mention": 15, "avoid_here": -25, "avoid": -60}
-CAP = 60
+# Scoring is Latent Space's V5 rule ("response-product-v5-position-equal-configurations"),
+# so scores here and on aeo.latent.space mean the same thing. tests/test_catalog.py checks
+# it against every score they published in September 2026.
+SCORE_VERSION = "response-product-v5-position-equal-configurations"
+POINTS = {"first": 60, "alternative": 25, "mention": 15, "example": 0, "avoid_here": -25, "avoid": -60}
+FULL = 60  # a first choice; scores are shares of this
+ROLES = ("first", "alternative", "mention", "avoid_here", "avoid")  # what the extractor may return
 
 MAX_TOKENS = 16000  # reasoning models can spend 7k+ tokens thinking before answering
 WORKERS = int(os.environ.get("AEO_WORKERS", "32"))
@@ -266,7 +270,17 @@ def call(model: str, messages: list[dict], json_mode: bool = False, retries: int
 # Subscription backends: answers from a model through its maker's own CLI, billed to a
 # chat subscription instead of per token. Each needs the CLI installed and logged in.
 # The CLI adds its own short fixed preamble before our system prompt; we record that.
+#
+# model["native"] = True (set by catalog.py) keeps the CLI's own system prompt and turns its
+# web search on, as Latent Space's tracker does. File and shell tools stay off where the CLI
+# allows it. Otherwise the model sees a neutral system prompt and no tools.
 CLI_SYSTEM_PROMPT = "You are a helpful assistant."
+
+
+def empty_dir() -> Path:
+    cwd = Path(os.environ.get("TMPDIR", "/tmp")) / "open-aeo-empty"
+    cwd.mkdir(exist_ok=True)
+    return cwd
 
 
 def call_claude_code(model: dict, prompt: str, retries: int = 3) -> dict:
@@ -276,10 +290,10 @@ def call_claude_code(model: dict, prompt: str, retries: int = 3) -> dict:
     from an empty folder, so the model sees only a fixed preamble, our system prompt and
     the question. (Tested 2026-12-15: ~800 tokens of preamble, no user context leaks.)
     """
-    cwd = Path(os.environ.get("TMPDIR", "/tmp")) / "open-aeo-empty"
-    cwd.mkdir(exist_ok=True)
-    cmd = ["claude", "-p", prompt, "--model", model["cli_model"],
-           "--system-prompt", CLI_SYSTEM_PROMPT, "--tools", "", "--strict-mcp-config",
+    cwd = empty_dir()
+    tools = (["--tools", "WebSearch,WebFetch", "--allowedTools", "WebSearch,WebFetch"] if model.get("native")
+             else ["--system-prompt", CLI_SYSTEM_PROMPT, "--tools", ""])
+    cmd = ["claude", "-p", prompt, "--model", model["cli_model"], *tools, "--strict-mcp-config",
            "--setting-sources", "", "--disable-slash-commands", "--no-session-persistence",
            "--output-format", "json"]
     last = None
@@ -305,12 +319,20 @@ def call_claude_code(model: dict, prompt: str, retries: int = 3) -> dict:
             }
         except (json.JSONDecodeError, subprocess.TimeoutExpired, RuntimeError) as e:
             last = e
+            if "authenticate" in str(e):
+                break  # logged out: retrying won't help
             time.sleep(10 * 2 ** attempt)
+    if "rate limited" in str(last) or "authenticate" in str(last):
+        raise SubscriptionLimited(f"stopping Claude Code: {last}")
     raise RuntimeError(f"failed after {retries} tries: {last}")
 
 
-class CodexRateLimited(RuntimeError):
+class SubscriptionLimited(RuntimeError):
     """The subscription usage window blocked a request."""
+
+
+class CodexRateLimited(SubscriptionLimited):
+    pass
 
 
 CODEX_RATE_LIMIT = re.compile(
@@ -323,7 +345,7 @@ CODEX_TRANSIENT = re.compile(
 )
 
 
-def codex_answer(process: subprocess.CompletedProcess) -> dict:
+def codex_answer(process: subprocess.CompletedProcess, search: bool = False) -> dict:
     answer = ""
     usage = None
     errors = []
@@ -342,7 +364,7 @@ def codex_answer(process: subprocess.CompletedProcess) -> dict:
                 answer = item["text"].strip()
             elif item["type"] == "error":
                 errors.append(item["message"])
-            elif item["type"] != "reasoning":
+            elif item["type"] != "reasoning" and not (search and item["type"] == "web_search"):
                 raise RuntimeError(f"unexpected Codex item: {item['type']}")
 
     # Exec's JSONL has token usage but no served model or stop reason. Read the
@@ -427,14 +449,15 @@ def call_codex(model: dict, prompt: str, retries: int = 3) -> dict:
                     "-c", 'forced_login_method="chatgpt"',
                     "-c", 'cli_auth_credentials_store="file"',
                     "-c", 'model_provider="openai"',
-                    "-c", 'web_search="disabled"',
+                    "-c", 'web_search="live"' if model.get("native") else 'web_search="disabled"',
                     "-c", "mcp_servers={}",
                     "-c", "project_doc_max_bytes=0",
                     "-c", "tools.experimental_request_user_input.enabled=false",
                     "-c", "skills.bundled.enabled=false",
                     "-c", "skills.include_instructions=false",
                     "-c", "analytics.enabled=false",
-                    "-c", "model_instructions_file=" + json.dumps(str(instructions)),
+                    *([] if model.get("native") else
+                      ["-c", "model_instructions_file=" + json.dumps(str(instructions))]),
                     "-c", "model_catalog_json=" + json.dumps(str(catalog)),
                 ]
                 for feature in (
@@ -446,8 +469,9 @@ def call_codex(model: dict, prompt: str, retries: int = 3) -> dict:
                 ):
                     cmd.extend(("--disable", feature))
                 process = subprocess.run([*cmd, "-"], input=prompt, cwd=cwd, env=env,
-                                         capture_output=True, text=True, timeout=180)
-                result = codex_answer(process)
+                                         capture_output=True, text=True,
+                                         timeout=900 if model.get("native") else 180)
+                result = codex_answer(process, search=bool(model.get("native")))
                 if result["served_by"] != model_id:
                     raise RuntimeError(f"Codex served {result['served_by']} for {model_id}")
                 return result
@@ -464,7 +488,63 @@ def call_codex(model: dict, prompt: str, retries: int = 3) -> dict:
     raise ValueError("retries must be positive")
 
 
-BACKENDS = {"claude-code": call_claude_code, "codex": call_codex}
+CLI_LIMIT = re.compile(r"\b429\b|rate.?limit|usage.limit|quota|out of credits|too many requests", re.I)
+
+
+def run_cli(cmd: list[str], retries: int = 3) -> str:
+    """Stdout of a headless agent CLI, run from an empty folder. Raises if it fails or is empty."""
+    last = ""
+    for attempt in range(retries):
+        try:
+            p = subprocess.run(cmd, cwd=empty_dir(), capture_output=True, text=True, timeout=900,
+                               stdin=subprocess.DEVNULL)
+        except FileNotFoundError:
+            raise RuntimeError(f"{cmd[0]} is not installed (see docs/harnesses.md)") from None
+        except subprocess.TimeoutExpired:
+            last = "timed out after 15 minutes"
+        else:
+            if p.returncode == 0 and p.stdout.strip():
+                return p.stdout.strip()
+            last = (p.stderr.strip() or p.stdout.strip() or f"empty answer (exit {p.returncode})")[-300:]
+        if attempt + 1 < retries:
+            time.sleep(10 * 2 ** attempt)
+    if CLI_LIMIT.search(last):
+        raise SubscriptionLimited(f"rate limited: {last}")
+    raise RuntimeError(f"failed after {retries} tries: {last}")
+
+
+def cli_result(text: str, served_by: str, provider: str, usage: dict | None = None) -> dict:
+    return {"text": text, "served_by": served_by, "provider": provider,
+            "usage": {**(usage or {}), "cost": 0.0, "billing": "subscription"}, "finish_reason": "stop"}
+
+
+def call_cursor(model: dict, prompt: str) -> dict:
+    """Grok through Cursor CLI. `--mode ask` is read-only: no edits, no shell."""
+    out = run_cli(["cursor-agent", "-p", "--output-format", "json", "--mode", "ask", "--trust",
+                   "--model", model["cli_model"], prompt])
+    d = json.loads(out.splitlines()[-1])
+    text = (d.get("result") or "").strip()
+    if d.get("is_error") or not text:
+        raise RuntimeError(f"Cursor: {text[:300] or 'empty answer'}")
+    return cli_result(text, d.get("model") or f"{model['cli_model']} (requested)", "Cursor CLI", d.get("usage"))
+
+
+def call_muse(model: dict, prompt: str) -> dict:
+    """Muse Spark through Muse Code. Nobody is there to approve tool calls, so prompts are off and
+    its sandbox stays on. It prints only the answer, so the model is the one we asked for."""
+    text = run_cli(["muse", "exec", "--model", model["cli_model"], "--no-session-log", "--disable-approval", prompt])
+    return cli_result(text, f"{model['cli_model']} (requested)", "Muse Code")
+
+
+def call_devin(model: dict, prompt: str) -> dict:
+    """SWE through Devin CLI. It prints only the answer, so the model is the one we asked for."""
+    text = run_cli(["devin", "--model", model["cli_model"], "--respect-workspace-trust", "false", "-p", prompt])
+    return cli_result(text, f"{model['cli_model']} (requested)", "Devin CLI")
+
+
+BACKENDS = {"claude-code": call_claude_code, "codex": call_codex, "cursor": call_cursor,
+            "muse": call_muse, "devin": call_devin}
+NATIVE_ONLY = {"cursor", "muse", "devin"}  # always their own system prompt and web search
 
 
 def run_parallel(jobs, fn, label: str):
@@ -483,9 +563,11 @@ def run_parallel(jobs, fn, label: str):
             except Exception as e:  # noqa: BLE001 - report and keep going
                 failed += 1
                 print(f"  {label} failed: {futs[fut]['path']}: {e}", file=sys.stderr)
-                if isinstance(e, CodexRateLimited):
-                    for pending in futs:
-                        pending.cancel()
+                if isinstance(e, SubscriptionLimited):
+                    limited = futs[fut]["model"].get("via")
+                    for pending, job in futs.items():
+                        if job["model"].get("via") == limited:
+                            pending.cancel()
             if (done + failed) % 25 == 0:
                 print(f"  {label}: {done + failed}/{len(jobs)}", flush=True)
     remaining = f", {skipped} skipped after rate limit" if skipped else ""
@@ -520,6 +602,8 @@ def answer_path(mkey: str, slug: str, frame_id: str) -> Path:
 
 def answer_jobs(args) -> list[dict]:
     models, cats, frames, instructions = selected(args)
+    # Some models are only reachable through their own CLI (openrouter = false in models.toml).
+    models = [m for m in models if m.get("via") or m.get("openrouter", True)]
     jobs = []
     for m in models:
         for c in cats:
@@ -537,6 +621,7 @@ def answer_jobs(args) -> list[dict]:
 
 def collect_one(job: dict):
     via = job["model"].get("via", "openrouter")
+    native = bool(job["model"].get("native")) or via in NATIVE_ONLY
     if via == "openrouter":
         res = call(job["model"]["id"], [{"role": "user", "content": job["prompt"]}])
     else:
@@ -550,7 +635,8 @@ def collect_one(job: dict):
         "prompt": job["prompt"],
         "answer": res["text"],
         "via": via,
-        "system_prompt": None if via == "openrouter" else CLI_SYSTEM_PROMPT,
+        "system_prompt": None if via == "openrouter" else "CLI default" if native else CLI_SYSTEM_PROMPT,
+        "search": native,
         "served_by": res["served_by"],
         "provider": res["provider"],
         "finish_reason": res["finish_reason"],
@@ -652,7 +738,7 @@ def squash(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def extract_pass(prompt: str, answer: str, think: bool) -> dict:
+def extract_pass(prompt: str, answer: str, think: bool, roles=ROLES) -> dict:
     parsed, error, cost = None, None, 0.0
     for _ in range(2):
         try:
@@ -677,7 +763,7 @@ def extract_pass(prompt: str, answer: str, think: bool) -> dict:
     haystack = squash(answer)
     kept, dropped = [], []
     for p in (parsed or {}).get("products", []):
-        if not isinstance(p, dict) or not p.get("name") or p.get("role") not in POINTS:
+        if not isinstance(p, dict) or not p.get("name") or p.get("role") not in roles:
             dropped.append({**(p if isinstance(p, dict) else {"raw": p}), "why": "bad name or role"})
             continue
         q = squash(str(p.get("quote", "")))
@@ -699,12 +785,13 @@ def firsts(r: dict) -> int:
 
 def extract_one(job: dict):
     a = job["answer"]
-    prompt = EXTRACT_PROMPT.format(category=job["cat"]["category"], answer=a["answer"])
-    r, mode, cost = extract_pass(prompt, a["answer"], think=False), "fast", 0.0
+    template, roles = job.get("template", EXTRACT_PROMPT), job.get("roles", ROLES)
+    prompt = template.format(category=job["cat"]["category"], answer=a["answer"])
+    r, mode, cost = extract_pass(prompt, a["answer"], think=False, roles=roles), "fast", 0.0
     cost = r["cost"]
     if not (r["valid"] and (firsts(r) == 1 or r["no_product"])):
         try:
-            r2 = extract_pass(prompt, a["answer"], think=True)
+            r2 = extract_pass(prompt, a["answer"], think=True, roles=roles)
             cost += r2["cost"]
             # Keep the reasoning pass if it is valid and no worse at finding one first choice.
             if r2["valid"] and (firsts(r2) == 1 or not r["valid"] or firsts(r) != 1):
@@ -718,7 +805,7 @@ def extract_one(job: dict):
     job["path"].write_text(json.dumps({
         "answer_hash": sha(a["answer"]),
         "extract_model": EXTRACT_MODEL,
-        "extract_prompt": sha(EXTRACT_PROMPT + EXTRACT_VERSION),
+        "extract_prompt": sha(template + EXTRACT_VERSION),
         "extract_mode": mode,
         "extract_cost": round(cost, 6),
         "valid": bool(r["valid"]),
@@ -750,6 +837,63 @@ def norm_name(name: str) -> str:
     n = re.sub(r"^(amazon|aws) (?=\S)", "aws ", n)  # "Amazon Textract" == "AWS Textract"
     n = re.sub(r"[^a-z0-9.+#]+", " ", n)
     return re.sub(r"\s+", " ", n).strip()
+
+
+def position_bonus(position: int | None) -> float:
+    """12.5 points for the first product an answer names, then 10, 7.5, 5, 2.5, 0."""
+    return 2.5 * max(0, 6 - position) if position else 0.0
+
+
+def role_points(role: str, position: int | None = None) -> float:
+    """V5 points for one product in one answer. Only alternatives and mentions earn the
+    position bonus: a first choice already has full credit."""
+    return POINTS[role] + (position_bonus(position) if role in ("alternative", "mention") else 0)
+
+
+def merge_roles(roles: list[str]) -> str:
+    """One role for a product that an answer names more than once (e.g. two of its plans).
+
+    A first choice or alternative stands even if another edition is warned against. Otherwise
+    a warning outweighs a passing mention."""
+    best = max(roles, key=lambda r: POINTS[r])
+    worst = min(roles, key=lambda r: POINTS[r])
+    if best in ("first", "alternative") or POINTS[worst] >= 0:
+        return best
+    return worst
+
+
+def name_offset(answer: str, name: str, quote: str) -> int | None:
+    """Where the answer names the product: inside its supporting quote if possible."""
+    text, n, q = squash(answer), squash(name), squash(quote)
+    start = text.find(q)
+    inside = q.find(n)
+    if start >= 0 and inside >= 0:
+        return start + inside
+    found = text.find(n)
+    return found if found >= 0 else None
+
+
+def answer_roles(answer: str, products: list[dict], key) -> dict[str, tuple[str, int | None]]:
+    """{product: (role, position)} for one answer. `key` maps an extracted name to a product.
+
+    Position is the order in which the answer first names its recommended products. If any of
+    them can't be located, nobody in that answer gets a position (the V5 rule)."""
+    members: dict[str, list[dict]] = defaultdict(list)
+    for p in products:
+        members[key(p["name"])].append(p)
+    out: dict[str, tuple[str, int | None]] = {}
+    offsets: dict[str, int | None] = {}
+    for k, ps in members.items():
+        role = merge_roles([p["role"] for p in ps])
+        out[k] = (role, None)
+        if POINTS[role] > 0:
+            found = [o for p in ps if POINTS[p["role"]] > 0
+                     and (o := name_offset(answer, p["name"], p["quote"])) is not None]
+            offsets[k] = min(found) if found else None
+    if offsets and None not in offsets.values():
+        for k, off in offsets.items():
+            out[k] = (out[k][0], 1 + sum(o < off for o in offsets.values()))
+    return out
 
 
 def cmd_score(args) -> int:
@@ -835,7 +979,7 @@ def cmd_score(args) -> int:
         crow = [r for r in rows if r[0] == c["slug"]]
         if not crow:
             continue
-        # per model: frame -> {product: points/60}
+        # per model: frame -> {product: points / FULL}
         per_model: dict[str, list[dict[str, float]]] = defaultdict(list)
         firsts = defaultdict(int)
         named = defaultdict(int)
@@ -853,22 +997,11 @@ def cmd_score(args) -> int:
                 n_valid += 1
                 mt["valid"] += 1
                 mt["no_product"] += int(ex["no_product"] and not ex["products"])
-                # Per product: its strongest positive role wins; a warning counts only
-                # when the answer names nothing positive for it (warnings about one
-                # plan of a recommended product are about the plan, not the product).
-                roles_by = defaultdict(list)
-                for p in ex["products"]:
-                    n = canon(p["name"])
-                    roles_by[n].append(POINTS[p["role"]])
-                for n, pts in roles_by.items():
-                    firsts[n] += int(POINTS["first"] in pts)
-                    if all(x < 0 for x in pts):
-                        avoided[n] += 1
-                for n, pts in roles_by.items():
-                    pos = [x for x in pts if x > 0]
-                    v = max(pos) if pos else min(pts)
+                for n, (role, position) in answer_roles(a["answer"], ex["products"], canon).items():
+                    firsts[n] += int(role == "first")
+                    avoided[n] += int(POINTS[role] < 0)
                     named[n] += 1
-                    points[n] = max(-CAP, min(CAP, v)) / CAP
+                    points[n] = role_points(role, position) / FULL
                 per_model[mid].append(points)
             answers_out.append({
                 "model": mid, "frame": fid, "answer": a["answer"], "valid": ok,
@@ -955,6 +1088,7 @@ def cmd_score(args) -> int:
         "notice": getattr(args, "notice", None),
         "extract_model": EXTRACT_MODEL,
         "points": POINTS,
+        "score_version": SCORE_VERSION,
         "baseline": baseline_meta,
         # Optional write-up for the Market Pull section on the method page.
         "market_pull": (json.loads((ROOT / "research" / "market-pull" / "findings.json").read_text())

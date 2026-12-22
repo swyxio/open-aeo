@@ -23,6 +23,7 @@ model and rerun it.
 | `frames.toml` | The six phrasings every scenario is asked in. |
 | `models.toml` | Which models answer, by OpenRouter id, in two sets: `open` and `frontier`. |
 | `aliases.toml` | Spelling variants merged into one product. |
+| `catalog.py`, `catalog/` | Latent Space's 161 questions, their September 2026 wave, and the code that continues it. |
 | `aeo.py` | The whole pipeline: run, extract, score. Python 3.11+, standard library only. |
 | `data/answers/` | Every raw answer, with its prompt, model, provider and cost. |
 | `data/extractions/` | Products, roles and supporting quotes pulled from each answer. |
@@ -31,6 +32,23 @@ model and rerun it.
 | `research/why.py` | The "why tools win" study behind [/aeo/why](https://ai.rhyslindmark.com/aeo/why): codes the reasons in every answer into themes, checks public product signals, and tests them on held-out categories. |
 | `data/reasons/` | The coded reasons for each answer's picks, alternatives and warnings. |
 | `research/why/` | Product facts with sources (`facts_*.json`), our script checks (`signals.json`), mover research and the write-up text. |
+
+## Latent Space's 161 questions
+
+`catalog.py` asks the questions from [Latent Space's tracker](https://aeo.latent.space), word for
+word, next to our own. [Read them all](catalog/QUESTIONS.md): 161 of theirs and 62 of ours, which
+cover 184 distinct topics.
+
+```bash
+python3 catalog.py verify     # recompute every score they published in September 2026
+python3 catalog.py build      # write site data and report files in their API format
+python3 scripts/serve.py      # serve the site plus /api/report on http://localhost:8000
+```
+
+`catalog/waves/2026-09/` holds the role each product played in each of their September answers,
+from their public report API. Their raw answers are not included. The next wave asks the newest
+version of the same seven models, each through its maker's own coding agent with web search on:
+see [docs/harnesses.md](docs/harnesses.md). **Its answers have not been collected yet.**
 
 ## Run it
 
@@ -71,8 +89,9 @@ cd site && python3 -m http.server 8000   # then open http://localhost:8000
 2. Each quote is checked against the answer text. Products whose quote isn't found are dropped,
    and an answer with nothing left isn't scored.
 3. Points per role: first choice 60, alternative 25, mention 15, warned against for this buyer
-   -25, warned against in general -60. A product's total in one answer is capped at ±60, then
-   divided by 60.
+   -25, warned against in general -60. Alternatives and mentions also earn a bonus for being
+   named early: 12.5 points in first place, falling to 0 by sixth. The total is divided by 60.
+   This is version 5 of Latent Space's scoring.
 4. A model's score for a product is its mean over that model's answers in the category. The
    overall score is the mean over models, so each model counts equally.
 
@@ -87,4 +106,5 @@ describe a real buying decision without naming any product, open a pull request.
 
 ## License
 
-Code: MIT. Scenarios, answers and results: CC BY 4.0. See [LICENSE](LICENSE).
+Code: MIT. Our scenarios, answers and results: CC BY 4.0. See [LICENSE](LICENSE). The questions and
+September 2026 data in `catalog/` are by Latent Space.

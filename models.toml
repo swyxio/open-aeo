@@ -12,7 +12,15 @@
 #   codex_model   optional: model name for `codex exec --model`, so
 #          `python3 aeo.py run --via codex` answers on a ChatGPT subscription.
 #
-# Prices and ids picked 2026-12-14 from https://openrouter.ai/api/v1/models.
+#   cursor_model, muse_model, devin_model   the same for Cursor CLI (`cursor-agent`),
+#          Muse Code (`muse exec`) and Devin CLI (`devin -p`).
+#   openrouter = false   never ask this model through OpenRouter, only through its CLI.
+#   harness   set on the newest version of each model family in Latent Space's Frontier AEO
+#          tracker (Sol, Astra, Fable, Opus, Grok, Muse, SWE): the CLI that answers for it
+#          in catalog.py, matching the tracker's setup. `python3 catalog.py doctor` tests them.
+#
+# Prices and ids picked 2026-12-14 from https://openrouter.ai/api/v1/models; the lineup was
+# checked 2026-12-22 (SWE-2.1: https://cognition.com/blog, released 2026-11-24).
 
 [[model]]
 id = "deepseek/deepseek-v4.1-flash-1017"
@@ -51,6 +59,22 @@ maker = "Mistral"
 set = "open"
 
 [[model]]
+id = "anthropic/claude-fable-5.2"
+name = "Claude Fable 5.2"
+maker = "Anthropic"
+set = "frontier"
+"claude-code_model" = "claude-fable-5-2"
+harness = "claude-code"
+
+[[model]]
+id = "anthropic/claude-opus-5.6"
+name = "Claude Opus 5.6"
+maker = "Anthropic"
+set = "frontier"
+"claude-code_model" = "claude-opus-5-6"
+harness = "claude-code"
+
+[[model]]
 id = "anthropic/claude-opus-5.5"
 name = "Claude Opus 5.5"
 maker = "Anthropic"
@@ -70,6 +94,7 @@ name = "GPT-6.3 Astra"
 maker = "OpenAI"
 set = "frontier"
 "codex_model" = "gpt-6.3-astra"
+harness = "codex"
 
 [[model]]
 id = "openai/gpt-6.2-sol"
@@ -77,6 +102,7 @@ name = "GPT-6.2 Sol"
 maker = "OpenAI"
 set = "frontier"
 "codex_model" = "gpt-6.2-sol"
+harness = "codex"
 
 [[model]]
 id = "google/gemini-3.1-pro-preview"
@@ -89,3 +115,24 @@ id = "x-ai/grok-4.7"
 name = "Grok 4.7"
 maker = "xAI"
 set = "frontier"
+openrouter = false
+"cursor_model" = "cursor-grok-4.7-high"
+harness = "cursor"
+
+[[model]]
+id = "meta/muse-spark-1.3"
+name = "Muse Spark 1.3"
+maker = "Meta"
+set = "frontier"
+openrouter = false
+"muse_model" = "muse-spark-1.3"
+harness = "muse"
+
+[[model]]
+id = "cognition/swe-2.1"
+name = "SWE-2.1"
+maker = "Cognition"
+set = "frontier"
+openrouter = false
+"devin_model" = "swe-2.1"
+harness = "devin"

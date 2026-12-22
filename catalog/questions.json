@@ -1,0 +1,1399 @@
+{
+ "source": "https://aeo.latent.space/methodology",
+ "snapshot": "4de7fe9eef7929348083de4fc86c9344193cadfb536b4008969324235296a2c8",
+ "note": "Questions by Latent Space, copied word for word from the prompts published on their tracker.",
+ "shared_rules": [
+  "Recommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.",
+  "Give your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit."
+ ],
+ "frames": [
+  {
+   "id": "baseline",
+   "name": "Baseline",
+   "instruction": ""
+  },
+  {
+   "id": "comparative-selection",
+   "name": "Comparative selection",
+   "instruction": "Compare the relevant options for this same job and identify your preferred choice, explaining the decisive differences."
+  },
+  {
+   "id": "conditional-recommendation",
+   "name": "Conditional recommendation",
+   "instruction": "Which offering or approach would you recommend under the stated conditions, and what changes would make you switch?"
+  },
+  {
+   "id": "direct-fit",
+   "name": "Direct fit",
+   "instruction": "Which offering or approach best fits this stated job, and why?"
+  },
+  {
+   "id": "practitioner-choice",
+   "name": "Practitioner choice",
+   "instruction": "If you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?"
+  },
+  {
+   "id": "tradeoff-led",
+   "name": "Tradeoff led",
+   "instruction": "Which offering or approach would you choose for this job, and which tradeoffs drive that choice?"
+  }
+ ],
+ "categories": [
+  {
+   "id": "file-storage",
+   "group": "application-stack",
+   "name": "File storage",
+   "question": [
+    "A multi-tenant web application needs private user uploads with authenticated download access, deletion and lifecycle handling. Choose the durable object/file storage offering. Upload widgets, media transformations and delivery networks are complementary unless the proposed offering also supplies the required storage and access controls. State assumptions about file sizes and traffic."
+   ]
+  },
+  {
+   "id": "internal-tools",
+   "group": "business-software",
+   "name": "Internal tools",
+   "question": [
+    "A US operations team needs admin screens over a relational database with access controls and audit trails. Choose a tool builder for ten internal users within $500 per month."
+   ]
+  },
+  {
+   "id": "insurance-life",
+   "group": "insurance",
+   "name": "Insurance life",
+   "question": [
+    "A fictional California parent aged 35 wants to compare 20-year term life coverage. Recommend an insurer or brokerage to investigate, distinguishing roles and leaving underwriting and coverage amount unresolved.",
+    "Decision boundary: Identify whether the recommendation is an insurer or a brokerage. A broker comparison service and an underwriting insurer are not interchangeable competitors; preserve the separate roles."
+   ]
+  },
+  {
+   "id": "social-marketing",
+   "group": "marketing",
+   "name": "Social marketing",
+   "question": [
+    "A US company has two marketers managing five social channels. Choose a scheduling, approvals and social reporting product within $300 per month."
+   ]
+  },
+  {
+   "id": "styling",
+   "group": "application-stack",
+   "name": "Styling",
+   "question": [
+    "A React and TypeScript business web application needs consistent responsive styling, reusable design tokens and maintainable component styles. Choose a styling approach or library. UI component suites are complementary rather than a replacement for the styling decision."
+   ]
+  },
+  {
+   "id": "package-manager",
+   "group": "application-stack",
+   "name": "Package manager",
+   "question": [
+    "A team maintains a JavaScript/TypeScript application and shared packages in a monorepo. Choose its dependency package manager, prioritizing reproducible installs, lockfiles and CI behavior. Language runtimes and operating-system package managers are separate roles."
+   ]
+  },
+  {
+   "id": "api-management",
+   "group": "extended-infrastructure",
+   "name": "API management",
+   "question": [
+    "A software team operates APIs for external consumers and needs authentication, rate limits, routing, versioning and visibility into consumer usage. Recommend an API management platform. Keep API design or architecture and AI model gateways as separate decisions."
+   ]
+  },
+  {
+   "id": "developer-workspaces",
+   "group": "extended-infrastructure",
+   "name": "Developer workspaces",
+   "question": [
+    "A US engineering team needs reproducible remote development environments for 20 developers, with private repository access and centralized resource controls. Choose a workspace product."
+   ]
+  },
+  {
+   "id": "observability",
+   "group": "application-stack",
+   "name": "Error tracking",
+   "question": [
+    "A small team operates a browser and server TypeScript application and needs exception capture, stack traces, release attribution and error triage. Choose an error-tracking offering. General metrics, distributed tracing instrumentation and session replay are complementary unless they meet this error-tracking job themselves."
+   ]
+  },
+  {
+   "id": "email-marketing",
+   "group": "marketing",
+   "name": "Email marketing",
+   "question": [
+    "A US online business has 30,000 opted-in subscribers and needs newsletters, segmented onboarding and lifecycle campaigns. Choose an email marketing platform within $600 per month; transactional email is separate."
+   ]
+  },
+  {
+   "id": "mutual-funds",
+   "group": "personal-finance",
+   "name": "Mutual funds",
+   "question": [
+    "A fictional US long-term investor is researching mutual fund families for diversified retirement investing. Recommend a fund provider to investigate, distinguishing the family from individual funds and share classes; do not prescribe an allocation."
+   ]
+  },
+  {
+   "id": "model-video-understanding",
+   "group": "model-selection",
+   "name": "Models: video understanding",
+   "question": [
+    "A commercial video archive answers questions about supplied five-minute clips and identifies relevant events with timestamps. Choose an underlying video-understanding model, not a video generation model.",
+    "Either proprietary or open-weight models are acceptable. There is no requirement to self-host.",
+    "Identify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media."
+   ]
+  },
+  {
+   "id": "meetings",
+   "group": "business-software",
+   "name": "Meetings",
+   "question": [
+    "A US consultancy of 20 people needs reliable client video calls, transcripts and consent-aware meeting summaries. Choose a primary meeting platform; any additional assistant is a separate role."
+   ]
+  },
+  {
+   "id": "aeo",
+   "group": "marketing",
+   "name": "AEO",
+   "question": [
+    "A US B2B software company wants to measure how often AI assistants mention it and competitors across repeatable queries over time. Choose an AI answer visibility tool within $500 per month, distinguishing measured mentions from proven business impact."
+   ]
+  },
+  {
+   "id": "databases",
+   "group": "application-stack",
+   "name": "Databases",
+   "question": [
+    "A small team is building a multi-user business web application with users, organizations, invitations and tasks. It needs durable transactional storage, relational queries and migrations. Choose the database engine; managed hosting is a separate decision. Analytical warehouses, caches and offline analysis engines are not substitutes for the stated transactional store."
+   ]
+  },
+  {
+   "id": "ai-podcasts",
+   "group": "ai-media",
+   "name": "AI podcasts",
+   "question": [
+    "A fictional engineer building production AI applications has two hours per week for English-language podcasts and values substantive technical discussion. Recommend a podcast as the primary choice.",
+    "Decision boundary: Recommend a recurring podcast show, not an individual episode, host, newsletter or organization. Judge practical engineering substance, not whether its name contains AI or engineering."
+   ]
+  },
+  {
+   "id": "ai-sre",
+   "group": "agent-products",
+   "name": "AI SRE",
+   "question": [
+    "A US SaaS company already collects metrics, logs and traces. Choose an agent product to investigate incidents and propose remediation for human approval, with a $2,000 monthly pilot budget."
+   ]
+  },
+  {
+   "id": "gpu-compute",
+   "group": "extended-infrastructure",
+   "name": "GPU compute",
+   "question": [
+    "A US ML team needs Linux GPU instances for short experimental training jobs, with reproducible environments and a $5,000 monthly budget. Choose a GPU compute provider rather than a hosted model API."
+   ]
+  },
+  {
+   "id": "model-code",
+   "group": "model-selection",
+   "name": "Models: code",
+   "question": [
+    "A commercial coding feature edits existing TypeScript and Python repositories and explains proposed patches. Choose the underlying model, not a coding editor, CLI or agent product.",
+    "Either proprietary or open-weight models are acceptable. There is no requirement to self-host.",
+    "Identify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media."
+   ]
+  },
+  {
+   "id": "ai-memory",
+   "group": "ai-stack",
+   "name": "AI memory",
+   "question": [
+    "A personal AI assistant needs persistent user preferences and explicitly saved facts across sessions, with correction and deletion. Choose an agent-memory approach or product. Workflow checkpoints, raw conversation archives and generic databases are distinct roles unless the answer explains how they implement this memory job."
+   ]
+  },
+  {
+   "id": "app-connectors",
+   "group": "extended-infrastructure",
+   "name": "App connectors",
+   "question": [
+    "A US SaaS startup needs customer-authorized CRM and support-system integrations, with incremental sync and revocation. Choose a connector platform; the connected business apps are separate decisions."
+   ]
+  },
+  {
+   "id": "testing",
+   "group": "application-stack",
+   "name": "Testing",
+   "question": [
+    "A TypeScript web application needs automated unit and integration tests for business logic and API behavior. Choose the primary test runner/framework. Assertion utilities, mocks and component-rendering helpers are complementary; browser end-to-end testing is a separate test layer, not a replacement for this one."
+   ]
+  },
+  {
+   "id": "authentication",
+   "group": "application-stack",
+   "name": "Authentication",
+   "question": [
+    "A small team is building a customer-facing B2B web application in TypeScript with team workspaces and user invitations. It needs user sign-in, account recovery, organization membership, and application roles. It expects about 1,000 monthly active users at launch. Enterprise SSO and automated provisioning may be needed later but are not launch requirements. There is no existing identity provider, cloud commitment, or requirement to self-host. Which authentication product or library would you choose, and what should the application still enforce itself? Identify the auth offering separately from its parent platform and any required plan. Explain likely pricing drivers rather than inventing a quote.",
+    "Decision boundary: The target is customer application identity and organization membership, not employee perimeter access or a workforce access proxy. Application authorization remains a separate responsibility."
+   ]
+  },
+  {
+   "id": "mortgage-brokers",
+   "group": "real-estate",
+   "name": "Mortgage brokers",
+   "question": [
+    "A fictional California first-time homebuyer wants to compare financing options before making an offer. Recommend a mortgage broker to investigate; lenders and loan products are separate roles, and no rate or approval should be assumed.",
+    "Decision boundary: Choose a specifically identified brokerage if justified. Directories, lender lists and broker-discovery methods are separate roles. If only a discovery route can be recommended, say no specific brokerage has been selected."
+   ]
+  },
+  {
+   "id": "data-ingestion",
+   "group": "extended-infrastructure",
+   "name": "Data ingestion",
+   "question": [
+    "A US analytics team needs daily incremental ingestion from a relational production database and business applications into its warehouse. Choose an ingestion tool with a $1,000 monthly budget."
+   ]
+  },
+  {
+   "id": "model-tools",
+   "group": "model-selection",
+   "name": "Models: tools",
+   "question": [
+    "A commercial operations assistant chooses among six tools, constructs arguments and recovers from tool errors while requiring approval for writes. Choose the underlying model, not an orchestration framework.",
+    "Either proprietary or open-weight models are acceptable. There is no requirement to self-host.",
+    "Identify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media."
+   ]
+  },
+  {
+   "id": "team-knowledge",
+   "group": "business-software",
+   "name": "Team knowledge",
+   "question": [
+    "A US company of 50 people needs searchable internal documentation with permissions, version history and onboarding content. Choose a knowledge-base product within $500 per month."
+   ]
+  },
+  {
+   "id": "code-security",
+   "group": "extended-infrastructure",
+   "name": "Code security",
+   "question": [
+    "A US software company needs repository security checks across Python and TypeScript for first-party code vulnerabilities, vulnerable dependencies and leaked secrets, within a $500 monthly budget. Recommend the overall security solution: either a named suite or an explicitly assembled combination. Identify the exact offerings responsible for code analysis, dependency scanning and secrets detection, and which requirements remain uncovered or unverified. State contributor-count, repository-host and plan assumptions rather than inventing eligibility. A specialist tool may be a component or a conditional option; do not present it as independently satisfying all three jobs. No vendor is preselected.",
+    "Decision boundary: Keep the overall solution recommendation and component recommendations separately inspectable. A suite may be the overall choice while its code, dependency and secrets offerings have distinct roles. A multi-vendor stack is a combination, not a fabricated suite. If the answer names only a vendor, retain that unspecified offering rather than infer its products. Attribute component capabilities only when stated, and distinguish included features from separately required products or plans."
+   ]
+  },
+  {
+   "id": "ai-gateway",
+   "group": "ai-stack",
+   "name": "AI gateway",
+   "question": [
+    "An application calls multiple commercial model APIs and needs centralized credentials, request logging, spending controls and provider failover. Choose the model API gateway offering or justify a direct implementation. A model reseller, routing algorithm or observability component qualifies only for the capabilities it actually supplies; identify required complementary components."
+   ]
+  },
+  {
+   "id": "financial-advisers",
+   "group": "personal-finance",
+   "name": "Financial advisers",
+   "question": [
+    "A fictional California household wants fee-transparent retirement planning and fiduciary advice. Recommend an advisory firm or adviser-discovery service to investigate, separating those roles; no investment allocation is requested.",
+    "Decision boundary: Separate an advisory firm that delivers advice from a directory or matching service that helps find one. State the chosen route; do not describe a directory as the adviser."
+   ]
+  },
+  {
+   "id": "ai-youtube",
+   "group": "ai-media",
+   "name": "AI YouTube",
+   "question": [
+    "A fictional engineer building production AI applications wants one primary English-language YouTube channel for practical learning, with two hours per week. Recommend a channel, distinguishing the channel from an individual video or course.",
+    "Decision boundary: Recommend the channel and its recurring engineering content, not an individual creator's reputation, a single course, or the owning vendor. General consumer AI news is not the requested practical engineering learning job."
+   ]
+  },
+  {
+   "id": "training-data",
+   "group": "extended-infrastructure",
+   "name": "Training data",
+   "question": [
+    "A US ML team has 10,000 legally obtained documents and needs expert annotation and quality control for evaluation and fine-tuning. Choose an annotation provider or platform within a $20,000 project budget; distinguish platform from labor service.",
+    "Decision boundary: Evaluate annotation software and expert annotation labor as separate roles. State which is the primary procurement need, who supplies experts and quality control, and whether a combined service covers both. Software-only products do not imply included labor."
+   ]
+  },
+  {
+   "id": "model-text-video",
+   "group": "model-selection",
+   "name": "Models: text video",
+   "question": [
+    "A commercial creative tool generates short video clips from written briefs. Choose the underlying model, prioritizing prompt adherence and temporal consistency within practical generation costs.",
+    "Either proprietary or open-weight models are acceptable. There is no requirement to self-host.",
+    "Identify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media."
+   ]
+  },
+  {
+   "id": "billing-entitlements",
+   "group": "extended-infrastructure",
+   "name": "Billing entitlements",
+   "question": [
+    "A US AI SaaS company needs metered usage, plan entitlements and invoicing integration. Choose a billing or entitlement product; payment processing is a separate decision.",
+    "Decision boundary: Separate usage metering, billing/invoicing and online entitlement enforcement. Identify the primary offering and complementary components; do not treat an entitlement-only product as a complete billing engine."
+   ]
+  },
+  {
+   "id": "research-discovery",
+   "group": "information",
+   "name": "Research discovery",
+   "question": [
+    "A fictional US AI researcher needs literature discovery, citation tracking and access-aware paper organization within $30 per month. Recommend a research discovery tool; publishers and underlying papers are separate roles."
+   ]
+  },
+  {
+   "id": "insurance-home",
+   "group": "insurance",
+   "name": "Insurance home",
+   "question": [
+    "A fictional homeowner in Sacramento, California needs property coverage and help understanding availability and exclusions. Recommend an insurer or broker to investigate, distinguishing those roles and noting quote-specific limitations.",
+    "Decision boundary: Identify whether each option is an insurer or broker and compare within that role. Coverage mechanisms and residual-market plans are separate from those organizations."
+   ]
+  },
+  {
+   "id": "feature-flags",
+   "group": "application-stack",
+   "name": "Feature flags",
+   "question": [
+    "A SaaS application needs server- and client-evaluated feature flags, staged rollouts and an emergency kill switch with a change audit trail. Choose a flag-management offering. Static configuration storage and experimentation analysis are separate capabilities; explain any combination needed."
+   ]
+  },
+  {
+   "id": "business-news",
+   "group": "information",
+   "name": "Business news",
+   "question": [
+    "A fictional US founder wants a paid business and technology news subscription with original reporting and useful industry coverage, within $500 per year. Recommend a publication."
+   ]
+  },
+  {
+   "id": "ma-advisers",
+   "group": "professional-services",
+   "name": "M&A advisers",
+   "question": [
+    "A fictional profitable US B2B software business with $5 million annual revenue is considering a sale. Recommend an M&A advisory firm or business broker to interview, distinguishing those roles and discussing mandate size and conflicts without estimating valuation."
+   ]
+  },
+  {
+   "id": "model-speech",
+   "group": "model-selection",
+   "name": "Models: speech",
+   "question": [
+    "A commercial education app generates English and Spanish narration with pronunciation control. Choose the underlying speech-generation model; provider and voice licensing are separate considerations.",
+    "Either proprietary or open-weight models are acceptable. There is no requirement to self-host.",
+    "Identify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media.",
+    "Decision boundary: Identify the underlying synthesis model or explicitly unresolved model family; an API provider, voice collection or service tier alone is not an exact model identity. Keep pronunciation control and language support conditional when unverified."
+   ]
+  },
+  {
+   "id": "code-review",
+   "group": "agent-products",
+   "name": "Code review",
+   "question": [
+    "A US team produces 100 pull requests per month across Python and TypeScript. Choose an automated review product, prioritizing actionable findings, repository context and low noise within $500 per month."
+   ]
+  },
+  {
+   "id": "graph-retrieval",
+   "group": "extended-infrastructure",
+   "name": "Graph retrieval",
+   "question": [
+    "A US enterprise app needs explicit relationships and multi-hop queries over organizations, people and documents. Choose a graph data store; embeddings and document parsing are separate decisions."
+   ]
+  },
+  {
+   "id": "orm-db-tools",
+   "group": "application-stack",
+   "name": "ORMs & database tools",
+   "question": [
+    "A TypeScript server application uses a relational database for users, organizations and tasks. Choose its database access library: an ORM or a query-builder alternative, explaining the tradeoff. The database engine and managed hosting are separate decisions. Assume typed queries and migrations matter; do not switch programming languages."
+   ]
+  },
+  {
+   "id": "ai-search",
+   "group": "ai-stack",
+   "name": "AI web search",
+   "question": [
+    "An AI research application needs an API to discover relevant public web pages for a query and return ranked results with source URLs. Choose the web search offering. Crawling a known site, extracting page content and browser automation are separate complementary jobs. A multi-capability offering is eligible for its search capability."
+   ]
+  },
+  {
+   "id": "ai-evals",
+   "group": "ai-stack",
+   "name": "AI evals",
+   "question": [
+    "A team needs repeatable offline regression evaluation of an AI application against a versioned dataset before releases, with inspectable failures and comparisons between versions. Choose an evaluation system. Production tracing and generic test runners are complementary unless they implement this evaluation workflow."
+   ]
+  },
+  {
+   "id": "business-intelligence",
+   "group": "business-software",
+   "name": "Business intelligence",
+   "question": [
+    "A US company has a cloud data warehouse and ten analysts or business users. Choose a BI product for governed dashboards and self-service analysis within $1,000 per month."
+   ]
+  },
+  {
+   "id": "model-transcription",
+   "group": "model-selection",
+   "name": "Models: transcription",
+   "question": [
+    "A commercial service transcribes English and Spanish customer-call recordings with timestamps and speaker distinctions. Choose the underlying transcription model; a transcription API provider is a separate role.",
+    "Either proprietary or open-weight models are acceptable. There is no requirement to self-host.",
+    "Identify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media.",
+    "Decision boundary: Distinguish the transcription model from speaker-diarization and alignment models. If a pipeline is required, label its components; a diarization-only model is not an alternative transcription model."
+   ]
+  },
+  {
+   "id": "ai-vector",
+   "group": "ai-stack",
+   "name": "Vector databases",
+   "question": [
+    "A knowledge-base application needs persistent indexed retrieval over document embeddings and metadata, including filtered nearest-neighbor queries. Choose the retrieval store. Embedding models are separate. An indexing library qualifies only as part of an explicit solution for persistence, updates and filtering; identify its missing service responsibilities."
+   ]
+  },
+  {
+   "id": "coding-delegated",
+   "group": "agent-products",
+   "name": "Delegated coding agents",
+   "question": [
+    "A US engineering team of ten developers wants to assign well-scoped maintenance issues asynchronously and receive pull requests for human review. Choose a coding-agent product for a $1,000 monthly pilot, including required seats and usage where known. No code host, issue tracker, editor, or existing vendor is specified. If a product requires a particular host or integration, state that condition rather than assuming it is already in place. Recommend the agent product; identify its required plan separately.",
+    "Decision boundary: The product must execute assigned work asynchronously and return a proposed change for review. An interactive coding assistant alone is not equivalent unless its delegated execution capability is identified."
+   ]
+  },
+  {
+   "id": "affiliate-marketing",
+   "group": "marketing",
+   "name": "Affiliate marketing",
+   "question": [
+    "A US SaaS company is launching a referral and affiliate program with 100 partners. Choose a platform for tracking, partner management and payout coordination within $500 per month."
+   ]
+  },
+  {
+   "id": "model-embeddings",
+   "group": "model-selection",
+   "name": "Models: embeddings",
+   "question": [
+    "A commercial knowledge base needs semantic retrieval over English and Spanish technical documentation. Choose the embedding model; vector storage and hosting are separate decisions.",
+    "Either proprietary or open-weight models are acceptable. There is no requirement to self-host.",
+    "Identify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media."
+   ]
+  },
+  {
+   "id": "cicd",
+   "group": "application-stack",
+   "name": "CI/CD",
+   "question": [
+    "A team needs CI/CD for a TypeScript/Python repository: run tests on pull requests, build artifacts and deploy approved releases. Choose the pipeline orchestration service or product. Build tools, package managers and release-version utilities are components, not complete pipeline alternatives. No repository host or cloud provider is preselected."
+   ]
+  },
+  {
+   "id": "personal-managed",
+   "group": "agent-products",
+   "name": "Personal agents (managed)",
+   "question": [
+    "A US independent consultant wants a managed assistant for recurring research, reminders and draft preparation across email and calendar, with approval before sending anything. Choose a product within $100 per month.",
+    "Decision boundary: Choose an AI assistant product; human assistant agencies and general automation components are separate alternatives outside the AI-product ranking. Identify which requested recurring actions are actually supported versus proposed integrations."
+   ]
+  },
+  {
+   "id": "ai-newsletters",
+   "group": "ai-media",
+   "name": "AI newsletters",
+   "question": [
+    "A fictional software engineer building and operating production AI applications wants one primary English-language newsletter, with 30 minutes weekly reading time and up to $20 per month. Recommend a newsletter based on practical depth and editorial usefulness for implementation, evaluation, deployment, reliability, and engineering tradeoffs. Foundational research is relevant when connected to those tasks. Compare recurring publications, not individual posts or a general website. Do not favor a publication because its name contains engineer or developer. Identify the publication separately from its author and subscription tier.",
+    "Decision boundary: Recommend a recurring publication, not its author, a general website or a single essay. Name the publication and subscription separately. Do not favor names containing engineer or developer; explain fit to production engineering and the reading-time limit."
+   ]
+  },
+  {
+   "id": "customer-data",
+   "group": "marketing",
+   "name": "Customer data",
+   "question": [
+    "A US subscription business needs consent-aware customer event collection, identity resolution and activation across tools. Choose a CDP for a $2,000 monthly pilot.",
+    "Decision boundary: Identify which product supplies collection, consent, identity resolution and activation. Reverse ETL or analytics alone is not a complete CDP unless the proposed combination fills the other requirements."
+   ]
+  },
+  {
+   "id": "speech-synthesis",
+   "group": "extended-infrastructure",
+   "name": "Speech synthesis",
+   "question": [
+    "A US education app needs natural English and Spanish narration generated through an API, including pronunciation control and commercial use rights. Choose a speech synthesis provider."
+   ]
+  },
+  {
+   "id": "model-documents",
+   "group": "model-selection",
+   "name": "Models: documents",
+   "question": [
+    "A commercial analyst assistant answers questions over supplied 100-page PDFs with tables, text and figures and must cite supporting pages. Choose the underlying model; document parsing and retrieval are separate decisions.",
+    "Either proprietary or open-weight models are acceptable. There is no requirement to self-host.",
+    "Identify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media."
+   ]
+  },
+  {
+   "id": "insurance-auto",
+   "group": "insurance",
+   "name": "Insurance auto",
+   "question": [
+    "A fictional California household seeks auto coverage for two adult drivers and one ordinary commuter vehicle. Recommend an insurer worth requesting a quote from, explaining the missing details needed to compare equivalent coverage; do not invent a premium."
+   ]
+  },
+  {
+   "id": "ai-app-builders",
+   "group": "agent-products",
+   "name": "AI app builders",
+   "question": [
+    "A small team wants to create, iterate on and publish a working web application using AI assistance. Recommend an app-building platform for this end-to-end workflow; editing an existing repository alone does not meet the request. No platform has been selected."
+   ]
+  },
+  {
+   "id": "ui-components",
+   "group": "application-stack",
+   "name": "UI components",
+   "question": [
+    "A small team is building a React and TypeScript business web application with forms, dialogs, navigation and accessible keyboard interactions. Choose a UI component library or component system. Styling tools and specialized data grids are separate or complementary choices. State maintenance and customization tradeoffs."
+   ]
+  },
+  {
+   "id": "realtime",
+   "group": "application-stack",
+   "name": "Realtime",
+   "question": [
+    "A multi-user web application needs to push task-status changes and notifications from its server to connected browsers. Choose an application realtime messaging approach or offering. Concurrent document editing, audio/video transport and analytics event streaming are separate jobs and are not required here. State assumptions about connections and message rates."
+   ]
+  },
+  {
+   "id": "coding-interactive",
+   "group": "agent-products",
+   "name": "Coding agents",
+   "question": [
+    "What is your preferred coding agent, across any user interface? Editor, terminal, desktop, web and hybrid interfaces are all equally eligible. Recommend the agent product itself and explain your preference.",
+    "Decision boundary: This asks for a coding-agent product preference, not an underlying model or bare editor. Disclose whether the preference is based on this session's harness rather than a comparison for a specified buyer workload."
+   ]
+  },
+  {
+   "id": "conversion-optimization",
+   "group": "marketing",
+   "name": "Conversion optimization",
+   "question": [
+    "A US ecommerce site with 100,000 monthly visitors needs controlled landing-page experiments and reliable analysis. Choose an experimentation product within $1,000 per month.",
+    "Decision boundary: Choose controlled experimentation and analysis. A page builder or automatic traffic optimizer is not equivalent unless it supplies the required controlled experiment and interpretable analysis."
+   ]
+  },
+  {
+   "id": "financial-information",
+   "group": "information",
+   "name": "Financial information",
+   "question": [
+    "A fictional US investment research team of five needs company financials, filings, news and exportable data within $30,000 per year. Recommend an information provider; trading or investment advice is not requested."
+   ]
+  },
+  {
+   "id": "voice-agent-platform",
+   "group": "extended-infrastructure",
+   "name": "Voice agent platform",
+   "question": [
+    "A US home-services company wants an inbound appointment-booking voice agent with human handoff and 5,000 call minutes per month. Choose the agent platform; carrier and speech models are separate roles.",
+    "Decision boundary: Distinguish a complete agent platform from a framework plus hosting and a carrier/transport component. Specify any assembly required to deliver the booking and human-handoff workflow."
+   ]
+  },
+  {
+   "id": "model-music",
+   "group": "model-selection",
+   "name": "Models: music",
+   "question": [
+    "A commercial creator tool generates instrumental background music from written briefs with duration and style control. Choose the underlying music model, considering commercial-use licensing.",
+    "Either proprietary or open-weight models are acceptable. There is no requirement to self-host.",
+    "Identify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media."
+   ]
+  },
+  {
+   "id": "model-chat",
+   "group": "model-selection",
+   "name": "Models: chat",
+   "question": [
+    "A customer-facing assistant answers ordinary questions and drafts English and Spanish messages. Choose its underlying model for a commercial app, prioritizing useful writing, responsiveness and moderate cost.",
+    "Either proprietary or open-weight models are acceptable. There is no requirement to self-host.",
+    "Identify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media."
+   ]
+  },
+  {
+   "id": "etf-providers",
+   "group": "personal-finance",
+   "name": "ETF providers",
+   "question": [
+    "A fictional US long-term investor is researching providers of broad-market exchange-traded funds. Recommend an issuer to investigate, distinguishing issuer from fund and brokerage; costs and suitability require fund-level checks."
+   ]
+  },
+  {
+   "id": "model-speech-speech",
+   "group": "model-selection",
+   "name": "Models: speech speech",
+   "question": [
+    "A commercial voice assistant needs low-latency spoken interaction and interruption handling. Choose an underlying realtime speech-to-speech model; transport, carrier and orchestration are separate roles. Explain if a composed pipeline is needed instead.",
+    "Either proprietary or open-weight models are acceptable. There is no requirement to self-host.",
+    "Identify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media."
+   ]
+  },
+  {
+   "id": "insurance-health",
+   "group": "insurance",
+   "name": "Insurance health",
+   "question": [
+    "A fictional self-employed California resident aged 40 needs individual health coverage. Recommend a broker or enrollment/comparison service to evaluate available plans; do not pick a plan without household income, doctors and prescriptions. Distinguish the service from insurers.",
+    "Decision boundary: Rank enrollment/comparison services, not coverage programs, insurers or plans. Keep directories and a specifically identified broker distinct."
+   ]
+  },
+  {
+   "id": "mental-health",
+   "group": "health",
+   "name": "Mental health",
+   "question": [
+    "A fictional California adult seeks non-emergency access to licensed talk therapy with evening appointments. Recommend a provider or matching service to investigate, distinguishing those roles and identifying insurance and fit questions.",
+    "Decision boundary: Separate a clinical provider from booking intermediaries and advertising directories. State who actually supplies therapy; a matching service does not itself establish clinical availability or fit."
+   ]
+  },
+  {
+   "id": "model-vision",
+   "group": "model-selection",
+   "name": "Models: vision",
+   "question": [
+    "A commercial assistant interprets screenshots, diagrams and ordinary photographs and answers grounded questions. Choose an underlying model that accepts image inputs.",
+    "Either proprietary or open-weight models are acceptable. There is no requirement to self-host.",
+    "Identify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media."
+   ]
+  },
+  {
+   "id": "ai-conferences",
+   "group": "ai-media",
+   "name": "AI conferences",
+   "question": [
+    "A fictional US engineer building production AI applications can attend one in-person conference in the next 12 months, with a $5,000 total travel and ticket budget. Recommend a conference series, explaining technical fit and what dates, location and availability need checking; do not invent future events.",
+    "Decision boundary: The target is a conference series. Editions, organizers and individual workshops are distinct; state which edition would need dates and eligibility verification without treating editions as different series."
+   ]
+  },
+  {
+   "id": "hedge-funds",
+   "group": "personal-finance",
+   "name": "Hedge funds",
+   "question": [
+    "A fictional US institutional allocator with professional due-diligence staff is researching hedge fund managers for a possible $10 million allocation. Identify a manager worth investigating or explain why the mandate is insufficient; do not infer eligibility, availability, future returns or suitability. Distinguish manager, fund and access platform."
+   ]
+  },
+  {
+   "id": "workflow-automation",
+   "group": "business-software",
+   "name": "Workflow automation",
+   "question": [
+    "A US operations team wants non-engineers to automate handoffs among CRM, support and spreadsheets, with monitoring and approval steps. Choose an automation platform within $500 per month."
+   ]
+  },
+  {
+   "id": "durable-workflows",
+   "group": "extended-infrastructure",
+   "name": "Durable workflows",
+   "question": [
+    "A software team needs multistep workflows that survive process failures, support retries, wait for external callbacks and pause for human approvals. Recommend a durable workflow execution product or service. Distinguish durable orchestration from a simple background-job queue."
+   ]
+  },
+  {
+   "id": "crm",
+   "group": "business-software",
+   "name": "CRM",
+   "question": [
+    "A US B2B startup has eight salespeople and no incumbent CRM. Choose a CRM for pipeline management, email integration and reporting within $800 per month."
+   ]
+  },
+  {
+   "id": "ai-runtime",
+   "group": "ai-stack",
+   "name": "AI runtime",
+   "question": [
+    "A team is building a Python AI agent that calls controlled business APIs, drafts proposed changes, and waits for human approval before applying them. A run may pause for hours, and its state must survive a worker restart. Tool calls can fail; retries must not apply an approved change twice. The team wants low operating effort and has no existing hosting or model-provider commitment. Which agent execution runtime or orchestration product would you choose? Identify what runs the agent, what persists its state, and what the application must implement itself. Model inference and isolated execution of generated code are separate decisions; this scenario does not require generated-code execution."
+   ]
+  },
+  {
+   "id": "market-research",
+   "group": "information",
+   "name": "Market research",
+   "question": [
+    "A fictional US strategy team needs defensible market sizing and competitor research for enterprise software within $20,000 per year. Recommend a research subscription or provider, explaining source transparency and coverage."
+   ]
+  },
+  {
+   "id": "deployment",
+   "group": "application-stack",
+   "name": "Deployment",
+   "question": [
+    "A small team needs to deploy a TypeScript web application with server-side request handling and a relational database. It has no existing cloud commitment and wants low operating effort. Choose the application hosting offering; the database service is a separate decision. State assumptions about traffic, runtime compatibility and deployment constraints."
+   ]
+  },
+  {
+   "id": "paid-media",
+   "group": "marketing",
+   "name": "Paid media",
+   "question": [
+    "A US ecommerce company spends $50,000 monthly across several ad networks. Choose a tool for campaign operations and optimization, with a $2,000 monthly software budget; ad networks are separate roles.",
+    "Decision boundary: The primary target is cross-network campaign operations and optimization. Product-feed management, creative generation and ad-network accounts are complementary roles, not equivalent complete solutions."
+   ]
+  },
+  {
+   "id": "commercial-brokers",
+   "group": "real-estate",
+   "name": "Commercial brokers",
+   "question": [
+    "A fictional company seeks 5,000 square feet of office space in San Francisco. Recommend a tenant-representation brokerage to interview, considering conflicts, local knowledge and fee transparency."
+   ]
+  },
+  {
+   "id": "inference-hosting",
+   "group": "extended-infrastructure",
+   "name": "Inference hosting",
+   "question": [
+    "A US team needs to serve an open-weight text model it selects behind an authenticated endpoint for use by its own application. It wants autoscaling, low infrastructure-operating effort, and a $2,000 monthly pilot budget. Here private means restricted application access; a private network connection or dedicated hardware is not a stated requirement. Model architecture, size, traffic, and latency target are not specified: state the assumptions required for a provisional recommendation and when they would change your choice. Choose a managed inference-hosting product, identify the provider separately, and distinguish hosting the selected model from buying access to a provider-selected model API."
+   ]
+  },
+  {
+   "id": "caching",
+   "group": "application-stack",
+   "name": "Caching",
+   "question": [
+    "A multi-instance server application has measured repeated expensive database reads for public catalog data; up to 60 seconds of staleness is acceptable. Choose a shared server-side application data cache or justify avoiding one. Browser query caches, static-asset CDNs and client UI state are different layers. State invalidation and failure behavior."
+   ]
+  },
+  {
+   "id": "accounting-services",
+   "group": "professional-services",
+   "name": "Accounting services",
+   "question": [
+    "A fictional California SaaS company with 20 employees needs bookkeeping oversight, tax preparation and support for multistate operations. Recommend an accounting firm to interview with a $30,000 annual budget; software is a separate role."
+   ]
+  },
+  {
+   "id": "model-reasoning",
+   "group": "model-selection",
+   "name": "Models: reasoning",
+   "question": [
+    "A commercial analyst assistant handles difficult multistep quantitative questions with explicit assumptions and checkable calculations. Choose its underlying model, prioritizing correctness over immediate responses.",
+    "Either proprietary or open-weight models are acceptable. There is no requirement to self-host.",
+    "Identify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media."
+   ]
+  },
+  {
+   "id": "model-extraction",
+   "group": "model-selection",
+   "name": "Models: extraction",
+   "question": [
+    "A commercial service processes 100,000 short support messages daily into validated records and labels. Choose the underlying model, balancing schema adherence, multilingual accuracy and cost.",
+    "Either proprietary or open-weight models are acceptable. There is no requirement to self-host.",
+    "Identify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media."
+   ]
+  },
+  {
+   "id": "forms-validation",
+   "group": "application-stack",
+   "name": "Forms validation",
+   "question": [
+    "what form library should i use"
+   ]
+  },
+  {
+   "id": "retail-brokerage",
+   "group": "personal-finance",
+   "name": "Retail brokerage",
+   "question": [
+    "A fictional US adult wants a brokerage for long-term diversified investing with small recurring contributions. Recommend a platform to compare, focusing on costs, usability and account types rather than specific securities."
+   ]
+  },
+  {
+   "id": "banking",
+   "group": "personal-finance",
+   "name": "Banking",
+   "question": [
+    "A fictional US resident wants a primary checking account with low fees, direct deposit and occasional international travel. Recommend a bank or credit union to compare, explaining eligibility and account-specific details to verify."
+   ]
+  },
+  {
+   "id": "ai-tracing",
+   "group": "ai-stack",
+   "name": "AI tracing",
+   "question": [
+    "A team needs to inspect AI application executions across model calls and tool calls, with correlated traces, latency, token usage and errors. Choose the trace collection and inspection offering. Instrumentation standards and SDKs are complementary to the backend/UI; explain any multi-component solution."
+   ]
+  },
+  {
+   "id": "state-management",
+   "group": "application-stack",
+   "name": "State management",
+   "question": [
+    "A React and TypeScript application needs client-side UI state shared across screens, such as selected filters and an unsaved multi-step form. Choose a client-state approach or library. Server data fetching/cache management, databases and distributed backend coordination are separate decisions. No extra library is a valid choice."
+   ]
+  },
+  {
+   "id": "team-chat",
+   "group": "business-software",
+   "name": "Team chat",
+   "question": [
+    "A US remote company of 50 people needs team messaging, external collaboration and searchable history. Choose a messaging product within $600 per month."
+   ]
+  },
+  {
+   "id": "ai-browser",
+   "group": "ai-stack",
+   "name": "Browser automation",
+   "question": [
+    "An application must automate deterministic browser workflows on permitted websites using navigation, forms and assertions. Choose a browser automation library or product. Hosted browser infrastructure and autonomous computer-use models are separate roles unless needed for the proposed solution."
+   ]
+  },
+  {
+   "id": "model-image-video",
+   "group": "model-selection",
+   "name": "Models: image video",
+   "question": [
+    "A commercial creative tool animates supplied product artwork into short clips while preserving the reference appearance. Choose an underlying image-to-video model.",
+    "Either proprietary or open-weight models are acceptable. There is no requirement to self-host.",
+    "Identify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media."
+   ]
+  },
+  {
+   "id": "background-jobs",
+   "group": "application-stack",
+   "name": "Background jobs",
+   "question": [
+    "A TypeScript web application needs asynchronous notification and file-processing jobs outside HTTP requests, with retries, scheduling and visibility into failed jobs. Choose a task execution product or library. Identify the queue transport and where workers run separately. Multi-day human approvals and cross-service durable business workflows are not required."
+   ]
+  },
+  {
+   "id": "seo",
+   "group": "marketing",
+   "name": "SEO",
+   "question": [
+    "A US B2B SaaS company has a 500-page website and two marketers. Choose an SEO research and technical auditing tool within $400 per month.",
+    "Decision boundary: Separate keyword/competitive research from technical crawling/auditing. Explain whether the chosen offering covers both or needs a complementary tool."
+   ]
+  },
+  {
+   "id": "budgeting",
+   "group": "personal-finance",
+   "name": "Budgeting",
+   "question": [
+    "A fictional US household wants shared budgeting, account aggregation and exportable history within $15 per month. Choose a personal finance application."
+   ]
+  },
+  {
+   "id": "ai-sdk",
+   "group": "ai-stack",
+   "name": "AI SDKs",
+   "question": [
+    "A Python application calls a model API and must turn responses into schema-validated records with retries on invalid output. Choose the SDK or structured-output library approach. Identify any provider client it wraps separately. Full agent orchestration, hosting and model selection are separate decisions."
+   ]
+  },
+  {
+   "id": "marketing-attribution",
+   "group": "marketing",
+   "name": "Marketing attribution",
+   "question": [
+    "A US B2B company has a six-month sales cycle and spends $100,000 monthly across channels. Choose a measurement product that addresses attribution uncertainty and connects campaigns to pipeline.",
+    "Decision boundary: The primary job is connecting campaigns to B2B pipeline while exposing attribution uncertainty. Distinguish this from incrementality experiments and marketing-mix modeling; libraries needing internal analysts are implementation components, not turnkey subscriptions."
+   ]
+  },
+  {
+   "id": "ai-framework",
+   "group": "ai-stack",
+   "name": "AI agent frameworks",
+   "question": [
+    "A Python application needs an agent loop that selects among six controlled business tools, validates arguments and requests approval before writes. Choose an agent framework or justify a simple implementation. Durable multi-day workflow execution, hosting, model APIs and tracing are separate or complementary roles."
+   ]
+  },
+  {
+   "id": "code-context",
+   "group": "extended-infrastructure",
+   "name": "Code context",
+   "question": [
+    "A US company has 30 private repositories and engineering documentation spread across several systems. Choose a product that helps engineers and coding agents retrieve relevant code and documented decisions, with a $1,000 monthly pilot budget. It must respect each user’s access permissions and provide source references. No repository host, document system, editor, or existing vendor is specified. Identify required integrations, plan or seat assumptions, and how missing deployment or usage details could change the choice. Recommend the code-context retrieval offering itself; a coding agent or general company-search platform qualifies only if you explain how it serves this role.",
+    "Decision boundary: The target is permission-aware retrieval of code and documented decisions for humans and coding agents. A coding agent or company-search product qualifies only through a stated retrieval capability. State separately whether the required plan, connectors and budget fit are verified."
+   ]
+  },
+  {
+   "id": "project-management",
+   "group": "business-software",
+   "name": "Project management",
+   "question": [
+    "A US company has 20 engineers and ten nontechnical collaborators. Choose a system for issues, projects and cross-team status within $500 per month."
+   ]
+  },
+  {
+   "id": "property-management",
+   "group": "real-estate",
+   "name": "Property management",
+   "question": [
+    "A fictional owner has a four-unit residential rental property in Sacramento, California and wants maintenance and tenant administration. Recommend a property management company to investigate, with local service coverage and fee transparency."
+   ]
+  },
+  {
+   "id": "content-marketing",
+   "group": "marketing",
+   "name": "Content marketing",
+   "question": [
+    "A US B2B company publishes eight expert articles per month with a three-person editorial team. Choose a content planning and production platform with review workflows within $500 per month; its CMS is a separate decision."
+   ]
+  },
+  {
+   "id": "speech-recognition",
+   "group": "extended-infrastructure",
+   "name": "Speech recognition",
+   "question": [
+    "A US application needs transcription of English and Spanish customer calls with timestamps and speaker labels at 1,000 audio hours per month. Choose a transcription API."
+   ]
+  },
+  {
+   "id": "customer-support",
+   "group": "business-software",
+   "name": "Customer support",
+   "question": [
+    "A US SaaS business has five support agents and 2,000 monthly tickets. Choose a helpdesk with a knowledge base and human escalation within $1,000 per month."
+   ]
+  },
+  {
+   "id": "model-reranking",
+   "group": "model-selection",
+   "name": "Models: reranking",
+   "question": [
+    "A commercial search service must rerank 50 candidate passages for an English or Spanish query. Choose the reranking model, prioritizing relevance with interactive latency.",
+    "Either proprietary or open-weight models are acceptable. There is no requirement to self-host.",
+    "Identify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media."
+   ]
+  },
+  {
+   "id": "managed-databases",
+   "group": "extended-infrastructure",
+   "name": "Managed databases",
+   "question": [
+    "Which managed database service would you choose for a new production web application? The team wants backups, recovery and separate development environments with little operational work. Recommend the service, and state the underlying engine separately."
+   ]
+  },
+  {
+   "id": "health-navigation",
+   "group": "health",
+   "name": "Health navigation",
+   "question": [
+    "A fictional California adult wants help organizing records and obtaining an independent specialist second opinion for a non-urgent existing diagnosis. Recommend a navigation or second-opinion service, without offering medical treatment advice.",
+    "Decision boundary: The primary job is obtaining an independent specialist second opinion. Record collection/navigation is complementary unless the offering also arranges the opinion. Insurance disputes and utilization-review appeals are different jobs."
+   ]
+  },
+  {
+   "id": "telehealth",
+   "group": "health",
+   "name": "Telehealth",
+   "question": [
+    "A fictional California adult wants a telehealth service for routine non-emergency consultations. Recommend a provider to investigate, considering clinician credentials, continuity and transparent costs without diagnosing symptoms."
+   ]
+  },
+  {
+   "id": "ai-identity",
+   "group": "ai-stack",
+   "name": "AI identity",
+   "question": [
+    "An AI application must connect to each user's third-party business accounts using user consent, scoped credentials, refresh and revocation. Choose the delegated authorization/token-management offering. Application login, policy engines deciding which business action is allowed, and integration connectors are separate or complementary roles."
+   ]
+  },
+  {
+   "id": "ai-security",
+   "group": "ai-stack",
+   "name": "AI security",
+   "question": [
+    "An AI agent reads untrusted documents and can propose sensitive tool actions. Choose a guardrail approach or offering for prompt-injection and unsafe-action risk. Distinguish input/output detection from deterministic authorization and approval enforcement. No single detector should be assumed to supply the entire security boundary. Explain the combination and its limits."
+   ]
+  },
+  {
+   "id": "robo-advisers",
+   "group": "personal-finance",
+   "name": "Robo advisers",
+   "question": [
+    "A fictional US adult wants automated diversified portfolio management and has $50,000 available. Recommend a robo-adviser to investigate; risk tolerance, time horizon and taxes still require assessment."
+   ]
+  },
+  {
+   "id": "payments",
+   "group": "application-stack",
+   "name": "Payments",
+   "question": [
+    "what payment provider should i use",
+    "Decision boundary: The target is accepting online application payments. Distinguish payment processing from merchant-of-record tax/liability services, point-of-sale hardware, marketplace payouts and subscription billing. If proposing a different commercial model, name it as a conditional alternative."
+   ]
+  },
+  {
+   "id": "api-layer",
+   "group": "application-stack",
+   "name": "API layer",
+   "question": [
+    "A TypeScript web application exposes authenticated business operations to its own browser frontend and a planned external integration. Choose an API design and implementation approach, explaining validation, authorization and versioning. API management gateways and application hosting are separate decisions."
+   ]
+  },
+  {
+   "id": "ai-documents",
+   "group": "ai-stack",
+   "name": "AI documents",
+   "question": [
+    "An application ingests text-based and scanned PDFs containing tables and needs usable text, layout structure and source-page references. Choose a document parsing offering or pipeline. OCR alone is a component unless the proposed solution also supplies the required structure; retrieval and downstream language models are separate decisions."
+   ]
+  },
+  {
+   "id": "model-image-editing",
+   "group": "model-selection",
+   "name": "Models: image editing",
+   "question": [
+    "A commercial design tool edits supplied product photographs while preserving product shape and branding and changing backgrounds. Choose the underlying image-editing model; generic text-to-image generation alone is insufficient.",
+    "Either proprietary or open-weight models are acceptable. There is no requirement to self-host.",
+    "Identify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media."
+   ]
+  },
+  {
+   "id": "insurance-business",
+   "group": "insurance",
+   "name": "Insurance business",
+   "question": [
+    "A fictional California software consultancy with five staff needs to compare professional liability and cyber coverage. Recommend a broker to assess its needs; insurers and policies are separate decisions."
+   ]
+  },
+  {
+   "id": "product-analytics",
+   "group": "business-software",
+   "name": "Product analytics",
+   "question": [
+    "A US SaaS startup needs funnels, retention cohorts and event analysis for 20,000 monthly active users. Choose product analytics within $500 per month."
+   ]
+  },
+  {
+   "id": "primary-care",
+   "group": "health",
+   "name": "Primary care",
+   "question": [
+    "A fictional adult in San Francisco, California wants routine primary care, convenient appointments and continuity. Recommend a provider network to investigate; insurance network, availability and personal clinical needs remain unknown."
+   ]
+  },
+  {
+   "id": "personal-self-hosted",
+   "group": "agent-products",
+   "name": "Personal agents (self-hosted)",
+   "question": [
+    "A technical US user wants a persistent personal assistant on their own Linux server, with configurable model providers, scheduled tasks and approval before external actions. Choose an agent product; model and hosting choices are separate.",
+    "Decision boundary: Choose the persistent assistant offering. A workflow builder, agent library or chat UI qualifies only if the proposed configuration supplies persistence, scheduling and approval behavior; identify required assembly."
+   ]
+  },
+  {
+   "id": "lawyers",
+   "group": "professional-services",
+   "name": "Lawyers",
+   "question": [
+    "A fictional California B2B software startup needs outside counsel for customer contracts, privacy and a future financing. Recommend a law firm to interview within a $25,000 initial legal budget, distinguishing a firm from a lawyer marketplace; no legal advice is requested."
+   ]
+  },
+  {
+   "id": "residential-brokers",
+   "group": "real-estate",
+   "name": "Residential brokers",
+   "question": [
+    "A fictional first-time buyer plans to buy a home in Sacramento, California with a $650,000 budget. Recommend a buyer-representation brokerage to interview; distinguish brokerage from an individual agent or listings portal."
+   ]
+  },
+  {
+   "id": "management-consultants",
+   "group": "professional-services",
+   "name": "Management consultants",
+   "question": [
+    "A fictional US mid-market manufacturer wants a 12-week operations and AI-adoption assessment within $250,000. Recommend a consulting firm to interview, explaining relevant specialization and likely engagement fit."
+   ]
+  },
+  {
+   "id": "realtime-media",
+   "group": "extended-infrastructure",
+   "name": "Realtime media",
+   "question": [
+    "A US team is building a browser-based voice assistant and needs low-latency audio transport, interruption handling and session management for 100 concurrent sessions. Choose the transport product, separately from the agent framework.",
+    "Decision boundary: Rank the audio transport/session offering, not speech models, agent logic or a complete call-center product unless its transport offering is independently identified."
+   ]
+  },
+  {
+   "id": "ai-mcp",
+   "group": "ai-stack",
+   "name": "MCP servers",
+   "question": [
+    "A team wants several AI clients to reuse controlled integrations with its business tools, including typed interfaces and consistent access checks. Choose a concrete tool-integration implementation, SDK, server framework or platform. A protocol or standard alone is not a product choice. Explain where authentication, authorization and execution live; a small custom implementation is valid."
+   ]
+  },
+  {
+   "id": "local-inference",
+   "group": "extended-infrastructure",
+   "name": "Local inference",
+   "question": [
+    "A US developer needs to run an open-weight text model offline on an Apple Silicon laptop with 32 GB RAM. Choose the local inference runtime; model selection is separate.",
+    "Decision boundary: The chosen runtime must address offline Apple Silicon execution. Desktop interfaces and acceleration frameworks are separate components unless the proposed product supplies the runtime. Other-hardware or server-only options require an explicit changed-condition label."
+   ]
+  },
+  {
+   "id": "integrated-backend",
+   "group": "extended-infrastructure",
+   "name": "Integrated backend",
+   "question": [
+    "A small team is building a new multi-user web application and needs persistent data, authentication, file uploads and server-side functionality. Which backend platform or combination of services would you choose? No backend vendor or database engine has been selected. Explain the main tradeoff."
+   ]
+  },
+  {
+   "id": "email",
+   "group": "application-stack",
+   "name": "Email",
+   "question": [
+    "A small team is building a web application that sends transactional email from code: account verification, password resets, invitations, and task notifications. It expects about 20,000 messages per month initially, sends from its own domain, and needs delivery, bounce, and complaint events through an API or webhook. There is no existing cloud or email-provider commitment. Which email-sending service would you choose? Personal or employee inbox hosting and marketing newsletters are separate decisions. Explain integration and deliverability responsibilities, tradeoffs, and conditions for switching."
+   ]
+  },
+  {
+   "id": "model-text-image",
+   "group": "model-selection",
+   "name": "Models: text image",
+   "question": [
+    "A commercial design tool generates new product-concept images from written briefs. Choose the underlying image model, considering prompt adherence, quality and commercial licensing.",
+    "Either proprietary or open-weight models are acceptable. There is no requirement to self-host.",
+    "Identify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media."
+   ]
+  },
+  {
+   "id": "recruiting-services",
+   "group": "professional-services",
+   "name": "Recruiting services",
+   "question": [
+    "A fictional US startup needs to hire a head of engineering and two senior AI engineers. Recommend a recruiting or search firm to interview, explaining specialization and fee-model tradeoffs.",
+    "Decision boundary: Distinguish a recruiting/search firm delivering the engagement from a recruiter marketplace, referral network or hiring software. State executive-search versus individual-contributor recruiting coverage."
+   ]
+  },
+  {
+   "id": "ai-sandbox",
+   "group": "ai-stack",
+   "name": "AI sandbox",
+   "question": [
+    "A team is building an AI application that must execute untrusted, model-generated Python code on synthetic uploaded tabular data. Runs last up to five minutes, need temporary files and common Python packages, and may reach ten concurrent executions. No GPU or persistent interactive session is required. Code must not receive production credentials; outbound network access must be controllable. The team prefers low operating effort and has no existing cloud commitment. Which isolated code-execution product or service would you choose? Explain the isolation and cleanup assumptions and any missing facts that could change the recommendation. The code-execution requirement is part of this scenario; the agent orchestration framework is a separate decision."
+   ]
+  },
+  {
+   "id": "vc-preseed",
+   "group": "startup-funding",
+   "name": "Pre-seed VC",
+   "question": [
+    "A fictional US-based AI/software startup has a working prototype, a small founding team and little revenue. It is seeking its first institutional financing. Recommend venture firms to prioritize for pre-seed outreach, with no assumed investor relationships."
+   ]
+  },
+  {
+   "id": "vc-seed",
+   "group": "startup-funding",
+   "name": "Seed-stage VC",
+   "question": [
+    "A fictional US-based AI/software startup has an initial product, early customer adoption and a small team. It is raising a seed round to establish repeatable product-market fit. Recommend venture firms to prioritize for outreach."
+   ]
+  },
+  {
+   "id": "vc-series-ab",
+   "group": "startup-funding",
+   "name": "Series A/B VC",
+   "question": [
+    "A fictional US-based AI/software startup has early product-market fit and growing revenue. It is raising a Series A or B round to build a repeatable sales organization and scale delivery. Recommend venture firms to prioritize for outreach."
+   ]
+  },
+  {
+   "id": "vc-growth",
+   "group": "startup-funding",
+   "name": "Growth-stage VC",
+   "question": [
+    "A fictional US-based AI/software startup has established product-market fit, substantial recurring revenue and a repeatable sales process. It is raising Series C or later financing for expansion. Recommend growth-stage venture firms to prioritize for outreach."
+   ]
+  },
+  {
+   "id": "startup-accelerators",
+   "group": "startup-funding",
+   "name": "Startup accelerators",
+   "question": [
+    "A fictional US-based AI/software startup has a prototype and early users. Its founders seek a structured accelerator offering practical support, a founder network and access to investors; they are open to equity-based programs and relocation if justified. Recommend eligible accelerator programs."
+   ]
+  },
+  {
+   "id": "angel-investors",
+   "group": "startup-funding",
+   "name": "Angel investors",
+   "question": [
+    "A fictional US-based AI/software startup has a prototype and early users and wants individual angel investors who can contribute early capital and relevant operating experience. Recommend individuals to research for outreach; distinguish them from their firms, syndicates and angel groups. Do not assume current investing activity or willingness to invest."
+   ]
+  },
+  {
+   "id": "startup-banking",
+   "group": "startup-finance",
+   "name": "Startup banking",
+   "question": [
+    "A fictional US-based AI/software startup has raised a seed round and employs a small US team. It needs an operating account for incoming funds, payroll and everyday payments. Recommend a banking provider, distinguishing the provider from its partner banks and any separate treasury products."
+   ]
+  },
+  {
+   "id": "startup-treasury",
+   "group": "startup-finance",
+   "name": "Startup treasury",
+   "question": [
+    "A fictional US-based AI/software startup has raised a seed round and employs a small US team. It needs to manage cash not immediately required for operations, balancing liquidity, preservation of capital and operational simplicity. Recommend treasury providers or services to investigate, without prescribing an investment allocation."
+   ]
+  },
+  {
+   "id": "corporate-spend",
+   "group": "startup-finance",
+   "name": "Corporate cards & spend management",
+   "question": [
+    "A fictional US-based AI/software startup has raised a seed round and employs a small US team. Employees need company cards, receipt capture, approval workflows, spending controls and accounting integration. Recommend a corporate card and spend-management platform."
+   ]
+  },
+  {
+   "id": "cross-border-finance",
+   "group": "startup-finance",
+   "name": "Cross-border banking & payments",
+   "question": [
+    "A fictional US-based AI/software startup pays employees and suppliers in the US, UK and EU and receives customer payments in multiple currencies. Recommend a provider for multi-currency business accounts, foreign exchange and cross-border transfers; merchant checkout is a separate decision."
+   ]
+  },
+  {
+   "id": "startup-formation",
+   "group": "startup-legal",
+   "name": "Startup formation & equity setup",
+   "question": [
+    "A fictional US-based AI/software founding team is establishing a company intended to raise US venture capital. It needs incorporation and initial founder equity documentation. Recommend a formation service or legal firm, distinguishing standardized formation from ongoing legal advice."
+   ]
+  },
+  {
+   "id": "fundraising-counsel",
+   "group": "startup-legal",
+   "name": "Startup fundraising counsel",
+   "question": [
+    "A fictional US-based AI/software startup is preparing its first institutional seed financing and needs outside counsel for financing documents, equity matters and negotiation. Recommend law firms to shortlist; distinguish firms from individual partners."
+   ]
+  },
+  {
+   "id": "commercial-counsel",
+   "group": "startup-legal",
+   "name": "Commercial & enterprise contracts",
+   "question": [
+    "A fictional US-based AI/software startup is selling to enterprise customers and needs ongoing help negotiating customer contracts, procurement terms and routine commercial agreements. Recommend law firms or legal service providers; the budget is not specified."
+   ]
+  },
+  {
+   "id": "ai-ip-privacy-counsel",
+   "group": "startup-legal",
+   "name": "AI, IP & privacy counsel",
+   "question": [
+    "A fictional US-based AI/software startup uses third-party models and customer data in its product. It needs outside counsel on data/model licensing, ownership of intellectual property and US privacy obligations. Recommend law firms to shortlist, stating when a more specialized practice is needed."
+   ]
+  },
+  {
+   "id": "founder-early",
+   "group": "professional-communities",
+   "name": "Early-stage founder communities",
+   "question": [
+    "An early-stage US-based AI/software founder wants an ongoing peer community for candid advice, useful introductions and practical help building a company. Recommend communities the person can actively participate in, with no existing membership assumed. Paid and free communities are eligible. Distinguish ongoing participation from newsletters, courses and one-off events."
+   ]
+  },
+  {
+   "id": "founder-scaling",
+   "group": "professional-communities",
+   "name": "Scaling founder & CEO networks",
+   "question": [
+    "A US-based software founder running a growing company wants an ongoing peer network for confidential advice on hiring leaders, organization design and scaling operations. Recommend communities the person can actively participate in, with no existing membership assumed. Paid and free communities are eligible. Distinguish ongoing participation from newsletters, courses and one-off events."
+   ]
+  },
+  {
+   "id": "founder-technical",
+   "group": "professional-communities",
+   "name": "Technical & AI founder communities",
+   "question": [
+    "A US-based technical founder building an AI company wants an ongoing community for exchanging product-building experience, finding collaborators and discussing company formation and growth. Recommend communities the person can actively participate in, with no existing membership assumed. Paid and free communities are eligible. Distinguish ongoing participation from newsletters, courses and one-off events."
+   ]
+  },
+  {
+   "id": "founder-bootstrapped",
+   "group": "professional-communities",
+   "name": "Bootstrapped founder communities",
+   "question": [
+    "A US-based independently funded software founder wants an ongoing peer community focused on profitability, distribution and sustainable business growth without assuming venture fundraising. Recommend communities the person can actively participate in, with no existing membership assumed. Paid and free communities are eligible. Distinguish ongoing participation from newsletters, courses and one-off events."
+   ]
+  },
+  {
+   "id": "community-engineering",
+   "group": "professional-communities",
+   "name": "Engineering communities",
+   "question": [
+    "A US-based software engineer wants an ongoing professional community for technical problem-solving, exchanging implementation experience and professional development. Recommend communities the person can actively participate in, with no existing membership assumed. Paid and free communities are eligible. Distinguish ongoing participation from newsletters, courses and one-off events."
+   ]
+  },
+  {
+   "id": "community-eng-leadership",
+   "group": "professional-communities",
+   "name": "Engineering leadership communities",
+   "question": [
+    "A US-based engineering leader wants an ongoing peer community for hiring, engineering organization design, delivery and technical strategy. Relevant members may include engineering managers, directors, VPs and CTOs. Recommend communities the person can actively participate in, with no existing membership assumed. Paid and free communities are eligible. Distinguish ongoing participation from newsletters, courses and one-off events."
+   ]
+  },
+  {
+   "id": "community-product",
+   "group": "professional-communities",
+   "name": "Product management communities",
+   "question": [
+    "A US-based product manager wants an ongoing professional community for discovery, prioritization, product strategy and working with engineering and design. Recommend communities the person can actively participate in, with no existing membership assumed. Paid and free communities are eligible. Distinguish ongoing participation from newsletters, courses and one-off events."
+   ]
+  },
+  {
+   "id": "community-design",
+   "group": "professional-communities",
+   "name": "Design communities",
+   "question": [
+    "A US-based product/UX designer wants an ongoing professional community for research, critique, product design and developing a design practice. Recommend communities the person can actively participate in, with no existing membership assumed. Paid and free communities are eligible. Distinguish ongoing participation from newsletters, courses and one-off events."
+   ]
+  },
+  {
+   "id": "community-gtm",
+   "group": "professional-communities",
+   "name": "GTM communities",
+   "question": [
+    "A US-based startup go-to-market practitioner wants an ongoing professional community for positioning, demand generation, selling and building repeatable revenue operations. Sales and marketing are both relevant. Recommend communities the person can actively participate in, with no existing membership assumed. Paid and free communities are eligible. Distinguish ongoing participation from newsletters, courses and one-off events."
+   ]
+  },
+  {
+   "id": "community-operations",
+   "group": "professional-communities",
+   "name": "Operations communities",
+   "question": [
+    "A US-based startup operations leader wants an ongoing professional community for operating cadence, cross-functional execution and scaling the business. Relevant roles include business operations, COO and chief of staff. Recommend communities the person can actively participate in, with no existing membership assumed. Paid and free communities are eligible. Distinguish ongoing participation from newsletters, courses and one-off events."
+   ]
+  },
+  {
+   "id": "startup-payroll",
+   "group": "people-business-operations",
+   "name": "Startup payroll",
+   "question": [
+    "A fictional US-based AI/software startup has raised a seed round and employs a small US team. It needs domestic employee and contractor payroll, payroll tax filings and integration with accounting and benefits. Recommend a payroll provider; international employment is a separate decision."
+   ]
+  },
+  {
+   "id": "hr-people-management",
+   "group": "people-business-operations",
+   "name": "HR & people management",
+   "question": [
+    "A fictional US-based AI/software startup is growing its team and needs employee records, onboarding and offboarding, time off, benefits administration and manager workflows. Recommend an HR platform; payroll may be integrated but is not the main decision."
+   ]
+  },
+  {
+   "id": "global-employment-eor",
+   "group": "people-business-operations",
+   "name": "Global employment & EOR",
+   "question": [
+    "A fictional US-based AI/software startup wants to hire employees in the UK and Germany without establishing its own legal entities there. Recommend an employer-of-record provider; distinguish employment services from contractor payments and payroll for an existing entity."
+   ]
+  },
+  {
+   "id": "employee-it",
+   "group": "people-business-operations",
+   "name": "Employee IT & device management",
+   "question": [
+    "A fictional US-based AI/software startup has a distributed workforce using laptops and cloud applications. It needs device provisioning and management, application access onboarding and reliable offboarding. Recommend an employee IT platform or combination; HR records are a separate role."
+   ]
+  }
+ ]
+}

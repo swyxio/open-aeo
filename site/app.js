@@ -484,7 +484,7 @@
         <li>Save the raw answer.</li>
         <li>A small open-weight model (<code>${esc(d ? d.extract_model : '')}</code>) lists each product the answer names, its role, and an exact supporting quote. It runs with reasoning off; answers where that pass does not find exactly one first choice get a second pass with reasoning on.</li>
         <li>Every quote is checked against the answer text. Products whose quote is not found are dropped; answers with nothing left are not scored.</li>
-        <li>Points per role: first choice ${pts.first}, alternative ${pts.alternative}, mention ${pts.mention}, warned against for this buyer ${pts.avoid_here}, warned against in general ${pts.avoid}. Each product's total in one answer is capped at ±60 and divided by 60.</li>
+        <li>Points per role: first choice ${pts.first}, alternative ${pts.alternative}, mention ${pts.mention}, warned against for this buyer ${pts.avoid_here}, warned against in general ${pts.avoid}. Alternatives and mentions also earn a bonus for being named early: 12.5 points in first place, falling to 0 by sixth. The total is divided by 60. This is version 5 of Latent Space's scoring.</li>
         <li>A model's score for a product is the mean over its scored answers in that category. The overall score is the mean over models, so each model counts equally. Products a model never named count as zero for it.</li>
         <li>Spelling variants are merged by normalization plus <a href="${REPO}/blob/main/aliases.toml">aliases.toml</a>.</li>
       </ol>
