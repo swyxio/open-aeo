@@ -12,6 +12,7 @@ format, so new waves continue that series. Our own scenarios stay in categories/
   python3 catalog.py run               ask the questions, each model through its own CLI
   python3 catalog.py status            how many questions each model has answered in this wave
   python3 catalog.py extract           pull products + roles + quotes out of each answer
+  python3 catalog.py score             score the newest wave so far, finished or not, into data/catalog/<wave>/
   python3 catalog.py build             score, then write site/data/catalog/ and the report API files
 
   python3 catalog.py tick              what cron calls: start or continue a wave, then extract and build
@@ -669,6 +670,65 @@ def collect_wave(plan: dict, q: dict, names: Names) -> dict[str, dict]:
     return out
 
 
+def cmd_score(_args) -> int:
+    """Write the newest wave's scores beside its answers: SCORES.md to read, scores/<category>.json to check.
+
+    It doesn't wait for the wave to finish. The output depends only on the saved answers and picks, so running
+    it again on the same files changes nothing."""
+    waves, q, names = our_waves(), questions(), Names()
+    if not waves:
+        print("no wave has started")
+        return 1
+    plan, ways = waves[-1], len(q["frames"])
+    folder, each = DATA / plan["id"], len(q["categories"]) * ways
+    ours = collect_wave(plan, q, names)
+    for old in (folder / "scores").glob("*.json"):
+        old.unlink()
+    got, lines = collections.Counter(), []
+    for c in sorted(q["categories"], key=lambda c: c["name"].lower()):
+        if c["id"] not in ours:
+            continue
+        w, september = ours[c["id"]]["wave"], WAVES / SEPTEMBER / f"{c['id']}.json"
+        before = {r["id"]: r["score"] for r in rank(load(september))} if september.exists() else {}
+        got.update(a["model"] for a in w["answers"] if a["valid"])
+        rows = [{**{k: r[k] for k in ("id", "name", "score", "primary", "alternative", "mention", "validated")},
+                 "since_september": r["score"] - before[r["id"]] if r["id"] in before else None}
+                for r in rank(w) if ranked(r)]
+        save(folder / "scores" / f"{c['id']}.json", {
+            "category": c["id"], "wave": plan["id"], "planned": len(plan["models"]) * ways, "score_version": aeo.SCORE_VERSION,
+            "scores": rows, "products": w["products"], "answers": w["answers"]}, indent=None)
+        cells = [f"{r['name']} {r['score']:.1f}%" + ("" if r["since_september"] is None else f" ({r['since_september']:+.1f})")
+                 for r in rows[:3]]
+        lines.append("| " + " | ".join(x.replace("|", "\\|") for x in [
+            f"[{c['name']}](scores/{c['id']}.json)", *cells, *[""] * (3 - len(cells)),
+            f"{sum(a['valid'] for a in w['answers'])} of {len(plan['models']) * ways}"]) + " |")
+    total, left = sum(got.values()), [m for m in plan["models"] if got[m["id"]] < each]
+    state = f"**Partial: {total:,} of {each * len(plan['models']):,} answers.** Still being collected: " + ", ".join(
+        f"{m['name']} ({got[m['id']]:,} of {each:,})" for m in left) + ". Scores will move as those arrive." if left else \
+        f"Complete: {total:,} answers."
+    (folder / "SCORES.md").write_text(f"""# Scores, wave {plan['id']}
+
+{state}
+
+100% means every answer made the product its first choice. The number in brackets is the change in points since
+September 2026; there is none for a product September's answers didn't name, or a question it didn't ask.
+
+**Read the change with care.** {SEPTEMBER_READER} turned September's answers into products and roles; {READER} did it
+here. Most models that answered are newer versions, and there are eleven instead of seven. How much of a change comes from the
+reader has not been measured here.
+
+**To check a number:** open the question's file in `scores/`. `answers` lists the products each model picked and their
+roles, in the format of `catalog/waves/2026-09/`. The full text is in `answers/<model>/<question>/<wording>.json`, and
+the quote behind each role is in the same place under `extractions/`. `python3 catalog.py score` rebuilds all of this
+from those two folders, and `python3 catalog.py verify` shows the same formula reproducing September's scores.
+
+| Question | First | Second | Third | Answers |
+|---|---|---|---|---|
+""" + "\n".join(lines) + "\n")
+    print(f"scored {len(lines)} questions from {total} answers -> {folder}/SCORES.md")
+    return 0
+
+
 def report(q: dict, meta: dict, cat: dict, wave: dict, detail_url: str | None) -> dict:
     """One category in the tracker's public report format, which latentspacedata's
     frontend/scripts/best-aeo.ts reads."""
@@ -751,6 +811,10 @@ def cmd_build(_args) -> int:
     return 0
 
 
+# The model that turned each round's answers into products and roles. September's comes from the run records in the
+# tracker's own report (api/report?view=operations: gpt-6-astra, low effort). Two rounds read by different models can
+# differ for that reason alone, so the pages say so beside the change.
+SEPTEMBER_READER, READER = "GPT-6 Astra", "DeepSeek V4.1 Flash"  # READER is aeo.EXTRACT_MODEL's name
 SEPTEMBER_MODELS = {"gpt-5.6-sol": "GPT-5.6 Sol", "gpt-6-astra": "GPT-6 Astra", "claude-fable-5-1": "Claude Fable 5.1",
                     "claude-opus-5": "Claude Opus 5", "cursor-grok-4.6-high": "Grok 4.6",
                     "muse-spark-1.3-contributor": "Muse Spark 1.3", "swe-1-7": "SWE-1.7"}
@@ -759,7 +823,7 @@ SEPTEMBER_MODELS = {"gpt-5.6-sol": "GPT-5.6 Sol", "gpt-6-astra": "GPT-6 Astra", 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = {"import": cmd_import, "verify": cmd_verify, "list": cmd_list, "doctor": cmd_doctor, "status": cmd_status, "run": cmd_run,
-                "extract": cmd_extract, "build": cmd_build, "tick": cmd_tick}
+                "extract": cmd_extract, "score": cmd_score, "build": cmd_build, "tick": cmd_tick}
     ap.add_argument("command", choices=commands)
     for name in ("model", "category", "frame"):
         ap.add_argument(f"--{name}", action="append", help="repeatable")

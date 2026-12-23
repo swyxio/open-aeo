@@ -106,6 +106,11 @@ class Schedule(unittest.TestCase):
                 day = ["2026-12-22"]
                 self.assertEqual(catalog.cmd_tick(args), 75)
                 self.assertFalse((tmp / "site").exists())
+                self.assertEqual(catalog.cmd_score(args), 0)     # scores what there is, and says it is partial
+                early = (tmp / "data/2026-12-22/SCORES.md").read_text()
+                self.assertIn(f"**Partial: 5 of {wave} answers.**", early)
+                scores = catalog.load(tmp / "data/2026-12-22/scores/ai-sandbox.json")["scores"]
+                self.assertEqual([(r["name"], r["score"], r["primary"]) for r in scores][0], ("E2B", 100, scores[0]["validated"]))
                 limit[0], day[0] = 10_000, "2026-12-23"
                 self.assertEqual(catalog.cmd_tick(args), 0)
                 self.assertEqual(len(calls), wave)               # no answer was asked twice
