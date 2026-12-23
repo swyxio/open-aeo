@@ -34,6 +34,7 @@ if sys.version_info < (3, 11):
 import tomllib  # noqa: E402
 import urllib.error
 import urllib.request
+import uuid
 from collections import defaultdict
 from pathlib import Path
 
@@ -543,11 +544,14 @@ def cli_result(text: str, served_by: str, provider: str, usage: dict | None = No
 def call_cursor(model: dict, prompt: str) -> dict:
     """Grok through Cursor CLI. With nobody there to approve, it refuses web search and web pages
     unless `--force` allows whatever is not denied, so deny commands and edits by name."""
-    with tempfile.TemporaryDirectory(prefix="aeo-cursor-") as tmp:
-        (Path(tmp) / "cli-config.json").write_text(json.dumps(
-            {"version": 1, "permissions": {"allow": [], "deny": ["Shell(*)", "Write(**)"]}}))
-        out = run_cli(["cursor-agent", "-p", "--output-format", "json", "--mode", "ask", "--trust", "--force",
-                       "--model", model["cli_model"], prompt], env={"CURSOR_CONFIG_DIR": tmp})
+    # One settings folder for every run: Cursor leaves a 200 MB helper process behind for each folder.
+    home = Path(os.environ.get("TMPDIR", "/tmp")) / "open-aeo-cursor"
+    home.mkdir(exist_ok=True)
+    new = home / f"new-{uuid.uuid4().hex}"
+    new.write_text(json.dumps({"version": 1, "permissions": {"allow": [], "deny": ["Shell(*)", "Write(**)"]}}))
+    new.replace(home / "cli-config.json")
+    out = run_cli(["cursor-agent", "-p", "--output-format", "json", "--mode", "ask", "--trust", "--force",
+                   "--model", model["cli_model"], prompt], env={"CURSOR_CONFIG_DIR": str(home)})
     d = json.loads(out.splitlines()[-1])
     text = (d.get("result") or "").strip()
     if d.get("is_error") or not text:
