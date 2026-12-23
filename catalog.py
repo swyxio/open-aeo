@@ -475,11 +475,16 @@ def working_wave() -> dict:
 def cmd_run(args) -> int:
     wave = working_wave()
     q, models, cats, frames = selected(args, wave["models"])
+    ours = getattr(args, "ours", False)
+    if ours:  # Rhys' Questions, in their own six wordings. Collected here; not extracted or scored yet.
+        cats = [{**c, "id": c["slug"]} for c in aeo.load_categories() if not c.get("matches")]
+        frames, instructions = aeo.load_frames()
     jobs = []
     for m in models:
         for c in cats:
             for f in frames:
-                prompt, path = build_prompt(q, c, f), answer_path(wave["id"], m, c, f)
+                prompt = aeo.build_prompt(c, f, instructions) if ours else build_prompt(q, c, f)
+                path = answer_path(f"{wave['id']}/rhys" if ours else wave["id"], m, c, f)
                 if path.exists() and not args.force and load(path)["prompt_hash"] == aeo.sha(prompt):
                     continue
                 jobs.append({"model": m, "cat": {"slug": c["id"]}, "frame": f, "prompt": prompt, "path": path})
@@ -750,6 +755,7 @@ def main() -> int:
     for name in ("model", "category", "frame"):
         ap.add_argument(f"--{name}", action="append", help="repeatable")
     ap.add_argument("--force", action="store_true", help="redo even if a saved result matches")
+    ap.add_argument("--ours", action="store_true", help="ask Rhys' Questions instead (run only)")
     ap.add_argument("--every", type=int, default=EVERY_DAYS, help="days between waves (tick only)")
     ap.add_argument("--env-file", help="read OPENROUTER_API_KEY from this file (extract and tick)")
     args = ap.parse_args()

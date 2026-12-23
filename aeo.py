@@ -287,6 +287,23 @@ def empty_dir() -> Path:
     return cwd
 
 
+CLAUDE_STOP = int(os.environ.get("AEO_CLAUDE_STOP", "80"))  # % of a plan limit
+CLAUDE_USAGE = {"checked": 0.0, "used": 0, "lock": threading.Lock()}
+
+
+def leave_claude_room() -> None:
+    """Stop before a plan limit: past it, accounts with usage credits on start paying, and the owner
+    needs some left. Rereads the usage every two minutes, and stops if it cannot be read."""
+    with CLAUDE_USAGE["lock"]:
+        if time.time() - CLAUDE_USAGE["checked"] > 120:
+            p = subprocess.run(["claude", "-p", "/usage"], cwd=empty_dir(), capture_output=True, text=True,
+                               stdin=subprocess.DEVNULL, timeout=60)
+            used = [int(n) for n in re.findall(r"(\d+)% used", p.stdout)]
+            CLAUDE_USAGE.update(checked=time.time(), used=max(used, default=100))
+        if CLAUDE_USAGE["used"] >= CLAUDE_STOP:
+            raise SubscriptionLimited(f"Claude plan at {CLAUDE_USAGE['used']}% (or unreadable); stopping at {CLAUDE_STOP}%")
+
+
 def call_claude_code(model: dict, prompt: str, retries: int = 3) -> dict:
     """Claude through Claude Code (`claude -p`) on a Claude subscription.
 
@@ -294,6 +311,7 @@ def call_claude_code(model: dict, prompt: str, retries: int = 3) -> dict:
     from an empty folder, so the model sees only a fixed preamble, our system prompt and
     the question. (Tested 2026-12-15: ~800 tokens of preamble, no user context leaks.)
     """
+    leave_claude_room()
     cwd = empty_dir()
     tools = (["--tools", "WebSearch,WebFetch", "--allowedTools", "WebSearch,WebFetch"] if model.get("native")
              else ["--system-prompt", CLI_SYSTEM_PROMPT, "--tools", ""])
