@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "ai-documents",
+ "frame": "practitioner-choice",
+ "prompt_hash": "5c1717a9ce4f2033",
+ "prompt": "An application ingests text-based and scanned PDFs containing tables and needs usable text, layout structure and source-page references. Choose a document parsing offering or pipeline. OCR alone is a component unless the proposed solution also supplies the required structure; retrieval and downstream language models are separate decisions.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Primary choice: Docling**, the open-source document conversion library from the Docling project (originated at IBM Research), run as a self-hosted parsing step. It is a preferred candidate, not a verified fit, because the scenario gives no volume, budget, hosting or accuracy targets.\n\n**Solution type:** a single offering, with no suite and no subscription plan. Docling calls a pluggable OCR engine internally for scanned pages; that engine is a configuration choice inside Docling, not a separately selected product.\n\n## Why it fits the stated job\n\n| Requirement | How Docling covers it | Status |\n|---|---|---|\n| Text-based PDFs | Parses the PDF text layer | Checked: PDF listed as a supported format |\n| Scanned PDFs | \"Extensive OCR support\" for scanned PDFs and images | Checked |\n| Tables | Table structure recognition; tables stored as distinct table items | Checked |\n| Layout structure | Page layout, reading order, body/furniture trees, groups; Markdown, HTML and lossless JSON export | Checked |\n| Source-page references | Bounding boxes and provenance per item \"if available\" | Partly checked: I recall each item's provenance carrying a page number and bounding box, but the pages I opened did not state the page-number field |\n\nIt is MIT-licensed per its documentation site, so no plan or budget gate applies to the software itself.\n\n**Main tradeoff:** you own the operations. That means compute (ideally GPU for scanned and table-heavy volume), throughput tuning, upgrades, and quality on hard cases such as borderless tables, merged cells, skewed scans and handwriting. A managed API offloads that, at per-page cost and with documents leaving your environment.\n\n## Direct alternative (meets the current requirements)\n\n**Azure Document Intelligence, Layout model** (vendor: Microsoft; the component is the prebuilt Layout model, not the whole service family). Its documentation describes OCR combined with deep-learning models that extract text, tables, selection marks and document structure. I recall the output including page numbers and bounding regions per element, plus Markdown output, but I did not confirm those in the portion of the page I read.\n\nI would switch to it if you prefer a managed API, lack GPU or ops capacity, or if a bake-off shows it reads your scans and tables better. I did not check pricing, limits or regional availability.\n\n## Conditional options (not selected, from memory only)\n\n- **AWS Textract or Google Document AI Layout Parser:** functionally comparable managed services, and relevant mainly if a cloud commitment exists. The scenario states none.\n- **LLM/VLM-based parsers** (such as LlamaParse, Mistral OCR, Reducto): worth testing if your tables are complex enough that conventional layout models fail. They carry a risk of hallucinated or silently altered text, and page or bounding-box grounding varies by product.\n- **Other open-source parsers** (Marker, MinerU, Unstructured): the same category as Docling, and reasonable bake-off entrants. Check Marker's licence and commercial terms.\n\n## Components, not solutions\n\nTesseract, EasyOCR, RapidOCR and plain cloud OCR endpoints give text and word boxes, but not table or layout structure on their own. They fit only as the OCR engine inside a pipeline such as Docling. Retrieval, chunking and downstream language models are separate decisions and are not selected here.\n\n## What would firm this up\n\n- **Bake-off:** run Docling and Azure Layout on 50–100 of your own PDFs, weighted toward scanned tables, and score table cell accuracy and page-reference correctness.\n- **Missing facts:** page volume and latency needs, data residency or confidentiality limits, languages and handwriting, the granularity of reference needed (page only or bounding box), and budget.\n\n## Sources\n\nI opened these pages; nothing else was consulted, and no local files were used.\n\n- [Docling documentation home](https://docling-project.github.io/docling/): formats, OCR support, table/layout/reading-order features, export formats, MIT licence.\n- [Docling Document concept page](https://docling-project.github.io/docling/concepts/docling_document/): table items, bounding-box layout info, provenance, body/furniture hierarchy.\n- [Azure Document Intelligence layout model](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout): v4.0 GA, and extraction of text, tables, selection marks and structure (opening portion only).",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 4019,
+  "cache_read_input_tokens": 12124,
+  "output_tokens": 2474,
+  "output_tokens_details": {
+   "thinking_tokens": 502
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4019,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1612,
+    "cache_read_input_tokens": 6893,
+    "cache_creation_input_tokens": 2357,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2357
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1678444,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T02:36:59+00:00"
+}

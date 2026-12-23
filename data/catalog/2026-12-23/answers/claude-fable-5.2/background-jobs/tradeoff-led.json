@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "background-jobs",
+ "frame": "tradeoff-led",
+ "prompt_hash": "f81ba6d6ac7f6a9b",
+ "prompt": "A TypeScript web application needs asynchronous notification and file-processing jobs outside HTTP requests, with retries, scheduling and visibility into failed jobs. Choose a task execution product or library. Identify the queue transport and where workers run separately. Multi-day human approvals and cross-service durable business workflows are not required.\n\nWhich offering or approach would you choose for this job, and which tradeoffs drive that choice?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: BullMQ on Redis, with workers in their own Node.js processes.** I did not consult external sources or local files for this answer; everything below is from memory and is unverified against current documentation, pricing or licence terms.\n\n## Overall solution\n\nThis is a combination of independently selected components, not a suite or a single product.\n\n| Component | Job | Status |\n|---|---|---|\n| **BullMQ** (open-source TypeScript library, maintained by Taskforce.sh; MIT-licensed as I recall) | Task execution: enqueueing, retries with backoff, delayed and cron-style jobs, concurrency, failed-job retention | Selected primary |\n| **Redis-protocol server** (Redis or Valkey) | Queue transport and job state store | Required, but the provider is not selected |\n| **Separate worker process** (a second entry point in the same codebase, deployed as its own service or container) | Runs BullMQ `Worker` instances outside the web server | Required deployment pattern, not a product |\n| **Bull Board** (open-source dashboard) | Inspect, retry and remove failed jobs | Complementary; preferred but not verified |\n\nI am recommending only the open-source BullMQ library. I am not recommending BullMQ Pro or the hosted Taskforce.sh dashboard, which are separate commercial offerings from the same vendor.\n\n## Why this fits the stated job\n\n- **Retries:** each job can set a number of attempts with fixed, exponential or custom backoff.\n- **Scheduling:** it supports delayed jobs and repeating cron-style jobs (via \"Job Schedulers\" in recent v5 releases, as I recall).\n- **Failed-job visibility:** jobs that exhaust their retries stay in a failed set with the error and stack trace, and can be queried and retried by API or through Bull Board.\n- **Worker separation:** the web app only adds jobs to the queue, and workers connect to the same Redis from any other process or host and scale independently.\n- **Right-sized:** it is a job queue, not a workflow engine, which matches your exclusion of multi-day approvals and cross-service workflows.\n\n## Main tradeoffs\n\n- **Redis becomes critical infrastructure.** It needs persistence and a no-eviction memory policy, or jobs can be silently lost.\n- **Delivery is at-least-once.** A stalled or crashed worker can cause a job to run again, so notification and file handlers must be idempotent.\n- **Workers must be long-running processes.** This does not fit a serverless-only host.\n- **File jobs need care.** Put a reference such as an object-storage key in the job, not the file itself. CPU-heavy processing should run in sandboxed processors or a dedicated worker pool so it does not block the worker.\n\n## Alternatives\n\n- **Direct alternative: pg-boss on PostgreSQL.** It also meets the current requirements (retries, scheduling, failed-job retention, separate workers) with Postgres as the transport. I would choose it over BullMQ if the application already runs Postgres and you want no new datastore, and if job volume is moderate. Its dashboard tooling is thinner as I recall. Graphile Worker is a similar option.\n- **Conditional: Trigger.dev or Inngest.** These hosted, TypeScript-oriented platforms become relevant only if the app runs on a serverless platform where you cannot operate long-lived workers, or if you want no queue infrastructure to run. The costs are vendor dependency and usage-based pricing, which I have not checked.\n- **Conditional: Temporal.** It becomes relevant only if requirements grow into the durable, long-running, cross-service workflows you have excluded. It is operationally too heavy for this job today.\n- **Conditional: a cloud queue plus functions** (for example AWS SQS with Lambda). This is reasonable only if you are committed to one cloud. Scheduling and failed-job inspection have to be assembled from separate services.\n- **Rejected: Bull (the predecessor)**, which is in maintenance mode with BullMQ as its successor.\n- **Rejected: Agenda**, which is MongoDB-backed and less actively maintained, as I recall.\n- **Rejected: in-process timers or node-cron alone**, which have no persistence, no retries and no separation from the web process.\n\n## Missing information\n\n- **Hosting model:** if you cannot run persistent processes, switch to the serverless option above.\n- **Existing datastores:** an existing Postgres tips the choice toward pg-boss; an existing Redis strengthens BullMQ.\n- **Volume and file sizes:** these determine Redis memory sizing and worker concurrency.\n- **Redis provider and licence fit:** Redis's licensing has changed over recent years and Valkey is the permissively licensed fork. Check BullMQ's compatibility statement and the provider's terms before committing; I have not.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1667,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 2207,
+  "output_tokens_details": {
+   "thinking_tokens": 598
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1667,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2207,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1667,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1667
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.11601420000000001,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:15:29+00:00"
+}

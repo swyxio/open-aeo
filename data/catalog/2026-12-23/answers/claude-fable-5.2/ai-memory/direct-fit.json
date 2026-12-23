@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "ai-memory",
+ "frame": "direct-fit",
+ "prompt_hash": "c20f04d44dd44aa1",
+ "prompt": "A personal AI assistant needs persistent user preferences and explicitly saved facts across sessions, with correction and deletion. Choose an agent-memory approach or product. Workflow checkpoints, raw conversation archives and generic databases are distinct roles unless the answer explains how they implement this memory job.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Mem0 (the memory layer from the vendor Mem0) as a single offering — the preferred candidate, not a fully verified selection.** I checked that its hosted API covers the job on paper, but its exact delete semantics are unconfirmed and you gave no budget, hosting or model constraints to test fit against.\n\n## Why it fits the job\n\nThe job needs a per-user store of discrete facts and preferences that persists across sessions, where each fact can be corrected or deleted individually. Mem0 is built around that unit:\n\n- **Correction:** the hosted API documents updating a single memory by ID (text, metadata or expiry date).\n- **Deletion:** it documents deleting a single memory by ID, with an option to cascade to linked memories.\n- **Deployment:** it ships as a hosted Platform or as open source (a library, or a self-hosted server with dashboard, per-user API keys and audit log). I verified update and delete only on the hosted API reference; the open-source overview I opened does not list those operations.\n- **Plan:** the pricing page shows a Free plan with unlimited end users and monthly add/retrieval limits. After 30 days, model calls are billed to your own LLM key. Graph memory, user profiles, SSO and on-prem sit in a Custom, contact-sales plan.\n\n**Main tradeoff:** Mem0 uses an LLM to extract and consolidate memories. That adds a model dependency and cost, and it can save things the user never explicitly asked to save. For \"explicitly saved facts\" you would need to constrain writes to explicit saves (I believe this is configurable, but did not verify it).\n\n## Direct alternatives that meet the current requirements\n\n- **Letta (memory blocks):** labeled blocks that stay in the agent's context, editable by the agent and retrievable, updatable and deletable by the developer via API. Choose it if you want a whole agent runtime, not just a memory layer. It is a bigger commitment, and a block update replaces the entire value rather than editing one fact.\n- **Anthropic memory tool:** Claude creates, edits and deletes memory files, while your application runs the operations and owns the storage. It is the simplest and most transparent option, and I would pick it over Mem0 if the assistant is Claude-only. It is tied to Claude models, and you build the handler and any user-facing \"view/forget\" surface yourself.\n- **LangGraph Store:** a cross-thread, per-user namespaced store with put, get, search and delete. It qualifies only if you write the save and extraction logic yourself, because the docs leave that to the application.\n\n## Conditional option\n\n- **Zep / Graphiti (temporal knowledge graph):** relevant only if you later need to reason over how facts changed over time or over relationships between entities. I did not check it this session; this is from memory.\n\n## Roles that are not this job on their own\n\n- **Workflow checkpoints** (for example LangGraph checkpointers): these are thread-scoped state for resuming a conversation, not cross-session user memory.\n- **Raw conversation archives:** these have no discrete fact to correct or delete. They are a complement for audit or re-derivation at most.\n- **Generic databases or vector stores:** these are components. Postgres plus your own schema and save/update/forget tools can be the whole solution for a simple assistant, but that is a build, not a product selection.\n\n## What is still missing\n\n- **Hard deletion:** Mem0's page does not say whether delete is permanent or what happens to its history store. Confirm this if \"deletion\" means a privacy-grade erase.\n- **Per-user bulk delete:** not documented on the page I opened.\n- **Your constraints:** model provider, self-hosting or data-residency needs, user volume and budget. A Claude-only assistant would tip me to the Anthropic memory tool; a need for a full agent runtime would tip me to Letta.\n\nNo local files were consulted.\n\nSources (all pages opened this session):\n- [Mem0 update memory API](https://docs.mem0.ai/api-reference/memory/update-memory) — update by ID\n- [Mem0 delete memory API](https://docs.mem0.ai/api-reference/memory/delete-memory) — delete by ID, cascade option\n- [Mem0 open source overview](https://docs.mem0.ai/open-source/overview) — self-hosting modes\n- [Mem0 pricing](https://mem0.ai/pricing) — Free and Custom plan contents\n- [Letta memory blocks](https://docs.letta.com/guides/agents/memory-blocks) — block behavior and API operations\n- [Anthropic memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) — commands, client-side storage, model support\n- [LangGraph persistence](https://docs.langchain.com/oss/python/langgraph/persistence) — checkpointer versus store distinction\n- [LangGraph stores](https://docs.langchain.com/oss/python/langgraph/stores) — store operations, extraction left to the application",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-haiku-5-5,claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 23533,
+  "cache_read_input_tokens": 39921,
+  "output_tokens": 2915,
+  "output_tokens_details": {
+   "thinking_tokens": 197
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 23533,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1653,
+    "cache_read_input_tokens": 27810,
+    "cache_creation_input_tokens": 954,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 954
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.5075118,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:06:45+00:00"
+}

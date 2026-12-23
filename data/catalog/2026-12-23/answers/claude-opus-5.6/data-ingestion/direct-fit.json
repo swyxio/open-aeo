@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "data-ingestion",
+ "frame": "direct-fit",
+ "prompt_hash": "902e7fdfd85ccca8",
+ "prompt": "A US analytics team needs daily incremental ingestion from a relational production database and business applications into its warehouse. Choose an ingestion tool with a $1,000 monthly budget.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Preferred candidate: Fivetran, Standard plan, month-to-month, as a single managed offering.** It would cover both the database and the business applications.\n\nIts features fit the stated job. Its budget fit is **conditional**, because you haven't given the database engine, the application list or the monthly changed-row count. Confirm those in a trial before committing.\n\n## Why it fits\n\n| Requirement | Finding |\n|---|---|\n| Daily loads | Standard supports syncs as often as every 15 minutes, so daily is well within range [1] |\n| Database and apps in one tool | 700+ managed connectors [1] |\n| Incremental production reads | Log- or change-based methods for PostgreSQL, MySQL, MariaDB and SQL Server, with delete capture [2] |\n| Low upkeep | Fivetran runs the connectors, so the team doesn't host or patch them (my judgment) |\n| Pricing suits daily changes | A row counts once per month per table and connection, however often it changes. Historical initial syncs are free [3] |\n\n## Does it fit $1,000 a month?\n\nFivetran bills on monthly active rows (MAR), meaning distinct rows inserted, updated or deleted in a month. The rates below come from a third-party article citing Fivetran's November 2026 rate table [4]. They reproduce two of the example prices on Fivetran's own page [1].\n\nThese are my estimates, assuming three applications at 100,000 MAR each (about $164 total):\n\n| Database MAR | Database cost | Estimated total |\n|---|---|---|\n| 500,000 | $252.50 | about $416 |\n| 1 million | $500 | about $664 |\n| 3 million | $840 | about $1,004 |\n| 10 million | $1,358 | about $1,522 |\n\nWith those applications, the budget runs out at roughly **3 million database MAR**. Taxes, warehouse compute and any added networking costs are excluded.\n\n**Main tradeoff:** you get low maintenance, but the bill varies with row changes. Bulk updates, or large append-heavy tables, could break the budget.\n\n## Direct alternatives\n\n- **Airbyte Cloud: my first switch if Fivetran's trial projects over budget.**\n  - It has 700+ connectors and hourly syncs on Standard, which starts at $20 a month. Plus offers 250 credits for $999 [5].\n  - Databases use 4 credits per GB, and API sources use 6 credits per million rows [6]. So 250 credits covers about 62 GB of database data *or* 41 million API rows.\n  - This often suits many narrow changed rows better. However, repeated syncs of the same row add usage, usage continues past your credits, and alerts don't stop it [6].\n  - Check the maturity of each connector you need.\n- **Hevo Starter: consider it if you want an event-based plan.**\n  - It starts at $299 a month, with 5M, 20M and 50M event tiers and 210+ connectors [7].\n  - I did not verify the higher-tier prices, or that your connectors are included.\n\n## Relevant only if requirements change\n\n- **Estuary Cloud:** consider it if you need near-real-time data. It lists $0.50/GB plus $100 per connector instance per month, and counts data on both capture and delivery [8]. One database, three applications and one warehouse would cost about $500 before data. The page's own examples don't match its formula, so get a quote.\n- **Self-hosted Airbyte Core:** consider it if data must stay in your environment and you have engineers to run it. The software is free to self-host [5], but infrastructure and staff time are not.\n- **Fivetran Enterprise:** consider it if you use Oracle, which requires Enterprise or higher [1]. I have not verified that it would fit the budget.\n\n**Not selected:** Stitch Standard starts at $100 a month but is limited to 10 \"Standard\" sources, and the next plan costs $1,500 [9]. Its page doesn't say which databases need the higher plan.\n\n**Complementary, not required:** a transformation tool such as dbt can model data after loading. It doesn't replace ingestion.\n\n## Confirm before buying\n\n1. Database engine, hosting, and whether log access and the required network connection are allowed.\n2. The exact applications, objects and custom fields needed.\n3. Distinct rows changed per month, by table.\n4. Warehouse support, plus any compliance or data residency requirements.\n\n**Trial approach:** each new Fivetran connection gets 14 free days [1]. Use representative tables, exclude those you don't need, and extrapolate to a full month including any month-end spike.\n\n- **Choose Fivetran** if the projection is about $800 or less, which leaves some headroom.\n- **Trial Airbyte Cloud** if it is higher, using the same tables.\n- **Avoid an annual contract at first.** The lowest annual payment shown is $12,000 [1], which uses the whole budget.\n\n## Sources\n\nI read these pages through a tool that extracts page content. I didn't test any product.\n\n1. [Fivetran pricing](https://www.fivetran.com/pricing)\n2. [Fivetran database connectors](https://fivetran.com/docs/connectors/databases)\n3. [Fivetran usage-based pricing](https://fivetran.com/docs/usage-based-pricing)\n4. [Eon: Fivetran pricing](https://www.eon.io/blog/fivetran-pricing) (third party)\n5. [Airbyte pricing](https://airbyte.com/pricing)\n6. [Airbyte credits](https://docs.airbyte.com/platform/cloud/managing-airbyte-cloud/manage-credits)\n7. [Hevo pricing](https://hevodata.com/pricing/)\n8. [Estuary pricing](https://estuary.dev/pricing/)\n9. [Stitch pricing](https://www.stitchdata.com/pricing/)\n\nThe dbt suggestion comes from general knowledge.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 12468,
+  "cache_read_input_tokens": 22782,
+  "output_tokens": 4320,
+  "output_tokens_details": {
+   "thinking_tokens": 799
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 12468,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2556,
+    "cache_read_input_tokens": 12997,
+    "cache_creation_input_tokens": 3559,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3559
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.22259729999999997,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T02:24:13+00:00"
+}

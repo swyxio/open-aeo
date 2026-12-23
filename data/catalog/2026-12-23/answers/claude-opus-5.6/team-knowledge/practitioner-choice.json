@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "team-knowledge",
+ "frame": "practitioner-choice",
+ "prompt_hash": "c0863b40a44b14a6",
+ "prompt": "A US company of 50 people needs searchable internal documentation with permissions, version history and onboarding content. Choose a knowledge-base product within $500 per month.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**I'd choose Confluence Cloud on the Standard plan, from Atlassian, as a single offering.** It meets all four requirements at about $289/month for 50 users. That assumes you don't need SAML single sign-on (SSO), which could push it over $500.\n\nI checked the prices and plan features below on live vendor pages today. They're before tax, and I didn't test any product.\n\n## Why Confluence Standard fits\n\n| Requirement | Fit | Evidence |\n|---|---|---|\n| **Budget** | $5.78 × 50 = **$289/month** | [Pricing page](https://www.atlassian.com/software/confluence/pricing). It didn't show which team size that rate assumes, so confirm the 50-user quote. The rate would have to exceed $10 to break the budget. |\n| **Permissions** | Global, space and content-level controls | [Plan documentation](https://support.atlassian.com/confluence-cloud/docs/learn-about-confluence-cloud-plans/) |\n| **Version history** | Included | Pricing page. I didn't confirm Cloud retention limits. |\n| **Search** | Included | Pricing page. It lists AI search (Rovo) with usage limits, and I haven't tested result quality. |\n| **Onboarding content** | Template library included | Pricing page. You can build onboarding pages and checklists, but this isn't a training system with quizzes or completion records. |\n\nThe deciding factor is granular permissions with about $211/month to spare. HR, finance and manager content can sit beside company-wide documentation.\n\n**Main tradeoff:** Confluence needs more administration than a simpler wiki. Without clear owners and structure, it can become cluttered (my judgment, not a checked fact). Permissions also have a quirk: [view restrictions pass down to child pages, but edit restrictions don't](https://support.atlassian.com/confluence-cloud/docs/add-or-remove-page-restrictions/).\n\n**Avoid the Free plan.** It's capped at 10 users and has no permission controls.\n\n## Alternatives\n\n- **Slab Startup (direct alternative):** This costs $6.67 per user, or about **$334/month, billed annually**. It lists private topics, unified search and [365 days of version history](https://slab.com/pricing/). Choose it if ease of use matters more than fine-grained control, and a year of history and annual billing are acceptable.\n- **Slite Basic (direct, but no headroom):** At [$10 per user, billed yearly](https://slite.com/pricing), it comes to exactly **$500/month**. It includes document permissions, history and verification. One more hire or any added tax would exceed the budget.\n- **Notion Plus (conditional):** This is also **$500/month** at the monthly rate, with only [30 days of page history](https://www.notion.com/pricing). Consider it if you also want databases and project tracking in one tool. Business is $20 per user, or $1,000/month, so it's over budget.\n\nI also looked at Nuclino, but its prices didn't load, so I didn't evaluate it.\n\n## What would change my choice\n\n- **SAML SSO is mandatory:** Confluence Standard needs a separate Atlassian add-on, Guard Standard. It's [listed at $4.35 per user](https://www.atlassian.com/software/guard/pricing), a figure I saw only in search results. The combination would be roughly **$507/month**, slightly over budget. Annual billing might bring it under, but get a quote first. Slab Startup lists SSO but reserves SAML for its $12.50 Business plan ($625/month), so check which login methods Startup supports.\n- **You need tracked training:** Keep Confluence for content and add a learning management system for assignments and completion records. That would be a complementary product with its own cost.\n- **You have compliance or audit requirements:** Confirm retention, audit logs and contract terms before buying from any of these vendors.\n\n## Before committing\n\nRun a short trial with about 20 real documents:\n1. Search for them using the words employees would actually use.\n2. Check that a restricted HR page stays hidden from ordinary users, including in search and AI answers.\n3. Restore an old version of a page.\n4. Have a recent hire follow the onboarding section.\n\nIf people struggle to find or maintain pages, switch to Slab Startup.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 12680,
+  "cache_read_input_tokens": 20368,
+  "output_tokens": 3165,
+  "output_tokens_details": {
+   "thinking_tokens": 337
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 12680,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1625,
+    "cache_read_input_tokens": 10575,
+    "cache_creation_input_tokens": 6193,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6193
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.2352682,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:30:20+00:00"
+}

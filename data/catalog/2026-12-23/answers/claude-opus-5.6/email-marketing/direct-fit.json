@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "email-marketing",
+ "frame": "direct-fit",
+ "prompt_hash": "61b3e9e06899e12f",
+ "prompt": "A US online business has 30,000 opted-in subscribers and needs newsletters, segmented onboarding and lifecycle campaigns. Choose an email marketing platform within $600 per month; transactional email is separate.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: MailerLite, on the Comfort plan at the 30,000-subscriber tier.** It is a single offering covering newsletters, segmentation and automated onboarding/lifecycle campaigns. No suite or second product is needed.\n\nThis is a preferred candidate. I checked price, limits and listed features on MailerLite's pages, but not deliverability, account approval or your exact workflows.\n\n## Why it fits\n\n| Requirement | MailerLite Comfort | Status |\n|---|---|---|\n| Under $600/month | $229 monthly, or $206.10/month billed annually | [Vendor price list](https://www.mailerlite.com/pricing.md) |\n| Newsletters to 30,000 | Monthly cap of 10× the tier, so 300,000 emails (about 10 per subscriber) | Cap from the same page; total is my calculation |\n| Segmentation | Unlimited dynamic segments and groups | [Vendor pricing page](https://www.mailerlite.com/pricing) |\n| Onboarding and lifecycle | 50 automations, up to 100 steps each | [Vendor pricing page](https://www.mailerlite.com/pricing) |\n| Lifecycle logic | Triggers for group or segment joins, field changes, dates, link clicks and purchases, plus conditional splits | [Vendor automation page](https://www.mailerlite.com/features/automation) |\n\nA more expensive platform would mainly buy deeper behavioral or ecommerce capability, which you haven't said you need.\n\n**Main tradeoff:** MailerLite is weaker if campaigns must react to detailed in-product behavior. I found no documented native trigger for arbitrary custom events. You would probably need to sync that behavior into fields or groups.\n\n**Billing catch:** 30,000 is the top of the tier. Every address active at any point in a billing cycle counts, even if later deleted, and exceeding the limit moves you up automatically. The 35,000 tier is $249/month, still well within budget.\n\n**When to choose Power instead:** Power costs $279/month at 30,000. It adds multiple triggers per automation, unlimited automations, live chat and unlimited sending under fair use. Upgrade if you need any of those.\n\n## Alternatives\n\n- **ActiveCampaign Plus (direct alternative):** Choose this if complex automation matters more than cost and simplicity.\n  - Third parties report [$449/month at 30,000, billed yearly](https://swapbiswas.com/blog/activecampaign-pricing/). I found no month-to-month price at that tier.\n  - Its Pro plan is reported at $709, which is over budget.\n  - Plus [lacks conditional content and includes one user](https://www.activecampaign.com/pricing).\n\n- **Klaviyo Email plan (direct if you run an online store):** Choose this if campaigns depend on store and purchase data. \"Online business\" doesn't establish that.\n  - It is reported at [$500/month for 30,000 profiles](https://www.sender.net/blog/email-marketing-services/). Klaviyo's page confirms [300,000 sends](https://www.klaviyo.com/pricing) but showed no price.\n  - That leaves little room for growth.\n\n- **Customer.io Flex (conditional):** Choose this if you run an app or SaaS product and need messages triggered by product events.\n  - It charges [$0.02 per active person above 250 and $0.55 per 1,000 emails](https://customer.io/pricing). Simply receiving an email [doesn't make someone active](https://docs.customer.io/accounts/billing/flex-plan/).\n  - With 10,000 active people and 120,000 emails, I estimate about $261/month plus storage for 30,000 profiles. I couldn't find that storage price.\n  - If all 30,000 were active, the same volume would cost about $661 before storage, which is over budget.\n\n**Transactional email** remains a separate complementary component. I'm not recommending a provider for it.\n\n## Confirm before paying\n\n1. **Business type:** Is it a store, SaaS, content or services business? This is the answer most likely to change my choice.\n2. **Triggers:** Which events start your onboarding and lifecycle campaigns, and can they reach MailerLite through an integration or its API?\n3. **Volume:** Will you send more than about 10 emails per subscriber per month?\n4. **Growth:** How large will the list be in 12 months?\n\nDuring evaluation, build one real onboarding sequence with a segment split and an exit condition. **If it needs awkward event workarounds, switch to Customer.io for product events or Klaviyo for store events.** Move your suppression list along with your subscribers, and ramp up sending gradually.\n\n**Source notes:** I opened the vendor pages, the Sender article and the ActiveCampaign pricing article linked above. Sender is a competing vendor, so confirm its Klaviyo figure directly. MailerLite's price list was reported as last updated September 8, 2026, so check the live price at checkout. The advice on migration and sending ramp-up is general knowledge. I consulted no local material.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 19092,
+  "cache_read_input_tokens": 41566,
+  "output_tokens": 5043,
+  "output_tokens_details": {
+   "thinking_tokens": 1117
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 19092,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2401,
+    "cache_read_input_tokens": 19566,
+    "cache_creation_input_tokens": 3614,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3614
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.35617780000000004,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:51:42+00:00"
+}

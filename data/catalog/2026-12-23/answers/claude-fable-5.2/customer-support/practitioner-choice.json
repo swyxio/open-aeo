@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "customer-support",
+ "frame": "practitioner-choice",
+ "prompt_hash": "711911b1199cb731",
+ "prompt": "A US SaaS business has five support agents and 2,000 monthly tickets. Choose a helpdesk with a knowledge base and human escalation within $1,000 per month.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Help Scout (vendor Help Scout, a single offering) on the Standard plan, with its Envoy AI agent add-on switched on under a monthly resolution cap.** This is a preferred candidate with price and knowledge-base fit checked today; the escalation mechanics are only partly verified.\n\n\"Human escalation\" is ambiguous. I read it as self-service or AI deflection that hands off to your five agents; the open question on this is at the end.\n\n## Why it fits\n\n| Requirement | Status | Basis |\n|---|---|---|\n| Five agents | Verified | Standard allows up to 25 users at $25/user/month annual or $30 monthly, so $125–$150/month. |\n| 2,000 tickets/month | Verified | Paid plans list contacts as unlimited and bill per user, not per ticket. |\n| Knowledge base | Verified | Docs is included, with 2 sites on Standard. |\n| Human escalation | Partly verified | Envoy is charged only when it resolves a conversation \"without escalation\", which implies a handoff path. I could not open the Envoy product page (404) to confirm how handoff works. |\n| Under $1,000/month | Verified arithmetically | Envoy is $0.75 per resolution with a settable monthly cap. |\n\nOn monthly billing, $150 for seats leaves $850, which covers about 1,130 AI resolutions (roughly 56% of volume) before breaching budget. A more plausible 30% deflection (my assumption, 600 resolutions) costs $450, for about $600 in total.\n\nTwo things are unverified: whether Envoy is available on Standard specifically, and what the Plus plan adds. Plus is $45/user annual or $54 monthly, so $225–$270 for five, and still fits if you need it.\n\n**Main tradeoff:** Help Scout is an email-and-chat-centric shared inbox. From memory, it is lighter than Zendesk or Freshdesk on SLA management, complex routing and native phone support. The AI spend is also variable, so the cap matters.\n\n## Direct alternatives that meet the current requirements\n\n- **Intercom, Essential plan, with Fin AI Agent:** The pricing page shows $19/seat annual (a new-customer discount) against a struck-through $29, with a public help center included and Fin at $0.99 per outcome. Five seats at $29 is $145, leaving room for about 860 Fin outcomes. I would switch to this if in-app chat is your main channel and AI resolution quality matters more than unit cost. My belief that Fin is the stronger AI agent is from memory, not checked.\n- **Freshdesk (vendor Freshworks), Pro plan:** It is $55/agent/month annual, so $275 for five, with a knowledge base included; Growth at $19 also includes one. Freddy AI Agent includes the first 500 sessions, then costs $49 per 100 sessions. I did not verify whether the 500 is monthly or one-time, and it bills per session rather than per resolution. I would switch to this if you need traditional ticketing with SLAs and tiered escalation between human agents.\n\n## Conditional option\n\n- **Zendesk Suite:** I could not open the pricing page (403). A search result indicated Suite Professional at $89/agent/month annual, so about $445 for five, but regional pages conflicted and I found no per-resolution AI price. Budget fit is therefore unverified. Consider it only if requirements grow, for example more agents, voice, or complex workflows.\n\n## Rejected\n\n- **Zoho Desk:** The pricing page showed only INR prices to me, so I could not verify US pricing. It is probably within budget, but I am not selecting it on unverified numbers.\n\n## Missing information\n\nThe open question is what \"human escalation\" means for you. If it means AI-to-human handoff, the choice above stands, pending a trial to confirm Envoy's handoff behaviour. If it means tiered escalation between human agents with SLA timers, Freshdesk Pro becomes my primary choice.\n\n## Sources\n\nNo local files were consulted.\n\nPages opened:\n- [Help Scout pricing](https://www.helpscout.com/pricing/): plans, user limits, Docs sites, Envoy pricing and cap.\n- [Freshdesk pricing](https://www.freshworks.com/freshdesk/pricing/): plan prices, knowledge base, Freddy pricing.\n- [Intercom pricing](https://www.intercom.com/pricing): seat prices, help center, Fin pricing.\n- [Zoho Desk pricing](https://www.zoho.com/desk/pricing.html): INR prices only.\n\nSearch-result information only (page not opened):\n- [Zendesk pricing](https://www.zendesk.com/pricing/): the Suite Professional figure.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 5488,
+  "cache_read_input_tokens": 21369,
+  "output_tokens": 3521,
+  "output_tokens_details": {
+   "thinking_tokens": 1026
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5488,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2370,
+    "cache_read_input_tokens": 9285,
+    "cache_creation_input_tokens": 1434,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1434
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.25011740000000005,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T05:00:50+00:00"
+}

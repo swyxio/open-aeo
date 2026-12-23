@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "realtime",
+ "frame": "conditional-recommendation",
+ "prompt_hash": "1c032d0b315a252a",
+ "prompt": "A multi-user web application needs to push task-status changes and notifications from its server to connected browsers. Choose an application realtime messaging approach or offering. Concurrent document editing, audio/video transport and analytics event streaming are separate jobs and are not required here. State assumptions about connections and message rates.\n\nWhich offering or approach would you recommend under the stated conditions, and what changes would make you switch?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Use Server-Sent Events (SSE) served by the application's own backend, and buy no additional product.** I am recommending an approach, not a vendor; no vendor's plan, price or feature fit has been verified. I consulted no external sources or local files, so everything below is from memory.\n\nThis holds under the assumptions below; the two that would change the answer are a serverless-only backend and a much larger connection count.\n\n## Assumptions\n\nThe scenario gives no numbers, so these are mine:\n\n- **Connections:** up to about 10,000 concurrent browser connections, typically one or two tabs per signed-in user.\n- **Message rate:** a few events per user per minute at most, so tens to low hundreds of messages per second in aggregate, each under about 2 KB.\n- **Direction:** server to browser only; browsers send changes through ordinary HTTP requests.\n- **Delivery:** about a second of latency is fine, and a client that reconnects can catch up from the database.\n- **Hosting:** the backend can hold long-lived HTTP connections (not a purely serverless, short-timeout runtime).\n- **Scope:** notifications are in-app only, shown while a tab is open.\n\n## The overall solution\n\nThis is a combination of independently chosen parts, not a suite or single offering:\n\n| Part | Job | Status |\n|---|---|---|\n| SSE endpoint in the app server (browser `EventSource`) | Hold one stream per tab and push events | Selected approach |\n| Application database | Source of truth; replays missed events on reconnect using event IDs (`Last-Event-ID`) | Selected approach |\n| Pub/sub backplane between server instances | Route an event to whichever instance holds the user's connection | Needed only with more than one instance; product class only |\n\nFor the backplane, Redis pub/sub and Postgres `LISTEN/NOTIFY` are illustrative examples of the class, not selections. Pick whichever the system already runs.\n\n**Why it fits:** the job is one-way, low-rate, per-user fan-out. SSE is plain HTTP, reconnects automatically, has built-in event IDs for resuming, and reuses the app's existing authentication.\n\n**Main tradeoff:** you own connection capacity and operations. Known pitfalls:\n\n- Serve it over HTTP/2, because HTTP/1.1 limits browsers to about six connections per domain.\n- Disable proxy buffering and send heartbeats to keep idle streams alive.\n- `EventSource` cannot set custom headers, so use cookie authentication or a fetch-based stream.\n- Deploys drop every connection at once, so add reconnect jitter.\n\n## Other options\n\n- **Self-hosted WebSockets (direct alternative):** this meets the requirements but adds bidirectional machinery the job does not need. Choose it if the client must send frequent low-latency messages, such as presence or typing indicators.\n- **Managed realtime pub/sub service (direct alternative, product class only):** this is the right class if the backend is serverless or the team does not want to run connection infrastructure. Ably, Pusher Channels, PubNub and Azure Web PubSub are illustrative examples, not selections. Their current plans, connection and message limits and prices would need checking against your real numbers.\n- **Web Push via service workers (complementary):** add this alongside SSE only if notifications must arrive when no tab is open. It does not replace the in-app stream.\n- **Short polling (rejected as primary):** it is acceptable only at very small scale or as a fallback, since it wastes requests and adds latency.\n- **Out of scope:** collaborative-editing engines, WebRTC and event-streaming platforms such as Kafka solve the jobs the scenario excludes.\n\n## What would make me switch\n\n- **Serverless or short request timeouts:** move to a managed realtime service.\n- **Connections in the high tens of thousands or more, multiple regions, or a small operations team:** move to a managed service.\n- **Bidirectional or high-frequency client messages:** move to WebSockets.\n- **Guaranteed ordered delivery or long message history beyond database replay:** use a managed service with those features, verified first.\n- **Notifications to closed tabs or mobile devices:** add Web Push or mobile push.\n\n## Missing information\n\nTo finalise this, I would need the real peak connection count and message rate, the hosting model, and whether offline notifications are in scope. Any managed option would also need a budget and compliance or data-residency constraints.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1659,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 2273,
+  "output_tokens_details": {
+   "thinking_tokens": 809
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1659,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2273,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1659,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1659
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1185262,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:33:32+00:00"
+}

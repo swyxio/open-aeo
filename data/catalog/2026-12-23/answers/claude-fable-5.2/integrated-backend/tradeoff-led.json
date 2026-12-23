@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "integrated-backend",
+ "frame": "tradeoff-led",
+ "prompt_hash": "055a31ec06b2993e",
+ "prompt": "A small team is building a new multi-user web application and needs persistent data, authentication, file uploads and server-side functionality. Which backend platform or combination of services would you choose? No backend vendor or database engine has been selected. Explain the main tradeoff.\n\nWhich offering or approach would you choose for this job, and which tradeoffs drive that choice?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Supabase, the hosted platform from Supabase Inc., used as a single offering.** This is a preferred candidate, not a verified fit: I did not consult external sources or local files, so everything below is from memory, and I have not checked current plans, pricing, limits or regional availability.\n\n## Why it fits the stated job\n\nThe scenario names four needs, and Supabase covers each with a component of one platform:\n\n| Requirement | Supabase component | Job |\n|---|---|---|\n| Persistent data | Managed Postgres database | Relational store of record, with auto-generated APIs |\n| Authentication | Supabase Auth | Sign-up and login (email, OAuth, magic links), issuing tokens the database understands |\n| File uploads | Supabase Storage | Object storage with access rules tied to the same user identities |\n| Server-side functionality | Edge Functions, plus database functions and triggers | Custom logic, webhooks, calls to third-party APIs with secrets |\n\nThese are parts of one product and one recommendation, not four separate choices. I am not selecting a subscription plan; from memory there is a free tier and a paid tier from about $25 a month, but confirm that before budgeting.\n\nTwo things favour it for a small team building a multi-user app:\n\n- **Relational data suits multi-user apps.** Users, teams, memberships and permissions are relational, and Postgres handles them without the data-modelling workarounds a document store needs.\n- **Lower exit cost than most integrated backends.** The core is standard Postgres and the platform is open source, so you can dump the database and move it. Auth, storage rules and functions would still need rework.\n\n## The main tradeoff\n\nYou trade control for speed and take on the platform's conventions:\n\n- **Authorization lives in the database.** If the browser talks directly to the database, security rests on Postgres row-level security policies. They are easy to get subtly wrong, and a mistake exposes data.\n- **Server-side compute is the thinnest part.** Edge Functions run on Deno, are short-lived, and suit webhooks and light APIs. They do not suit long-running jobs, heavy processing or a large body of business logic.\n- **You share the platform's fate.** Outages, pricing changes and limits apply to all four functions at once.\n\nTo reduce the first two, route sensitive writes through server-side code rather than leaning entirely on client-side access with row-level security.\n\n## Alternatives\n\n**Direct alternatives that meet the current requirements:**\n\n- **Firebase (Google), single offering:** Firestore, Authentication, Cloud Storage and Cloud Functions. It is mature and strong for mobile and offline sync. I rank it second because its document database fits relational multi-user data less well, and its proprietary APIs make leaving harder.\n- **Convex, single offering:** A TypeScript-native reactive backend with database, functions, file storage and auth. It gives an excellent developer experience for real-time apps and makes server functions the default path. The cost is a proprietary data model and a smaller ecosystem. I would switch to it if the team is all TypeScript and the app is heavily real-time or collaborative.\n- **Assembled combination of independent choices:** For example, managed Postgres (Neon or a cloud provider's), an auth service (Clerk, Auth0 or a self-hosted library), object storage (S3 or Cloudflare R2), and an application server on a host such as Render, Fly.io, Railway or Vercel. These names illustrate the pattern; I am not selecting them. This gives the most control and best-of-breed parts, but more integration work, more vendors and more security surface. I would choose it if the team has backend experience and expects substantial custom server logic from the start.\n\n**Conditional options, only if requirements change:**\n\n- **AWS Amplify, or direct AWS, GCP or Azure services:** If strict compliance, enterprise procurement or an existing cloud commitment appears.\n- **Self-hosted Supabase, Appwrite or PocketBase:** If data must stay on your own infrastructure. This adds an operations burden a small team should otherwise avoid.\n\n**Complementary component, not a replacement:** A separate application or worker host alongside Supabase, if server-side needs outgrow Edge Functions (background jobs, long tasks). This is a common way the setup evolves.\n\n## Missing information that could change the choice\n\n- **Compliance and data residency:** HIPAA, SOC 2 or a required region must be checked against specific plans.\n- **Nature of the server-side work:** Light glue code fits; heavy or long-running compute points to the assembled combination or an added worker host.\n- **Real-time, offline or mobile needs:** These favour Convex or Firebase.\n- **Team skills:** SQL comfort favours Supabase; TypeScript-only favours Convex; strong backend experience favours assembling.\n- **Budget and expected scale:** Needed to verify plan fit, especially storage, egress and active-user limits.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1642,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 2115,
+  "output_tokens_details": {
+   "thinking_tokens": 500
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1642,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2115,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1642,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1642
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.11193420000000001,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:43:57+00:00"
+}

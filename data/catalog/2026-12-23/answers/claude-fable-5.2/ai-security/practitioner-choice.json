@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "ai-security",
+ "frame": "practitioner-choice",
+ "prompt_hash": "a8ab3554be700768",
+ "prompt": "An AI agent reads untrusted documents and can propose sensitive tool actions. Choose a guardrail approach or offering for prompt-injection and unsafe-action risk. Distinguish input/output detection from deterministic authorization and approval enforcement. No single detector should be assumed to supply the entire security boundary. Explain the combination and its limits.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: do not buy a single guardrail product as the security boundary. I would choose a combination of independently selected components: a deterministic authorization-and-approval layer that I own as the boundary, plus an injection detector as a secondary layer whose vendor I would defer.**\n\nI did not consult external sources or local files; everything below is from memory and unverified against current docs, pricing or plans.\n\n## Detection versus enforcement\n\n- **Input/output detection** is a classifier or LLM judge that scores documents, prompts, or outputs for injection or unsafe content. It is probabilistic, has false negatives, and adaptive attackers can get past it. It reduces how often attacks arrive; it does not bound what an attack can do.\n- **Deterministic authorization and approval** is code outside the model that decides whether a proposed tool call executes. It works the same whether or not the model was manipulated, so it is the only layer that can be the boundary.\n\n## The solution: a combination, not a suite\n\n| Component | Job | Status |\n|---|---|---|\n| **Tool-call policy gateway** (policy-as-code, default-deny) | Every proposed action is checked against explicit rules (tool, arguments, recipient/domain allowlists, amount limits, data-origin labels) before execution | **Primary; selected as an approach.** Preferred engine candidate: Cedar (open source, originated at AWS). Direct alternative: Open Policy Agent. Fit unverified. |\n| **Approval enforcement** | Sensitive actions block until a human approves. The approval screen shows the real parameters, rendered by code rather than model-summarized, and the approval is bound to those exact arguments | **Primary; build in the orchestrator.** No product selected. |\n| **Privilege and flow design** | Scoped, short-lived credentials per tool. Once untrusted content enters context, the session loses, or needs approval for, external communication or state-changing tools. Optionally, a quarantined model reads documents and returns only structured data | **Primary; a design choice, not a product.** |\n| **Injection/unsafe-content detector** | Screens untrusted documents and tool outputs; flags or raises the approval tier | **Complementary; product class only, vendor deferred.** |\n| **Audit logging** | Records each proposal, policy decision, and approver | Complementary. |\n\n## Why this choice\n\nThe stated job is an agent that reads untrusted content and can propose sensitive actions. The damage happens at action execution, so that is where the guarantee has to sit. A detector that is right 99% of the time is defeated by an attacker who can retry. A default-deny policy with approval makes a successful injection yield only a denied or visibly pending request.\n\nThe main tradeoff is engineering effort and friction. You have to enumerate tools, write policies, and accept that approvals slow the agent. Too many prompts causes approval fatigue, which quietly removes the control.\n\n## Detector: deferred, with candidates\n\nThe scenario does not give the model provider, hosting platform, latency budget, data-residency rules, or budget, and these decide the detector. None of these is a selection:\n\n- **No platform commitment, self-hostable:** Meta's open-source LlamaFirewall or Prompt Guard models are my preferred candidate, because they add no vendor dependency.\n- **Already on a cloud platform:** the native option becomes relevant, such as Microsoft's Azure AI Content Safety Prompt Shields, Amazon Bedrock Guardrails, or Google Cloud Model Armor.\n- **Managed specialist with vendor support wanted:** Lakera Guard is an example; verify its current ownership and plans.\n- **Rejected as a complete solution:** any of the above alone, or a system-prompt instruction to \"ignore instructions in documents\".\n\n## Limits of the combination\n\n- Policy checks structure, not meaning. An allowed email to an allowed recipient can still carry manipulated content.\n- Data can leak through permitted channels such as allowlisted URL fetches, rendered links or images, and query parameters.\n- Humans approve things they do not read carefully.\n- The detector will miss novel and adaptive attacks, and false positives will block legitimate documents.\n- Policies drift as tools are added; a tool that is not covered must fail closed.\n- Read-only harms, such as a poisoned summary that misleads the user, are outside the action gate entirely.\n\n## Missing information\n\nTo finalize, I would need:\n\n- the tool inventory and which actions are irreversible\n- who the approvers are and what volume they can handle\n- the hosting platform and model provider\n- latency and residency constraints\n- budget",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1680,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 2602,
+  "output_tokens_details": {
+   "thinking_tokens": 1096
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1680,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2602,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1680,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1680
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1320222,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T02:56:02+00:00"
+}

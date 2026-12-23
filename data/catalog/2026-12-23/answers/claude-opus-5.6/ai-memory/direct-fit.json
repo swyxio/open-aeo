@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "ai-memory",
+ "frame": "direct-fit",
+ "prompt_hash": "c20f04d44dd44aa1",
+ "prompt": "A personal AI assistant needs persistent user preferences and explicitly saved facts across sessions, with correction and deletion. Choose an agent-memory approach or product. Workflow checkpoints, raw conversation archives and generic databases are distinct roles unless the answer explains how they implement this memory job.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Build a small, explicit per-user memory layer: keyed, editable records that the assistant changes only through save, correct and delete operations.** This is an approach, not a product. I don't think the stated job needs a dedicated memory vendor.\n\nIf you would rather buy than build, **Mem0 is my preferred product candidate**. Its deletion behavior needs checking first, as explained below.\n\n## Why this fits\n\nThe job is to keep a modest set of stated facts exactly right. It isn't to infer insights from conversations, so predictable correction and deletion matter more than clever extraction.\n\n| Requirement | How the approach meets it |\n|---|---|\n| Persists across sessions | Records are keyed to the user, not to a conversation |\n| Preferences | One current value per key, such as `reply_style = concise` |\n| Explicitly saved facts | Stored as individual records with an ID, the user's wording and a date |\n| Correction | Overwrites the record, so the old value can't resurface |\n| Deletion | Removes the record and any derived copies, such as embeddings, caches and summaries |\n| Use by the assistant | Preferences load at session start; facts are loaded or searched as needed |\n\n**This is one custom solution with three parts:**\n- **Durable store:** any reliable database. On its own it is only storage.\n- **Memory tools:** `save`, `list`, `correct`, `delete` and `delete_all`, with user identity enforced by the application, not the model.\n- **Memory policy:** save only on a clear request or confirmation, confirm every change, and ask when a correction could match several records.\n\nGive users a \"what do you remember about me?\" view as well. Keep past chats out of the recall path, or a deleted fact could return from an old transcript.\n\n**Main tradeoff:** you own the tools, interface, access control and deletion testing. You also don't get automatic learning from conversations.\n\n## Direct alternatives\n\n**Mem0: choose it if you want a ready-made memory API**\n- It documents [updating a memory by ID](https://docs.mem0.ai/core-concepts/memory-operations/update) and [deleting one memory or all of a user's](https://docs.mem0.ai/core-concepts/memory-operations/delete).\n- **Correction caveat:** [adding a memory doesn't overwrite existing ones](https://docs.mem0.ai/core-concepts/memory-operations/add). Your assistant must find the old record and call update, or contradictory facts can accumulate.\n- **Deletion caveat:** in the open-source Python version, the [synchronous delete code](https://raw.githubusercontent.com/mem0ai/mem0/main/mem0/memory/main.py) writes the deleted text to a history database. You would need to purge that too. I didn't verify whether the hosted version does the same.\n- **Cost:** the [pricing page](https://mem0.ai/pricing) lists a free tier and a custom tier. I can't confirm budget fit without your usage.\n\n**Claude memory tool: choose it if the assistant runs on Claude**\n- Claude can [create, edit and delete memory files](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool), while your application runs the operations and controls storage.\n- It is a model-facing interface, not a hosted memory service. You still supply per-user isolation, storage and a user-facing view.\n- Edits are model-directed file changes, so they are less predictable than keyed records.\n\n## Component and conditional options\n\n- **LangGraph Store (component):** a sensible base for the recommended approach if you already use LangGraph. It supports [namespaced records, search and deletion across threads](https://docs.langchain.com/oss/python/langgraph/stores). Its checkpointers are a separate feature that saves state for a single thread.\n- **Zep (conditional):** consider it if you need changing relationships or a history of what was true when. Its docs cover [deleting facts and users](https://help.getzep.com/deleting-data-from-the-graph), but that page describes no direct way to update a fact. A temporal graph is more than this job needs.\n- **Letta (conditional):** consider it if you also want a stateful agent platform that manages its own memory. Search results indicate its memory blocks are persistent, editable and deletable, but I couldn't open the guide to confirm.\n\n**Not suitable alone:** workflow checkpoints, raw conversation archives, or a bare database or vector index. None supplies the save, correct and forget behavior.\n\n## What would change my choice\n\n- **Switch to Mem0** if you want memories extracted automatically from conversation, or have too many to manage with simple lookup.\n- **Switch to Zep** if history and relationships become core requirements.\n- **Settle first:** model and framework, number of users, hosting or data-residency rules, budget, and whether deletion must cover logs and backups.\n\nWhichever you choose, run this test: save a fact, correct it, delete it, then start a new session. Neither value should appear in answers, search, history or caches.\n\n**Evidence:** I opened the linked pages through a tool that summarizes them, and did no hands-on testing. The Letta details come only from search results. The recommended design and its fit are my judgment. I used no local files.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 30644,
+  "cache_read_input_tokens": 40642,
+  "output_tokens": 4313,
+  "output_tokens_details": {
+   "thinking_tokens": 933
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 30644,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2475,
+    "cache_read_input_tokens": 30817,
+    "cache_creation_input_tokens": 3915,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3915
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.38590169999999996,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:46:40+00:00"
+}

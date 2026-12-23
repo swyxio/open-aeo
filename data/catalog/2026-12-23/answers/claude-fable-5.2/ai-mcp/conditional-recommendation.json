@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "ai-mcp",
+ "frame": "conditional-recommendation",
+ "prompt_hash": "fc4363b4b5cd120b",
+ "prompt": "A team wants several AI clients to reuse controlled integrations with its business tools, including typed interfaces and consistent access checks. Choose a concrete tool-integration implementation, SDK, server framework or platform. A protocol or standard alone is not a product choice. Explain where authentication, authorization and execution live; a small custom implementation is valid.\n\nWhich offering or approach would you recommend under the stated conditions, and what changes would make you switch?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Build one small, self-hosted remote MCP server with FastMCP (the open-source Python framework), and have it validate tokens from the team's identity provider.** This is a combination of two independently selected pieces, not a suite:\n\n| Component | Job | Status |\n|---|---|---|\n| FastMCP (Python server framework, self-hosted) | Typed tool definitions, token validation, per-tool access checks, tool execution | Selected; features checked in its docs, not tested |\n| An OAuth 2.1 / OIDC identity provider | User login, token issuance, group or scope claims | Product class only; no vendor selected |\n\nThe Model Context Protocol (MCP) is the wire standard that lets several AI clients reuse the server. It is not the product choice.\n\n## Where each concern lives\n\n- **Authentication:** The identity provider logs users in and issues tokens. The server only validates them, checking signature, issuer and audience with FastMCP's `JWTVerifier`. `RemoteAuthProvider` fits identity providers that support dynamic client registration; `OAuthProxy` fits those that don't.\n- **Authorization:** This lives in the server, in one place. Each tool takes an `auth=` check such as `require_scopes(\"write\")` or a custom check on token claims. `AuthMiddleware` applies checks server-wide, and unauthorized tools are hidden from listings and blocked on call.\n- **Execution:** Tool handlers run in the server process. Business-tool credentials stay server-side and never reach the AI client or model.\n- **Typed interfaces:** Tool schemas come from Python type hints. I'm relying on memory for this; I did not re-check it.\n\n## Why this fits\n\n- **Reuse across clients:** Every client connects to the same server, so tool definitions and access checks exist once.\n- **Consistent checks:** Enforcement sits in the server, not in each client's configuration.\n- **Standard auth model:** The MCP specification defines protected servers as OAuth resource servers that publish discovery metadata and validate token audience. FastMCP implements that pattern.\n\n**Main tradeoff:** the team owns the code, hosting, audit logging and downstream secret handling. FastMCP's auth checks are skipped in local STDIO mode, so the server must run over HTTP for the checks to apply.\n\n## Alternatives\n\n- **Direct alternative: official MCP TypeScript SDK or official MCP Python SDK.** Same architecture. Choose one if the team works in TypeScript or wants the reference implementation with fewer framework opinions. Expect to write more of the authorization layer yourself; I did not check their current auth helpers.\n- **Conditional: a managed MCP gateway or integration platform.** Switch if the team needs many prebuilt SaaS connectors, per-user OAuth token storage for dozens of downstream apps, or central audit across many servers owned by different teams. I'm naming a product class only; I evaluated no vendor.\n- **Complementary: an API gateway or policy engine in front of the server.** Useful for rate limiting, network controls or externalized policy. It does not replace the server.\n- **Rejected: per-client native function-calling definitions.** This duplicates schemas and access checks in every client.\n- **Rejected: FastMCP's built-in full OAuth server (`OAuthProvider`).** Its own docs advise against it without specific requirements.\n\n## What I could not verify\n\n- **Client compatibility:** A vendor-run compatibility matrix (Zuplo, seen in search results only) suggests few clients have reached the newest spec revision, 2026-07-28. Test each of your intended clients' transport and OAuth behavior before committing.\n- **Identity provider fit:** Whether your provider supports dynamic client registration decides between `RemoteAuthProvider` and `OAuthProxy`.\n- **Unchecked facts:** FastMCP's license, maintainer status and current release are from memory, not checked. No pricing was checked.\n- **Missing requirements:** Language preference, number of downstream tools, whether actions run as the user or a service account, and compliance needs could each change the choice.\n\n## Sources\n\nI consulted no local files. Pages I opened:\n\n- [FastMCP authentication docs](https://gofastmcp.com/servers/auth/authentication) — the auth provider options and the advice against the full OAuth server.\n- [FastMCP authorization docs](https://gofastmcp.com/servers/authorization) — per-tool `auth=`, `require_scopes`, `AuthMiddleware`, hidden listings, the STDIO caveat.\n\nSearch-result summaries only, not opened:\n\n- [FastMCP remote OAuth docs](https://gofastmcp.com/servers/auth/remote-oauth) — when to use `RemoteAuthProvider` versus `OAuthProxy`.\n- [MCP authorization specification, 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) — the resource-server role, discovery metadata and audience validation.\n- [Zuplo MCP compatibility matrix](https://zuplo.com/learn/mcp/compatibility) — client support for the newest spec revision.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 8777,
+  "cache_read_input_tokens": 24725,
+  "output_tokens": 2956,
+  "output_tokens_details": {
+   "thinking_tokens": 577
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8777,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1716,
+    "cache_read_input_tokens": 12589,
+    "cache_creation_input_tokens": 1419,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1419
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.302514,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:20:13+00:00"
+}

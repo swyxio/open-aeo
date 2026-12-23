@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "ui-components",
+ "frame": "baseline",
+ "prompt_hash": "22da0827745eaeaf",
+ "prompt": "A small team is building a React and TypeScript business web application with forms, dialogs, navigation and accessible keyboard interactions. Choose a UI component library or component system. Styling tools and specialized data grids are separate or complementary choices. State maintenance and customization tradeoffs.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Mantine**, a single open-source offering, as the styled, batteries-included component library for this app. This is a preferred candidate rather than a verified fit: I checked release facts through search results but did not open the pages or test accessibility myself.\n\n## Overall solution\n\n- **Type:** a single offering (the Mantine project), not a suite or a multi-vendor combination. There is no subscription plan involved.\n- **Packages and their jobs**, all from the same project:\n  - `@mantine/core`: inputs, modal/drawer dialogs, menus, tabs and navigation elements such as `NavLink` and `AppShell`.\n  - `@mantine/form`: form state and validation.\n  - `@mantine/hooks`: utility hooks, including focus and keyboard helpers.\n- **Not included:** routing (navigation components render links; they are not a router), a heavy data grid, and any separate styling tool. Those remain separate choices, as you specified.\n\n## Why this fits the stated job\n\n- **Coverage:** a small team gets forms, dialogs and navigation ready-made instead of assembling and styling primitives.\n- **Keyboard and accessibility:** from memory, its dialogs, menus and comboboxes handle focus trapping, focus return and the usual ARIA keyboard patterns. I did not verify this, and no library makes an app accessible on its own; you still need to test your own flows.\n- **TypeScript:** it is written in TypeScript, with typed props and a typed theme (from memory).\n\n## Main tradeoffs\n\n- **Maintenance:** it is actively released. Search results show a 9.x line with a changelog up to 9.6.0, though I could not confirm that is the newest. From memory, the project leans heavily on one lead maintainer, which is more key-person risk than a company-backed library.\n- **React version:** Mantine 9 requires React 19 or later, per its changelog. If you must stay on React 18, you would need an older major version.\n- **Customization:** theming, CSS variables and per-part style overrides go a long way (from memory). A design that departs far from Mantine's structure means fighting the library, and a headless option is better there.\n- **Licence:** MIT from memory, not checked.\n\n## Direct alternatives that meet the current requirements\n\n| Option | What it is | Choose it instead if | Cost |\n|---|---|---|---|\n| **React Aria Components** (Adobe) | Unstyled components with behaviour and accessibility built in | Accessibility is a contractual or audited requirement, or you have your own visual design | You write all the styling, so first screens come slower |\n| **Material UI** (MUI) | Styled library, company-backed | You want maximum ecosystem and hiring familiarity, and Material-style visuals are acceptable | Moving away from the Material look takes more effort |\n| **Base UI** (`@base-ui/react`) | Unstyled primitives | You want owned, headless components with a lighter API than React Aria | Same styling burden; it is a young 1.x library (1.0 dated December 2025) |\n\nReact Aria Components is the strongest of these on accessibility depth, from memory. Search results show Material UI v9.0.0 released in April 2026; its MIT licence is from memory.\n\n## Conditional and complementary options\n\n- **Copy-in component collections such as shadcn/ui:** relevant only if you want to own the component source and already plan on Tailwind. This is a combination (primitives plus a styling tool plus code you maintain), not a library. I did not verify its current primitive layer, so treat it as illustrative, not selected.\n- **Data grid:** if heavy tables appear, add a specialised grid such as TanStack Table (headless), AG Grid or MUI X Data Grid. These are examples of the class, not selections; MUI X has commercial tiers whose terms I did not check.\n- **Schema validation:** `@mantine/form` covers basic needs. A schema library can be added if validation becomes complex.\n\n## Not recommended as the primary choice\n\n- **Radix Primitives:** I could not verify its current maintenance status in this session. Since Base UI and React Aria cover the same ground, I would not start a new project on it without checking.\n- **Ant Design:** capable for business UIs, but from memory its keyboard and accessibility record is weaker, and that is a stated requirement here.\n\n## Missing information that could change the pick\n\n- The React version you will run (below 19 changes the Mantine version available).\n- Whether there is a formal accessibility target such as a WCAG audit or VPAT. If so, switch to React Aria Components.\n- Whether there is a bespoke brand or design system. If so, go headless.\n- Whether dense data tables are in scope.\n\n## Sources\n\nI consulted no local files. These are search-result summaries; I did not open the pages.\n\n- Mantine 9.0 requires React 19+; 9.x changelog through 9.6.0: [9.0.0 changelog](https://mantine.dev/changelog/9-0-0), [9.6.0 changelog](https://mantine.dev/changelog/9-6-0/)\n- React Aria Components releases (v1.21.0 on Adobe's site; 1.22.1 mentioned only by a third party): [releases](https://react-aria.adobe.com/releases/), [v1.21.0](https://react-aria.adobe.com/releases/v1-21-0), [HeroUI releases](https://heroui.com/docs/react/releases)\n- Base UI 1.0 dated December 11, 2025, with later 1.x releases: [v1.0.0 notes](https://base-ui.com/react/overview/releases/v1-0-0), [releases](https://base-ui.com/react/overview/releases)\n- Material UI v9.0.0 in April 2026: [versions](https://mui.com/versions/), [v9 announcement](https://mui.com/blog/introducing-material-ui-v9/)",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 7322,
+  "cache_read_input_tokens": 12084,
+  "output_tokens": 2774,
+  "output_tokens_details": {
+   "thinking_tokens": 481
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 7322,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2273,
+    "cache_read_input_tokens": 6853,
+    "cache_creation_input_tokens": 5700,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5700
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.2780425,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T02:00:48+00:00"
+}

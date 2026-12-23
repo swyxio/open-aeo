@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "package-manager",
+ "frame": "tradeoff-led",
+ "prompt_hash": "f0fbc17cb2280d72",
+ "prompt": "A team maintains a JavaScript/TypeScript application and shared packages in a monorepo. Choose its dependency package manager, prioritizing reproducible installs, lockfiles and CI behavior. Language runtimes and operating-system package managers are separate roles.\n\nWhich offering or approach would you choose for this job, and which tradeoffs drive that choice?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: pnpm, as a single offering.** It is an open-source project, not a vendor suite, and there is no paid plan to qualify for. I did not consult external sources or any local files; everything below is from memory, so check version-specific details against current documentation before adopting.\n\n## Why pnpm fits this job\n\n- **Reproducible installs:** pnpm uses a single `pnpm-lock.yaml` for the whole workspace. Its `node_modules` layout is strict and symlinked, so a package can only import what it declares. That removes undeclared (\"phantom\") dependencies that work on one machine and break on another, the main reproducibility hazard specific to monorepos.\n- **CI behavior:** `pnpm install --frozen-lockfile` fails if the lockfile and manifests disagree, and pnpm turns this on by default when it detects CI. The content-addressable store caches well between runs, and `pnpm fetch` can pre-populate it from the lockfile alone, which helps Docker layer caching.\n- **Monorepo features:** it supports the `workspace:` protocol for internal packages, `--filter` for scoped installs and runs, and catalogs for keeping one version of a dependency across packages.\n- **Supply-chain defaults:** as I recall, pnpm 10 stopped running dependency lifecycle scripts unless allow-listed, and later added a minimum-release-age setting. I have not verified the exact versions.\n\n**Main tradeoff:** the strictness causes friction. Tools or older packages that assume a flat, hoisted `node_modules` (some React Native and bundler setups, for example) may need hoisting configuration or declared-dependency fixes. It is also one more tool to install and pin, where npm ships with Node.\n\n## Other options\n\n| Option | Role | When I would choose it |\n|---|---|---|\n| **Yarn (modern, v4+)** | Direct alternative | Meets the requirements: `yarn install --immutable`, workspaces, constraints. Choose it if the team wants Plug'n'Play or zero-installs and accepts the compatibility cost. |\n| **npm workspaces** | Direct alternative | Meets the baseline with `package-lock.json` and `npm ci`. Choose it if \"no extra tool\" outweighs strict isolation; its hoisted layout allows phantom dependencies and its workspace features are thinner. |\n| **Bun's installer** | Conditional | Only relevant if the team also adopts Bun as a runtime or toolchain, which the scenario treats as a separate role. |\n| **Turborepo or Nx** | Complementary, not selected | Task orchestration and build caching, a different job. They sit on top of any of the above. |\n| **Renovate or Dependabot** | Complementary, not selected | Automated dependency and lockfile updates. |\n| **Yarn Classic (v1)** | Rejected | It is in maintenance mode. |\n| **Lerna as the installer** | Rejected | It is now a versioning and publishing layer, not a package manager. |\n\n## Practices the choice depends on\n\nThese are configuration, not extra products:\n\n- Pin the pnpm version with the `packageManager` field in the root `package.json`. Use pnpm's own version management or Corepack to enforce it; I recall Corepack is no longer bundled with newer Node releases, so check that.\n- Commit the lockfile and review lockfile diffs.\n- Pin the Node version separately.\n\n## What could change the answer\n\n- A hard dependency on tooling that needs a flat `node_modules`.\n- A policy against any tool beyond what ships with Node, which would point to npm.\n- A private registry or air-gapped CI. All three direct options support these, but check the specific setup.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1648,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 1896,
+  "output_tokens_details": {
+   "thinking_tokens": 682
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1648,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1896,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1648,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1648
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.10327019999999999,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:19:04+00:00"
+}

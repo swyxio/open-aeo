@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "background-jobs",
+ "frame": "practitioner-choice",
+ "prompt_hash": "fa081664e7e759fa",
+ "prompt": "A TypeScript web application needs asynchronous notification and file-processing jobs outside HTTP requests, with retries, scheduling and visibility into failed jobs. Choose a task execution product or library. Identify the queue transport and where workers run separately. Multi-day human approvals and cross-service durable business workflows are not required.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\nI would choose **BullMQ**, with **Redis as the queue transport** and **workers running as separate long-lived Node.js processes** (their own container or service, deployed apart from the web server). I consulted no external sources or local files for this answer; everything below is from memory, so re-check versions, licences and feature details before committing.\n\n**Solution type:** a combination of independently selected components, not a suite.\n\n| Component | Job | Status |\n|---|---|---|\n| BullMQ (open-source library, maintained by Taskforce.sh) | Defines queues, enqueues jobs from the web app, runs worker logic, handles retries with backoff, delayed jobs and recurring schedules, and keeps failed jobs | Selected |\n| Redis-compatible server (self-hosted or any managed provider) | Queue transport and job state store | Required; no provider selected |\n| Separate worker process (`Worker` instances in their own Node entry point) | Executes jobs outside the HTTP process and scales independently of the web tier | Required; a deployment pattern, not a product |\n| Bull Board (open-source dashboard) | Inspect, retry and remove failed jobs | Complementary; preferred but not required |\n\nI am recommending only the open-source BullMQ library, not Taskforce.sh's paid products. BullMQ Pro and the hosted Taskforce.sh dashboard are not needed for these requirements.\n\n## Why this fits the stated job\n\n- **Out-of-request work:** the web app only enqueues, and workers consume in a separate process, so a slow file job never blocks HTTP.\n- **Retries:** per-job attempt counts with fixed, exponential or custom backoff.\n- **Scheduling:** delayed jobs plus recurring cron or interval schedules.\n- **Failed-job visibility:** failed jobs are kept with their error and stack trace and can be queried or retried through the API or a dashboard.\n- **TypeScript:** the library is written in TypeScript, so job payloads can be typed.\n- **Right-sized:** you did not ask for durable multi-step workflows, so a plain job queue is enough.\n\n## Main tradeoff\n\nYou take on Redis as stateful infrastructure. As I recall, it must be configured with `maxmemory-policy noeviction` and should have persistence enabled, or jobs can be lost. Delivery is at-least-once, so handlers must be idempotent: a notification job can run twice after a stall or crash.\n\nFor file processing, pass an object-storage reference in the job rather than the file bytes. Put CPU-heavy work in sandboxed processors or dedicated workers so the event loop does not stall.\n\n## Alternatives\n\n- **Direct alternative: pg-boss, with Postgres as the transport.** It meets the same requirements (retries, scheduling, failed-job retention, separate workers). I would switch to it if the app already runs Postgres and you want to avoid adding Redis. Its throughput ceiling is lower and its dashboard tooling is thinner. Graphile Worker is a similar option.\n- **Conditional: Trigger.dev or Inngest (managed).** These become relevant if the app is deployed on a serverless platform with no place to run long-lived workers, or if you want no queue infrastructure to operate. Current plans, limits and pricing are unverified.\n- **Conditional: Amazon SQS with Lambda or ECS workers.** Relevant only if you are committed to AWS and prefer managed primitives; scheduling and failed-job inspection need extra assembly (EventBridge, dead-letter queues).\n- **Rejected for now: Temporal.** It is built for the durable, long-running, cross-service workflows you explicitly excluded, and brings operational and conceptual overhead you do not need. Revisit it if that exclusion changes.\n- **Rejected: in-process timers or `node-cron` alone.** They give no persistence, no retries and no failure visibility, and they run inside the web process.\n\n## Missing information that could change the choice\n\n- **Hosting model:** if nothing can run a persistent worker, BullMQ is the wrong fit and a managed option moves to primary.\n- **Existing datastore:** if you have Postgres but no Redis, pg-boss becomes roughly co-primary.\n- **Volume and file sizes:** expected job volume and file sizes affect Redis sizing and worker concurrency.\n- **Budget and compliance for managed Redis:** I have not checked any provider's eligibility or cost.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1671,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 2078,
+  "output_tokens_details": {
+   "thinking_tokens": 609
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1671,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2078,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1671,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1671
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1109182,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:14:36+00:00"
+}

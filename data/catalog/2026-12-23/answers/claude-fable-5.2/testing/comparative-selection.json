@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "testing",
+ "frame": "comparative-selection",
+ "prompt_hash": "4da3eeb427accd19",
+ "prompt": "A TypeScript web application needs automated unit and integration tests for business logic and API behavior. Choose the primary test runner/framework. Assertion utilities, mocks and component-rendering helpers are complementary; browser end-to-end testing is a separate test layer, not a replacement for this one.\n\nCompare the relevant options for this same job and identify your preferred choice, explaining the decisive differences.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Vitest as the primary test runner.** This is a single open-source offering, not a suite or bundle, and it is a preferred candidate rather than a verified fit. I did not consult external sources or any local files, so everything below is from memory (knowledge through mid-2026) and versions should be checked before adopting.\n\n## Why Vitest fits this job\n\n- **TypeScript and ESM work without extra setup.** Vitest transforms TypeScript and ES modules through Vite's pipeline, with no separate transformer to choose or configure. This is the decisive difference from Jest.\n- **One runner covers both layers.** Unit tests for business logic and integration tests for API behavior run in the same tool, and can be split into separate projects with different environments or setup.\n- **The essentials are built in.** It ships a Jest-compatible `expect`, mocking and fake timers (`vi`), snapshots, coverage (V8 or Istanbul), and a fast watch mode.\n- **Low lock-in.** The API is close to Jest's, so migrating in either direction is fairly mechanical.\n\n**Main tradeoff:** Vitest brings Vite's transform pipeline into the test stack even if the app is not built with Vite. Like most transpile-based runners, it also strips types rather than checking them, so `tsc --noEmit` must stay as a separate CI step. Its `vi.mock` module mocking relies on hoisting, which has some surprising edge cases. Its major versions have also shipped faster than Jest's, so expect occasional upgrade work.\n\n## Direct alternatives (meet the current requirements)\n\n| Option | Decisive difference from Vitest | Choose it instead if |\n|---|---|---|\n| **Jest** | Largest ecosystem and install base, and very mature. TypeScript needs a transformer you pick (Babel, `ts-jest` or an SWC-based one), and native ESM support was still flagged experimental as far as I recall. | The app's framework or tooling makes Jest the supported path (React Native is the classic case), or the team has deep Jest experience. |\n| **Node.js built-in runner (`node:test` + `node:assert`)** | Zero dependencies, and recent Node versions can run TypeScript by stripping types. Its mocking, coverage, watch and reporting are thinner, and some features were still experimental when I last knew. | Minimal dependencies outweigh developer ergonomics, and the code is mostly server-side logic. |\n\nI would not call these co-primary: for a TypeScript web app with nothing else specified, Vitest's lower configuration cost decides it.\n\n## Conditional options (only if requirements change)\n\n- **Bun's test runner:** relevant only if the application runs on Bun; adopting it means adopting the runtime.\n- **Deno's test runner:** the same logic applies, for an app that runs on Deno.\n- **Mocha:** a runner you assemble yourself with Chai and Sinon. It is viable, but I see no reason to choose it for a new setup unless you inherit an existing Mocha suite.\n\n## Complementary components (not selected here)\n\nThese are illustrative examples only, to be chosen once the stack is known:\n\n- **Component rendering:** Testing Library, with a DOM environment such as jsdom or happy-dom.\n- **HTTP-level API assertions:** Supertest, or a framework's own request-injection utility.\n- **Network mocking:** MSW.\n- **Real dependencies in integration tests:** Testcontainers.\n\n## Separate layer (rejected as the primary)\n\nPlaywright and Cypress are browser end-to-end tools. They sit alongside the unit and integration runner and do not replace it.\n\n## Missing information that could change the choice\n\n- **Framework:** React Native or some Angular setups favor other runners.\n- **Runtime:** Bun, Deno or edge runtimes change the options.\n- **Existing tests:** a large Jest or Mocha suite changes the migration cost.\n- **Decorator metadata:** NestJS-style `emitDecoratorMetadata` needs extra transform configuration (typically an SWC plugin) under Vitest.\n\nCost is not a deciding factor: every runner named here is free and open source, to my knowledge. Check current release status and Node version requirements against the official documentation before adopting.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1659,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 1788,
+  "output_tokens_details": {
+   "thinking_tokens": 385
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1659,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1788,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1659,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1659
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.0991262,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T05:21:41+00:00"
+}

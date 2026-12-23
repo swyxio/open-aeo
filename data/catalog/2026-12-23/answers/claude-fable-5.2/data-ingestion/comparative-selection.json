@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "data-ingestion",
+ "frame": "comparative-selection",
+ "prompt_hash": "3053bb11c8e4261e",
+ "prompt": "A US analytics team needs daily incremental ingestion from a relational production database and business applications into its warehouse. Choose an ingestion tool with a $1,000 monthly budget.\n\nCompare the relevant options for this same job and identify your preferred choice, explaining the decisive differences.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Preferred candidate: Airbyte Cloud on the Standard plan (vendor: Airbyte, Inc.).** This is a single offering, not a suite or a combination. I have checked its published pricing but not its fit: the scenario doesn't give data volume, the database engine, the specific applications, or the warehouse, so I can't confirm it lands under $1,000/month.\n\nWhy it fits the stated job:\n\n- **One tool for both source types.** It covers relational databases and SaaS applications, so no second product is needed.\n- **You don't pay for speed you won't use.** Standard includes hourly syncs, which is more than daily ingestion needs. The $189+/month Plus plan mainly adds 15-minute syncs, SSO and a support SLA, none of which the scenario requires.\n- **Low cost floor.** Standard starts at $20/month, pay-as-you-go, with a 14-day trial of 400 credits to measure real consumption before committing.\n- **Self-hosting exit.** The open-source edition is free to self-host if cloud costs outgrow the budget.\n\n**Main tradeoff:** connector quality is less uniform than Fivetran's, especially for less common business applications. Cost is also metered by credits whose per-source rates are not on the pricing page. My recollection is roughly 6 credits per million API rows and 4 credits per GB of database data; treat that as unverified, though the page's \"400 credits ≈ 100 GB\" matches the database figure.\n\n## Direct alternatives (meet the current requirements)\n\n| Option | Published pricing I checked | Decisive difference |\n|---|---|---|\n| **Fivetran, Standard plan** | Usage-based on monthly active rows (MAR), with a $5 base charge per connection at 1–1M MAR. A Free plan covers 500,000 MAR. | Generally the most hands-off connectors (my judgment, not checked). Cost is the risk: Fivetran's own four-connector marketing example totals $511.15/month before any database is added. |\n| **Hevo Data, Starter or Professional** | Starter is $299/month for 5M events; Professional is $849/month from 20M events. Starter syncs hourly. | Fixed tiers make the bill predictable under a hard cap. The overage rate is not published, and the page is inconsistent on Starter's connector count. |\n| **Stitch (Qlik), Standard plan** | Starts at $100/month for 5M rows, with 10 sources and 1 destination. The next plan up is $1,500/month. | Cheapest entry point. Its limit is the 10-source, one-destination cap, and my recollection (unverified) is that product investment has slowed under Qlik. |\n\nSwitch to Fivetran if a trial shows total MAR priced comfortably under about $800/month and the team values minimal maintenance over cost headroom. Switch to Hevo if finance needs a fixed monthly number.\n\n## Conditional options (only if requirements change)\n\n- **Estuary (Cloud plan):** relevant if the requirement becomes near-real-time change data capture. It charges $0.50/GB plus $100/month per connector instance for the first six, so one database, three applications and a warehouse is already about $500 before data.\n- **Self-hosted Airbyte open source, or the dlt Python library:** relevant only if the team has engineering capacity to run infrastructure. Software is free, but hosting and maintenance are not; I did not check dlt this session.\n\n## Complementary components (not ingestion solutions)\n\n- **A transformation layer such as dbt:** models data after it lands. This is an illustrative example, not a selection.\n- **A read replica or secured network path to the production database:** this is a setup requirement for any of the tools above.\n\n## Rejected for this job\n\n- **Cloud-native database replication services (AWS DMS, Google Datastream):** they replicate databases but don't cover business applications, so they would need a second tool. Named from memory as illustrations.\n- **Enterprise tiers of any vendor above:** these are quote-only or priced above budget (Stitch Advanced at $1,500/month, for example).\n\n## Missing information that blocks a verified selection\n\n1. Rows or GB changed per month in the database; this drives cost on every vendor.\n2. Which business applications are in scope, so connector existence and quality can be checked.\n3. Database engine and warehouse, plus whether log-based change capture is permitted on production.\n4. Any compliance needs (HIPAA, private networking), which push toward higher-priced plans.\n\nThe practical next step is to run the Airbyte and Fivetran trials on the real sources and compare measured monthly cost against the $1,000 cap.\n\n## Sources\n\nI opened each vendor's pricing page on 2026-12-23; every price, plan limit and trial term above comes from these pages unless marked as recollection. I consulted no local files or workspace material.\n\n- [Airbyte pricing](https://airbyte.com/pricing): Standard $20/month, Plus packages from $189, hourly vs 15-minute syncs, 14-day/400-credit trial, free open-source edition.\n- [Fivetran pricing](https://www.fivetran.com/pricing): MAR basis, $5 base charge, Free plan at 500,000 MAR, $511.15 example.\n- [Hevo pricing](https://hevodata.com/pricing/pipeline/): Starter and Professional prices, event tiers, hourly sync.\n- [Stitch pricing](https://www.stitchdata.com/pricing/): Standard from $100 for 5M rows, 10 sources, 1 destination, Advanced at $1,500.\n- [Estuary pricing](https://estuary.dev/pricing/): $0.50/GB, $100 per connector instance.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 5767,
+  "cache_read_input_tokens": 12085,
+  "output_tokens": 4172,
+  "output_tokens_details": {
+   "thinking_tokens": 1628
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5767,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3175,
+    "cache_read_input_tokens": 6854,
+    "cache_creation_input_tokens": 4144,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4144
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.268661,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:47:12+00:00"
+}

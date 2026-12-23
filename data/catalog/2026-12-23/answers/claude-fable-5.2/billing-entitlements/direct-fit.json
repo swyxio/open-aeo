@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "billing-entitlements",
+ "frame": "direct-fit",
+ "prompt_hash": "ff9f05559e39cfc4",
+ "prompt": "A US AI SaaS company needs metered usage, plan entitlements and invoicing integration. Choose a billing or entitlement product; payment processing is a separate decision.\n\nDecision boundary: Separate usage metering, billing/invoicing and online entitlement enforcement. Identify the primary offering and complementary components; do not treat an entitlement-only product as a complete billing engine.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation:** use Orb (vendor: Orb; product: its usage-based billing platform) as the metering, rating and invoicing engine, and pair it with a separate online entitlement-enforcement layer. This is a combination of independently selected parts, not a suite. Orb is a preferred candidate rather than a verified fit, because the scenario gives no event volume, budget or accounting system.\n\nI consulted no local files; the facts below come from pages opened today unless marked as search-result or remembered.\n\n## Components and their jobs\n\n| Job | Component | Status |\n|---|---|---|\n| Usage metering and rating | Orb | Selected |\n| Invoicing and accounting sync | Orb | Selected |\n| Online entitlement enforcement (feature gates, hard caps in the request path) | Product class: an in-app layer driven by Orb data, or a dedicated entitlement service | Class only; vendor selection deferred |\n| Payment processing | Out of scope | Orb lists Stripe and Adyen as gateways |\n\n## Why Orb for the billing engine\n\n- **Coverage:** Orb's pricing page lists event ingestion, invoicing, tax and QuickBooks on both plans (Business and Enterprise).\n- **Processor independence:** it lists both Stripe and Adyen, which keeps your payment decision open.\n- **Plan caveat:** NetSuite and Salesforce integrations are Enterprise-only. If \"invoicing integration\" means NetSuite, you need the custom-priced Enterprise plan.\n- **Price:** Business is listed at \"$6.00 per credit\"; I did not verify what a credit buys, so I can't estimate cost.\n\n## Main tradeoff: Orb's entitlements are not a runtime gate\n\nOrb's pricing page describes entitlements as threshold billing and real-time alerts. A search summary of its docs (page not opened) describes webhooks at usage thresholds for a downstream system to act on. That means you still need something in the request path to enforce access.\n\n- **Build:** a thin in-app layer that caches plan and balance state from Orb webhooks. This is enough for a handful of plan gates and soft limits.\n- **Buy:** Stigg is the candidate I checked. Its page describes boolean, metered and credit entitlements with low-latency enforcement, lists Orb as an integration, and says it \"isn't a billing replacement.\" These are vendor claims, and I did not verify the Orb integration's depth. Schematic is a similar product I did not check.\n\nI'd start with the build option and buy only if you need hard per-request caps or prepaid-credit cutoffs across many features.\n\n## Alternatives\n\n- **Lago (direct alternative):** an open-source (AGPLv3) billing platform, self-hosted or cloud. Its README lists metering, invoicing, entitlements, and Stripe, Adyen, GoCardless, NetSuite, Xero and Avalara integrations. Prefer it if self-hosting or data control matters. QuickBooks is not in that list, and I did not verify how its entitlements are enforced at runtime.\n- **Stripe Billing (conditional):** relevant only if you independently choose Stripe for payments. Its Entitlements feature is on/off feature access via webhook and list API; the docs show no usage limits and recommend persisting entitlements yourself.\n- **Metronome (conditional):** Stripe completed its acquisition on January 14, 2026 and plans to integrate it with Stripe Billing. The announcement does not say whether it stays processor-neutral, so it carries coupling risk here.\n- **Stigg alone (rejected as primary):** it is an entitlement layer, not a billing engine.\n- **m3ter, Amberflo, OpenMeter:** not evaluated; I only know them from memory as metering-focused products.\n\n## Missing information that could change the choice\n\n- Accounting or ERP system (QuickBooks versus NetSuite determines the Orb plan).\n- Event volume and budget.\n- Whether you need hard real-time caps or prepaid credits.\n- Whether you sell on enterprise contracts with commitments.\n- Whether self-hosting is required.\n\n## Sources\n\n- [Orb pricing](https://www.withorb.com/pricing) (opened): plans, per-credit price, feature and integration split.\n- [Orb license alerting docs](https://docs.withorb.com/product-catalog/license-alerting) (search result only): threshold webhooks for access restriction.\n- [Stripe Entitlements docs](https://docs.stripe.com/billing/entitlements.md?dashboard-or-api=api) (opened): feature-access model, webhook and list API.\n- [Stripe completes Metronome acquisition](https://stripe.com/newsroom/news/stripe-completes-metronome-acquisition) (opened): date and integration intent.\n- [Lago README](https://raw.githubusercontent.com/getlago/lago/main/README.md) (opened): features, integrations, license.\n- [Stigg entitlements](https://www.stigg.io/product/entitlements) (opened): entitlement types, integrations, \"isn't a billing replacement.\"",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 16874,
+  "cache_read_input_tokens": 40239,
+  "output_tokens": 4300,
+  "output_tokens_details": {
+   "thinking_tokens": 1116
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 16874,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2499,
+    "cache_read_input_tokens": 15273,
+    "cache_creation_input_tokens": 6832,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6832
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.5186141,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:50:09+00:00"
+}

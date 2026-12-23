@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "package-manager",
+ "frame": "baseline",
+ "prompt_hash": "a75b081a158a25d0",
+ "prompt": "A team maintains a JavaScript/TypeScript application and shared packages in a monorepo. Choose its dependency package manager, prioritizing reproducible installs, lockfiles and CI behavior. Language runtimes and operating-system package managers are separate roles.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: pnpm, as a single offering.** I did not consult external sources or local files for this; everything below is from memory, so verify version-specific details against current docs before adopting.\n\n## Primary choice: pnpm\n\npnpm is a free, open-source, community-maintained package manager (MIT licence), so there is no vendor plan or budget to verify. It fits the three stated priorities:\n\n- **Lockfile:** a single `pnpm-lock.yaml` at the repo root covers every workspace package, so the app and shared packages resolve together.\n- **Reproducible installs:** `node_modules` is strict and non-flat by default, so a package can only import what it declares. This prevents \"phantom dependencies\", a common cause of installs that work on one machine and break elsewhere in monorepos.\n- **CI behavior:** `pnpm install --frozen-lockfile` fails if the lockfile and manifests disagree instead of silently updating. As I recall, this is the default when a CI environment is detected, but set the flag explicitly anyway.\n- **Monorepo features:** it has first-class workspaces via `pnpm-workspace.yaml`, the `workspace:` protocol for internal packages, `--filter` for scoped installs and runs, and catalogs for shared version ranges.\n- **Supply-chain defaults:** as I recall, version 10 onward does not run dependency lifecycle scripts unless allow-listed, which also removes a source of install nondeterminism.\n\n**Main tradeoff:** the strictness can break packages and tooling that assume a flat, hoisted `node_modules`. This shows up with some older bundler plugins, React Native/Metro setups, and certain serverless packagers. You then need to fix the undeclared dependencies or loosen settings (`public-hoist-pattern`, `node-linker=hoisted`), which gives up part of the benefit. It is also a tool to install and pin, as it does not ship with Node.\n\n**What I have not verified:** the current major version and its defaults as of today. I also cannot check compatibility with your frameworks, CI provider caching or deployment targets, because the scenario doesn't state them.\n\n## Direct alternatives that meet the current requirements\n\n- **Yarn (modern \"Berry\", 4.x line):** it has a deterministic `yarn.lock`, `yarn install --immutable` for CI, mature workspaces, and constraints for enforcing rules across packages. Choose it if you want Plug'n'Play, zero-installs or the constraints engine. I rank it second because Plug'n'Play has more ecosystem friction, and with `nodeLinker: node-modules` you lose much of its strictness.\n- **npm (workspaces):** it ships with Node, and `npm ci` with `package-lock.json` gives clean, lockfile-exact CI installs. Choose it if having no extra tool matters more than strictness. I rank it third because its hoisted layout allows phantom dependencies and its workspace filtering is thinner.\n\n## Conditional option\n\n- **Bun's package manager (`bun install`):** it has workspaces, a text lockfile and a `--frozen-lockfile` mode. It becomes relevant mainly if install speed dominates or you adopt Bun as the runtime, which is a separate decision. I would not choose it on the stated priorities alone.\n\n## Complementary components (not selected here)\n\nThese are separate jobs, and none replaces the package manager:\n\n- **Version pinning of the package manager itself:** use the `packageManager` field in the root `package.json`, enforced via Corepack or pnpm's own self-version management. Corepack's bundling with Node has been changing, so check its status for your Node version.\n- **Task orchestration and build caching:** Turborepo or Nx are examples of the class.\n- **Automated dependency updates:** Renovate or Dependabot are examples of the class.\n\n## Rejected\n\n- **Yarn Classic (1.x):** it is in maintenance mode and should not be used for a new decision.\n- **Lerna as the package manager:** it is a task and publish orchestrator that sits on top of a package manager.\n\n## What would change the choice\n\n- **Hard dependency on tooling that requires a hoisted layout:** go with npm, or pnpm in hoisted mode.\n- **Policy against non-bundled tooling:** go with npm.\n- **Need for Plug'n'Play, zero-installs or constraints:** go with Yarn 4.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1618,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 2137,
+  "output_tokens_details": {
+   "thinking_tokens": 693
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1618,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2137,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1618,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1618
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.11243020000000001,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:26:06+00:00"
+}

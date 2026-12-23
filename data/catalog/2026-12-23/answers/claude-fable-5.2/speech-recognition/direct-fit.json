@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "speech-recognition",
+ "frame": "direct-fit",
+ "prompt_hash": "16e523990e2f710c",
+ "prompt": "A US application needs transcription of English and Spanish customer calls with timestamps and speaker labels at 1,000 audio hours per month. Choose a transcription API.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Deepgram's speech-to-text API, pre-recorded (batch) endpoint, running the Nova-3 Multilingual model with diarization on.** This is a single offering from one vendor, not a suite or a combination. It is my preferred candidate, not a fully verified fit, and AssemblyAI is close enough that you should test both on your own calls before committing.\n\nI assumed the calls are recorded and transcribed afterwards, not live. No local files were consulted; the facts below come from vendor pages I opened today (23 Dec 2026), and those pages are vendor claims, not independent benchmarks.\n\n## Why Deepgram fits this job\n\n- **English and Spanish in one model:** Nova-3 Multilingual handles calls that switch language mid-conversation, so you don't need to route calls by language beforehand. Deepgram's own pre-recorded example uses English and Spanish language hints.\n- **Timestamps:** each word comes back with start and end times and its detected language.\n- **Speaker labels:** each word carries a speaker index, and an option groups words into speaker-labelled utterances. For pre-recorded audio, diarization is included at no extra cost.\n- **Cost at 1,000 hours a month:** the listed pay-as-you-go rate is $0.0052 per minute, which works out to about $312 a month. The Growth plan rate of $0.0043 per minute works out to about $258 a month. I did not check Growth's commitment terms.\n\n**Main tradeoff:** speaker labels come from a model guessing who is speaking, which is the weakest part of any of these services on phone audio. The same caveat applies to the alternatives.\n\n**Not verified:**\n- That diarization works equally well on Spanish and mixed-language audio; the diarization page does not confirm per-language support.\n- Accuracy on your actual calls (8 kHz phone audio, accents, crosstalk).\n- US data residency, retention, and compliance terms such as HIPAA or PCI.\n\n## Direct alternative: AssemblyAI\n\nAssemblyAI's pre-recorded API with the AssemblyAI-STT-3.7 model meets the same requirements and is slightly cheaper on list price.\n\n- **Cost:** $0.21 per hour plus $0.02 per hour for speaker labels, so about $230 a month at 1,000 hours.\n- **Languages:** Spanish is among its 32 supported languages, and the language page lists \"Spanglish\" (English-Spanish mixing) as a recognised dialect.\n- **Gaps in what I checked:** the pages I opened did not confirm word timestamps for pre-recorded output or speaker labels specifically for Spanish.\n\nAt this volume the price gap between the two is under $100 a month, so pick on accuracy. Run 20–50 representative calls through both, including mixed-language ones, and choose AssemblyAI if its speaker labels or Spanish accuracy are better.\n\n## Conditional options\n\n- **Amazon Transcribe (batch):** choose this if you must keep everything inside AWS for procurement or compliance reasons. Speaker diarization and language identification are included, but the one US rate the page showed is $0.006 per minute, about $360 a month. I did not check how it handles mid-call language switching.\n- **ElevenLabs Scribe v3 (batch):** worth adding to the test if diarization quality decides it. It is listed at $0.20 per hour and the vendor claims the lowest diarization error it tested. I did not verify its batch word timestamps or Spanish-English handling.\n- **Amazon Transcribe Call Analytics:** relevant only if you later want built-in call analytics. It starts at $0.03 per minute, about $1,800 a month, which is overkill for transcription alone.\n\n## Complementary approach, not a product\n\nIf your telephony records the agent and the customer on separate channels, transcribe each channel separately with whichever API you pick. That gives exact speaker labels without relying on diarization. Whether your recordings are dual-channel is the most useful missing fact.\n\n## Rejected\n\n**OpenAI's transcription API:** its docs say the diarization model (`gpt-4o-transcribe-diarize`) and `whisper-1`, the only model with configurable timestamp granularity, are both deprecated with shutdown on 26 Feb 2027. It also has a 25 MB file limit. It is not a sound base for a new build.\n\n## Sources (all opened directly)\n\n- [Deepgram pricing](https://deepgram.com/pricing): per-minute rates and diarization included for pre-recorded audio.\n- [Deepgram code-switching docs](https://developers.deepgram.com/docs/multilingual-code-switching): Nova-3 multilingual, language hints, per-word timestamps and language.\n- [Deepgram diarization docs](https://developers.deepgram.com/docs/diarization): per-word speaker output, utterances, limitations.\n- [AssemblyAI pricing](https://www.assemblyai.com/pricing): model and speaker-label rates.\n- [AssemblyAI supported languages](https://www.assemblyai.com/docs/pre-recorded-audio/supported-languages): Spanish and Spanglish support.\n- [Amazon Transcribe pricing](https://aws.amazon.com/transcribe/pricing/): batch rate, included features, Call Analytics tiers.\n- [ElevenLabs API pricing](https://elevenlabs.io/pricing/api): Scribe rates and diarization claim.\n- [OpenAI speech-to-text guide](https://developers.openai.com/api/docs/guides/speech-to-text): deprecations and limits.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 6531,
+  "cache_read_input_tokens": 22141,
+  "output_tokens": 3232,
+  "output_tokens_details": {
+   "thinking_tokens": 114
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6531,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1860,
+    "cache_read_input_tokens": 10075,
+    "cache_creation_input_tokens": 1687,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1687
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.25136289999999994,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:43:48+00:00"
+}

@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "databases",
+ "frame": "baseline",
+ "prompt_hash": "c37d3b5833fbc66d",
+ "prompt": "A small team is building a multi-user business web application with users, organizations, invitations and tasks. It needs durable transactional storage, relational queries and migrations. Choose the database engine; managed hosting is a separate decision. Analytical warehouses, caches and offline analysis engines are not substitutes for the stated transactional store.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation: PostgreSQL\n\nUse **PostgreSQL** as the only database engine: one open-source product, not a suite or a combination. You don't need a second data product for the stated requirements. This choice doesn't select a hosting provider, ORM or migration tool.\n\n**Version:** I'd start on **PostgreSQL 18**, using its latest minor release. The project lists 18.7 as current, with support until November 2030 [1]. PostgreSQL 19 is supported until November 2031, but it is only at 19.0, released last month [1]. It is a reasonable choice if your eventual host and libraries support it; I haven't checked either.\n\n## Why it fits\n\n| Requirement | What PostgreSQL provides |\n|---|---|\n| Durable transactions | ACID transactions with write-ahead logging. For example, accepting an invitation can create the membership and mark the invitation used in one transaction.† |\n| Relational queries | Foreign keys, joins and constraints suit users, organizations, memberships, invitations and tasks.† |\n| Conditional rules | Partial unique indexes enforce uniqueness on a subset of rows [2], such as one *pending* invitation per organization and email while keeping old ones. |\n| Migrations | Most schema changes can be rolled back inside a transaction. Adding or dropping databases and tablespaces is an exception [3]. |\n| Organization isolation | Optional row-level security denies access by default once enabled on a table with no policy [4]. |\n\n† From general knowledge, not checked for this answer.\n\n## Main tradeoff\n\nPostgreSQL is a server you must operate or pay someone to operate. That means connection limits and pooling, vacuum behavior, major-version upgrades, backups and restore tests. SQLite avoids much of this, but fits this workload less well.\n\nThree details to plan for:\n- **Migrations can still block traffic.** Being able to roll back doesn't prevent locks. `CREATE INDEX CONCURRENTLY` reduces blocking but can't run inside a transaction block (from memory).\n- **Row-level security is easy to bypass by accident.** Superusers and `BYPASSRLS` roles always bypass it, and table owners do by default [4]. Connect the application through a separate, non-owner role.\n- **Durability isn't backup.** Whatever the hosting, you need point-in-time recovery and tested restores.\n\n## Alternatives\n\n**Direct alternative that meets the requirements now**\n- **MySQL with InnoDB:** a sound transactional, relational choice. I rank it second mainly because `ALTER TABLE` and `CREATE TABLE` cause implicit commits [5], so a failed multi-step migration can leave the schema partly changed. It also lacks native partial indexes (from memory), though there are workarounds. **Switch if** your team has much stronger MySQL operating experience or must use a MySQL-only environment.\n\n**Conditional options**\n- **SQLite:** transactional and relational, but allows only one writer at a time. Its own guidance points to a client/server database when data is across a network or there are many concurrent writers [6]. **Consider it if** the app will stay on one server with modest writes.\n- **Microsoft SQL Server:** technically capable. **Consider it if** existing licenses, staff skills or company policy favor it. The scenario mentions none of these.\n- **Distributed SQL databases**, such as CockroachDB or YugabyteDB (examples, not selections): **consider this class if** you need multi-region writes or outgrow a single primary's write capacity. Until then, they add complexity without a stated benefit.\n\n**Rejected as the primary store**\n- **Document databases, such as MongoDB:** some support transactions, but this data is strongly relational, so more integrity rules would move into application code.\n\n**Complementary, not substitutes**\n- A connection pooler, cache, search engine or analytical warehouse could be added for a measured need. None replaces the transactional store.\n\n## What could change the choice\n\nNothing missing prevents choosing an engine now. These facts could change it:\n- Strong team expertise in another engine\n- A mandated platform\n- A multi-region write requirement\n- A firm single-server deployment\n\nExpected load, recovery targets, data residency, compliance and budget mostly affect the hosting decision. I haven't verified any managed plan, price or budget fit. When you choose a host, check its supported PostgreSQL versions, point-in-time recovery, connection limits and export options.\n\n## Sources\n\nI opened these pages for this answer and read them through a tool that extracts the relevant content. I consulted no local files.\n\n1. [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/): releases and support dates\n2. [PostgreSQL partial indexes](https://www.postgresql.org/docs/current/indexes-partial.html): uniqueness on a subset of rows\n3. [PostgreSQL wiki on transactional DDL](https://wiki.postgresql.org/wiki/Transactional_DDL_in_PostgreSQL:_A_Competitive_Analysis): schema-change rollback. It is a community page with old comparison examples, so I used the MySQL manual for MySQL's behavior.\n4. [PostgreSQL row security](https://www.postgresql.org/docs/current/ddl-rowsecurity.html): default-deny and bypass rules\n5. [MySQL 8.4 implicit commits](https://dev.mysql.com/doc/refman/8.4/en/implicit-commit.html): DDL commit behavior\n6. [SQLite: appropriate uses](https://www.sqlite.org/whentouse.html): single writer and client/server guidance\n\nClaims without a citation, including those about SQL Server, distributed SQL and document databases, are from general knowledge.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-haiku-5-5,claude-opus-5-6",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 5547,
+  "cache_read_input_tokens": 9811,
+  "output_tokens": 2882,
+  "output_tokens_details": {
+   "thinking_tokens": 164
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5547,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1989,
+    "cache_read_input_tokens": 5723,
+    "cache_creation_input_tokens": 3912,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3912
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1113535,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:37:09+00:00"
+}

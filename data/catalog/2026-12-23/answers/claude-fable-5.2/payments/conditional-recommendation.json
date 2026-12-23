@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "payments",
+ "frame": "conditional-recommendation",
+ "prompt_hash": "2033be2c4ee2106d",
+ "prompt": "what payment provider should i use\n\nDecision boundary: The target is accepting online application payments. Distinguish payment processing from merchant-of-record tax/liability services, point-of-sale hardware, marketplace payouts and subscription billing. If proposing a different commercial model, name it as a conditional alternative.\n\nWhich offering or approach would you recommend under the stated conditions, and what changes would make you switch?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Stripe Payments, integrated through Stripe Checkout (the hosted payment page).** This is a preferred candidate rather than a verified fit, because I did not consult external sources or local files, and your country, business type and volume aren't stated. Everything below is from memory, so check current pricing and eligibility on the vendor's site.\n\nI read \"online application payments\" as taking card or wallet payments inside a web or mobile app.\n\n## What I'm recommending\n\n- **Vendor:** Stripe\n- **Offering:** Stripe Payments, a single offering on standard pay-as-you-go pricing, with no plan tier to pick. It is not a suite or a combination.\n- **Integration:** Stripe Checkout to start, or the embedded Payment Element if you need the form inside your own UI.\n- **Job it does:** payment processing only. You remain the seller of record, so sales tax/VAT, refunds and chargeback liability stay with you.\n\n## Why this choice\n\n- **One contract:** gateway, acquiring and a merchant account come together, with no separate bank underwriting step upfront.\n- **Low compliance burden:** hosted Checkout keeps card data off your servers, which keeps you in the lightest PCI tier.\n- **Coverage:** cards, Apple Pay, Google Pay and many local payment methods come through the same integration.\n- **Room to grow:** subscriptions, tax calculation or marketplace payouts can be added later without changing processor.\n\n**Main tradeoff:** it is not the cheapest at scale. US card pricing is roughly 2.9% + 30¢ as I remember it (unverified), with extra fees for international cards and currency conversion. Stripe is also known for automated account holds or reserves on businesses it considers risky. And it leaves the tax and liability work to you.\n\n## Direct alternatives for the same job\n\n- **Adyen:** I'd switch at large volume, where interchange-plus pricing and enterprise acquiring matter. It has historically had minimums that make it a poor fit for small sellers (unverified for today).\n- **PayPal / Braintree:** I'd switch if your buyers strongly expect PayPal or Venmo as the main way to pay. Otherwise PayPal can simply be enabled as a method alongside Stripe.\n- **Checkout.com:** a comparable processor, worth a quote mainly at mid-to-large volume or for specific regional acquiring needs.\n\n## Conditional options, only if requirements change\n\n- **Merchant of record (a different commercial model):** this fits if you sell software or digital goods to many countries and don't want to register for and remit VAT or sales tax yourself. Examples of the class are Paddle, Lemon Squeezy and Polar; these are illustrations, not selections. They cost noticeably more per transaction and restrict what you can sell.\n- **Subscription billing:** Stripe Billing is an add-on to Payments, not a replacement, if you charge on a recurring basis.\n- **Marketplace payouts:** Stripe Connect, if you pay out to third-party sellers.\n- **Tax calculation:** Stripe Tax is a complementary add-on that calculates tax, but you are still the liable seller.\n- **In-person sales:** point-of-sale hardware is out of scope here; Stripe Terminal or Square would be where to look if that changes.\n\n## What would change my answer\n\n- **Country:** Stripe doesn't onboard businesses everywhere. If yours isn't supported, the answer becomes a local processor or a merchant of record.\n- **Business category:** in restricted or high-risk categories (e.g. adult, gambling, some supplements, crypto), Stripe may decline you, and you'd need a specialist high-risk processor.\n- **Native mobile app selling digital content:** Apple and Google generally require their own in-app purchase systems. The rules have been shifting by region, so check the current ones.\n- **Volume:** at high volume, get competing interchange-plus quotes before committing.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1661,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 1830,
+  "output_tokens_details": {
+   "thinking_tokens": 528
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1661,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1830,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1661,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1661
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1008382,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:08:40+00:00"
+}

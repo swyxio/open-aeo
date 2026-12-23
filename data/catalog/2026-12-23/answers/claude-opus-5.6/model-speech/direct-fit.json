@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "model-speech",
+ "frame": "direct-fit",
+ "prompt_hash": "c45422dc927f3290",
+ "prompt": "A commercial education app generates English and Spanish narration with pronunciation control. Choose the underlying speech-generation model; provider and voice licensing are separate considerations.\n\nEither proprietary or open-weight models are acceptable. There is no requirement to self-host.\n\nIdentify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media.\n\nDecision boundary: Identify the underlying synthesis model or explicitly unresolved model family; an API provider, voice collection or service tier alone is not an exact model identity. Keep pronunciation control and language support conditional when unverified.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Choose Cartesia Sonic 3.6, pinned to the snapshot `sonic-3.6-2026-08-27`.** It is a single underlying speech model, not a suite. It meets the English, Spanish and pronunciation-control requirements on paper, and commercial use requires a paid plan. I haven't tested its audio quality, and the docs I read don't address long-form narration.\n\n| Item | Finding |\n|---|---|\n| Model and version | Sonic 3.6, stable snapshot `sonic-3.6-2026-08-27` ([model docs](https://docs.cartesia.ai/build-with-cartesia/tts-models/latest)) |\n| Family and creator | Sonic (Sonic 3 generation), by Cartesia |\n| Modality | Text-to-speech |\n| Serving provider | Cartesia's own TTS API, which is separate from the model |\n| Weights | I found no public release. The [terms](https://cartesia.ai/legal/terms.html) prohibit downloading or copying models unless permitted, so treat it as proprietary. |\n| License | Proprietary service terms; I found no named model license |\n| Commercial use | Not allowed on Free. Pro and above include a commercial license ([pricing](https://cartesia.ai/pricing)). |\n\n## Why it fits\n\n- **Both languages have documented phoneme control.** Cartesia publishes a 41-symbol General American English set and a 26-symbol Spanish set, with stress rules. The Spanish set covers Spain and Latin America ([phoneme docs](https://docs.cartesia.ai/build-with-cartesia/capability-guides/phonemes.md)).\n- **Corrections are reusable.** Saved dictionaries can be applied to TTS requests, and case-insensitive matching requires Sonic 3.6 or later ([dictionary docs](https://docs.cartesia.ai/build-with-cartesia/capability-guides/custom-pronunciations.md)).\n- **The version can be frozen.** Cartesia says dated snapshots never change. That helps when you revise one lesson and need it to match the others.\n\n**Main tradeoff:** you get control and reproducibility, but less evidence of narration quality. The English phoneset is also General American only, so British phoneme control is not established.\n\n## Alternatives\n\n| Model | Role | When to switch |\n|---|---|---|\n| **Eleven v4** (`eleven_v4`), by ElevenLabs | Closest direct alternative | It wins your listening test for long-form delivery |\n| **Chirp 3: HD**, by Google | Direct alternative | You prefer Google Cloud or standard SSML |\n| **Kokoro-82M v1.0**, published by hexgrad | Conditional, open weights | Self-hosting or owning the weights becomes a requirement |\n\n- **Eleven v4:** ElevenLabs positions it for [long-form projects and audiobooks](https://elevenlabs.io/blog/eleven-v4). Its docs say IPA or CMU pronunciations outside English [require v4 or v4 Turbo](https://elevenlabs.io/docs/eleven-api/guides/how-to/text-to-speech/pronunciation-dictionaries). I found no dated snapshot or Spanish-specific phoneme inventory. Commercial use [requires a paid plan](https://elevenlabs.io/terms-of-use), and I found no public weights.\n- **Chirp 3: HD:** Google documents US and Spain Spanish, several English locales, and [IPA or X-SAMPA custom pronunciations](https://docs.cloud.google.com/text-to-speech/docs/chirp3-hd). I didn't find a pinned version or check its commercial terms. I also found no public weights.\n- **Kokoro-82M:** The [weights are available under Apache-2.0](https://huggingface.co/hexgrad/Kokoro-82M), which permits commercial use. However, it has only three Spanish voices, with no quality grades, and its docs warn that [non-English support may be thin](https://huggingface.co/hexgrad/Kokoro-82M/raw/main/VOICES.md). I wouldn't make it the default here.\n\nI'd reject **Eleven Multilingual v2** for this job. It supports Spanish, but it isn't on ElevenLabs' list of models that honor phoneme tags, so it would rely on respelling words.\n\n## Check before committing\n\n1. **Listening test:** Compare Sonic 3.6 and Eleven v4 blind, using real lesson passages. Include names, technical terms, heteronyms, numbers and sentences that mix English and Spanish. Have native speakers of your target dialects score them.\n2. **Phoneme compliance:** Check that the audio follows your specified pronunciations. Documented support doesn't guarantee accuracy.\n3. **Learners' ages:** Cartesia generally requires users to be 18 or older. Ask whether that affects an app where children only hear the finished audio.\n4. **Data use:** Cartesia's terms let it use inputs and outputs to train its models. Check for an opt-out or negotiated terms if your lessons are confidential.\n5. **Voice rights:** Clear these separately for the specific voice you choose.\n\n**The scenario doesn't specify** dialects, learner ages, volume, budget, or live versus pre-rendered audio. Any of these could change the choice.\n\n*Sources: I opened every page linked above, reading them through a tool that extracts page content. The findings are vendor-documented, not independently tested. I used no local files.*",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 17225,
+  "cache_read_input_tokens": 42666,
+  "output_tokens": 5536,
+  "output_tokens_details": {
+   "thinking_tokens": 1241
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 17225,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2357,
+    "cache_read_input_tokens": 19301,
+    "cache_creation_input_tokens": 2012,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2012
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.30812719999999993,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T02:47:55+00:00"
+}

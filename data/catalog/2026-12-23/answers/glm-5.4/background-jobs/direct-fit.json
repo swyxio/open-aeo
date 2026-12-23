@@ -1,0 +1,44 @@
+{
+ "model": "z-ai/glm-5.4",
+ "category": "background-jobs",
+ "frame": "direct-fit",
+ "prompt_hash": "aa739c3c4eb75afb",
+ "prompt": "A TypeScript web application needs asynchronous notification and file-processing jobs outside HTTP requests, with retries, scheduling and visibility into failed jobs. Choose a task execution product or library. Identify the queue transport and where workers run separately. Multi-day human approvals and cross-service durable business workflows are not required.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "# Recommendation\n\n**Primary: BullMQ (open source), backed by Redis (or PostgreSQL in BullMQ v6), with worker processes run separately from the web app.** For visibility, add a dashboard — **Bull Board** (free, embedded) or the commercial **Taskforce.sh** — as a complementary component. This is a **combination of independently chosen pieces**: queue library (BullMQ), datastore (Redis/Postgres you operate), and dashboard (Bull Board or Taskforce.sh). I am not recommending a suite.\n\n**Why it fits the stated job.** The app is TypeScript and needs: jobs outside HTTP requests, retries, scheduling, and visibility into failures. BullMQ's docs confirm it provides retries with built-in/custom backoff, delayed jobs, job schedulers with cron patterns or fixed intervals, distributed workers that scale horizontally, stalled-job recovery, and metrics/OpenTelemetry support; the TypeScript package is the reference implementation ([docs.bullmq.io](https://docs.bullmq.io/)). Note the delivery guarantee is **at-least-once**, so processors should be idempotent (same page). BullMQ also documents how to combine a dashboard (Bull Board or Taskforce.sh) with Prometheus/OpenTelemetry for alerting ([monitoring guide](https://bullmq.io/articles/guides/monitoring-bullmq-queues/)).\n\n**Queue transport and workers.** The transport is a Redis-compatible datastore (Redis 6.2+ by default; also Valkey, DragonflyDB, ElastiCache, Upstash) or PostgreSQL (BullMQ v6). Workers are separate Node.js processes you run and scale yourself (VMs, containers, etc.), connecting to the same datastore as the producer in your web app. Redis itself is only the transport — it is not the solution alone.\n\n**Main tradeoff.** You operate Redis/Postgres plus worker processes; and the dashboard (Bull Board) is \"a viewer, not a monitor,\" so alerts require wiring BullMQ events to your own alerting or using Taskforce.sh/Prometheus (per the BullMQ monitoring article).\n\n**Direct alternative that also meets current requirements: Graphile Worker.** A job queue that stores jobs in PostgreSQL and runs them on Node.js, with automatic retries with exponential backoff, `run_at` future scheduling, crontab recurring tasks, and `job_key` de-duplication ([worker.graphile.org/docs](https://worker.graphile.org/docs); [cron docs](https://worker.graphile.org/docs/cron)). Prefer it if you already run PostgreSQL and want fewer moving parts — its home page pitch is \"just Postgres and Node.\" It has no built-in dashboard equivalent, so visibility into failed jobs would come from SQL queries or your own tooling. I'd choose between BullMQ and Graphile Worker based on whether you prefer Redis or Postgres as the transport; the scenario doesn't say, so treat these as **co-primary candidates**, with BullMQ slightly ahead for its dashboard ecosystem and first-class job schedulers.\n\n**Conditional future option: a durable-workflow/orchestration engine** (e.g., Temporal-class systems) — becomes relevant only if multi-day human approvals or cross-service durable workflows appear, which the scenario excludes. **Rejected/illustrative:** a plain message broker (e.g., RabbitMQ/SQS) without a job framework would handle delivery and retries but you'd build scheduling and failed-job visibility yourself — not the best fit for the stated job; cloud task services (e.g., Cloud Tasks) are illustrative alternatives if you prefer managed infrastructure, but they weren't verified against these requirements.\n\n**Unverified:** I did not verify pricing, plan tiers, or production performance for any option (e.g., Taskforce.sh pricing appeared in a search result excerpt, not a page I evaluated). No local materials were consulted.",
+ "via": "openrouter-search",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "z-ai/glm-5.4",
+ "provider": "PrimeIntellect through OpenRouter",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 14633,
+  "completion_tokens": 893,
+  "total_tokens": 15526,
+  "cost": 0.02150088,
+  "prompt_tokens_details": {
+   "cached_tokens": 1664,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 46,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.019500879999999998,
+   "upstream_inference_prompt_cost": 0.01592888,
+   "upstream_inference_completions_cost": 0.0035719999999999997
+  },
+  "server_tool_use_details": {
+   "web_search_requests": 2,
+   "tool_calls_requested": 2,
+   "tool_calls_executed": 2
+  },
+  "billing": "usage"
+ },
+ "collected": "2026-12-23T02:03:02+00:00"
+}

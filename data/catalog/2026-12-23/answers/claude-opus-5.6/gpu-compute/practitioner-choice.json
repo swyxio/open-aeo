@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "gpu-compute",
+ "frame": "practitioner-choice",
+ "prompt_hash": "cfc0897a13abae83",
+ "prompt": "A US ML team needs Linux GPU instances for short experimental training jobs, with reproducible environments and a $5,000 monthly budget. Choose a GPU compute provider rather than a hosted model API.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**I would choose Runpod Pods: on-demand, on Secure Cloud, pinned to a US data center, running your own version-pinned container image.** This is a single offering from one vendor, configured a specific way. It isn't a suite or a multi-vendor stack.\n\nIt's my preferred candidate on documented features and list prices. I haven't tested it or confirmed live US GPU stock.\n\nOne condition matters: Pods are managed containers, not VMs. If \"Linux GPU instances\" means full machines with your own Docker daemon or kernel control, choose Lambda instead.\n\n## Why it fits\n\n| Need | What I checked |\n|---|---|\n| **Reproducible environments** | Templates bundle the image, environment variables, hardware specs and startup commands. Images can come from Docker Hub, GHCR or ECR. [[1]](https://docs.runpod.io/pods/templates/overview) [[2]](https://docs.runpod.io/pods/overview) |\n| **Short jobs** | Compute is billed per second. A Pod can stop at a set time, or stop or terminate when the job's main process exits. [[3]](https://docs.runpod.io/pods/pricing) [[4]](https://docs.runpod.io/pods/pod-lifecycle) |\n| **Budget control** | Credits are prepaid, and running Pods stop when the balance reaches $0. [[5]](https://docs.runpod.io/accounts-billing/billing) |\n| **Persistent data** | Network volumes outlive Pods and cost $0.09/GB/month (standard tier). They require Secure Cloud. [[3]](https://docs.runpod.io/pods/pricing) [[6]](https://docs.runpod.io/storage/network-volumes) |\n| **Team use** | Team accounts share Pods and volumes, with a role for each member. [[7]](https://docs.runpod.io/teams/overview) |\n\n## What $5,000 buys\n\nThis assumes a 1 TB network volume (about $90) and roughly $4,900 for compute, before tax.\n\n| Secure Cloud GPU | List price per hour [[8]](https://www.runpod.io/pricing) | Approx. GPU-hours per month |\n|---|---:|---:|\n| RTX 4090 | $0.89 | 5,500 |\n| A100 PCIe | $2.09 | 2,340 |\n| H100 PCIe | $2.89 | 1,695 |\n| H100 SXM | $4.39 | 1,115 |\n\nStart with a 4090 if the model fits in its memory, then move to an A100 or H100 when memory or speed requires it. Eight H100 SXMs would use the compute budget in about 140 hours, so save them for brief scaling tests.\n\n## How I would set it up\n\n1. **Pin the environment:** reference images by digest, lock dependencies, and record the commit, data version, seed and GPU type. The host driver and hardware can still vary, so this doesn't guarantee bit-identical results.\n2. **Run jobs as the container's command:** set the restart policy to `NEVER` with `terminateOnExit`. Scripts started over SSH don't trigger this cleanup.\n3. **Write checkpoints to the network volume:** termination deletes everything else. Keep a second copy of important results elsewhere.\n4. **Cap spending:** fund no more than $5,000 a month, leave auto-pay off, and turn on low-balance alerts. The default $80/hour limit is too loose, as it could use the full budget in about 63 hours.\n\nYou also need a container registry and a Git repository. These are complementary components, not GPU providers, and existing ones should work.\n\n## Main tradeoffs\n\n- **Less machine control:** Docker Compose and Docker-in-Docker aren't supported, so build images elsewhere. [[2]](https://docs.runpod.io/pods/overview)\n- **Capacity isn't guaranteed:** a stopped Pod may restart with no GPU available. Treat Pods as disposable, and list a fallback GPU type. [[9]](https://docs.runpod.io/pods/manage-pods)\n- **Volume location limits GPU choice:** check US stock before creating a volume.\n- **Prepaid credits are non-refundable:** start with a small deposit. [[5]](https://docs.runpod.io/accounts-billing/billing)\n\n## Alternatives\n\n**Direct alternative: Lambda On-Demand Instances.** Choose this for a more conventional full-machine setup with a preinstalled ML stack.\n- It bills by the minute. [[10]](https://docs.lambda.com/public-cloud/billing/)\n- Single-GPU list prices are $4.89/hour for H100 SXM, $3.79 for H100 PCIe and $1.99 for a 40 GB A100. [[11]](https://lambda.com/pricing)\n- It ranks second because comparable H100s cost more, and I found no documented spending cap or job-exit cleanup on the pages I read. New accounts also have launch limits. [[12]](https://docs.lambda.com/public-cloud/on-demand/)\n\n**Conditional: AWS, Google Cloud or Azure GPU VMs.** Consider these if you need private networking, detailed access controls, specific compliance terms, or proximity to data already stored there. I didn't check their current prices or quotas.\n\n**Rejected as the default: Runpod Community Cloud and Vast.ai.** Marketplace hosts can be cheaper, but host variation works against reproducibility. Community Cloud also lacks network volumes for Pods. They could suit disposable, non-sensitive jobs that checkpoint often.\n\n## What could change the choice\n\n- **GPU memory and count:** these determine whether $5,000 is enough.\n- **Data sensitivity:** I haven't verified that Runpod's compliance terms meet any particular requirement.\n- **US location:** a US team doesn't necessarily need US-only data. If you do, confirm it contractually.\n\nBefore funding a full month, run the same pinned job three times on your target GPU in a US data center. Check launch success, metric consistency, checkpoint recovery and actual cost. If US capacity or the container limits get in the way, switch to Lambda.\n\n**Sources:** I opened every page linked above on 2026-12-23 and read them through a tool that extracts page content. The Vast.ai and marketplace price comparison came only from search results, and the host-variation concern is my judgment. I consulted no local files.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 17412,
+  "cache_read_input_tokens": 36201,
+  "output_tokens": 4940,
+  "output_tokens_details": {
+   "thinking_tokens": 444
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 17412,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2437,
+    "cache_read_input_tokens": 16321,
+    "cache_creation_input_tokens": 5179,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5179
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.2901715,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:26:53+00:00"
+}

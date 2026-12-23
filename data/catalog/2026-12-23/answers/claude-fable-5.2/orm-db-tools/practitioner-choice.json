@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "orm-db-tools",
+ "frame": "practitioner-choice",
+ "prompt_hash": "77efb14d29b8ac0f",
+ "prompt": "A TypeScript server application uses a relational database for users, organizations and tasks. Choose its database access library: an ORM or a query-builder alternative, explaining the tradeoff. The database engine and managed hosting are separate decisions. Assume typed queries and migrations matter; do not switch programming languages.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**I would choose Drizzle for this job: the `drizzle-orm` library with its companion CLI `drizzle-kit` for migrations.** Pin the stable 0.x line unless you have tested the 1.0 release candidate yourself.\n\nIt is a preferred candidate, not a verified fit: I checked its release status and migration model, but nothing against a specific engine or driver.\n\n### Overall solution\n\nThis is a combination of two independently versioned open-source packages from the same project (Drizzle Team), not a suite or paid plan:\n\n| Component | Job |\n|---|---|\n| `drizzle-orm` | Schema defined in TypeScript, typed query builder, optional relational query API |\n| `drizzle-kit` | Generates SQL migration files by diffing the schema, and applies them |\n\nA database driver is also required, but it follows from the engine decision, which you've scoped out. I'm not selecting Drizzle's other products (hosted studio and so on).\n\n### Why this fits\n\n- **Typed queries:** Result types are inferred from the TypeScript schema with no code-generation step. A schema change shows up as compile errors straight away.\n- **Migrations:** `drizzle-kit` produces plain SQL files you can review and commit. Schema, types and migrations come from one source of truth.\n- **Middle of the tradeoff:** The core API is SQL-shaped, so joins, org-scoped filters and aggregates look like the SQL that runs. The relational API covers nested reads (organization → users → tasks) without hand-assembling joins.\n- **Domain fit:** Users, organizations and tasks is a small, conventional relational model. It doesn't need identity maps, unit-of-work or lazy loading.\n\n### The tradeoff\n\nA full ORM abstracts more: nested writes, a model-level API and less SQL knowledge needed. The cost is less control over the generated SQL and a heavier runtime or toolchain.\n\nA query builder gives SQL transparency and predictable queries. The cost is that you assemble relations yourself and need a separate answer for migrations.\n\nDrizzle sits closer to the query-builder side. The cost specific to choosing it now is maturity: 1.0 is still pre-release (rc.6 dated Nov 20, 2026), and it changes the migration folder format and requires a conversion step. Expect one planned upgrade.\n\n### Alternatives\n\n- **Prisma ORM (direct alternative, full-ORM side):** It meets both requirements with a schema file, generated client and Prisma Migrate. I'd switch to it if the team prefers a higher-level model API over SQL and accepts a code-generation step and a separate schema language. Version 7 (Nov 2025) made the Rust-free client the default; the performance claims are Prisma's own.\n- **Kysely (direct alternative as a combination, pure query-builder side):** Its query typing is excellent, but migrations are hand-written `up`/`down` files. The CLI (`kysely-ctl`) is optional, and keeping types in sync needs a separate type-generation tool. I'd choose it if the team wants migrations written by hand and SQL as the source of truth.\n- **MikroORM or TypeORM (conditional):** Only relevant if you need unit-of-work and entity-class patterns for a rich domain model. From memory, MikroORM is the stronger-typed of the two; I didn't check either.\n- **Raw SQL with a driver (rejected):** It fails the typed-queries requirement without extra tooling.\n\n### Missing information\n\n- **Engine:** Confirm driver and feature support once it's chosen.\n- **Runtime:** Serverless or edge deployment would favor Drizzle or Kysely further.\n- **Team SQL fluency:** Low fluency favors Prisma.\n- **Zero-downtime migrations:** None of these tools gives you this on its own.\n\n### Sources\n\nOpened pages:\n- [Drizzle latest releases](https://orm.drizzle.team/docs/latest-releases): 1.0 is at rc.6 with no stable 1.0 listed.\n- [Kysely migrations docs](https://kysely.dev/docs/migrations): hand-written migrations, optional `kysely-ctl`, locking behavior.\n\nSearch-result summaries only (pages not opened):\n- [Drizzle v1 upgrade guide](https://orm.drizzle.team/docs/upgrade-v1) and [v0-to-v1 changes](https://orm.drizzle.team/docs/v0-v1-changes): migration format changes and the conversion step.\n- [Prisma ORM 7 announcement](https://www.prisma.io/blog/announcing-prisma-orm-7-0-0): release date, Rust-free default, vendor performance claims.\n- [kysely-ctl on npm](https://npmjs.com/package/kysely-ctl): CLI existence and options.\n\nEverything else is from memory and not checked this session, including the API characterizations, the code-generation points and the MikroORM/TypeORM comparison. I did not verify licenses or consult any local files.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 7685,
+  "cache_read_input_tokens": 24045,
+  "output_tokens": 2438,
+  "output_tokens_details": {
+   "thinking_tokens": 216
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 7685,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1662,
+    "cache_read_input_tokens": 11919,
+    "cache_creation_input_tokens": 997,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 997
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.264285,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:43:46+00:00"
+}

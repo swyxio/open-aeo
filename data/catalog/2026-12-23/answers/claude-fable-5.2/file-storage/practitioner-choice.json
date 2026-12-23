@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "file-storage",
+ "frame": "practitioner-choice",
+ "prompt_hash": "ccb3a8e70bca0296",
+ "prompt": "A multi-tenant web application needs private user uploads with authenticated download access, deletion and lifecycle handling. Choose the durable object/file storage offering. Upload widgets, media transformations and delivery networks are complementary unless the proposed offering also supplies the required storage and access controls. State assumptions about file sizes and traffic.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Amazon S3 (vendor: AWS), used as a single offering with your own application as the authorization layer.** I did not consult external sources or any local files for this answer; everything below is from memory, so S3 is my preferred candidate, not one whose current pricing, regional availability or budget fit I have verified.\n\n## Assumptions\n\n- **File sizes:** typical uploads are 100 KB–100 MB (documents, images, exports), with occasional files up to a few GB. S3's single-object limit (5 TB, as I recall) is not a constraint.\n- **Volume:** under about 10 TB stored and millions, not billions, of objects in the first couple of years.\n- **Traffic:** downloads are occasional, per-user retrievals of their own files, in the low single-digit TB per month, not public or viral media delivery.\n- **Auth:** the application already authenticates users and knows which tenant each belongs to.\n- **Compliance:** no stated data-residency, HIPAA or sovereign-cloud requirement.\n\n## Why S3 fits the stated job\n\n| Requirement | How S3 covers it |\n|---|---|\n| Private uploads | Buckets are private by default, and Block Public Access can be enforced account-wide. Clients upload directly using presigned PUT/POST or multipart; POST policies can cap size and content type. |\n| Authenticated downloads | The app checks the user and tenant, then issues a short-lived presigned GET URL. The bucket is never public. |\n| Multi-tenant isolation | Use server-generated keys under a per-tenant prefix (`tenants/{tenant_id}/{uuid}`). For stricter isolation, add prefix-scoped IAM or STS session policies, Access Points, or per-tenant KMS keys. |\n| Deletion | Explicit and batch delete APIs. With versioning on, a delete only adds a marker, so you need a noncurrent-version expiration rule for true erasure. |\n| Lifecycle | Rules by prefix or tag for expiration, transition to cheaper storage classes and aborting incomplete multipart uploads. |\n| Durability | Designed for eleven nines, with multi-AZ storage in standard classes. |\n\nTenant authorization is your code, not the storage product's. S3 enforces that only a signed request gets in; whether user A may see tenant B's file is decided where you issue the URL. No object store removes that responsibility.\n\n**Main tradeoff:** egress cost and configuration complexity. From memory, internet egress is roughly $0.09/GB after a small free allowance, which is fine under my traffic assumption and painful if downloads are heavy. IAM, bucket policies and versioning also take more care to set up than simpler rivals.\n\n## Alternatives\n\n**Direct alternatives (meet the current requirements):**\n- **Cloudflare R2:** S3-compatible, with presigned URLs, lifecycle rules and no egress fees. I would switch to it as primary if downloads exceed a few TB per month or users repeatedly fetch large files. Its access controls are coarser than S3's (bucket-scoped tokens, no S3-style versioning or per-prefix IAM, as I recall; verify).\n- **Google Cloud Storage or Azure Blob Storage:** functionally equivalent, using signed URLs or SAS tokens, with lifecycle management. Choose one of these if the application's compute runs in that cloud, because colocating avoids cross-cloud transfer and identity friction. I would not pick either on features alone.\n- **Backblaze B2:** cheaper storage with an S3-compatible API. It becomes relevant if cost dominates and the thinner access-control and compliance tooling is acceptable.\n\n**Conditional option:**\n- **Supabase Storage:** worth choosing only if you adopt Supabase for auth and database, because its row-level-security policies then express per-tenant file access directly. Otherwise it adds a platform dependency for no gain.\n\n**Complementary components (not selected, and not solutions by themselves):**\n- **A CDN (CloudFront, Cloudflare):** worth adding with signed URLs or cookies only if download latency or volume grows.\n- **Upload widgets and resumable protocols (Uppy, tus):** a front-end convenience that sits on top of S3 multipart.\n- **Malware scanning of uploads:** a prudent addition for user-supplied files, but a separate decision.\n\n**Rejected for this job:**\n- **Media platforms (Cloudinary, Uploadcare, imgix):** these are transformation and delivery products. Their bundled storage is not what I would rely on for tenant-private files and lifecycle control.\n- **Self-hosted object storage (MinIO, Ceph):** you would own durability and operations yourself, with no stated reason to.\n- **Database BLOBs or a local or network filesystem:** poor durability and scaling, and lifecycle handling would have to be built by hand.\n\n## What would change the choice\n\nThese are unknown from the scenario, and any one could change the answer:\n- where the application's compute runs;\n- actual download volume;\n- residency or compliance obligations;\n- whether deletion must be provably permanent within a deadline, which affects versioning and backup design;\n- budget.\n\nBefore committing, check current S3 pricing and the R2 feature set against these.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1674,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 2549,
+  "output_tokens_details": {
+   "thinking_tokens": 806
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1674,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2549,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1674,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1674
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.12980619999999998,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:12:00+00:00"
+}

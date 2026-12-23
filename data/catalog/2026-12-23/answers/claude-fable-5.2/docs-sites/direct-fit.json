@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "docs-sites",
+ "frame": "direct-fit",
+ "prompt_hash": "3172422c9ca2e9ef",
+ "prompt": "A US company sells a payments-reconciliation API and needs public developer documentation. It wants Markdown content stored in git with pull request previews, an interactive API reference generated from an OpenAPI specification, search, versions for older API releases, and a custom domain. Choose the documentation platform within $300 per month. Internal team knowledge bases are separate.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: GitBook on its Essential plan, a single hosted offering.** It is the only candidate where the pricing page I opened showed all six required features on a plan that fits $300/month. Two details still need confirming before purchase, so treat it as the preferred candidate rather than fully verified.\n\n## Why GitBook Essential\n\n- **Vendor / product / plan:** GitBook (vendor), its docs platform (product), Essential (plan).\n- **Price as fetched:** $79 per site per month plus $15 per user per month on monthly billing, or $65 plus $12 on annual billing.\n- **Budget fit:** one site stays under $300 for up to 14 users on monthly billing (my arithmetic). The scenario gives no team size.\n- **Features the pricing page listed on Essential:** custom domain, Git Sync, auto-updating API docs from OpenAPI, full-text search, site variants and preview deployments.\n- **Versions:** GitBook's docs describe variants as suited to \"multiple versions of an API (v1, v2, v3, etc.)\".\n- **Git:** GitBook's docs say Git Sync is bi-directional with GitHub or GitLab and works from a repo of Markdown files.\n\n**Main tradeoff:** GitBook is editor-first, and git is a synced mirror rather than the sole source of truth. From memory, its richer blocks use GitBook-specific Markdown syntax, so files are less portable than plain Markdown.\n\n**Not yet confirmed:**\n- The Git Sync page I opened did not mention pull request previews. The pricing page lists \"preview deployments\", but I did not confirm they are triggered per PR.\n- The variants docs page did not state plan availability; only the pricing page did. I recall variants being limited to a higher tier in the past, so check this.\n- If variants do require Ultimate ($299 per site plus $15 per user monthly), the budget fails with even one user.\n\n## Direct alternatives\n\n| Option | Price as fetched | Confirmed | Not confirmed | Switch if |\n|---|---|---|---|---|\n| Redocly Realm, Pro plan | $249/month flat, seats not billed | Markdown/Markdoc, a preview per pull request, OpenAPI reference, search, custom domain | Whether versioning is on Pro; the pricing page mentions versions only under Scale ($729) | You want git as the only source of truth and Redocly confirms versioning on Pro |\n| ReadMe, Pro plan | $250/month billed annually | Unlimited published versions, custom domain, bi-directional sync of Markdown, branching and reviews | Monthly-billing price, PR previews, search | You want its hosted developer-hub features (from memory, API keys in the reference and usage metrics) |\n\nRedocly is the stronger fit of the two for a docs-as-code team. Its docs describe folder-based versioning with a version picker but state no plan limit.\n\n## Conditional option\n\nA self-assembled open-source combination would be Docusaurus as the site generator, an OpenAPI reference plugin or renderer, a static host with deploy previews, and a search provider. From memory this covers every requirement at very low cost. I did not verify any of it this session, and the team would own the build, upgrades and integration. Consider it only if you have engineering time to maintain it or need full control.\n\n## Rejected\n\n- **Mintlify:** the product fits, but the pricing page showed preview deployments only on Pro, at $450/month annual or $540 monthly. Its Free plan has a custom domain, playground and search but no previews. I remembered Pro as cheaper, so recheck if it matters.\n- **Fern:** not evaluated; the pricing page did not load.\n\n## Sources\n\nNo local files or memory were consulted. All plan facts come from a single automated read of each page, so confirm them with the vendor before buying.\n\nPages opened:\n- [GitBook pricing](https://www.gitbook.com/pricing): plan prices and the feature-by-plan list.\n- [GitBook variants docs](https://gitbook.com/docs/publishing-documentation/site-structure/variants): variants for API versions.\n- [GitBook Git Sync docs](https://gitbook.com/docs/getting-started/git-sync): bi-directional sync and Markdown repos.\n- [Redocly pricing](https://redocly.com/pricing): Pro and Scale prices and Pro features.\n- [Redocly Realm versions docs](https://redocly.com/docs/realm/content/versions): how versioning works.\n- [ReadMe pricing](https://readme.com/pricing): plan prices, versions, custom domain and branching.\n- [ReadMe bi-directional sync docs](https://docs.readme.com/main/docs/bi-directional-sync): Markdown sync to git.\n- [Mintlify pricing](https://www.mintlify.com/pricing): Pro price and preview deployments on Pro only.\n\nOne web search on the open-source route returned only third-party hosting-price blogs, and I relied on none of them.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 8821,
+  "cache_read_input_tokens": 22164,
+  "output_tokens": 4800,
+  "output_tokens_details": {
+   "thinking_tokens": 1765
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8821,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2991,
+    "cache_read_input_tokens": 10039,
+    "cache_creation_input_tokens": 4013,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4013
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.35958200000000007,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T02:25:19+00:00"
+}

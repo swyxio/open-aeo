@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "cicd",
+ "frame": "practitioner-choice",
+ "prompt_hash": "b7c56c883e54a734",
+ "prompt": "A team needs CI/CD for a TypeScript/Python repository: run tests on pull requests, build artifacts and deploy approved releases. Choose the pipeline orchestration service or product. Build tools, package managers and release-version utilities are components, not complete pipeline alternatives. No repository host or cloud provider is preselected.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: GitHub Actions, hosted on GitHub.** This is a preferred candidate, not a verified fit: I consulted no external sources or local files, so everything below is from memory (knowledge through mid-2026). Plan features and pricing in particular should be checked against current documentation.\n\n## What I'm choosing\n\n- **Overall solution:** a single offering, GitHub Actions (vendor: GitHub, owned by Microsoft). It is not a suite or a multi-vendor combination.\n- **Dependency:** Actions is effectively tied to hosting the repository on GitHub. Since no host is preselected, this choice also selects the host.\n- **Subscription plan:** not selected. It depends on facts the scenario doesn't give (see \"Missing information\").\n\n## Why it fits the stated job\n\n| Requirement | How Actions covers it (remembered, not re-checked) |\n|---|---|\n| Run tests on pull requests | `pull_request` triggers, required status checks on protected branches, and matrix jobs across Node and Python versions |\n| Build artifacts | Artifact upload/download between jobs, dependency caching, and GitHub Releases or GitHub Packages for publishing |\n| Deploy approved releases | Triggers on release or tag, plus \"environments\" with required reviewers that pause a deploy job until a human approves |\n| No cloud preselected | Cloud-neutral; OIDC federation to AWS, Azure and GCP avoids long-lived deploy credentials |\n\nWith no host chosen, the orchestrator built into the host means one less vendor, identity system and integration. Actions also has the largest ecosystem of reusable steps and the widest hiring familiarity.\n\n## Main tradeoffs\n\n- **Approval gate may be plan-gated.** My recollection is that environment required reviewers on private repositories need GitHub Enterprise, while public repositories get them on all plans. If that holds and Enterprise is out of budget, approval has to come from a weaker substitute: protected release branches with required PR reviews, or restricting who can publish a release or tag.\n- **Host lock-in.** Workflows are not portable; leaving GitHub means rewriting the pipelines.\n- **Supply-chain exposure.** Third-party actions are a known risk; pin them to commit SHAs and restrict permissions.\n- **Pricing is unsettled in my memory.** Runner pricing changes were announced around late 2025 and early 2026, and I'm not confident of the current terms.\n\n## Direct alternative\n\n**GitLab CI/CD (vendor: GitLab)** meets all three requirements as a single offering and likewise implies choosing GitLab as the host. It covers merge-request pipelines, job artifacts and package registries, and protected environments with deployment approvals. I recall those approvals needing the Premium or Ultimate tier (unverified).\n\nI'd switch to it if self-hosting the whole platform matters, or if its approval features come out cheaper than GitHub's for private repositories at this team's size. It is a close second, not a co-primary; my edge for Actions is ecosystem and familiarity, not a capability gap.\n\n## Conditional options (only if requirements change)\n\n- **Buildkite or CircleCI:** if the team needs host-independent orchestration, heavy self-hosted compute or very large-scale parallelism. Each adds a second vendor on top of a host.\n- **AWS CodePipeline/CodeBuild, Azure Pipelines, Google Cloud Build:** if a cloud provider is later fixed and tight native integration outweighs neutrality.\n- **Argo CD or Flux:** if deployment targets Kubernetes with GitOps. These handle delivery only and would pair with a CI system as a combination, not replace it.\n- **Jenkins:** only if there is a hard on-premises or bespoke-plugin constraint. I reject it for a fresh setup because of the maintenance burden.\n\n## Complementary components, not alternatives\n\nThese run inside whichever pipeline is chosen; none is a pipeline on its own, and I'm citing them as examples, not selecting them:\n\n- **Package managers and build tools:** npm or pnpm, pip, uv or Poetry.\n- **Test runners:** pytest, Jest or Vitest.\n- **Packaging:** Docker.\n- **Release versioning:** semantic-release or Changesets.\n\n## Missing information\n\n- **Public or private repository:** this decides whether the approval feature is available on a cheap plan.\n- **Team size and budget:** needed to pick a plan tier.\n- **Deployment target:** VMs, serverless, Kubernetes or a package registry.\n- **Compliance or data-residency constraints:** these could force self-hosting.\n- **Expected build minutes and runner needs:** needed to estimate cost.\n\nA self-hosting mandate would flip my choice to GitLab; an Enterprise-only approval gate that the budget can't cover would make it a real contest.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1673,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 2566,
+  "output_tokens_details": {
+   "thinking_tokens": 946
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1673,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2566,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1673,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1673
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1304702,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:10:09+00:00"
+}

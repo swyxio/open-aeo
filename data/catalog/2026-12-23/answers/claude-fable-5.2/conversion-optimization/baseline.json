@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "conversion-optimization",
+ "frame": "baseline",
+ "prompt_hash": "b669a341fb174128",
+ "prompt": "A US ecommerce site with 100,000 monthly visitors needs controlled landing-page experiments and reliable analysis. Choose an experimentation product within $1,000 per month.\n\nDecision boundary: Choose controlled experimentation and analysis. A page builder or automatic traffic optimizer is not equivalent unless it supplies the required controlled experiment and interpretable analysis.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Convert Experiences (vendor: Convert.com), Growth plan, as a single offering.** It is not a suite or a combination, and it is the only candidate whose features, plan and price I could verify against the brief on the vendor's own pages.\n\n## Primary choice\n\n| Requirement | What I checked for the Growth plan |\n|---|---|\n| Budget of $1,000 per month | $399/month billed monthly, or $299/month billed annually ($3,588/year) |\n| 100,000 monthly visitors | 100,000 tested users per month included; overage is $399 per additional 100K |\n| Controlled landing-page experiments | A/B testing, split-URL testing and a visual editor are included |\n| Interpretable analysis | Frequentist (t-test) and Bayesian engines, switchable per experiment, with Bonferroni or Šidák correction |\n| Reliability checks | Sample-ratio-mismatch check on every plan |\n| Ecommerce metrics | Revenue tracking on every plan; a Shopify app exists, but its availability on Growth was not confirmed |\n\n**Main tradeoff:** Growth excludes sequential testing, which is on Pro ($599 monthly, $420 annual, also within budget). On Growth you must fix the sample size in advance and not stop tests early on a peek.\n\n**Not verified:**\n- **Tested-user definition:** the pages I opened do not define \"tested user\". If every visitor counts, you sit exactly at the 100K cap, and one overage block brings the monthly-billed cost to about $798.\n- **Multivariate testing:** Convert's pages disagree on whether Growth includes it. It is not required here.\n- **Feature inclusion:** the pricing page shows inclusions as icons, so the Growth feature list was partly inferred from layout. The trial is listed as 15 days, full features, no credit card.\n\n**Traffic limits what you can detect.** This matters more than the vendor choice. As my own illustration (assuming a 3% baseline conversion rate, not a scenario fact), detecting a 10% relative lift needs roughly 50,000 visitors per arm. That is about a month of all your traffic for one two-arm test, so expect about one well-powered test per month.\n\n## Alternatives\n\n- **Convert Experiences, Pro plan (conditional, same product):** switch if you want sequential testing so you can monitor results and stop early with valid inference.\n- **GrowthBook Cloud, Pro plan (conditional direct alternative):** $40 per seat per month, with visual editor, split-URL tests, Bayesian, frequentist and sequential statistics, variance reduction (CUPED) and SRM detection. Choose it if you have developer capacity and want warehouse-style analysis; I did not verify how well it suits a marketer-run workflow.\n- **Statsig (conditional, less verified):** the free tier covers 2M events per month and Pro is $150/month for 5M events. I could not confirm which statistics features sit in which tier. It is relevant mainly if the programme expands into product and feature experiments run by engineers.\n- **VWO Testing (vendor: Wingify; eligibility unverified):** a direct competitor in kind, but its pricing page shows no prices and sends every tier to a demo. SRM detection and guardrail metrics are listed under Pro, not Growth. Consider it only if a quote for Pro comes in under $1,000 at your volume.\n- **Optimizely Web Experimentation (rejected on budget):** pricing is quote-only. Third-party estimates in search results, which I did not open, put the floor around $36,000 per year; Optimizely has not published that figure.\n- **Landing-page builders with automatic traffic allocation (rejected as a class):** these fall outside your decision boundary. Adaptive allocation optimises traffic; it does not give a fixed-allocation controlled comparison with interpretable inference. I did not evaluate specific vendors.\n\n## What would change the choice\n\n- Shopify-specific needs such as price or checkout testing would call for a separate evaluation.\n- A need for server-side or product experiments favours GrowthBook or Statsig.\n- If tested-user counting pushes you into overage most months, compare Convert Pro's overage ($699 per 250K) against GrowthBook's seat-based pricing.\n\n## Sources\n\nI consulted no local files. Prices were checked on 2026-12-23.\n\nPages opened:\n- [Convert pricing](https://www.convert.com/pricing/): plan prices, tested-user limits, overage, feature tiers.\n- [Convert vs Optimizely comparison](https://www.convert.com/compare-plans-convert-optimizely/): statistics engine details, SRM on every plan, split URL, revenue tracking, Shopify app, trial terms. This is a vendor-authored page.\n- [GrowthBook pricing](https://www.growthbook.io/pricing): plan prices and feature tiers.\n- [Statsig pricing](https://www.statsig.com/pricing): plan prices and event allowances.\n- [Wingify pricing](https://wingify.com/pricing/) (redirected from vwo.com/pricing): no public prices; tier feature differences. Only part of this page was read.\n\nSearch-result summaries only (not opened), for the Optimizely estimate:\n- [ConversionWax](https://www.conversionwax.com/optimizely-web-experimentation-pricing/)\n- [Vendr](https://www.vendr.com/marketplace/optimizely)\n- [ABTestly](https://abtestly.com/optimizely-pricing)\n- [Spike](https://getspike.ai/blog/optimizely-pricing/)",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 8402,
+  "cache_read_input_tokens": 23956,
+  "output_tokens": 3535,
+  "output_tokens_details": {
+   "thinking_tokens": 557
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8402,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2148,
+    "cache_read_input_tokens": 11836,
+    "cache_creation_input_tokens": 1797,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1797
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.3108581,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:48:07+00:00"
+}

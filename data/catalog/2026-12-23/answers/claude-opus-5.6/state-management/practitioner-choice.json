@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "state-management",
+ "frame": "practitioner-choice",
+ "prompt_hash": "05528c42fba55b24",
+ "prompt": "A React and TypeScript application needs client-side UI state shared across screens, such as selected filters and an unsaved multi-step form. Choose a client-state approach or library. Server data fetching/cache management, databases and distributed backend coordination are separate decisions. No extra library is a valid choice.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**I'd choose Zustand, as a single offering, with two small stores: one for filters and one for the form draft.** Nothing else needs to be added. This is a close call against React's built-in Context and `useReducer`, which also meets the stated requirements.\n\n## Why Zustand fits\n- **State survives navigation:** Both kinds of state must outlive the screen that created them. A module-level store does this without placing a provider above the routes.\n- **Targeted re-renders:** Components subscribe to the values they select, so changing one filter or field needn't re-render every consumer. With Context, all consumers re-render when the value changes, and `memo` doesn't prevent that [1]. You can split contexts to limit this, but that is extra work to maintain.\n- **Small commitment:** It is MIT-licensed, version 5.1.1 is the latest on npm, and it accepts React 18 or later [2]. TypeScript use mainly means writing `create<State>()(...)` [3].\n- **Optional draft recovery:** The included `persist` middleware can save the draft across a refresh. It uses `localStorage` by default, but `sessionStorage` also works [4].\n\n**Main tradeoff:** you add a dependency and get few enforced conventions. Global state can also go stale, because leaving a screen doesn't clear it.\n\n## How I'd set it up\n```ts\nimport { create } from 'zustand'\n\ntype Draft = { name: string; plan: string | null }\ntype DraftStore = {\n  step: number\n  draft: Draft\n  update: (patch: Partial<Draft>) => void\n  goTo: (step: number) => void\n  reset: () => void\n}\n\nconst initial = { step: 0, draft: { name: '', plan: null } as Draft }\n\nexport const useDraftStore = create<DraftStore>()((set) => ({\n  ...initial,\n  update: (patch) => set((s) => ({ draft: { ...s.draft, ...patch } })),\n  goTo: (step) => set({ step }),\n  reset: () => set(initial),\n}))\n\n// In a component\nconst plan = useDraftStore((s) => s.draft.plan)\n```\n\n- Keep filters in a separate store, since they have a different lifetime.\n- Call `reset()` on successful submission, cancellation and logout.\n- Keep state used by only one component in `useState`.\n- Keep fetched server data out of both stores.\n- Add `persist` only if drafts must survive a refresh. Exclude sensitive fields and version the saved shape.\n\n## Alternatives\n\n| Option | Role | When I'd choose it |\n|---|---|---|\n| **React Context + `useReducer`** | Direct alternative, no library | State is limited to these two features, has few consumers, or new dependencies are costly. A provider around only the wizard also clears the draft when it unmounts. |\n| **Redux Toolkit** | Direct alternative, heavier than needed here | Many teams or complex workflows need enforced conventions and an action history. |\n| **Jotai** | Direct alternative | State is mostly many small, interdependent derived values. |\n| **URL search parameters** | Conditional; would replace the filter store | Filters must be shareable, bookmarkable or work with the back button. Don't keep a second copy in Zustand. |\n| **React Hook Form or TanStack Form** | Conditional complement | Validation, field arrays or touched/error tracking become substantial. It would manage the active step, with Zustand holding the draft between steps. |\n| **XState** | Conditional | The form gains complex branching, guards or parallel states. |\n\nRedux's own guidance is that most form state doesn't belong in Redux, though it can make sense when in-progress values are needed elsewhere [5]. That sharing is what justifies a store here, not the fact that it's a form.\n\n## What could change the choice\nNone of these unknowns blocks the decision:\n- **Should filters be linkable?** If so, use the URL for them. If the draft is then the only shared state, I'd choose Context.\n- **Must drafts survive a refresh?** If so, add `persist`. Recovery across devices needs a backend, which is a separate decision.\n- **Is the app server-rendered?** If so, create stores per request to avoid sharing user state. Persisted state also needs hydration handling [4].\n- **Which React version is in use?** Zustand 5 needs React 18 or later.\n\n## Sources\nI opened these pages through a summarizing fetch tool. I did not run the code or measure performance. Uncited statements, including those on Jotai, XState and per-request stores, come from general knowledge.\n\n1. [React `useContext`](https://react.dev/reference/react/useContext): context re-rendering\n2. [npm registry](https://registry.npmjs.org/zustand/latest): version, license and React compatibility\n3. [Zustand repository](https://github.com/pmndrs/zustand): TypeScript and selectors\n4. [Zustand persistence docs](https://zustand.docs.pmnd.rs/reference/integrations/persisting-store-data): storage and hydration\n5. [Redux FAQ](https://redux.js.org/faq/organizing-state): form and UI state",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 5087,
+  "cache_read_input_tokens": 9836,
+  "output_tokens": 2543,
+  "output_tokens_details": {
+   "thinking_tokens": 253
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5087,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1881,
+    "cache_read_input_tokens": 5748,
+    "cache_creation_input_tokens": 3427,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3427
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.0999214,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T05:09:31+00:00"
+}

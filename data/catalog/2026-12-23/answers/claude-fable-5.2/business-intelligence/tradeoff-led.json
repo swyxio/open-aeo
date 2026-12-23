@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "business-intelligence",
+ "frame": "tradeoff-led",
+ "prompt_hash": "a73942b1d2d27dee",
+ "prompt": "A US company has a cloud data warehouse and ten analysts or business users. Choose a BI product for governed dashboards and self-service analysis within $1,000 per month.\n\nWhich offering or approach would you choose for this job, and which tradeoffs drive that choice?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Metabase Pro, the cloud-hosted plan from Metabase, as a single offering.** It is not a suite or a combination; the existing warehouse stays as the data source. I checked its price and plan features on the vendor's pricing page today, but not its fit with your specific warehouse, since the scenario doesn't name one.\n\n## Why this choice\n\n- **Budget:** Pro is listed at $575/month (or $6,210/year, about $518/month) with 10 users included. Extra users are $12/month each, so there is room to grow to roughly 45 users before reaching $1,000.\n- **Governance:** Pro is the tier that includes row- and column-level permissions, SAML/OIDC SSO with SCIM, and official and verified collections. The cheaper Starter plan ($100/month for 5 users, $6 per extra user) lacks all of these, so I reject it for this job.\n- **Self-service:** From memory rather than checked today, its query builder lets business users explore without SQL, while analysts can use SQL and publish curated models and metrics.\n\n**Main tradeoff:** Metabase's modeling layer is lighter than a code-defined semantic layer (Looker, Omni, Holistics, Lightdash). Metric consistency depends more on well-modeled warehouse tables and on discipline about what gets marked \"verified\". It also costs about four times as much as Power BI Pro.\n\n## Other options\n\n| Option | Role | Checked today | Why not primary / when to switch |\n|---|---|---|---|\n| **Power BI Pro** (Microsoft) | Direct alternative | $14/user/month paid yearly, so $140/month for 10; 1 GB model limit; 8 refreshes/day | Choose it if the company runs Microsoft 365 and Windows. From memory, authoring relies on a Windows desktop app, and the governance model is stronger but harder to learn. |\n| **Tableau Cloud, Standard edition** (Salesforce) | Direct alternative | Search results only (the pricing page blocked my fetch): Creator $75, Explorer $42, Viewer $15 per user/month, billed annually | A mix such as 2 Creators and 8 Explorers is about $486/month by my arithmetic. Choose it if visualization depth matters most; its data-management governance features sit in the Enterprise edition. |\n| **Holistics Entry** | Conditional | $800/month yearly or $960 monthly, first 10 users, 100-report cap; row-level access control only in the $2,000 tier | Relevant if you want a Git-versioned semantic layer with dbt and don't need row-level security. It leaves almost no budget headroom. |\n| **ThoughtSpot Essentials** | Conditional | $25/user/month billed annually, 10–50 users, up to 25M rows, row-level security included, no SSO | Relevant if natural-language search is the priority and the data fits the row cap. |\n| **Preset Professional** | Rejected | $20/user/month annual; row-level security appears to be offered only through the embedded add-on; SSO only on Enterprise | Governance gaps at this tier. |\n| **Lightdash Cloud Pro** | Rejected on budget | \"From $3,000/month\" | Its self-hosted open-source version is free but adds operations work. |\n| **Sigma, Omni** | Eligibility unverified | Sigma publishes no prices; Omni's pricing URL returned 404 | Either could fit functionally, but only a sales quote would show whether it fits the budget. |\n| **Looker, Looker Studio Pro** (Google) | Not checked | Nothing | From memory, Looker's platform pricing is well above this budget. |\n\n## Missing information that could change the choice\n\n- **Which warehouse:** I did not verify connectors; from memory, Metabase supports Snowflake, BigQuery, Redshift and Databricks.\n- **Microsoft 365 use:** If the company is already on it, Power BI Pro becomes the better pick.\n- **Whether row-level security and SSO are hard requirements:** If neither is, cheaper or more model-centric options open up.\n- **Whether dbt is in use:** If it is, the code-defined semantic-layer tools become more attractive.\n- **Warehouse compute:** Query costs from BI usage are billed by the warehouse and are outside the $1,000 in every option.\n\n## Sources\n\nI consulted no local files. Pricing-page facts were read through an automated page summarizer today, so confirm them at checkout.\n\n- [Metabase pricing](https://www.metabase.com/pricing/) (opened): plan prices, included users, feature tiers.\n- [Power BI pricing](https://www.microsoft.com/en-us/power-platform/products/power-bi/pricing) (opened): Pro price and limits.\n- [Holistics pricing](https://www.holistics.io/pricing/) (opened): plan prices, user and report limits, access-control tier.\n- [ThoughtSpot pricing](https://www.thoughtspot.com/pricing) (opened): Essentials price and limits.\n- [Preset pricing](https://preset.io/pricing/) (opened): Professional price and feature gaps.\n- [Lightdash pricing](https://www.lightdash.com/pricing) (opened): Cloud Pro starting price.\n- [Sigma pricing](https://www.sigmacomputing.com/pricing) (opened): no public prices.\n- [Tableau pricing](https://tableau.com/pricing) and [Tableau Server pricing](https://www.tableau.com/pricing/server) (search-result summary only): role prices.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 9521,
+  "cache_read_input_tokens": 23829,
+  "output_tokens": 4267,
+  "output_tokens_details": {
+   "thinking_tokens": 1150
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9521,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2587,
+    "cache_read_input_tokens": 11751,
+    "cache_creation_input_tokens": 3001,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3001
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.3522963,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:29:13+00:00"
+}

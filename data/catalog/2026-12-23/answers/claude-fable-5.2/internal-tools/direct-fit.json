@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "internal-tools",
+ "frame": "direct-fit",
+ "prompt_hash": "4327315bdb82a836",
+ "prompt": "A US operations team needs admin screens over a relational database with access controls and audit trails. Choose a tool builder for ten internal users within $500 per month.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Retool on its Business plan, as a single offering.** It is the only candidate whose pricing page clearly confirmed both required features within the $500 budget for ten users. I opened four vendor pricing pages today (23 Dec 2026) and consulted no local files or workspace material.\n\n## Overall solution\n\n- **Type:** single offering, not a suite or combination.\n- **Vendor / product / plan:** Retool (vendor) / Retool cloud internal-tool builder (product) / Business (plan).\n- **Job:** build admin screens (tables, forms, queries) over your relational database, restrict who can see or do what, and log user activity.\n\n## What I verified\n\nFrom Retool's pricing page:\n\n- **Audit logs:** included on Business; not on Free or Team.\n- **Access controls:** \"rich permission controls\", described as \"data-level and role-based permissions\", are included on Business.\n- **Price:** builders cost $65 monthly or $50 annual; internal users cost $18 monthly or $15 annual, per seat per month.\n\nCost for ten seats depends on how many people build (my arithmetic from the listed prices):\n\n| Seat mix | Monthly billing | Annual billing |\n|---|---|---|\n| 2 builders + 8 internal users | $274/mo | $220/mo |\n| 5 builders + 5 internal users | $415/mo | $325/mo |\n| 10 builders | $650/mo (over budget) | $500/mo (at the limit) |\n\nNot verified:\n\n- **Database support:** the scenario doesn't name your engine, and I did not check connector details. My recollection is that Postgres, MySQL and SQL Server are supported.\n- **Audit log retention:** not stated on the page.\n\n## Main tradeoffs\n\n- **No SSO or granular roles on Business:** the page lists custom SSO, \"granular roles\" and Git source control as Enterprise-only, with unpublished pricing.\n- **Builder seats drive the cost:** the plan fits only if most of the ten are users of the screens, not builders.\n- **Audit logs cover the tool, not the database:** they record activity in Retool, not a before-and-after history of each row. I did not verify exactly what is captured.\n\n## Other options\n\n- **Direct alternative: Appsmith, Business plan.** It is $15 per user per month, so about $150 for ten, and includes \"custom roles and access controls\". I did not make it primary because its page is inconsistent on audit logs: the feature bullets list them, but the comparison table leaves that row blank. If Appsmith confirms audit logs on Business, it becomes co-primary and wins on price and role granularity.\n- **Complementary component: database-side auditing.** Triggers or history tables, or an engine extension such as pgAudit for Postgres (from memory), record data changes regardless of which tool made them. Add this only if \"audit trail\" means tamper-resistant row-level change history; it is not a selection today.\n- **Conditional: ToolJet, Team plan.** It is $199 per builder per month on annual billing ($249 monthly), with audit logs limited to 14 days and row-level security only on Enterprise. It fits only with one or two builders and if short retention is acceptable.\n- **Conditional: Retool Enterprise or Appsmith Enterprise.** These become relevant if SAML/OIDC SSO is mandatory. Appsmith Enterprise is listed at $2,500 per month for 100 users, and Retool Enterprise is unpublished, so expect both to exceed $500.\n- **Rejected: Budibase.** Cloud Premium starts at $299 per month, but the page shows audit logs only on Enterprise tiers with custom pricing, and \"Not available\" on the free self-hosted Community edition.\n- **Rejected: free self-hosted open-source editions generally.** Budibase Community is verified to lack audit logs. I did not verify the ToolJet or Appsmith community editions.\n\n## Missing information that could change the choice\n\n- How many of the ten users build screens versus only use them.\n- Whether SSO is required.\n- What \"audit trail\" must capture, how long it must be retained, and any compliance regime.\n- Which database engine you run, and whether a cloud tool may reach it or it must be self-hosted. I did not verify self-hosting availability on Retool Business.\n\n## Sources (pages opened)\n\n- [Retool pricing](https://retool.com/pricing): plan prices, audit logs and permissions on Business, Enterprise-only SSO, granular roles and source control.\n- [Appsmith pricing](https://www.appsmith.com/pricing): $15 per user Business plan, custom roles, the audit-log inconsistency, Enterprise price.\n- [Budibase pricing](https://budibase.com/pricing): Premium from $299, audit logs on Enterprise tiers only.\n- [ToolJet pricing](https://www.tooljet.com/pricing): Team price, 14-day audit logs, Enterprise-only row-level security.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 5862,
+  "cache_read_input_tokens": 12061,
+  "output_tokens": 3153,
+  "output_tokens_details": {
+   "thinking_tokens": 898
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5862,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2429,
+    "cache_read_input_tokens": 6830,
+    "cache_creation_input_tokens": 4263,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4263
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.2315043,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:16:17+00:00"
+}

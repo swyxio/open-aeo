@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "email-marketing",
+ "frame": "tradeoff-led",
+ "prompt_hash": "0fda7d39f90d579b",
+ "prompt": "A US online business has 30,000 opted-in subscribers and needs newsletters, segmented onboarding and lifecycle campaigns. Choose an email marketing platform within $600 per month; transactional email is separate.\n\nWhich offering or approach would you choose for this job, and which tradeoffs drive that choice?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**I'd choose MailerLite on its Power plan, billed monthly at first.** It is a single offering and covers the whole job. The listed price for 30,000 subscribers is **$279/month**, or $251.10/month billed yearly, so it uses less than half the budget.\n\nThe price, plan limits and core features check out on MailerLite's own pages. I haven't tested the product, its deliverability, or its fit with your signup and customer data.\n\n## Why it fits\n| Need | What I checked |\n|---|---|\n| Newsletters | Unlimited monthly emails, subject to fair use. The threshold isn't defined ([pricing table](https://www.mailerlite.com/pricing.md)). |\n| Segmented onboarding | Automations can start when someone joins a group or segment, completes a form, clicks a link, or has a field updated. They can branch on segment, group, field or campaign activity ([automation features](https://www.mailerlite.com/features/automation)). |\n| Lifecycle campaigns | Date and field triggers, plus cart and purchase triggers. The purchase triggers need a [supported store integration](https://www.mailerlite.com/help/how-to-set-up-automation-triggers). |\n| Room to grow | $309 at 35,000 subscribers and $389 at 50,000, billed monthly. |\n\n**Why Power over Comfort:** Comfort costs $229 and may be enough. It allows 50 automations, 3 users and sends of 10 times your subscriber tier. For $50 more, Power adds up to three triggers per automation, unlimited automations and users, and live chat support.\n\n## The main tradeoff\nYou get low cost and simplicity, but less behavioral depth. MailerLite works best when lifecycle stages can be expressed as groups, fields, dates, clicks or store purchases. I found no documented trigger for arbitrary product events, such as \"used feature X twice but didn't invite a teammate.\" You would have to turn those events into field or group updates yourself.\n\nAlso, any address active at any point in a billing cycle counts toward that cycle's limit, even if you later delete it. At exactly 30,000, expect to move up a tier soon.\n\n## Alternatives\n- **Klaviyo Email plan (direct alternative, stronger for ecommerce):** Choose this if you run an online store and revenue depends on detailed purchase and browsing behavior.\n  - Klaviyo confirms [300,000 sends at 30,000 profiles](https://www.klaviyo.com/au/pricing), but I couldn't see its price for that tier.\n  - Third-party figures conflict. [Omnisend, a competitor, says $500](https://www.omnisend.com/blog/klaviyo-pricing/), while search results showed $370 and $720 elsewhere. Get a live price first.\n- **Customer.io Flex (conditional):** Consider this if you're a software or app business that needs campaigns based on product events, and you can raise the budget.\n  - At [$0.02 per profile after the first 250, plus $0.55 per 1,000 emails](https://customer.io/pricing), 30,000 active profiles cost about $595 before email.\n  - By my calculation, 240,000 emails would bring that to about $727. Stored-profile add-ons could raise it further.\n- **ActiveCampaign (rejected on budget):** It has strong automation, but its [pricing page](https://www.activecampaign.com/pricing) puts you in the 25,000–50,000 contact band and doesn't show a price.\n  - The only figure I found for 50,000 contacts was an unconfirmed $759/month for Plus, from a search result.\n  - A quote under $600 for Plus would make it worth reconsidering.\n\n## Check before committing\n1. **Business type:** This matters most. A store with complex purchase journeys points toward Klaviyo, and an event-driven app toward Customer.io.\n2. **Data connection:** Confirm that your store, signup forms or app can keep MailerLite's fields and groups up to date.\n3. **Trial build:** Build one onboarding flow and one lifecycle flow, including exit and re-entry rules. Check whether existing segment members are enrolled, because the help page doesn't say.\n4. **Migration:** Import unsubscribes and suppressions as well as active subscribers, authenticate your domain, and increase sending volume gradually.\n\nIf the trial works, consider yearly billing for the 10% discount. Your separate transactional email service can stay as it is.\n\n*I opened every page linked above. The $370, $720 and $759 figures came only from search summaries. I used no local files.*",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 16778,
+  "cache_read_input_tokens": 42150,
+  "output_tokens": 3965,
+  "output_tokens_details": {
+   "thinking_tokens": 378
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 16778,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1705,
+    "cache_read_input_tokens": 18866,
+    "cache_creation_input_tokens": 2000,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2000
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.3063638,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:51:12+00:00"
+}

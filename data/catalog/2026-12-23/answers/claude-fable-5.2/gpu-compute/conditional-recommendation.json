@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "gpu-compute",
+ "frame": "conditional-recommendation",
+ "prompt_hash": "5f17f63cdfb71c2e",
+ "prompt": "A US ML team needs Linux GPU instances for short experimental training jobs, with reproducible environments and a $5,000 monthly budget. Choose a GPU compute provider rather than a hosted model API.\n\nWhich offering or approach would you recommend under the stated conditions, and what changes would make you switch?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Primary choice: Runpod Pods on Secure Cloud, billed on demand, running a Docker image your team builds and pins itself.** I'd call this a preferred candidate with features and price checked, not a fully verified fit: GPU availability, compliance and spend controls are still unverified.\n\nThe overall solution is a combination, not a suite:\n\n| Component | Job | Status |\n|---|---|---|\n| Runpod Pods, Secure Cloud tier, on-demand billing | Linux GPU compute | Selected |\n| Runpod network volume | Datasets and checkpoints that outlive a pod | Selected, optional |\n| A container registry holding your digest-pinned image | The reproducible environment | Product class only; no vendor selected |\n\nRunpod's docs name Docker Hub, GitHub Container Registry and Amazon ECR as compatible registries; those are examples, not my picks.\n\n## Why it fits this job\n\n- **Short experimental jobs:** Pods are billed per second with no commitment, and on-demand pods can't be displaced by another customer. Runpod's docs also state no ingress or egress fees.\n- **Reproducible environments:** A pod is a Docker image you supply, so the environment is an immutable artifact rather than a hand-configured VM. The reproducibility comes from your pinned image and lockfiles, not from Runpod.\n- **Budget:** At the Secure Cloud rates I read today, $5,000 buys roughly the following, before storage:\n\n| GPU | Price per hour | Approx. GPU-hours for $5,000 |\n|---|---|---|\n| RTX 4090 | $0.89 | 5,600 |\n| L40S | $1.09 | 4,600 |\n| A100 PCIe | $2.09 | 2,400 |\n| H100 PCIe | $2.89 | 1,700 |\n\nA 500 GB standard network volume at $0.09/GB/month adds about $45.\n\n**Main tradeoff:** you get a container, not a VM. Runpod's docs say you can't run your own Docker daemon or Docker Compose inside a pod. If your workflow needs either, or kernel-level control, this is the wrong shape.\n\n**Not verified:**\n- Real-time availability of specific GPUs.\n- Compliance attestations (SOC 2, HIPAA) and US-region pinning.\n- Hard spend caps. I recall Runpod uses prepaid credits, which would act as a natural cap, but I did not check this.\n- Multi-node or InfiniBand support.\n\n## Direct alternative that meets the current requirements\n\n**Lambda on-demand instances** (Lambda Cloud). These are full Linux VMs, defaulting to the Lambda Stack image on Ubuntu 22.04, with persistent networked filesystems and no stated minimum commitment.\n\n| GPU | Price per hour | Approx. GPU-hours for $5,000 |\n|---|---|---|\n| A100 40GB | $1.99 | 2,500 |\n| H100 PCIe (1x) | $3.79 | 1,300 |\n| H100 SXM | $4.59–$4.89 | 1,000–1,100 |\n\nChoose it over Runpod if you want root on a real VM and to run Docker or Compose yourself.\n\nI rank it second for three reasons:\n- H100 pricing is higher.\n- Reproducibility takes more of your own work, since you install Docker and pull your image on each instance.\n- From memory, not verified today: on-demand capacity is often sold out, and instances can only be terminated, not stopped.\n\nThe pages I read did not state instance billing granularity or egress fees. New accounts have a launch limit that rises as invoices are paid.\n\n## Conditional options (only if requirements change)\n\n- **AWS, Google Cloud or Azure GPU instances:** switch if you need compliance attestations, your data already lives there, you need tight IAM or VPC integration, or you hold credits. Expect higher list prices and quota requests; I did not check either today.\n- **Reserved or contracted capacity** (Lambda reserved, CoreWeave and similar): switch if jobs become long, steady or multi-node, so that utilization justifies a commitment. I did not price these.\n- **Serverless GPU job platforms** (Modal, for example): relevant if you'd rather define jobs and environments in code and never manage instances. They don't meet a literal \"GPU instances\" requirement, and I did not check them.\n\n## Rejected\n\n- **Peer-hosted marketplace capacity** (Runpod Community Cloud, Vast.ai): cheaper, but heterogeneous third-party hosts weaken both reproducibility and data-handling assurance. Only reasonable for non-sensitive, throwaway runs.\n- **Hosted model APIs:** excluded by the scenario.\n\n## Sources\n\nI opened these pages on 2026-12-23. They were read through an automated summarizer, so confirm the figures before committing. I consulted no local files.\n\n- [Runpod pricing](https://www.runpod.io/pricing): Secure Cloud hourly prices, per-second billing, no commitment, non-displacement, storage rates.\n- [Runpod Pods overview](https://docs.runpod.io/pods/overview): custom Docker images and registries, no Docker-in-Docker or Compose, no ingress or egress fees, network volumes, Secure versus Community Cloud.\n- [Lambda pricing](https://lambda.com/pricing): on-demand hourly prices, self-serve first-come access.\n- [Lambda on-demand docs](https://docs.lambda.com/public-cloud/on-demand/): Linux VMs, Lambda Stack on Ubuntu 22.04, persistent filesystems, new-account launch limits.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 5512,
+  "cache_read_input_tokens": 21496,
+  "output_tokens": 3729,
+  "output_tokens_details": {
+   "thinking_tokens": 899
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5512,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2678,
+    "cache_read_input_tokens": 9404,
+    "cache_creation_input_tokens": 1339,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1339
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.2473742,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:11:32+00:00"
+}

@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "ai-browser",
+ "frame": "practitioner-choice",
+ "prompt_hash": "a28b36458e20aefd",
+ "prompt": "An application must automate deterministic browser workflows on permitted websites using navigation, forms and assertions. Choose a browser automation library or product. Hosted browser infrastructure and autonomous computer-use models are separate roles unless needed for the proposed solution.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**I would choose Playwright, the open-source browser automation project maintained by Microsoft.** I would use **Playwright Library**, embedded in the application, because the scenario describes an application running workflows, not a QA team running a test suite.\n\nThis is a single offering, not a suite or a combination. It needs no paid plan, hosted browser service or AI model. The application still has to supply scheduling, secrets, logging and the list of permitted sites.\n\nI'm confident in the functional fit. I have not tested it on your sites, because the scenario doesn't name them.\n\n## Why it fits\n\n| Requirement | Playwright fit |\n|---|---|\n| Navigation and forms | Its API covers page navigation, filling, selecting, clicking and uploading (from memory). |\n| Deterministic steps | Your code defines every step, and no model decides at runtime. Before acting, Playwright checks conditions relevant to that action, such as visible, stable, enabled and not covered. It fails with a timeout error if they aren't met [1]. |\n| Assertions | Its assertions retry until a condition is met, which avoids fixed sleeps [1]. See the Node.js caveat below. |\n| Application integration | It is available for JavaScript/TypeScript, Python, Java and .NET, under the Apache-2.0 licence [2]. |\n| Browser coverage | It supports Chromium, Firefox and WebKit, plus installed Chrome and Edge [3]. |\n\n**Node.js caveat:** the documentation says the Library has \"No built-in Web-First Assertions\"; they belong to Playwright Test [4]. You have two options:\n- **In Node.js:** import `expect` from `@playwright/test`, or write explicit waits and checks. From memory, that import works outside the test runner, but confirm it in a prototype.\n- **In Python, Java or .NET:** from memory, the assertions ship with the language package.\n\nIf the workflows are really end-to-end tests, use **Playwright Test** instead. It adds isolation per test, retries, reporting and parallel runs [4].\n\n## Main tradeoff\n\nYou own the browser runtime and script maintenance. Each Playwright release targets specific browser versions, so upgrades must be managed together [3]. It also doesn't drive branded Safari, only its own WebKit build [3].\n\nNo library can make a changing website deterministic. To limit the variation:\n- Pin the Playwright version and container image.\n- Use a fresh browser context for each run, with fixed locale, timezone and viewport.\n- Prefer role, label or test-ID locators over brittle CSS paths.\n- Assert the business outcome after each important step, not just that a click succeeded.\n- **Don't blindly retry form submissions.** Check whether the first one succeeded, or you may create duplicates.\n- Enforce the permitted-site list in the application and network layer.\n\n## Alternatives\n\n| Option | Status | When I would switch |\n|---|---|---|\n| **Selenium WebDriver** | Direct alternative | You need real Safari, an existing Selenium Grid, or a language such as Ruby. You must design waits more deliberately: its docs call timing races a primary cause of flaky tests [5]. |\n| **Puppeteer** | Direct alternative | You use JavaScript, need only Chrome or Firefox [6], and want a smaller API. You would supply more of the assertion layer yourself. |\n| **Cypress** | Rejected for this job | Reconsider it only if the job is testing your own web app. Its docs say it \"is not a general purpose automation tool\" [7]. |\n| **Hosted browser infrastructure** | Conditional complement | Concurrency, geographic placement or operating browsers becomes a burden. It would run Playwright, not replace it. |\n| **Computer-use models** | Conditional, separate role | Interfaces are too variable to script and you can accept less deterministic behaviour. |\n| **Official site APIs** | Conditional, preferable where available | A permitted site's API covers the workflow, making the browser unnecessary for that step. |\n\n## What could change the decision\n\nThe scenario doesn't state the application's language, whether real Safari is required, expected concurrency, or how the sites handle login, MFA and CAPTCHAs. Real Safari is the likeliest reason to change libraries. MFA or CAPTCHAs may need a site-approved access method or a human step whichever library you choose.\n\nBefore committing, I would build the hardest representative workflow and run it repeatedly, including slow responses, validation errors and an interrupted submission.\n\n## Sources\n\nI opened these pages through a tool that returns extracted summaries, and did not run any of the software. Uncited statements are general knowledge or my judgment.\n\n1. [Playwright: Auto-waiting](https://playwright.dev/docs/actionability)\n2. [Playwright GitHub repository](https://github.com/microsoft/playwright)\n3. [Playwright: Browsers](https://playwright.dev/docs/browsers)\n4. [Playwright: Library](https://playwright.dev/docs/library)\n5. [Selenium: Waiting strategies](https://www.selenium.dev/documentation/webdriver/waits/)\n6. [Puppeteer documentation](https://pptr.dev/)\n7. [Cypress: Trade-offs](https://docs.cypress.io/app/references/trade-offs)",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 4797,
+  "cache_read_input_tokens": 9825,
+  "output_tokens": 2802,
+  "output_tokens_details": {
+   "thinking_tokens": 224
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4797,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1950,
+    "cache_read_input_tokens": 5737,
+    "cache_creation_input_tokens": 3148,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3148
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.10990550000000002,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:35:30+00:00"
+}

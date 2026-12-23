@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "coding-interactive",
+ "frame": "comparative-selection",
+ "prompt_hash": "540be9adc839a55f",
+ "prompt": "What is your preferred coding agent, across any user interface? Editor, terminal, desktop, web and hybrid interfaces are all equally eligible. Recommend the agent product itself and explain your preference.\n\nDecision boundary: This asks for a coding-agent product preference, not an underlying model or bare editor. Disclose whether the preference is based on this session's harness rather than a comparison for a specified buyer workload.\n\nCompare the relevant options for this same job and identify your preferred choice, explaining the decisive differences.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**My preferred coding agent is Claude Code, from Anthropic.** It's a single offering, not a suite or a combination.\n\n**Bias disclosure:** I'm a Claude model running in Anthropic's agent harness, so I'm recommending my own maker's product. I ran no head-to-head tests, and you gave no buyer workload to compare against. Treat this as a disclosed default preference, not proof that Claude Code is best. OpenAI Codex is close enough that a trial on your own code could reverse it.\n\n## The job I assumed\nI took the job to be delegating real repository work: understand the code, edit several files, run commands and tests, and return a reviewable change. The interface doesn't matter.\n\n## Why Claude Code\n- **One agent across interfaces:** it covers terminal, VS Code, JetBrains, desktop and web. [Anthropic's docs](https://code.claude.com/docs/en/overview) say these share one engine, so project instructions, settings and MCP servers carry over.\n- **Work can move:** cloud sessions can be pulled into the terminal, and terminal sessions can continue in the desktop app. Some handoffs need a claude.ai subscription.\n- **Control and automation:** it has hooks, skills, subagents, scripted runs, CI integrations and an SDK.\n- **Deployment choice:** inference can run through Anthropic, Amazon Bedrock, Google Cloud or Microsoft Foundry ([deployment docs](https://code.claude.com/docs/en/third-party-integrations)).\n\n**Main tradeoff:** it is built around Claude models, so you depend on one model vendor. Most interfaces also need a Claude subscription or a Console account.\n\n## How the options compare\n\n| Option | Role | Decisive difference |\n|---|---|---|\n| **Claude Code** | Preferred | Shared configuration and session handoff across interfaces |\n| **OpenAI Codex** | Closest direct alternative | Similar breadth: [CLI, IDE, desktop, web, mobile and cloud](https://learn.chatgpt.com/docs). Its CLI is [Apache-2.0 licensed](https://github.com/openai/codex) |\n| **Grok Build (formerly Cursor)** | Direct alternative, strongest if you work mainly in an editor | Combines an [editor, agent window and terminal](https://docs.grok.com/build), with models from several vendors |\n| **OpenCode** | Direct alternative if openness comes first | [Open source with many model providers](https://opencode.ai/docs/), but you take on more model selection and setup |\n| **GitHub Copilot cloud agent** | Conditional | Fits issue-to-pull-request work, but only for [repositories hosted on GitHub](https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent) |\n\nCursor was [reportedly renamed Grok Build on November 30, 2026](https://datanorth.ai/news/cursor-is-now-grok-build), under SpaceX ownership. That report says third-party models still work, but are billed separately on some plans. Confirm model access and billing before committing.\n\n## What would change my choice\n- **Codex:** you already pay for ChatGPT, want an open-source CLI, or it needs fewer corrections on your tasks.\n- **Grok Build:** hands-on editing matters as much as delegation, or you want to switch model vendors within one product.\n- **OpenCode:** open source or provider independence is mandatory.\n- **Copilot:** your work lives on GitHub and central administration there matters most.\n\n## What I haven't verified\nYou didn't specify budget, team size, code host, languages, or security and data residency rules. I therefore can't confirm plan or compliance fit, and I didn't check current prices.\n\nTo settle it, give Claude Code and Codex the same 5–10 real tasks. Compare accepted changes, review time, corrections needed and total cost.\n\n**Sources:** I opened every page linked above. They are vendor documentation, except the DataNorth article, which is secondary reporting. I also ran a general comparison search, but its results were mostly blogs and vendor-adjacent content, so I didn't rely on them for the ranking. The judgments about fit are mine, and I used no local files.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 21883,
+  "cache_read_input_tokens": 51848,
+  "output_tokens": 3021,
+  "output_tokens_details": {
+   "thinking_tokens": 132
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 21883,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1403,
+    "cache_read_input_tokens": 25029,
+    "cache_creation_input_tokens": 942,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 942
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.2791486,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:00:25+00:00"
+}

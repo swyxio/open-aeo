@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "conversion-optimization",
+ "frame": "comparative-selection",
+ "prompt_hash": "93762f368544cd89",
+ "prompt": "A US ecommerce site with 100,000 monthly visitors needs controlled landing-page experiments and reliable analysis. Choose an experimentation product within $1,000 per month.\n\nDecision boundary: Choose controlled experimentation and analysis. A page builder or automatic traffic optimizer is not equivalent unless it supplies the required controlled experiment and interpretable analysis.\n\nCompare the relevant options for this same job and identify your preferred choice, explaining the decisive differences.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Convert Experiences (vendor: Convert.com), Growth plan, as a single offering.** It is the only option I checked where controlled A/B and split-URL tests, interpretable statistics and a published price under $1,000 at this traffic level all appear on the vendor's own pricing page.\n\nI consulted no local files. The facts below come from vendor pages I opened today, except Optimizely's pricing, which comes from search-result summaries only.\n\n## Primary choice\n\n**Convert Experiences, Growth plan** (checked on Convert's pricing page):\n\n- **Price:** $399/month billed monthly, or $299/month billed annually ($3,588/year), excluding taxes.\n- **Volume:** 100K tested users per month included; overage is $399 per additional 100K.\n- **Experiment features:** A/B and split-URL testing, a visual editor, and 5 active experiences per project.\n- **Analysis:** frequentist and Bayesian stats engines, plus sample-ratio-mismatch (SRM) checks.\n- **Trial:** 15 days, no credit card.\n\n**Main tradeoff:** the Growth plan does not include sequential testing. You must fix the sample size up front and not stop early on a peek. If you want valid early stopping, the Pro plan adds it (plus multivariate testing) at $599/month monthly or $420/month annually, still within budget.\n\n**Volume risk:** your 100,000 visitors sit exactly at the included allowance. Only visitors bucketed into experiments should count, so landing-page tests will probably stay under it, but I did not verify how Convert counts or pools tested users.\n\n## Alternatives\n\n| Option | Role | Why not primary | Switch if |\n|---|---|---|---|\n| **GrowthBook Cloud Pro** | Direct alternative | $40/seat/month, with visual editor, split-URL tests, sequential testing, CUPED variance reduction and SRM detection. It needs an SDK or script tag and event tracking set up, so it is more engineering-led. | You have developer time and want stronger stats at lower cost. |\n| **Statsig Pro** | Direct alternative, partly unverified | $150/month with 5M events, and a no-code visual web editor is listed. The page does not clearly show which tier includes CUPED and sequential testing. It is product- and engineering-oriented. | You also want feature flags and product experiments. |\n| **VWO Testing** (Wingify) | Preferred candidate, budget fit unverified | The pricing page shows no prices, only \"Schedule a Demo\". SRM detection and guardrail metrics are listed only under Pro in what I read. | A quote for a tier with SRM comes in under $1,000. |\n| **Optimizely Web Experimentation** | Rejected on budget | No public pricing. Third-party estimates in search results put it at roughly $36,000+/year; this is not an official figure. | Budget rises several-fold. |\n| **Unbounce** | Rejected for this job | It is a page builder. Smart Traffic is AI routing, not a controlled experiment, and the self-serve plans with A/B testing cap at 30k–50k visitors. | You need to build pages; it would then be a complement, not the experiment system. |\n\n## What I could not determine\n\n- **Your ecommerce platform.** If it is Shopify, Shopify-specific testing tools become relevant; I did not check any.\n- **Whether you have developers and existing analytics.** This decides between Convert and GrowthBook.\n- **Statistical power.** By my own rough calculation, assuming a 3% baseline conversion rate and all 100k visitors split across two arms for a month, you can detect about a 10% relative lift. Tests on a subset of pages will need longer or will only detect larger effects, whichever tool you choose.\n\n## Sources\n\n- [Convert pricing](https://www.convert.com/pricing/) (opened): plans, prices, limits, stats features.\n- [GrowthBook pricing](https://www.growthbook.io/pricing) and [visual editor docs](https://docs.growthbook.io/app/visual) (opened): seat price, feature tiers, SDK requirement.\n- [Statsig pricing](https://www.statsig.com/pricing) (opened): Pro price, events, listed features.\n- [Wingify/VWO pricing](https://wingify.com/pricing/) (opened, first 100k characters only): no prices shown, tier features.\n- [Unbounce pricing](https://unbounce.com/pricing/) (opened): plans, visitor caps, Smart Traffic.\n- Optimizely estimates (search results only, not opened): [conversionwax.com](https://www.conversionwax.com/optimizely-web-experimentation-pricing/), [vendr.com](https://www.vendr.com/marketplace/optimizely), [Optimizely support](https://support.optimizely.com/hc/en-us/articles/4410289753485-Pricing).",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 8466,
+  "cache_read_input_tokens": 24391,
+  "output_tokens": 3777,
+  "output_tokens_details": {
+   "thinking_tokens": 990
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8466,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2330,
+    "cache_read_input_tokens": 12238,
+    "cache_creation_input_tokens": 1459,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1459
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.3219009,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:25:27+00:00"
+}

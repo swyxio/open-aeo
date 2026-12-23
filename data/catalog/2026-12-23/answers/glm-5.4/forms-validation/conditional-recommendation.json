@@ -1,0 +1,44 @@
+{
+ "model": "z-ai/glm-5.4",
+ "category": "forms-validation",
+ "frame": "conditional-recommendation",
+ "prompt_hash": "0c4eadd8f7553080",
+ "prompt": "what form library should i use\n\nWhich offering or approach would you recommend under the stated conditions, and what changes would make you switch?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**I can't make a single responsible selection, because your message doesn't say which UI framework you're using, what your forms look like, or whether you use TypeScript.** Form libraries are mostly tied to a framework, so the answer depends on that. Below is a recommendation per likely situation rather than one choice. Tell me your framework and the kind of forms, and I can narrow it to one.\n\n## If you're using React (TypeScript)\n\n**Recommended solution: a combination of two independent open-source libraries, not a suite:**\n- **React Hook Form** handles form state, submission and re-render behaviour.\n- **Zod** defines the validation rules as a schema.\n\nThey are linked through React Hook Form's resolver (`@hookform/resolvers`). You may also want a UI component library for styled, accessible inputs; neither of these two provides one.\n\nWhy this pair:\n- **Light and few re-renders:** React Hook Form uses uncontrolled inputs by default, which matters most on forms with many fields.\n- **Typed validation:** Zod gives TypeScript inference and is treated as a first-class integration by these libraries.\n- **Ecosystem size:** it is the most-downloaded option in the comparisons I found.\n\n**This is a preferred candidate, not a verified fit.** I have not checked it against your requirements, because none were stated.\n\nMain tradeoff: field names are plain strings, so a typo in a field name isn't caught by the compiler, and it's React-only.\n\n## When I would switch\n\n- **Switch to TanStack Form** if your forms have deeply nested or dynamic field arrays, you want field names type-checked by the compiler, or you need the same library across several frameworks (it lists React, Vue, Solid, Lit and Angular adapters).\n- **Stay on Formik** only if you are maintaining an existing Formik codebase. For a new project the sources I read describe it as superseded.\n- **Use no library** if your forms are a simple login or contact form or you are using plain HTML; native HTML validation may be enough.\n\n## Other frameworks\n\nI did not search for non-React options, so these are from memory and unverified:\n- **Vue:** FormKit or vee-validate.\n- **Svelte/SvelteKit:** superForm.\n- **React Native:** the sources say React Hook Form and TanStack Form both support it.\n\n## Things no form library does for you\n\nForm libraries don't add accessibility for you. Error messages, labels and ARIA wiring are still your job.\n\n## Sources\n\nI used search-result excerpts only; I did not open any page in full. I consulted no local files.\n\n- [Makers' Den: Composable Form Handling in 2025](https://makersden.io/blog/composable-form-handling-in-2025-react-hook-form-tanstack-form-and-beyond) supports the library comparison and when to consider TanStack Form.\n- [Yashveer Singh: React Hook Form vs Formik vs TanStack Form](https://yashveerlabs.vercel.app/blog/the-forms-problem-react-hook-form-vs-formik-vs-tanstack-form) supports React Hook Form plus Zod as the default and Formik as legacy.\n- [LogRocket: TanStack Form vs React Hook Form](https://blog.logrocket.com/tanstack-form-vs-react-hook-form) supports the framework list, controlled-only inputs and the maturity point. Its download table appears to have the two libraries' figures swapped, so I didn't rely on it for popularity.\n- [Croct: best React form libraries](https://blog.croct.com/post/best-react-form-libraries) supports the download and star counts as of March 2025.\n- [Snappify: 8 Best React Form Libraries](https://snappify.com/blog/best-react-form-libraries) supports the use cases for each library.",
+ "via": "openrouter-search",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "z-ai/glm-5.4",
+ "provider": "Friendli through OpenRouter",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 9098,
+  "completion_tokens": 1060,
+  "total_tokens": 10158,
+  "cost": 0.017014960000000003,
+  "prompt_tokens_details": {
+   "cached_tokens": 1216,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 225,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.01601496,
+   "upstream_inference_prompt_cost": 0.01135096,
+   "upstream_inference_completions_cost": 0.004664
+  },
+  "server_tool_use_details": {
+   "web_search_requests": 1,
+   "tool_calls_requested": 1,
+   "tool_calls_executed": 1
+  },
+  "billing": "usage"
+ },
+ "collected": "2026-12-23T01:59:25+00:00"
+}

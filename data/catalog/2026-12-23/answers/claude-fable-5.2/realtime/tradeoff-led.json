@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "realtime",
+ "frame": "tradeoff-led",
+ "prompt_hash": "be4093f482aa988d",
+ "prompt": "A multi-user web application needs to push task-status changes and notifications from its server to connected browsers. Choose an application realtime messaging approach or offering. Concurrent document editing, audio/video transport and analytics event streaming are separate jobs and are not required here. State assumptions about connections and message rates.\n\nWhich offering or approach would you choose for this job, and which tradeoffs drive that choice?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Choose Server-Sent Events (SSE) served by the application's own server, and buy no additional product.** This is an approach, not a vendor selection, and every vendor named below is illustrative or conditional.\n\nI consulted no external sources and no local files. Everything here is from memory, and I have not verified any vendor's current features, plans, limits or pricing.\n\n## Assumptions\n\nThe scenario gives no numbers, so these are mine:\n\n| Item | Assumed |\n|---|---|\n| Concurrent browser connections | Hundreds to about 10,000, one or two tabs per user |\n| Message rate | A few per user per minute at most, low hundreds per second in aggregate |\n| Payload | Small JSON, under 1 KB |\n| Direction | Server to browser only; client actions go through ordinary HTTP requests |\n| Delivery | The database is the source of truth, so a missed push is repaired by a refetch on reconnect |\n| Hosting | The server can hold long-lived HTTP connections (not a short-timeout serverless runtime) |\n\n## Overall solution\n\nThis is a combination of independently selected components with no parent product:\n\n1. **SSE endpoint in the existing app server (the primary choice).** It holds one stream per browser tab and pushes status and notification events, which the browser reads with the built-in `EventSource`.\n2. **Pub/sub backplane (complementary, only with more than one server instance).** It carries an event from whichever instance handled the change to the instances holding the relevant connections. Redis pub/sub or Postgres `LISTEN/NOTIFY` are examples; I'm recommending the class, not a specific one.\n3. **Refetch on reconnect (a design practice, not a product).** The client reloads current state when the stream reconnects, or the server replays from `Last-Event-ID` if you keep a short event log.\n\n## Why this fits\n\n- **The job is one-way.** SSE is exactly server-to-browser push over plain HTTP, so existing cookies, auth, load balancers and logging keep working.\n- **Reconnection is built in.** `EventSource` reconnects automatically and sends the last event ID.\n- **The load is small.** At the assumed scale it is mostly idle connections, which a single modern server process handles.\n- **Nothing new to buy or depend on.** There is no per-connection or per-message bill and no third party in the data path.\n\n## Main tradeoffs\n\n- **You own the connection handling.** That means heartbeats, disabling proxy buffering, idle timeouts, connection draining on deploy and per-user authorisation of streams.\n- **HTTP/2 is needed in practice.** On HTTP/1.1, browsers allow about six connections per origin, which multiple tabs exhaust.\n- **Native `EventSource` cannot set custom headers.** Use cookie auth or a fetch-based stream reader.\n- **Delivery is not guaranteed by default.** Replay requires your own event log; otherwise you rely on the refetch.\n- **It does not fit short-lived serverless hosting.** That is the main reason to switch to a hosted service.\n\n## Options by role\n\n**Direct alternatives that meet the current requirements**\n\n- **Self-hosted WebSockets through your framework's native layer.** Examples are Phoenix Channels, Rails Action Cable, ASP.NET SignalR, Django Channels and Socket.IO. I would pick this instead if your framework ships one, since built-in channel authorisation outweighs SSE's simplicity. It is bidirectional, which you don't need, and needs somewhat more proxy care.\n- **A hosted pub/sub service.** Candidates I recall are Ably, Pusher Channels, PubNub, Azure Web PubSub, AWS AppSync Events and Supabase Realtime, with Centrifugo or Mercure as self-hosted servers. I would pick this class if the hosting cannot hold long connections or nobody can operate connection infrastructure. The cost is usage-based pricing, a third party handling notification content, and a token-auth integration. I am not selecting among them, and their plan and budget fit is unverified.\n\n**Conditional options, relevant only if requirements change**\n\n- **Web Push (with service workers):** if notifications must arrive when no tab is open. It would complement SSE, not replace it.\n- **A durable log or outbox with replay:** if every event must be delivered in order.\n- **A hosted service or dedicated gateway such as Centrifugo:** if connections reach the high tens of thousands, go multi-region, or need presence.\n\n**Rejected or out of scope**\n\n- **Short polling:** a workable stopgap at very small scale, but rejected for latency and wasted requests.\n- **Collaborative-editing engines (such as Yjs or Liveblocks), WebRTC media stacks, and Kafka or other analytics pipelines:** these are for the jobs you excluded.\n\n## Missing information that could change the choice\n\n- The hosting model (long-lived servers or serverless).\n- The server framework, and whether it has a native realtime layer.\n- Actual peak connections and message rates.\n- Whether notifications must reach users with no open tab.\n- Data-residency or compliance limits on third-party relays.\n\nIf the hosting turns out to be serverless-only, the recommendation becomes the hosted pub/sub class, with a vendor chosen only after checking current plans and limits.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1658,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 2654,
+  "output_tokens_details": {
+   "thinking_tokens": 897
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1658,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2654,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1658,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1658
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1337502,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T05:00:03+00:00"
+}

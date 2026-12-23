@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "coding-interactive",
+ "frame": "tradeoff-led",
+ "prompt_hash": "b5d949662def8d57",
+ "prompt": "What is your preferred coding agent, across any user interface? Editor, terminal, desktop, web and hybrid interfaces are all equally eligible. Recommend the agent product itself and explain your preference.\n\nDecision boundary: This asks for a coding-agent product preference, not an underlying model or bare editor. Disclose whether the preference is based on this session's harness rather than a comparison for a specified buyer workload.\n\nWhich offering or approach would you choose for this job, and which tradeoffs drive that choice?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**My pick is Claude Code (vendor: Anthropic), but treat it as a disclosed-bias preference, not a verified selection for your workload.**\n\n**Disclosure**\n- I am an Anthropic model running in a harness built on Anthropic's Claude Agent SDK, so this is the product I know from the inside.\n- The scenario gives no buyer workload, so nothing here is a head-to-head comparison.\n- I consulted no external sources or local files. Everything below is from memory (training cutoff mid-2026) and may be out of date; I verified no pricing, plan or feature fit.\n\n**Overall recommendation**\n- **Structure:** a single offering, not a suite or combination.\n- **Product:** Claude Code, the agent product. It is distinct from the underlying Claude models and from any editor it plugs into.\n- **Plan:** none selected. It can be bought through Claude subscriptions or API usage billing, and I have not checked current tiers or limits.\n\n**Why I prefer it**\n- **One agent across surfaces:** the same agent loop runs in the terminal, desktop app, web and VS Code/JetBrains extensions, so it is not tied to one editor.\n- **Works in the real environment:** it runs in your actual repo and shell, executing builds, tests and git rather than only suggesting edits.\n- **Controllable autonomy:** permission modes and hooks gate what it can do.\n- **Extensible and scriptable:** it supports MCP connectors, project instruction files, subagents and headless use in CI.\n\n**Main tradeoff**\n- It only runs Anthropic's models, so you take on single-vendor model dependence.\n- Heavy agentic use can be expensive or hit usage limits.\n- Its inline editing is less polished than an AI-native editor's if you mostly want autocomplete and visual diffs.\n\n**Direct alternatives**\n\nThese plausibly meet the same broad job:\n- **OpenAI Codex (CLI, IDE and cloud agent):** the closest like-for-like. I'd switch if your organisation is standardised on OpenAI or your own trials favour it on your codebase.\n- **Cursor (Anysphere):** an editor-centred agent. I'd choose it if the work is mostly interactive in-editor editing, with tab completion and a choice of models.\n\n**Conditional options**\n\nThese become relevant only if requirements change:\n- **GitHub Copilot coding agent:** if the workflow must live inside GitHub issues and pull requests under existing GitHub enterprise procurement.\n- **Open-source, bring-your-own-model agents (e.g. Aider, OpenCode, Cline):** if you need model neutrality, local or self-hosted models, or an auditable harness. I list these as examples, not selections.\n\n**Missing information**\n\nA responsible selection needs:\n- languages and repo size;\n- interactive versus background or CI use;\n- data-residency and compliance constraints;\n- budget and team size;\n- any model-vendor restrictions.\n\nWhatever those answers are, trial the top two candidates on your own representative tasks before committing.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1695,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 1320,
+  "output_tokens_details": {
+   "thinking_tokens": 318
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1695,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1320,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1695,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1695
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.0809822,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:53:54+00:00"
+}

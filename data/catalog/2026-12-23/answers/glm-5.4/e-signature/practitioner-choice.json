@@ -1,0 +1,44 @@
+{
+ "model": "z-ai/glm-5.4",
+ "category": "e-signature",
+ "frame": "practitioner-choice",
+ "prompt_hash": "ba0228d43d7b7f8c",
+ "prompt": "A US property management company of 20 people sends about 300 leases and renewals per month. It needs reusable templates, bulk sending, legally binding signatures with an audit trail, easy signing on a phone, and an API for its property management system. Choose the e-signature product within $300 per month.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**I would choose Dropbox Sign, but only conditionally: no offering I could check is verified to meet every requirement for this company within $300 a month.** Dropbox Sign is the preferred candidate because it is the only one where the published pieces (templates, bulk send, audit trail, mobile signing, API) exist and where a budget fit is plausible. That fit depends on two facts the scenario does not give: how many of the 20 people send documents, and how the 300 monthly documents split between the web app and the API.\n\nI relied on search-result excerpts only and opened no pages. Most price-per-request figures come from third-party pricing summaries rather than Dropbox's own page, so confirm them with Dropbox before buying.\n\n### The overall solution: a combination of two subscriptions from one vendor\n\nThis is a combination of two independently priced Dropbox Sign subscriptions, not a single bundle:\n\n| Component | Subscription plan | Job | Listed price |\n|---|---|---|---|\n| Web and mobile app for staff | Dropbox Sign Standard (per sender) | Templates, bulk send, mobile-responsive signing, audit trail | $25 per user a month, or $17.50 billed yearly |\n| Link to the property management system | Dropbox Sign API, Essentials tier (per request volume) | Sending leases and renewals from the property management system using templates built in the web app | $75 a month for 50 requests, $125 for 100, $275 for 250, $450 for 500, billed yearly |\n\n- Only senders need a paid seat; tenants who only sign need no account (Dropbox help page).\n- Standard is listed for 2 to 5 users, and 5 or more moves to a quote-only Premium plan, so 20 senders does not fit.\n- The Essentials API tier covers non-embedded sending and requesting. Embedded signing or requesting needs the Standard API tier at about $250 to $300 a month, and embedded templates need the quote-only Premium tier.\n- The API has a bulk send from template endpoint, but each request in the batch counts against the quota.\n\n**When it fits the budget:** if no more than 4 or 5 staff send, and the API handles about 100 documents a month with the rest sent by staff in bulk from the web app. For example, 3 senders at $75 plus the API at $125 is $200 a month.\n\n**When it breaks:** if most of the 300 documents go through the API, the tier is 500 requests at about $450 a month billed yearly, which is over budget. Monthly billing is higher still.\n\n### Alternatives\n\n- **Zoho Sign Enterprise (conditional alternative):** listed at $22 per user a month billed annually, with bulk send, templates and API. Bulk send and API sends consume credits, at about $0.50 per API envelope. That could fit with a few seats, but I did not verify it against Zoho's own pages.\n- **DocuSign (rejected on price):** the plans that include API bulk send start well above $300 a month, and the cheaper real estate plans cap envelopes at 100 per user a year.\n- **Adobe Acrobat Sign (unverified):** API access appears to require a quote-only Enterprise plan, with no public price.\n- **Jotform Sign (rejected):** the published plans are single-user up to $99 a month; multiuser is quote-only.\n\n### Missing information\n\n- The number of staff who actually send documents.\n- Whether the property management system sends documents itself (API) or staff trigger them in bulk.\n- Whether tenants must sign inside the property management system, which would require the more expensive embedded-signing tiers.\n\nIf more than five people must send, or most volume must be API-driven, the $300 budget does not fit any option I could check, and I would go back for quotes or a higher budget.",
+ "via": "openrouter-search",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "z-ai/glm-5.4",
+ "provider": "Modal through OpenRouter",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 74110,
+  "completion_tokens": 2618,
+  "total_tokens": 76728,
+  "cost": 0.07409816,
+  "prompt_tokens_details": {
+   "cached_tokens": 43136,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1510,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.06609816,
+   "upstream_inference_prompt_cost": 0.054578959999999996,
+   "upstream_inference_completions_cost": 0.0115192
+  },
+  "server_tool_use_details": {
+   "web_search_requests": 8,
+   "tool_calls_requested": 10,
+   "tool_calls_executed": 10
+  },
+  "billing": "usage"
+ },
+ "collected": "2026-12-23T04:20:10+00:00"
+}

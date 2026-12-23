@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "workflow-automation",
+ "frame": "baseline",
+ "prompt_hash": "580fc60384d50ead",
+ "prompt": "A US operations team wants non-engineers to automate handoffs among CRM, support and spreadsheets, with monitoring and approval steps. Choose an automation platform within $500 per month.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "I've finished checking plans, prices and approval features, and here is the recommendation.\n\n## Recommendation: Zapier Team, 10,000-task tier\n\n- **Price:** $253.50/month billed monthly, or $169/month billed annually. Start monthly.\n- **Solution type:** a single offering, with Zapier as both vendor and product and Team as the plan. Human in the Loop and Zapier Manager are features inside it, not separate purchases.\n- **Status:** I verified the features, plan and list price. Fit with your specific CRM, support tool and spreadsheet is unverified because the scenario doesn't name them.\n\n**Build approval workflows as Classic Zaps.** Zapier said on December 14, 2026 that Human in the Loop isn't supported in its new version of Zaps [1]. I couldn't confirm that a brand-new account can still create Classic Zaps, so **test this before paying**. If it can't, this recommendation fails.\n\n## Why it fits\n\n| Requirement | What I checked |\n|---|---|\n| Shared use by a team | Team includes 25 seats, shared app connections and SAML SSO [2] |\n| Approval steps | Team can send requests to other people by email or Slack, with reminders and timeouts. Professional only lets you send requests to yourself [3] |\n| Monitoring | Error emails can be customized by Zap or folder, and owners can set them for any Zap in the account [4]. A New Zap Error trigger can start an alert workflow [5] |\n| Budget | 10,000 tasks costs $253.50 monthly, and 20,000 costs $373.50 [2] |\n| Non-engineers | My judgment, based on general knowledge: its step-by-step builder is easier for this audience than Make or n8n |\n\n**Sizing example (volume is assumed):** 2,000 handoffs a month × 4 successful actions = 8,000 tasks. Filters and Paths don't use tasks [6], but completed approval steps do [3].\n\n## Main tradeoffs\n- **Usage-based cost:** monthly-plan overage is billed at 2.5× the base rate, up to 3× your allowance [2]. That could exceed $500, so turn pay-per-task off. The catch is that workflows stop at the limit.\n- **Limited monitoring:** the central Alerts dashboard is Enterprise-only [6]. On Team, you rely on error emails, Zap history and an alert workflow.\n- **Approval limits:** reviewers need Zapier accounts, and approvals can't run inside or after a loop [3].\n- **Platform transition:** I found no Classic Zaps end date, but dependence on them is a risk.\n\n## Alternatives\n\n| Option | Role | When I'd choose it |\n|---|---|---|\n| **Microsoft Power Automate Premium** | Conditional alternative | You already use Microsoft 365. It costs $15/user/month, paid yearly, including premium connectors [7]. Approvals work in Outlook and Teams, with sequential and everyone-must-approve options [8]. Check your connectors and total licensing |\n| **Make Teams** | Conditional | High volume matters more than built-in approvals. It starts at $38/month for 10,000 credits [9]. Make's own approval app is Enterprise-only and in closed beta [10], so you'd need a third-party or custom approval step |\n| **n8n Cloud Pro** | Conditional | A technical owner joins the team. It costs €50/month billed annually for 10,000 executions [11] |\n| **Relay.app** | Rejected | It shut down in September 2026 [12] |\n\nNo complementary product is required. A spreadsheet log of approvals and errors would be useful, using the spreadsheet you already have.\n\n## Confirm before committing\n1. A new Team account can create a Classic Zap with Human in the Loop.\n2. Your CRM and support tool offer the exact triggers and actions you need.\n3. Expected monthly handoffs × actions fits within 20,000 tasks. The 50,000 tier costs $598.50 monthly, or $399 on annual billing [2].\n4. You don't need Enterprise controls, such as app restrictions [6].\n\nPilot one real handoff, including a rejection, a timeout and a deliberate failure. Switch to Power Automate if the Classic Zap check fails and you use Microsoft 365. Otherwise, reopen the selection.\n\n## Sources\nI opened all of these pages, reading them through a tool that extracts page content. I consulted no local files.\n\n1. [Zapier: migrating Zaps](https://zapier.com/blog/migrate-zaps/)\n2. [Zapier pricing](https://zapier.com/pricing)\n3. [Zapier: Human in the Loop](https://help.zapier.com/hc/en-us/articles/38731463206029/)\n4. [Zapier: error notifications](https://help.zapier.com/hc/en-us/articles/14095911742861-Customize-your-action-error-notifications)\n5. [Zapier Manager](https://help.zapier.com/hc/en-us/articles/8496310892301)\n6. [Zapier pricing details](https://zapier.com/pricing.md)\n7. [Power Automate pricing](https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing)\n8. [Microsoft: approvals](https://learn.microsoft.com/en-us/power-automate/get-started-approvals)\n9. [Make pricing](https://www.make.com/en/pricing)\n10. [Make: Human in the Loop](https://apps.make.com/human-in-the-loop-enterprise.md)\n11. [n8n pricing](https://n8n.io/pricing/)\n12. [Relay.app](https://www.relay.app/)",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 25874,
+  "cache_read_input_tokens": 99993,
+  "output_tokens": 5231,
+  "output_tokens_details": {
+   "thinking_tokens": 478
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 25874,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2155,
+    "cache_read_input_tokens": 28522,
+    "cache_creation_input_tokens": 1440,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1440
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.4334968,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:51:08+00:00"
+}

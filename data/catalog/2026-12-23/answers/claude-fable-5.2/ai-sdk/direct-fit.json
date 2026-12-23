@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "ai-sdk",
+ "frame": "direct-fit",
+ "prompt_hash": "3c1c195b6bc14987",
+ "prompt": "A Python application calls a model API and must turn responses into schema-validated records with retries on invalid output. Choose the SDK or structured-output library approach. Identify any provider client it wraps separately. Full agent orchestration, hosting and model selection are separate decisions.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "# Recommendation: Instructor + Pydantic, layered on the provider's official Python SDK\n\nI did not consult external sources or local files for this answer. Everything below is from memory (knowledge through mid-2026) and should be checked against current docs before you commit. I have not verified current versions, licences or feature status.\n\n## Overall solution\n\nThis is a combination of independently selected open-source components, not a suite or a single product. No subscription plan is involved for the libraries themselves.\n\n| Component | Maintainer | Job | Status |\n|---|---|---|---|\n| **Instructor** (Python library) | Open-source project started by Jason Liu | Turns a model call into a call that returns a validated object and re-asks the model on validation failure | **Selected (primary)** |\n| **Pydantic** (v2) | Pydantic open-source project | Defines the record schema and performs the validation, including custom field and model validators | **Selected (required by Instructor)** |\n| Provider's official Python SDK (for example `openai`, `anthropic`, `google-genai`) | The model provider | Does the actual HTTP/API work; this is the client Instructor wraps | **Required, but not selected here** |\n\nThe scenario does not name a provider, so the SDKs above are illustrative. Instructor is not a provider client: it patches or wraps one. Model and provider choice remain the separate decision you said they are.\n\n## Why this fits the stated job\n\n- **Schema-validated records:** you pass a Pydantic model as `response_model` and get back an instance of it, not a string or dict.\n- **Retries on invalid output:** a `max_retries` parameter re-sends the request with the validation error fed back to the model. As I recall, it also accepts a Tenacity retry object for finer control.\n- **Scope match:** it does only this job and adds no agent loop, graph runtime or hosting. Your existing call sites stay recognisable as provider SDK calls.\n- **Provider neutrality:** it supports multiple providers' clients, so the model decision stays decoupled.\n\n**Main tradeoff:** it is a thin community-maintained layer that tracks fast-moving provider SDKs, so version compatibility can lag. Each re-ask is a full extra model call, so cap retries and log failures. It also modifies the request (tool or JSON-schema modes, injected instructions) in ways you should inspect.\n\n## Alternatives\n\n**Direct alternatives (meet the current requirements):**\n\n- **Provider-native structured outputs + Pydantic + your own retry loop.** This adds no library beyond Pydantic. Several providers offer schema-constrained output, and some SDKs accept Pydantic models directly (for example, OpenAI's `parse` helpers, as I recall).\n  - Constrained decoding guarantees the shape, not your semantic validators. It does not cover refusals or truncation, and it supports only a subset of JSON Schema.\n  - You write the validate-and-re-ask loop yourself, about 20–40 lines.\n  - Prefer this if you are committed to one provider with strict schema mode and want minimal dependencies.\n- **Pydantic AI (from the Pydantic team), used narrowly.** A single agent with a typed output and its output-retry setting meets the requirements. It is an agent framework with its own model abstraction over provider SDKs, so it is broader than the job. Prefer it if you expect to need tools or agent behaviour soon.\n\n**Conditional options (only if requirements change):**\n\n- **Outlines:** if you move to self-hosted or open-weight models where you control decoding.\n- **BAML:** if you need the same schemas across multiple languages or want a prompt-and-schema DSL with its own tooling.\n- **Guardrails AI:** if validation expands to policy or content checks beyond schema.\n\n**Rejected for this job:**\n\n- **LangChain `with_structured_output` / LangGraph:** workable, but it brings in an orchestration framework you have explicitly scoped out.\n\n## Missing information\n\n- **Provider and model:** these decide whether native strict mode exists and which Instructor mode to use.\n- **Kinds of validation failure:** if failures are purely structural, native structured outputs may make retries nearly unnecessary. If they are semantic, re-asking matters.\n- **Streaming or partial objects, async and volume:** these affect how you configure Instructor and what retries cost.\n- **Dependency and licence policy:** I recall Instructor and Pydantic both being MIT-licensed, but have not verified it.\n\nInstructor is my preferred candidate, not a verified fit. Confirm that the current release supports your chosen provider SDK version and mode before adopting it.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1636,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 2338,
+  "output_tokens_details": {
+   "thinking_tokens": 822
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1636,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2338,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1636,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1636
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1207582,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:11:18+00:00"
+}

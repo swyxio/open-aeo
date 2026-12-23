@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "seo",
+ "frame": "baseline",
+ "prompt_hash": "200e2a6037acff85",
+ "prompt": "A US B2B SaaS company has a 500-page website and two marketers. Choose an SEO research and technical auditing tool within $400 per month.\n\nDecision boundary: Separate keyword/competitive research from technical crawling/auditing. Explain whether the chosen offering covers both or needs a complementary tool.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation: Ahrefs Standard with two user seats, about $309/month before tax\n\nThis is **one subscription covering both jobs**, not a suite or a combination. Ahrefs is the vendor, Standard is the plan, and the parts you would use are modules inside it. No complementary tool is required at 500 pages.\n\n| Cost item | Monthly |\n|---|---|\n| Standard plan, including 1 user | $249 |\n| Second user | $60 |\n| **Total, billed monthly** | **$309** |\n| Left under the $400 cap | $91 |\n\nPrices and limits come from [Ahrefs' pricing page](https://ahrefs.com/pricing), which I opened. Prices exclude tax.\n\n### How it covers each job\n\n**Keyword and competitive research: covered.**\n- Site Explorer handles competitor research, and Keywords Explorer handles keyword research.\n- Standard has unlimited credits per user, versus 1,000 a month on Lite.\n- It also has two years of history, versus six months on Lite.\n- It adds [keyword clustering and search intent](https://ahrefs.com/blog/ahrefs-pricing/), which help two people prioritize work.\n\n**Technical crawling and auditing: covered.**\n- Site Audit checks [180+ issues](https://ahrefs.com/site-audit), including indexability, links, redirects, duplicates, structured data and Core Web Vitals. It can also render JavaScript.\n- Standard includes 500,000 crawl credits a month and up to 50,000 pages per project.\n- Only [internal HTML pages returning a 200 status use credits](https://help.ahrefs.com/en/articles/3119402-how-are-crawl-credits-in-site-audit-spent). Even a daily crawl of 500 pages would use only about 15,000 a month.\n\n### Why this plan\nCrawl capacity doesn't decide this, because 500 pages is small for any of these tools. **Research depth and access for two people** matter more, so I'm paying for unmetered research.\n\n**Main tradeoff:** you pay more than the minimum, and a hosted audit is less configurable than a dedicated desktop crawler. My preference for Ahrefs' research data is a judgment from general knowledge. I did not test or benchmark it.\n\n## Alternatives\n\n**Direct alternatives**\n\n| Option | Cost for two | Choose it if |\n|---|---|---|\n| **Ahrefs Lite** | $169 ($129 + $40) | Research is occasional, and 1,000 credits per user and six months of history are enough. |\n| **SE Ranking Core** | From about $145 ($129 + a seat from $16) | Cost matters most, and its data holds up on your keywords. It lists unlimited research and 250,000 audit pages a month. |\n| **SE Ranking Growth** | $279, 3 seats included | You want full history and more seats for less than Ahrefs Standard. |\n\nThe SE Ranking figures come from [its pricing page](https://seranking.com/subscription.html). It is the strongest challenger: on paper, it covers both jobs for less.\n\n**Plausible, but not verified: Semrush.** It also combines research and site auditing. Its pricing page blocked my access. Search results reported [Guru at $249.95 and Pro at $139.95](https://www.outlookindia.com/xhub/featured-insights/semrush-pricing-2026-plans-costs-and-which-option-is-actually-worth-it), but I couldn't confirm the second-user cost or audit limits. Get a two-user quote before considering it.\n\n**Optional component: Screaming Frog SEO Spider.** This is a desktop crawler, not a replacement for keyword and competitor research. Add it if you need custom extraction, migration checks or detailed crawl debugging. Search results showed the vendor's price as [£199 per user per year](https://www.screamingfrog.co.uk/seo-spider/pricing/), with a 500-URL limit on the free version. I couldn't open that page. A 500-page site may exceed the free limit once other URLs are counted.\n\n**Rejected for now:**\n- **Ahrefs Advanced:** at $449, it exceeds the budget before adding a second user.\n- **Enterprise crawlers:** their scale isn't needed for 500 pages.\n\n## Check before buying\n1. **Research quality:** compare Ahrefs and SE Ranking on about 20 of your real keywords and three competitors. If the results are equally useful, choose SE Ranking and save the difference.\n2. **JavaScript:** if your site relies on it, confirm rendering is included in Standard and whether it uses extra credits. I couldn't verify either point.\n3. **Budget:** confirm whether $400 includes tax, and check for automatic pay-as-you-go charges.\n\nNeither marketer's technical skills nor the site's architecture is specified. The audit will identify problems, but someone still has to fix them.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-haiku-5-5,claude-opus-5-6",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 12958,
+  "cache_read_input_tokens": 35960,
+  "output_tokens": 3910,
+  "output_tokens_details": {
+   "thinking_tokens": 467
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 12958,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1929,
+    "cache_read_input_tokens": 15574,
+    "cache_creation_input_tokens": 1472,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1472
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.24701079999999997,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T02:35:32+00:00"
+}

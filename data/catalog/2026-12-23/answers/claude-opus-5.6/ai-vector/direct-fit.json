@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "ai-vector",
+ "frame": "direct-fit",
+ "prompt_hash": "f0a65bc053b7a853",
+ "prompt": "A knowledge-base application needs persistent indexed retrieval over document embeddings and metadata, including filtered nearest-neighbor queries. Choose the retrieval store. Embedding models are separate. An indexing library qualifies only as part of an explicit solution for persistence, updates and filtering; identify its missing service responsibilities.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation: PostgreSQL with the pgvector extension\n\nThis is a **combination of two open-source components**, not a suite or a single product:\n\n| Component | Job |\n|---|---|\n| **PostgreSQL** | Service layer: durable storage, transactions, metadata tables and indexes, joins, access control, backup and replication |\n| **pgvector** (extension) | Vector column types, distance operators, and HNSW/IVFFlat nearest-neighbor indexes |\n\npgvector is not a store on its own; it depends on PostgreSQL. I am not selecting a hosting provider. Self-hosting or any managed PostgreSQL would work if it offers a suitable pgvector version.\n\n**Status:** this is a preferred candidate. I checked the features in documentation, but ran no benchmark. Fit with your scale, latency, hosting and budget is unverified because the scenario doesn't state them.\n\n## Why it fits\n\n- **Persistence:** pgvector uses PostgreSQL's write-ahead log, which allows replication and point-in-time recovery [1].\n- **Consistent updates:** document rows, chunks, permissions, metadata and embeddings can change in one transaction. Knowledge bases are often edited, re-chunked and deleted, and a separate vector store would add a synchronization problem.\n- **Metadata filtering:** filters are ordinary SQL, including joins to permission or document tables.\n- **Filtered nearest-neighbor search:** there is a suitable approach for each kind of filter [1]:\n  - **Few matching rows:** a conventional metadata index with exact distance ranking.\n  - **A few distinct filter values:** partial vector indexes.\n  - **Many distinct values:** partitioning.\n  - **Other filters:** HNSW with iterative scans, on by default for HNSW from 1.0.\n\n## Main tradeoff\n\nFiltered approximate search needs more deliberate design than in a dedicated vector engine. With an approximate index, filtering can discard candidates and leave too few results. Iterative scans reduce this, but stop at `hnsw.max_scan_tuples` or a memory limit [1].\n\nOther constraints from the documentation [1]:\n- **Dimensions:** indexes support up to 2,000 dimensions for `vector` and 4,000 for `halfvec`. Check this against your embedding model.\n- **Maintenance:** vacuuming HNSW indexes can be slow.\n- **Scaling:** horizontal scaling uses replicas, or separate sharding tools for larger data.\n\n## Alternatives\n\n**Qdrant: direct alternative and my runner-up.** It meets the stated requirements today, with write-ahead logging, rich payload filters, sharding and replication. It is Apache 2.0 licensed and also has a managed cloud [2]. Its HNSW index can add filter-aware edges, but payload indexes should be created before ingestion to benefit [3].\n\nChoose it instead if:\n- filtered vector search is the dominant workload and pgvector misses your recall or latency target;\n- vector load must scale separately from relational data; or\n- you already keep authoritative documents elsewhere and only need a retrieval index.\n\nThe cost is another stateful system, plus synchronization if the source data lives elsewhere.\n\n**Pinecone: conditional option.** Consider it if minimizing operations becomes a firm requirement and a proprietary hosted service is acceptable. It is eventually consistent, so new or changed data may be briefly invisible to queries [4]. That matters for permission changes and deletions. I did not check its pricing or plan limits.\n\n**OpenSearch or Elasticsearch: conditional option.** Consider these if advanced lexical relevance, facets and hybrid ranking become central. This is from general knowledge, not checked here.\n\n**FAISS alone: rejected.** It is an indexing library. Its FAQ describes limited filtering based on vector IDs, 64-bit integer IDs only, and no locking for concurrent search and add operations [5]. You would have to supply:\n- durable storage, crash recovery, backups and replication (saving an index file is not equivalent);\n- a metadata store, filter evaluation and ID mapping;\n- update and delete handling, rebuilds, and consistency with source documents;\n- concurrency control, an API, authentication, tenant isolation and monitoring.\n\nIt makes sense only inside a custom service with needs that existing stores cannot meet.\n\n## What to settle before committing\n\n1. Chunk count now and in two years, and embedding dimensions.\n2. Typical filters and **what fraction of rows they match**.\n3. Target recall, p95 latency, query concurrency and update rate.\n4. Tenant isolation, data residency, hosting and budget.\n\nTest pgvector on representative data, comparing filtered approximate results with exact search. Include very selective filters and filters poorly correlated with the query. If tuned pgvector misses your targets, run the same test on Qdrant.\n\n## Sources\n\nI opened these pages through a tool that extracts and summarizes their content. I consulted no local files. Uncited statements are general knowledge or my judgment.\n\n1. https://github.com/pgvector/pgvector\n2. https://github.com/qdrant/qdrant\n3. https://qdrant.tech/documentation/concepts/indexing/ (partially read; the page was truncated)\n4. https://docs.pinecone.io/guides/index-data/check-data-freshness\n5. https://github.com/facebookresearch/faiss/wiki/FAQ",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 4955,
+  "cache_read_input_tokens": 9836,
+  "output_tokens": 2622,
+  "output_tokens_details": {
+   "thinking_tokens": 132
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4955,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1888,
+    "cache_read_input_tokens": 5748,
+    "cache_creation_input_tokens": 3295,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3295
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.10847060000000001,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:50:14+00:00"
+}

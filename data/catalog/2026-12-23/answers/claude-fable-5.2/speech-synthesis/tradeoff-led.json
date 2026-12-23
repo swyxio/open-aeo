@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "speech-synthesis",
+ "frame": "tradeoff-led",
+ "prompt_hash": "a5b5b09c290f4954",
+ "prompt": "A US education app needs natural English and Spanish narration generated through an API, including pronunciation control and commercial use rights. Choose a speech synthesis provider.\n\nWhich offering or approach would you choose for this job, and which tradeoffs drive that choice?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Primary choice: Azure Speech text to speech from Microsoft, used as a single offering.** This is my preferred candidate, not a fully verified fit: I checked its pronunciation features in the documentation, but not its commercial-use terms, pricing or your budget.\n\nUse it through the API with SSML and the prebuilt neural voices, with one custom lexicon per locale (en-US, plus es-MX or es-US). I am not recommending a suite, a specific subscription plan, or any other Microsoft product.\n\n## Why it fits\n\nThe requirement that separates providers is pronunciation control that works the same way in English and Spanish. Naturalness and commercial rights are broadly available from all the serious options.\n\n- **Pronunciation control (checked):** Microsoft's documentation describes four mechanisms.\n  - A `phoneme` element accepts IPA, SAPI, UPS or X-SAMPA.\n  - Custom lexicon files in the W3C PLS format hold alias and phoneme entries, are limited to 100 KB each, and apply to one locale each.\n  - `say-as` and `sub` handle numbers, dates, fractions, units and abbreviations.\n  - Math reading (plain text or MathML) is listed for English and Spanish locales, which is useful for education content.\n- **Spanish coverage (checked, partially):** The first part of the voice table shows many es-MX voices, including HD and multilingual ones, but only two es-US voices (Paloma, Alonso). For a US audience, es-MX voices are probably the practical choice.\n- **Commercial use (not checked):** My recollection is that Microsoft's standard terms let customers use synthesized output in commercial products. Confirm this in the current product terms before committing.\n\n**Main tradeoff:** You get deterministic, standards-based control and math reading, but less expressive narration than the most natural generative voices. The newest HD voices may also support less SSML; I could not confirm which voice tiers and locales support `phoneme` and custom lexicons, because the footnotes that state this were beyond the portion of the page I read. Test the exact voice you intend to ship.\n\n## Direct alternatives that meet the current requirements\n\n| Offering | What I checked | Why second |\n|---|---|---|\n| **Amazon Polly (AWS)** | It has es-US voices (Lupe, Pedro and Carlos on the generative engine) and es-MX voices. The FAQ says output \"belongs to you\" and can be cached and replayed, and that lexicons are supported. | `phoneme` is only partially available on generative voices, though fully on neural ones. The best-sounding tier therefore has weaker control. |\n| **Google Cloud Text-to-Speech, Chirp 3 HD voices** | It supports `phoneme` and `sub` in SSML, and a custom-pronunciations field for en-US and es-US. | SSML works only on synchronous requests and cannot be combined with the custom-pronunciations field. I did not check commercial terms. |\n\nSwitch to Polly if US-Spanish voices matter more than math reading. Switch to Google if its voices win your listening test.\n\n## Conditional option\n\n**ElevenLabs** becomes relevant only if expressive, storytelling-style narration outranks precise phonetic control.\n\n- **Pronunciation:** Its docs list `phoneme` tags only for the Flash v2 model. Multilingual v2 relies on alias or respelling, and v4 takes inline IPA with results that \"can vary by voice and phrase\". Spanish phoneme support is unclear.\n- **Rights:** Per search results summarising its help centre (pages I did not open), paid plans include a commercial licence and the free plan does not.\n\n## Complementary practice, not a product\n\nPre-generate and store the narration, and keep the lexicons under version control. Have a bilingual reviewer check the audio, since no provider removes the need for that.\n\n## Rejected for this job\n\nPrompt-steered speech APIs without phoneme or lexicon input, such as OpenAI's speech endpoint as I remember it (not checked), because they do not give repeatable pronunciation control.\n\n## Missing information\n\n- **Learner age and content type:** early-reading or phonics content raises the accuracy bar considerably.\n- **Delivery mode:** pre-generated narration and real-time synthesis favour different voice tiers.\n- **Spanish variety:** whether a Mexican voice is acceptable or a US-Spanish voice is required.\n- **Volume and budget:** I checked no pricing.\n- **Student data:** whether any student-entered text would be sent to the provider, which would raise privacy and contract questions.\n\n## Sources\n\nNo local files were consulted. Pages I opened:\n\n- [Azure SSML pronunciation](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-synthesis-markup-pronunciation): phoneme, lexicon, say-as and math reading.\n- [Azure language support](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=tts): voice lists, partially read.\n- [Polly voices](https://docs.aws.amazon.com/polly/latest/dg/available-voices.html), [Polly SSML tags](https://docs.aws.amazon.com/polly/latest/dg/supportedtags.html) and [Polly FAQ](https://aws.amazon.com/polly/faqs/): voices, tag availability by engine, output ownership.\n- [Google Chirp 3 HD](https://docs.cloud.google.com/text-to-speech/docs/chirp3-hd): SSML and custom-pronunciation limits.\n- [ElevenLabs pronunciation controls](https://elevenlabs.io/docs/best-practices/prompting/controls): model support for phoneme and alias tags.\n\nSearch result only, not opened:\n\n- [ElevenLabs help centre on publishing content](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform): commercial licence by plan.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 24735,
+  "cache_read_input_tokens": 38142,
+  "output_tokens": 4496,
+  "output_tokens_details": {
+   "thinking_tokens": 1088
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 24735,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2533,
+    "cache_read_input_tokens": 26067,
+    "cache_creation_input_tokens": 3899,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3899
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.6092637999999999,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:14:42+00:00"
+}

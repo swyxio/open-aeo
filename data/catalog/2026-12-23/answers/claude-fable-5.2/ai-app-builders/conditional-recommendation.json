@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "ai-app-builders",
+ "frame": "conditional-recommendation",
+ "prompt_hash": "e31f619694824267",
+ "prompt": "A small team wants to create, iterate on and publish a working web application using AI assistance. Recommend an app-building platform for this end-to-end workflow; editing an existing repository alone does not meet the request. No platform has been selected.\n\nWhich offering or approach would you recommend under the stated conditions, and what changes would make you switch?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Replit (vendor: Replit, Inc.), using Replit Agent on the Pro plan.** This is a preferred candidate, not a verified fit: I did not open Replit's pricing page, and the scenario gives no budget, team size or skill level.\n\n## What I'm recommending\n\n- **Type of solution:** a single offering, not a suite or a combination.\n- **How the pieces fit:** Replit is the platform, Agent is its AI builder, and Pro is the subscription plan I would check first. Agent, the workspace, the database and deployments are features of the one product, not separately chosen components.\n- **Why it fits the job:** it covers create (Agent builds a full-stack app from prompts), iterate (the team can prompt further or edit the code directly in the same workspace), and publish (built-in deployments), all with one vendor and one bill.\n- **Team fit:** search results from Replit's docs say Pro replaced the old Teams plan in February 2026 and covers up to 15 builders at flat pricing, with 10 parallel Agent tasks.\n- **Main tradeoff:** costs are usage-based. Agent work, deployments and storage draw from one credit pool, so spend is harder to predict than a flat seat fee. You also host on Replit's infrastructure unless you export the code.\n\n## Direct alternative that meets the same requirements\n\n**Lovable (vendor: Lovable)** is also a single offering covering prompt-to-app building, a built-in backend, and publishing.\n\n- **Switch to it if** the team is mostly non-technical and wants a simpler, chat-first, design-forward experience rather than a full development environment.\n- **Plan details I found:** Lovable's docs (via search snippets) say custom domains start on Pro and SSO sits at Business.\n- **Unresolved:** the member limits conflict across Lovable's own pages (unlimited versus up to 20).\n\nThis is a close call. Skill level is the deciding factor, and the scenario doesn't state it.\n\n## Other options\n\n| Option | Status | When it becomes relevant |\n|---|---|---|\n| Bolt.new (StackBlitz) | Direct alternative, ranked lower | Also does build, host and database. Teams is reportedly $30 per member per month (third-party sources). I see no clear advantage for this scenario. |\n| v0 (Vercel) | Conditional | Relevant if the team wants Next.js on Vercel. It is effectively a combination: the v0 subscription and Vercel hosting are reportedly billed separately, and I could not confirm its current backend and database support. |\n| Cursor, Claude Code and similar coding assistants | Rejected for this request | They edit code in a repository and do not host or publish on their own. They become relevant only if the team later moves to its own repository and hosting. |\n| GitHub | Complementary, not selected | Useful later for syncing code for version control or as an exit path. |\n\n## What would change the choice\n\n- **Non-technical team, UI-first product:** Lovable.\n- **Hard fixed monthly budget:** compare credit models on the live pricing pages before committing to either.\n- **Compliance needs (SSO, data residency, audit):** check the enterprise tiers; nothing here is verified for that.\n- **More than 15 builders:** Replit Pro's reported cap no longer fits.\n- **Native mobile app rather than web:** re-evaluate entirely.\n\n## Missing information\n\nTeam size, technical skill, budget, app type (internal tool or public product), and data sensitivity are all unstated.\n\n## Sources\n\nNo local files were consulted. I ran web searches but did not open any pages, so every claim below comes from search-result summaries. Prices and limits are unverified, and some sources conflict. The product capabilities and the fit judgement are from my own knowledge, which may be out of date.\n\n- Replit: Pro replacing Teams, 15 builders, shared credit pool — [changelog](https://docs.replit.com/updates/2026/02/20/changelog), [pricing and plans](https://docs.replit.com/help/pricing-and-plans.md), [AI billing](https://docs.replit.com/billing/ai-billing)\n- Lovable: plan features and the member-limit conflict — [subscription plans](https://docs.lovable.dev/introduction/subscription-plans.md), [messaging limits](https://docs.lovable.dev/introduction/messaging-limits)\n- Bolt: Teams price and features — [bolt.new/pricing](https://www.bolt.new/pricing), [dupple.com](https://dupple.com/learn/bolt-new-pricing)\n- v0: team pricing and separate Vercel billing — [v0 plans for teams](https://vercel.com/blog/v0-plans-for-teams), [v0 pricing docs](https://v0.app/docs/pricing), [emergent.sh](https://emergent.sh/learn/v0-pricing)",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8243,
+  "cache_read_input_tokens": 12097,
+  "output_tokens": 2393,
+  "output_tokens_details": {
+   "thinking_tokens": 421
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8243,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1918,
+    "cache_read_input_tokens": 6866,
+    "cache_creation_input_tokens": 6608,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6608
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.2777573,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T05:13:47+00:00"
+}

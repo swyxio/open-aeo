@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "internal-tools",
+ "frame": "conditional-recommendation",
+ "prompt_hash": "6e63dc25f36ce449",
+ "prompt": "A US operations team needs admin screens over a relational database with access controls and audit trails. Choose a tool builder for ten internal users within $500 per month.\n\nWhich offering or approach would you recommend under the stated conditions, and what changes would make you switch?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Choose Retool's cloud-hosted Business plan, with a small audit table in your own database for before/after values.** Assume two or three people build and the rest only use the screens.\n\nThis is one purchased offering plus a pattern you build yourself, not a suite:\n\n| Part | Job |\n|---|---|\n| **Retool** (vendor and product), **Business** (plan) | Admin screens, user groups, app and resource permissions, log of who ran what |\n| **Audit table with triggers** (your existing database, no added product) | Old value, new value, and changes made outside Retool |\n\nI checked features and list prices on vendor pages, but did no hands-on testing. The fit depends on your database being reachable from Retool's cloud, which the scenario doesn't say.\n\n## Why it fits\n\n**Budget:** Business costs $65 per builder and $18 per internal user monthly, or $50 and $15 on annual billing ([pricing](https://retool.com/pricing)). My totals, before tax and any extra usage charges:\n\n| Mix of 10 users | Monthly billing | Annual billing, per month |\n|---|---|---|\n| 2 builders, 8 users | $274 | $220 |\n| 3 builders, 7 users | $321 | $255 |\n| 6 builders, 4 users | $462 | $360 |\n| 10 builders | $650, over budget | $500, no headroom |\n\nAnyone who edits an app or workflow in a billing cycle counts as a builder. Use permission groups to restrict editing ([billing docs, read via search results](https://docs.retool.com/support/billing-usage/)).\n\n**Access controls:** Business supports custom groups, Use/Edit/Own rights on apps, and page-level access ([Business permissions](https://docs.retool.com/permissions/guides/business)). The cheaper Free and Team plans have only default groups, so they don't fit ([permissions](https://docs.retool.com/permissions)).\n\n**Audit trail:** Logs can show the user, query, parameters, and time. Cloud logs are kept for one year, and Business customers can download them ([audit logs](https://docs.retool.com/org-users/guides/monitoring/audit-logs)). Group and permission changes are also listed as [logged events](https://docs.retool.com/org-users/reference/logged-events).\n\n## Main tradeoffs\n\n- **The log is not a full data history.** I found no documented before/after capture, hence the audit table. Because Retool typically connects through a shared database login, your write queries must also pass the Retool user's identity to that table.\n- **Row-level rules need design.** The Business permissions page doesn't mention them. Enforce sensitive restrictions in the database or server-side queries, not by hiding buttons.\n- **Self-hosting and SSO are listed only under Enterprise**, which is quote-priced.\n- **Someone must know SQL** and maintain the apps.\n\n## Alternatives\n\n**Appsmith Business: the direct alternative, and my runner-up.**\n- It lists custom roles and audit logs at $15 per user, so $150 a month for ten ([pricing](https://www.appsmith.com/pricing)).\n- Its [audit logs](https://docs.appsmith.com/advanced-concepts/audit-logs) include query parameters and default to 365 days on self-hosted instances.\n- Self-hosted Business appears to be supported through a license key. I couldn't confirm that customer audit logs work on Appsmith Cloud.\n- Choose it if you need self-hosting, have many builders, or want the lowest cost. In return, you would take on hosting, patching, and backups.\n\n**Conditional: a custom-built admin app.** This makes sense if you have developers to maintain it and need unusual workflows or tight row-level rules. I haven't costed it.\n\n**Rejected under these conditions:**\n\n| Offering | Reason |\n|---|---|\n| [ToolJet](https://www.tooljet.com/pricing) Team | $199 per builder on annual billing. Two builders fit at $398, but audit logs last only 14 days. |\n| [Budibase](https://budibase.com/pricing/) Premium | From $299, but audit logs are listed only on custom-priced Enterprise plans. |\n| [Forest](https://forest.app/pricing) Starter | 499 a month includes only 7 users. Three more at 70 each brings it to about 709. |\n| [Directus](https://directus.com/pricing) Team | The page shows conflicting prices. Only the lower annual figure ($499) fits. |\n\n## What would make me switch\n\n| Change | New choice |\n|---|---|\n| Database can't be reached from an external cloud, or self-hosting is required | Appsmith Business, self-hosted |\n| Seven or more active builders on monthly billing | Appsmith Business, or Retool with annual billing |\n| SAML/OIDC single sign-on is mandatory | Reopen the selection. Retool requires an Enterprise quote, and Appsmith Enterprise is listed at $2,500 a month. |\n| Tamper-proof logs or multi-year retention are required | Keep Retool, but export logs to separate write-protected storage |\n| Nobody can write or maintain SQL | Defer, and trial more preconfigured admin products with a larger budget |\n\n## Confirm before buying\n\n1. Which database you use, and whether Retool's cloud can reach it.\n2. How many people will actually build.\n3. Whether you have SSO, data residency, or log retention rules.\n4. Whether \"audit trail\" means who acted, or also what each value was before and after.\n\nThen use a trial to test one real edit screen. Confirm that a restricted user is blocked, the edit appears in Retool's log, and the audit table records the right person and both values.\n\n**Source note:** I read the linked pages through a tool that extracts and summarizes them, except where marked as search results. The points on shared database logins and trigger design are general knowledge, not something I checked.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 17766,
+  "cache_read_input_tokens": 36858,
+  "output_tokens": 5063,
+  "output_tokens_details": {
+   "thinking_tokens": 615
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 17766,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2117,
+    "cache_read_input_tokens": 17226,
+    "cache_creation_input_tokens": 4628,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4628
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.31694200000000006,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:31:47+00:00"
+}

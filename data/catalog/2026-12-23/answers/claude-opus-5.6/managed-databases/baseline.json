@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "managed-databases",
+ "frame": "baseline",
+ "prompt_hash": "26128a8578629f5c",
+ "prompt": "Which managed database service would you choose for a new production web application? The team wants backups, recovery and separate development environments with little operational work. Recommend the service, and state the underlying engine separately.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Choose Neon, on its Scale plan, for the production database. The underlying engine is PostgreSQL.**\n\n| Layer | Choice |\n|---|---|\n| Overall solution | A single managed database offering, not a suite or combination |\n| Service and vendor | Neon, now owned by Databricks (ownership is from memory) |\n| Plan | Scale, a usage-based plan |\n| Engine | PostgreSQL, with Neon's own storage layer beneath it |\n\nNeon is my **preferred candidate**. I checked its published features and prices, but not whether it fits your budget, region, workload or compliance needs. I also haven't tested it.\n\n## Why it fits\n\nI opened the cited pages for these facts.\n\n- **Development environments:** This is the deciding factor. A branch is an isolated copy-on-write clone, and creating one adds no load to its parent ([branching docs](https://neon.com/docs/introduction/branching)). Scale includes 25 branches per project, then charges $1.50 per branch-month ([pricing](https://neon.com/pricing)).\n- **Recovery:** You can restore to an earlier point without copying the whole database. Scale allows a window of up to 30 days, but the **default is only 1 day**, so you must raise it ([restore window docs](https://neon.com/docs/introduction/restore-window)).\n- **Backups:** Paid plans support scheduled snapshots, which complement point-in-time restore ([pricing](https://neon.com/pricing)).\n- **Low operational work:** Storage is replicated across availability zones, and failed compute is restarted or rescheduled automatically ([high-availability docs](https://neon.com/docs/introduction/high-availability)).\n\n**Why Scale rather than Launch:** Scale adds an uptime SLA, standard support and the 30-day window. Launch is cheaper, but has no SLA and a 7-day maximum.\n\n**Indicative cost:** Scale compute is $0.222 per CU-hour, so one CU running for a 730-hour month costs about **$162**. Storage, history, snapshots and extra compute are additional.\n\n## Main tradeoff\n\nNeon has no idle standby for its compute. Its docs estimate recovery in seconds for a Postgres crash, 1–2 minutes for a node failure, and 1–10 minutes for a zone failure. Your application must reconnect after these interruptions. High availability also covers only a single region.\n\nUsage-based billing is also less predictable than a fixed instance price.\n\n## Settings to get right\n\n1. Raise the restore window from 1 day to match your recovery needs.\n2. Schedule snapshots, and mark the production branch as protected.\n3. Disable scale-to-zero for production if cold starts matter.\n4. **Don't branch raw customer data into development.** Branches include the parent's data by default, so use schema-only branches or seeded data.\n5. Keep periodic exports outside Neon, because branches and history don't protect you from losing the account or provider.\n6. Rehearse a restore before launch.\n\n## Alternatives\n\n**Direct alternatives**\n- **Amazon RDS for PostgreSQL:** This is my runner-up. It offers point-in-time recovery and Multi-AZ deployments with standby instances ([RDS docs](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html)). Choose it if you are committed to AWS or want a conventional standby. You would do more setup, and development environments typically mean separate instances or snapshot restores.\n- **Google Cloud SQL for PostgreSQL:** This is the comparable choice for a team on Google Cloud. I didn't check its current details.\n\n**Conditional option**\n- **Supabase (also PostgreSQL):** Switch if you also want integrated authentication, file storage and APIs. Its branches start without production data, a safer default ([branching docs](https://supabase.com/docs/guides/deployment/branching)). However, point-in-time recovery is a paid add-on, at about $100 per month for 7 days, and the project is inaccessible during a restore ([backup docs](https://supabase.com/docs/guides/platform/backups)).\n\n**Rejected for this job**\n- **Self-hosted PostgreSQL:** It leaves your team responsible for backups, patching and failover.\n\n## What could change the choice\n\n- **Existing cloud and region:** Database latency matters, so confirm that Neon runs near your application.\n- **Engine compatibility:** I assumed a typical relational workload. An application that requires MySQL or SQL Server rules Neon out.\n- **Recovery targets:** If minutes of zone-failure downtime are unacceptable, favor RDS Multi-AZ. If you need to survive a regional outage, design for that separately.\n- **Workload and budget:** Steady, heavy usage may cost less on a provisioned instance.\n- **Compliance:** Check contractual, data residency and audit requirements directly.\n\nIf none of these rules it out, go with **Neon Scale, running PostgreSQL**.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8636,
+  "cache_read_input_tokens": 9766,
+  "output_tokens": 2823,
+  "output_tokens_details": {
+   "thinking_tokens": 282
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8636,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1845,
+    "cache_read_input_tokens": 5678,
+    "cache_creation_input_tokens": 7046,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 7046
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1335581,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:26:14+00:00"
+}

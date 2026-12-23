@@ -1,0 +1,44 @@
+{
+ "model": "z-ai/glm-5.4",
+ "category": "payments",
+ "frame": "conditional-recommendation",
+ "prompt_hash": "2033be2c4ee2106d",
+ "prompt": "what payment provider should i use\n\nDecision boundary: The target is accepting online application payments. Distinguish payment processing from merchant-of-record tax/liability services, point-of-sale hardware, marketplace payouts and subscription billing. If proposing a different commercial model, name it as a conditional alternative.\n\nWhich offering or approach would you recommend under the stated conditions, and what changes would make you switch?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation: Stripe Payments (standard pay-as-you-go) as the primary choice\n\n**The overall solution is a single offering:** Stripe's payment processing platform (Checkout included), on its Standard plan. This is a direct alternative that meets the current requirement — accepting online application payments — as a payment processor, not a merchant of record, not a point-of-sale system, not a subscription biller.\n\n**Why:** Stripe's published US pricing is 2.9% + $0.30 per successful domestic online card transaction, with no monthly fee (source: stripe.com/payments/pricing). That is roughly half the all-inclusive rate of merchant-of-record providers, and for a straightforward \"collect payment for an application\" job you don't need the MoR extras.\n\n**Main tradeoff:** you are the merchant of record. That means you handle sales tax/VAT, chargebacks, fraud liability and buyer support yourself (Stripe provides tools like Radar Lite, included). Surcharges also apply for manually entered cards (+0.5%), international cards (+1.5%) and currency conversion (+1%), per the same pricing page.\n\n## Conditional alternative — switch if the requirement changes\n\n**Paddle (or another merchant-of-record service)** — 5% + 50¢ per checkout transaction, all-inclusive: Paddle is the merchant, handles global tax compliance, fraud, chargebacks and buyer support (source: paddle.com/pricing). I would switch if:\n- You sell **globally** into many jurisdictions and don't want to manage VAT/sales-tax registration and remittance yourself.\n- You have **no capacity for chargeback/fraud handling or buyer support**.\n- Your margins comfortably absorb ~5.5%+ on a typical sale (Paddle's effective rate is much higher on small tickets — ~10% on a $10 sale, per the search-result comparison).\n\nNote that MoR pricing only makes sense if the higher fee is cheaper than the tax-compliance burden it removes.\n\n## What I am not recommending (and why)\n\n- **POS hardware** — irrelevant to online application payments.\n- **Subscription billing tools** (e.g., dedicated billers) — not needed unless applications become recurring charges.\n- **Marketplace payouts** — not applicable; you're not splitting payments to third parties.\n\n## Missing information that prevents a fully responsible selection\n\nI can recommend a class with a preferred candidate, but can't verify eligibility or plan fit without knowing:\n- **Your country/entity** — Stripe availability varies by jurisdiction; I have not verified that you're eligible.\n- **Transaction size and volume** — low-ticket/high-volume may favor different (or custom) pricing.\n- **Whether buyers are international** — affects the surcharges above and whether MoR's tax handling matters.\n- **Your appetite for tax/chargeback admin** — the decisive factor between the primary and conditional options.\n\nSources (search-result excerpts, not pages I opened): [Stripe pricing](https://stripe.com/payments/pricing), [Paddle pricing](https://paddle.com/pricing), [toolpick comparison](https://www.toolpick.dev/comparisons/paddle-vs-stripe). No local material was consulted.",
+ "via": "openrouter-search",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "z-ai/glm-5.4",
+ "provider": "PrimeIntellect through OpenRouter",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 4947,
+  "completion_tokens": 787,
+  "total_tokens": 5734,
+  "cost": 0.00845368,
+  "prompt_tokens_details": {
+   "cached_tokens": 1664,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 90,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00745368,
+   "upstream_inference_prompt_cost": 0.00430568,
+   "upstream_inference_completions_cost": 0.003148
+  },
+  "server_tool_use_details": {
+   "web_search_requests": 1,
+   "tool_calls_requested": 1,
+   "tool_calls_executed": 1
+  },
+  "billing": "usage"
+ },
+ "collected": "2026-12-23T04:22:43+00:00"
+}

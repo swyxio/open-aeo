@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "team-knowledge",
+ "frame": "direct-fit",
+ "prompt_hash": "776f40a7d45565bd",
+ "prompt": "A US company of 50 people needs searchable internal documentation with permissions, version history and onboarding content. Choose a knowledge-base product within $500 per month.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Confluence Cloud on the Standard plan (vendor: Atlassian), as a single offering.** It is not a suite or a combination, and no extra component is needed for the stated job.\n\nI checked it against vendor pricing pages today, but through an automated page summarizer, so confirm the figures at checkout.\n\n## Why Confluence Standard fits\n\n| Requirement | What the Confluence pricing page shows | Status |\n|---|---|---|\n| Budget of $500/month for 50 people | Standard is listed at $5.78 per user/month, so about $289/month by my arithmetic | Checked, but the page did not say whether that rate is monthly or annual billing, or which user tier it reflects |\n| Permissions | Page permissions are on Standard and above, not on Free | Checked |\n| Version history | Page version history is included | Checked; any retention limit not checked |\n| Search | Rovo Search is included on Standard, with 25 credits per user/month | Checked; I did not verify what the credits meter |\n| Onboarding content | Templates are included | Checked for templates only; that onboarding templates exist is from memory |\n\n- **Main tradeoff:** Confluence is heavier to administer and less pleasant to write in than the lighter tools below. In a 50-person company, the usual failure is sprawl and stale pages, so someone needs to own the space structure.\n- **Headroom:** About $211/month is left under the cap, but Premium (listed at $11.16 per user, about $558) is over budget.\n\n## Direct alternative: Outline Cloud (vendor: Outline)\n\nOutline also meets the current requirements, and I would pick it if the team values simplicity and cost over Confluence's depth.\n\n- **Price:** Cloud Standard is $3 per user/month billed monthly (about $150 for 50). Cloud Business is $4 per user/month (about $200).\n- **Features checked:** Groups and user permissions, unlimited version history and SSO are listed on both cloud plans.\n- **Not confirmed:** The pricing page does not list search as a feature. From memory, full-text search is core to the product, but I did not verify it. Onboarding templates are also from memory.\n- **Tradeoff:** It is a smaller vendor with a smaller ecosystem and fewer integrations. AI question answering is not on Cloud Standard.\n\nI rank it second, not co-primary, only because its search and onboarding fit are not verified from the page I opened.\n\n## Borderline or rejected\n\n- **Notion, Plus plan:** Listed at $10 per seat/month, which is $500 for 50 with no headroom, and it was unclear whether that is the monthly or yearly rate. Page history is only 30 days on Plus, and the Business plan with 90 days costs $20 per seat (about $1,000, over budget). I reject it for the version-history requirement.\n- **Slite, Basic plan:** $10 per user/month billed yearly, so $500 exactly. It includes AI search (30 questions per seat/month) and a doc verification workflow. I could not confirm which plans include doc permissions and doc history, so its eligibility is unverified.\n- **Nuclino:** Prices did not come through when I opened the page. Version history is 30 days on Starter and unlimited on Business. Eligibility is unverified.\n\n## Conditional options, only if requirements change\n\n- **Tracked onboarding:** If you need assigned training with completion tracking or quizzes, a wiki will not do that. You would add a separate learning or onboarding tool as a complement; I have not selected one.\n- **Enforced SAML SSO or user provisioning:** For Confluence this is typically a separate Atlassian add-on (Atlassian Guard, from memory, price not checked). Outline lists SSO on its cloud plans.\n- **Self-hosting or data residency:** Outline On-Prem Business is $4 per user/month billed annually with a 10-user minimum. This trades subscription cost for operations work.\n\n## Missing information that could change the pick\n\n- Whether the 50 people all need edit seats, or whether some are read-only.\n- How long version history must be retained, and whether there are audit or compliance needs.\n- Whether SSO is mandatory.\n- Whether \"onboarding content\" means readable pages or tracked training.\n\n## Sources\n\nI opened these pages today; I consulted no local files or workspace material.\n\n- [Confluence pricing](https://www.atlassian.com/software/confluence/pricing): Standard and Premium prices, permissions, version history, Rovo Search, templates.\n- [Outline pricing](https://www.getoutline.com/pricing): plan prices, groups and permissions, unlimited version history, SSO.\n- [Notion pricing](https://www.notion.com/pricing): Plus and Business prices, page history lengths.\n- [Slite pricing](https://slite.com/pricing): Basic and Pro prices, AI search, verification.\n- [Nuclino pricing](https://www.nuclino.com/pricing): version history by plan; prices not captured.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 4764,
+  "cache_read_input_tokens": 12064,
+  "output_tokens": 2970,
+  "output_tokens_details": {
+   "thinking_tokens": 642
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4764,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2197,
+    "cache_read_input_tokens": 6833,
+    "cache_creation_input_tokens": 3162,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3162
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.206422,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:34:53+00:00"
+}

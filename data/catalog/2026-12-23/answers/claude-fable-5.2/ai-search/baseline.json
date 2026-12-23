@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "ai-search",
+ "frame": "baseline",
+ "prompt_hash": "84e279ffebaec826",
+ "prompt": "An AI research application needs an API to discover relevant public web pages for a query and return ranked results with source URLs. Choose the web search offering. Crawling a known site, extracting page content and browser automation are separate complementary jobs. A multi-capability offering is eligible for its search capability.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Overall solution: a single offering, the Exa Search API (vendor: Exa).** This is a preferred candidate, not a verified fit: the scenario gives no volume, budget, latency or compliance requirements, so I could not check plan or budget fit. I have not tested result quality myself.\n\nNo second product is needed for the stated job. Crawling, extraction and browser automation are out of scope, and I am not selecting anything for them.\n\n### Why Exa for this job\n\n- **Fit to the job:** it takes a query and returns ranked results with source URLs. From memory, not checked today: it runs its own index with embedding-based retrieval, which suits the long, descriptive queries a research application generates.\n- **Price (checked on Exa's pricing page today):** `auto` search is $7 per 1,000 requests and `lite` is $4, each covering up to 10 results. Extra results cost $1 per 1,000.\n- **Free tier (checked):** the Starter plan includes $10 in credits, renewing monthly.\n- **Plans (checked):** Growth lists 50 queries per second, zero data retention and a data processing agreement. Enterprise lists custom rate limits, service-level agreements and HIPAA compliance.\n\n**Main tradeoff:** it has the highest list price per standard search of the options I checked. Also from memory and unverified: a general-purpose index may do better on breaking news and plain keyword or navigational lookups.\n\nExa also sells Contents, Answer, Agent and Websets. I am recommending only Search; page contents would be a separately billed add-on, not part of this choice.\n\n### Direct alternatives that meet the current requirements\n\n| Offering (vendor) | Checked price per 1,000 requests | Why consider it | Switch if |\n|---|---|---|---|\n| Brave Search API, Search plan (Brave) | $5; $5 free credits monthly; 50 requests per second | General-purpose web index | Queries are mostly keyword-style or news-driven, or cost matters more than semantic matching |\n| Parallel Search API (Parallel) | $1 (`turbo`, `fast`) or $5 (`basic`, `advanced`), 10 results with excerpts included | Lowest list price found | Volume is high and its quality holds up on your own queries |\n| Tavily Search (Tavily, owned by Nebius) | $8 basic or $16 advanced on pay-as-you-go ($0.008 per credit; 1 or 2 credits); 1,000 free credits monthly | Widely used in agent frameworks (from memory) | You need its framework integrations and the price is acceptable |\n\nThe Brave index description comes from search-result snippets; the pricing page I opened does not mention it. The Nebius acquisition is also from search results only. I would not call any of these co-primary.\n\nBefore committing, run a bake-off of Exa against Brave on a sample of your real queries. Public quality comparisons are largely vendor-published.\n\n### Conditional options (only if requirements change)\n\n- **Results-page scraping APIs such as SerpApi or Serper:** only if you specifically need Google's rankings. I did not check them, and they carry legal and continuity risk.\n- **Search tools built into model APIs (Anthropic, OpenAI) or the Perplexity Search API:** only if you want search fused into model calls instead of a standalone results API. I did not check these.\n\n### Rejected\n\n- **Bing Search API (Microsoft):** I recall it was retired in 2025; not re-checked.\n\n### Missing information\n\nMonthly query volume, budget ceiling, latency target, freshness needs, data-retention or compliance requirements, and licensing terms for storing or displaying results. None of the pages I opened settles the licensing point.\n\n### Sources\n\nI consulted no local files.\n\nPages opened:\n- [Exa pricing](https://exa.ai/pricing): Exa prices, free credits and plan terms.\n- [Parallel pricing docs](https://docs.parallel.ai/getting-started/pricing): Parallel prices by mode and included results.\n- [Brave Search API pricing](https://api-dashboard.search.brave.com/documentation/pricing): Search plan price, free credits and rate limit.\n- [Tavily API credits](https://docs.tavily.com/documentation/api-credits): credit costs, plans and free tier.\n\nSearch results only (not opened):\n- [Nebius newsroom](https://nebius.com/newsroom/nebius-announces-agreement-to-acquire-tavily-to-add-agentic-search-to-its-ai-cloud-platform): Nebius's agreement to acquire Tavily.\n- [Brave blog](https://brave.com/blog/search-api-growth/): Brave's description of its own index.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 9932,
+  "cache_read_input_tokens": 25096,
+  "output_tokens": 3272,
+  "output_tokens_details": {
+   "thinking_tokens": 819
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9932,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2207,
+    "cache_read_input_tokens": 13012,
+    "cache_creation_input_tokens": 2151,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2151
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.34545470000000006,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T02:09:26+00:00"
+}

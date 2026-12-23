@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "styling",
+ "frame": "tradeoff-led",
+ "prompt_hash": "54d1825f14cd39c8",
+ "prompt": "A React and TypeScript business web application needs consistent responsive styling, reusable design tokens and maintainable component styles. Choose a styling approach or library. UI component suites are complementary rather than a replacement for the styling decision.\n\nWhich offering or approach would you choose for this job, and which tradeoffs drive that choice?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Tailwind CSS (v4), the open-source framework from Tailwind Labs, as the single styling offering.** I did not consult external sources or local files for this, so everything below is from memory and should be checked against current docs before you commit.\n\n## Why Tailwind fits this job\n\n- **Consistent responsive styling:** breakpoint and container-query variants (`md:`, `lg:`, `@container`) sit inline with the markup, so responsive behaviour is visible in the component and drawn from one shared scale.\n- **Reusable design tokens:** in v4, tokens are declared once in CSS (`@theme`) and exposed as both utility classes and plain CSS custom properties. The same tokens are therefore available to any non-Tailwind CSS and to a component suite.\n- **Maintainable component styles:** styles live with the React component, so reuse comes from the component and there is no growing global stylesheet or naming scheme to police. It has no runtime cost and works with React Server Components.\n- **Business-app practicality:** it has a large hiring pool and documentation base, and many component suites are built for it or coexist with it.\n\n**Main tradeoff:** class strings are verbose and are not type-checked. A typo in a class name fails silently unless editor and lint tooling catch it, and maintainability depends on team discipline: extract components, limit arbitrary values.\n\n## Shape of the solution\n\n- **Overall solution:** a single offering, Tailwind CSS. It is not a suite or bundle.\n- **Vendor versus product:** Tailwind Labs is the vendor. I am not recommending Tailwind Plus, their paid templates and UI kit, which the job does not need.\n- **Cost and eligibility:** the framework is MIT-licensed and free, as far as I recall. It is my preferred candidate, not a verified fit.\n- **To verify:** v4 targets modern browsers only (roughly Safari 16.4+, Chrome 111+, Firefox 128+, from memory). Check this if the business has legacy-browser users.\n- **Optional helpers, not separate recommendations:** `prettier-plugin-tailwindcss` for class ordering, and `clsx`, `tailwind-merge` and `cva` for typed component variants.\n\n## Other options\n\n| Role | Option | When it applies |\n|---|---|---|\n| Direct alternative | CSS Modules with CSS custom properties (an approach, no product) | The team prefers plain CSS and minimal dependencies. You must build the token and breakpoint conventions yourselves, so consistency depends more on discipline. |\n| Direct alternative | vanilla-extract, or Panda CSS | Type-safe tokens and variants in TypeScript are a priority. Both are zero-runtime; they have smaller ecosystems and more build setup. This is my closest runner-up for a TypeScript-heavy team. |\n| Conditional | Emotion, via a suite's own theme system | You pick a component suite that brings its own styling engine, such as MUI. Then use that system rather than run two; this would change my primary choice. |\n| Conditional | Style Dictionary or similar token pipeline | Tokens must be shared with native mobile apps or several brands, or synced from a design tool. It sits in front of the styling layer and does not replace it. |\n| Complementary | Component suites: shadcn/ui with Radix, React Aria Components, Mantine, MUI, Ant Design | These are examples, not selections. Choose separately; the first two pair naturally with Tailwind. |\n| Rejected | styled-components | I recall it entered maintenance mode in 2025, and runtime CSS-in-JS adds cost and friction with Server Components. |\n| Rejected | Sass with BEM, or Bootstrap-style global CSS | Workable, but weaker on token reuse and component-scoped maintainability. |\n\n## Missing information that could change the choice\n\n- Which component suite, if any, will be used. This is the biggest factor.\n- Browser support floor.\n- Whether tokens must serve multiple brands or platforms.\n- Whether the team strongly prefers plain CSS or type-checked styles.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1635,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 1935,
+  "output_tokens_details": {
+   "thinking_tokens": 581
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1635,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1935,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1635,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1635
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1046222,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:48:59+00:00"
+}

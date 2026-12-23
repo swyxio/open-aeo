@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "affiliate-marketing",
+ "frame": "baseline",
+ "prompt_hash": "2f671a1fa418a7a0",
+ "prompt": "A US SaaS company is launching a referral and affiliate program with 100 partners. Choose a platform for tracking, partner management and payout coordination within $500 per month.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Tolt, on the Growth plan at $99/month.** Move to Pro ($199/month) if partners generate more than $20,000/month in revenue. It's a single offering that covers all three jobs, with no separate tax or payout tool needed for the core workflow.\n\nPublished features and price fit your brief. I haven't tested the product, and your billing system, commission rate and expected partner revenue aren't stated. This makes Tolt a preferred candidate **conditional on billing compatibility**, not a fully verified fit.\n\nI'm assuming the $500 covers software and processing fees, not the commissions themselves. If it must cover commissions too, Growth leaves only about $393/month for them after the 2% fee.\n\n## Why Tolt fits\n\n| Requirement | What Tolt publishes |\n|---|---|\n| 100 partners | Unlimited affiliates; plans scale with partner revenue ([pricing](https://tolt.com/pricing)) |\n| Affiliate and referral programs | Partner portal, plus an in-app referral widget with credit, coupon or cash rewards, on all plans ([pricing](https://tolt.com/pricing)) |\n| SaaS tracking | Recurring commissions, plan changes, coupon attribution and refund reversals ([Stripe page](https://tolt.com/stripe-affiliate-program)) |\n| Billing connections | Stripe, Paddle and Chargebee; API or webhooks for others ([pricing](https://tolt.com/pricing)) |\n| Payouts | You approve and pay one invoice per cycle, then Tolt pays each partner ([payments](https://tolt.com/platform/payments)) |\n| US tax admin | W-9/W-8 collection, plus 1099-NEC filing for eligible US partners ([payments](https://tolt.com/platform/payments)) |\n\nThe combination of payouts and 1099 filing decided it. With 100 partners, those tasks could take more work than link tracking.\n\n## Budget check\n\nTolt charges 2% of the amount paid out. These are my calculations at monthly billing:\n\n| Scenario | Plan | Payout fee | Total |\n|---|---:|---:|---:|\n| $20k partner revenue, 25% commission | $99 | $100 | **$199** |\n| $50k partner revenue, 25% commission | $199 | $250 | **$449** |\n| $50k partner revenue, 30% commission | $199 | $300 | **$499** |\n\n- **Growth:** stays under $500 anywhere within its $20k revenue cap.\n- **Pro:** reaches $500 at about $15,050 in monthly payouts.\n- **Above $50k in partner revenue:** requires custom Enterprise pricing, so budget fit is unknown.\n- **Not included:** taxes, invoice-payment charges and any currency or withdrawal costs.\n\n**Main tradeoff:** the 2% fee grows with your program. Tolt's Radar fraud protection also starts at Pro, so Growth needs more manual review of suspicious referrals.\n\n## Alternatives\n\n**Direct alternatives**\n- **FirstPromoter Business, $99/month:** choose this if you use Recurly or Braintree, or want to run payouts through your own accounts.\n  - It covers $15,000/month in affiliate revenue, with unlimited affiliates, mass payouts and tax form collection ([pricing](https://firstpromoter.com/pricing)).\n  - I didn't confirm that it files 1099s. Its managed auto payouts are Enterprise-only and need approval.\n- **Rewardful Growth, $99/month:** choose this if its workflow or integrations suit you better.\n  - It covers $15,000/month in affiliate revenue, and Managed Payouts cost 3% ([pricing](https://www.rewardful.com/pricing)).\n  - Rewardful says it handles tax forms, but its [FAQ](https://help.rewardful.com/en/articles/11930744-merchants-faq-managed-payouts) doesn't say who files 1099s. One of its help articles describes the feature as a beta for selected merchants; I saw that only in search results.\n\n**Conditional option**\n- **Dub, $90 or $300/month:** consider this if API and event-level control matter more than payout cost.\n  - Business allows 500 partners but only $2,500/month in payouts. Advanced allows $15,000 ([pricing](https://dub.co/pricing/partners)).\n  - The 5% ACH fee takes Advanced past $500 once payouts exceed about $4,000/month. Dub does [file 1099-NECs](https://dub.co/help/article/partner-payouts).\n\n**Not selected now**\n- **PartnerStack:** reconsider it if you need marketplace recruitment, reseller deal registration or partner training. Its [pricing page](https://partnerstack.com/pricing) lists no prices, so I couldn't verify budget fit.\n\n**Complementary component, not a replacement**\n- **PayPal or Wise:** either can send money, but neither replaces tracking and partner management.\n\n## Confirm before committing\n\n1. **Billing system:** this could change the choice. If you use Recurly or Braintree, start with FirstPromoter. If billing is custom, budget engineering time for Tolt's API.\n2. **Economics:** estimate monthly partner revenue and payouts, not just partner count.\n3. **Fees:** get Tolt's full fee schedule in writing, including card, currency and partner withdrawal charges.\n4. **Partner locations:** Tolt advertises payouts to 190+ countries, but check yours.\n5. **Tax responsibility:** confirm 1099 eligibility rules, state filing and how non-cash rewards are treated.\n\nUse Tolt's 14-day trial to test a referred signup, coupon sale, upgrade, renewal, partial refund and draft payout invoice. If refund or renewal attribution fails, switch to FirstPromoter and repeat the test.\n\n**Evidence note:** I read the linked pages through an automated extraction tool on December 23, 2026. They are vendor claims, not independent performance evidence. I used no local files.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 19461,
+  "cache_read_input_tokens": 42947,
+  "output_tokens": 4791,
+  "output_tokens_details": {
+   "thinking_tokens": 636
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 19461,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2339,
+    "cache_read_input_tokens": 19703,
+    "cache_creation_input_tokens": 3846,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3846
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.3477713,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T02:37:49+00:00"
+}

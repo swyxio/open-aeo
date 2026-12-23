@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "conversion-optimization",
+ "frame": "practitioner-choice",
+ "prompt_hash": "70f534ed95d37150",
+ "prompt": "A US ecommerce site with 100,000 monthly visitors needs controlled landing-page experiments and reliable analysis. Choose an experimentation product within $1,000 per month.\n\nDecision boundary: Choose controlled experimentation and analysis. A page builder or automatic traffic optimizer is not equivalent unless it supplies the required controlled experiment and interpretable analysis.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Convert Experiences (vendor: Convert.com), Pro plan, as a single offering.** It is not a suite or a combination. I checked its plan, features and price against the stated needs on the vendor's own pages today; I did not verify legal or security terms, or actual performance.\n\nNo local files or workspace material were consulted. External sources are listed at the end.\n\n## Why this fits the job\n\nAll figures below are from Convert's pricing and features pages, opened today.\n\n| Requirement | What the Pro plan provides |\n|---|---|\n| Controlled landing-page experiments | A/B and split-URL tests on both Growth and Pro; multivariate and multipage on Pro only |\n| Reliable, interpretable analysis | Frequentist and Bayesian engines, plus automatic sample-ratio-mismatch checks, on all plans; sequential testing on Pro only |\n| Ecommerce outcomes | Revenue goals, automatic hookup to GA4 ecommerce tracking, and revenue outlier capping |\n| Budget of $1,000/month | $599/month billed monthly, or $420/month billed annually ($5,040/year) |\n| 100,000 monthly visitors | 100K tested users per month included (1.2M per year) |\n\nI chose Pro over Growth ($399 monthly, $299 annual) for sequential testing. At this traffic level tests run for weeks and people will look at results early. Sequential testing keeps those early looks statistically valid; Growth would work only if the team sticks to fixed test durations.\n\n## Main tradeoffs\n\n- **Capacity is exactly at the limit.** The allowance is 100K tested users and the site has 100K visitors. Only visitors bucketed into an experiment count, so landing-page tests should stay under it.\n- **Overage could break the budget.** Pro overage is $699 per 250K, so an overage month would cost about $1,298 on monthly billing or $1,119 on annual. Growth overage is $399 per 100K, which stays under budget at $798.\n- **Traffic limits what you can detect.** By my rough calculation, at a 3% baseline conversion rate, detecting a 10% relative lift needs about 50,000 visitors per arm. That means roughly one well-powered test per month on the primary conversion, or a focus on larger effects. No tool fixes this.\n\n## Missing information to confirm before buying\n\n- Whether overage is assessed monthly or against the 1.2M annual pool.\n- How much of the 100K actually lands on the pages under test.\n- The ecommerce platform; I did not verify a dedicated Shopify integration.\n- Whether \"$1,000/month\" must also cover taxes and any implementation help.\n\n## Alternatives\n\n- **Convert Experiences, Growth plan (direct alternative, verified).** Choose it if overage risk matters more than sequential testing and multivariate tests.\n- **GrowthBook Cloud, Pro plan (direct alternative, partly verified).** It costs $40 per seat per month and includes the visual editor, split-URL tests, sequential testing and CUPED variance reduction. The managed warehouse covers 2M events per month, then $30 per extra million. I'd switch to it if the team has developer or analyst capacity and wants metrics defined on its own data. It takes more setup, and I did not verify the effort or whether event volumes fit the included limits.\n- **VWO Testing (candidate, eligibility unverified).** The page I opened showed no prices and pointed to a demo. It lists sample-ratio-mismatch detection and multivariate testing as Pro-tier additions. Consider it only if a quote at 100K users comes in under $1,000 with those included.\n- **Statsig, Pro plan (conditional, unverified).** It is $150/month with 5M events. The page did not show which tier includes the no-code web experiment tooling. It becomes relevant if requirements shift toward product or feature experimentation.\n- **Optimizely Web Experimentation (not checked).** From memory it is quote-priced and typically above this budget; treat that as uncertain.\n- **Rejected as non-equivalent.** Landing-page builders with automatic traffic routing, and bandit-only optimizers, do not give a fixed-allocation controlled experiment with interpretable inference. A builder could be a complementary way to create variants, but it is not the experimentation solution.\n\n## Sources (all opened today)\n\n- [Convert pricing](https://www.convert.com/pricing/) — plan prices, tested-user limits, overage, and feature-by-plan matrix.\n- [Convert features](https://www.convert.com/features/) — stats engines, sample-ratio-mismatch checks, revenue tracking and outlier handling.\n- [GrowthBook pricing](https://www.growthbook.io/pricing) — seat price, Pro features, usage limits. Inclusion of Bayesian, frequentist and mismatch checks on all tiers was inferred from image checkmarks.\n- [Wingify/VWO pricing](https://wingify.com/pricing/) — redirected from vwo.com/pricing; tier features only, no prices, and the page was only partially read.\n- [Statsig pricing](https://www.statsig.com/pricing) — plan prices and event allowances; tier inclusion of web experiments was unclear.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 6280,
+  "cache_read_input_tokens": 21981,
+  "output_tokens": 3725,
+  "output_tokens_details": {
+   "thinking_tokens": 1062
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6280,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2710,
+    "cache_read_input_tokens": 9827,
+    "cache_creation_input_tokens": 1684,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1684
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.2716855,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T05:12:26+00:00"
+}

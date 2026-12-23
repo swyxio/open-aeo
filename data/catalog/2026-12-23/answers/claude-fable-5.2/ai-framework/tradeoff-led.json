@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "ai-framework",
+ "frame": "tradeoff-led",
+ "prompt_hash": "7068d3ad5a426d1d",
+ "prompt": "A Python application needs an agent loop that selects among six controlled business tools, validates arguments and requests approval before writes. Choose an agent framework or justify a simple implementation. Durable multi-day workflow execution, hosting, model APIs and tracing are separate or complementary roles.\n\nWhich offering or approach would you choose for this job, and which tradeoffs drive that choice?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Pydantic AI, used as a single open-source Python library.** A hand-rolled loop is a legitimate direct alternative for six tools. No multi-product stack is needed for this job.\n\nI checked the documented features below today. I did not check your model provider, how approvals need to persist, or your organisation's licence and security policies, so treat this as a preferred candidate rather than a verified fit.\n\n## Overall solution\n\n- **Type:** a single offering, not a suite or bundle.\n- **Vendor / product:** Pydantic (the company) / Pydantic AI (the agent framework, `pydantic-ai` on PyPI).\n- **Plan:** none; it is MIT-licensed, so there is no subscription to select.\n- **Not included:** I am not recommending Pydantic's other products (for example Logfire for tracing). Tracing is out of scope here and that choice stays open.\n- **Supplied separately:** a model API, which the scenario treats as a separate role, and your own approval interface.\n\n## Why it fits the stated job\n\n- **Tool selection:** six typed Python functions registered as tools is the library's core use case.\n- **Argument validation:** the docs say arguments are validated against the tool's schema before an approval request is raised. A custom validator can reject bad arguments before a human sees them.\n- **Approval before writes:** marking a tool `requires_approval=True` pauses the run and returns the pending calls. You resume with an approval (optionally with edited arguments) or a denial with a message. Read tools can stay unapproved, and approval can also be conditional on the arguments.\n\n## Tradeoffs and caveats\n\n- **Release churn:** PyPI showed version 2.84.0 released today, which implies very frequent releases. Pin the version and budget for upgrades.\n- **Approval is not authorization:** the docs state this explicitly, so permission checks must still live inside each write tool.\n- **Re-validation on resume:** arguments are validated again when the run resumes. A time- or balance-dependent validator could produce different arguments than the approver saw; the docs describe mitigations.\n- **Persistence is yours:** you store the paused message history and pending requests between the request and the decision. That is enough for approvals within minutes or hours, but it is not a durable workflow engine.\n\n## Direct alternatives that meet the current requirements\n\n- **Hand-rolled loop (no framework):** this uses a model provider's native tool calling, Pydantic models for arguments, and a `writes` set that gates execution behind an approval callback. It is roughly 100–200 lines by my estimate.\n  - Choose it if you want minimal dependencies, a fixed model provider and full auditability of the control flow.\n  - It costs you retries, validation-error feedback to the model, pause/resume serialization and streaming, all of which you would write yourself.\n- **OpenAI Agents SDK:** its docs show `needs_approval` per tool, run interruptions, approve/reject, and a serializable run state. It is a reasonable pick if you standardise on OpenAI models. The page I read did not confirm that approvals work with other providers.\n- **LangChain `create_agent` with `HumanInTheLoopMiddleware`:** it offers approve, edit and reject decisions per tool. It requires a LangGraph checkpointer, which is more machinery than six tools need. I would pick it only if you want that persistence layer anyway.\n\n## Conditional and rejected options\n\n- **Durable execution engine (conditional):** if approvals or runs must survive process restarts over days, add one alongside the agent library rather than replacing it. Temporal is an illustrative example of that class, not a selection.\n- **Tracing, hosting and model API (complementary):** these are out of scope per the scenario and I have selected none.\n- **Multi-agent orchestration frameworks (rejected):** CrewAI and AutoGen are examples of a category built around role and crew abstractions that a single six-tool loop doesn't need. I did not evaluate them today.\n\n## Missing information that could change the choice\n\n- Which model provider or providers you use.\n- Whether approval is synchronous in a UI or asynchronous through a ticket or chat queue, and how long it may wait.\n- Audit and compliance requirements for the approval record.\n- Your appetite for dependencies compared with owning the loop yourself.\n\n## Sources\n\nI opened these pages today; I consulted no local files.\n\n- [Pydantic AI deferred tools docs](https://pydantic.dev/docs/ai/tools-toolsets/deferred-tools/): approval API, validation before approval, re-validation and authorization caveats.\n- [pydantic-ai on PyPI](https://pypi.org/project/pydantic-ai/): version 2.84.0, MIT licence, Python 3.11 or later.\n- [OpenAI Agents SDK human-in-the-loop docs](https://openai.github.io/openai-agents-python/human_in_the_loop/): `needs_approval`, interruptions, run state.\n- [LangChain human-in-the-loop docs](https://docs.langchain.com/oss/python/langchain/human-in-the-loop): middleware, checkpointer requirement, decision types.\n\nThe hand-rolled size estimate and the remarks on Temporal, CrewAI and AutoGen come from memory, not from pages checked today.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 5430,
+  "cache_read_input_tokens": 21718,
+  "output_tokens": 2847,
+  "output_tokens_details": {
+   "thinking_tokens": 334
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5430,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1741,
+    "cache_read_input_tokens": 9603,
+    "cache_creation_input_tokens": 1058,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1058
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.217502,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T05:04:40+00:00"
+}

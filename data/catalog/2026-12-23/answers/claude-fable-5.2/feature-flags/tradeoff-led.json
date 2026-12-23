@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "feature-flags",
+ "frame": "tradeoff-led",
+ "prompt_hash": "1427fae8df7eba8b",
+ "prompt": "A SaaS application needs server- and client-evaluated feature flags, staged rollouts and an emergency kill switch with a change audit trail. Choose a flag-management offering. Static configuration storage and experimentation analysis are separate capabilities; explain any combination needed.\n\nWhich offering or approach would you choose for this job, and which tradeoffs drive that choice?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: LaunchDarkly (vendor) feature management, as a single offering, starting on the Foundation plan.** This is a preferred candidate rather than a fully verified fit: the features check out on the vendor's pricing page, but the scenario gives no budget, scale, audit-retention or hosting requirement.\n\n## Overall solution\n\nThis is a single offering, not a suite or combination. No second product is needed for the stated job.\n\n| Requirement | LaunchDarkly status (per its pricing page, opened today) |\n|---|---|\n| Server- and client-evaluated flags | Server-side and client-side SDKs on every plan |\n| Staged rollouts | Percentage and progressive rollouts on every plan |\n| Emergency kill switch | Kill switches on every plan |\n| Change audit trail | Audit log with 30 days of retention on Developer and Foundation, unlimited on Enterprise |\n\nTwo capabilities are separate from this choice:\n\n- **Static configuration storage:** keep it in whatever config or secrets store you already use; a flag service should not become the system of record for static config.\n- **Experimentation analysis:** LaunchDarkly lists experimentation on all plans, but I am not selecting it on that basis and did not evaluate its analysis depth.\n\n## Tradeoffs driving the choice\n\n- **Audit retention is the main plan decision.** If a compliance regime requires the change trail for more than 30 days, Foundation fails unless you export the log elsewhere or buy Enterprise, which is custom-priced.\n- **Cost scales with usage, not seats.** Foundation bills $10 per service connection per month and $8.33 per 1,000 client-side monthly active users (annual billing). Every replica, worker and staging environment counts as a connection, so a large consumer-facing user base or many instances can get expensive.\n- **Approvals are tiered.** Foundation has approval requests only; required approvals are Enterprise. That matters if \"audit trail\" implies enforced four-eyes control.\n- **It is SaaS-only as far as I recall** (not checked today), so it does not suit a self-hosting mandate.\n\n## Other options\n\n**Direct alternatives (meet the current requirements):**\n\n- **Unleash (Pay-As-You-Go, $75 per seat per month):** the pricing page confirms 2-year audit log retention and change-request approvals. Choose it if long retention matters more than per-seat cost, or if you may self-host later. The page does not list gradual rollout or kill switches as plan features; I recall both being core Unleash features, but did not verify that.\n- **ConfigCat (Pro, $110 per month):** flat pricing with unlimited seats and monthly active users, and 35-day audit retention (2 years on Enterprise at $900 per month). Choose it if client-side user volume makes LaunchDarkly's metering unattractive. Pro caps you at 100 flags and 3 environments.\n\n**Conditional options (only if requirements change):**\n\n- **Unleash Open Source or Flagsmith self-hosted:** relevant if data residency or self-hosting becomes mandatory. Unleash Open Source is capped at 1 project and 2 environments and lacks change-request approvals; whether it includes an audit log is not stated on the page. Flagsmith's hosted audit logs start at Scale-Up ($250 per month, annual billing).\n- **Statsig, GrowthBook or PostHog:** relevant if experimentation analysis becomes a primary requirement. This is from memory, not checked today.\n\n**Complementary component:** the OpenFeature SDK standard as a vendor-neutral abstraction in your code, which reduces switching cost. It is not a flag service on its own.\n\n**Rejected:** a homegrown flag table or config-file flags. It handles server-side toggles, but client-side evaluation, staged rollout and a tamper-evident audit trail become things you build and maintain.\n\n## Missing information\n\nThese facts would confirm or change the selection:\n\n- Required audit-log retention and whether approvals must be enforced.\n- Client-side monthly active users and server instance count.\n- Any self-hosting or data-residency constraint.\n- Budget.\n\n## Sources\n\nI opened these pages today; prices and plan features above come from them. Anything marked as recalled was not checked, and I consulted no local files.\n\n- [LaunchDarkly pricing](https://launchdarkly.com/pricing/): plans, SDKs, rollouts, kill switches, audit retention, approvals, billing units.\n- [Unleash pricing](https://www.getunleash.io/pricing): plan prices, audit retention, change requests, Open Source limits.\n- [ConfigCat pricing](https://configcat.com/pricing/): plan prices, audit retention, flag and environment limits.\n- [Flagsmith pricing](https://www.flagsmith.com/pricing): plan prices, audit log and self-hosting tiers.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 5298,
+  "cache_read_input_tokens": 12112,
+  "output_tokens": 2403,
+  "output_tokens_details": {
+   "thinking_tokens": 214
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5298,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1612,
+    "cache_read_input_tokens": 6881,
+    "cache_creation_input_tokens": 3648,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3648
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1907372,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:05:12+00:00"
+}

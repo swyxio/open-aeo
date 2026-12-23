@@ -1,0 +1,39 @@
+{
+ "model": "z-ai/glm-5.4",
+ "category": "state-management",
+ "frame": "conditional-recommendation",
+ "prompt_hash": "a994916afb8cb874",
+ "prompt": "A React and TypeScript application needs client-side UI state shared across screens, such as selected filters and an unsaved multi-step form. Choose a client-state approach or library. Server data fetching/cache management, databases and distributed backend coordination are separate decisions. No extra library is a valid choice.\n\nWhich offering or approach would you recommend under the stated conditions, and what changes would make you switch?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Co-primary choices: React's built-in state tools (`useState`/`useReducer` + Context) and Zustand.** I cannot pick between them on the given requirements, because the stated needs — selected filters and an unsaved multi-step form — are met by both, and the deciding factors (team preference, need for selectors/devtools, whether cross-screen reads are frequent) aren't specified.\n\n- **No extra library (built-in React):** `useReducer` or `useState` for the form and filter state, lifted to a common ancestor and exposed via `useContext` so all screens read the same state. Fully adequate for a small shared store; the tradeoff is that context re-renders every consumer on change (fine for a modest store, awkward if the store grows or components only need slices), and you write more boilerplate for derived state.\n- **Zustand:** A small store outside the component tree with hook-based selectors, so components subscribe only to the slice they use. Less boilerplate than Context, no Provider wrapping, and works well for multi-step form state that must survive screen navigation. Tradeoff: a dependency, and the store lives outside React's tree (a plus for survival, a minus for testability of context-dependent code).\n\nThis is a single choice between two candidates — **not a combination**. Either one alone is the complete solution for the stated job.\n\n**Direct alternative meeting current requirements:** Jotai or MobX would also do the job; I'd consider Jotai if the state is naturally many independent atoms (filters especially), but it isn't required by anything stated.\n\n**Conditional — what would make me switch:**\n- *Server-data-driven UI state becomes dominant* → add **TanStack Query** (or SWR) for server cache; it's **complementary**, not a replacement for the client-state choice, and the question explicitly scopes server data out.\n- *State must be shared with non-React code, or heavy devtools/time-travel/debugging is required* → Redux Toolkit, though it's more ceremony than this scenario needs.\n- *The multi-step form grows complex (validation, field arrays, async defaults)* → TanStack Form or React Hook Form as a **complementary component** for form handling, combined with (not replacing) the shared-state choice.\n\n**Rejected/illustrative:** Recoil (effectively unmaintained — remembered, not verified today) and plain prop drilling (works but doesn't scale across many screens).\n\n## Caveats\n\nI did not consult external sources or local materials for this answer; all library characterizations are from general knowledge and should be verified against current docs (e.g., maintenance status, latest APIs). Nothing here is a verified feature/price/eligibility fit — these are free open-source libraries, but I haven't checked current versions. No existing stack, vendor commitment, or budget is assumed beyond \"React and TypeScript,\" per the scenario.",
+ "via": "openrouter-search",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "z-ai/glm-5.4",
+ "provider": "PrimeIntellect through OpenRouter",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 1209,
+  "completion_tokens": 609,
+  "total_tokens": 1818,
+  "cost": 0.00338504,
+  "prompt_tokens_details": {
+   "cached_tokens": 512,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00338504,
+   "upstream_inference_prompt_cost": 0.00094904,
+   "upstream_inference_completions_cost": 0.002436
+  },
+  "billing": "usage"
+ },
+ "collected": "2026-12-23T01:50:25+00:00"
+}

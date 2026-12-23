@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "forms-validation",
+ "frame": "practitioner-choice",
+ "prompt_hash": "482dc6e2f91e8589",
+ "prompt": "what form library should i use\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "The scenario doesn't state a framework, so I can't responsibly make one unconditional pick. If you're on React (the most common case for this question), I'd choose **React Hook Form with Zod for validation**. This is from memory, not checked against external sources or local files, so verify current versions and maintenance status before committing.\n\n## Recommendation if you're on React\n\nThis is a combination of two independently selected open-source libraries, not a suite:\n\n| Component | Job | Role |\n|---|---|---|\n| React Hook Form | Form state, field registration, submission, error tracking | Primary: the actual form library |\n| Zod | Schema validation and inferred TypeScript types | Complementary: not a form library on its own |\n\nThe two are connected through the `@hookform/resolvers` package.\n\n- **Why:** React Hook Form is mature, widely adopted and well documented, has a small footprint, and re-renders little because it defaults to uncontrolled inputs. It covers the ordinary jobs (login, settings, checkout, multi-field CRUD forms) without much ceremony.\n- **Main tradeoff:** Its uncontrolled-input model gets awkward with heavily controlled component libraries, where you end up wrapping fields in `Controller`. Type safety for deeply nested or dynamic fields is good but not the strongest available.\n\n## Alternatives\n\n- **TanStack Form (direct alternative):** I'd switch to it if end-to-end type safety on complex, dynamic or nested forms is the top priority, or if you need one library across several frameworks. It is more verbose and has a smaller ecosystem.\n- **No library (direct alternative for simple cases):** For a few simple forms in React 19 or a server-action framework like Next.js, native forms with `useActionState` and a schema validator may be all you need.\n- **Conform (conditional):** Worth considering if progressive enhancement with server actions (Next.js, Remix/React Router) is a hard requirement.\n- **Formik (rejected):** I wouldn't start a new project on it; as far as I recall, maintenance has largely stalled.\n- **Valibot (conditional swap for Zod):** Worth it if bundle size is critical.\n\n## If you're not on React\n\nThese are preferred candidates from memory, not verified fits:\n\n- **Angular:** Use the built-in Reactive Forms; no additional library.\n- **Vue:** VeeValidate, or FormKit if you want a more batteries-included option with UI.\n- **Svelte/SvelteKit:** Superforms.\n- **Solid or multi-framework:** TanStack Form.\n\n## What would change the choice\n\n- **Framework and version:** This decides the whole answer.\n- **Where validation runs:** Client-only versus server actions with progressive enhancement.\n- **Form complexity:** A few static forms versus large dynamic or nested ones.\n- **UI component library:** Controlled components add friction with React Hook Form.\n\nI also assumed you mean a code library for building forms in an app, not a hosted form builder such as Typeform, which would be a different recommendation.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1573,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 1420,
+  "output_tokens_details": {
+   "thinking_tokens": 429
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1573,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1420,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1573,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1573
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.0830302,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:30:42+00:00"
+}

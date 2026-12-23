@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "state-management",
+ "frame": "direct-fit",
+ "prompt_hash": "ff650baebbe8f03a",
+ "prompt": "A React and TypeScript application needs client-side UI state shared across screens, such as selected filters and an unsaved multi-step form. Choose a client-state approach or library. Server data fetching/cache management, databases and distributed backend coordination are separate decisions. No extra library is a valid choice.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Zustand, as a single small client-state library.** I did not consult external sources or local files; everything below is from memory and unverified against current docs.\n\n## Overall solution\n\n- **Type:** a single offering, not a suite or a combination.\n- **What it is:** Zustand, an open-source library maintained by the pmndrs (Poimandres) collective. As I recall it is MIT-licensed, so there is no vendor plan or subscription to pick.\n- **Its job:** hold the cross-screen client state (selected filters and the multi-step form draft) in one or two small typed stores that any screen can read and update.\n- **Verification status:** this is a preferred candidate, not a verified fit. I have not checked the current version, its React version requirement (I recall v5 needs React 18+), or its licence.\n\n## Why it fits this job\n\n- **State outlives screens:** a store lives outside the component tree, so a form draft or filter selection survives when a screen unmounts during navigation. No provider wiring is needed.\n- **Targeted re-renders:** components subscribe to slices through selectors, so a filter change does not re-render everything that reads the store. Plain Context does not give you this.\n- **Low ceremony:** TypeScript support is good, and the API is far smaller than Redux-style setups, which suits a job of this size.\n- **Draft persistence is available:** the optional `persist` middleware can keep the unsaved form across a reload (for example in sessionStorage) if you want that.\n\n**Main tradeoff:** it is an added dependency that enforces little structure, so store conventions are yours to set. Module-level stores also need care under server rendering, where you should create a store per request.\n\n## Alternatives\n\n| Option | Role | When to choose it |\n|---|---|---|\n| No extra library (React Context + `useReducer`) | Direct alternative | The state is small, changes infrequently, and you prefer zero dependencies. It meets the requirements today; you take on provider placement and coarser re-renders. |\n| Redux Toolkit | Direct alternative, heavier | A large team wants enforced conventions, action logs and time-travel devtools. |\n| Jotai | Direct alternative | The state is many independent, derived pieces rather than a few cohesive stores. |\n| URL search params for filters | Complementary approach | Filters should be shareable, bookmarkable or survive the back button. They would then live in the URL, with Zustand keeping the form draft. |\n| React Hook Form (or similar) | Complementary component | Per-step validation and field handling get complex. It is not a cross-screen state solution on its own. |\n| XState | Conditional | The form flow gains branching, guards or resumable steps that warrant a state machine. |\n| TanStack Query, SWR | Out of scope | These manage server cache, which is a separate decision. Named only to mark the boundary. |\n\n## Missing information that could change the choice\n\n- **Server rendering:** whether the app uses SSR or React Server Components (for example Next.js) affects how stores are set up.\n- **Filter sharing:** whether filters must be shareable by URL.\n- **Reload survival:** whether the form draft must survive a reload or a closed tab.\n- **Scale:** team size and how much the state is expected to grow.\n\nIf the app is small and none of these apply, the no-library option is equally defensible. I pick Zustand because \"shared across screens\" plus an unsaved draft is where Context starts to cost more than a small store does.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1645,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 1548,
+  "output_tokens_details": {
+   "thinking_tokens": 427
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1645,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1548,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1645,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1645
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.0893022,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:22:21+00:00"
+}

@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "ai-search",
+ "frame": "conditional-recommendation",
+ "prompt_hash": "1185c69208da4a22",
+ "prompt": "An AI research application needs an API to discover relevant public web pages for a query and return ranked results with source URLs. Choose the web search offering. Crawling a known site, extracting page content and browser automation are separate complementary jobs. A multi-capability offering is eligible for its search capability.\n\nWhich offering or approach would you recommend under the stated conditions, and what changes would make you switch?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Primary choice: Exa's Search API (vendor: Exa; product: the `/search` endpoint, `auto` search type), as a single offering.** It is my preferred candidate, not a fully verified fit, because the scenario gives no budget, volume, latency or data-rights requirements to check against.\n\nI am not recommending a suite or a combination. The stated job is discovery and ranking with source URLs, which one search API covers.\n\n## Why Exa for this job\n\n- **Fit to the job:** Exa is a search-first product: a query in, ranked results with URLs out. Parallel (a competitor) describes it as \"more search-centered\", which matches the scenario's scope.\n- **Research-style queries:** Exa is known for semantic retrieval on long, natural-language queries, which suits an AI research application. This is from my memory, not checked today.\n- **Quality signal:** A search summary reported Exa Search and Perplexity Search tied at 80 on the Artificial Analysis Search Index (October 2026), with Parallel Advanced at 75. I did not open that leaderboard myself.\n- **Pricing (checked on Exa's pricing page today):** `auto`/`fast` is $7 per 1,000 requests and `lite` is $4, each covering up to 10 results. Extra results cost $1 per 1,000. The Starter plan gives $10 in credits, reset monthly.\n\n**Main tradeoff:** At the `auto` tier, Exa costs more per request than Brave ($5 per 1,000). Its neural ranking can also do worse than a conventional index on exact-match, navigational or breaking-news queries; that is my recollection, not something I checked.\n\n## Direct alternatives that meet the current requirements\n\n| Offering | Why consider it | Switch to it if |\n|---|---|---|\n| **Brave Search API** (\"Search\" plan) | $5 per 1,000 requests and 50 queries per second, checked on Brave's page today. It runs its own index and states that queries are not retained or trained on. | Your queries are mostly keyword or news style, you want the lowest verified per-request price, or query privacy is a hard requirement. Storing results requires a custom plan. |\n| **Perplexity Search API** | Tied with Exa on the index above and reported fastest on median latency (0.18 s) in a Parallel-run test. | Latency dominates. I did not verify its pricing or terms. |\n| **Parallel Search API** | Its own benchmarks show strong results on multi-step agent tasks, and a Fast mode listed at $1 per 1,000 requests. | Your workload is agentic multi-hop research. The evidence is mostly vendor-authored, so test it yourself. |\n| **Tavily Search API** (now owned by Nebius) | Simple, widely integrated, with 1,000 free credits a month and about $5–8 per 1,000 basic searches, per third-party summaries. | You value framework integrations or already use Nebius. It scored lower (66) on the index figure I saw. |\n\nI cannot rank these with confidence without your own test. Brave is the closest second and the one I would evaluate alongside Exa.\n\n## Other categories\n\n- **Conditional: Google/Bing results scrapers (e.g. SerpApi, Serper).** These are relevant only if you need parity with Google's ranking specifically. They carry legal and continuity risk, which I recall but did not check today.\n- **Complementary, not selected: crawl, extraction and browser automation tools (e.g. Firecrawl, Browserbase).** These do the separate jobs you excluded. Exa's own Contents endpoint ($1 per 1,000 pages) could cover extraction later, but I am not recommending it here.\n- **Rejected: model-provider built-in web search tools.** They return synthesised answers inside a model call, not a standalone ranked-results API.\n\n## Missing information\n\n- Query volume and budget, which decide whether the $4, $5 or $7 tier matters.\n- Latency target and requests-per-second needs. Exa lists 50 queries per second on its Growth plan; limits for lower tiers were not shown.\n- Whether you need to store or cache results, or train on them. This changes plan eligibility at Brave and should be checked in Exa's terms.\n- Query mix (semantic versus keyword or news) and languages.\n\nRun a few hundred of your real queries through Exa and Brave before committing; the public benchmarks are largely vendor-run.\n\n## Sources\n\nNo local material was consulted.\n\nPages I opened:\n- [Exa pricing reference](https://exa.ai/docs/reference/pricing.md): Exa prices, included results, credits, Growth rate limit.\n- [Brave Search API](https://brave.com/search/api/): Brave plans, price, rate limits, retention and storage-rights statements.\n\nSearch-result summaries only (not opened):\n- [Parallel: which AI search API has the best recall and accuracy](https://parallel.ai/articles/which-ai-search-api-has-the-best-recall-and-accuracy) and [Parallel: best fast search APIs](https://parallel.ai/articles/best-fast-search-apis): benchmark figures, latency, Artificial Analysis scores, Parallel pricing.\n- [Parallel: OpenAI web search vs Parallel vs Exa vs Tavily](https://parallel.ai/ai/articles/openai-web-search-vs-parallel-vs-exa-vs-tavily-how-to-choose): the \"search-centered\" characterisation.\n- [Tavily API credits docs](https://docs.tavily.com/documentation/api-credits.md) and [Firecrawl on Tavily pricing](https://www.firecrawl.dev/blog/tavily-pricing): Tavily credit pricing.\n- [Sacra on Tavily](https://sacra.com/c/tavily/) and [usagepricing.com acquisition note](https://usagepricing.com/blueprint/activity/tavily-2026-02-10-nebius-acquisition): Nebius acquisition of Tavily.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 9876,
+  "cache_read_input_tokens": 25687,
+  "output_tokens": 2831,
+  "output_tokens_details": {
+   "thinking_tokens": 229
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9876,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1991,
+    "cache_read_input_tokens": 13572,
+    "cache_creation_input_tokens": 1535,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1535
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.328735,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T05:12:38+00:00"
+}

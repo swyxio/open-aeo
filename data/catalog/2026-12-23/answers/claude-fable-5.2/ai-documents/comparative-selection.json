@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "ai-documents",
+ "frame": "comparative-selection",
+ "prompt_hash": "2a986e33d4f07714",
+ "prompt": "An application ingests text-based and scanned PDFs containing tables and needs usable text, layout structure and source-page references. Choose a document parsing offering or pipeline. OCR alone is a component unless the proposed solution also supplies the required structure; retrieval and downstream language models are separate decisions.\n\nCompare the relevant options for this same job and identify your preferred choice, explaining the decisive differences.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Docling, the MIT-licensed open-source document conversion toolkit from the Docling project, as a single self-hosted offering.** It is my preferred candidate, not a verified fit: I checked its documented features, but not its accuracy on your documents, and the scenario gives no volume, budget, hosting or data-sensitivity constraints.\n\nThe closest direct alternative is the Layout model in Azure Document Intelligence (Microsoft), if you want a managed API instead of running the parser yourself.\n\n## Why Docling fits this job\n\n- **Text and scanned PDFs:** its docs list \"advanced PDF understanding incl. page layout, reading order, table structure\" and \"extensive OCR support\" for scanned PDFs and images (checked).\n- **Layout structure and tables:** its output document model has a hierarchy of sections and groups, a body tree in reading order, separate headers/footers, and tables as first-class items with structure annotations (checked).\n- **Source references:** the docs list \"provenance information\" and bounding boxes for all items \"if available\" (checked). That this provenance carries a page number per item is my recollection; the page I opened did not say so explicitly.\n- **Output and deployment:** it exports Markdown, HTML and lossless JSON, and runs locally, including air-gapped (checked).\n\n**Main tradeoff:** you operate it. You own compute sizing, throughput, upgrades and quality monitoring, with no vendor SLA. Scanned-page quality depends on the OCR engine you plug in, which I did not benchmark.\n\n## Options compared\n\n| Option | Role | What I checked | Gap or reason not primary |\n|---|---|---|---|\n| Docling | Preferred | Layout, tables, OCR, provenance, local run, MIT | Self-operated; page-number field from memory |\n| Azure Document Intelligence, Layout model | Direct alternative | Extracts text, tables, selection marks, document structure, titles, headings, page headers/footers; v4.0 is GA | Per-page cost and cloud data transfer; pricing not checked; page numbers and bounding regions per element from memory |\n| Amazon Textract (document analysis with Tables and Layout) | Direct alternative | Blocks for pages, lines, tables/cells and layout, each with geometry | You assemble the structured document from a flat block list yourself |\n| Google Document AI Layout Parser | Conditional | Detects paragraphs, tables, headings, headers/footers in PDFs; 15 pages online, 500 pages batch | The page I opened did not confirm page references, bounding boxes or scanned-PDF handling |\n| LlamaParse, Unstructured, Reducto, Mistral OCR, Marker, MinerU | Not evaluated | Nothing | Named from memory as the same category; not selections |\n| Tesseract, PaddleOCR, EasyOCR and similar OCR engines | Complementary component | Nothing | Text only; they supply no layout or table structure, so they are not a solution alone |\n| Text-layer libraries (e.g. pdfplumber, PyMuPDF) | Rejected for this job | Nothing | They cannot read scanned pages |\n\n## When I would switch\n\n- **To Azure's Layout model:** you have no capacity to run ML inference, need an SLA, or Docling's table or scan accuracy falls short on your sample set.\n- **To Textract:** the same conditions apply and you want AWS specifically, accepting more assembly work.\n- **To Google's Layout Parser:** only after confirming it returns page-level references, which I could not.\n- **To an LLM-based hosted parser:** your tables are heavily merged, borderless or handwritten and the options above fail on them. That would need a fresh evaluation.\n\n## Missing information\n\nBefore committing, I would want:\n\n- Monthly page volume and latency needs, which decide self-hosted versus per-page pricing.\n- Whether documents may leave your environment.\n- Languages, scan quality and table complexity.\n- Whether \"source-page references\" means page number only or bounding boxes for highlighting.\n\nWhatever you pick, test a sample of 50–100 of your own PDFs, covering digital and scanned ones and your hardest tables, on Docling and one managed alternative.\n\n## Sources\n\nNo local files were consulted. Pages I opened:\n\n- [Docling documentation home](https://docling-project.github.io/docling/): features, OCR, export formats, MIT license, local execution.\n- [Docling document model](https://docling-project.github.io/docling/concepts/docling_document/): provenance, bounding boxes, tables, hierarchy.\n- [Azure Document Intelligence layout model](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout): extracted elements and v4.0 GA status (only the top of the page was read).\n- [Amazon Textract response objects](https://docs.aws.amazon.com/textract/latest/dg/how-it-works-document-layout.html): block types and geometry.\n- [Google Document AI Layout Parser](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk): detected elements and page limits.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 7991,
+  "cache_read_input_tokens": 23211,
+  "output_tokens": 3452,
+  "output_tokens_details": {
+   "thinking_tokens": 561
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 7991,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1983,
+    "cache_read_input_tokens": 11088,
+    "cache_creation_input_tokens": 2134,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2134
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.2741994,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:51:12+00:00"
+}

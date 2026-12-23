@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "integrated-backend",
+ "frame": "conditional-recommendation",
+ "prompt_hash": "cb017770332509c3",
+ "prompt": "A small team is building a new multi-user web application and needs persistent data, authentication, file uploads and server-side functionality. Which backend platform or combination of services would you choose? No backend vendor or database engine has been selected. Explain the main tradeoff.\n\nWhich offering or approach would you recommend under the stated conditions, and what changes would make you switch?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Preferred candidate: Supabase**, the hosted backend platform from the vendor Supabase, used as a single offering. This is a preference from memory, not a verified fit: I consulted no external sources or local files for this answer, and I have not checked current features, plan limits or pricing.\n\nI am recommending the platform, not a subscription plan. Its four built-in components cover the four stated needs:\n\n| Requirement | Supabase component | Job |\n|---|---|---|\n| Persistent data | Database (managed Postgres) | Relational system of record |\n| Authentication | Auth | Sign-up and login, sessions, and user identity tied to database access rules |\n| File uploads | Storage | Object storage with access policies tied to the same users |\n| Server-side functionality | Edge Functions, plus database functions and triggers | Trusted logic, webhooks, third-party API calls |\n\n**Why this fits the stated job:**\n- **Small team:** one vendor, one console and one bill, instead of integrating four services.\n- **Multi-user:** most multi-user apps have relational data (users, teams, memberships, permissions), which suits Postgres.\n- **Lower lock-in than most bundles:** the core data lives in standard Postgres, and the platform is open source, so there is an exit path.\n\n## Main tradeoff\n\nYou trade control and portability for speed of integration. The database is portable, but the glue around it is platform-specific and would need rework if you leave:\n- **Authorization:** access rules are usually written as Postgres Row Level Security policies. These are powerful but easy to get wrong and harder to test than application code.\n- **Server logic:** Edge Functions run on a Deno-based runtime with execution limits. They suit short request handlers, not long-running jobs or heavy compute.\n- **Auth and storage:** user records and storage policies follow Supabase's conventions, not a neutral standard.\n\n## Direct alternatives (meet the current requirements)\n\n- **Firebase (Google):** a suite of Firestore, Authentication, Cloud Storage and Cloud Functions. Choose it if the app is mobile-first, needs strong offline sync, or the data is naturally document-shaped. The cost is a proprietary NoSQL model that makes relational queries and later migration harder.\n- **Convex:** a database with server functions and file storage in a TypeScript-first model. Choose it if the team is all TypeScript and wants real-time reactivity by default. As I recall, authentication is often handled with its own auth library or a third-party provider, so check that. The data layer is more proprietary than Postgres.\n\nI would not call these co-primary. With no stated mobile, offline or real-time requirement, the relational default wins.\n\n## Conditional options (only if requirements change)\n\n- **A combination of independently selected services:** managed Postgres, a dedicated auth provider, object storage and your own application server on a hosting platform. This becomes relevant if you need long-running jobs, complex server logic, enterprise single sign-on, or strict control over infrastructure. It means more integration work and more vendors, which a small team should avoid until it is forced to. I am naming a product class here, not selecting vendors.\n- **Self-hosted open-source backend (for example Appwrite or PocketBase):** relevant if data must stay on your own infrastructure or budget rules out managed services. These are illustrative, not selected.\n- **A major cloud's native stack (AWS, Google Cloud or Azure):** relevant if compliance requirements, existing credits or an enterprise customer mandate it.\n\n## Complementary components (not complete solutions)\n\n- **Frontend hosting:** Supabase does not host your web app, so you will need a host. No vendor selected.\n- **Transactional email provider:** likely needed for production auth emails. I recall the built-in email sending is rate-limited, but have not verified it.\n- **Error monitoring and backups beyond plan defaults:** worth adding before launch. No vendor selected.\n\n## What would make me switch\n\n- Offline-first mobile clients would point to Firebase.\n- A real-time collaborative app built entirely in TypeScript would point to Convex.\n- Heavy background processing, or business logic too complex for edge functions and Row Level Security, would point to the composed stack with your own server.\n- Regulatory requirements such as HIPAA or data residency: verify Supabase's compliance offerings and regions first; if they do not fit, use a major cloud or self-host.\n- A team with no SQL experience and no wish to learn it would weaken the case for Supabase.\n\n## Unverified or missing\n\n- **Pricing and plan fit:** from memory, there is a free tier that pauses inactive projects and a paid tier at around $25 per month. Treat both as uncertain and check current pricing before committing.\n- **Scenario gaps:** the scenario does not state budget, expected scale, data shape, compliance needs, client platforms or team skills. Any of these could change the choice.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1643,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 2238,
+  "output_tokens_details": {
+   "thinking_tokens": 629
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1643,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2238,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1643,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1643
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.11687020000000001,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:52:23+00:00"
+}

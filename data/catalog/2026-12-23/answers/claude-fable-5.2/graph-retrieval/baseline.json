@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "graph-retrieval",
+ "frame": "baseline",
+ "prompt_hash": "68dc67ef04d0b326",
+ "prompt": "A US enterprise app needs explicit relationships and multi-hop queries over organizations, people and documents. Choose a graph data store; embeddings and document parsing are separate decisions.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Preferred candidate: Neo4j AuraDB, the managed Neo4j graph database from Neo4j, Inc.** This is a single offering, not a suite or combination. It is a preferred candidate rather than a verified fit, because the scenario gives no cloud, compliance, scale or budget facts to check a plan against.\n\nThe likely plan is **Business Critical**, with **Virtual Dedicated Cloud** if you need isolated infrastructure; I have not verified which one fits. Nothing else is needed for the graph job. Embeddings and document parsing remain your separate decisions, and I am not recommending Neo4j's other products.\n\n## Why it fits the stated job\n\n- **Explicit relationships:** Neo4j is a native property graph, so relationships are stored as first-class records with their own types and properties. That suits edges such as employment, authorship and ownership between organizations, people and documents.\n- **Multi-hop queries:** Cypher expresses variable-length traversals directly. Neo4j's documentation describes quantified path patterns with lower and upper hop bounds, and says this form is the one aligned with the ISO GQL standard.\n- **Enterprise operation:** Neo4j states that Business Critical and Virtual Dedicated Cloud carry a 99.95% SLA, and that AuraDB has SOC 2 Type 2 and HIPAA coverage with a BAA available. These are vendor claims seen in search summaries, and one of them is undated.\n\n## Main tradeoff\n\nYou take on a second, specialized database with its own query language, data sync from your system of record, and vendor-specific operations. Price also scales with memory: search results showed Business Critical at about $0.20/GB/hour (roughly $146/GB/month, 2 GB minimum) and Virtual Dedicated Cloud as quote-only. Treat those figures as unconfirmed, since Neo4j's pages conflicted on some plan details.\n\n## Alternatives\n\n| Option | Role | When to choose it |\n|---|---|---|\n| **Amazon Neptune Database** (AWS) | Direct alternative; meets the current requirements | You are AWS-only, or need FedRAMP. AWS announced FedRAMP High in GovCloud and Moderate in four US commercial regions, but that was in 2022, so check current scope. It supports openCypher, Gremlin and SPARQL. I did not find a Neo4j FedRAMP authorization, and did not search for one specifically. |\n| **Self-managed Neo4j Enterprise Edition** | Conditional | You require on-premises or air-gapped deployment. You take on operations and a separate licence. |\n| **Graph queries in a relational database** (e.g. recursive SQL in PostgreSQL, or Google Spanner Graph) | Conditional | The graph is small, hops are shallow, and you want no new datastore. Deep or variable-length traversals become awkward. |\n| **RDF triple stores** (e.g. Ontotext GraphDB, Stardog) | Conditional | You need formal ontologies, inference or linked-data standards. The scenario states none of these. |\n| **Vector database alone** | Rejected for this job | It finds similar items but does not store explicit relationships or answer multi-hop queries. It is a possible complement under your separate embeddings decision. |\n\nNeptune is the only one I would treat as a serious direct competitor today. The example products in the conditional rows are illustrations, not selections.\n\n## Missing information that would change the choice\n\n- **Cloud and deployment:** an AWS-only or FedRAMP requirement moves Neptune to primary; an on-premises requirement moves to self-managed Neo4j.\n- **Compliance scope:** HIPAA, FedRAMP, US data residency, customer-managed keys and private networking each need checking against the specific plan.\n- **Scale:** node and edge counts, traversal depth, and read/write concurrency determine instance size and cost.\n- **Access control:** if users must see only certain documents or organizations, check how each store handles fine-grained permissions. I did not check this.\n- **Budget:** none was stated, so no plan is confirmed as affordable.\n\n## Sources\n\nI ran three web searches and read only the search-result summaries; I opened no pages. Claims beyond these are from memory, and I consulted no local files.\n\n- Neo4j plans, prices and SLA: [Neo4j pricing](https://neo4j.com/pricing.md), [Aura FAQ](https://neo4j.com/cloud/platform/aura-graph-database/faq/), [Aura tiers and limits](https://neo4j.com/docs/aura/products-tiers-and-limits/)\n- Neo4j SOC 2 and HIPAA claims: [Neo4j blog](https://neo4j.com/blog/auradb-enhancements/), [AWS Marketplace listing](https://aws.amazon.com/marketplace/pp/prodview-delmyam4ns2nm)\n- Cypher path patterns and GQL conformance: [Cypher manual, variable-length paths](https://neo4j.com/docs/cypher-manual/current/patterns/reference/variable-length-paths/), [Cypher manual, patterns reference](https://neo4j.com/docs/cypher-manual/current/patterns/reference/)\n- Neptune query languages and HIPAA eligibility: [Neptune features](https://aws.amazon.com/neptune/features/), [Neptune FAQ](https://aws.amazon.com/neptune/faqs/)\n- Neptune FedRAMP scope: [AWS announcement, May 2022](https://aws.amazon.com/about-aws/whats-new/2022/05/amazon-neptune-fedramp-compliant), [AWS announcement, March 2024](https://aws.amazon.com/about-aws/whats-new/2024/03/amazon-neptune-dod-impact-level-4-5)",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 6493,
+  "cache_read_input_tokens": 12053,
+  "output_tokens": 2401,
+  "output_tokens_details": {
+   "thinking_tokens": 119
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6493,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1955,
+    "cache_read_input_tokens": 6822,
+    "cache_creation_input_tokens": 4902,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4902
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.2388006,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:56:37+00:00"
+}

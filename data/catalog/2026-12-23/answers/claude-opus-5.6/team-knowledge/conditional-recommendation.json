@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "team-knowledge",
+ "frame": "conditional-recommendation",
+ "prompt_hash": "73ace3cb4b045853",
+ "prompt": "A US company of 50 people needs searchable internal documentation with permissions, version history and onboarding content. Choose a knowledge-base product within $500 per month.\n\nWhich offering or approach would you recommend under the stated conditions, and what changes would make you switch?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Confluence Cloud, Standard plan, from Atlassian, on monthly billing.** It is a single offering, not a suite or a combination. Your onboarding content would live in it as ordinary pages, so you need no second product. My estimate is about $357.50 per month for 50 users, before tax.\n\nIf you require company-wide single sign-on (SSO), I would choose Outline instead.\n\n## Fit against your requirements\n\n| Need | Confluence Standard | Evidence |\n|---|---|---|\n| Permissions | Access is set per space, and individual pages can be restricted to view or edit by person or group. The Free plan can't customize these. | [Atlassian permissions docs](https://support.atlassian.com/confluence-cloud/docs/what-are-confluence-cloud-permissions-and-restrictions/) (opened) |\n| Version history | Included. You can compare and restore versions. | [Pricing page](https://www.atlassian.com/software/confluence/pricing) (opened); restore details come from search excerpts of [older documentation](https://confluence.atlassian.com/doc/page-history-and-page-comparison-views-139379.html) |\n| Search | Rovo Search is included. I did not test result quality. | [Pricing page](https://www.atlassian.com/software/confluence/pricing) |\n| Onboarding | Suitable for role guides, checklists and policies. I did not verify formal course tracking, and wouldn't assume it. | My judgment |\n| Budget | $7.15 × 50 = $357.50 per month | [Third-party price breakdown](https://saascrmreview.com/confluence-pricing/) (opened) |\n\n**Price caveat:** Atlassian's page showed $5.78 per user without stating the team size. The third-party source attributes that figure to 300 users. Confirm the 50-user quote with Atlassian.\n\n**Why it wins:** page-level restrictions within shared spaces suit a company that mixes open documentation with HR or finance material. The budget also leaves room for about 69 users at $7.15.\n\n**Main tradeoff:** Confluence needs more administration than simpler wikis. Assign an owner to each space, manage access through groups, and keep page-level exceptions rare.\n\n**Billing:** the same third-party source lists annual billing at $3,600 for 26–50 users, or $300 per month. The 51–100 tier is $7,200, or $600 per month, which is over budget. Stay monthly if you expect to hire.\n\n## Direct alternatives\n\n- **Outline Cloud (runner-up):** [$3 per user on Standard or $4 on Business](https://www.getoutline.com/pricing), so $150–$200 per month. Both plans list unlimited version history, groups, permissions and SSO. [Private collections](https://docs.getoutline.com/s/guide/doc/collections-l9o3LD22sV) and [workspace search](https://www.getoutline.com/) are also documented. It is a strong choice if simplicity and cost matter more than Confluence's space and page controls.\n- **Slab Startup:** [$6.67 per user, billed annually](https://slab.com/pricing/), or about $333.50 per month. It has private topics and SSO, but history is limited to 365 days and there is no read-only user type.\n\n## Options I would not choose now\n\n- **Slite Basic:** [$10 per user](https://slite.com/pricing) uses the entire $500. It has document verification but no SSO.\n- **Notion:** [Plus](https://www.notion.com/pricing) costs $500 at the listed $10 rate and keeps only 30 days of history. Business costs $1,000 at the listed $20 rate. Annual discounts don't bring Business within budget.\n\n## What would make me switch\n\n| Change | New choice |\n|---|---|\n| SSO is mandatory | **Outline.** Confluence Standard needs the Atlassian Guard Standard add-on, at [$4.35 per user](https://www.atlassian.com/software/guard/pricing). That brings the total to about $575 per month. Annual billing might fit, but I haven't verified it. |\n| Self-hosting is required | **Outline On-Prem Business**, listed at $4 per user per month, billed annually. Hosting and maintenance are extra. |\n| A trial shows staff find Confluence too cumbersome | **Outline** |\n| Onboarding needs quizzes, certifications or completion records | **Keep Confluence and add a learning management system.** This would be a complementary component, and I'm not selecting one here. |\n| Strict compliance or data residency rules apply | **Reopen the selection**, because I have not verified those requirements. |\n\n## Before you commit\n\nConfirm whether you need SSO, how fast you expect to grow, and any compliance obligations. Then run a short trial with real documents:\n1. Search for 10 common questions.\n2. Check that a restricted HR page is hidden from an ordinary user.\n3. Restore an earlier version of a page.\n4. Have a recent hire follow the onboarding path.\n\nIf Confluence fails the search or usability test, run the same trial on Outline.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 16937,
+  "cache_read_input_tokens": 37649,
+  "output_tokens": 4235,
+  "output_tokens_details": {
+   "thinking_tokens": 690
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 16937,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1892,
+    "cache_read_input_tokens": 16669,
+    "cache_creation_input_tokens": 4356,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4356
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.30582329999999996,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T05:19:41+00:00"
+}

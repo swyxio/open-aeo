@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "orm-db-tools",
+ "frame": "tradeoff-led",
+ "prompt_hash": "feaf381d275d31df",
+ "prompt": "A TypeScript server application uses a relational database for users, organizations and tasks. Choose its database access library: an ORM or a query-builder alternative, explaining the tradeoff. The database engine and managed hosting are separate decisions. Assume typed queries and migrations matter; do not switch programming languages.\n\nWhich offering or approach would you choose for this job, and which tradeoffs drive that choice?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Choose Drizzle: `drizzle-orm` (typed queries) with its companion `drizzle-kit` (migrations).** Use the stable 0.45.x line, pin exact versions, and write queries with the SQL-style builder rather than Drizzle's older relational query API.\n\n- **Type of solution:** one open-source offering made of two packages from the same project. It is not a combination of independent vendors.\n- **Status:** it is my preferred candidate from documentation; I haven't tested it. Your engine and runtime still need checking.\n- **Not chosen here:** the database engine, hosting and driver.\n\n## Why it fits\n\nUsers, organizations and tasks form a small relational model: memberships, assignments, tenant-scoped lists, filters and counts. The hard part is getting joins, constraints and schema changes right, not mapping complex objects.\n\n| Need | Drizzle's fit |\n|---|---|\n| Typed queries | The schema is TypeScript, and query types are inferred from it without a client-generation step. |\n| Migrations | `generate` diffs the schema and writes SQL files you can review. `migrate` applies the pending ones. [Docs](https://orm.drizzle.team/docs/migrations) |\n| Changes the tool can't generate | You can create an empty migration and write the SQL yourself. [Docs](https://orm.drizzle.team/docs/kit-custom-migrations) |\n| SQL visibility | Queries stay close to SQL, so joins and tenant filters are explicit. |\n\n## The tradeoff\n\n- **A full ORM** such as Prisma offers more convenience for nested reads and writes, but adds abstraction between you and the SQL.\n- **A pure query builder** such as Kysely offers precise SQL control, but you must assemble schema types and migrations yourself.\n- **Drizzle** sits in between, with SQL-style queries plus a schema that drives both types and migrations.\n\nIts costs are:\n\n- **A major version is pending.** The [releases page](https://github.com/drizzle-team/drizzle-orm/releases) marks 0.45.4 as latest, while 1.0 is still a release candidate. Version 1.0 [removes the original relational query API and changes the migration layout](https://orm.drizzle.team/docs/v0-v1-changes). Avoiding that API reduces the upgrade work.\n- **No rollback command** appears in the migration docs I read. Plan on corrective forward migrations and tested backups.\n- **Schemas are dialect-specific.** Choose the engine before writing the schema, because switching later means rewriting parts of it.\n- **The team needs to be comfortable with SQL.**\n\n## Direct alternatives\n\n**Prisma 7 is the runner-up.** Choose it if the team prefers an object-style API and more guided workflows over SQL control. [Prisma Migrate](https://www.prisma.io/docs/orm/prisma-migrate/understanding-prisma-migrate/mental-model) generates editable SQL and detects schema drift.\n\nTiming counts against Prisma for a new project. Its [releases page](https://github.com/prisma/prisma/releases) shows the first stable Prisma 8 release dated yesterday, December 22. PostgreSQL support is generally available, but MySQL, MariaDB and SQLite are in early access. Prisma 7 gets fixes for 18 months, so starting there means a later migration. I would not start on Prisma 8 yet.\n\n**Kysely is the query-builder alternative.** Choose it if complex SQL dominates, or if another tool or team already owns the schema. Its [migrations](https://kysely.dev/docs/migrations) are handwritten with `up` and `down` functions. Its docs recommend [generating types](https://kysely.dev/docs/generating-types) with third-party tools for production, so the full solution would be Kysely plus a type generator.\n\n## What would change the choice\n\n| Condition | Switch to |\n|---|---|\n| Team is less SQL-focused and wants nested object operations | Prisma 7 |\n| Schema is managed externally, or queries are mostly complex SQL | Kysely plus a type generator |\n| Policy forbids pre-1.0 dependencies | Prisma 7; Kysely is also [pre-1.0](https://github.com/kysely-org/kysely/releases) |\n| Start date is flexible | Recheck Drizzle 1.0 and Prisma 8 first |\n\n## Before committing\n\nConfirm the engine and server runtime, then build a small proof of concept:\n\n1. Model users, organizations, memberships and tasks.\n2. Write a tenant-scoped task list with joins and pagination.\n3. Run a multi-table transaction.\n4. Rename a populated column through a migration, and review the generated SQL.\n\nNone of these libraries enforces organization isolation just by being installed. Put tenant filters in a shared data-access layer, and add database constraints or row-level security where the engine supports them.\n\n## Evidence\n\nI opened the pages linked above, reading them through a summarizing tool; the Prisma release page was only partly read. Drizzle's current docs may describe some 1.0 behavior, so check command details against your pinned version. The general comparisons of API style and the points about type inference and dialect-specific schemas come from my background knowledge. I consulted no local files and did not check performance or paid plans.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 12202,
+  "cache_read_input_tokens": 20873,
+  "output_tokens": 3849,
+  "output_tokens_details": {
+   "thinking_tokens": 510
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 12202,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1946,
+    "cache_read_input_tokens": 11037,
+    "cache_creation_input_tokens": 5253,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5253
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.2211816,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T05:34:31+00:00"
+}

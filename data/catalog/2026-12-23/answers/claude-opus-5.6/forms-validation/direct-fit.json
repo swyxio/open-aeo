@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "forms-validation",
+ "frame": "direct-fit",
+ "prompt_hash": "52585ca708217aaa",
+ "prompt": "what form library should i use\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**If you're using React, I'd choose React Hook Form (RHF).** You didn't name a framework, so React is my assumption. If you use something else, see the switch conditions below.\n\nThis is a single offering: an open-source library, with no suite or paid plan needed for the job.\n\n## Why React Hook Form\n\"Form library\" usually means managing field state, validation, errors and submission in code you own. RHF does that directly:\n\n- **Low adoption risk:** it's MIT licensed, has no runtime dependencies, and supports React 16.8 through 19 ([npm metadata](https://registry.npmjs.org/react-hook-form/latest), v7.94.0).\n- **Flexible validation:** it works with native HTML validation, and with Zod, Yup and others through a separate resolvers package ([GitHub](https://github.com/react-hook-form/react-hook-form)).\n- **Efficient by design:** from memory, it favors uncontrolled inputs, which limits re-renders. I didn't benchmark it.\n\n**Main tradeoff:** that same approach adds friction with controlled UI components, such as custom date pickers and selects, which usually need its `Controller` wrapper. RHF also doesn't provide styled fields, a form builder, or a backend to store submissions.\n\n**Optional add-on:** a schema validator such as Zod, connected through `@hookform/resolvers`. It's worth adding if you want to share validation rules and types with a server. It isn't a form library, and simple forms don't need it. Whatever you choose, validate on the server too.\n\n## When I'd switch\n\n| If this is true | Use instead | Why |\n|---|---|---|\n| You have one or two simple React forms | **No library**: native forms, plus React 19's `useActionState` if useful | It handles [submission state, pending status and returned errors](https://react.dev/reference/react/useActionState) |\n| You use Vue, Angular, Solid, Svelte or Lit | **TanStack Form** as a starting candidate | It has [adapters for all of these and React](https://tanstack.com/form/latest/docs/overview); compare it with your framework's own form tools first |\n| You have large, complex React forms where deep type inference is the priority | **TanStack Form** | It's a direct alternative with first-class TypeScript and debounced async validation, but I recall it being more verbose |\n| Non-developers must create forms, or forms are defined by data | **A form builder or schema-driven renderer** | This is a different product class, so I'm not selecting one without more detail |\n\n**Not my pick for a new project:** Formik. I recall its development being slow, and its [repository](https://github.com/jaredpalmer/formik) shows about 700 open issues, though I couldn't confirm recent release dates. If you already have working Formik forms, that alone isn't a reason to migrate.\n\n## What I checked\nI opened the pages linked above. Points marked as recalled are unverified, and I didn't test any of the libraries. RHF's fit with your stack and UI components is also unverified.\n\n**What would change my answer:** which framework are you using, and roughly how complex are the forms (a contact form, or multi-step with dynamic fields)? If it's React with more than a couple of simple forms, go with React Hook Form.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-haiku-5-5,claude-opus-5-6",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 4145,
+  "cache_read_input_tokens": 9734,
+  "output_tokens": 1734,
+  "output_tokens_details": {
+   "thinking_tokens": 109
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4145,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1088,
+    "cache_read_input_tokens": 5646,
+    "cache_creation_input_tokens": 2587,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2587
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.0765961,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:31:29+00:00"
+}

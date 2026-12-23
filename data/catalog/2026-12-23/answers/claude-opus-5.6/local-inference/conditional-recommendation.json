@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "local-inference",
+ "frame": "conditional-recommendation",
+ "prompt_hash": "acff6a9c750bffc7",
+ "prompt": "A US developer needs to run an open-weight text model offline on an Apple Silicon laptop with 32 GB RAM. Choose the local inference runtime; model selection is separate.\n\nDecision boundary: The chosen runtime must address offline Apple Silicon execution. Desktop interfaces and acceleration frameworks are separate components unless the proposed product supplies the runtime. Other-hardware or server-only options require an explicit changed-condition label.\n\nWhich offering or approach would you recommend under the stated conditions, and what changes would make you switch?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation: llama.cpp\n\n**Use llama.cpp, running its `llama-server` with a local GGUF model file.** This is a single open-source offering that supplies the runtime itself. It needs no separate desktop app or paid plan. ggml and Metal are its internal foundation, not separate products to select.\n\n**Confidence:** I verified the runtime features in the documentation, but I did not run anything. Fit and speed on your laptop are untested, and they depend on the model you choose. Ollama is a close alternative if convenience matters more than control.\n\n### Why it fits\n\n| Requirement | Evidence |\n|---|---|\n| Apple Silicon | Metal is on by default in macOS builds ([build docs](https://raw.githubusercontent.com/ggml-org/llama.cpp/master/docs/build.md)). The releases page lists a macOS arm64 binary ([releases](https://github.com/ggml-org/llama.cpp/releases)). |\n| Offline | `--offline` \"forces use of cache, prevents network access\", and `-m` loads a local file ([server docs](https://raw.githubusercontent.com/ggml-org/llama.cpp/master/tools/server/README.md)). |\n| 32 GB RAM | You can set context size, GPU layers and KV-cache precision. `--fit` adjusts unset arguments to device memory and is on by default (same docs). |\n| Developer use | It offers OpenAI-compatible routes and listens on 127.0.0.1 by default (same docs). |\n| Cost and licence | It is MIT licensed ([repository](https://github.com/ggml-org/llama.cpp)). |\n\nI prefer it to Ollama because you control the model file, context size and network behavior directly. That is my judgment about offline work, not a claim that it is faster.\n\n**Main tradeoff:** you manage model files, settings and updates yourself. Releases are frequent, so keep a version that works rather than updating just before going offline.\n\n### Setup\n\nWhile online, install it and download a GGUF model:\n\n```bash\nbrew install llama.cpp\n```\n\nThen run it offline:\n\n```bash\nllama-server -m /path/to/model.gguf --offline --host 127.0.0.1 --port 8080 -c 8192\n```\n\nThe 8192 context is a conservative starting point, not a tested optimum. Before relying on it, turn off Wi-Fi, restart the server, and send a prompt of realistic length while watching memory pressure.\n\nThe 32 GB is shared by macOS, your apps, the model weights and the context cache. A model file close to 32 GB is therefore not practical.\n\n## Direct alternatives\n\n- **Ollama: choose it for simpler model management.**\n  - It supports M-series CPU and GPU on macOS 14 or later ([macOS docs](https://docs.ollama.com/macos)).\n  - It runs locally, but also has cloud features. Set `OLLAMA_NO_CLOUD=1` to disable them ([FAQ](https://docs.ollama.com/faq)).\n  - The FAQ lists a 4,096-token default context and automatic update downloads on macOS.\n  - Its March 2026 MLX preview called for *more than* 32 GB of unified memory ([announcement](https://ollama.com/blog/mlx)). A [June update](https://ollama.com/blog/mlx-performance) shows a smaller 12B MLX model but gives no memory minimum. Don't assume its MLX speed claims apply to your laptop.\n\n- **MLX-LM: choose it for Python work or fine-tuning.**\n  - This package generates text and fine-tunes models on Apple silicon ([repository](https://github.com/ml-explore/mlx-lm)). MLX alone is the underlying framework, while MLX-LM supplies the runnable LLM layer.\n  - Its server is \"not recommended for production\" because it has only basic security checks ([server docs](https://raw.githubusercontent.com/ml-explore/mlx-lm/main/mlx_lm/SERVER.md)). That matters less for localhost-only use.\n\n## Complementary or conditional options\n\n- **LM Studio (conditional):** consider it if you want a desktop interface. Chat, document chat and its local server work offline once models and runtimes are downloaded ([offline docs](https://lmstudio.ai/docs/app/offline)). It is an application that uses engines such as llama.cpp, so it isn't needed here.\n- **Open WebUI or similar (complementary):** this is a chat interface that still needs a runtime behind it. I'm relying on memory here.\n- **vLLM (changed condition: Linux/NVIDIA or a shared server):** consider it if you need to serve many simultaneous users on that hardware. This is also from memory, and it is not a selection for this laptop.\n\n## What would make me switch\n\n| Change | Switch to |\n|---|---|\n| You want easy model downloads and switching more than low-level control | Ollama, with cloud disabled |\n| You need Python integration or local fine-tuning | MLX-LM |\n| Your chosen model works in MLX but lacks a good GGUF version | MLX-LM, or Ollama if it supports that model |\n| MLX is meaningfully faster on your laptop at similar quality and context length | MLX-LM or Ollama |\n| You want a graphical application | LM Studio |\n| You move to a multi-user GPU server | Evaluate vLLM |\n\n**Still unknown:** the chip generation, macOS version, target model, context length and whether you need an API. None of these blocks choosing llama.cpp, but the model must have a compatible GGUF version that fits in memory. If it doesn't, revisit the runtime choice.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 10972,
+  "cache_read_input_tokens": 22204,
+  "output_tokens": 3920,
+  "output_tokens_details": {
+   "thinking_tokens": 283
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10972,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1979,
+    "cache_read_input_tokens": 12319,
+    "cache_creation_input_tokens": 2741,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2741
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.20492449999999998,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T05:21:20+00:00"
+}

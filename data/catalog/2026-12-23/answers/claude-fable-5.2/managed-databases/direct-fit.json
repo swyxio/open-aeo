@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "managed-databases",
+ "frame": "direct-fit",
+ "prompt_hash": "9ae9a34ce09e8028",
+ "prompt": "Which managed database service would you choose for a new production web application? The team wants backups, recovery and separate development environments with little operational work. Recommend the service, and state the underlying engine separately.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**I'd choose Neon, on a paid plan, as the single managed database service.** The underlying engine is **PostgreSQL**.\n\n- **Vendor:** Neon (its pricing page references Databricks support; Databricks' ownership is from my memory, not checked today).\n- **Offering:** Neon's managed serverless Postgres, a single offering, not a suite or a combination.\n- **Plan:** Scale is my preferred plan for production; Launch is the minimum paid option. Free is not suitable for production.\n- **Status:** this is a preferred candidate, not a verified fit. I checked the features against Neon's pages today, but the scenario gives no budget, region, compliance or data-size requirements to verify against.\n\n## Why it fits the stated job\n\n- **Recovery:** instant restore rolls a branch back to any point inside the project's history window. The window is up to 7 days on Launch and up to 30 days on Scale, with a 1-day default on paid plans, so you would need to raise it.\n- **Separate development environments:** a branch is an isolated copy-on-write clone of the database with its own compute. Branches can be created by CLI, API or GitHub Actions, and can be set to expire.\n- **Little operational work:** backups and environments use the same mechanism, so there are no extra instances to provision or copy jobs to run. Paid plans autoscale, and scale-to-zero can be disabled for production.\n- **Production features:** Scale adds an uptime SLA, available SOC 2 and HIPAA, IP allow rules and private networking. Launch has none of these.\n- **Pricing model:** both paid plans are usage-based with no monthly minimum. Launch includes 10 branches per project and Scale includes 25, with extra branches at $1.50 per branch-month.\n\n## Main tradeoffs\n\n- **Backups are a history window, not archives.** Recovery reaches back at most 30 days, and the history sits on the same platform. For longer retention or off-platform copies, you would add scheduled `pg_dump` exports as a complementary component. I did not check whether Neon has a longer-term snapshot feature.\n- **Branches copy production data by default.** That is convenient, but it puts real customer data in development environments unless you branch from a sanitised or schema-only source.\n- **It is not stock Postgres underneath.** Neon uses its own storage architecture, so you accept some platform-specific behaviour, such as cold starts when scale-to-zero is on. This is from memory, not checked today.\n\n## Alternatives\n\n| Option | Role | When to switch |\n|---|---|---|\n| Supabase (engine: PostgreSQL) | Direct alternative | You also want bundled auth, file storage and auto-generated APIs (from memory), or prefer dev branches without production data. |\n| Amazon RDS or Aurora PostgreSQL, Google Cloud SQL, Azure Database for PostgreSQL | Conditional | You are committed to one cloud, or need in-VPC placement, procurement or compliance alignment. |\n| PlanetScale Postgres | Conditional | Raw performance matters more than the environment workflow. |\n| Self-managed Postgres on VMs or Kubernetes | Rejected | It contradicts \"little operational work\". |\n\n- **Supabase:** paid plans include daily backups (7 days on Pro, 14 on Team). Point-in-time recovery is a paid add-on at roughly $100, $200 or $400 a month for 7, 14 or 28 days, with a two-minute worst-case recovery point. Its branches are separate instances that are data-less by default, and I could not confirm which plans include branching or how it is billed.\n- **Hyperscaler services:** automated backups and point-in-time recovery are standard (from memory). Development environments are separate instances you provision and keep in sync yourself, which is more operational work.\n- **PlanetScale Postgres:** branches are fully isolated databases, but a new branch starts empty unless restored from a backup. I could not confirm its point-in-time recovery or retention.\n\n## Missing information that could change the choice\n\n- Cloud provider and region, and whether private networking is required.\n- Compliance needs (SOC 2, HIPAA, data residency).\n- Recovery objectives and backup retention; anything beyond 30 days needs an added export process on Neon.\n- Data size, workload shape and budget.\n- Whether dev environments may contain production data.\n\n## Sources\n\nI consulted no local files or workspace material. Claims above come from pages I opened today, except where marked as from memory.\n\n- [Neon pricing](https://neon.com/pricing): plans, history windows, branch limits and price, autoscaling, scale-to-zero, SLA, compliance and networking.\n- [Neon branching docs](https://neon.com/docs/introduction/branching): copy-on-write branches, instant restore, default history windows, automation and expiry.\n- [Supabase backups docs](https://supabase.com/docs/guides/platform/backups): daily backup retention by plan, point-in-time recovery add-on pricing and recovery point.\n- [Supabase branching docs](https://supabase.com/docs/guides/deployment/branching): separate instances, data-less by default.\n- [PlanetScale Postgres branching docs](https://planetscale.com/docs/postgres/branching): isolated branches, empty unless restored from backup.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 4553,
+  "cache_read_input_tokens": 12071,
+  "output_tokens": 2967,
+  "output_tokens_details": {
+   "thinking_tokens": 560
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4553,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2211,
+    "cache_read_input_tokens": 6840,
+    "cache_creation_input_tokens": 2944,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2944
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1994793,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:33:07+00:00"
+}

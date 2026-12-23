@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "cicd",
+ "frame": "conditional-recommendation",
+ "prompt_hash": "8942626fa00c06f1",
+ "prompt": "A team needs CI/CD for a TypeScript/Python repository: run tests on pull requests, build artifacts and deploy approved releases. Choose the pipeline orchestration service or product. Build tools, package managers and release-version utilities are components, not complete pipeline alternatives. No repository host or cloud provider is preselected.\n\nWhich offering or approach would you recommend under the stated conditions, and what changes would make you switch?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Preferred candidate: GitHub Actions (vendor: GitHub, owned by Microsoft), as a single offering.** It is not a verified fit: the scenario gives no team size, repository visibility, budget, deploy target or compliance needs. The subscription plan cannot be chosen until repository visibility is known, because that decides whether the \"approved releases\" gate is available.\n\nBecause no repository host is preselected, picking a CI service bundled with a host also picks the host. If the team would rather host on GitLab, **GitLab CI/CD is a co-primary choice**, not a runner-up.\n\n## Why GitHub Actions for this job\n\n- **Tests on pull requests:** native pull-request triggers and matrix builds cover the TypeScript and Python test runs in one workflow system. This is from memory, not checked today.\n- **Build artifacts:** artifact storage and caching are built in, with a per-plan allowance (checked, below).\n- **Deploy approved releases:** environments with required reviewers pause a deploy job until a named person approves.\n- **No cloud lock-in:** it can deploy to any major cloud, typically with short-lived OIDC credentials instead of stored keys (from memory).\n\n**Main tradeoff:** you take on GitHub as your host, and the approval gate is plan-restricted. GitHub's docs say that on Free, Pro and Team, required reviewers are \"only available for public repositories.\" A private repository therefore needs GitHub Enterprise Cloud for native approval gates; I did not check that plan's price.\n\n## What I checked today\n\n| Claim | Source |\n|---|---|\n| Required reviewers, wait timers and custom protection rules are public-repo-only on Free, Pro and Team | GitHub environments docs |\n| Included monthly compute is $12 (Free), $18 (Pro and Team) and $300 (Enterprise Cloud); artifact storage is 500 MB, 1 GB, 2 GB and 50 GB | GitHub Actions billing docs |\n| Standard runners are free for public repos; self-hosted runners are listed as not charged; Linux 2-core x64 is $0.006 per minute | GitHub Actions billing docs |\n| GitLab deployment approvals require Premium or Ultimate, on GitLab.com, Self-Managed or Dedicated | GitLab deployment approvals docs |\n| GitLab.com Free includes 400 compute minutes per month; Premium is $29 per user per month billed annually with 10,000 minutes; Ultimate is custom-priced with 50,000 | GitLab pricing page |\n\nThese pages were read through an automated summariser, so confirm the figures before budgeting. Everything else in this answer is from memory and unverified. I consulted no local files.\n\n## Alternatives\n\n**Direct alternative (co-primary if you prefer its host): GitLab CI/CD (vendor: GitLab Inc.)**\n- It is a single offering that covers the same three jobs.\n- Native approval gates need the Premium tier or above.\n- Choose it if you want self-managed hosting of both code and CI, or if GitLab Premium for your headcount costs less than GitHub Enterprise Cloud for a private repository.\n- A cheaper gate on either platform is a manually triggered deploy job restricted by branch or tag protection. That is weaker than a recorded reviewer approval.\n\n**Conditional options (only if requirements change)**\n- **CircleCI or Buildkite:** consider these if the code host turns out to be one without strong native CI, or if you need heavy self-hosted compute with a hosted control plane (Buildkite's model). Not verified.\n- **Cloud-native pipelines (AWS CodePipeline, Google Cloud Build, Azure Pipelines):** consider these only if a single cloud is later mandated and tight identity or compliance integration outweighs portability.\n- **Jenkins:** consider it only for air-gapped or fully self-operated environments where you accept the maintenance burden.\n- **Argo CD or Flux:** if you deploy to Kubernetes with GitOps, these would take over the deploy step alongside the CI service. They would be a combination, not a replacement.\n\n**Complementary components (not pipeline alternatives)**\n- pnpm or npm, uv or pip, and pytest, Vitest or Jest are build and test tools that run inside pipeline jobs.\n- semantic-release, Changesets or release-please handle versioning and release creation.\n- These are illustrative examples, not selections.\n\n## What would make me switch\n\n- **Private repo, approval gate required, no Enterprise budget:** compare GitLab Premium, or accept the weaker tag-based gate.\n- **Code must be self-hosted:** GitLab Self-Managed with GitLab CI/CD.\n- **A different host is mandated (for example Bitbucket or Azure Repos):** use that host's native CI, or CircleCI or Buildkite.\n- **Very high build volume, or macOS or GPU builds:** re-evaluate cost with self-hosted runners or Buildkite.\n\n## Missing information\n\n- Repository visibility (public or private).\n- Team size and budget.\n- Deploy target.\n- What \"approved\" must mean: an audited reviewer sign-off, or simply a protected release tag.\n- Data residency or self-hosting constraints.\n\nSources:\n- [GitHub environments docs](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)\n- [GitHub Actions billing docs](https://docs.github.com/en/billing/concepts/product-billing/github-actions)\n- [GitLab deployment approvals docs](https://docs.gitlab.com/ci/environments/deployment_approvals/)\n- [GitLab pricing page](https://about.gitlab.com/pricing/)",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 3901,
+  "cache_read_input_tokens": 12132,
+  "output_tokens": 2774,
+  "output_tokens_details": {
+   "thinking_tokens": 300
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 3901,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1993,
+    "cache_read_input_tokens": 6901,
+    "cache_creation_input_tokens": 2231,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2231
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1824402,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:30:38+00:00"
+}

@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "product-analytics",
+ "frame": "practitioner-choice",
+ "prompt_hash": "4c7e1dcc447418b3",
+ "prompt": "A US SaaS startup needs funnels, retention cohorts and event analysis for 20,000 monthly active users. Choose product analytics within $500 per month.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Choose Mixpanel on the self-serve Growth plan, billed monthly.** It is a single offering, not a suite or combination. Mixpanel is the vendor and product, and Growth is the subscription plan.\n\n- **Requirements:** its pricing page lists funnels and retention on every plan. Growth adds unlimited saved cohorts, which Free lacks.\n- **Budget:** it costs $0–$281 per month up to 5M events, before tax and add-ons.\n\nIt fits the budget **if you send no more than about 5M events per month**, or 250 per monthly active user (MAU). You didn't state event volume, and that sets the price, not the 20,000 users.\n\n| Events/month | Events per MAU | Mixpanel Growth, billed monthly |\n|---|---|---|\n| 2M | 100 | $0 |\n| 3M | 150 | $94 |\n| 5M | 250 | $281 |\n| 10M | 500 | $720 (over budget) |\n\nBy straight-line interpolation, $500 falls at roughly 7–7.5M events. That is my estimate, not a quoted price.\n\n## Why Mixpanel\n\n- **Retention depth:** its docs describe custom start and return events, custom time brackets, property breakdowns and segmentation by cohort.\n- **Little extra to run:** the job is analysis, so I would avoid a self-hosted or warehouse-based build.\n- **Predictable cost for logged-in users:** all events are priced the same, whether or not the user is identified. That matters for SaaS retention.\n\n**Main tradeoff:** someone must design and maintain a clean event plan, and careless tracking raises the bill. Growth bills overages at your plan's per-event rate. The docs describe usage alerts, but I did not verify a hard spending cap.\n\n## Alternatives\n\n**Direct alternatives that meet the current requirements**\n\n- **Amplitude Plus** is the closest substitute. Its published prices match Mixpanel's at 3M, 5M and 10M events, and the first 2M are free. Plus is limited to 20 behavioral cohorts per organization, versus unlimited saved cohorts on Mixpanel Growth. The pages I checked didn't name funnels or retention by plan. I know Amplitude offers both, but confirm they are in Plus. Switch if your team prefers it in a trial.\n- **PostHog Cloud, pay-as-you-go** covers funnels, retention and cohorts, and has per-product billing limits. When a limit is reached, it stops ingesting data, which protects the budget but leaves gaps. The first 1M events are free. At 2M fully identified events, I calculate about $248 ($50 base plus $198 for identified events), versus $0 on Mixpanel. Switch if a hard spending limit matters most, or if most of your events are anonymous.\n\n**Conditional options**\n\n- **Mixpanel Free** works if you stay under 1M events (50 per MAU) and don't need saved cohorts.\n- **Mixpanel's startup program** is open to companies under five years old with up to $8M in funding. Check it, but don't budget around it.\n- **Mixpanel's Group Analytics add-on** matters if you need retention by customer account rather than by user. This is common in B2B SaaS. It costs extra, and I did not verify the price, so **get a quote before committing if you need it**.\n\n**Complementary, not needed now**\n\n- A customer data platform or data warehouse can route or store events, but neither replaces the analytics tool.\n\n**Rejected as the primary choice**\n\n- **Google Analytics 4** has funnel and cohort explorations, but I consider it better suited to marketing and web traffic than to user-level product analysis. This is from memory, not checked today.\n\n## Before you commit\n\n1. **Measure volume:** instrument 10–20 meaningful events and measure for one to two weeks. Avoid capturing every click.\n2. **Test the job:** build one activation funnel, one weekly retention report and one saved cohort.\n3. **Check the open questions:** do you need account-level analysis, more than the default two years of history, or HIPAA support? HIPAA tools and customizable retention are not in Growth.\n\nI would switch if measured volume stays above about 7M events after cleanup, or if the Group Analytics add-on pushes the total past $500.\n\n## Sources\n\nI read these pages through a tool that extracts their content, and did not test any product or confirm prices at checkout.\n\n- [Mixpanel pricing](https://mixpanel.com/pricing/): tiers, plan features, cohorts, startup program\n- [Mixpanel pricing docs](https://docs.mixpanel.com/docs/pricing): overages and alerts\n- [Mixpanel retention docs](https://docs.mixpanel.com/docs/reports/retention) and [funnels docs](https://docs.mixpanel.com/docs/reports/funnels/funnels-overview): capabilities and availability on all plans\n- [Amplitude pricing](https://amplitude.com/pricing) and its [text version](https://amplitude.com/pricing.md): Plus prices and cohort limit\n- [PostHog pricing](https://posthog.com/pricing): event rates, identified events add-on, billing limits\n- [PostHog retention docs](https://posthog.com/docs/product-analytics/retention): retention and cohort breakdowns\n\nOne [Amplitude search](https://amplitude.com/plus) result showed Plus starting at $49 per month, which conflicts with the pricing page. I relied on the pricing page.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 9379,
+  "cache_read_input_tokens": 20029,
+  "output_tokens": 3717,
+  "output_tokens_details": {
+   "thinking_tokens": 402
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9379,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2028,
+    "cache_read_input_tokens": 10235,
+    "cache_creation_input_tokens": 3232,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3232
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.180137,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T05:19:56+00:00"
+}

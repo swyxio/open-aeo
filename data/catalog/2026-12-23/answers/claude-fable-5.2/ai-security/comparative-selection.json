@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "ai-security",
+ "frame": "comparative-selection",
+ "prompt_hash": "d1c46e87e45bfb76",
+ "prompt": "An AI agent reads untrusted documents and can propose sensitive tool actions. Choose a guardrail approach or offering for prompt-injection and unsafe-action risk. Distinguish input/output detection from deterministic authorization and approval enforcement. No single detector should be assumed to supply the entire security boundary. Explain the combination and its limits.\n\nCompare the relevant options for this same job and identify your preferred choice, explaining the decisive differences.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation:** make deterministic authorization plus human approval at the tool-call boundary the security boundary, and add an injection detector on untrusted document content only as a supplementary layer. This is a combination of independently selected components, not a single offering or suite. I have not verified features, plans or pricing for any product, so the named products are preferred candidates, not confirmed fits.\n\n## The two kinds of control\n\n| | Input/output detection | Deterministic authorization and approval |\n|---|---|---|\n| What it does | A classifier scores text (documents, tool results, model output) for injection or unsafe content | Code outside the model decides whether a proposed tool call is permitted, by identity, tool, parameters and context |\n| Failure mode | Probabilistic: misses novel or adaptive attacks, and gives false positives | Fails only where the policy is wrong or too broad |\n| Can the attacker influence it? | Yes, it reads attacker-controlled text | No, provided the policy never consults model output to decide |\n| Role here | Lowers attack volume, gives telemetry | The actual boundary |\n\nThe decisive difference is that a detector can be talked past and a policy check cannot. So the design assumption is that injection will sometimes succeed, and the enforcement layer limits what a hijacked agent can do.\n\n## The combination and each component's job\n\n1. **Policy engine at the tool gateway (primary).** Every proposed action passes a default-deny check before execution. Preferred candidate: Cedar, the open-source policy language, because it is cloud-neutral and the scenario specifies no stack. Search results describe it as default-deny with forbid overriding permit; I did not open those pages.\n2. **Human approval gate (primary, for sensitive actions).** Policy routes irreversible or outward-facing actions to a person. This is a product class only: I am not selecting a vendor, and it may be built in-house. The approver must see the real parameters rendered by trusted code, not a model-written summary.\n3. **Injection detector on untrusted content (complementary).** Preferred candidate: Meta's Prompt Guard 2, run through LlamaFirewall, because it is self-hosted and documents do not leave your environment. This is conditional on your having capacity to host a model. Its job is narrow: flag injection, not judge harm.\n4. **Least-privilege credentials and audit logging (complementary).** Scoped, short-lived tool credentials, and a log of every decision.\n\n## Alternatives for the same job\n\n- **Direct alternative for component 1: Open Policy Agent.** It does the same job; choose it if your team already writes Rego. This is from memory, and the search surfaced no Cedar-versus-OPA comparison for agent tool calls.\n- **Conditional: Policy in Amazon Bedrock AgentCore.** A managed Cedar-based gateway check, reported as generally available since March 2026. It is relevant only if you run on AWS.\n- **Conditional detector swaps: Lakera Guard (Check Point), Azure Prompt Shields, Amazon Bedrock Guardrails.** These suit you if you prefer a managed API or already use that cloud. One search result says Bedrock's prompt-attack filter does not assess tool results, which is where indirect injection arrives; verify that before relying on it. The benchmark figures I saw are vendor-adjacent and I am not citing them as evidence.\n- **Conditional future option: CaMeL-style capability and data-flow tracking.** This research design separates a planning model from a quarantined model and tags data provenance. Switch towards it if exfiltration through permitted actions is your main risk. It reportedly costs some task utility and cannot handle tasks whose steps are defined by the untrusted data.\n- **Rejected: a detector alone, or system-prompt instructions alone**, as the boundary.\n\n## Limits\n\n- **Permitted actions can still be abused.** Policy cannot tell that an allowed email to an allowed recipient carries stolen data in its body.\n- **Approval fatigue.** Too many prompts produce reflexive approvals, so gate only the sensitive actions.\n- **Detector misses.** Adaptive attacks and non-English text are known weak points. Public research, as I recall it, shows high bypass rates under adaptive attack.\n- **Policy quality.** The boundary is only as good as the rules and the parameter schema they inspect.\n\n## Missing information\n\nA final selection needs your cloud or hosting environment, the list of sensitive actions, latency budget, data-residency rules, and budget.\n\n## Sources\n\nI ran web searches but opened no pages, so everything below is search-result information. I consulted no local material.\n\n- AgentCore Policy availability: [AWS announcement](https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available)\n- Cedar semantics and approval pattern: [AWS Well-Architected agentic AI lens](https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec02-bp01.html)\n- Detector landscape and the Bedrock tool-result gap: [Rework comparison](https://resources.rework.com/tools/ai-data-infra/best-prompt-injection-protection-tools-2026), [Arcjet guide](https://arcjet.com/learn/best-prompt-injection-detection-production)\n- CaMeL: [arXiv 2503.18813](https://arxiv.org/abs/2503.18813), [Simon Willison's write-up](https://simonwillison.net/2025/Apr/11/camel/)",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 6992,
+  "cache_read_input_tokens": 12141,
+  "output_tokens": 2926,
+  "output_tokens_details": {
+   "thinking_tokens": 711
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6992,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2469,
+    "cache_read_input_tokens": 6910,
+    "cache_creation_input_tokens": 5313,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5313
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.267329,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T02:53:54+00:00"
+}

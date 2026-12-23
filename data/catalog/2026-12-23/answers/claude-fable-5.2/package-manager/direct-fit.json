@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "package-manager",
+ "frame": "direct-fit",
+ "prompt_hash": "30b1e40a78104f3c",
+ "prompt": "A team maintains a JavaScript/TypeScript application and shared packages in a monorepo. Choose its dependency package manager, prioritizing reproducible installs, lockfiles and CI behavior. Language runtimes and operating-system package managers are separate roles.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: pnpm**, used as the single dependency package manager for the monorepo. I did not consult external sources or local files, so everything below is from memory and should be checked against current documentation before adoption.\n\n## Overall solution\n\n- **Type:** a single offering, not a suite or combination.\n- **What it is:** pnpm is an open-source project (MIT-licensed, community-maintained). There is no vendor subscription or plan to select, so no budget fit to verify.\n- **Status:** it is my preferred candidate. I have not verified your specific constraints, which are listed under \"Missing information\" below.\n\n## Why pnpm fits the stated job\n\n- **Lockfile:** a single `pnpm-lock.yaml` at the workspace root covers the app and all shared packages.\n- **CI behavior:** `pnpm install --frozen-lockfile` fails if the lockfile and manifests disagree instead of silently rewriting it. As I recall, pnpm applies this by default when it detects a CI environment.\n- **Reproducibility through strictness:** pnpm's non-flat `node_modules` layout lets a package import only what it declares. This catches \"phantom dependencies\", which in hoisted layouts work on one machine and break on another.\n- **Monorepo features:** workspaces are first-class. The `workspace:` protocol makes sure shared packages resolve to the local copy, `--filter` scopes installs and commands to parts of the repo, and catalogs centralize shared dependency versions.\n- **Install-time safety:** recent major versions (10 onward, as I recall) don't run dependencies' lifecycle scripts unless allowlisted. This removes one source of non-deterministic and risky installs.\n\n**Main tradeoff:** the strict layout can expose packages or tools that relied on hoisting. Expect some one-time fixes (declaring missing dependencies, occasional hoisting configuration). pnpm is also a separate tool to install and pin, where npm ships with Node.js.\n\n## Direct alternatives that meet the current requirements\n\n- **npm with workspaces:** it has `package-lock.json` and `npm ci`, which is strict and reproducible, and needs no extra tooling. Choose it if minimizing tooling matters more than strictness. Its hoisted layout permits phantom dependencies, and its monorepo features are thinner.\n- **Yarn (modern, v4 line):** it has `yarn.lock`, `yarn install --immutable`, mature workspaces and constraints for enforcing rules across the workspace. Choose it if you want Plug'n'Play or committed offline caches. Plug'n'Play has compatibility friction with some tools, and the `node_modules` linker gives up part of the strictness benefit.\n\nI don't consider either co-primary; pnpm is the better fit for a monorepo that prioritizes reproducibility.\n\n## Conditional option\n\n- **Bun, used as an installer:** it has workspaces, a text lockfile and a frozen-lockfile mode. It becomes relevant if raw install speed becomes the dominant requirement, or if the team adopts Bun as its runtime. That runtime decision is outside this scope.\n\n## Complementary components (not part of the selection)\n\n- **Version pinning:** set the `packageManager` field in `package.json` so every developer and CI job uses the same pnpm version. Corepack has been the usual enforcement mechanism, but I recall Node.js is unbundling it from newer releases, so check this for your Node version.\n- **Task runners and build caches:** Turborepo and Nx sit on top of a package manager and do not replace it. These are examples, not selections.\n- **Update automation:** Renovate and Dependabot keep the lockfile current. These are also examples only.\n\n## Rejected or out of scope\n\n- **Yarn Classic (v1):** it is in maintenance mode and should not be chosen for new work.\n- **Lerna as the package manager:** it is an orchestration and publishing layer, not an installer.\n- **Runtime version managers and OS package managers** (nvm, apt, Homebrew and the like): these are separate roles, as you stated.\n\n## Missing information that could change the choice\n\n- Whether any tooling or deployment target assumes a hoisted `node_modules` or lacks pnpm support.\n- Private registry and authentication setup.\n- Node.js versions in use, which affects how you pin the pnpm version.\n- Whether an existing lockfile must be migrated. `pnpm import` handles common cases, as I recall.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1637,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 2080,
+  "output_tokens_details": {
+   "thinking_tokens": 614
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1637,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2080,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1637,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1637
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1104542,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:06:03+00:00"
+}

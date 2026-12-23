@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "state-management",
+ "frame": "tradeoff-led",
+ "prompt_hash": "c818564f27b24bea",
+ "prompt": "A React and TypeScript application needs client-side UI state shared across screens, such as selected filters and an unsaved multi-step form. Choose a client-state approach or library. Server data fetching/cache management, databases and distributed backend coordination are separate decisions. No extra library is a valid choice.\n\nWhich offering or approach would you choose for this job, and which tradeoffs drive that choice?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Zustand, a single open-source library, as the client-state store.** I did not consult external sources or any local files, so everything below is from memory and should be checked against current docs before you commit.\n\n## Overall solution\n\n- **What it is:** a single offering, not a suite or combination. Zustand is an MIT-licensed library maintained by the pmndrs open-source collective, with no vendor plan or subscription.\n- **Its job:** hold the cross-screen UI state in one or two small stores, for example a `filters` store and a `formDraft` store, read through selector hooks.\n- **What stays in plain React:** state used by one screen only stays in `useState`/`useReducer`.\n- **Status:** this is a preferred candidate, not a verified fit. I have not checked the current version, its React version requirement or its bundle size against your project.\n\n## Why Zustand fits this job\n\n- **State outlives screens:** the store lives outside the component tree, so an unsaved multi-step draft survives route changes and unmounts without lifting state into a root provider.\n- **Targeted re-renders:** components subscribe to slices through selectors, so a filter change does not re-render every consumer. A single Context value would, unless you split it by hand.\n- **Low ceremony:** there is no provider, and no reducer or action boilerplate, and it types cleanly with the `create<State>()(...)` pattern.\n- **Draft persistence is one step away:** if the draft should survive a refresh, the bundled `persist` middleware writes it to `localStorage` or `sessionStorage`. This is an optional feature of the same library, not a separate product.\n\n**Main tradeoff:** it is an extra dependency with very little enforced structure. Nothing stops a team from growing one sprawling store or putting server data in it, so the conventions are yours to set. Its devtools and tracing are weaker than Redux's.\n\n## Direct alternatives that meet the current requirements\n\n- **No extra library (React Context + `useReducer`):** this is a real choice, not a fallback. I would pick it if the shared state is truly just these two things, there are few consumers, and updates are infrequent. It costs re-renders across all context consumers and more hand-written provider and reducer code.\n- **Redux Toolkit (with React-Redux):** this meets the requirements with more structure and the best devtools. I would switch to it for a large team that wants enforced conventions and action-level debugging. It is more ceremony than this job needs.\n- **Jotai:** an atom-based library from the same collective. I would prefer it if the state is many small, independent, derived pieces rather than a few cohesive objects.\n\n## Complementary components\n\nThese do not replace the store, and I am not selecting them as part of the recommendation.\n\n- **URL search params via your router:** often the better home for selected filters, since it gives shareable links and working back/refresh. If you do this, the store holds mainly the form draft.\n- **A form library such as React Hook Form:** handles field registration and validation within each step. The cross-step draft still lives in the store or in the form library's own context. It is named as an example only.\n\n## Conditional options, only if requirements change\n\n- **XState:** relevant if the multi-step form gains branching, guarded transitions or flows that can be resumed, where an explicit state machine pays off.\n- **A server-state library such as TanStack Query:** out of scope here by your own framing. I mention it only because server data should not go into the Zustand store.\n\n## Missing information that could change the choice\n\n- Should filters be shareable or bookmarkable? If so, the URL takes that half of the job.\n- Must the draft survive a refresh or a closed tab, and does it contain sensitive data? That decides whether to use `persist` and which storage.\n- Team size and appetite for convention would decide between Zustand and Redux Toolkit.\n- Is it a client-only SPA or server-rendered (for example Next.js)? Server rendering means creating stores per request rather than as module globals.\n- How strict is the dependency policy? A strict one favours the no-library option.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1656,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 1792,
+  "output_tokens_details": {
+   "thinking_tokens": 492
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1656,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1792,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1656,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1656
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.0992382,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T02:47:23+00:00"
+}

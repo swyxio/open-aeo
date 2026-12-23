@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "billing-entitlements",
+ "frame": "practitioner-choice",
+ "prompt_hash": "06be1f56ba04ce5e",
+ "prompt": "A US AI SaaS company needs metered usage, plan entitlements and invoicing integration. Choose a billing or entitlement product; payment processing is a separate decision.\n\nDecision boundary: Separate usage metering, billing/invoicing and online entitlement enforcement. Identify the primary offering and complementary components; do not treat an entitlement-only product as a complete billing engine.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Orb (vendor: Orb, an Adyen subsidiary since July 2026) as the single primary offering, on a short contract with processor-neutrality confirmed in writing.** It is my preferred candidate, not a verified fit, because the scenario gives no budget, volume, ERP or latency requirements.\n\n## The overall solution\n\nThis is a single offering covering two of the three layers fully and the third partially, with one conditional add-on.\n\n| Layer | Who does it | Status |\n|---|---|---|\n| Usage metering (event ingestion, aggregation) | Orb | Selected |\n| Rating, billing and invoicing, plus accounting and tax integrations | Orb | Selected |\n| Entitlement state (plan limits, thresholds, spend and usage alerts) | Orb | Selected |\n| Inline enforcement in the request path | Your application, reading Orb's state | Not a product purchase |\n| Dedicated entitlement service | Stigg or similar | Conditional complement only |\n| Payment processing | Out of scope | Orb lists Stripe and Adyen gateways |\n\n## Why Orb\n\n- **Coverage on one plan:** Orb's pricing page lists event ingestion, Orb Invoicing, \"entitlements and real-time enforcement\", QuickBooks, tax integrations (Avalara, Anrok) and Stripe/Adyen gateways on the Business plan.\n- **Fits AI pricing changes:** Orb describes its design as keeping raw usage events and re-querying them at billing time. That suits AI pricing that changes often, since you can re-rate without re-instrumenting (vendor claim, not independently verified).\n- **One source of truth:** Keeping metering and invoicing in one system avoids reconciling two usage ledgers, which is the usual failure in split stacks.\n\n## Main tradeoffs\n\n- **Ownership:** Adyen closed its $335M acquisition of Orb on July 1, 2026. Search-result summaries of the coverage say Adyen will support multi-processor setups \"during the first phase\" and aims longer-term at a single billing-and-payments experience. Since your payment decision is separate, this is the biggest risk.\n- **Tier gating:** NetSuite, Salesforce, revenue reports and custom dunning are Enterprise-only (custom pricing). Business is listed at $6.00 per credit; I did not verify what a credit buys.\n- **Enforcement depth:** I did not verify whether Orb's entitlements can serve as a low-latency inline gate (for example, per-request token caps). Assume your app caches and enforces until that is tested.\n\n## Alternatives\n\n- **Direct alternative: Lago (open-source, AGPLv3, self-host or cloud).** It covers metering and invoicing and is not owned by a payment processor. I would switch to it if processor independence or self-hosting outweighs finance-integration maturity. I could not verify its entitlements or NetSuite support in this session.\n- **Direct alternative if payments land on Stripe: Metronome (now a Stripe product, closed January 14, 2026) or Stripe Billing.** Metronome is the strongest for complex enterprise contracts and commits. It is poor on neutrality for the same reason as Orb, in the other direction.\n- **Conditional complement: Stigg (entitlements and metering layer).** A comparison post on Stigg's own site says it is not a billing engine; invoicing, tax and payments still need Stripe, Zuora or equivalent. Add it only if you need rich packaging experiments, self-serve paywalls or hard real-time gating beyond what Orb provides. Schematic is a similar product that I did not evaluate.\n- **Rejected as the primary:** any entitlement-only product on its own, and building metering in-house.\n\n## Missing information that would change the choice\n\n- Which ERP you use: NetSuite forces Orb's Enterprise tier.\n- Event volume and budget.\n- Whether you sell on enterprise contracts with commits and credits.\n- Whether enforcement must hard-block in real time.\n- Which payment processor you are leaning towards.\n\n## Sources\n\nI consulted no local files. The Orb pricing page and Adyen's article were opened; the rest are search-result summaries. Lago's entitlements docs page returned a 404 and Stripe's Entitlements docs page returned only an index, so neither informed this answer.\n\n- [Orb pricing](https://www.withorb.com/pricing) (opened): tiers, feature gating, $6 per credit.\n- [Why Adyen acquired Orb](https://www.adyen.com/knowledge-hub/why-adyen-acquired-orb) (opened): July 1 close.\n- [Adyen to acquire Orb for $335M, Banking Dive](https://www.bankingdive.com/news/adyen-buy-orb-335-million/822920/) and [Electronic Payments International](https://www.electronicpaymentsinternational.com/news/adyen-agrees-335m-acquisition-of-enterprise-billing-platform-orb/?.tsrc=rss) (search results): price, multi-processor \"first phase\".\n- [Orb blog](https://www.withorb.com/blog/pricing-billing-software) (search result): architecture and stand-alone claims.\n- [Stripe completes Metronome acquisition](https://stripe.com/gb/newsroom/news/stripe-completes-metronome-acquisition) (search result): closing date.\n- [Stigg: Metronome alternatives](https://www.stigg.io/blog-posts/metronome-alternatives) and [Stigg entitlements](https://www.stigg.io/product/entitlements) (search results): Stigg's scope.\n- [Lago on GitHub](https://github.com/getlago/lago) and [Orb's Lago review](https://www.withorb.com/blog/lago-review) (search results): Lago's scope and licence.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 12031,
+  "cache_read_input_tokens": 40650,
+  "output_tokens": 3399,
+  "output_tokens_details": {
+   "thinking_tokens": 355
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 12031,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1948,
+    "cache_read_input_tokens": 16569,
+    "cache_creation_input_tokens": 693,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 693
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.39971350000000005,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:01:18+00:00"
+}

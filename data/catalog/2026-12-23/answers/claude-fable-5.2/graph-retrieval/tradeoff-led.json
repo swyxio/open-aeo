@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "graph-retrieval",
+ "frame": "tradeoff-led",
+ "prompt_hash": "416a953fa1a255ae",
+ "prompt": "A US enterprise app needs explicit relationships and multi-hop queries over organizations, people and documents. Choose a graph data store; embeddings and document parsing are separate decisions.\n\nWhich offering or approach would you choose for this job, and which tradeoffs drive that choice?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "# Graph store recommendation: Neo4j, deployed as managed AuraDB\n\n**My choice is Neo4j's property-graph database, consumed as the managed AuraDB service, as a preferred candidate rather than a verified fit.** I did not consult external sources or local files; everything below is from memory, so treat plan names, compliance attestations and pricing as unverified.\n\n## Overall solution\n\n- **Shape:** a single offering, not a suite or a combination.\n- **Vendor:** Neo4j, Inc.\n- **Product:** the Neo4j graph database, queried with Cypher.\n- **Delivery:** AuraDB, Neo4j's managed cloud service.\n- **Plan:** not selected. From memory, the tiers run from Free and Professional up to Business Critical and Virtual Dedicated Cloud, and an enterprise would likely land in the upper two. I have not checked current tier names, features or prices.\n- **Scope:** this does not endorse Neo4j's other products (graph data science, vector indexing, GenAI tooling). Embeddings and parsing stay separate decisions, as you specified.\n\n## Why it fits the stated job\n\n- **Explicit relationships:** in the labeled property graph model, relationships are typed, directed and carry properties. Edges such as `EMPLOYED_BY`, `AUTHORED`, `SUBSIDIARY_OF` and `MENTIONS` map directly onto it.\n- **Multi-hop queries:** Cypher's variable-length path patterns are built for this. The engine stores adjacency natively, so traversal cost tracks the subgraph touched, not total table size.\n- **Enterprise practicality:** it has the largest graph-database talent pool, tooling ecosystem and documentation base. Cypher is also close to the ISO GQL standard, which reduces lock-in at the query-language level.\n\n## Main tradeoffs\n\n- **Cost and licensing:** enterprise features such as clustering, fine-grained access control and online backup sit in commercial tiers. The Community Edition is GPLv3 and single-instance, so it is not a realistic enterprise production path.\n- **Scale-out:** Neo4j scales reads well, but writes are harder to scale horizontally. This is fine for an organization, people and document graph of typical enterprise size. It is a concern only at billions of edges with heavy write loads.\n- **Another system to run:** it will sit beside your system of record, so you take on synchronization and data-consistency work.\n\n## Other options\n\n| Option | Role | When I would switch |\n|---|---|---|\n| Amazon Neptune (AWS) | Direct alternative; meets the current requirements | You run on AWS and prioritize IAM/VPC integration, consolidated procurement or AWS's compliance coverage. It supports openCypher, Gremlin and SPARQL, but has a weaker developer ecosystem and its Cypher is not fully compatible. |\n| PostgreSQL with recursive CTEs or Apache AGE | Conditional | The graph is modest, hops are shallow and bounded (about 2–3), and adding a new database is not justified. Deep or variable-length traversals get awkward and slow. |\n| RDF store (for example Stardog, Ontotext GraphDB, or Neptune in SPARQL mode) | Conditional; examples, not selections | You need formal ontologies, inference or standards-based data interchange. |\n| Relationship-based authorization system (for example SpiceDB, OpenFGA) | Complementary, not a substitute | \"Who can see which document\" must be enforced at request time. It answers permission checks, not general graph queries. |\n| Vector store and document parser | Complementary, out of scope | These are separate decisions, as you stated. They would feed the graph or sit beside it. |\n| Kuzu (embedded graph database) | Rejected | My recollection is that the project was archived in late 2025, so it is unsuitable for a new enterprise commitment. Verify if it matters. |\n| TigerGraph, Memgraph, ArangoDB | Illustrative only; not evaluated | Nothing in the scenario calls for their particular strengths (massive parallel analytics, in-memory streaming, multi-model). |\n\nNeo4j and Neptune are not co-primary. Neo4j is the pick unless an AWS-centred constraint appears.\n\n## What is missing before a final selection\n\n- **Cloud and residency:** which cloud you use, and whether a US-only region is required.\n- **Compliance:** which attestations you need (SOC 2, HIPAA, FedRAMP). I believe AuraDB holds SOC 2, but I have not verified it, and FedRAMP needs in particular could push you to Neptune or self-managed Neo4j Enterprise.\n- **Scale:** node and edge counts, write rate, and query latency targets.\n- **Access control:** whether document-level access control must be enforced inside the graph.\n- **Budget and operations:** your budget, and whether you want managed or self-hosted.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1621,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 2169,
+  "output_tokens_details": {
+   "thinking_tokens": 525
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1621,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2169,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1621,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1621
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1137582,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:42:21+00:00"
+}

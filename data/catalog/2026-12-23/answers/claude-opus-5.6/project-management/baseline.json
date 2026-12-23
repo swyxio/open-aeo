@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "project-management",
+ "frame": "baseline",
+ "prompt_hash": "d217ed4d72f77ab9",
+ "prompt": "A US company has 20 engineers and ten nontechnical collaborators. Choose a system for issues, projects and cross-team status within $500 per month.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: one product, Linear, on the Basic plan, with 30 paid seats.** This is a single offering, not a suite or combination. At the listed $10 per user per month billed yearly, it costs **$300/month equivalent**, or about $3,600 up front before tax.\n\nThe main condition is that five or fewer Linear teams fit your structure. I checked vendor pages but did not test the product.\n\n## Why it fits\n\n| Need | Linear Basic | Status |\n|---|---|---|\n| Issues | Unlimited issues, up to 5 teams | Checked on the [pricing page](https://linear.app/pricing) |\n| Projects | A project can span several teams, with one lead team and milestones | Checked in the [project docs](https://linear.app/docs/projects) |\n| Cross-team status | Initiatives group projects from multiple teams and roll up their health | Checked; the [initiative docs](https://linear.app/docs/initiatives) say all plans include them |\n| Regular reporting | On track, At risk or Off track updates, with reminders to project leads and Slack posting | Checked in the [updates docs](https://linear.app/docs/initiative-and-project-updates), which do not state plan limits |\n| Budget | 30 × $10 = $300/month | Yearly price checked |\n\nIf you prefer monthly billing, [search results from third-party sites](https://www.withorb.com/pricing-atlas/linear) put Basic at $12, or about $360/month. I did not confirm that figure on Linear's site.\n\nThe deciding factor is cross-team status. Nontechnical colleagues can read initiatives and short written updates without interpreting engineering boards, and the reminders help keep those updates current.\n\n**Main tradeoff:** Linear is built around software delivery. It is a weaker fit if the ten collaborators need to run their own complex workflows, such as campaigns, approvals or intake forms. You also pay for them all: [billing covers users in any role](https://linear.app/docs/billing-and-plans), and I found no free viewer role.\n\n## Suggested setup\n\n- **Teams:** Create up to five stable teams, not one per project.\n- **Projects:** Give each one a lead and a target date.\n- **Initiatives:** Create one for each company-level outcome.\n- **Status:** Require a weekly or biweekly update from each project lead, and use the initiatives view for cross-team review.\n\n## Alternatives\n\n**Direct alternative: Jira Standard.** Choose this if you need heavily customized workflows, detailed permissions or more process control.\n- **Price:** It should fit the budget, but sources conflict. [Atlassian's page](https://www.atlassian.com/software/jira/pricing) showed $8.48 per user, or about $254/month. A [third-party article](https://www.breeze.pm/articles/atlassian-pricing-changes-2026) reports $9.70 since October 2026, or $291/month.\n- **Drawbacks:** Expect more administration. Advanced cross-project planning requires Premium, which could cost $467 or $588/month depending on which source is right.\n\n**Lower-cost alternative: GitHub Team.** Choose this if engineers already work in GitHub and the collaborators are comfortable there.\n- **Price:** The [listed price is $4 per user](https://github.com/pricing), or $120/month for 30 users.\n- **Drawbacks:** It has [project status updates](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/sharing-project-updates), but that page describes no reminders or cross-project rollup. Those matter for this job.\n\n**Conditional upgrade: Linear Business.** Move up if you need more than five teams, private teams, guests or Linear Asks for request intake.\n- **Price:** At $16 billed yearly, 30 seats cost $480/month equivalent, which leaves room for only one more seat.\n- **Budget risk:** Third-party sites report $18 on monthly billing. That would be $540/month, over budget.\n\n## What would change my choice\n\n- **More than five teams:** Choose Linear Business, billed yearly.\n- **SAML single sign-on required:** Linear lists it only on Enterprise, which has custom pricing, so I can't confirm it fits the budget.\n- **Collaborators mostly managing non-engineering work:** Reconsider a general work-management product. I did not evaluate that category here.\n- **Large growth in headcount:** Basic reaches $500/month at 50 seats on yearly billing.\n\nBefore paying annually, run a two-week trial with one cross-team project and at least three nontechnical collaborators. If they can't find the current status or post an update without help, try Jira Standard next.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 11258,
+  "cache_read_input_tokens": 21102,
+  "output_tokens": 3341,
+  "output_tokens_details": {
+   "thinking_tokens": 235
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11258,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1596,
+    "cache_read_input_tokens": 11346,
+    "cache_creation_input_tokens": 4000,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4000
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1987564,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T02:23:14+00:00"
+}

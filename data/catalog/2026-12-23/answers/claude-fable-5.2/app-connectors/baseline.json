@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "app-connectors",
+ "frame": "baseline",
+ "prompt_hash": "76906508dfd1b8b6",
+ "prompt": "A US SaaS startup needs customer-authorized CRM and support-system integrations, with incremental sync and revocation. Choose a connector platform; the connected business apps are separate decisions.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Preferred candidate: Nango (vendor: Nango; plan: Pay-as-you-go to start).** This is a single offering, not a suite or combination. It is a preferred candidate, not a verified fit: I confirmed the sync features and public pricing, but not provider-side revocation or your budget, which the scenario doesn't state.\n\n**Why it fits the stated job**\n\n- **Customer-authorized access:** Nango's pricing page lists managed auth for 1,800+ APIs, billed per stored connection.\n- **Incremental sync:** its docs describe resumable, incremental syncs using checkpoints. Your app reads changed records by cursor and gets a webhook when records change. Deletion detection and polling combined with provider webhooks are listed as documented topics.\n- **CRM and support coverage:** search results (pages not opened) show a Salesforce docs page and a Nango page listing HubSpot, Zendesk and Intercom. I did not verify per-provider sync depth.\n- **Startup-compatible pricing (checked):**\n\n| Plan | Price | Notes |\n|---|---|---|\n| Free | $0 | 10 connections, capped usage |\n| Pay-as-you-go | $50/mo, including $50 credits | $0.29 per connection per month, $0.72 per sync compute hour, $0.50 per GB |\n| Growth add-on | $450/mo | Adds SSO, RBAC, HIPAA |\n| Enterprise | Custom | Self-hosting |\n\nThe page also lists SOC 2 Type II, without saying which plans include it.\n\n**Main tradeoff:** Nango is code-first. You own the sync logic and the data model for each provider, so there is no normalized \"CRM contact\" or \"ticket\" schema across apps. That means more engineering per app in exchange for depth, control and low per-customer cost.\n\n**Revocation is the open item.** A delete-connection API exists (seen in search results; the page I tried to open returned a 404). I could not confirm that deleting also revokes the token at the CRM or support provider, or purges synced records. Ask Nango about both, and about how it surfaces a customer revoking access from the provider side.\n\n## Direct alternative that also meets the requirements\n\n**Merge Unified (vendor: Merge; CRM and Ticketing categories).** This is a unified API with one normalized schema per category.\n\n- **Incremental sync (checked):** its docs describe `modified_after` filtering, \"Linked Account synced\" webhooks, and `/sync-status` polling.\n- **Pricing (checked):**\n\n| Plan | Price | Sync frequency |\n|---|---|---|\n| Launch | 3 production linked accounts free; up to 10 for $650/mo; $65 per extra account | Daily |\n| Professional | Contract | Custom |\n| Enterprise | Contract | Custom |\n\n- **Revocation:** a delete-linked-account endpoint exists (checked), but the page doesn't say whether it revokes credentials or deletes data.\n- **Cost shape:** a customer connecting both a CRM and a support tool would presumably count as two linked accounts. That is my inference, not a checked fact.\n\n**Switch to Merge if** you must support many CRM and support apps quickly, a common-denominator data model is enough, daily sync is acceptable (or you can pay for Professional), and your contract values absorb about $65 per linked account.\n\n**Paragon (vendor: Paragon; Managed Sync component)** is a second direct alternative, less verified. Its pricing page lists a Sync API, normalized schemas and sync frequency down to every minute. Pricing is sales-only, and I did not check revocation. Consider it if you want managed sync and can go through a sales process.\n\n## Conditional options (only if requirements change)\n\n- **Embedded workflow platforms (product class, for example Prismatic or Workato Embedded):** relevant only if customers need to configure their own workflows or mappings. Not checked; named from memory as examples, not selections.\n- **Nango Enterprise self-hosting or Paragon Enterprise self-host:** relevant only if data residency or on-premises deployment becomes a requirement.\n\n## Complementary and rejected\n\n- **Complementary:** your own datastore for synced records and your own tenant offboarding logic. No additional product is recommended; any connector platform still needs you to delete your copy of the data on revocation.\n- **Rejected:** internal ELT tools and consumer automation tools (classes, from memory). They are built for your own company's data or end-user automations, not embedded customer-authorized connections in your product.\n\n## Missing information that would change the choice\n\n- Number of apps per category.\n- Expected number of connected customers and contract value.\n- Required sync freshness.\n- Whether you need read-only or write-back.\n- Compliance needs.\n\n## Sources\n\nNo local material was consulted.\n\nPages opened:\n- [Nango pricing](https://www.nango.dev/pricing): plans, rates, SOC 2, self-hosting.\n- [Nango syncs overview](https://nango.dev/docs/guides/syncs/overview): incremental sync, webhooks, deletion detection.\n- [Merge pricing](https://www.merge.dev/pricing): plans, prices, sync frequency by tier.\n- [Merge syncing data](https://docs.merge.dev/basics/syncing-data/): `modified_after`, webhooks, polling.\n- [Merge delete account](https://docs.merge.dev/crm/delete-account/): the endpoint exists; its effects are not stated.\n- [Paragon pricing](https://www.useparagon.com/pricing): sales-only pricing, Managed Sync, self-host.\n\nSearch results only (not opened):\n- [Nango pilot page](https://nango.dev/pilot/): provider list.\n- [Nango Salesforce docs](https://nango.dev/docs/integrations/all/salesforce): Salesforce integration page.\n- [Nango delete connection reference](https://www.nango.dev/docs/reference/backend/http-api/connections/delete): delete-connection endpoint.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 9457,
+  "cache_read_input_tokens": 35025,
+  "output_tokens": 4477,
+  "output_tokens_details": {
+   "thinking_tokens": 1138
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9457,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2974,
+    "cache_read_input_tokens": 12675,
+    "cache_creation_input_tokens": 2013,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2013
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.36660509999999996,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T02:11:35+00:00"
+}

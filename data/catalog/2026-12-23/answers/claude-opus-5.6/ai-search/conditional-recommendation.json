@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "ai-search",
+ "frame": "conditional-recommendation",
+ "prompt_hash": "1185c69208da4a22",
+ "prompt": "An AI research application needs an API to discover relevant public web pages for a query and return ranked results with source URLs. Choose the web search offering. Crawling a known site, extracting page content and browser automation are separate complementary jobs. A multi-capability offering is eligible for its search capability.\n\nWhich offering or approach would you recommend under the stated conditions, and what changes would make you switch?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Exa's Search API, a single offering, as the preferred candidate.** Call `POST /search` in its default `auto` mode, leave the optional `contents` settings off, and use the returned URLs as your discovery output. You don't need Exa's Agent, Websets, Answer or Contents products for this job.\n\nThis is a preference, not a verified fit. The scenario gives no volume, budget, latency, freshness, language or data-rights requirements. I also couldn't read Exa's terms of service.\n\n## Why Exa\n| Need | What I found |\n|---|---|\n| Open-web discovery from a query | Only `query` is required, so you don't have to supply a known site. |\n| Source URLs | Results include URL and title, plus published date and author fields. |\n| Research controls | It has domain and publication-date filters. |\n| Search separate from extraction | Page contents are optional, so you can use another extractor. |\n| Ranked results | It returns an ordered list, but the reference shows no score field and doesn't explain the ranking. I'm relying on memory that the order reflects relevance, so confirm it. |\n\n([Exa search reference](https://docs.exa.ai/reference/search))\n\n**Benchmark evidence:** Exa is consistently strong, but not a clear winner.\n- **[cloro](https://github.com/cloro-dev/web-search-api-benchmark/blob/main/README.md), one search per question:** Exa scored 95.0% on SimpleQA, 89.1% on FreshQA and 48.9% on the multi-hop FRAMES set. Only cloro beat it on the last two, and cloro runs the benchmark and sells a tested API.\n- **[Openbenchmarks](https://openbenchmarks.com/web-search/best-web-search-api-for-ai-agents), multi-search company discovery:** Parallel basic scored 46.5 F1 and Exa deep 45.4, within overlapping variation. Exa deep is a different, more expensive mode than the one I recommend.\n\nThese tests mostly measure answer accuracy, not whether the URLs suit your researchers.\n\n**Main tradeoff:** cost. `auto` is listed at $7 per 1,000 requests with up to 10 results, and `lite` at $4. Extra results cost more ([Exa pricing](https://exa.ai/pricing)). Exa's pages also conflict on result limits: the reference gives a public maximum of 100, while pricing lists requests above 25 as an Enterprise feature.\n\n## Direct alternatives\n| Offering | Switch if | Watch for |\n|---|---|---|\n| **Perplexity Search API** | Cost or speed matters most. It returns [ranked results without a generated answer](https://docs.perplexity.ai/docs/search/quickstart), at [$5 per 1,000 requests, or $1 for Fast](https://docs.perplexity.ai/docs/getting-started/pricing). | Maximum of 20 results. It trailed Exa on FRAMES (43.7%). |\n| **Parallel Search** | Your agent runs many searches per question. It led cloro's agent track at 70.0%, against Exa's 65.9%. | I didn't check its API documentation or terms. |\n| **Brave Search API** | You need an independently operated index, or conventional search with pagination and custom re-ranking. It costs [$5 per 1,000 requests, with a stated 50 queries per second](https://brave.com/search/api/). | Storing results requires a custom plan. It scored lower on FRAMES (26.3%) and the agent track (47.5%). |\n| **Tavily Search** | You need an explicit [relevance score per result](https://docs.tavily.com/documentation/api-reference/endpoint/search), or want 1,000 free credits a month. | It scored lower than Exa on all of cloro's tests. [Pay-as-you-go is $0.008 per credit](https://docs.tavily.com/documentation/api-credits), and basic search uses one credit. |\n\n## What would change the choice\n- **You must match Google's results:** use a search-results (SERP) API instead. I haven't selected one.\n- **You need exhaustive recall:** combine two search APIs and remove duplicate URLs. That is a custom combination, and probably excessive at the start.\n- **You store or redistribute results:** make written storage rights a pass/fail test for every vendor, including Exa.\n- **You mainly need scholarly papers or a fixed set of sites:** use a scholarly index or a site crawler.\n\nCrawlers, page extractors and browser automation can process the URLs afterward, but they don't replace search.\n\n## Before committing\nRun 50–100 real queries through Exa, Perplexity and Parallel. Judge the relevance of the top 10 URLs, unique useful sources, dead or duplicate links, latency and cost per useful source. **Switch if a competitor matches Exa's relevance at a materially lower cost, or if Exa's terms don't allow your intended use.** Keeping the search call behind a small internal interface makes that easy.\n\n**Sources:** I opened every page linked above through a tool that summarizes page text, and read only part of the long Exa reference. Prices and features are vendor claims as of 23 December 2026. I ran no API tests and used no local material.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 12150,
+  "cache_read_input_tokens": 21559,
+  "output_tokens": 3482,
+  "output_tokens_details": {
+   "thinking_tokens": 276
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 12150,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1913,
+    "cache_read_input_tokens": 11730,
+    "cache_creation_input_tokens": 4508,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4508
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.21110049999999997,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:07:14+00:00"
+}

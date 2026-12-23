@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "model-vision",
+ "frame": "practitioner-choice",
+ "prompt_hash": "fa381271b66aa063",
+ "prompt": "A commercial assistant interprets screenshots, diagrams and ordinary photographs and answers grounded questions. Choose an underlying model that accepts image inputs.\n\nEither proprietary or open-weight models are acceptable. There is no requirement to self-host.\n\nIdentify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Claude Opus 5.6 (API ID `claude-opus-5-6`), a single proprietary model from Anthropic, called through Anthropic's own Claude API.** It meets the one hard requirement, image input, but I have not verified that it is the best model for this job against competitors. I am also a Claude model made by Anthropic, so weigh this pick with that in mind.\n\n## The choice\n\n| Item | Detail |\n|---|---|\n| Model and version | Claude Opus 5.6, `claude-opus-5-6` (Anthropic documents this as a pinned snapshot) |\n| Family and creator | Claude, by Anthropic |\n| Serving endpoint | Anthropic's Claude API, chosen separately from the model |\n| Weights | Not available; proprietary and API-only |\n| License | No model license; use is governed by Anthropic's service terms, which I did not open |\n| Image input | Checked: Anthropic's models page says \"All current models support text and image input, text output\" |\n| Commercial use | Not verified; I expect a paid commercial API to allow it, but confirm against the terms |\n\nAnthropic's models page also lists the same model on Amazon Bedrock (`global.anthropic.claude-opus-5-6`), Google Cloud, Microsoft Foundry and Claude Platform on AWS. I am not selecting any of those; they only matter if you need a particular cloud.\n\n## Why this one\n\n- **Fit to the job:** screenshots, diagrams and photographs with grounded answers need strong image reading plus reasoning. Anthropic's own guidance is to start with Opus 5.6 for most workloads.\n- **Price:** it is listed at $4 per million input tokens and $20 per million output tokens.\n- **Main tradeoff:** it is closed and API-only, so you depend on one vendor's pricing and retirement schedule (listed as not sooner than December 21, 2027).\n- **What I could not verify:** comparative image-understanding quality. The third-party leaderboards in my search results disagreed with each other, and I opened none of them.\n\nBefore committing, run your own evaluation on a sample of your real screenshots, diagrams and photos.\n\n## Alternatives\n\n**Direct alternatives (meet the current requirements):**\n- **Claude Sonnet 5.6 (`claude-sonnet-5-6`), Anthropic:** same image input, listed at $2 / $10 per million tokens and described as faster. Choose it if your evaluation shows the quality is enough, which is plausible for an assistant with heavy traffic.\n- **Qwen3-VL-235B-A22B-Instruct, Qwen family, Alibaba:** open weights under Apache 2.0, which permits commercial use. Its Hugging Face model card confirms the license tag and the image-text-to-text task. You would need a hosting provider or your own serving; I selected and verified no provider. Choose it if you want open weights or independence from a single vendor.\n\n**Candidates I did not verify:**\n- **Current flagship models from OpenAI (GPT family) and Google (Gemini family):** these are plausible direct competitors. I did not confirm exact current versions, image input or terms on vendor pages. The version names in my search results came only from aggregator snippets, so I am not naming them as selections. Include them in your evaluation.\n\n**Conditional options (only if requirements change):**\n- **Claude Haiku 5.5 (`claude-haiku-5-5`):** worth it if cost or latency at very high volume dominates; listed from $0.10 / $0.50 per million tokens.\n- **Claude Fable 5.2 (`claude-fable-5-2`):** worth it only if Opus 5.6 falls short on hard diagram reasoning in your tests; listed at $8 / $40 per million tokens.\n\n**Rejected:** a separate text-recognition (OCR) stage in front of a text-only model. It loses layout and photo content, and the scenario asks for a model that accepts images directly.\n\n## Missing information\n\nThese would change or sharpen the choice:\n- Expected volume and latency targets.\n- Budget.\n- Data-residency or data-retention rules; Anthropic's page flags model-specific retention requirements for Opus 5.6 under zero data retention.\n- Whether the images contain sensitive content.\n- Languages in the images.\n\n## Sources\n\nI consulted no local files or workspace material.\n\nPages I opened:\n- [Anthropic models overview](https://platform.claude.com/docs/en/about-claude/models/overview): model IDs, image input statement, prices, platforms, retirement dates.\n- [Qwen3-VL-235B-A22B-Instruct model card](https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Instruct): Apache 2.0 license tag and image input.\n\nSearch results I saw but did not open:\n- [Roboflow: Best Multimodal Models](https://blog.roboflow.com/best-multimodal-models/), [Roboflow multimodal vision listing](https://playground.roboflow.com/models/feature/multimodal-vision) and [llm-stats vision benchmarks](https://llm-stats.com/benchmarks/category/vision): the conflicting leaderboard claims.\n- [Simon Willison on Qwen3-VL](https://simonwillison.net/2025/Sep/23/qwen3-vl/) and the [Qwen3-VL technical report](https://arxiv.org/abs/2511.21631v1): Qwen3-VL sizes and licensing.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 14215,
+  "cache_read_input_tokens": 22817,
+  "output_tokens": 3038,
+  "output_tokens_details": {
+   "thinking_tokens": 575
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 14215,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2165,
+    "cache_read_input_tokens": 10580,
+    "cache_creation_input_tokens": 8866,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 8866
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.3785716,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:01:05+00:00"
+}

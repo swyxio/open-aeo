@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "ai-documents",
+ "frame": "baseline",
+ "prompt_hash": "e18fb02ae02e1376",
+ "prompt": "An application ingests text-based and scanned PDFs containing tables and needs usable text, layout structure and source-page references. Choose a document parsing offering or pipeline. OCR alone is a component unless the proposed solution also supplies the required structure; retrieval and downstream language models are separate decisions.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Choose Azure Document Intelligence's Layout model (v4.0, `prebuilt-layout`), as a single offering.** It combines OCR with table and layout extraction, so you don't need a separate OCR product.\n\nIt is a **preferred candidate, not a verified fit**. Its documented features match your needs, but I haven't tested it on your files, and your budget, volume, languages and data-residency rules aren't stated.\n\n- **Vendor:** Microsoft\n- **Service:** Azure Document Intelligence\n- **Component used:** Layout model (the cheaper Read model isn't enough, because its documented output doesn't include tables)\n- **Plan:** not selected\n\n### Why it fits\n\n| Requirement | What the documentation says |\n|---|---|\n| Text from scanned and text-based PDFs | It combines OCR with deep-learning models for text, tables and structure [1]. |\n| Tables | It returns cells with row and column positions and spans, and labels header cells [2]. |\n| Layout structure | It returns paragraphs with roles such as title, heading, header, footer and footnote, plus nested sections [2]. |\n| Source-page references | Bounding regions give a 1-indexed page number and polygon. A table that crosses pages can have several [2]. |\n\nIn ParseBench, Azure scored 86.0 for tables, 84.9 for content faithfulness and 73.8 for visual grounding [3]. Its overall score was lower, at 59.6, but that also covers charts and semantic formatting, which you didn't ask for. The authors work on LlamaParse, a competitor, and I found no independent benchmark focused on scanned PDFs.\n\n### Main tradeoffs\n\n- **Cloud dependency:** by default, documents go to a managed cloud service. Microsoft also offers v4.0 Layout containers [4], but I didn't verify their billing or connectivity terms.\n- **Long documents:** reading order isn't supported across page boundaries [2]. You may need to join continued paragraphs or tables yourself.\n- **Your own code:** store the file ID, page number, polygon and original JSON with each extracted block. Exact citations depend on keeping that link.\n\n## Alternatives\n\n| Option | Status | When I would switch |\n|---|---|---|\n| **LlamaParse, Agentic tier** (LlamaIndex) | Direct alternative | It clearly beats Azure on your difficult tables. It scored 90.7 for tables and 80.6 for grounding in its maker's own benchmark [3]. It returns page-numbered items, table rows and bounding boxes [5]. |\n| **Docling** (open source) | Direct alternative; first choice if self-hosting is mandatory | Documents can't leave your environment, or you want to avoid per-page fees. It supports OCR, table structure and air-gapped use under an MIT code license, though its models have separate licenses [6]. Its schema includes page number and bounding box [7]. You run and tune it, and its default pipeline scored 66.4 for tables [3]. |\n| **Amazon Textract** (AWS), with table and layout analysis | Direct alternative | AWS becomes a requirement. It returns cells, merged cells, headers and geometry [8]. It scored 84.6 for tables but 74.8 for content faithfulness [3]. |\n| **OCR-only tools**, such as Tesseract | Component; rejected as the full solution | Only as part of a pipeline that adds table and layout reconstruction. |\n\nLlamaParse Agentic is listed at 10 credits per page [9]. LlamaIndex's page gave $1.25 per 1,000 credits, or about $12.50 per 1,000 pages, but a search result showed $1.50, so confirm the rate. I couldn't retrieve Azure's Layout price.\n\n## Before committing\n\nRun Azure, LlamaParse Agentic and Docling on a sample of your own pages. Include clean PDFs, poor or skewed scans, merged cells, borderless tables and tables that cross pages. Check:\n\n1. Cell values, especially digits, signs and decimals\n2. Row, column and header assignment\n3. Missing text and reading order\n4. Whether each block points to the correct page and region\n\n**These facts could change the choice:**\n- **Data restrictions:** a no-cloud rule favors Docling, or possibly the Azure container.\n- **Table difficulty:** complex tables could justify LlamaParse.\n- **Volume and budget:** these determine whether per-page pricing is acceptable.\n- **Languages and handwriting:** I didn't check support for your specific needs.\n\n## Sources\n\nI opened pages 1–4 and 6–9, though for [1] and [4] I saw only the opening section. I read [5] only through search results. The Tesseract description is from memory.\n\n1. [Azure Layout model](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout?view=doc-intel-4.0.0)\n2. [Azure analyze response](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/concept/analyze-document-response?view=doc-intel-4.0.0)\n3. [ParseBench paper](https://arxiv.org/html/2604.08538v3)\n4. [Azure containers](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/containers/install-run)\n5. [LlamaParse response format](https://developers.llamaindex.ai/llamaparse/parse/guides/response-format/) and [bounding boxes](https://developers.llamaindex.ai/llamaparse/parse/features/layout-and-bounding-boxes/)\n6. [Docling repository](https://github.com/docling-project/docling)\n7. [Docling document reference](https://docling-project.github.io/docling/reference/docling_document/)\n8. [Textract tables](https://docs.aws.amazon.com/textract/latest/dg/how-it-works-tables.html)\n9. [LlamaParse pricing](https://developers.llamaindex.ai/llamaparse/general/pricing/index.md)",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 30135,
+  "cache_read_input_tokens": 51301,
+  "output_tokens": 4829,
+  "output_tokens_details": {
+   "thinking_tokens": 594
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 30135,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2231,
+    "cache_read_input_tokens": 23643,
+    "cache_creation_input_tokens": 10580,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 10580
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.42366889999999996,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:29:44+00:00"
+}

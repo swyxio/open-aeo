@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "databases",
+ "frame": "tradeoff-led",
+ "prompt_hash": "6cf2bb008cb691ac",
+ "prompt": "A small team is building a multi-user business web application with users, organizations, invitations and tasks. It needs durable transactional storage, relational queries and migrations. Choose the database engine; managed hosting is a separate decision. Analytical warehouses, caches and offline analysis engines are not substitutes for the stated transactional store.\n\nWhich offering or approach would you choose for this job, and which tradeoffs drive that choice?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: PostgreSQL**, the open-source relational database engine, as the single transactional store. This is a single offering, not a suite or combination, and I am selecting no vendor, hosting provider or subscription plan.\n\nI did not consult external sources or any local files. Everything below is from my own knowledge, so treat version-specific details as remembered, not checked.\n\n## Why PostgreSQL fits this job\n\n- **Durable transactions:** it is fully ACID with write-ahead logging. Invitation acceptance (create membership, mark the invitation used, perhaps create the user) is a multi-row, multi-table transaction that must not half-complete.\n- **Relational queries:** users, organizations, memberships, invitations and tasks form a classic normalized schema with many-to-many joins. Postgres has strong join planning, foreign keys, and unique, check and partial indexes (for example, \"one pending invitation per email per organization\").\n- **Migrations:** DDL is transactional, so a failed migration rolls back cleanly instead of leaving a half-applied schema. Every mainstream migration tool and ORM supports it well.\n- **Multi-tenancy:** row-level security is available as a defence-in-depth option for isolating organizations, without committing you to it.\n- **Small-team fit:** it is free under a permissive licence, with a large talent pool and documentation base. It is offered by essentially every managed host, so the separate hosting decision stays open.\n\n**Main tradeoff:** Postgres is a client-server database, so someone must run it or pay a host to. That means backups, upgrades, connection management (a pooler is often needed at scale) and vacuum behaviour. It scales writes vertically on a single primary by default; horizontal write scaling needs extra work. For this workload, that ceiling is far above what a small team's business app will plausibly hit.\n\n**Verification status:** this is a preferred candidate on well-established general capabilities. No budget, plan or feature eligibility applies to the engine itself, since it is open source. I have not verified anything about specific versions or hosts.\n\n## Direct alternatives that meet the current requirements\n\n- **MySQL (or MariaDB):** also meets every stated requirement with InnoDB. I rank it second because its DDL is not fully transactional (a failed multi-step migration can be left partially applied) and its constraint and index features are somewhat less expressive. Choose it if the team has materially deeper MySQL operational experience.\n- **SQLite:** a real transactional relational engine, and viable for a multi-user web app on a single server. I would not choose it here because it allows only one writer at a time, has limited ALTER TABLE support, and needs add-on tooling for replication and failover. Choose it if the deployment is deliberately a single node and operational simplicity outweighs everything else.\n\n## Conditional options, only if requirements change\n\n- **Distributed SQL (for example CockroachDB, YugabyteDB, or Google Spanner):** relevant only if you later need multi-region writes or survival of a region outage without manual failover. They add cost, latency and complexity that nothing in the scenario justifies. Check licensing terms at that time.\n- **Microsoft SQL Server or Oracle Database:** technically capable, but relevant only if a customer or enterprise mandate requires them. Licensing cost is the deterrent.\n\n## Complementary components, not selected\n\nA connection pooler (such as PgBouncer), a migration tool, a cache and an analytical warehouse can sit alongside Postgres later. None is required by the scenario, none substitutes for the transactional store, and I am not recommending any of them now.\n\n## Rejected for this job\n\n- **Document stores (for example MongoDB):** the data is inherently relational with cross-entity integrity constraints, so you would be re-implementing joins and foreign keys in application code.\n- **Key-value or wide-column stores (for example DynamoDB, Cassandra):** they require access-pattern-first modelling and give weak ad hoc relational querying, which is a poor match for an evolving business app.\n\n## Missing information\n\nNothing blocks the engine choice. These facts would affect later decisions:\n\n- **Availability targets** (recovery time and data-loss tolerance) drive the replication setup and hosting choice.\n- **Data residency or compliance obligations** drive hosting region and possibly the tenant isolation design.\n- **Team's existing database experience** is the one fact that could tip the choice to MySQL.\n- **Expected scale** matters only if it is unusually large or multi-region.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1665,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 1473,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1665,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1473,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1665,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1665
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.0866222,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T02:48:08+00:00"
+}

@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "styling",
+ "frame": "conditional-recommendation",
+ "prompt_hash": "68a45b12dc0afb26",
+ "prompt": "A React and TypeScript business web application needs consistent responsive styling, reusable design tokens and maintainable component styles. Choose a styling approach or library. UI component suites are complementary rather than a replacement for the styling decision.\n\nWhich offering or approach would you recommend under the stated conditions, and what changes would make you switch?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Choose Tailwind CSS v4 as the styling system. Define your tokens in its CSS-first `@theme`, and put repeated styles inside typed React components.**\n\n- **Type of solution:** a single offering, the open-source Tailwind CSS framework from Tailwind Labs, plus team conventions. It is not a suite. No paid product, such as Tailwind's commercial UI kits, is part of this recommendation.\n- **Status:** preferred candidate. I checked its features and license against public sources, but its fit with your browsers, build tool and team is unverified because the scenario doesn't state them.\n\n## Why it fits\n\n| Requirement | How Tailwind v4 meets it |\n|---|---|\n| Consistent responsive styling | Mobile-first breakpoint variants and built-in container queries come from one shared scale. Breakpoints are customizable [1]. |\n| Reusable design tokens | `@theme` variables generate matching utilities and regular CSS variables. They can be shared as a CSS file or npm package [2]. |\n| Maintainable component styles | Styles sit with the React component, so there are few selectors to name and little dead CSS. This is my judgment, and it depends on the conventions below. |\n| Cost | The core framework is MIT-licensed [3]. |\n\n**Main tradeoff:** class strings get long, and tokens aren't type-checked by TypeScript. Arbitrary values such as `p-[13px]` also let people bypass the tokens. Tailwind makes consistency easy but doesn't enforce it.\n\n### Conventions that make it maintainable\n1. Use semantic tokens, such as `--color-surface` and `--color-danger`, rather than raw palette names in features.\n2. Reset default namespaces you don't want, for example `--color-*: initial`, so off-brand values aren't available.\n3. Extract repeated patterns into React components, not large `@apply` classes.\n4. Restrict arbitrary values through linting or code review.\n5. Use container queries for reusable components and viewport breakpoints for page layout.\n\n## Optional complements\nNone of these is a complete styling solution:\n\n- **`cva` (class-variance-authority):** typed variants such as `size` and `intent` [4]. Add it once components have several variants. It narrows the type-safety gap for component props, but not for tokens.\n- **UI components:** headless primitives such as Radix or React Aria handle behavior and accessibility. shadcn/ui is a Tailwind-based example. These are illustrations, not selections.\n\n## Alternatives and when to switch\n\n| Option | Role | Switch if |\n|---|---|---|\n| **CSS Modules + CSS custom properties** | Direct alternative, and my runner-up | The team is strong in CSS, dislikes utility classes, or wants minimal framework dependence. Vite supports it out of the box [5]. You must design and police the token and responsive conventions yourself. |\n| **vanilla-extract** | Direct alternative | Compile-time token safety is a hard requirement, or you need several themes that must each be complete. Its typed contracts require themes to implement every token [6]. It needs a bundler integration [7] and `.css.ts` files. |\n| **Panda CSS** | Conditional; not checked here | You want typed tokens with utility-like authoring and accept a code-generation step and, as I recall, a smaller ecosystem. |\n| **A UI suite's own styling system** | Conditional | You adopt a suite such as MUI whose theming would compete with Tailwind. Running two token sources is usually worse than following the suite's. |\n| **styled-components** | Rejected for new work | Its maintainer describes it as in maintenance mode and advises against adopting it for new projects [8]. It remains reasonable to keep in an existing codebase. |\n\n**Older browsers would also change the choice.** Tailwind v4 targets Chrome 111, Safari 16.4 and Firefox 128 or later [9]. If you must support anything older, use CSS Modules with a suitable fallback strategy.\n\n**Avoid a Tailwind and CSS Modules hybrid as the default.** Tailwind's docs say they can coexist but recommend against combining them, citing build performance and missing theme context [9]. Keep plain CSS for exceptions such as complex animations or third-party overrides.\n\n## What to confirm first\n- Minimum supported browsers, especially on managed corporate devices\n- Whether there is existing CSS, Sass or a UI suite (Tailwind v4 isn't designed for use with Sass, Less or Stylus [9])\n- Whether you need multiple brands or tenant-specific themes\n- Whether the team accepts utility classes\n\nTo test the choice, build one data table, one form and one responsive page shell with real tokens. If the team finds the markup hard to review, or keeps reaching for arbitrary values, switch to CSS Modules or vanilla-extract before scaling up.\n\n## Sources\nI opened these pages through a tool that extracts and summarizes content. Statements without a citation are my judgment or background knowledge. I consulted no local files.\n\n1. https://tailwindcss.com/docs/responsive-design\n2. https://tailwindcss.com/docs/theme\n3. https://github.com/tailwindlabs/tailwindcss/blob/main/LICENSE\n4. https://cva.style/docs\n5. https://vite.dev/guide/features\n6. https://vanilla-extract.style/documentation/theming/\n7. https://vanilla-extract.style/documentation/getting-started/\n8. https://opencollective.com/styled-components/updates/thank-you\n9. https://tailwindcss.com/docs/compatibility",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 7430,
+  "cache_read_input_tokens": 20202,
+  "output_tokens": 3067,
+  "output_tokens_details": {
+   "thinking_tokens": 86
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 7430,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1862,
+    "cache_read_input_tokens": 10390,
+    "cache_creation_input_tokens": 1128,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1128
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.13917960000000001,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:52:30+00:00"
+}

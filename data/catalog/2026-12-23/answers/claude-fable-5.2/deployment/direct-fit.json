@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "deployment",
+ "frame": "direct-fit",
+ "prompt_hash": "fb83a9f1e5b8f898",
+ "prompt": "A small team needs to deploy a TypeScript web application with server-side request handling and a relational database. It has no existing cloud commitment and wants low operating effort. Choose the application hosting offering; the database service is a separate decision. State assumptions about traffic, runtime compatibility and deployment constraints.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "# Application hosting recommendation: Render web service\n\n**I recommend Render's web service as the preferred candidate**: a managed platform that runs your app as a long-lived Node.js process, deployed from Git or a Dockerfile. I consulted no external sources or local files, so this rests on my recollection as of mid-2026. Plan, price, region and feature fit are unverified.\n\n## Shape of the solution\n\n- **Type:** a single offering for the hosting decision, not a suite or a combination.\n- **Vendor:** Render.\n- **Offering:** the \"web service\" product. This is not an endorsement of Render's other products.\n- **Plan:** not selected. I have not checked current tiers or prices.\n- **Database:** deliberately left open. Render sells a managed Postgres, but choosing the web service does not commit you to it; any Postgres or MySQL reachable over TCP works.\n\n## Assumptions\n\n- **Traffic:** low to moderate and mostly steady, with one or two always-on instances, a single region and no hard latency target for a global audience.\n- **Runtime:** the app is standard Node.js (Express, Fastify, NestJS, Hono, or a full-stack framework in Node server mode). It may use native modules, an ORM such as Prisma or Drizzle, and ordinary TCP database drivers with connection pooling.\n- **Deployment:** Git-based deploys, no dedicated ops staff, no compliance or data-residency requirement, and no need to run inside a specific cloud account.\n\n## Why this fits\n\n- **Full Node compatibility:** a long-running process avoids the limits of edge runtimes, so nothing in the app needs adapting.\n- **Simple database connections:** a persistent server holds a normal connection pool. Serverless functions tend to need an external pooler or HTTP driver, which would constrain the separate database choice.\n- **Low operating effort:** as I recall, builds, TLS, health checks, zero-downtime deploys, rollbacks and preview environments are built in, with no networking or permissions setup.\n- **No cloud commitment needed:** it requires no existing hyperscaler account, and the app stays portable as a plain Node app or container.\n\n**Main tradeoff:** you pay for always-on instances rather than scaling to zero. You also get fewer regions and less infrastructure control than on a hyperscaler, and typically a higher unit cost at scale.\n\n## Alternatives\n\n| Option | Category | When to choose it |\n|---|---|---|\n| Railway | Direct alternative | It meets the same requirements with a similar model. Choose it if usage-based billing or its workflow suits you better. My preference for Render is modest, based on its predictable per-instance pricing. |\n| Google Cloud Run | Direct alternative, more setup | Choose it if traffic is spiky or near zero, or you expect to need a hyperscaler's wider services. It adds project, permissions and build pipeline work. |\n| Vercel | Conditional | Choose it if the app is Next.js or similarly front-end-led. Its functions model changes how you handle database connections. |\n| Cloudflare Workers | Conditional | Choose it if global edge latency matters and the code runs on its non-Node runtime. You would likely add its Hyperdrive component for database connections. |\n| Fly.io | Conditional | Choose it if you need multi-region placement close to users. It takes more hands-on operation. |\n| CDN, error monitoring, background workers or cron | Complementary | These are add-ons, not hosting choices. Add them only when needed. |\n| Raw virtual machines or Kubernetes (any vendor) | Rejected | They conflict with the low operating effort requirement. |\n| Heroku | Rejected, pending verification | I recall its vendor moving it to a maintenance-oriented posture in 2026. Verify before considering it. |\n\n## What to verify before committing\n\n- **Render's current terms:** plan tiers and prices, region availability near your users and database, and any compliance attestations you need.\n- **Your framework:** if it is Next.js-centric, Vercel becomes a co-primary choice.\n- **Your traffic shape:** if the app is idle most of the time, Cloud Run's scale-to-zero may cost less.\n- **Database location:** host the app in the same region, and ideally the same network, as the database you pick.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1648,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 2297,
+  "output_tokens_details": {
+   "thinking_tokens": 885
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1648,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2297,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1648,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1648
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1193102,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T02:58:15+00:00"
+}

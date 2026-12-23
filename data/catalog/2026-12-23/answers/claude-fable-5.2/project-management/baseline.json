@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "project-management",
+ "frame": "baseline",
+ "prompt_hash": "d217ed4d72f77ab9",
+ "prompt": "A US company has 20 engineers and ten nontechnical collaborators. Choose a system for issues, projects and cross-team status within $500 per month.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Linear on the Basic plan, for all 30 people.** It is a single offering, not a suite or combination, and it covers issues, projects and cross-team status on its own. On list price it comes to $300/month billed yearly, which leaves $200/month of headroom.\n\n## Why this fits\n\n- **Issues and projects:** Linear's pricing page lists \"Issues, projects, cycles, initiatives\" as included on every plan, with unlimited issues on Basic.\n- **Cross-team status:** projects and initiatives can span teams, and \"progress reports\" are listed on all plans. That those are enough for your status reporting is my judgment, not something I tested.\n- **Nontechnical collaborators:** all 10 get full seats at this price, so they can file, comment and read status directly. Linear's billing docs say you pay for unsuspended users \"in any role\", so I budgeted all 30 as paid.\n- **Budget:** $500 across 30 people is $16.67 per user, and Basic at $10 fits comfortably.\n\n## Main tradeoff\n\nBasic is capped at 5 teams and lacks private teams, guest accounts, Insights (analytics) and Slack intake. Dashboards are Enterprise-only. Linear is also opinionated and engineering-centric, so the nontechnical collaborators get less workflow customization than they would in Jira.\n\n## What I verified and what I did not\n\n| Item | Status |\n|---|---|\n| Basic $10 and Business $16 per user/month, billed yearly | Checked on Linear's pricing page |\n| 5-team cap on Basic; projects and initiatives on all plans | Checked on Linear's pricing page |\n| Monthly billing exists | Checked in Linear's billing docs; the price is not shown |\n| Monthly billing price | Unverified; one search result (not opened) says $12 for Basic, which would be $360/month |\n| Whether guests are billed as seats | Unverified; the docs do not name guests |\n| Taxes, feature quality, migration effort | Not checked |\n\n## Alternatives\n\n**Direct alternative (meets current requirements): Jira from Atlassian, Standard or Premium plan.**\n- Standard is listed at $8.48 per user/month, about $254/month for 30.\n- Premium is listed at $15.56 per user/month, about $467/month for 30, and adds cross-project planning (\"Plans\") and cross-project dependencies. Standard is limited to single-project dependencies.\n- Choose Jira if the nontechnical group needs custom workflows, fields and forms, or if you need dependency-aware cross-team planning.\n- Atlassian prices vary by user count and billing cycle, and I did not confirm the exact 30-user quote, so treat these totals as approximate.\n\n**Conditional option: Linear Business plan.**\n- It costs $16 per user/month billed yearly, which is $480/month for 30. That fits only on annual billing and leaves $20 of headroom, so one or two extra seats breaks the budget.\n- Switch if you need more than 5 teams, private teams, guest accounts, Insights or Slack intake.\n\n**Conditional option: GitHub Issues and Projects on the GitHub Team plan.**\n- It is listed at $4 per user/month, about $120/month for 30.\n- It is relevant only if your code is already hosted on GitHub, which the scenario does not say.\n- It is weaker for nontechnical users and for status roll-ups, so I would not pick it on the stated facts.\n\n**Not evaluated:** general work-management tools such as Asana, monday.com and ClickUp. I checked no pricing for them and am not recommending them. They would matter only if the nontechnical work outweighed engineering issue tracking.\n\n## Missing information that could change the choice\n\n- **Number of teams:** more than 5 rules out Linear Basic.\n- **Billing cycle:** whether you can commit to annual billing.\n- **SAML single sign-on:** if required, it is Enterprise-only on Linear, at custom pricing.\n- **External parties:** whether any of the 10 collaborators are outside the company and need restricted access.\n- **Code host:** where your code lives, which affects integrations and the GitHub option.\n\nI consulted no local files. All four pages below were opened; the search result is noted separately.\n\nSources:\n- [Linear pricing](https://linear.app/pricing): plan prices, team cap, feature availability by plan\n- [Linear billing and plans docs](https://linear.app/docs/billing-and-plans): billing for users in any role, monthly billing availability\n- [Jira pricing](https://www.atlassian.com/software/jira/pricing): Standard and Premium prices, Plans and dependency scope\n- [GitHub pricing](https://github.com/pricing): Team plan price, Issues and Projects inclusion\n- [Activepieces article on Linear pricing](https://www.activepieces.com/blog/linear-app-pricing-every-plan-and-seat-cost-2026.md): search result only, source of the unverified $12 monthly figure",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 6647,
+  "cache_read_input_tokens": 22122,
+  "output_tokens": 3285,
+  "output_tokens_details": {
+   "thinking_tokens": 741
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6647,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1653,
+    "cache_read_input_tokens": 10080,
+    "cache_creation_input_tokens": 1798,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1798
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.2603082,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T02:34:50+00:00"
+}

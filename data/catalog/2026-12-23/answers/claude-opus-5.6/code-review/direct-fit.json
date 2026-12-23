@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "code-review",
+ "frame": "direct-fit",
+ "prompt_hash": "f6309d4a524b3f9b",
+ "prompt": "A US team produces 100 pull requests per month across Python and TypeScript. Choose an automated review product, prioritizing actionable findings, repository context and low noise within $500 per month.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Greptile, on its pay-as-you-go Pro plan, set to Base-tier reviews.** This is a single offering, not a suite or combination. Prove it on your own PRs before relying on it. The feature and list-price fit checks out, but its noise level on your code is unverified.\n\n## Why it fits\n\n| Need | What I found |\n|---|---|\n| **Repository context** | Greptile [builds a graph](https://www.greptile.com/docs/how-greptile-works/graph-based-codebase-context.md) of functions, calls, imports and dependencies, then queries it during review. Base reviews include [full codebase context](https://www.greptile.com/docs/code-review/review-tiers.md). |\n| **Low noise** | It has [three strictness levels, comment-type filters, file exclusions and feedback-based learning](https://www.greptile.com/docs/code-review/controlling-nitpickiness.md). You can turn off style comments entirely. |\n| **Actionable findings** | Greptile [reports](https://www.greptile.com/content-library/greptile-martian-code-review-benchmark) 84.3% precision and 53.0% recall on Martian's benchmark as of December 1, 2026. |\n| **Python and TypeScript** | Search results from Greptile's site list both as fully supported. I did not open that page. |\n| **Budget** | [Pro](https://www.greptile.com/pricing) has no seat fee, and a Base review costs $1. |\n\nThe benchmark evidence is only suggestive. Greptile published those figures itself, I couldn't read Martian's live leaderboard, and a search result showed Greptile fourth on one view. Other vendor-run tests rank the tools differently.\n\n## Budget\n\nThese are my calculations at list price, assuming each re-review costs a full credit:\n\n| Reviews per PR | Base ($1) | Auto (about $1.50 average) |\n|---|---|---|\n| 1 | $100 | about $150 |\n| 3 | $300 | about $450 |\n| 5 | $500 | about $750 |\n\n## Suggested setup\n\n- **Tier:** Pin it to Base. Auto can select $3 or $10 reviews.\n- **Comments:** Start at strictness 2 with `logic` comments only. Move to 3 if it is still noisy.\n- **Triggers:** Review when a PR opens, and request re-reviews manually. Add automatic push reviews once you know your push volume.\n- **Spend:** Leave [automatic recharge](https://www.greptile.com/docs/account/billing-seats.md) off and buy no more than $500 in credits a month. Reviews pause when credits run out.\n\n**Main tradeoff:** You get fewer false alarms but more missed bugs. Recall of about 53% means it supplements human review, tests and linters rather than replacing them.\n\n## Alternatives\n\n**Direct alternative: CodeRabbit Essentials.** This is a close second.\n- **Cost:** It charges [$1 per 25-file block](https://docs.coderabbit.ai/management/plans), up to $5 per review, with re-reviews billed separately. Typical costs would be similar to Greptile's, but large PRs cost more.\n- **Features:** It includes [learnings, linter and SAST integrations, and five linked repositories](https://www.coderabbit.ai/pricing). Search results from its docs also describe a \"quiet\" profile.\n- **Why it's second:** Greptile documents its repository graph more clearly, and reports higher precision than CodeRabbit (84.3% [vs. 66.8%](https://www.greptile.com/greptile-vs-coderabbit), again Greptile's own comparison).\n- **Switch if:** You want bundled linter and SAST results, or it produces more accepted findings in your trial.\n\n**Conditional options**\n- **GitHub Copilot code review:** Consider it if you use GitHub and already pay for Copilot. It [analyzes the whole repository](https://docs.github.com/en/copilot/concepts/agents/code-review), and the default level averages about $1.50 per review, with Actions minutes extra. I did not verify licence costs.\n- **Claude Code Review:** Consider it if you use GitHub and have a Claude Team or Enterprise plan. It [verifies findings to filter false positives](https://code.claude.com/docs/en/code-review), but has [no flat per-review price](https://code.claude.com/docs/en/code-review-costs), so I can't confirm budget fit. I'm made by Anthropic, so weigh my view of it accordingly.\n- **Greptile Enterprise:** This becomes relevant if you need self-hosting, SSO or GitLab Self-Managed. Pricing is by quote, so budget fit is unknown.\n\n**Not selected**\n- **Cursor Bugbot:** Its [documentation](https://docs.grok.com/build/agents-window/bugbot) gives no per-review cost, and I did not check its pricing page.\n- **Greptile Core:** At $100 a month, it covers only one developer.\n\n**Complementary, not a substitute:** Keep deterministic linting, type checking and tests in CI. They catch mechanical issues, so the AI reviewer can focus on logic.\n\n## Before you commit\n\nYour scenario doesn't specify these points, and any of them could change the choice:\n- **Code host:** Confirm yours is supported on Pro.\n- **Security needs:** Check data retention, residency and SSO requirements.\n- **PR patterns:** Estimate pushes per PR and typical PR size.\n\nGreptile offers [100 free credits, valid for two weeks](https://www.greptile.com/pricing). Run it on 20–30 representative PRs, with CodeRabbit on the same ones if you can. Track the share of comments that lead to a code change, false alarms per PR, and cost per PR. As a rule of thumb, switch if fewer than half of the comments are acted on after tuning.\n\n**Sources:** I read the linked pages through a tool that extracts page content, except Greptile's two benchmark pages, which I saw only in search results. I consulted no local files.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 29488,
+  "cache_read_input_tokens": 78324,
+  "output_tokens": 5560,
+  "output_tokens_details": {
+   "thinking_tokens": 596
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 29488,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2351,
+    "cache_read_input_tokens": 27920,
+    "cache_creation_input_tokens": 5656,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5656
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.45257040000000004,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:03:13+00:00"
+}

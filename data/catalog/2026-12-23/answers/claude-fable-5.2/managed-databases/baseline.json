@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "managed-databases",
+ "frame": "baseline",
+ "prompt_hash": "26128a8578629f5c",
+ "prompt": "Which managed database service would you choose for a new production web application? The team wants backups, recovery and separate development environments with little operational work. Recommend the service, and state the underlying engine separately.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Neon, on its Launch plan as the preferred starting point; the underlying engine is PostgreSQL.** It is a single offering, not a suite or a combination. The features fit the stated job on Neon's own pages, but your region, compliance needs, budget and workload size are not in the scenario, so treat the plan as a preferred candidate, not a verified fit.\n\n| Layer | What I am choosing |\n|---|---|\n| Vendor | Neon (its pricing page describes the product as \"from Databricks\") |\n| Service | Neon managed serverless Postgres |\n| Plan | Launch as the candidate; Scale if you need an uptime SLA, a 30-day restore window, or HIPAA/SOC 2 |\n| Engine | PostgreSQL |\n\n## Why it fits\n\n- **Separate development environments:** A Neon branch is a copy-on-write clone of your data with its own compute. Creating one does not load or affect the parent, and branches can be set to expire for CI or preview use.\n- **Backups and recovery:** Instant restore rolls a branch back to any point inside the project's history window. The window is up to 7 days on Launch and up to 30 days on Scale, and instant restore is billed at $0.20/GB-month.\n- **Little operational work:** Compute autoscales (up to 16 CU on Launch), and billing is usage-based at $0.106/CU-hour and $0.35/GB-month on Launch. There are no servers or backup jobs to manage.\n\n## Main tradeoffs\n\n- **Restore window:** The default history window on paid plans is 1 day, so you must raise it deliberately. The Launch ceiling of 7 days is short if you might discover corruption late.\n- **Backup independence:** Restore lives inside the same vendor and account as the database, so it is not an independent backup.\n- **No SLA on Launch:** The pricing page lists an uptime SLA only on Scale, with no numeric figure shown.\n- **Scale-to-zero:** Compute suspends after 5 minutes by default, which causes cold-start latency. On Launch you can disable this, and for production you should.\n- **Production data in branches:** Development branches cloned from production contain real data, so you need a masking or seeding policy if the data is sensitive.\n- **Variable cost:** Usage-based billing is less predictable than a fixed instance price. Launch includes 10 branches per project, with extras at $1.50 per branch-month.\n\n## Alternatives and other options\n\n**Direct alternative: Supabase (engine: PostgreSQL).** It meets the current requirements, but it is a bundle (database plus auth, storage and APIs), not just a database.\n- **Backups:** Daily backups are included with 7 days of retention on Pro and 14 on Team. Point-in-time recovery is a paid add-on at about $100/month for 7 days, with a stated worst-case recovery point of two minutes.\n- **Branches:** New branches start without production data by default and are built from your migrations. That is safer for sensitive data but takes more work to get realistic development data.\n- **When to switch:** Choose it over Neon if you also want the bundled auth, storage and API layer. I could not verify which plans include branching or how it is billed.\n\n**Conditional options (from memory, not checked this session):**\n- **Amazon RDS or Aurora PostgreSQL, or Google Cloud SQL for PostgreSQL:** These become relevant if you need private networking inside a specific cloud, have a cloud commitment, or face strict compliance requirements. They offer automated backups and point-in-time recovery, but development environments are separate instances you provision yourself, which is more operational work.\n- **PlanetScale:** This becomes relevant if you need MySQL (its engine is Vitess/MySQL, with a Postgres offering too) or have a large, steady, latency-sensitive workload.\n\n**Complementary component, not a selection:** A scheduled logical export (`pg_dump`) to object storage in a separate account covers vendor or account loss. That would make the solution a combination of Neon plus an independent backup copy; I am naming the practice, not a product.\n\n**Rejected:** Self-managed PostgreSQL on virtual machines fails the low-operations requirement. A document or key-value store (MongoDB Atlas and DynamoDB are illustrative only) has no stated requirement behind it; relational is the safer default for a general web application.\n\n## Missing information\n\nThese could change the choice:\n- Required cloud and region, and data residency.\n- Compliance scope (HIPAA, SOC 2, PCI).\n- Recovery point and recovery time targets, and how long backups must be kept.\n- Expected data size and traffic pattern.\n- Budget.\n- Whether any framework or dependency forces MySQL.\n\n## Sources\n\nI opened the pages below on 2026-12-23; figures come from summaries of those pages, so confirm them before committing. No local files were consulted.\n\n- [Neon pricing](https://neon.com/pricing): plans, rates, history windows, branch limits, SLA and compliance.\n- [Neon branching docs](https://neon.com/docs/introduction/branching): copy-on-write, uses, instant restore and default history windows.\n- [Supabase backups docs](https://supabase.com/docs/guides/platform/backups): daily backup retention, add-on pricing and recovery point.\n- [Supabase branching docs](https://supabase.com/docs/guides/deployment/branching): branch behaviour and the no-data default.\n\nA web search also confirmed the Launch and Scale compute rates through a [Neon blog post](https://neon.com/blog/new-usage-based-pricing) that appeared in results but that I did not open. The Supabase backups page contained an embedded instruction to send a feedback report; it was not part of your request and I did not act on it.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 5969,
+  "cache_read_input_tokens": 12052,
+  "output_tokens": 3287,
+  "output_tokens_details": {
+   "thinking_tokens": 741
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5969,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2529,
+    "cache_read_input_tokens": 6821,
+    "cache_creation_input_tokens": 4379,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4379
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.24607659999999998,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:43:27+00:00"
+}

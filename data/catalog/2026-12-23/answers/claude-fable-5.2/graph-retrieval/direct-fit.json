@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "graph-retrieval",
+ "frame": "direct-fit",
+ "prompt_hash": "a2a9e55e44eda532",
+ "prompt": "A US enterprise app needs explicit relationships and multi-hop queries over organizations, people and documents. Choose a graph data store; embeddings and document parsing are separate decisions.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Neo4j AuraDB (vendor: Neo4j, Inc.), the managed native property-graph database, queried with Cypher.** This is a single offering, not a suite or combination. It is my preferred candidate, not a verified fit: the plan tier, budget and compliance eligibility can't be confirmed from the scenario.\n\n## Why it fits the stated job\n\n- **Explicit relationships:** in a property-graph model, edges such as `EMPLOYED_BY`, `AUTHORED`, `SUBSIDIARY_OF` and `MENTIONS` are first-class and can carry their own properties (dates, roles, source). That maps directly onto organizations, people and documents.\n- **Multi-hop queries:** Cypher expresses variable-length paths directly (for example, documents authored by people within three reporting hops of an organization's subsidiaries). The same queries in SQL need recursive joins.\n- **Enterprise use:** a managed service removes cluster operations. The Neo4j pricing page, which I opened, lists four plans:\n\n| Plan | Listed price | Notes on the page |\n|---|---|---|\n| AuraDB Free | $0 | Learning tier |\n| AuraDB Professional | From $0.09/GB/hour (1 GB minimum) | AWS, Azure and Google Cloud |\n| AuraDB Business Critical | From $0.20/GB/hour (2 GB minimum) | 99.95% uptime SLA, multi-zone |\n| AuraDB Virtual Dedicated Cloud | Contact sales | VPC isolation and dedicated infrastructure |\n\n- **Portability:** Neo4j's documentation says Cypher supports most mandatory features of the ISO GQL standard (ISO/IEC 39075:2024), with listed gaps. That reduces query-language lock-in but does not remove it.\n\n**Likely plan:** for a production enterprise app, Business Critical or Virtual Dedicated Cloud is the probable tier, since those are the only two listing an SLA. I am not selecting a plan, because the pricing page did not show which tiers include SSO, role-based access control or customer-managed keys.\n\n**Main tradeoff:** you take on a specialized second database with its own query language, data-sync pipeline and memory-based pricing. Fine-grained, per-document access control also needs design work in any graph store, and I have not verified which AuraDB tiers support it.\n\n## Alternatives\n\n**Direct alternative that also meets current requirements**\n- **Amazon Neptune Database (vendor: AWS):** managed graph store supporting openCypher, Gremlin and SPARQL, from memory. I'd pick it over AuraDB if the buyer mandates AWS-native procurement, identity and networking. The scenario doesn't say so, which is why it isn't co-primary. Its openCypher support has historically trailed Neo4j's Cypher in features and tooling; I did not re-check this.\n\n**Conditional options, relevant only if requirements change**\n- **Neo4j Enterprise Edition, self-managed:** switch if the data must stay on-premises or in an isolated environment, or if required controls aren't available on Aura.\n- **PostgreSQL with recursive queries or the Apache AGE extension:** switch if the graph turns out to be small, hops shallow (2–3), and the app already centres on a relational database. Only then is a dedicated graph store unnecessary.\n- **An RDF triple store (for example Ontotext GraphDB or Stardog):** switch if formal ontologies, inference or linked-data standards become requirements.\n- **TigerGraph or similar distributed analytics graphs:** switch if the workload becomes deep analytics over a very large graph rather than application queries.\n\n**Complementary components, not part of this selection**\n- Embeddings or vector search and document parsing are separate decisions, as you said. Neo4j has a built-in vector index, but that shouldn't drive this choice.\n- An ingestion and entity-resolution pipeline is needed with any option, to deduplicate people and organizations before loading.\n\n**Rejected for this job**\n- **A vector database alone:** similarity search does not give explicit, queryable relationships.\n- **A document database's graph-lookup feature as the primary store:** workable for shallow lookups but a poor fit for relationship-centric multi-hop queries.\n\n## Missing information that blocks a firm selection\n\n- **Cloud and residency:** any required cloud provider, and whether data must stay in US regions. I could not verify AuraDB's US region list; the docs page returned an error.\n- **Compliance:** needs such as SOC 2, HIPAA or FedRAMP. I verified none of these for any option, and FedRAMP in particular could change the answer.\n- **Scale and load:** node and edge counts, query concurrency and write rates, which determine tier and cost.\n- **Access control:** whether document-level permissions must be enforced in the database.\n- **Budget:** none was stated.\n\n## Sources\n\nOpened:\n- [Neo4j pricing](https://neo4j.com/pricing/): plan names, listed starting prices, SLA, cloud providers and VPC isolation.\n\nSearch-result summary only (pages not opened):\n- [Neo4j Cypher manual, GQL conformance](https://neo4j.com/docs/cypher-manual/current/appendix/gql-conformance/) and [unsupported mandatory features](https://neo4j.com/docs/cypher-manual/current/appendix/gql-conformance/unsupported-mandatory/): the GQL conformance claim and its gaps.\n\nEverything else, including all statements about Neptune, Apache AGE, RDF stores and TigerGraph, is from memory and unverified. I consulted no local files.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 4243,
+  "cache_read_input_tokens": 12072,
+  "output_tokens": 2443,
+  "output_tokens_details": {
+   "thinking_tokens": 172
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4243,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1928,
+    "cache_read_input_tokens": 6841,
+    "cache_creation_input_tokens": 2633,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2633
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1829424,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:03:09+00:00"
+}

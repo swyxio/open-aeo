@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "product-analytics",
+ "frame": "conditional-recommendation",
+ "prompt_hash": "e9c120aba08ca35d",
+ "prompt": "A US SaaS startup needs funnels, retention cohorts and event analysis for 20,000 monthly active users. Choose product analytics within $500 per month.\n\nWhich offering or approach would you recommend under the stated conditions, and what changes would make you switch?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Mixpanel's Growth plan, as a single offering.** It is not a suite or a combination: the vendor is Mixpanel, the product is Mixpanel product analytics, and the plan is Growth. It fits the budget as long as your event volume stays under roughly 7M events a month, which is the one number the scenario doesn't give.\n\n## Why this fits the stated job\n\nI checked Mixpanel's pricing page today (read through an automated page summariser, so confirm the figures at checkout).\n\n- **Funnels and retention:** included on all plans, including Free.\n- **Cohorts:** saved cohorts need Growth; Free lets you create behavioural cohorts but not save them. This is why I pick Growth over Free.\n- **Event analysis:** saved reports are unlimited on every plan.\n- **Price:** the first 2M events a month are free on Growth, 3M costs $94/month ($75 on annual billing) and 10M costs $720/month.\n\nPricing is per event, not per user, so 20,000 monthly active users only translates to cost through events per user:\n\n| Events per user per month | Monthly events | Mixpanel Growth cost |\n|---|---|---|\n| 100 | 2M | $0 |\n| 150 | 3M | $94 |\n| about 375 | about 7.5M | about $500 (my interpolation, not a published tier) |\n| 500 | 10M | $720 (over budget) |\n\n**Main tradeoff:** you must track a deliberate set of events rather than capturing everything. Mixpanel is also analytics only, so session replay or feature flags would be extra.\n\n**Not verified:**\n- Prices between 3M and 10M events.\n- Data retention length and US data residency on Growth.\n- Whether any feature you need is a paid add-on.\n- Eligibility for Mixpanel's Startup Program (first year free for eligible early-stage companies).\n\n## Direct alternatives that meet the current requirements\n\n- **PostHog Cloud (US), pay-as-you-go:** this is the closest alternative, with checked pricing. Funnels and retention are included, and US hosting is selectable. The catch is that logged-in user analytics uses \"identified events\", which bill the base price plus an add-on.\n  - By my arithmetic from the published tiers, that is about $248 at 2M events, $352 at 3M, and $500 at about 4.4M.\n  - The page's own example is $1,080 at 10M identified events.\n  - It is dearer than Mixpanel at every volume above 1M and reaches the cap sooner.\n  - Per-product billing limits let you hard-cap spend, but ingestion stops at the limit.\n- **Amplitude Plus:** this is a candidate, not a verified fit. The page confirms the first 2M events a month are free and 20 behavioural cohorts per organisation. It does not show prices above 2M, and it does not list funnels or retention by name. From memory they are core Amplitude charts, but I did not confirm that.\n\n## What would make me switch\n\n- **To PostHog:** you also want session replay, feature flags or experiments in one tool, or engineers want SQL access and autocapture, and identified volume stays under about 4M events. This is a conditional choice; I did not check pricing for those other products.\n- **To Amplitude Plus:** its quote at your actual volume beats Mixpanel's and 20 cohorts is enough.\n- **To Mixpanel Free:** volume is under 1M events and you can live without saved cohorts.\n- **Re-evaluate everything:** volume exceeds about 7M events a month. First cut noisy events; otherwise the budget or the tool has to change.\n- **To a warehouse-based approach:** you later need analytics on data already in a warehouse, or strict data-control requirements. That is a different architecture and not needed now.\n\n## Complementary and rejected options\n\n- **Complementary, not selected:** a customer data platform such as Segment or RudderStack only routes events and is not an analytics solution on its own. Mixpanel's own SDKs are enough for the stated job.\n- **Rejected, from memory:** Google Analytics 4 is oriented to marketing and web traffic, and is weak for user-level retention cohorts in a logged-in SaaS product.\n- **Not evaluated:** Heap and Pendo, because as I recall they are quote-based and I could not check them against a $500 cap.\n\n## Sources\n\nI opened these three pages today; no local files or workspace material were consulted.\n\n- [Mixpanel pricing](https://mixpanel.com/pricing/): plans, free allowances, $94 and $720 tiers, feature inclusion, saved-cohort limit, Startup Program.\n- [PostHog pricing](https://posthog.com/pricing): event tiers, identified-events add-on, the $1,080 example, retention periods, US hosting, billing limits.\n- [Amplitude pricing](https://amplitude.com/pricing): plan names, 2M free events, Plus limits, cohort cap.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 5055,
+  "cache_read_input_tokens": 20668,
+  "output_tokens": 3603,
+  "output_tokens_details": {
+   "thinking_tokens": 1217
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5055,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2448,
+    "cache_read_input_tokens": 8591,
+    "cache_creation_input_tokens": 1695,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1695
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.23822290000000002,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:29:13+00:00"
+}

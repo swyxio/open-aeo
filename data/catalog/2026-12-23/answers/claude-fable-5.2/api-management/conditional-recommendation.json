@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "api-management",
+ "frame": "conditional-recommendation",
+ "prompt_hash": "5c66ccb5abc2b873",
+ "prompt": "A software team operates APIs for external consumers and needs authentication, rate limits, routing, versioning and visibility into consumer usage. Recommend an API management platform. Keep API design or architecture and AI model gateways as separate decisions.\n\nWhich offering or approach would you recommend under the stated conditions, and what changes would make you switch?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Preferred candidate: Kong Konnect** (vendor: Kong Inc.), on the assumption that you have no single-cloud commitment, which the scenario does not state. This is a preferred candidate, not a verified fit: I have not checked current plans, prices or feature gating, and the scenario gives no budget, scale or hosting constraints.\n\nI consulted no external sources and no local files, so everything below is from memory and should be confirmed against vendor documentation.\n\n**Shape of the solution:** a single offering from one vendor, not a combination of independently selected products. As I recall, the pieces that do your five jobs are:\n\n| Component | Job |\n|---|---|\n| Kong Gateway (data plane, managed by Konnect) | Routing, authentication (API key, OAuth2/OIDC, JWT), rate limits per consumer, and routing by version (path or header) |\n| Konnect control plane | Configuration, consumer and credential management |\n| Konnect Dev Portal | External consumer onboarding, self-service credentials, published API versions and docs |\n| Konnect analytics | Usage by consumer, API, route and status code |\n\nI am not selecting a subscription plan. Which tier includes the portal, per-consumer analytics, OIDC and the advanced rate-limiting plugin is exactly what needs verifying.\n\n## Why this fits the stated job\n\n- **Coverage:** it covers all five requirements in one product, so you do not have to assemble a gateway plus separate portal and analytics tools.\n- **Cloud neutrality:** it runs on any cloud or on-premises, which matters because the scenario names no cloud.\n- **External consumers:** the consumer is a first-class object, so credentials, quotas and usage reporting all attach to the same identity.\n\n**Main tradeoff:** it is a platform to operate and pay for, with usage-based pricing (unverified) and an open-core model. My recollection is that Kong narrowed its open-source distribution in 2025, so do not assume the free self-hosted edition meets these needs. Versioning is also more convention-driven here than in Azure API Management.\n\n## Direct alternatives that meet the current requirements\n\nThese become the better choice if you are committed to one cloud:\n\n- **Azure API Management (Microsoft):** the strongest first-class versioning model I know of (versions and revisions), with subscription keys, products, policies, a developer portal and analytics. Choose it if you run on Azure.\n- **Apigee (Google Cloud):** mature API products, quotas, developer apps and the deepest built-in analytics, and it can support monetisation. Choose it if you run on GCP or analytics is the priority; it is typically the heaviest and most expensive.\n- **Amazon API Gateway (AWS):** usage plans and API keys cover authentication and throttling, with stages for versioning. Consumer-level analytics and the developer portal are weaker and need extra assembly (CloudWatch, Cognito or Lambda authorizers), so on AWS it is a combination, not a complete solution on its own.\n- **Tyk or Gravitee:** cloud-neutral equivalents to Kong with a gateway, portal and analytics. Consider them if Kong's licensing or pricing fails verification, or if you need a fully self-hosted open-source deployment.\n\n## Conditional options\n\n- **Zuplo, or a similar managed edge gateway:** relevant if the team is small and wants no infrastructure to run, with configuration held in git.\n- **Monetisation or billing tooling:** relevant only if you start charging per usage.\n\n## Complementary components, not solutions\n\n- **Identity provider** (Auth0, Okta, Entra ID, Keycloak; illustrative, not selected): issues OAuth tokens that the gateway validates.\n- **Observability stack:** for latency and error tracing beyond consumer usage reports.\n- **WAF, CDN and DDoS protection:** sits in front of the gateway; rate limiting does not replace it.\n\n## Rejected as the complete solution\n\n- **A plain reverse proxy or ingress controller** (NGINX, Envoy, Traefik): does routing and basic limits, but has no consumer model, portal or usage visibility.\n- **A service mesh:** solves internal service-to-service traffic, not external consumers.\n- **AI or LLM gateways and API design tooling:** out of scope, as you specified.\n\n## Missing information\n\nBefore committing, I would need to know:\n\n1. Your cloud and hosting environment. This is the biggest factor and could change the pick.\n2. Request volume and number of consumers, which drive cost.\n3. Budget.\n4. Data residency or self-hosting requirements.\n5. Whether you need a self-service portal or only issue keys manually.\n6. Protocols beyond REST (GraphQL, gRPC, events).\n\n## What would make me switch\n\n- **Single-cloud commitment:** move to that cloud's native service (Azure API Management, Apigee or Amazon API Gateway).\n- **Must be fully self-hosted or open source:** Tyk or Gravitee.\n- **Very small team and low volume:** Zuplo, or AWS API Gateway with usage plans.\n- **Monetisation or deep analytics as a core need:** Apigee.\n- **Verification shows required features only in an unaffordable Kong tier:** the next cloud-neutral alternative.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1639,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 2489,
+  "output_tokens_details": {
+   "thinking_tokens": 732
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1639,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2489,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1639,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1639
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1268462,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:01:14+00:00"
+}

@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "ai-sre",
+ "frame": "conditional-recommendation",
+ "prompt_hash": "2193632785f27935",
+ "prompt": "A US SaaS company already collects metrics, logs and traces. Choose an agent product to investigate incidents and propose remediation for human approval, with a $2,000 monthly pilot budget.\n\nWhich offering or approach would you recommend under the stated conditions, and what changes would make you switch?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation:** pilot Cleric (vendor: Cleric; product: its AI SRE agent) on the Team plan with monthly billing at $700/month, moving to Pro at $1,500/month only if alert volume requires it. This is a single offering, not a suite or a combination. It is a preferred candidate rather than a fully verified fit: price and approval model are checked, but its integration with your specific telemetry backend is not, because the scenario doesn't name one.\n\n## Why this fits the stated job\n\n- **Uses telemetry you already collect:** Cleric reads from external tools rather than storing telemetry itself, so no migration is needed. This comes from third-party comparison pages; I did not open Cleric's own integration list.\n- **Remediation by human approval:** Cleric's site says access is read-only by default and fixes are opened as pull requests that your team decides whether to merge.\n- **Budget:** Cleric's pricing page lists Team at $700/month for 1,400 credits and Pro at $1,500/month for 3,000 credits. An investigation costs 10 credits ($5), so that is about 140 or 300 investigations a month, both under $2,000.\n- **Pilot-friendly terms:** the same page offers monthly billing on Team, Pro and Scale, so no annual commitment is needed.\n- **Security:** Cleric's site states SOC 2 Type II; I did not open the report.\n\n**Main tradeoff:** it is a young, independent vendor and another party with read access to production telemetry and code. Pull-request remediation also only covers fixes expressible as code or config changes; it will not run an approved rollback or restart for you by default.\n\n## What would make me switch\n\nThese are conditional options, not direct alternatives, because each depends on a fact the scenario doesn't give.\n\n| If this is true | Switch to | Checked facts | Not verified |\n|---|---|---|---|\n| Telemetry is already in Datadog | Datadog Bits Investigation, billed through AI Credits | $500/month for 500 credits on annual billing, $1.30 per credit on demand, about 2.5 credits per autonomous investigation (Datadog pricing page) | Monthly-billing rate; how remediation approval works |\n| Telemetry is already in Grafana Cloud | Grafana Assistant Investigations | Billed by tokens with no per-investigation fee; metering began October 1, 2026; default limit of 500 new investigations per stack per month (Grafana docs) | The token rate; a search result showed $2 per 1M tokens, which I did not confirm |\n| The workload is mostly on AWS | AWS Ops Agent (formerly AWS DevOps Agent) | $0.0083 per agent-second; a two-month free trial for new customers; AWS's example prices 10 eight-minute investigations at $39.84 (AWS pricing page) | Which third-party telemetry tools it connects to; its approval flow |\n| Telemetry cannot leave your environment, or you want no vendor contract | HolmesGPT, self-hosted | Apache 2.0, CNCF sandbox project; reads Prometheus, Loki, Tempo, Datadog and others; read-only by default (project README) | Any explicit approval gate for its optional remediation toolset |\n\nHolmesGPT is a combination, not a complete product: it needs a separately chosen LLM provider and your own engineering time to run it. I have not priced that.\n\nI'd also switch away from Cleric if its integration list doesn't cover your backend, or if you need the agent to execute approved actions rather than open pull requests.\n\n## Considered but not selected\n\n- **Resolve AI:** pricing is sales-led with no published starting price (search results only), so I could not confirm it fits a $2,000 pilot.\n- **Traversal:** no public price found.\n- **Azure SRE Agent:** it bills an always-on charge plus token usage, but I could not find the current price per unit. It is relevant only if you run on Azure.\n- **incident.io and PagerDuty agents:** my search returned no pricing, so they are unassessed rather than rejected.\n\n## Missing information\n\n- Which backend holds the metrics, logs and traces. This is the fact most likely to change the choice.\n- Monthly alert or incident volume, which decides between Team and Pro.\n- Whether code and telemetry may be sent to a third-party SaaS and its model provider.\n- Whether \"remediation\" means code changes or runtime actions.\n\n## Sources\n\nI consulted no local files or workspace material. Pages I opened:\n\n- [Cleric pricing](https://cleric.ai/pricing): plans, credits, billing terms\n- [Cleric home page](https://cleric.ai/): read-only default, pull-request fixes, SOC 2 claim\n- [Datadog pricing](https://www.datadoghq.com/pricing/): AI Credits figures (first part of the page only)\n- [AWS Ops Agent pricing](https://aws.amazon.com/devops-agent/pricing): rate, trial, examples\n- [Grafana Assistant pricing docs](https://grafana.com/docs/grafana-cloud/platform/grafana-assistant/pricing/): token billing, metering date, limit\n- [HolmesGPT README](https://raw.githubusercontent.com/HolmesGPT/holmesgpt/master/README.md): license, data sources, read-only default\n\nSearch-result summaries only, not opened:\n\n- [Better Stack: Cleric alternatives](https://betterstack.com/community/comparisons/cleric-alternatives/) and [beri.net: Cleric](https://www.beri.net/tools/cleric-ai-sre): Cleric's integration list. Better Stack sells a competing product.\n- [Monetizely: Resolve AI](https://www.getmonetizely.com/companies/resolve-ai): sales-led pricing\n- [Grafana investigations page](https://grafana.com/es/products/cloud/investigations): the unconfirmed $2 per 1M tokens figure\n- [Microsoft Learn: Azure SRE Agent billing](https://learn.microsoft.com/azure/sre-agent/pricing-billing): billing structure",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 17721,
+  "cache_read_input_tokens": 47894,
+  "output_tokens": 4785,
+  "output_tokens_details": {
+   "thinking_tokens": 1049
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 17721,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2512,
+    "cache_read_input_tokens": 20510,
+    "cache_creation_input_tokens": 2442,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2442
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.5792779,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:17:25+00:00"
+}

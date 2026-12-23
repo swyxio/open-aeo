@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "customer-support",
+ "frame": "direct-fit",
+ "prompt_hash": "b8c1b8e10aeeaf6e",
+ "prompt": "A US SaaS business has five support agents and 2,000 monthly tickets. Choose a helpdesk with a knowledge base and human escalation within $1,000 per month.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Help Scout on the Standard plan, with its Envoy AI add-on switched on under a spending cap.** This is a single offering from one vendor (Help Scout), not a suite or a combination. It covers ticketing, the knowledge base and human escalation at roughly $150–$900 per month, depending on how much the AI resolves.\n\nI checked prices on vendor pricing pages today (23 December 2026), read through an automated page summarizer. I consulted no local files.\n\n## Why it fits the stated job\n\n| Requirement | How Help Scout Standard meets it | Status |\n|---|---|---|\n| Five agents | Per-user pricing, plan allows up to 25 users | Checked |\n| Knowledge base | Docs is included, with 2 sites on Standard | Checked |\n| Budget of $1,000/month | $30/user monthly billing = $150; $25/user annual = $125 | Checked |\n| Human escalation | Envoy is charged only for conversations the AI resolves without human help; the rest go to your agents | Billing definition checked; handoff mechanics not checked |\n| 2,000 tickets/month | No per-ticket charge on the seat plan; Envoy is $0.75 per resolution, with a settable monthly cap | Checked |\n\nThe cost at this volume, on monthly billing, is my arithmetic from those list prices:\n\n- **No AI:** $150 per month.\n- **AI resolves 30% (600 tickets):** $450 + $150 = $600 per month.\n- **AI resolves 50% (1,000 tickets):** $750 + $150 = $900 per month.\n\nThe spending cap is what makes the budget a hard ceiling rather than an estimate. The page also says new accounts get three months of unlimited Envoy resolutions free.\n\n**Main tradeoff:** Help Scout is a simpler, email-and-chat-centred helpdesk. I did not verify formal SLA policies, tiered escalation rules or phone support on Standard, and from memory those are weaker than in Freshdesk or Zendesk.\n\n## One ambiguity that could change the pick\n\n\"Human escalation\" can mean two things:\n\n- **AI or self-service hands off to a human:** the recommendation above stands.\n- **Agent-to-agent escalation (tier 1 to tier 2, SLA breach alerts):** Freshdesk becomes the better fit. Confirm what Help Scout Standard offers here before buying.\n\n## Direct alternatives that meet the current requirements\n\n- **Freshdesk (Freshworks), Growth or Pro plan:** Growth is $19/agent and Pro is $55/agent, billed annually, so $95 or $275 for five agents. The knowledge base is included on all plans. The catch is the AI pricing: Freddy AI Agent costs $49 per 100 sessions after a one-time 500 free sessions, charged per session rather than per resolution. If it fronted all 2,000 tickets, that would be about $980 per month plus seats, which is over budget. It fits comfortably only without the AI agent or with it limited to some channels.\n- **Intercom, Essential plan with Fin:** The page shows $29/seat (and a $19 new-customer promotional figure), with a public help center included and Fin at $0.99 per outcome. At 30% resolution this is about $594 + $145 = $739. At 50% it is about $1,135, which is over budget. It fits only if you cap or limit Fin; I did not verify a cap feature.\n\n## Preferred candidates I could not fully verify\n\n- **Zendesk, Suite Team:** The pricing page blocked my fetch. Search results only (not an opened page) indicate $55/agent/month billed annually, about $275 for five, and Support Team at $19. I could not confirm the help center inclusion or the AI resolution pricing. From memory, Zendesk's per-resolution AI fees are higher than Help Scout's.\n- **Zoho Desk, Standard plan:** The page lists a knowledge base on Standard and above, but showed only rupee prices (₹800/user/month, annual). I could not get US dollar pricing. It is probably the cheapest option.\n\n## Conditional and rejected options\n\n- **Conditional — Intercom Fin on top of another helpdesk:** Intercom's page says Fin can run with an existing helpdesk, with no seat costs and a minimum monthly commitment. This is a component, not a complete solution, and is only relevant if you later want a different AI layer than your helpdesk's own.\n- **Conditional — higher tiers (Help Scout Plus at $45–54/user, Freshdesk Pro):** worth it only if you need more knowledge base sites, advanced routing or reporting. Both still fit the budget on seat cost.\n- **Rejected for this job — enterprise tiers (Intercom Expert at $132/seat, Freshdesk Enterprise at $89/agent):** they are affordable for five seats, but nothing in the scenario calls for their features.\n\n## Missing information\n\n- Which meaning of \"human escalation\" applies.\n- Which channels you need (email only, or also chat, phone, social).\n- Whether the $1,000 must cover AI usage fees and whether you would bill annually.\n\nSources:\n- [Help Scout pricing](https://www.helpscout.com/pricing/) — plan prices, user limits, Docs sites, Envoy $0.75 per resolution, spending cap, free trial period (opened)\n- [Freshdesk pricing](https://www.freshworks.com/freshdesk/pricing/) — plan prices, knowledge base inclusion, Freddy AI session pricing (opened)\n- [Intercom pricing](https://www.intercom.com/pricing) — seat prices, help center tiers, Fin $0.99 per outcome, Fin with an existing helpdesk (opened)\n- [Zoho Desk pricing](https://www.zoho.com/desk/pricing.html) and [US page](https://www.zoho.com/us/desk/pricing.html) — knowledge base by plan, rupee prices only (opened)\n- [Zendesk pricing](https://www.zendesk.com/pricing/) — returned HTTP 403; Zendesk figures come from search-result snippets of [zendesk.com/suite/compare](https://www.zendesk.com/suite/compare/) and regional pricing pages, not an opened page",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 6064,
+  "cache_read_input_tokens": 21708,
+  "output_tokens": 3962,
+  "output_tokens_details": {
+   "thinking_tokens": 899
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6064,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2856,
+    "cache_read_input_tokens": 9639,
+    "cache_creation_input_tokens": 1656,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1656
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.2781283,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T02:48:57+00:00"
+}

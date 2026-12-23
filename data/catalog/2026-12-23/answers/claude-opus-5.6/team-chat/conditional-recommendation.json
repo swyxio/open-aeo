@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "team-chat",
+ "frame": "conditional-recommendation",
+ "prompt_hash": "d0f566bae5bad8fe",
+ "prompt": "A US remote company of 50 people needs team messaging, external collaboration and searchable history. Choose a messaging product within $600 per month.\n\nWhich offering or approach would you recommend under the stated conditions, and what changes would make you switch?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Slack Pro, one plan for all 50 employees.** It's a single offering, not a suite or a combination. It costs **$437.50/month billed monthly** or **$362.50/month equivalent billed annually**, before tax. Start on monthly billing, then move to annual once you know how many guests you need.\n\nI opened the vendor pages cited below unless noted. I didn't test any products.\n\n## Why it fits\n\n| Requirement | Slack Pro | Status |\n|---|---|---|\n| 50 people within $600/month | $8.75 per user monthly, $7.25 annually | Checked on [Slack pricing](https://slack.com/pricing) |\n| Searchable history | Unlimited message history; search included | Checked on the same page |\n| Partners who use Slack | Slack Connect shared channels, up to 250 organizations; every organization needs a paid plan | Checked on [Slack Connect help](https://slack.com/help/articles/115004151203) |\n| Partners who don't | Single-channel guests are free, up to 5 per paid member; multi-channel guests are billed as regular members | Checked on [guest roles help](https://slack.com/help/articles/202518103) |\n\nSlack covers both kinds of outsider: companies with their own workspace, and individual clients or contractors.\n\n**Main tradeoff:** the budget is safe for 50 employees, but not for unlimited multi-channel guests. Your $600 covers:\n- **Monthly billing:** 68 billed people, or 18 multi-channel guests on top of staff.\n- **Annual billing:** 82 billed people, or 32 multi-channel guests.\n\nSlack's pricing page also shows a 50% discount for the first three months for new teams on monthly billing. I left it out because it is temporary.\n\n**Not suitable:**\n- **Slack Free:** hides messages after 90 days and limits external messaging to 1:1.\n- **Slack Business+:** costs $750/month annually or $900 monthly for 50 people, so it's over budget.\n\n## Direct alternative: Zulip Cloud Standard\n\nZulip costs [$8 per user monthly or $6.67 annually](https://zulip.com/plans/), so **$400 or about $334/month** for 50 people, with unlimited search history.\n\nIts [guest billing](https://zulip.com/help/zulip-cloud-billing) is more generous: five free guests per regular user, then one license per five additional guests. I found no single-channel restriction on that page, but confirm this before relying on it.\n\nI rank it second because outside partners are more likely to know Slack already, and Zulip's topic-based conversations take some learning. That is my judgment, not a checked fact.\n\n## Conditional options\n\nThese suites become relevant if you also need to buy email, documents and file storage. The scenario doesn't say that you do.\n\n- **Microsoft 365 Business Basic, using Teams:** about **$350/month** at $7 per user. That price came from a search summary of [Microsoft's licensing announcement](https://www.microsoft.com/licensing/news/2026-m365-packaging-pricing-updates), and I couldn't load the Teams plan page. Shared channels with outside organizations need [cross-tenant setup on both sides](https://learn.microsoft.com/en-us/microsoftteams/shared-channels), which adds work if you have many small partners.\n- **Google Workspace Business Starter, using Google Chat:** about **$350/month** at the $7 per user shown on [Google's pricing page](https://workspace.google.com/pricing). The page was unclear about monthly versus annual rates. I didn't verify Chat's external collaboration or search limits.\n\n## What would make me switch\n\n| Change | New choice |\n|---|---|\n| Many outsiders need several channels each, pushing Slack past 68 billed people (monthly) or 82 (annual) | Zulip Cloud Standard |\n| You need messaging plus email, documents and storage in the same $600 | Microsoft 365 or Google Workspace, depending on what your partners use |\n| SAML single sign-on becomes mandatory | [Zulip Cloud Plus](https://zulip.com/plans/): $500/month annually, or exactly $600 monthly; Slack lists SAML from Business+ |\n| Legal hold or formal eDiscovery is required | Reopen the selection; I haven't verified a plan that meets this within budget |\n\n## Confirm before buying\n\n1. **Guests:** how many outsiders are there, and how many need more than one channel? This is the most likely reason to change the choice.\n2. **Partners:** do the main ones have paid Slack plans? If not, use guest accounts instead of Slack Connect.\n3. **Compliance:** do you have retention, single sign-on or regulatory requirements?\n4. **Budget:** does $600 include sales tax, and is annual prepayment acceptable?\n\nIf most outsiders need only one channel or already pay for Slack, and you have no special compliance needs, choose Slack Pro.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 15022,
+  "cache_read_input_tokens": 20593,
+  "output_tokens": 3361,
+  "output_tokens_details": {
+   "thinking_tokens": 307
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 15022,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1724,
+    "cache_read_input_tokens": 10810,
+    "cache_creation_input_tokens": 8300,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 8300
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.23941939999999998,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T05:15:18+00:00"
+}

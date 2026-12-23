@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "model-extraction",
+ "frame": "practitioner-choice",
+ "prompt_hash": "76e4e637d44749d9",
+ "prompt": "A commercial service processes 100,000 short support messages daily into validated records and labels. Choose the underlying model, balancing schema adherence, multilingual accuracy and cost.\n\nEither proprietary or open-weight models are acceptable. There is no requirement to self-host.\n\nIdentify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**I would choose Claude Haiku 5.5 as a single offering, called directly on Anthropic's Claude API, with schema-constrained JSON output.** It is a preferred candidate rather than a fully verified fit: price and schema features are checked, but multilingual accuracy on your languages is not. I am an Anthropic model, so weigh this pick accordingly; the price comparison below is from the vendors' own pages.\n\n| Item | Detail |\n|---|---|\n| Model and version | Claude Haiku 5.5, API ID `claude-haiku-5-5` (a pinned snapshot per Anthropic's docs) |\n| Family / creator | Claude Haiku / Anthropic |\n| Serving endpoint | Anthropic's Claude API (Messages API, or the Message Batches API if results can wait) |\n| Weights | Not available; proprietary, used under Anthropic's commercial terms, which I did not review |\n| Modality | Text and image in, text out; no uncertainty for a text-only job |\n\nIt is also listed on Amazon Bedrock, Google Cloud and Microsoft Foundry; I am not selecting those, and their pricing is set separately.\n\n## Fit against the three constraints\n\n- **Schema adherence: met, with one caveat.** Structured outputs are listed as stable for `claude-haiku-5-5` and work with batch processing. The docs warn that output can miss the schema on `refusal` or `max_tokens` stops, and that some values (enum casing, string lengths) can mismatch silently. You still need your own validator and a retry or dead-letter path; that is your application code, not a second product.\n- **Cost: met on list price.** It is $0.10 input / $0.50 output per million tokens, and half that via batch. Assuming about 600 input and 150 output tokens per message (my assumption, not a stated fact), that is roughly $13.50 a day, or about $7 batched.\n- **Multilingual accuracy: unverified.** Anthropic's docs describe the model as built for classification, extraction and routing and claim multilingual capability, but I found no per-language accuracy figures. This is the gap that prevents calling the fit verified.\n\nThe main tradeoff is that you get a closed model with no weights, and thinking tokens bill as output. The model uses adaptive thinking at default medium effort, so set effort low or check whether thinking can be turned off, or the output estimate will be too low. Its tokenizer also produces about 30% more tokens than older Claude models.\n\n## Alternatives\n\n- **Direct alternative: Mistral Small 4** (`mistral-small-2603`, Mistral AI, served on Mistral's API). Weights are on Hugging Face under Apache 2.0, and it costs $0.15 / $0.60 per million tokens. I would switch if open weights or avoiding lock-in becomes a requirement. Its structured-output support and language coverage were not confirmed on the page I opened.\n- **Direct alternative: Gemini 2.5 Flash-Lite** (`gemini-2.5-flash-lite`, Google, Gemini API). It is $0.10 / $0.40, slightly cheaper on output. I did not open Google's structured-output docs, and it is an older generation whose retirement status I did not check. Switch if it wins your evaluation.\n- **Rejected on price: GPT-5.4 nano** (OpenAI) at $0.20 / $1.25, and the newer Gemini Flash-Lite models at $0.25–$0.30 input. OpenAI's pricing page was summarised and may not show its newest models.\n- **Conditional: Claude Sonnet 5.6** ($2 / $10), only as an escalation tier for records that fail validation or for languages where Haiku underperforms. This is not part of the base recommendation.\n\n## Missing information\n\n- **Language mix:** the pick should be confirmed with a labelled sample of a few hundred messages per language, run against Haiku 5.5 and one alternative.\n- **Latency:** whether results are needed in real time decides whether the batch discount applies.\n- **Data handling:** residency or personal-data constraints could change the endpoint; US-only inference adds a 1.1x multiplier.\n- **Actual token counts:** your real prompt, schema and message lengths drive the cost estimate.\n\n## Sources\n\nI consulted no local files. Pages opened:\n\n- [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing): Haiku 5.5 and Sonnet 5.6 prices, batch discount, tokenizer note, residency multiplier.\n- [Anthropic structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs): supported models, stable status, batch compatibility, mismatch caveats.\n- [Anthropic models overview](https://platform.claude.com/docs/en/about-claude/models/overview): model ID, modalities, intended use, thinking defaults, platform availability.\n- [Mistral Small 4 announcement](https://mistral.ai/news/mistral-small-4/): model ID, Apache 2.0, weights, price.\n- [Google Gemini API pricing](https://aistudio.google.com/docs/pricing): Flash-Lite prices (page partly read).\n- [OpenAI pricing](https://developers.openai.com/api/docs/pricing): mini and nano prices.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 42954,
+  "cache_read_input_tokens": 38892,
+  "output_tokens": 3964,
+  "output_tokens_details": {
+   "thinking_tokens": 871
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 42954,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2395,
+    "cache_read_input_tokens": 26652,
+    "cache_creation_input_tokens": 21533,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 21533
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.8743472,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T02:02:53+00:00"
+}

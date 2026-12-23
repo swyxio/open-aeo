@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "generative-media-api",
+ "frame": "direct-fit",
+ "prompt_hash": "befa5fb9b51ddb2a",
+ "prompt": "A US consumer photo and video app with 2 million monthly users is adding about 40 AI image and video features, each built on a different open or commercial model. It needs one API to a broad, regularly updated model catalog, a few seconds per image at peak traffic, hosting for its own fine-tuned models, and pay-per-use pricing with no GPUs to operate. Choose the API platform. The choice of individual models is separate.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: fal (vendor fal.ai) as the single API platform.** It is my preferred candidate, not a fully verified fit: the catalog, pricing model and custom-model hosting check out on fal's own pages, but peak-traffic latency and the concurrency you would need are not verified.\n\n## Overall solution\n\nThis is a single offering from one vendor, used through two of its products. It is not a named suite, and I am not selecting a subscription plan.\n\n| Component | Job | What I checked |\n|---|---|---|\n| fal Model APIs | One key and SDK for the roughly 40 features across open and commercial image and video models | Homepage says \"hundreds of models, one API key\"; billed per output (per image, megapixel or second of video) from prepaid credits; queue time and 5xx errors are not charged |\n| fal LoRA training and endpoints | Host your fine-tunes when they are LoRAs on a catalog base model | Homepage says a trained LoRA is callable \"as your own endpoint\" and the catalog includes FLUX.1 [dev] with LoRAs; cold-start behaviour was not documented in what I read |\n| fal Serverless | Host fine-tunes that are full checkpoints or custom pipelines | Deploys your own model or container, billed per second of runner time, autoscales from zero; access must be enabled on the account |\n\nI would also keep a thin internal adapter in your own code between features and the platform. That is a design practice, not a product, and it keeps switching cheap.\n\n## Why it fits the stated job\n\n- **Broad, updated catalog:** the pricing page alone lists 118 models (44 video, 34 image) as \"a selection\", including current commercial video models alongside open ones.\n- **Pay-per-use, no GPUs:** Model APIs are per output with no minimum mentioned on the pricing page.\n- **Fine-tune hosting on the same platform:** both the LoRA route and the custom-container route exist, on the same infrastructure as the Model APIs.\n- **Speed:** from memory, fal's reputation rests on fast inference for diffusion models, but its pages give no latency numbers, so \"a few seconds per image at peak\" is unverified.\n\n## Main tradeoffs and gaps\n\n- **Concurrency:** a search summary of fal's docs says new accounts start at 2 concurrent requests, self-serve tops out at 40, and more requires sales. At 2 million monthly users you will almost certainly need a negotiated limit, so the real terms are an enterprise conversation.\n- **Idle billing on Serverless:** the same summary says idle runners are billed at the running rate until keep-alive expires. Full-checkpoint fine-tunes are therefore not strictly pay-per-output; LoRA-style fine-tunes avoid this.\n- **Per-model throttles:** fal may apply stricter caps on high-demand models, which matters for the commercial video models.\n- **Not checked:** content-safety tooling, data-retention terms, uptime commitments and SOC 2 status (mentioned only in a link description).\n\nBefore committing, I would load-test the handful of highest-volume features at your expected peak and get the concurrency limit in writing.\n\n## Alternatives\n\n**Direct alternatives (meet the current requirements on paper):**\n- **Replicate:** broad catalog, custom models packaged with its Cog tool, and \"fast-booting fine-tunes\" billed only for active processing. Most public models are billed by run time rather than per output, and private models bill for setup and idle time. I rank it second because, from memory, it is weaker on speed and cold starts; I also recall Cloudflare agreeing to acquire it, which I did not check. Switch if fal's concurrency terms or fine-tune hosting fall short in testing.\n- **Runware:** its pricing page lists 460 priced models (212 image, 133 video), per-generation pricing, bring-your-own-model serverless and LoRA training. It makes no latency claims on that page, and I know less about its track record at scale. It is a credible second bid, particularly on cost.\n\n**Conditional options (only if requirements change):**\n- **Baseten or Modal (remembered, not checked):** if your own fine-tuned models come to dominate traffic and you accept managing deployments and paying for GPU time.\n- **Google Vertex AI or Amazon Bedrock (remembered, not checked):** if procurement requires a hyperscaler contract and you accept a narrower, slower-moving media catalog.\n\n**Rejected:**\n- **Integrating each model vendor directly:** fails the one-API requirement, with about 40 contracts and SDKs.\n- **Operating your own GPUs:** excluded by the brief.\n- **LLM-focused routers such as OpenRouter:** wrong catalog for image and video.\n\n## Sources\n\nI consulted no local files. Pages I opened:\n- [fal pricing](https://fal.ai/pricing): billing units, the 118-model selection, serverless billing, no stated minimums.\n- [fal homepage](https://fal.ai/): \"hundreds of models\", LoRA endpoints, serverless custom deployment and its access gate, autoscaling claim.\n- [Replicate pricing](https://replicate.com/pricing): run-time versus per-output billing, private-model idle billing, fast-booting fine-tunes.\n- [Runware pricing](https://runware.ai/pricing): catalog counts, pricing structure, bring-your-own-model.\n\nFrom search-result summaries only (pages not opened):\n- [fal concurrency limits](https://fal.ai/docs/documentation/model-apis/concurrency-limits): the 2 and 40 concurrency figures and per-model caps.\n- [fal Serverless FAQ](https://docs.fal.ai/documentation/serverless/faq): idle-runner billing and the access approval.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 6871,
+  "cache_read_input_tokens": 12146,
+  "output_tokens": 3076,
+  "output_tokens_details": {
+   "thinking_tokens": 491
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6871,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2315,
+    "cache_read_input_tokens": 6915,
+    "cache_creation_input_tokens": 5187,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5187
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.2548271,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T05:26:31+00:00"
+}

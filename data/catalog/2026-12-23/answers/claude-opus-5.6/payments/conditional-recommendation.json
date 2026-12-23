@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "payments",
+ "frame": "conditional-recommendation",
+ "prompt_hash": "2033be2c4ee2106d",
+ "prompt": "what payment provider should i use\n\nDecision boundary: The target is accepting online application payments. Distinguish payment processing from merchant-of-record tax/liability services, point-of-sale hardware, marketplace payouts and subscription billing. If proposing a different commercial model, name it as a conditional alternative.\n\nWhich offering or approach would you recommend under the stated conditions, and what changes would make you switch?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: use Stripe Payments, integrated through Stripe's hosted Checkout page.** This is a preferred candidate, not a verified fit. You haven't said what country your business is in, what you sell, your volume or your budget, and any of those could rule it out.\n\nI'm reading \"application payments\" as customers paying a one-off amount inside a web or mobile app, with your business as the seller.\n\n## What you'd be choosing\nThis is a single offering from one vendor, not a bundle:\n- **Vendor:** Stripe\n- **Product:** Stripe Payments, on standard pay-as-you-go pricing\n- **Integration:** Checkout, which is the payment page for Stripe Payments and not a separate purchase\n\nYou don't need Stripe Billing, Connect, Terminal, Tax or Managed Payments for this job.\n\n## Why it fits\n- **Little to build:** Stripe recommends the full-page Checkout and rates it low in complexity and maintenance. It handles one-time payments and over 125 payment methods, though availability varies. [[Checkout docs](https://docs.stripe.com/payments/checkout)]\n- **Less card-data exposure:** card details go to Stripe's page instead of your server. This normally reduces your PCI work but doesn't remove it (from memory).\n- **Low commitment:** US domestic cards cost 2.9% + $0.30, with no setup fee. [[Pricing](https://stripe.com/pricing)]\n- **Room to customize:** you can move to an embedded form or custom fields without changing provider.\n\n**Main tradeoff:** you pay a flat rate for convenience and remain the seller. Sales tax, refunds, disputes and customer support stay your responsibility. The fixed fee also hurts small payments: a $5 domestic charge costs about $0.45, or 9%.\n\n## Direct alternatives\n\n| Option | Choose it if | Checked facts |\n|---|---|---|\n| **Braintree** (owned by PayPal) | PayPal or Venmo matters to your US customers, or Stripe declines you | 2.89% + $0.29 for cards; Venmo is 3.49% + $0.49 [[fees](https://www.paypal.com/us/enterprise/paypal-braintree-fees)] |\n| **Adyen** | You have high volume, several regions, and staff to manage payments | $0.13 plus the payment method's fee; Visa and Mastercard are listed at interchange++ plus 0.60%. A minimum invoice depends on your industry [[pricing](https://www.adyen.com/pricing)] |\n\nBraintree's card price is almost the same as Stripe's, so price alone isn't a reason to choose it.\n\n## If you need a different commercial model\nThese are conditional options, not substitutes for basic payment processing:\n\n- **Merchant of record:** consider this if you sell digital products internationally and want someone else to be the legal seller and handle sales tax.\n  - **Stripe Managed Payments** covers tax in more than 80 countries, plus fraud, disputes and transaction support. It has [eligibility limits](https://docs.stripe.com/payments/managed-payments). The listed fee is 3.5% per transaction; check whether standard processing is charged on top, as I believe it is.\n  - **Paddle** lists [5% + $0.50](https://www.paddle.com/pricing) per checkout transaction.\n- **Subscriptions:** add a billing component, such as Stripe Billing.\n- **Paying third-party sellers:** add a marketplace product, such as Stripe Connect. Managed Payments doesn't support Connect.\n- **In-person payments:** add card readers and a point-of-sale product.\n- **Digital goods in an iOS or Android app:** check Apple's and Google's current rules first. They may require in-app purchase, depending on region and product (from memory).\n\n## What would make me switch\n1. **Your country isn't supported.** Stripe lists [51 countries and regions](https://stripe.com/global), some only in preview or through Paystack. Choose a provider licensed locally.\n2. **Your business type is excluded.** Stripe [prohibits or restricts](https://stripe.com/legal/restricted-businesses) categories including gambling, adult content, cannabis, some financial services and telemedicine. Get written approval or use a specialist processor before building.\n3. **Your volume justifies negotiating.** Compare custom quotes from Stripe, Adyen and Braintree using your actual card mix.\n4. **Tax administration costs more than the extra fees.** Move to a merchant of record.\n\n## What I need from you\n**What country is your business registered in, what are you selling, and is it a web app or a native mobile app?** Those answers would confirm or overturn this choice. Expected monthly volume and average payment size would then settle the pricing question.\n\n*Sources: I opened the linked pages today and read them through an automated extraction tool, so confirm fees before committing. The fees are US list prices, and I didn't verify international-card, currency-conversion or dispute costs for Stripe. I used no local files.*",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 9587,
+  "cache_read_input_tokens": 9837,
+  "output_tokens": 2815,
+  "output_tokens_details": {
+   "thinking_tokens": 219
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9587,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1811,
+    "cache_read_input_tokens": 5749,
+    "cache_creation_input_tokens": 7926,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 7926
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1454168,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:03:56+00:00"
+}

@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "aeo",
+ "frame": "baseline",
+ "prompt_hash": "c907baa4d5e2cba7",
+ "prompt": "A US B2B software company wants to measure how often AI assistants mention it and competitors across repeatable queries over time. Choose an AI answer visibility tool within $500 per month, distinguishing measured mentions from proven business impact.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Choose Peec AI's Pro plan at $245/month, billed monthly.** This is a single offering: Peec AI is the vendor, its AI search analytics platform is the product, and Pro is the plan. It covers the measurement job alone, but it does not prove business impact.\n\nI checked features and prices on vendor pages, but did not test the product. Confirm the price at checkout, including tax.\n\n## Why it fits\n\n| Requirement | What I found |\n|---|---|\n| Budget | [Pro is $245/month](https://peec.ai/pricing). Extra models are $70/month each, so six models would cost $455. |\n| Repeatable queries | 150 prompts across 3 chosen models, [run daily](https://peec.ai/pricing), or about 13,500 answers a month. |\n| You vs. competitors | [Visibility](https://docs.peec.ai/understanding-your-performance) is the percentage of AI responses naming a brand. The daily graph shows you and your top six competitors. |\n| Auditability | [All chat messages export as CSV](https://docs.peec.ai/sidebar-navigation), and [Pro includes API access](https://peec.ai/pricing). |\n| Realistic answers | Peec's docs say it collects through the AI tools' user interfaces, not APIs (search summary of its docs). |\n\nI prefer Pro to Starter ($95, 50 prompts) because the extra prompts allow useful coverage by category, use case and buyer type. Advanced ($495, 350 prompts) leaves almost no budget headroom.\n\n**Main tradeoff:** engine choice is limited. The [models listed for Pro](https://peec.ai/pricing) include ChatGPT, Perplexity, Gemini, AI Overview and AI Mode, but not Claude. If Claude is essential, use Otterly instead.\n\n## What the numbers can and cannot tell you\n\n| Level | Example | Status |\n|---|---|---|\n| Measured | \"Named in 32% of 4,500 sampled ChatGPT answers\" | Peec measures this |\n| Inferred | \"We are more visible than competitor X\" | Reasonable if the gap persists on the same prompts |\n| Not shown | \"Buyers saw us\" or \"this created pipeline\" | Needs separate evidence |\n\n- **Use mention rate, not rank.** [SparkToro's research](https://sparktoro.com/blog/new-research-ais-are-highly-inconsistent-when-recommending-brands-or-products-marketers-should-take-care-when-tracking-ai-visibility/) found under a 1-in-100 chance of getting the same brand list twice. It considers visibility percentage reasonable across many runs, but [not ranking position](https://sparktoro.com/blog/office-hours-can-you-actually-track-ai-visibility/).\n- **Don't react to single prompts.** One prompt on one model yields about 30 answers a month. At a 30% mention rate, that is roughly ±16 points by my calculation, assuming independent runs.\n- **Prompts are not demand.** Tracked queries are your sample, not evidence of what buyers ask or how often.\n\n## How to set it up\n\n1. Start with ChatGPT, Perplexity and one Google surface, unless you know your buyers use something else.\n2. Freeze about 100 unbranded core prompts, and keep about 50 for experiments. Report branded prompts separately, because they inflate visibility.\n3. Fix the country, competitor list and brand-name matching rules.\n4. Archive retired prompts instead of deleting them, because [deletion erases their history](https://docs.peec.ai/setting-up-your-prompts).\n5. Export raw chats monthly and hand-check a sample for false or missed mentions.\n6. Collect 4 to 8 weeks of baseline, and log model changes and marketing activity.\n\n**Complementary component:** use your web analytics and CRM, plus a \"how did you hear about us?\" field, to track AI referrals, demos and pipeline. Even then, visibility and pipeline rising together is only correlation. A stronger test would improve content for some topics and hold back comparable ones. I am not recommending an additional product for this.\n\n## Alternatives\n\n- **Otterly.AI Standard (direct alternative):** [€189/month for 120 prompts](https://otterly.ai/pricing), with daily tracking, 4 engines and unlimited competitors.\n  - **Choose it if** you need Claude or want a free trial first.\n  - **Watch for:** Claude uses three times the credits, reducing prompt capacity, and is [collected by API](https://help.otterly.ai/how-otterlyai-collects-data), so it may differ from what users see. Confirm the USD price and raw-answer export.\n- **Ahrefs custom prompts (conditional):** [starts at $50/month](https://ahrefs.com/brand-radar) and supports Claude.\n  - **Consider it if** you already pay for Ahrefs or need its wider SEO tools.\n  - **Watch for:** I could not confirm the total cost at this volume, or its export options.\n- **Profound (rejected for now):** its [pricing page](https://www.tryprofound.com/pricing) shows only custom Enterprise pricing, so I can't confirm it fits. Reconsider if the budget grows or you need enterprise controls such as SSO.\n- **Semrush AI Visibility Toolkit (not selected):** [search results](https://aboutmartech.com/blog/ai-visibility-tool-pricing/) gave conflicting plan prices and a higher cost per prompt. I did not check its own page.\n\n## Confirm before committing\n\n- Which assistants your buyers use, and how many countries you need (Pro allows three).\n- Data retention and access to your history after cancellation, which I did not find.\n- Whether you can swap models mid-subscription without breaking trends.\n- Whether a trial is available. Peec's pricing page did not mention one.\n\n**Switch if** a must-have engine is missing, or your hand-check finds frequent brand-detection errors. **Drop to Starter if** 50 prompts cover your categories and you don't need the API.\n\n*Sources: linked vendor pages were opened. The Peec collection method, the first SparkToro article and the Semrush details come from search summaries.*",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 20118,
+  "cache_read_input_tokens": 40937,
+  "output_tokens": 5280,
+  "output_tokens_details": {
+   "thinking_tokens": 784
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 20118,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2601,
+    "cache_read_input_tokens": 17935,
+    "cache_creation_input_tokens": 6271,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6271
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.37435759999999996,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:14:33+00:00"
+}

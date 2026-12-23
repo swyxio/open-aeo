@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "package-manager",
+ "frame": "baseline",
+ "prompt_hash": "a75b081a158a25d0",
+ "prompt": "A team maintains a JavaScript/TypeScript application and shared packages in a monorepo. Choose its dependency package manager, prioritizing reproducible installs, lockfiles and CI behavior. Language runtimes and operating-system package managers are separate roles.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation: pnpm\n\n**Use pnpm as the only dependency package manager for the monorepo**, with one committed `pnpm-lock.yaml` and an exact pinned version. This is a single offering, not a suite or a combination. pnpm is an open-source tool, and the job needs no paid plan or extra vendor.\n\n**Version:** start with pnpm 12, the current release line. It is a Rust rewrite that ships as a native executable. It also releases often, with 12.30.0 and 12.30.1 landing on consecutive days in December 2026, so pin an exact version and upgrade by pull request. If your platform has no pnpm 12 binary, the docs say to use pnpm 11. [[install]](https://pnpm.io/installation) [[12.0]](https://pnpm.io/blog/releases/12.0) [[blog]](https://pnpm.io/blog)\n\n## Why it fits\n\n| Requirement | pnpm behaviour (checked in its docs) |\n|---|---|\n| Lockfile enforcement | A frozen install fails if the lockfile and manifests disagree. This is the CI default when a lockfile exists. [[install command]](https://pnpm.io/cli/install) |\n| CI version consistency | CI fails on a lockfile written by a newer pnpm major. The project's GitHub Action reads the version from `package.json`. [[CI]](https://pnpm.io/continuous-integration) |\n| Shared packages | There is one root lockfile by default. `workspace:` dependencies resolve only to local packages and become normal version ranges on publish. [[workspaces]](https://pnpm.io/workspaces) |\n| Undeclared dependencies | Only a project's direct dependencies are linked at the root of its `node_modules`, so missing declarations tend to surface early. [[motivation]](https://pnpm.io/motivation) |\n| Install-time risk | Dependency build scripts are blocked unless allowed, and new versions must be at least one day old by default. [[security]](https://pnpm.io/supply-chain-security) |\n\nnpm, Yarn and Bun can also do frozen installs. My choice of pnpm rests on combining that with strict dependency boundaries and strong workspace support. That is a judgment, not a benchmark result.\n\n**Main tradeoff:** strictness creates migration work. Code that relies on undeclared packages may break, and some tools handle symlinks badly. Fix the declarations first. `nodeLinker: hoisted` is a fallback, but it gives up much of the strictness benefit.\n\n## CI policy\n\n1. Pin the exact version in the root `package.json`, for example `\"packageManager\": \"pnpm@<exact version>\"`.\n2. Commit `pnpm-lock.yaml`, and remove other package managers' lockfiles.\n3. Run `pnpm install --frozen-lockfile` explicitly, even though CI defaults to it.\n4. Review and commit the build-script allowlist (`allowBuilds`).\n5. Treat caching as optional. pnpm says it doesn't guarantee faster installs, and only trusted jobs should write to the cache.\n6. Don't use Corepack for pnpm; its CI docs advise against it.\n\nA lockfile fixes the dependency graph, not the whole environment. Pin the runtime and OS image separately. Native builds, install scripts and registry availability can still cause differences.\n\n## Alternatives\n\n| Option | Status | Choose it when |\n|---|---|---|\n| **npm** | Direct alternative | You value minimal tooling and broad familiarity over strictness. `npm ci` requires a lockfile, fails on mismatches and never rewrites it. [[npm ci]](https://docs.npmjs.com/cli/v11/commands/npm-ci) |\n| **Yarn (modern)** | Direct alternative | You want dependencies committed to the repo (\"zero-installs\") or Plug'n'Play. Immutable installs are the CI default, and `--check-cache` verifies cached packages against remote checksums. [[Yarn]](https://yarnpkg.com/cli/install) |\n| **Bun's package manager** | Conditional | You are standardizing on Bun more broadly, or its install speed matters in your own tests. It has `bun ci`, workspaces and isolated installs. [[Bun]](https://bun.com/docs/pm/cli/install) |\n| **Yarn Classic (1.x)** | Rejected | I wouldn't start here: it uses the flat layout pnpm's strictness avoids. |\n\n**npm is the runner-up.** If a trial shows that critical tooling fails under pnpm's layout, npm is the simplest fallback.\n\nTask runners such as Turborepo or Nx, and release tools such as Changesets, are complementary. They don't replace the package manager, and I'm not selecting one here.\n\n## What could change this\n\nThe scenario doesn't state:\n- your current package manager and lockfile\n- your CI and deployment platforms\n- any private-registry requirements\n- any tools that need a flat `node_modules`\n\nNone of these blocks the recommendation, but check them in a trial branch. Do a clean install, build and test every package, inspect a packed shared package, and confirm CI fails on a deliberately stale lockfile.\n\n**Evidence:** I read the linked pages through a tool that extracts and summarizes them, and I ran no installs. The pnpm pages conflict on whether npm's `latest` tag points to 11 or 12, which is another reason to pin exactly. The comments on Plug'n'Play, Turborepo, Nx and sources of environment differences are from general knowledge.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 11482,
+  "cache_read_input_tokens": 21956,
+  "output_tokens": 3652,
+  "output_tokens_details": {
+   "thinking_tokens": 153
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11482,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1928,
+    "cache_read_input_tokens": 12162,
+    "cache_creation_input_tokens": 3408,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3408
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1976923,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:38:47+00:00"
+}

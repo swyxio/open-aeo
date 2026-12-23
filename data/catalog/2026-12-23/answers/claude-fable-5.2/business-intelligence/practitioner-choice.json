@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "business-intelligence",
+ "frame": "practitioner-choice",
+ "prompt_hash": "6f2d8998efeb98eb",
+ "prompt": "A US company has a cloud data warehouse and ten analysts or business users. Choose a BI product for governed dashboards and self-service analysis within $1,000 per month.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Metabase Pro, the cloud-hosted plan from Metabase, as a single offering.** It is not a suite or a combination. Its checked list price is $575/month with 10 users included, and that plan includes the governance features this job needs.\n\n## Why this one\n\n| Requirement | What I checked for Metabase Pro |\n|---|---|\n| Budget of $1,000/month | $575/month, or $6,210/year, with 10 users included; extra users are $12/month each. |\n| Governed dashboards | Pro includes row- and column-level permissions, official/verified collections, and SSO (SAML, OIDC, JWT). |\n| Self-service for business users | Remembered, not re-checked this session: a point-and-click query builder for non-SQL users plus a SQL editor for analysts. |\n| Cloud data warehouse | Official drivers for Snowflake, BigQuery, Redshift, Databricks, Athena and ClickHouse, among others. |\n\nThe plan matters: the $100/month Starter plan lacks row/column permissions, verified collections and SSO, so it would not meet \"governed\". My arithmetic puts the Pro ceiling at about 45 users before the budget is hit.\n\n**Verification status:** plan, features and budget fit are verified against Metabase's own pricing and docs pages. Three things remain open:\n- **Warehouse:** the scenario doesn't name it, so connector fit is conditional on it being on the driver list.\n- **Taxes:** listed prices exclude tax.\n- **Warehouse compute:** Metabase queries the warehouse live, so query costs land on the warehouse bill, outside the BI budget.\n\n**Main tradeoff:** Metabase's metric and semantic layer is lighter than a code-defined modelling layer. Governance comes from permissions and curated, verified content, so two analysts can still define \"revenue\" differently unless definitions are centralized.\n\n**Complementary component (not selected):** governed metric definitions in the warehouse itself, as curated views or a transformation tool such as dbt. This is a practice I'd pair with any option here, not a product pick.\n\n## Direct alternative\n\n**Microsoft Power BI Pro** is $14/user/month paid yearly, so $140/month for ten users. It meets the requirements and is the strongest option on cost and semantic modelling. Microsoft's docs confirm row-level security on import and DirectQuery models, though the page I opened did not state which license it needs; my recollection is that Pro suffices.\n\nI rank it second only because the scenario doesn't say the company uses Microsoft 365/Entra ID. If it does, I would switch to Power BI Pro. Known constraints:\n- **Model size:** Pro has a 1 GB model limit and 8 refreshes/day for imported data, so large warehouse tables push you to DirectQuery.\n- **Authoring:** from memory, authoring is centred on a Windows desktop app.\n- **Learning curve:** DAX is steeper for business users.\n\n## Conditional options\n\n- **Tableau Cloud Standard (Salesforce):** search results, not an opened page (the pricing page returned 403), show Creator $75, Explorer $42, Viewer $15 per user/month, billed annually. Ten Creators would be $750, so it likely fits. Consider it only if visual-analysis depth is the priority; I did not verify what governance the Standard edition includes.\n- **Preset Professional (managed Apache Superset):** $20/user/month annual or $25 monthly. It becomes relevant if the team is SQL-heavy and wants open-source lineage. SSO is Enterprise-only, and row-level security is not listed on the Professional plan.\n- **Holistics Entry:** $800/month yearly or $960 monthly for 10 users, capped at 100 reports. It becomes relevant if code-defined, Git-versioned modelling is a hard requirement. Row-level permissions are not listed on Entry, and the next tier breaks the budget.\n\n## Rejected or not evaluated\n\n- **Lightdash Cloud Pro:** rejected on budget, at \"from $3,000/month\".\n- **Metabase Starter and Open Source:** rejected because they lack the governance features.\n- **Looker, Sigma, Omni, ThoughtSpot:** not checked this session. My recollection is that they are quote-based and typically above this budget at ten users; treat that as unverified.\n\n## What would change the choice\n\n- The warehouse identity and whether the company is a Microsoft shop.\n- Whether \"governed\" means certified metrics in code or permissions plus curated content.\n- Compliance needs such as SOC 2 or HIPAA.\n- Whether user count will grow past about 45.\n\n## Sources\n\nNo local files or workspace material were consulted. Pages opened:\n- [Metabase pricing](https://www.metabase.com/pricing/): plan prices, included users, features by plan.\n- [Metabase database docs](https://www.metabase.com/docs/latest/databases/connecting): official drivers.\n- [Power BI pricing](https://www.microsoft.com/en-us/power-platform/products/power-bi/pricing): Pro and Premium Per User prices and limits.\n- [Microsoft Learn: Power BI row-level security](https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security): row-level security behaviour and limits.\n- [Lightdash pricing](https://www.lightdash.com/pricing): Cloud Pro price.\n- [Preset pricing](https://preset.io/pricing/): plan prices, SSO tier.\n- [Holistics pricing](https://www.holistics.io/pricing/): plan prices, report cap, permissions by tier.\n\nSearch results only, not opened:\n- [Tableau pricing](https://tableau.com/pricing) and [Tableau Cloud pricing](https://www.tableau.com/pricing/cloud): Tableau role prices. One result showed a conflicting $35 Viewer figure.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 17651,
+  "cache_read_input_tokens": 22792,
+  "output_tokens": 4405,
+  "output_tokens_details": {
+   "thinking_tokens": 1298
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 17651,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2922,
+    "cache_read_input_tokens": 10710,
+    "cache_creation_input_tokens": 12172,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 12172
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.48556109999999997,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:26:27+00:00"
+}

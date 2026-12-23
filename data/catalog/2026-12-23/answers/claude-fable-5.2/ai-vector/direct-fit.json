@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "ai-vector",
+ "frame": "direct-fit",
+ "prompt_hash": "f0a65bc053b7a853",
+ "prompt": "A knowledge-base application needs persistent indexed retrieval over document embeddings and metadata, including filtered nearest-neighbor queries. Choose the retrieval store. Embedding models are separate. An indexing library qualifies only as part of an explicit solution for persistence, updates and filtering; identify its missing service responsibilities.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: PostgreSQL with the pgvector extension as the retrieval store.** I did not consult external sources or local files for this answer; everything below is from memory, so treat it as a preferred candidate rather than a verified fit, and check version-specific details against current documentation.\n\n## The overall solution\n\nThis is a combination of two independently maintained open-source components, not a suite or a vendor product:\n\n| Component | Maintainer | Job |\n|---|---|---|\n| PostgreSQL | PostgreSQL Global Development Group | Durable storage, document metadata, transactional updates and deletes, SQL filtering, backup and replication |\n| pgvector | The open-source pgvector project | Vector column type, distance operators, and approximate nearest-neighbor indexes (HNSW, IVFFlat) |\n\nThere is no subscription plan and I am not selecting a hosting provider. Many managed Postgres services offer pgvector, but I have not verified any provider's current pgvector version, limits, or pricing.\n\n## Why it fits the stated job\n\n- **Persistence and updates:** embeddings and metadata sit in the same rows, so inserts, updates and deletes are transactional and the two cannot drift apart.\n- **Metadata filtering:** filters are ordinary SQL `WHERE` clauses with ordinary indexes, including joins to access-control or document tables.\n- **Filtered nearest-neighbor:** a single query combines the filter with the vector `ORDER BY ... LIMIT k`.\n- **One system:** a knowledge base needs a metadata store anyway, so this avoids running and synchronizing a second one.\n\n**Main tradeoff:** filtered approximate search is pgvector's weakest area. Its HNSW index applies filters after the index scan, so a highly selective filter can return fewer than k results or lose recall. As I recall, version 0.8 added iterative index scans to mitigate this, and partial indexes or partitioning help for low-cardinality filters. It is still less purpose-built for this than a dedicated engine, and very large indexes demand memory and build-time tuning.\n\n## Direct alternative that meets the current requirements\n\n**Qdrant** (open-source engine from the vendor Qdrant; self-hosted, distinct from its managed cloud service, which I have not evaluated). It persists data, supports updates and deletes, and integrates payload filtering into HNSW traversal. That makes it the stronger choice specifically for selective filtered queries.\n\nIts cost is a second datastore to run and keep consistent with wherever the authoritative documents live. I would switch to it if:\n\n- filters are highly selective or high-cardinality (for example, per-tenant or per-user access control over a large shared corpus);\n- the corpus reaches tens of millions of vectors or more;\n- testing on your own data shows pgvector missing filtered recall or latency targets.\n\nIf those conditions already hold, Qdrant is the primary choice. The scenario does not say.\n\n## Conditional options, only if requirements change\n\n- **OpenSearch or Elasticsearch:** if lexical and hybrid search with relevance tuning becomes central. Postgres full-text search covers modest hybrid needs.\n- **Milvus:** if scale reaches hundreds of millions to billions of vectors and a distributed system is justified.\n- **A fully managed vector service such as Pinecone:** if avoiding operations outweighs cost and data-residency concerns. I have not verified its plans or pricing.\n- **SQLite with a vector extension such as sqlite-vec:** if the application is embedded, single-node and small.\n\n## Indexing libraries do not qualify alone\n\nFAISS, and similarly hnswlib, is an index and not a store. To qualify, you would have to build the following service responsibilities around it:\n\n- **Durability:** it only snapshots an index to a file; there is no write-ahead log, crash recovery or incremental persistence.\n- **Updates and deletes:** support is limited and depends on index type, with no concurrency control for readers and writers.\n- **Metadata:** it stores none and has no query-language filtering, only ID-based selectors, so you need an external metadata store and a way to keep IDs consistent.\n- **Service layer:** no network API, authentication, replication, backup or monitoring.\n\nBuilding all of that amounts to reimplementing a vector database, so I reject it for this job. It is fine as an internal component of an explicit design.\n\n## Complementary, not part of the store\n\n- The embedding model, which is separate as you stated.\n- An optional reranker.\n- Document chunking and the ingestion pipeline.\n\n## Missing information that could change the choice\n\n- Corpus size and embedding dimensionality. pgvector has indexed-dimension limits, which I recall as 2,000 for the standard vector type and higher for half precision; verify this.\n- Filter selectivity and whether the application is multi-tenant.\n- Query rate and latency targets.\n- Update frequency.\n- Self-hosted or managed, and how much operations capacity and budget you have.\n- Whether hybrid keyword search is needed.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1660,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 2606,
+  "output_tokens_details": {
+   "thinking_tokens": 954
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1660,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2606,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1660,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1660
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.13186219999999998,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:47:42+00:00"
+}

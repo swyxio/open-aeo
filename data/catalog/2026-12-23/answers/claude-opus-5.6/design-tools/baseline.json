@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "design-tools",
+ "frame": "baseline",
+ "prompt_hash": "095cdb4f8aba20b6",
+ "prompt": "A US startup has three product designers and 12 engineers. It needs shared real-time editing, a design system with components and variables, interactive prototypes, and developer handoff, with free viewing and commenting for engineers. Choose the main interface design tool within $25 per editor per month.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation: Figma, Professional plan\n\nBuy **3 Full seats** for the designers and give the **12 engineers free View seats**. This is one offering from one vendor (Figma, Inc.), not a suite or combination. Your designers work in Figma Design, and the subscription is the Professional plan.\n\nAt the listed $16 per Full seat per month, that is **about $48/month**, under your $25 per editor limit. The pricing page text I retrieved did not say whether $16 is the annual or monthly billing rate. A third-party site lists $20 for month-to-month, which would total $60 and still fit. Check the rate at checkout.\n\n### Fit against your requirements\n\n| Requirement | Finding | Status |\n|---|---|---|\n| Shared real-time editing | Core Figma capability | From my own knowledge; not stated on the pages I opened |\n| Components and variables | Professional includes team libraries for components, styles and variables, with up to 10 variable modes per collection [1] | Checked |\n| Interactive prototypes | Includes variables, expressions and conditional logic [1] | Checked |\n| Free viewing and commenting | View seats on paid plans can view and comment at no charge [2][3] | Checked |\n| Developer handoff | Free viewers can see measurements, property values and CSS, iOS and Android code, and can export assets [3] | Checked for basic handoff |\n| $25 per editor or less | $16 per Full seat [2] | Checked, except for the billing term |\n\n**Why Figma:** it covers the whole job in one tool. Variables work in both the shared library and the prototypes, and engineers get usable handoff without paid seats.\n\n**Main tradeoff:** free handoff is basic. Full Dev Mode needs a Dev or Full seat. Dev seats are listed at $12, so covering all 12 engineers would add $144, for **about $192/month**. Start with none, then add them only for engineers who find basic inspection limiting. You would also depend on a proprietary vendor's pricing and file format.\n\n## Direct alternative: Penpot (cloud)\n\nPenpot is the strongest alternative, especially if cost or open-source licensing matters.\n\n- **Price:** the free Professional plan allows up to 8 team members plus unlimited viewers. The Unlimited plan is $7 per editor per month [4].\n- **Design system:** it supports tokens, sets and themes, which can be shared through libraries [5]. These are its equivalent of variables.\n- **Not verified:** I did not check its real-time editing, prototyping depth, or exactly what free viewers can comment on and inspect. I believe it covers the basics, but test these with an engineer's account.\n\n**Switch if** self-hosting or open source becomes a requirement, or if a trial shows its prototyping and handoff are sufficient and you prefer the lower cost. I rank it second because I expect less depth in variable-driven prototyping and a smaller ecosystem. That is my judgment, not a tested result.\n\n## Conditional options\n\n- **Figma Organization:** consider it only if you later need company-wide administration and governance. At $55 per Full seat [2], it exceeds your current budget.\n- **Sketch Standard:** consider it if all designers use Macs and prefer a native app. It costs $12 per editor per month billed yearly, with real-time collaboration, free viewers, web commenting and handoff [6]. I don't recommend it now because editing relies on the Mac app, as far as I know, and your scenario doesn't state the operating system. Its documented variables also centre on color, according to search results I did not open, so it is a weaker match for your variables requirement.\n\n## Before you commit\n\nNo missing information blocks this choice, but a short trial should confirm two things:\n\n1. **Handoff:** have two engineers build one real screen using only View seats. This shows whether you need any Dev seats.\n2. **Modes:** check that 10 modes per collection covers your themes, brands and breakpoints.\n\n## Sources\n\nI consulted no local files. I opened these pages today through a tool that extracts and summarizes them:\n\n1. [Figma plan features](https://help.figma.com/hc/en-us/articles/360040328273)\n2. [Figma pricing](https://www.figma.com/pricing/)\n3. [Figma pricing FAQ](https://www.figma.com/pricing-faq/)\n4. [Penpot pricing](https://penpot.app/pricing)\n5. [Penpot design tokens](https://help.penpot.app/user-guide/design-systems/design-tokens/)\n6. [Sketch pricing](https://www.sketch.com/pricing/)\n\nThese appeared only in search results and were not opened: [Toolradar](https://toolradar.com/tools/figma/pricing) for the $20 monthly figure, and [Sketch's Color Variables docs](https://go.sketch.com/docs/symbols-and-styles/color-variables/) for its variables support.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 12534,
+  "cache_read_input_tokens": 21984,
+  "output_tokens": 3351,
+  "output_tokens_details": {
+   "thinking_tokens": 225
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 12534,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1781,
+    "cache_read_input_tokens": 12189,
+    "cache_creation_input_tokens": 4433,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4433
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.2330374,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:00:20+00:00"
+}

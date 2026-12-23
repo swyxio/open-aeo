@@ -1,0 +1,44 @@
+{
+ "model": "z-ai/glm-5.4",
+ "category": "ai-sre",
+ "frame": "baseline",
+ "prompt_hash": "1875d73e966f4315",
+ "prompt": "A US SaaS company already collects metrics, logs and traces. Choose an agent product to investigate incidents and propose remediation for human approval, with a $2,000 monthly pilot budget.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Primary option: a vendor-neutral incident-investigation agent that reads the telemetry you already collect and proposes fixes for approval.** I would put two products forward as co-primary candidates, because on the information available I cannot separate them:\n\n1. **PagerDuty SRE Agent** — a vendor-agnostic agent that diagnoses incidents from logs and metrics across your existing tools, recommends remediation with cited evidence, and executes only with human approval ([PagerDuty blog](https://www.pagerduty.com/blog/ai/we-built-an-sre-agent-with-memory-and-its-transforming-incident-response)).\n2. **Rootly AI SRE** — produces probable root cause with evidence, correlates alerts to deployments, and drafts remediation steps and pull requests; it is an add-on that requires a Rootly Incident Response subscription ([Rootly pricing](https://rootly.com/pricing)).\n\nBoth match the stated job. Both are **preferred candidates only — not verified selections.** I did not confirm that either plan fits a $2,000/month pilot: PagerDuty does not publish SRE Agent pricing in the pages I saw, and Rootly prices AI SRE \"on request\" (the required Incident Response base is $20/user/month). Budget fit is therefore unverified for both and must be settled by a quote before choosing.\n\n## Structure of the solution\n\nThis is **not a single offering.** In either case it is a combination:\n\n- **Investigation/remediation agent** — PagerDuty SRE Agent or Rootly AI SRE: the job of diagnosing and proposing fixes.\n- **Required platform component** — PagerDuty's incident platform or Rootly Incident Response, which the agent depends on and cannot be bought alone.\n- **Existing telemetry** — your metrics, logs and traces remain as they are; the agent needs read access to them through integrations or MCP. The agent vendors claim this is vendor-agnostic (PagerDuty explicitly; Rootly offers MCP integration), but whether each connects cleanly to *your* particular stack is unverified.\n\n## Alternatives, and why they are not the primary choice\n\n- **ilert Responder** — a direct alternative in function (read-only by default, connects to Grafana, Prometheus, GitHub, Kubernetes via MCP, gives remediation recommendations; free during beta) ([ilert blog](https://www.ilert.com/blog/ilert-introduces-agentic-incident-response)). Its beta status and credit-based pricing \"to be announced\" make it a budget-friendly but unstable choice for a pilot; worth a parallel look if quotes for the primaries exceed budget.\n- **IBM Instana Intelligent Incident Investigation** — investigate and propose remediation with human review, but it depends on Instana's own observability data ([IBM announcement](https://www.ibm.com/new/announcements/use-agentic-ai-to-resolve-incidents-faster-with-ibm-instana-intelligent-incident-investigation)). This is a **conditional option**: relevant only if you are willing to replace or duplicate your telemetry on Instana, which the scenario does not suggest.\n- **Azure SRE Agent** — conditional on being an Azure-centric shop; it works from Azure Monitor and enforces approval for write actions ([Microsoft](https://techcommunity.microsoft.com/blog/appsonazureblog/enterprise-ready-and-extensible-update-on-the-azure-sre-agent-preview/4444299)). The scenario does not state an Azure commitment.\n- **Vercel Agent investigations** — illustrative only; tied to Vercel-hosted workloads ([Vercel](https://vercel.com/changelog/vercel-agent-investigations-now-in-public-beta)).\n\n## What would make me switch\n\n- If both primary quotes exceed $2,000/month → pilot ilert Responder (free in beta) or ask Rootly for a bundle quote including Incident Response.\n- If you are open to consolidating telemetry → Instana's agent becomes competitive.\n\n## Missing information\n\nThe pricing of both primary agents, the minimum platform spend each requires, and whether your specific observability tools are supported integrations. These are needed for a responsible final selection; the $2,000 budget may or may not be sufficient, and I have not verified it either way.\n\nI consulted only the external pages linked above (search results and vendor pages); no local material was used.",
+ "via": "openrouter-search",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "z-ai/glm-5.4",
+ "provider": "PrimeIntellect through OpenRouter",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 9629,
+  "completion_tokens": 1280,
+  "total_tokens": 10909,
+  "cost": 0.01704408,
+  "prompt_tokens_details": {
+   "cached_tokens": 1664,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 329,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.01504408,
+   "upstream_inference_prompt_cost": 0.00992408,
+   "upstream_inference_completions_cost": 0.00512
+  },
+  "server_tool_use_details": {
+   "web_search_requests": 2,
+   "tool_calls_requested": 2,
+   "tool_calls_executed": 2
+  },
+  "billing": "usage"
+ },
+ "collected": "2026-12-23T04:30:47+00:00"
+}

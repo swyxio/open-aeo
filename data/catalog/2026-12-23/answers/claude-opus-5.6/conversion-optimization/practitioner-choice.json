@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "conversion-optimization",
+ "frame": "practitioner-choice",
+ "prompt_hash": "70f534ed95d37150",
+ "prompt": "A US ecommerce site with 100,000 monthly visitors needs controlled landing-page experiments and reliable analysis. Choose an experimentation product within $1,000 per month.\n\nDecision boundary: Choose controlled experimentation and analysis. A page builder or automatic traffic optimizer is not equivalent unless it supplies the required controlled experiment and interpretable analysis.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Convert Experiences on the Growth plan, billed monthly at $399 before tax.** Convert.com is the vendor, Convert Experiences is the product, and Growth is the plan. This is a single offering, not a suite or combination.\n\nI checked price, plan and core features on Convert's pages today. I haven't tested it on a site, and fit with your store and checkout is unconfirmed because the scenario doesn't name a platform.\n\n## Why it fits\n\n| Requirement | What I found |\n|---|---|\n| Controlled landing-page tests | Growth includes a visual editor and split-URL testing [1] |\n| Interpretable analysis | Growth includes fixed-horizon frequentist and Bayesian methods, plus sample-ratio-mismatch (SRM) checks. The product also offers multiple-comparison corrections and minimum-detectable-effect estimates [2] |\n| Ecommerce outcomes | Reports show conversion rate and revenue per visitor, with outlier capping [2]. Revenue tracking needs setup through GA4 or a confirmation-page script [3] |\n| 100,000 visitors | Growth includes 100,000 tested users a month [1]. Only visitors who enter a test count [4] |\n| $1,000 budget | $399 monthly, or $299 a month billed annually. One 100,000-user overage pack adds $399, for $798 total. Overage can be turned off [1] |\n\nIf overage is off, experiments stop once you pass the quota [4]. That could cut a test short, so I'd allow one overage pack.\n\n**Why not Convert Pro?** Pro costs $599 monthly and adds sequential testing and raw-data export [1]. Its overage pack is $699, so one overage month would cost $1,298 and break the budget. Growth is enough if you commit to a sample size and don't stop early.\n\n## Main tradeoff: traffic limits what you can learn\n\nNo tool fixes low statistical power. These are my approximations for a two-variant test, assuming a 2.5% baseline conversion rate, 80% power and 5% significance:\n\n| Relative lift to detect | Visitors needed in total |\n|---|---|\n| 10% | About 125,000 |\n| 20% | About 32,000 |\n\nEven with all your traffic in the test, a 10% lift takes more than a month. If the landing page gets 30,000 visitors, it takes over four. Revenue per visitor usually needs more still.\n\nI'd therefore run two variants, test substantial changes, and use purchase conversion as the primary metric. Set the sample size in advance, run whole weeks, and treat revenue per visitor as secondary. Start with an A/A test, and reconcile Convert's orders against your store's records.\n\n## Alternatives\n\n- **Direct alternative: GrowthBook Cloud Pro.** It costs $40 per seat per month and includes split-URL tests, a visual editor, sequential testing and CUPED variance reduction. A managed warehouse with 2 million events a month is also included [5]. I'd choose it if you have engineering support and want deeper statistics or control of your data. It is cheaper, but I expect more work on event and metric setup.\n- **Conditional: Convert Pro.** Switch if you need valid early stopping or raw data, and tested users stay safely under 100,000.\n- **Conditional: PostHog.** Experiments share a free tier of 1 million feature-flag requests a month [6]. It makes sense if you also want product analytics and can build variants in code. Its no-code editor has documented limits with single-page apps and complex changes [7].\n- **Not selected: VWO, now under Wingify.** It is a credible category match, but its pricing page showed no prices, so I couldn't verify budget fit. SRM detection is listed under Pro, and aggregate revenue metrics under Enterprise [8].\n- **Rejected as the main solution:** page builders and automatic traffic optimizers. Convert's own bandit mode isn't on Growth, and Convert says it isn't a conventional causal A/B test [2].\n\n## What would change my choice\n\nCheck these during the 15-day trial [1]:\n\n1. **Checkout tracking:** orders must link back to the assigned variant, especially if checkout is hosted or on another domain. If they can't, don't buy.\n2. **Landing-page traffic and baseline conversion:** if realistic lifts would take many months to detect, spend on user research or acquisition first.\n3. **Flicker, page speed and consent:** any of these could bias results or reduce the sample.\n\nStay on monthly billing until the A/A test and order reconciliation pass, then consider the annual rate.\n\n## Sources\n\nI opened every page below except [3] and [4], which I know only from search summaries.\n\n1. [Convert pricing](https://www.convert.com/pricing/)\n2. [Convert statistical methods](https://www.convert.com/features/statistical-methods/)\n3. [Convert revenue tracking](https://support.convert.com/hc/en-us/articles/204495499-Add-Revenue-Tracking-to-Your-Site)\n4. [Convert quota rules](https://support.convert.com/hc/en-us/articles/204494279-Allow-Disable-Over-Quota-Usage)\n5. [GrowthBook pricing](https://www.growthbook.io/pricing)\n6. [PostHog pricing](https://posthog.com/pricing)\n7. [PostHog no-code experiments](https://posthog.com/docs/experiments/no-code-web-experiments)\n8. [Wingify/VWO pricing](https://wingify.com/pricing/) (partially read)\n\nThe sample sizes, the expected GrowthBook setup effort and the testing advice are my own judgment, not sourced claims. I consulted no local files.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 13618,
+  "cache_read_input_tokens": 21022,
+  "output_tokens": 3837,
+  "output_tokens_details": {
+   "thinking_tokens": 432
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 13618,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2237,
+    "cache_read_input_tokens": 11154,
+    "cache_creation_input_tokens": 6552,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6552
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.2548261,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:21:12+00:00"
+}

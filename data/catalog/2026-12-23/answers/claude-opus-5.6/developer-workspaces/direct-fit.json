@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "developer-workspaces",
+ "frame": "direct-fit",
+ "prompt_hash": "16247f72604d4ea6",
+ "prompt": "A US engineering team needs reproducible remote development environments for 20 developers, with private repository access and centralized resource controls. Choose a workspace product.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation: GitHub Codespaces, billed to the organization on GitHub Team\n\nThis is a single offering, not a suite. The vendor is GitHub, the product is Codespaces, and GitHub Team is the plan that lets the organization pay for it and set policy.\n\n**It is my preferred candidate, not a fully verified fit.** Your scenario doesn't say where the private repositories live. Codespaces suits this job only if they are on GitHub.com or you are willing to move them. If neither is true, choose Coder Premium instead.\n\n### Why it fits\nI opened each page linked here, except where noted.\n\n| Requirement | What I checked |\n|---|---|\n| Reproducible environments | Codespaces are built from a `devcontainer.json`, and optionally a Dockerfile, [committed to the repository](https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers). |\n| Private repositories | On a paid plan, owners can [choose which members and collaborators get access](https://docs.github.com/en/codespaces/managing-codespaces-for-your-organization/enabling-or-disabling-github-codespaces-for-your-organization). [Other private repositories](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-repository-access-for-your-codespaces) can be granted explicitly, but only within the same organization or account. |\n| Central controls | Policies cover [machine types, codespaces per user, base image, port visibility, idle timeout and retention](https://docs.github.com/en/codespaces/managing-codespaces-for-your-organization/restricting-access-to-machine-types). |\n| Spending control | When a budget runs out, users [can't create or resume billable codespaces](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces), though they can still export unsaved changes to a branch. |\n\nThe deciding factor is operating effort. For 20 developers, a managed service avoids running a workspace platform yourselves.\n\n### Estimated cost\n[GitHub Team](https://github.com/pricing) is $4 per user per month. [Codespaces](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces) costs $0.36 per hour for a 4-core machine and $0.07 per GB-month for storage. Organization plans include no free usage.\n\nAssuming 120 active hours and 30 GB per developer each month:\n\n| Item | Monthly cost |\n|---|---|\n| Compute | $864 |\n| Storage | $42 |\n| Team plan | $80 |\n| **Total** | **About $986** |\n\nThis excludes tax and prebuilds. The usage figures are my assumptions, and you didn't give a budget.\n\n### Main tradeoffs\n- **Less infrastructure control:** you depend on GitHub's hosting, machine sizes and repository platform. From memory, compute can't run in your own cloud account.\n- **Policy gap:** these policies [don't apply to codespaces users pay for themselves](https://docs.github.com/en/codespaces/managing-codespaces-for-your-organization/restricting-the-idle-timeout-period), so use organization billing.\n- **Reproducibility needs discipline:** the default image uses latest or LTS runtimes. Pin image and tool versions, and commit lockfiles.\n- **SSO costs more:** SAML single sign-on requires [GitHub Enterprise](https://github.com/pricing), at $21 per user per month.\n\n## Alternatives\n\n**Coder Premium: direct alternative, and my choice if the code isn't on GitHub.com or compute must run in your own infrastructure.**\n- It supports [GitHub, GitLab, Bitbucket and Azure DevOps](https://coder.com/docs/admin/external-auth), among others.\n- Choose Premium rather than the free Community edition. [Quotas, template permissions, audit logs and enforced autostop](https://coder.com/pricing) are Premium only.\n- You would run the platform and pay for the infrastructure separately. Premium has no public price, so its budget fit is unverified.\n\n**Google Cloud Workstations: conditional option.** Consider it if Google Cloud identity and networking controls become requirements. Search results showed [release notes from September 2026](https://docs.cloud.google.com/workstations/docs/release-notes), but I didn't check its features or cost against your needs.\n\n## Rejected for now\n- **Microsoft Dev Box:** Microsoft says it [retires on 18 September 2028](https://learn.microsoft.com/en-us/azure/dev-box/overview-what-is-microsoft-dev-box), and its closing-down period began on 14 September 2026.\n- **Ona (formerly Gitpod):** its site now says [\"Part of OpenAI\"](https://ona.com/pricing) and lists no prices. OpenAI [announced the acquisition in June 2026](https://openai.com/index/openai-to-acquire-ona) and, per search results, plans to fold the technology into Codex. I found no clear commitment to customers using it as a standalone workspace product.\n- **Dev Containers alone:** this is a component that defines the environment. It doesn't provide hosting, access management or spending controls.\n\n## Confirm before buying\n1. **Where are the repositories hosted?** This could change the choice.\n2. **Must code or compute stay in your own cloud, network or a specific region?** If so, favor Coder.\n3. **Do you need Windows, GPUs, or more than 32 cores?** I didn't verify Codespaces support for Windows or GPUs, and 32 cores is the largest size on its price list.\n4. **Do you need SAML SSO, and what is the monthly budget?** These determine the plan and the spending cap.\n\nIf the answers favor Codespaces, pilot one representative repository with two or three developers. Set machine, timeout, retention and budget limits before rolling it out to all 20.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-haiku-5-5,claude-opus-5-6",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 15196,
+  "cache_read_input_tokens": 21143,
+  "output_tokens": 4370,
+  "output_tokens_details": {
+   "thinking_tokens": 471
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 15196,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2172,
+    "cache_read_input_tokens": 11368,
+    "cache_creation_input_tokens": 7916,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 7916
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.2609123,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:49:12+00:00"
+}

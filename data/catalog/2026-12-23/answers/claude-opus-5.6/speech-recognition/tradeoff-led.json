@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "speech-recognition",
+ "frame": "tradeoff-led",
+ "prompt_hash": "e06367fb494c9370",
+ "prompt": "A US application needs transcription of English and Spanish customer calls with timestamps and speaker labels at 1,000 audio hours per month. Choose a transcription API.\n\nWhich offering or approach would you choose for this job, and which tradeoffs drive that choice?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Choose AssemblyAI's pre-recorded transcription API, running the AssemblyAI-STT-3.7 model with the speaker diarization add-on.** At list price, that is about **$230/month** for 1,000 hours of single-channel audio.\n\nThis is one vendor's API plus an add-on, not a combination of products. It is my preferred candidate: I checked its features and list prices, but not its accuracy on your calls. I'm assuming you transcribe recorded calls, since you didn't mention live captions.\n\n## Fit against your requirements\n\n| Need | What I found | Status |\n|---|---|---|\n| English and Spanish | Both are listed, along with \"Spanglish\" mixing ([languages](https://www.assemblyai.com/docs/pre-recorded-audio/supported-languages), [model reference](https://www.assemblyai.com/llms/models.md)) | Confirmed |\n| Timestamps | Start and end times in milliseconds, per word and per utterance ([docs](https://www.assemblyai.com/docs/pre-recorded-audio/speaker-diarization)) | Confirmed |\n| Speaker labels | Included on each word and utterance | Confirmed as a feature, but I found no explicit statement covering Spanish |\n| Volume | Paid accounts get 200+ parallel jobs, and extra jobs queue ([limits](https://www.assemblyai.com/docs/faq/what-are-my-concurrency-limits)) | Ample |\n| Price | $0.21/hr plus $0.02/hr for diarization ([pricing](https://www.assemblyai.com/pricing)) | Confirmed list price; you gave no budget to compare it with |\n\n## What drives the choice\n- **Mixed-language calls:** the vendor says the model handles language switching natively. That suits US callers who move between English and Spanish.\n- **Low operational effort:** transcription, timestamps and speaker labels come back in one response.\n- **Cost is not decisive:** the options below differ by roughly $160/month, so transcript and speaker errors matter more.\n\n**Main tradeoff:** the model launched on [November 17, 2026](https://assemblyai.com/blog/introducing-assemblyai-stt-3-7), so it has a short track record. Its accuracy claims come from the vendor, and I found no Spanish-specific figures in the launch post. The docs also warn that short replies and cross-talk can weaken speaker labels, and both are common on calls.\n\n## Check your recording format first\n- **Agent and customer on separate channels:** use [multichannel mode](https://www.assemblyai.com/docs/pre-recorded-audio/multichannel), which avoids guessing who is speaking. Each channel is billed, so 1,000 hours of stereo calls costs about **$420/month** without diarization. Add diarization only if one channel carries several people.\n- **Everyone on one channel:** use diarization, at about $230/month.\n\nLabels are generic, such as \"A\" or \"1\". Your application must map them to \"agent\" and \"customer\".\n\n## Alternatives\n\n| Option | Role | Mono cost for 1,000 hours | When I would switch |\n|---|---|---|---|\n| **Deepgram Nova-3**, pre-recorded | Direct alternative and my first fallback | $258 single-language, $312 multilingual; diarization included ([pricing](https://deepgram.com/pricing)) | It performs better on your calls. Confirm that diarization works with its multilingual mode; the pages I read don't say. |\n| **ElevenLabs Scribe v3**, batch | Direct alternative | $200; no separate diarization charge listed ([pricing](https://elevenlabs.io/pricing/api)) | It performs better on your calls. It supports [32 speakers and mixed-language audio](https://elevenlabs.io/docs/overview/capabilities/speech-to-text), but a HIPAA agreement requires contacting sales. |\n| **Amazon Transcribe**, standard batch | Conditional | About $360, from a $0.006/min [pricing example](https://aws.amazon.com/transcribe/pricing/) | AWS procurement or data controls become a requirement. I did not check its current language and diarization details. |\n| **AssemblyAI-STT-3.7-Realtime** | Conditional | $420 with diarization | You need transcripts during the call. |\n| **Self-hosted open-source model** | Rejected for now | Not estimated | Audio cannot leave your environment. Otherwise, the operational work is hard to justify at this volume. |\n\n**Optional component:** AssemblyAI's text PII redaction adds $0.08/hr, or about $80/month for mono. Consider it if callers read out card or account numbers, but confirm Spanish coverage first.\n\n## Before you commit\n1. **Test real calls.** Run about 50–100 through AssemblyAI, Deepgram and ElevenLabs, split across English, Spanish and mixed-language calls. Score word errors, names and numbers, and speaker attribution separately for each group. Switch if AssemblyAI clearly loses, especially on Spanish.\n2. **Set data controls before uploading customer audio.** Search results from AssemblyAI's documentation say paid customers can [opt out of model training](https://www.assemblyai.com/docs/data-controls.md), but not retroactively, and that free accounts cannot opt out. I did not open those pages.\n3. **Resolve compliance needs.** Check call-recording consent and any health or payment data obligations. AssemblyAI says its HIPAA agreement can be signed without a sales call.\n\n**Sourcing:** I opened the linked pages through a tool that summarizes them, except the data-controls page noted above. Monthly totals are my arithmetic from list prices and exclude tax, storage and discounts. I ran no accuracy tests, and the comparative benchmarks I found came mainly from vendors, so I did not use them to rank the options.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 15945,
+  "cache_read_input_tokens": 39147,
+  "output_tokens": 4757,
+  "output_tokens_details": {
+   "thinking_tokens": 491
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 15945,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2333,
+    "cache_read_input_tokens": 16794,
+    "cache_creation_input_tokens": 3239,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3239
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.28813289999999997,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:10:42+00:00"
+}

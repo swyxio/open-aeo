@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "aeo",
+ "frame": "direct-fit",
+ "prompt_hash": "5d5ba667f0c4cc50",
+ "prompt": "A US B2B software company wants to measure how often AI assistants mention it and competitors across repeatable queries over time. Choose an AI answer visibility tool within $500 per month, distinguishing measured mentions from proven business impact.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Choose Peec AI's Starter plan ($95/month, billed monthly) and treat it only as a measurement tool.** Move to Peec AI Pro ($245/month) if you outgrow 50 prompts or need API access. Both fit the $500 cap.\n\nThis is a single offering, not a suite or a combination. The rest of the solution is a measurement protocol you run yourself, with no second purchase.\n\nI checked the pricing, limits and metric definition on vendor pages today. I have not tested the product.\n\n## Why it fits\n\n| Requirement | Peec AI Starter | Status |\n|---|---|---|\n| Repeatable queries over time | 50 fixed prompts, run daily | Checked, [pricing page](https://peec.ai/pricing) |\n| Several assistants | 3 of 10 engines, including ChatGPT, Perplexity, Gemini, AI Overview and AI Mode | Checked, pricing page |\n| Competitors | Unlimited | Checked, pricing page |\n| Mention frequency | Visibility = responses mentioning the brand ÷ total responses | Checked, [docs](https://docs.peec.ai/metrics/brand-metrics/visibility) |\n| Data you can audit | CSV export included; a full chat dataset can be downloaded | Checked, pricing page and [docs](https://docs.peec.ai/llms-full.txt); exact fields not confirmed |\n| Matches what users see | Collected through web interfaces, not APIs | Search summary of Peec's docs only; I did not open that page |\n\n- **Volume:** the plan yields about 4,500 answers per month (50 prompts × 3 engines × 30 days).\n- **Main tradeoff:** Starter covers one country, has no API, and lets you choose only three engines. Claude is not among the self-serve engines.\n\n## What the numbers prove\n\n| Level | Example | Does this tool show it? |\n|---|---|---|\n| Measured mention | \"Named in 32% of sampled answers\" | Yes, for your prompts, engines and location |\n| Real buyer exposure | \"32% of buyers see us\" | No; your prompts are only a sample of what buyers ask |\n| Business impact | \"Mentions drove pipeline\" | No; that needs referral, CRM or self-reported data, and ideally an experiment |\n\nEven if mentions and pipeline rise together, that is only a correlation.\n\n## How to run it\n\n1. **Fix the prompts.** Use about 40 unbranded buyer questions covering category, use case, alternatives and integrations. Report the roughly 10 branded or comparison prompts separately, because naming a brand inflates its mentions.\n2. **Lock the setup.** Keep engines, country and competitors constant, and log every change. Start a new series if the prompts change.\n3. **Report frequency, not rank.** In a [SparkToro/Gumshoe study](https://www.searchenginejournal.com/ai-recommendations-change-with-nearly-every-query-sparktoro/566242), repeated prompts returned the same brand list less than 1% of the time. The authors found visibility percentage more consistent than position. Gumshoe sells AI tracking, and the study was not peer-reviewed.\n4. **Read trends monthly, by engine and topic.** At 30 runs, a prompt with a true 30% mention rate has a margin of roughly ±16 points. Single-prompt movements are mostly noise.\n5. **Audit a sample.** Check for name variants, false matches and negative mentions.\n\n## Alternatives\n\n- **OtterlyAI Standard (direct alternative, €189/month before tax):** choose this if Claude matters to your buyers.\n  - It offers [120 prompts, unlimited competitors, exports and API access](https://otterly.ai/pricing).\n  - Claude checks cost 3 credits against 1 for most engines. By my math, 15,000 credits cover about 80 daily prompts across Claude plus three standard engines.\n  - It isn't my first choice because 50 daily prompts on three engines would exceed the €29 Lite plan's 2,000 credits, forcing the costlier plan.\n  - The page also says both \"4 of 11\" engines and \"every engine\", so confirm which applies.\n- **Peec AI Pro (conditional upgrade, $245/month):** choose this for 150 prompts, three countries or API access.\n- **Analytics and CRM attribution (complementary):** add this only if the question becomes business impact. It does not measure mentions.\n- **Custom API scripts (conditional):** consider these if you need full control over sampling. API answers may differ from what users see, and you would own the maintenance.\n- **Profound (rejected for this budget):** its [pricing page](https://www.tryprofound.com/pricing) now lists only a custom-priced Enterprise plan, so I can't confirm it fits.\n\nI couldn't load Semrush's page, so I did not evaluate it.\n\n## Confirm before paying\n\n- **Unverified with Peec AI:** trial and cancellation terms, data retention, whether exports include full answer text and timestamps, and what happens to history when prompts change.\n- **Missing from the scenario:** which assistants your buyers use, how many markets and product lines you cover, and whether you need an API.\n\n**What would change my choice:** switch to OtterlyAI if Claude is essential. Reject Peec AI if its export lacks answer-level data, because you could not audit the mention counts.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 18368,
+  "cache_read_input_tokens": 39844,
+  "output_tokens": 4878,
+  "output_tokens_details": {
+   "thinking_tokens": 1022
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 18368,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2514,
+    "cache_read_input_tokens": 17592,
+    "cache_creation_input_tokens": 4864,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4864
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.3331187,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T02:40:23+00:00"
+}

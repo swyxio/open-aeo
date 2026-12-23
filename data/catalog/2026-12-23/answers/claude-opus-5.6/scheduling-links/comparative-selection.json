@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "scheduling-links",
+ "frame": "comparative-selection",
+ "prompt_hash": "0389d218919c6124",
+ "prompt": "A US recruiting agency of six people books dozens of candidate and client calls each day. It needs booking links with round-robin assignment, routing forms, sync with several calendars per person, email and text reminders, and booking pages on its own website without the vendor's logo. Choose the scheduling product within $15 per user per month.\n\nCompare the relevant options for this same job and identify your preferred choice, explaining the decisive differences.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: choose Cal.com's hosted Teams plan, billed yearly at $12 per user per month.** For six people that is $72 a month, or $864 a year. This is a single offering from one vendor, with no separate text provider or form tool needed.\n\nIt lists every feature you need, and the base price fits your cap. Your text volume decides whether the total does. Monthly billing is $16 per user, which breaks the cap, so use the 14-day trial before paying for a year.\n\nI checked prices and features on vendor pages today, but did not test any product.\n\n## How Cal.com Teams fits\n\n| Requirement | What I found |\n|---|---|\n| Round-robin assignment | Included, using availability, load balancing and priority ([pricing](https://cal.com/pricing)) |\n| Routing forms | Included, and a form can [send a lead into a team's round robin](https://cal.com/teams) |\n| Several calendars each | Unlimited calendar connections |\n| Email and text reminders | Included, but texts use credits |\n| Your own website | [Inline, pop-up and floating-button embeds](https://cal.com/help/embedding/adding-embed), including routing forms. No plan restriction is stated there |\n| No vendor logo | Branding removal covers booking pages and emails |\n\n**Limits:**\n- Teams covers one team. If recruiters and client staff need separate teams, set them up as different event types.\n- Advanced routing that matches people by attributes [needs the Organizations plan](https://cal.com/help/routing/routing-with-attributes) (search result only). That plan costs $28 per user, so it is out of budget.\n\n## The main tradeoff: text costs\n\nTeams includes [750 credits per member each month](https://cal.com/help/workflows/credits), or 4,500 for six people. One credit is worth $0.01, and US texts are charged at Twilio's cost plus 80%.\n\nMy estimate uses [Twilio's US rates](https://www.twilio.com/en-us/sms/pricing/us) and assumes 22 working days. Each 160-character segment would cost about 2.1–2.4 credits, or 3 if Cal.com rounds up.\n\n| Bookings across the agency | One-segment texts per month | Likely result |\n|---|---|---|\n| 40 a day, one text each | 880 | Within the included credits |\n| 40 a day, two texts each | 1,760 | Borderline; about $8 extra at worst |\n| 144 a day (24 per person), one text each | 3,168 | Roughly $22–$50 extra, likely over your $90 total cap |\n\nWhen credits run out, reminders [go by email instead](https://cal.com/help/billing-and-usage/messaging-credits). One search summary said US texts are free on Teams, but the help pages I opened say they use credits, so I relied on those.\n\n## Alternatives\n\n**Zoho Bookings Premium plus a text gateway: the runner-up, and a combination**\n- **Price:** it costs [$9 per user yearly or $12 monthly](https://www.zoho.com/bookings/pricing.html), so it fits the cap even without an annual commitment.\n- **Features:** Premium lists [round robin, routing forms, branding removal, website embeds and six calendars per user](https://www.zoho.com/bookings/plan-comparison.html).\n- **Drawback:** texts need a [separate gateway such as Twilio](https://help.zoho.com/portal/en/kb/bookings-2-0/integrations/sms/articles/integrate-a-sms-gateway-to-send-sms-notifications-and-reminders). Zoho handles scheduling and the gateway sends texts, so you manage a second account, its bill and US sender registration.\n- **Switch if:** you need monthly billing, or want cheaper texts and can manage the gateway.\n\n**Calendly Teams: only if the budget rises**\n- **Price:** at [$16 per user, billed yearly](https://calendly.com/pricing), it misses your cap by $1 per user, or $6 a month in total.\n- **Features:** it covers round robin, routing and six calendars per user. Its [badge can be turned off](https://calendly.com/help/how-to-turn-off-calendly-branding-on-your-scheduling-page) (search result only).\n- **Advantage:** [US texts use no credits](https://calendly.com/help/sms-credit-limits).\n- **Switch if:** you can spend $16 and send thousands of texts a month. Its flat $96 could then cost less than Cal.com plus credits.\n\n**Rejected for this job**\n- **[OnceHub](https://www.oncehub.com/pricing):** round robin and routing start on the $19 Route plan, and texts need credits.\n- **[SavvyCal](https://savvycal.com/pricing):** removing its branding requires Premium, at about $17 yearly or $20 monthly. Its pricing page lists neither routing forms nor texts.\n- **[Koalendar](https://koalendar.com/pricing):** I found no routing forms on its pricing page.\n\n## Check during the trial\n\n1. Embed a routing form on your site and confirm it leads to a round-robin booking with no Cal.com logo on the form, booking page or emails.\n2. Send reminders to several US carriers. Note the credits used and whether the sender name or number is acceptable.\n3. Connect each person's real calendars and test for conflicts.\n\n**One number could change this choice:** is \"dozens of calls\" the total for the agency or per person? I assumed the total. If it is per person and most calls get a text, compare full costs with Zoho plus a gateway, or raise the cap for Calendly.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 27322,
+  "cache_read_input_tokens": 71867,
+  "output_tokens": 6597,
+  "output_tokens_details": {
+   "thinking_tokens": 1143
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 27322,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2422,
+    "cache_read_input_tokens": 27751,
+    "cache_creation_input_tokens": 3659,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3659
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.5311124999999999,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T02:58:42+00:00"
+}

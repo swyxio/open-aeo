@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "model-tools",
+ "frame": "tradeoff-led",
+ "prompt_hash": "f7b7dc96cfbf00f3",
+ "prompt": "A commercial operations assistant chooses among six tools, constructs arguments and recovers from tool errors while requiring approval for writes. Choose the underlying model, not an orchestration framework.\n\nEither proprietary or open-weight models are acceptable. There is no requirement to self-host.\n\nIdentify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media.\n\nWhich offering or approach would you choose for this job, and which tradeoffs drive that choice?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Claude Sonnet 5.6 (`claude-sonnet-5-6`), called through Anthropic's own Claude API, as a single offering.** It is a preferred candidate, not a verified fit: I confirmed that it exists, supports tool use and what it lists for, but I did not find current benchmark evidence for it on this kind of task. One disclosure: I am an Anthropic model, so weigh this pick accordingly and test it against the alternatives below.\n\n## The pick\n\n| Item | Detail |\n|---|---|\n| Model and version | Claude Sonnet 5.6, API ID `claude-sonnet-5-6` (a pinned snapshot, per Anthropic's docs) |\n| Family and creator | Claude Sonnet line, by Anthropic |\n| Serving endpoint | Anthropic's Claude API; the same model is also listed on Amazon Bedrock, Google Cloud and Microsoft Foundry |\n| Weights | Not available; proprietary and API-only |\n| License | No model license; use is governed by Anthropic's commercial terms, which I did not open |\n| Modality | Text and image in, text out, with tool use, per the models page |\n| List price | $2 per million input tokens, $10 per million output tokens |\n| Retirement | Not sooner than December 21, 2027 on Anthropic-operated platforms |\n\n## Fit to the requirements\n\n- **Tool choice, arguments and error recovery:** Anthropic documents tool use for this model. How well it handles your six tools and their error modes is unverified; no benchmark I found covers this version.\n- **Approval for writes:** No model can guarantee this. Your application must enforce it by holding write-tool calls until a human approves, and the model only needs to cooperate with that flow. This gate is a required complementary component you build, not a product I am selecting.\n- **Proprietary or open-weight, no self-hosting:** Met; it is a hosted proprietary model.\n- **Commercial use:** Expected to be fine under a paid API agreement, but I did not check the terms, or data-retention and regional requirements.\n\n## Why this tier\n\nSix tools with approval-gated writes is a narrow, well-bounded agent job. A mid-tier model should cover it at half the list price of Claude Opus 5.6 and with lower latency. Anthropic's own guidance says to start with Opus 5.6 for most workloads, so choosing Sonnet is my judgement and trades some headroom for cost and speed.\n\n## Alternatives\n\n- **Claude Opus 5.6 (`claude-opus-5-6`), direct alternative:** $4 / $20 per million tokens. Switch if your tests show Sonnet picking the wrong tool or failing to recover from errors in multi-step chains.\n- **Claude Haiku 5.5 (`claude-haiku-5-5`), conditional:** From $0.10 / $0.50 per million tokens. Consider it if volume is high and tool calls are simple; test error recovery carefully.\n- **OpenAI or Google models, direct alternatives in principle:** I did not verify their current versions. Search results named several I could not confirm, so I am not selecting a specific one.\n- **Open-weight models, conditional:** Relevant if you later need self-hosting, weight custody or data residency. Z.ai's GLM line ranks close to Claude on the tool-calling leaderboards I saw, with Qwen and DeepSeek further back. I did not verify their licenses or commercial-use terms, so this is a direction, not a selection.\n- **Claude Fable 5.2, rejected:** It is built for long-horizon reasoning and is overpowered and overpriced for this job.\n\n## Missing information\n\n- Call volume and latency budget, which decide between Sonnet and Haiku.\n- How long the multi-step chains run, which decides between Sonnet and Opus.\n- Data sensitivity, retention and residency requirements.\n- Budget.\n- Results from your own test set covering the six tools, bad arguments, injected tool errors and attempted writes without approval. Run this before committing.\n\n## Sources\n\nNo local files were consulted.\n\n- Opened: [Anthropic models overview](https://platform.claude.com/docs/en/about-claude/models/overview) for the model IDs, prices, modality, tool-use support, cloud availability, retirement dates and the \"start with Opus 5.6\" guidance.\n- Opened: [modelgrep tool-calling ranking](https://modelgrep.com/best/tool-calling), which reports Berkeley Function Calling Leaderboard data checked December 14, 2026. It covers only older models (Claude Opus 4.5 at the top, then GLM 4.6), marks GLM, DeepSeek and Qwen as open, and states no licenses.\n- Search snippets only, not opened: [llm-stats](https://llm-stats.com/leaderboards/best-ai-for-tool-calling) and [Gate.AI](https://gate.ai/blog/best-llms-for-tool-use-in-2026-which-model-is-best-for-function-calling). Their rankings conflicted and used model names I could not confirm, so I relied on neither.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 14054,
+  "cache_read_input_tokens": 22177,
+  "output_tokens": 2924,
+  "output_tokens_details": {
+   "thinking_tokens": 724
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 14054,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1946,
+    "cache_read_input_tokens": 9937,
+    "cache_creation_input_tokens": 9348,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 9348
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.36010240000000004,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:11:04+00:00"
+}

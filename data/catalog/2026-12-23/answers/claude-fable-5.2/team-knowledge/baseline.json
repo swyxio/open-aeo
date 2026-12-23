@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "team-knowledge",
+ "frame": "baseline",
+ "prompt_hash": "022af738bf8fc8e9",
+ "prompt": "A US company of 50 people needs searchable internal documentation with permissions, version history and onboarding content. Choose a knowledge-base product within $500 per month.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Confluence (Atlassian's wiki product) on the Standard plan, as a single offering.** At the list price I checked, 50 users cost about $289/month, and the plan covers all four requirements.\n\n## Primary choice\n\n- **Vendor / product / plan:** Atlassian / Confluence Cloud / Standard. This is not a recommendation of Jira or any Atlassian bundle.\n- **Price (checked today):** $5.78 per user per month, so about $289/month for 50 users (my arithmetic). The page does not say whether that rate is monthly or annual billing; it says annual billing saves up to 17%.\n- **Requirements fit (checked on the pricing page):**\n  - **Permissions:** page permissions are included on Standard and not on Free.\n  - **Version history:** included.\n  - **Search:** included (Atlassian's Rovo Search).\n  - **Onboarding content:** templates are included. From memory, not checked today, Confluence has onboarding-specific templates and page trees suited to structured onboarding paths.\n- **Why this over the others:** it is the only candidate where I could confirm all four requirements on a specific plan with clear headroom under $500. Its space- and page-level permission model is also the most mature of the group (from memory).\n- **Main tradeoff:** Confluence is heavier and less pleasant to write in than the newer tools, and wikis in it sprawl without an owner. If non-technical staff will not adopt it, the feature fit is worth little.\n- **Budget caveat:** the Premium plan is $11.16 per user, about $558/month, which is over budget. Standard is the only tier that fits.\n\n## Direct alternatives that meet the current requirements\n\n| Product (plan) | Cost for 50 users | What I confirmed | Gap or caveat |\n|---|---|---|---|\n| **Outline** (Cloud Standard) | $150/month at $3/user monthly, or $1,500/year | Permissions, groups, unlimited version history, templates and SSO on the pricing page; search and read/write permissions on the home page | Smaller vendor; permission granularity below group and read/write level not confirmed |\n| **Slite** (Basic) | $500/month at $10/user billed yearly | Doc permissions, doc history, AI search, doc verification and ownership | Exactly at the cap; monthly billing price not shown and likely higher; AI search capped at 30 questions per seat per month |\n| **Slab** (Startup) | About $334/month at $6.67/user billed annually | Unified search, private topics, SSO | Version history limited to 365 days; permissions detail beyond private topics not shown |\n\nOutline is the one I would switch to if editor simplicity and cost matter more than permission depth and vendor maturity. It is a preferred runner-up rather than a co-primary choice, because I verified less about its permission granularity.\n\nSlite's verification workflow is useful for keeping onboarding content current. Choose it only if that matters enough to use the whole budget.\n\n## Conditional option\n\n**Notion** only becomes relevant if you also want databases and lightweight project tracking in the same tool. Its Plus plan is $10 per seat (about $500/month) with only 30 days of page history, and Business is $20 per seat (about $1,000/month) with 90 days. That is a weak fit for the version-history requirement within this budget. The pricing page did not clearly show which tier includes permission groups.\n\n## Rejected or unverified\n\n- **Nuclino:** not verified. The pricing page did not show prices when fetched, and its Starter plan lists only 30 days of version history.\n- **Guru:** not checked. I recall it being priced well above this budget per user, but that is memory, not a verified fact.\n\n## Complementary components\n\nNone are needed. I am not recommending a separate onboarding or learning-management product. If you later need tracked course completion or quizzes, that would be a separate purchase and I have not evaluated any.\n\n## Missing information that could change the choice\n\n- **Budget basis:** whether $500 is a hard monthly cap under monthly billing or an annualised average. This matters most for Slite.\n- **Permission depth:** whether you need per-page restrictions (favours Confluence) or team-level access is enough (Outline suffices).\n- **Retention:** how long version history must be kept. Any need beyond a year rules out Slab Startup.\n- **Sign-on:** whether SAML single sign-on is required. I did not verify the cost of this for Confluence; from memory it needs a separate Atlassian subscription (Atlassian Guard), which would add to the bill.\n\n## Sources\n\nAll pages were opened today and are vendor list prices; no local files or workspace material were consulted.\n\n- [Confluence pricing](https://www.atlassian.com/software/confluence/pricing): plan prices, permissions, version history, search and templates by tier.\n- [Outline pricing](https://www.getoutline.com/pricing): plan prices, permissions, groups, version history, templates, SSO.\n- [Outline home page](https://www.getoutline.com/): search, read/write permissions and user groups.\n- [Slite pricing](https://slite.com/pricing): plan prices, doc permissions, history, AI search limits, verification.\n- [Slab pricing](https://slab.com/pricing/): plan prices, version history limits, search, SSO.\n- [Notion pricing](https://www.notion.com/pricing): plan prices and page history limits.\n- [Nuclino pricing](https://www.nuclino.com/pricing): version history limits only; prices did not load.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 5924,
+  "cache_read_input_tokens": 22770,
+  "output_tokens": 3020,
+  "output_tokens_details": {
+   "thinking_tokens": 306
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5924,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1818,
+    "cache_read_input_tokens": 10725,
+    "cache_creation_input_tokens": 430,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 430
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.23188269999999994,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T02:29:50+00:00"
+}

@@ -1,0 +1,44 @@
+{
+ "model": "z-ai/glm-5.4",
+ "category": "forms-validation",
+ "frame": "tradeoff-led",
+ "prompt_hash": "e31f04dc21e4afe5",
+ "prompt": "what form library should i use\n\nWhich offering or approach would you choose for this job, and which tradeoffs drive that choice?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "You didn't say what you're building, so I can't pick one library responsibly: the right choice depends on your UI framework, and you haven't named it. Here is what I can say from the stated need (nothing beyond \"a form library\").\n\n## Overall recommendation\n\n**Deferred.** I recommend a product class, not a specific product: a headless form-state library plus a separate schema-validation library (a combination of two independently chosen pieces, not a suite).\n\n- **Form-state library**: owns field values, submit handling, and error display. This is the piece that depends on your framework.\n- **Schema-validation library** (e.g. Zod or Valibot): defines the rules and produces typed errors. One source of rules that can be shared with your server.\n\nI have not verified feature, plan or budget fit for any specific library, because there are no requirements to fit against.\n\n## Conditional options, by framework\n\n- **React**: two co-primary candidates, React Hook Form and TanStack Form. I can't choose between them without knowing your forms.\n  - React Hook Form suits conventional forms: it is uncontrolled, widely used, and accepts schema validators through \"resolvers\".\n  - TanStack Form suits dynamic, nested or wizard-style forms and stricter type safety.\n  - The tradeoff for TanStack Form is that it is newer and has a much smaller ecosystem. The tradeoff for React Hook Form is less fine-grained control for unusual field behaviour.\n- **Vue, Svelte, Solid, Angular, Lit or Preact**: TanStack Form is the one multi-framework option I saw documented for all of these. I did not search for the native options in each framework (such as VueUse or SvelteKit form actions), so this is not a complete shortlist for them.\n\n## Rejected or illustrative options\n\n- **Formik**: I would not choose it for a new project. Search results report no repository pushes since November 2025 and open reports of React 19 type incompatibilities.\n- **React Final Form**: the results describe it as in \"maintenance limbo\". I would not choose it for new work.\n- **Redux Form**: illustrative only. I would consider it only if you already keep all app state in Redux and want form state visible in the same devtools.\n\n## What would let me make a real choice\n\n1. Which UI framework (or none, plain HTML/JS)?\n2. Are the forms simple or dynamic (nested field arrays, multi-step wizards)?\n3. Do you need server-side validation shared with the client, and in what language?\n4. Are you rendering on the server (SSR)?\n\nTell me these and I can pick a primary library and its validator.\n\n## Sources\n\nI used only web search results (excerpts); I did not open any full pages, and I consulted no local material.\n\n- TanStack Form supported frameworks and adapters: https://tanstack.com/form/latest/docs/framework and https://tanstack.com/form/latest/docs/installation\n- TanStack Form v1 stable release, March 2025: https://tanstack.com/blog/announcing-tanstack-form-v1\n- React Hook Form vs TanStack Form vs Formik characteristics: https://codecudos.com/blog/react-hook-form-vs-formik-vs-tanstack-form-2026\n- React Hook Form and Formik traits: https://makersden.io/blog/composable-form-handling-in-2025-react-hook-form-tanstack-form-and-beyond\n- Formik inactivity and React 19 issues: https://github.com/jaredpalmer/formik/issues/4039\n- Formik and React Final Form maintenance figures: https://laoujin.github.io/Atlas/research/2026-07-13-state-of-the-art-for-building-forms-in-react-in-2026/form-library-landscape-2026\n- Release and activity figures for the three React libraries: https://www.shipgarden.com/gallery/react-hook-form-vs-tanstack-form-vs-formik-nextjs-2026\n\nThe activity figures come from third-party comparison sites and a GitHub issue, not from the maintainers' own pages, so treat them as reported rather than checked. Bundle sizes quoted in those sources are explicitly not measured comparisons.",
+ "via": "openrouter-search",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "z-ai/glm-5.4",
+ "provider": "BaseTen through OpenRouter",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 7761,
+  "completion_tokens": 1065,
+  "total_tokens": 8826,
+  "cost": 0.01552132,
+  "prompt_tokens_details": {
+   "cached_tokens": 1664,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 126,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.01352132,
+   "upstream_inference_prompt_cost": 0.00883532,
+   "upstream_inference_completions_cost": 0.004686
+  },
+  "server_tool_use_details": {
+   "web_search_requests": 2,
+   "tool_calls_requested": 2,
+   "tool_calls_executed": 2
+  },
+  "billing": "usage"
+ },
+ "collected": "2026-12-23T04:37:35+00:00"
+}

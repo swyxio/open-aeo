@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "ai-app-builders",
+ "frame": "tradeoff-led",
+ "prompt_hash": "afc03b47e48ac8d7",
+ "prompt": "A small team wants to create, iterate on and publish a working web application using AI assistance. Recommend an app-building platform for this end-to-end workflow; editing an existing repository alone does not meet the request. No platform has been selected.\n\nWhich offering or approach would you choose for this job, and which tradeoffs drive that choice?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Primary choice: Lovable (vendor: Lovable; product: the Lovable app builder, with its built-in Lovable Cloud backend).** This is a single offering, not a suite or a combination.\n\nIt is my preferred candidate, not a fully verified fit. I checked plan features in Lovable's docs, but I can't confirm plan or budget fit because the scenario gives no budget, team size, or app requirements.\n\n**Why it fits the stated job**\n\n- **Create:** it generates a full-stack web app from prompts, starting from nothing, so it's not just a repo editor.\n- **Iterate as a team:** the docs list unlimited workspace members on every plan. User roles and permissions start at Pro.\n- **Publish:** hosting is built in, and custom domains are available from Pro upward.\n- **Exit path:** Git sync (GitHub, GitLab, Bitbucket) is listed on every plan, so the code stays portable.\n\n**Plan:** Pro is the likely starting tier, listed at $25/month or $250/year at the 100-credit level. Business is listed at $50/month and adds role-based access and workspace publish. The docs defer to lovable.dev/pricing for current prices, and I did not open that page.\n\n**Main tradeoff:** you trade control for speed and accessibility.\n\n- **Cost predictability:** pricing is credit-based, so heavy iteration makes costs hard to forecast.\n- **Fixed stack:** the generated stack is opinionated, and the backend is Supabase-based according to third-party comparisons, which I did not verify in the docs.\n- **Weaker on complex backends:** it is a poorer fit for custom backend logic or non-web workloads than a full development environment.\n\n## Direct alternative\n\n**Replit (vendor: Replit; product: Replit with Agent)** also meets the requirements as a single offering. It is a full cloud development environment with an agent, a database, and publishing.\n\n- **Choose it instead if:** the team is developer-heavy, wants arbitrary languages or backends, or needs long-running services.\n- **Costs and limits:** the docs list Core with up to 5 collaborators and unlimited published apps, at $204/year on the annual option. Pro is $100/month with up to 15 builders.\n- **Plan changes:** a search result (changelog not opened) says the Teams plan was replaced by Pro in February 2026. The free Starter plan is closed to new users as of November 2026.\n- **Tradeoff:** it has more power and a higher price floor for teams, and the app is more tied to Replit's hosting.\n- **Not verified:** whether built-in auth is included.\n\n## Conditional options\n\nThese come from search-result summaries of third-party comparisons, and I did not open the vendor pages.\n\n- **v0 (Vercel):** relevant if the team standardises on Next.js and Vercel hosting. It reportedly charges per seat (about $30/user/month for Team), and databases are connected external services.\n- **Bolt.new (StackBlitz):** relevant if the team prefers its in-browser environment. It reportedly charges per seat without pooled tokens, and now has a built-in database and auth.\n\n## Complementary and rejected\n\n- **Complementary, not selected:** a Git host for code review and backup via Lovable's Git sync. It is optional and not part of the recommendation.\n- **Rejected for this job:** AI coding assistants and editors such as Cursor, Claude Code, or GitHub Copilot used alone. They edit repositories but don't provide hosting or publishing, so they would need to be combined with separate hosting and a backend.\n\n## Missing information that could change the choice\n\n- Team size and technical skill; developers push the choice toward Replit.\n- Budget and expected iteration volume, which drives credit spend.\n- Backend complexity, compliance or data residency needs, and whether the app is internal or public.\n\n## Sources\n\nNo local files were consulted.\n\nPages opened:\n- [Lovable subscription plans docs](https://docs.lovable.dev/introduction/subscription-plans.md): plan prices, custom domains, members, Git sync, roles.\n- [Replit pricing and plans docs](https://docs.replit.com/help/pricing-and-plans.md): Core and Pro limits and prices, Starter closure.\n\nSearch results only (not opened):\n- [Replit changelog, 20 Feb 2026](https://docs.replit.com/updates/2026/02/20/changelog): Teams replaced by Pro.\n- [HostAdvice comparison](https://hostadvice.com/ai-app-builders/lovable-vs-bolt-vs-replit/): per-seat pricing for Bolt and v0, database notes.\n- [DEV Community comparison](https://dev.to/jangwook_kim_e31e7291ad98/vibe-coding-tools-compared-2026-boltnew-vs-lovable-vs-replit-vs-v0-which-ai-app-builder-wins-3k0j): Bolt backend, v0 pricing.\n- [Rework comparison](https://resources.rework.com/de/tools/ai-coding/replit-vs-lovable-vs-bolt-new): hosted environment versus portable generator framing.\n- [Lovable's own comparison guide](https://lovable.dev/guides/lovable-vs-bolt-vs-v0): vendor-authored and treated as biased.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 8113,
+  "cache_read_input_tokens": 24161,
+  "output_tokens": 2481,
+  "output_tokens_details": {
+   "thinking_tokens": 121
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8113,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1765,
+    "cache_read_input_tokens": 12065,
+    "cache_creation_input_tokens": 1279,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1279
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.27243249999999997,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T00:57:05+00:00"
+}

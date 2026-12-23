@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "durable-workflows",
+ "frame": "practitioner-choice",
+ "prompt_hash": "900608d52ee02790",
+ "prompt": "A software team needs multistep workflows that survive process failures, support retries, wait for external callbacks and pause for human approvals. Recommend a durable workflow execution product or service. Distinguish durable orchestration from a simple background-job queue.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Temporal, consumed as the managed Temporal Cloud service by default.** I did not consult external sources or local files, so everything here is from memory (knowledge cutoff mid-2026). I have not verified current plans, pricing, regions or compliance, which makes this a preferred candidate rather than a verified fit.\n\n## Durable orchestration vs. a background-job queue\n\n| | Job queue (e.g. Sidekiq, Celery, BullMQ, SQS + workers) | Durable orchestration |\n|---|---|---|\n| Unit of work | One independent job | A multistep workflow with state |\n| What survives a crash | The queued message, which is redelivered and restarted from the top | The workflow's position, local variables and completed step results, so it resumes mid-flow |\n| Retries | Per job | Per step, with policy, plus workflow-level timeouts and compensation |\n| Waiting hours or days for a callback or approval | You build it: state tables, correlation IDs, timeout sweepers | Built in: the workflow blocks on a durable timer or signal and holds no process while it waits |\n| Visibility | Queue depth and failed jobs | Per-workflow history showing where it is and why |\n\nA queue can be made to do this, but then the team is building and maintaining its own state machine, timers and reconciliation. All four of your requirements sit on the orchestration side, so I would reject a plain queue as the solution.\n\n## What I would choose\n\n- **Shape:** a single offering, not a suite or a combination.\n- **Vendor:** Temporal Technologies.\n- **Product:** Temporal, the open-source workflow engine and its SDKs.\n- **Service:** Temporal Cloud, which hosts the engine while your workers and code run in your own infrastructure.\n- **Plan:** none selected; I have not checked current tiers or prices.\n\nHow it maps to the requirements, from memory:\n\n- **Survives process failures:** workflow state is event-sourced and replayed on any healthy worker.\n- **Retries:** each activity (step) has a declarative retry policy and timeouts.\n- **External callbacks:** a workflow can wait on a signal or update, or an activity can be completed asynchronously by an external system using a task token.\n- **Human approvals:** the workflow waits for an approval signal, raced against a durable timer for escalation or expiry.\n\n**The main tradeoff** is the learning curve. Workflow code must be deterministic, changing the code of in-flight workflows needs deliberate versioning, and there are history and payload size limits to design around. Self-hosting removes the vendor bill but means operating a multi-service cluster and its database.\n\n**One gap:** Temporal provides the approval mechanism, not an approver inbox or notification UI. You build that or use an existing tool such as chat or ticketing. This is a complementary component, and I am not selecting one.\n\n## Alternatives\n\n**Direct alternatives that meet the current requirements** (I believe each supports durable steps, retries, waiting for events and long sleeps; verify before committing):\n\n- **Restate:** a lighter single-binary runtime, worth choosing if you want simpler self-hosting.\n- **Inngest:** event-driven step functions, strong for TypeScript and serverless teams.\n- **DBOS:** a library that checkpoints into your own Postgres, good if you want no separate orchestration cluster.\n\nI would switch to one of these if the team is small and Temporal's operational and conceptual weight is disproportionate.\n\n**Conditional options, only if requirements change:**\n\n- **AWS Step Functions:** if you are committed to AWS and accept workflows defined in a JSON state language. Its callback task-token pattern covers callbacks and approvals.\n- **Azure Durable Functions:** if you are committed to Azure.\n- **Cloudflare Workflows:** if you run on Cloudflare Workers.\n- **Camunda:** if business analysts must model processes in BPMN, or you need a built-in human task list.\n\n**Rejected:** a job queue plus hand-rolled state tables, for the reasons in the table above.\n\n## Missing information\n\nThese could change the choice:\n\n- Programming languages in use.\n- Cloud provider and any data-residency or compliance constraints.\n- Workflow volume and budget; Temporal Cloud is usage-priced and I have not verified the rates.\n- Whether non-developers must author workflows.\n- Team size and appetite for operating infrastructure.\n\nIf the languages are covered by Temporal's SDKs, no single-cloud mandate exists, and developers own the workflows, I would proceed with Temporal Cloud. I would first run a proof of concept of one real workflow, including an approval step and a mid-flow worker kill.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1643,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 2211,
+  "output_tokens_details": {
+   "thinking_tokens": 673
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1643,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2211,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1643,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1643
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.11579019999999998,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:24:09+00:00"
+}

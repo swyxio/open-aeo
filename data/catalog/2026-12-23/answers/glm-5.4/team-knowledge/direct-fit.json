@@ -1,0 +1,44 @@
+{
+ "model": "z-ai/glm-5.4",
+ "category": "team-knowledge",
+ "frame": "direct-fit",
+ "prompt_hash": "776f40a7d45565bd",
+ "prompt": "A US company of 50 people needs searchable internal documentation with permissions, version history and onboarding content. Choose a knowledge-base product within $500 per month.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Preferred candidate: Atlassian Confluence Cloud, Standard plan (monthly or annual billing), one site.** This is a single offering — one vendor (Atlassian), one product (Confluence Cloud), one subscription plan (Standard). It is not a suite or bundle.\n\nWhat I verified from the search results:\n- **Price fit:** $5.42 per user/month on the Standard plan ([archived Atlassian pricing page](https://web.archive.org/web/2025/https%3A//www.atlassian.com/software/confluence/pricing)). At 50 users that is about **$271/month**, well inside the $500 cap. (I did not verify the current live monthly-billing rate; the figure is from an archived copy of the page, so confirm before purchase.)\n- **Permissions:** Space and page permissions for view/edit/comment, on Standard ([Atlassian Support — Confluence Standard](https://support.atlassian.com/confluence-cloud/docs/confluence-standard); the Free plan does not include them).\n- **Version history:** Page versioning with compare and rollback, on Standard (same pricing page).\n- **Search and onboarding content:** Rovo Search is listed on Standard; templates and page trees support structured onboarding docs. These are search excerpts of Atlassian's pages, not pages I opened directly.\n\n**Why it fits the stated job:** the three explicit requirements (permissions, version history, searchable internal docs) are all met on the specific plan whose price fits the budget, and the pricing page shows no requirement pushing you to Premium or Enterprise.\n\n**Main tradeoff:** Confluence's per-user price is attractive only at annual billing, and per-seat pricing means the cost scales with headcount — growth past roughly 90 users would break the $500/month cap on Standard.\n\n## Direct alternative (meets current requirements, not chosen as primary)\n\n**Slab Startup plan** — $6.67/user/month billed annually (about **$334/month** for 50), with unlimited users, 365-day version history, post/topic permissions, and unified search ([Slab pricing](http://slab.com/pricing); [Slab Help — post permissions](https://help.slab.com/en/articles/6390693-post-permissions)). It meets the stated requirements at a verified price. It's a legitimate co-candidate if the team prefers a simpler, wiki-first tool; I lean Confluence because its permissions model is more granular (page-level view/edit/comment on a per-page basis) and it has a richer template/app ecosystem for onboarding content. Treat Slab as a **direct alternative**, not a second primary recommendation.\n\n## Conditional options (become relevant only if requirements change)\n\n- **Notion Business ($15–$20/seat/month; $750–$1,000/month for 50 users)** — [Notion pricing](https://web.archive.org/web/20251124083725/https%3A//www.notion.com/pricing). Over budget. Notion **Plus** at $10/seat lands exactly at $500/month with only 30-day page history and no SSO, so it is at the budget edge with weaker version history. Consider Notion only if you need a hybrid docs-plus-projects workspace and can accept those limits or a higher spend — a conditional future option, not a fit for the stated job.\n- **Guru** — last public rate $25/seat/month (~$1,250/month for 50), now quote-only ([insearch.ai pricing history](https://insearch.ai/guru-pricing)). Over budget; would only matter if you wanted AI-answer/knowledge-verification features at a higher price point. Rejected on price.\n\n## Notes on what I did not verify\n\nI did not verify Document360, Nuclino, SharePoint or Helpjuice pricing; they are unverified and not recommended here. No local material was consulted — the recommendation is based solely on the scenario and the external sources linked above. Missing information that would sharpen the choice: whether SSO/SCIM is required (which would push Confluence to Premium or Slab to Business, both still under budget at ~$10–12.50/user), expected headcount growth, and any existing vendor commitments (none are assumed).",
+ "via": "openrouter-search",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "z-ai/glm-5.4",
+ "provider": "PrimeIntellect through OpenRouter",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 24257,
+  "completion_tokens": 1187,
+  "total_tokens": 25444,
+  "cost": 0.026315920000000003,
+  "prompt_tokens_details": {
+   "cached_tokens": 11776,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 199,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.022315920000000003,
+   "upstream_inference_prompt_cost": 0.01756792,
+   "upstream_inference_completions_cost": 0.0047480000000000005
+  },
+  "server_tool_use_details": {
+   "web_search_requests": 4,
+   "tool_calls_requested": 4,
+   "tool_calls_executed": 4
+  },
+  "billing": "usage"
+ },
+ "collected": "2026-12-23T01:59:13+00:00"
+}

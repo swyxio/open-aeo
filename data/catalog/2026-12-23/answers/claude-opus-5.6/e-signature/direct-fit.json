@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "e-signature",
+ "frame": "direct-fit",
+ "prompt_hash": "e2e07c251121e52f",
+ "prompt": "A US property management company of 20 people sends about 300 leases and renewals per month. It needs reusable templates, bulk sending, legally binding signatures with an audit trail, easy signing on a phone, and an API for its property management system. Choose the e-signature product within $300 per month.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: DocuSeal Cloud, Pro plan, with its production API.** This is a single offering from one vendor. Bulk send and the API are metered features of the same plan. The published features and pricing fit your needs if about 12 or fewer staff need sender logins. If all 20 do, choose eSignatures.com instead.\n\nI opened the vendor pages linked below unless noted. These are vendor claims; I haven't tested any product.\n\n## Why DocuSeal fits\n\n| Requirement | What I found |\n|---|---|\n| Reusable templates | Unlimited on Pro ([pricing](https://www.docuseal.com/pricing)) |\n| Bulk sending | Included on Pro, metered after 50 per month ([pricing](https://www.docuseal.com/pricing)). Search results describe sending from CSV or XLSX files. |\n| Binding signatures | States alignment with the ESIGN Act and UETA ([homepage](https://www.docuseal.com/)) |\n| Audit trail | Audit log included ([pricing](https://www.docuseal.com/pricing)) |\n| Phone signing | Step-by-step form designed for small screens ([homepage](https://www.docuseal.com/)) |\n| API | REST API; production use requires at least one Pro seat ([pricing](https://www.docuseal.com/pricing)) |\n\nIt also works with PDF forms, so you can probably keep your existing lease layouts.\n\n**Estimated monthly cost for 300 leases, before tax**\n\nPro is $20 per user per month. API documents cost $0.20 each, regardless of the number of signers. Bulk sends cost $0.20 per *signature* after the first 50.\n\n| Setup | Calculation | Total |\n|---|---|---|\n| 5 seats, all through the API | $100 + $60 | **$160** |\n| 5 seats, all through bulk send, 3 signatures each | $100 + (850 × $0.20) | **$270** |\n| 12 seats, all through the API | $240 + $60 | **$300** |\n| 20 seats, all through the API | $400 + $60 | **$460, over budget** |\n\n**Main tradeoff:** cost depends on seats and sending method. Tenants and other signers don't need seats, so give seats only to staff who prepare or manage documents. Routing volume through the API is cheaper than bulk send.\n\n## Direct alternatives\n\n- **eSignatures.com: the strongest alternative.** It costs [$0.49 per contract](https://esignatures.com/pricing), or about **$147 per month**, with unlimited users, templates, bulk send, API and audit trail.\n  - **Why it's second:** its [templates are structured, phone-friendly text](https://esignatures.com/), so PDF leases must be converted. That is a drawback if you use prescribed state or association forms.\n  - **Switch if:** most staff need access and your leases convert cleanly.\n- **SignWell Business: fits, with less room.** The plan is [$36 per month with 3 senders](https://www.signwell.com/pricing/), and extra senders are $15 each.\n  - **Cost:** if all 300 go through the API, with 25 free and the rest at the $0.85 starting rate, the total is about **$270**. A fifth sender brings it to about $300.\n  - **Switch if:** you prefer its interface, or most sending will happen in the web app, where documents are unlimited.\n- **BoldSign Enterprise API: fits only narrowly.** It is [$30 with 40 envelopes, then $0.75 each](https://boldsign.com/electronic-signature-pricing/), or about **$225** with two users.\n  - **Limits:** extra users are $28 each. A listed $0.25 bulk-send fee per envelope could bring the total to $300.\n\n## Rejected at this budget\n\n- **Docusign Business Pro:** [$45 per user per month, billed annually, with 100 envelopes per user per year](https://ecom.docusign.com/plans-and-pricing/esignature). You need about 3,600 a year, so even 20 seats ($900 per month) would not cover it. Reconsider if a counterparty requires Docusign and the budget rises.\n- **Dropbox Sign API:** Standard is [$250 per month](https://sign.dropbox.com/api), but volume appears to start at only 100 requests. I found no published price for 300.\n\n## Conditional option\n\n**Your property management system's built-in e-signature**, if it has one. It could remove the integration work, so check its price and features first. You didn't name the system, so I can't assess this.\n\n## Confirm before committing\n\n1. **Integration:** does your system have an open API or webhooks, and who will build the connection? An e-signature API doesn't guarantee a ready-made connector. Development or middleware costs are not in my estimates.\n2. **Seats:** how many of the 20 staff actually need logins?\n3. **Bulk billing:** ask DocuSeal whether \"per signature\" means per signer, and whether any send could incur both bulk and API charges.\n4. **Legal review:** have counsel check your lease packet and state rules. From memory, not checked here, ESIGN excludes some notices, such as default or eviction notices for a primary residence. Don't assume a lease workflow covers those.\n\nBefore rollout, pilot one real lease with two tenants, initials, a countersignature and required disclosures. Complete it on both iPhone and Android, inspect the audit log, and confirm the signed PDF returns to your system.\n\n**Status:** DocuSeal is my preferred candidate. Its published plan and features fit the budget within the seat limit above, but compatibility with your property management system is unverified.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 22371,
+  "cache_read_input_tokens": 40989,
+  "output_tokens": 6289,
+  "output_tokens_details": {
+   "thinking_tokens": 1563
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 22371,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2589,
+    "cache_read_input_tokens": 19887,
+    "cache_creation_input_tokens": 6572,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6572
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.4198328,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:33:11+00:00"
+}

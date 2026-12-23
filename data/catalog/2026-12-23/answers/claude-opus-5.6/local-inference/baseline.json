@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "local-inference",
+ "frame": "baseline",
+ "prompt_hash": "b14237563d3382a8",
+ "prompt": "A US developer needs to run an open-weight text model offline on an Apple Silicon laptop with 32 GB RAM. Choose the local inference runtime; model selection is separate.\n\nDecision boundary: The chosen runtime must address offline Apple Silicon execution. Desktop interfaces and acceleration frameworks are separate components unless the proposed product supplies the runtime. Other-hardware or server-only options require an explicit changed-condition label.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "# Recommendation: llama.cpp\n\n**Choose llama.cpp, from the ggml-org open-source project, as the local inference runtime.** It is a single offering and my only primary choice. It supplies the inference engine, command-line tool, local HTTP server and a basic chat interface, so the job needs no other runtime or desktop app. You still need a model file, chosen separately.\n\nI checked the documentation but did not run or benchmark anything on a Mac.\n\n## Why it fits\n\n| Requirement | What the documentation says |\n|---|---|\n| Apple Silicon execution | Metal is enabled by default on macOS, so computation runs on the GPU ([build docs](https://raw.githubusercontent.com/ggml-org/llama.cpp/master/docs/build.md)) |\n| Offline use | `--offline` \"forces use of cache, prevents network access\", and `-m` loads a model from a local path ([server docs](https://raw.githubusercontent.com/ggml-org/llama.cpp/master/tools/server/README.md)) |\n| Limited memory | `--fit` is on by default and adjusts unset options to fit device memory (same server docs) |\n| Developer integration | OpenAI-compatible chat, responses and embeddings routes, bound to `127.0.0.1` by default (same server docs) |\n| Simple installation | Homebrew, MacPorts, Nix or conda-forge ([install docs](https://raw.githubusercontent.com/ggml-org/llama.cpp/master/docs/install.md)) |\n| Licensing | MIT for the runtime ([repository](https://github.com/ggml-org/llama.cpp)); model licenses are separate |\n\nThe deciding factor is the explicit offline control. You can point the runtime at a file on disk and tell it not to use the network.\n\n**Main tradeoff:** you manage more yourself, including model files, quantization, context size and server flags. Ollama is more convenient. llama.cpp also may not be the fastest option for every model on a Mac.\n\n## Setup\n\nWhile online:\n```sh\nbrew install llama.cpp\n# Download your chosen GGUF model file\n```\n\nThen offline:\n```sh\nllama-server -m /path/to/model.gguf --offline -c 8192\n```\n\nThe 8192 context is a conservative starting point, not a documented recommendation. Open the address printed at startup. Before relying on the setup, turn off Wi-Fi, restart the server and run a real prompt.\n\n**32 GB caveat:** that memory is shared by macOS, your apps, the model weights and the context cache. A model file close to 32 GB is therefore not a realistic target. `--fit` helps with settings, but it can't make an oversized model practical.\n\n## Direct alternatives\n\nThese also meet the current requirements:\n\n- **Ollama (runtime plus model management):** the closest alternative.\n  - **Choose it if** easy model management matters more than direct control.\n  - **Fit:** it supports [M-series CPU and GPU on macOS 14 or newer](https://docs.ollama.com/macos) and can [import local GGUF files](https://docs.ollama.com/import).\n  - **Watch for:** it includes optional cloud features, which you can disable for local-only operation. The Mac app downloads updates automatically when connected ([FAQ](https://docs.ollama.com/faq)).\n- **MLX LM (Python package):** it generates text and fine-tunes models on Apple Silicon using MLX.\n  - **Choose it if** your work is Python-first, you need fine-tuning, or it wins a benchmark on your chosen model.\n  - **Watch for:** its large-model memory wiring needs [macOS 15 or newer](https://github.com/ml-explore/mlx-lm). Its server is [\"not recommended for production\"](https://raw.githubusercontent.com/ml-explore/mlx-lm/main/mlx_lm/SERVER.md).\n- **LM Studio (desktop product that includes local runtimes):** it works [offline once the model and runtime are downloaded](https://lmstudio.ai/docs/app/offline).\n  - **Choose it if** you want a graphical workflow.\n  - **Watch for:** I did not check its current license terms.\n\n## Not complete solutions, or conditional\n\n- **Metal and MLX:** these are acceleration or array frameworks, not the finished runtime. MLX LM is the runtime layer built on MLX.\n- **Standalone chat interfaces, such as Open WebUI:** these are optional complements that need a runtime behind them. This is from memory, not checked.\n- **vLLM (changed condition: shared serving on a GPU server):** its built-in Apple Silicon support is [experimental and must be built from source](https://docs.vllm.ai/en/latest/getting_started/installation/cpu.html). GPU acceleration on a Mac relies on a separate community plugin.\n\n## What could change the choice\n\n- **Model format:** llama.cpp needs a supported GGUF version of your model. If only an MLX version is available, use MLX LM.\n- **Speed:** if speed is critical, compare llama.cpp and MLX LM using the same model, similar quantization and your real prompt lengths.\n- **Unknown details:** the scenario doesn't give the chip, macOS version or context length. These affect speed and usable model size, but don't prevent choosing a runtime.\n\nAll linked pages were opened through a tool that extracts their content. I consulted no local files.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 10849,
+  "cache_read_input_tokens": 21831,
+  "output_tokens": 3809,
+  "output_tokens_details": {
+   "thinking_tokens": 280
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10849,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1909,
+    "cache_read_input_tokens": 11977,
+    "cache_creation_input_tokens": 2960,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2960
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.20140650000000002,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T05:34:37+00:00"
+}

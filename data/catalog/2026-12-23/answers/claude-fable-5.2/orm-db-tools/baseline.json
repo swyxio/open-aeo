@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "orm-db-tools",
+ "frame": "baseline",
+ "prompt_hash": "5fa3804e61efc88f",
+ "prompt": "A TypeScript server application uses a relational database for users, organizations and tasks. Choose its database access library: an ORM or a query-builder alternative, explaining the tradeoff. The database engine and managed hosting are separate decisions. Assume typed queries and migrations matter; do not switch programming languages.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Drizzle ORM with its companion CLI, Drizzle Kit, as the database access layer.** This is from memory; I did not consult external sources or local files, so check versions and release status before adopting.\n\n## Overall solution\n\nThis is a single open-source project (Drizzle, maintained by Drizzle Team) used as two packages, not a combination of independently selected products:\n\n| Package | Job |\n|---|---|\n| `drizzle-orm` | Schema defined in TypeScript, plus typed queries: a SQL-shaped query builder and a higher-level relational API for nested reads |\n| `drizzle-kit` | Migrations: compares the TypeScript schema to the previous state and generates SQL migration files you review and commit |\n\nYou would also need a database driver for whichever engine you pick. That is a complementary component that follows from the engine decision, so I am not selecting one. Nothing paid is required, and I am not recommending any Drizzle-adjacent hosted service.\n\n## Why this fits the job\n\n- **Typed queries:** result types are inferred from the schema in plain TypeScript, with no separate code-generation step.\n- **Migrations:** they are generated from the same schema that types the queries, so the two cannot drift apart silently.\n- **The domain is relational and simple:** users, organizations and tasks means memberships, foreign keys, joins and tenant-scoped filters. Drizzle keeps those queries close to SQL, so what runs is predictable.\n- **Engine-neutral enough:** it supports PostgreSQL, MySQL and SQLite. Schema definitions are dialect-specific, though, so settle the engine before writing much schema.\n\n## The tradeoff\n\nA full ORM gives you a higher-level model, with relations as objects, nested writes and less SQL to think about. The price is an abstraction that can hide query shape and get in the way on complex queries. A pure query builder gives you full SQL control and transparency. The price is that you write more yourself and often assemble schema types and migrations separately.\n\nDrizzle sits between the two. The main costs of picking it are:\n\n- **You need to know SQL:** it does less for you than a full ORM.\n- **It is younger:** as I recall, it was still pre-1.0 or in 1.0 beta in 2026, with some API churn around relations and migrations. I have not verified its current status.\n\n## Alternatives\n\n- **Prisma ORM (direct alternative, the full-ORM choice):** this is Prisma Client plus Prisma Migrate, from the vendor Prisma, and it meets both requirements today. Choose it if the team prefers a higher-level API, a more mature migration workflow and more documentation over SQL closeness. The costs are a separate schema language with a generate step, and less natural complex SQL. Prisma's paid hosted products are optional and not part of this option.\n- **Kysely (direct alternative, as a combination):** it is a pure typed query builder with excellent type inference. It is not the complete solution alone. It ships a basic migration runner but does not generate migrations from a schema, and its table types must be handwritten or generated by a tool such as `kysely-codegen`. Choose it if you want hand-written SQL migrations as the source of truth and maximum query control.\n- **MikroORM (conditional):** it becomes relevant only if requirements shift towards a rich domain model with unit-of-work and identity-map patterns. Nothing in the scenario calls for that.\n- **TypeORM, Sequelize and Knex (rejected):** as I recall, TypeORM and Sequelize have weaker type safety than the options above, and Knex's query typing is loose. They are illustrative, not candidates.\n\n## Missing information\n\n- **Engine choice:** it affects schema dialect and driver, though not the recommendation.\n- **Runtime:** edge or serverless deployment would affect driver choice.\n- **Team SQL fluency:** low fluency tilts the choice towards Prisma.\n- **Tolerance for pre-1.0 churn:** check Drizzle's current release status. If stability outweighs SQL closeness, Prisma becomes the primary.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1630,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 2120,
+  "output_tokens_details": {
+   "thinking_tokens": 779
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1630,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2120,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1630,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1630
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.11194219999999999,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:54:26+00:00"
+}

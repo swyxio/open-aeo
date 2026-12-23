@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "caching",
+ "frame": "tradeoff-led",
+ "prompt_hash": "5e783bf96e761c25",
+ "prompt": "A multi-instance server application has measured repeated expensive database reads for public catalog data; up to 60 seconds of staleness is acceptable. Choose a shared server-side application data cache or justify avoiding one. Browser query caches, static-asset CDNs and client UI state are different layers. State invalidation and failure behavior.\n\nWhich offering or approach would you choose for this job, and which tradeoffs drive that choice?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\nI would add a shared cache: **Valkey** as the engine, used with a cache-aside pattern and a TTL under 60 seconds. Valkey is my preferred candidate, not a verified selection: I checked no pricing, plans, versions or hosting availability. Hosting (self-run or a managed Valkey-compatible service) is deferred, because the scenario doesn't name a cloud, budget or ops capacity.\n\nThis is a single offering plus application-side logic, not a suite or bundle:\n\n| Part | Job |\n|---|---|\n| Valkey (open-source project, Linux Foundation governance; one small deployment) | Shared key-value store holding the serialized catalog read results, so all instances reuse one copy |\n| Cache-aside logic in your application code (not a product) | Read the cache, load from the database on a miss, write back with a TTL, and handle timeouts and fallback |\n\n## Why this fits the job\n\n- **Multi-instance:** with a shared store, one instance's database read serves all of them. With per-instance caches, the number of expensive reads grows with the instance count, and every deploy or autoscale starts cold.\n- **Measured expensive reads of public data:** there is no per-user keying or authorization, so entries are highly reusable and hit rates should be high.\n- **60 seconds of staleness accepted:** TTL expiry alone can meet the requirement, which removes the hardest part of caching.\n- **Why Valkey specifically:** it has permissive BSD licensing, speaks the Redis protocol with broad client support, and is offered as a managed service by several clouds (from memory, not checked).\n\nThe main tradeoff is a new network dependency that needs timeouts, fallback and monitoring. In exchange you get a shared hit rate and consistent answers across instances.\n\n## Invalidation\n\n- **TTL is the correctness mechanism.** Set it below 60 seconds (for example 45–55) and apply jitter downward only, so keys don't expire together and the bound always holds.\n- **Deleting keys on catalog writes is optional.** It improves freshness, but it adds a coupling the requirement doesn't need, so I would skip it at first.\n- **Version the key names** (for example `catalog:v3:...`) so a deploy that changes the serialized shape never reads old entries.\n- **Keep any refresh-ahead inside the bound.** Stale-while-revalidate is fine only if the hard expiry stays at or under 60 seconds.\n- **Cache empty results briefly**, so lookups for missing items don't hit the database every time.\n\n## Failure behavior\n\n- **Cache unreachable or slow:** fail open to the database, with a short client timeout (tens of milliseconds) and a circuit breaker so a sick cache doesn't add latency to every request.\n- **Outage load:** failing open sends the full uncached load to the database, so confirm it can survive that. If it can't, add load shedding or the in-process tier described below.\n- **Stampede on expiry:** coalesce concurrent misses per key within each instance (single-flight). Add a short cross-instance lock or early refresh only if the query is expensive enough that one read per instance per expiry still hurts.\n- **Database down:** serving stale data past 60 seconds is a business decision the scenario doesn't authorize. By default, return an error once entries expire.\n- **Data loss:** the cache is disposable, so persistence is unnecessary. Set a memory cap with LRU eviction. A replica is optional and only reduces cold-cache events.\n- **Write-back failures:** log them and carry on; never fail the request.\n\n## Other options\n\n| Option | Type | When I would pick it |\n|---|---|---|\n| In-process TTL cache per instance, no new product | Direct alternative (the \"avoid a shared cache\" answer) | It also meets the 60-second bound. I would choose it if there are few instances, the key set is small, and one database read per key per instance per minute is tolerable. The costs are multiplied misses, cold starts, and instances briefly disagreeing with each other. |\n| Redis (Redis Ltd) | Direct alternative | Functionally equivalent here. Pick it if your platform offers it and not Valkey, after reviewing its current license terms, which changed in 2024–2025 (from memory, not checked). |\n| Memcached | Direct alternative | Sufficient for plain get/set with TTL. I rank it lower only because it has fewer primitives for locks and richer invalidation later. |\n| Small in-process tier in front of Valkey | Complementary | Add it if cache round-trips or outage load matter. The two TTLs add up, so their sum must stay at or under 60 seconds. |\n| Materialized view, read replica or query tuning | Conditional | Use these if the read is expensive because of the query shape; they can be combined with the cache. |\n| Event-driven invalidation (change data capture or pub/sub) | Conditional | Only if the staleness tolerance drops to near zero. |\n| CDN or HTTP response caching | Not selected | A different layer, as you noted, though public catalog responses could also use it. |\n\n## Missing information\n\n- Instance count, key cardinality and payload size. These decide between the shared cache and the in-process alternative.\n- Hosting environment and budget. These decide managed versus self-run and which service.\n- Database headroom with the cache down.\n- Whether serving stale data during a database outage is acceptable.\n\nI consulted no external sources and no local files. Everything here is from memory, including the licensing and managed-service claims, and should be verified before you commit.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1667,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 2881,
+  "output_tokens_details": {
+   "thinking_tokens": 1067
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1667,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2881,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1667,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1667
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1429742,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:14:56+00:00"
+}

@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "observability",
+ "frame": "comparative-selection",
+ "prompt_hash": "ce8527c03ef6b7cd",
+ "prompt": "A small team operates a browser and server TypeScript application and needs exception capture, stack traces, release attribution and error triage. Choose an error-tracking offering. General metrics, distributed tracing instrumentation and session replay are complementary unless they meet this error-tracking job themselves.\n\nCompare the relevant options for this same job and identify your preferred choice, explaining the decisive differences.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Preferred choice: Sentry (vendor: Functional Software, Inc., trading as Sentry), hosted SaaS, on the Team plan.**\nThis is a single offering, not a suite or a combination. I am recommending only Sentry's error-monitoring capability; its tracing, session replay, profiling and other products are not part of this recommendation and are not needed for the job.\n\n**Status: preferred candidate, partly verified.**\nThe plan structure and prices below were checked today, but budget fit is not verified because the scenario gives no budget, error volume or data-residency constraints.\n\n## Why Sentry fits this job\n\n- **Exception capture, browser and server:** Sentry has JavaScript SDKs for the browser and Node, with framework-specific variants. This is from my memory; the docs page I opened confirmed only the browser SDK.\n- **Readable stack traces:** Sentry's docs confirm source map upload through a wizard, bundler plugins or the CLI, with Debug IDs injected into the build output to match maps to code. They link a separate TypeScript (`tsc`) guide.\n- **Release attribution:** the pricing page lists \"Release Health\" on all plans. Tying errors to releases and commits, including regression detection and suspect commits, is from memory.\n- **Triage:** the pricing page lists Ownership Rules on all plans. Issue grouping, assignment, and resolve/ignore workflows are from memory.\n- **Small-team plan fit:** the pricing page shows Team at $29/month ($26 billed annually), with 50,000 errors, unlimited users, and API and third-party integrations.\n- **Why not the free tier:** the free Developer plan is limited to 1 user and 5,000 errors, with no third-party integrations, so it does not fit a team.\n\n**Main tradeoff:** Sentry's product surface is broad, and its default setup tends to turn on tracing and replay, which have their own quotas. A small team should enable only error monitoring and set spend caps and rate limits, since a noisy bug can burn through the quota.\n\n## Direct alternatives (meet the current requirements)\n\n| Option | Why consider it | What I checked | When I would switch to it |\n|---|---|---|---|\n| **PostHog Error Tracking** (vendor PostHog; one product in its platform, usage-priced) | Much larger free allowance | 100,000 exceptions free per month, then $0.00037 per exception up to 325,000 | If cost at volume dominates, or the team wants product analytics from the same vendor |\n| **Rollbar** (vendor Rollbar) | Mature error tracker with similar scope | Free plan has 5,000 occurrences per month and 30-day retention; paid prices were not readable on the page | If the team prefers its grouping and deploy-tracking workflow after a trial |\n| **BugSnag** (vendor SmartBear) | Mature, with stability-score release views | Free plan has 7,500 events and 1 user; paid prices rendered as placeholders | Mainly if mobile apps join the scope |\n\nPostHog is the closest runner-up. From memory, its error tracking is newer and its release and triage workflow is less mature than Sentry's; I did not verify its source-map or release features today. The feature claims for Rollbar and BugSnag are also from memory.\n\n## Conditional option\n\n**GlitchTip** (Sentry-SDK-compatible, with hosted and self-hosted versions) becomes relevant only if the team needs self-hosting, data sovereignty or a minimal budget.\n\n- I checked the hosted prices: free at 1,000 events per month, $15 for 100,000 and $50 for 500,000.\n- The pricing page mentions a self-hosted version; that it is open source is from memory.\n- Its triage and release features are thinner than Sentry's, which is why it is not a direct pick.\n- Self-hosted Sentry is also possible, but it is operationally heavy for a small team.\n\n## Complementary, not solutions to this job\n\n- **OpenTelemetry instrumentation and tracing backends:** these record exceptions on spans but provide no issue grouping, source-map handling or triage workflow.\n- **General metrics and APM platforms** (for example Datadog or Grafana Cloud): Datadog does have an error-tracking product, but I did not evaluate it. It would be worth considering only if the team already used that platform, which the scenario does not say.\n- **Session replay tools:** useful context for a bug, but not error triage.\n\n## Missing information that could change the choice\n\n- Monthly error volume and budget.\n- Data residency or self-hosting requirements.\n- The frameworks in use, which affects SDK and source-map setup.\n\n## Sources\n\nAll pages were opened today; I consulted no local files.\n\n- [Sentry pricing](https://sentry.io/pricing/): plans, prices, quotas, seats, Release Health, Ownership Rules, integrations.\n- [Sentry JavaScript source maps docs](https://docs.sentry.io/platforms/javascript/sourcemaps/): source map upload, Debug IDs, TypeScript guide.\n- [PostHog pricing](https://posthog.com/pricing): error tracking free allowance and per-exception rates.\n- [Rollbar pricing](https://rollbar.com/pricing/): free tier and retention.\n- [BugSnag pricing](https://www.bugsnag.com/pricing/): free tier.\n- [GlitchTip pricing](https://glitchtip.com/pricing): hosted tiers and the self-hosted option.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-haiku-5-5,claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 5019,
+  "cache_read_input_tokens": 12118,
+  "output_tokens": 2736,
+  "output_tokens_details": {
+   "thinking_tokens": 149
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5019,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1822,
+    "cache_read_input_tokens": 6887,
+    "cache_creation_input_tokens": 3363,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3363
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.19918560000000002,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:47:01+00:00"
+}

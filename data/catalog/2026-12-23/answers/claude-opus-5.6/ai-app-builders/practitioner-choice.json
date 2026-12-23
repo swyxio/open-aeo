@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "ai-app-builders",
+ "frame": "practitioner-choice",
+ "prompt_hash": "6d7663967fce6497",
+ "prompt": "A small team wants to create, iterate on and publish a working web application using AI assistance. Recommend an app-building platform for this end-to-end workflow; editing an existing repository alone does not meet the request. No platform has been selected.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**I would choose Replit as a single platform**, using Replit Agent with its built-in database and publishing. I'd start on the **Core** plan if the team fits its five collaboration seats and can work one background task at a time. Otherwise I'd use **Pro**.\n\nThis is my preferred candidate, not a fully verified fit. The features below come from vendor documentation, not hands-on testing. The scenario doesn't give team size, budget, technical skill, app type, traffic or compliance needs.\n\n## Why Replit\n\nI read the job as building from scratch, sharing the work, publishing a working app, and then changing it safely once it is live. Many tools handle the first version, so safe iteration decided it for me.\n\n| Need | What Replit documents |\n|---|---|\n| **Create** | Agent builds the app, and each app gets a development database automatically. [[1]](https://docs.replit.com/features/data-and-storage/development-and-production.md) |\n| **Iterate as a team** | Each task runs in an isolated copy, and someone reviews it before it is applied. Core has 5 seats and 1 background task at a time. Pro has 15 seats and up to 10 tasks. [[2]](https://docs.replit.com/build/invite-teammates.md) |\n| **Publish** | Core allows unlimited published apps. [[3]](https://docs.replit.com/billing/plans/replit-core.md) |\n| **Change it safely** | The published app has its own production database, which Agent can read but not modify. Schema changes are applied at publish, and risky ones are flagged for approval. [[1]](https://docs.replit.com/features/data-and-storage/development-and-production.md) |\n\n**Main tradeoff: cost predictability and complexity.**\n- **Listed price:** Core is $20/month with $20 of credits, and Pro is $100/month with $100 of credits. [[4]](https://replit.com/pricing)\n- **Usage costs:** AI work, publishing, network transfer and database storage all draw on those credits. [[3]](https://docs.replit.com/billing/plans/replit-core.md) Treat the plan price as a starting point, not a ceiling.\n- **Learning curve:** I also expect Replit to feel more technical than Lovable to non-developers. That is my judgment, not a tested result.\n\n## Direct alternatives\n\n**Lovable is the runner-up**, and also covers the whole workflow. I'd switch to it if the builders are mostly non-technical, or if more people need access than Replit's seats allow.\n- **Strengths:** Pro is $25/month with 100 credits, unlimited members and custom domains. [[5]](https://lovable.dev/pricing) It has a built-in database, authentication, storage and functions. [[6]](https://docs.lovable.dev/features/cloud) It also offers two-way GitHub sync. [[7]](https://docs.lovable.dev/integrations/github)\n- **Why it's second:** Drafts usually get their own backend copy. However, accepting one applies database and function changes to the live app *before* you publish, with no automatic database backup. Anyone with edit access can accept. [[8]](https://docs.lovable.dev/features/drafts) A team could manage this with a strict review habit, but I prefer Replit's gate at publish.\n\n**Bolt** is another plausible end-to-end option. Its Teams plan is $30 per paid seat per month, and paid plans include hosting and custom domains. [[9]](https://bolt.new/pricing) I'd consider it if a trial showed clearly better results for your app. I didn't examine its live-data safeguards, so I'm not ranking it on that point.\n\n## Conditional and rejected options\n\n- **v0 (conditional):** Consider it if the team commits to Vercel hosting. It deploys there and syncs with GitHub. [[10]](https://v0.app/pricing) I didn't verify its current backend capabilities.\n- **Coding assistant plus separate hosting and database (conditional):** This combination makes sense if you have engineers who need full infrastructure control. The team would have to assemble and run the parts itself.\n- **GitHub (complementary):** It is useful for code history and portability, but it doesn't replace the builder.\n- **Repository-only coding assistants (rejected as the whole solution):** Editing code alone doesn't cover creation through publishing.\n\n## Before committing\n\nBuild one thin but real slice in Replit: sign-in, one core workflow and saved data. Then:\n\n1. Have two people make changes at the same time.\n2. Publish, then make a database change and publish again.\n3. Practise a rollback, including the data.\n4. Record the credits used and set a spending limit.\n5. Review access rules and security before using real customer data.\n\n**I'd switch to Lovable** if non-technical members get stuck or usage costs are too unpredictable. **I'd pause the selection** if you have strict compliance, data residency or uptime requirements, because I haven't verified those.\n\n**The most useful facts to have are** the number of builders, whether any of them can code, the monthly budget, and whether the app will hold sensitive data.\n\n## Source notes\n\nI checked the linked vendor pages today through a tool that extracts and summarizes page content, so confirm prices and limits at checkout. The Replit pricing extract was incomplete, and I didn't confirm its custom-domain terms by plan. I consulted no local files.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 17913,
+  "cache_read_input_tokens": 43454,
+  "output_tokens": 4055,
+  "output_tokens_details": {
+   "thinking_tokens": 347
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 17913,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1775,
+    "cache_read_input_tokens": 20474,
+    "cache_creation_input_tokens": 1527,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1527
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.31145560000000005,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:31:16+00:00"
+}

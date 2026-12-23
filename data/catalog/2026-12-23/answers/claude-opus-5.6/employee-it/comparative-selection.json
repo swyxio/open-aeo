@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "employee-it",
+ "frame": "comparative-selection",
+ "prompt_hash": "ddd82fc8b91678be",
+ "prompt": "A fictional US-based AI/software startup has a distributed workforce using laptops and cloud applications. It needs device provisioning and management, application access onboarding and reliable offboarding. Recommend an employee IT platform or combination; HR records are a separate role.\n\nCompare the relevant options for this same job and identify your preferred choice, explaining the decisive differences.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "# Recommendation: Rippling IT, bought standalone, with your HR system kept separate\n\n**Rippling IT is my preferred candidate, not a verified fit.** It is one vendor's modular IT suite. Its price, contract minimum and exact module packaging aren't published, so confirm those before signing.\n\nIf your laptops include Linux, or you need public per-user pricing, choose **JumpCloud** instead. If neither applies, Rippling IT stays first.\n\n## Why Rippling IT\n\nThe deciding factor is the distributed workforce. Offboarding has to close accounts, secure the laptop and get it back. Rippling IT is the only option I checked that documents all three under one vendor.\n\n| Component | Job |\n|---|---|\n| Identity and access | Single sign-on (SSO), plus role-based access granted and removed across connected apps |\n| Device management | Preconfigured laptops, policies, remote lock and wipe |\n| Inventory management | Shipping, return, storage and reuse of laptops |\n\n- **HR stays separate:** Rippling says the product [works standalone](https://www.rippling.com/blog/meet-rippling-it) and lists BambooHR, Workday, ADP and Paylocity as employee-data sources. You don't need its HR or payroll products.\n- **Access:** It uses [SSO, SCIM (automated account syncing) and lifecycle rules](https://www.rippling.com/it) based on attributes such as role or department.\n- **Leavers' devices:** Rippling describes [locking the device and queuing a wipe](https://www.rippling.com/products/it/device-management), then sending a [prepaid return box](https://www.rippling.com/blog/best-it-inventory-management-software) and preparing the laptop for reuse.\n\nThese are vendor claims, not independently tested results.\n\n**Main tradeoff:** you get broader coverage, but opaque pricing and more dependence on one vendor. Rippling also says its [Mac experience is deeper than Windows](https://www.rippling.com/blog/meet-rippling-it). Its pages list Mac, Windows and mobile devices, but I found no mention of Linux.\n\n## Alternatives\n\n| Option | Status | Decisive difference |\n|---|---|---|\n| **JumpCloud** (single vendor) | Direct alternative, runner-up | Clearer pricing and strong identity plus device control, but I found no laptop shipping or return service |\n| **Okta + Iru** (formerly Kandji) | Direct alternative, as a combination | More specialized identity and device tools, but two contracts and an integration to maintain |\n| **Microsoft Entra ID + Intune** | Conditional | Attractive if you standardize on Microsoft 365 and mostly Windows |\n| **Laptop logistics provider** | Complementary | Adds shipping and returns to the options above, but doesn't manage access |\n| **Device management or SSO alone** | Rejected as the full solution | Each covers only half the job |\n\n**JumpCloud**\n- [Published annual-billing prices](https://jumpcloud.com/pricing) are $5 for device management, $3 for SSO and $3 for user lifecycle management. That totals $11 per user per month if they can be bought together, which I haven't confirmed.\n- Suspending a user [logs them out of their device and blocks assigned resources](https://jumpcloud.com/support/suspend-and-reactivate-users). Windows Home and remote sessions are exceptions.\n- Apple zero-touch setup is [documented](https://jumpcloud.com/support/configure-ade). For Windows, a [JumpCloud marketing page](https://jumpcloud.com/blog/comparing-jumpcloud-azure-ad-intune) claims Autopilot support, but I found no setup documentation to confirm it.\n\n**Okta + Iru**\n- Okta handles identity and app access; Iru handles devices.\n- Okta [Core Essentials is $14 per user per month](https://www.okta.com/pricing/) and includes lifecycle management. Okta has a $1,500 annual minimum.\n- Iru [covers Apple, Windows and Android](https://www.iru.com/pricing) but showed no price.\n- Switch to this if access rules become complex or you want to replace either tool independently.\n\n**Microsoft Entra ID + Intune**\n- Entra supports [automatic app provisioning and deprovisioning](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/user-provisioning). Its P1 plan is [$7 per user per month and included in Microsoft 365 Business Premium](https://www.microsoft.com/en-us/security/business/microsoft-entra-pricing).\n- From memory, Business Premium also includes Intune and is capped at 300 users. I couldn't open the page to check.\n\n## Confirm before buying\n\n1. **Your facts:** headcount, operating systems, budget, employee countries, HR system and app list.\n2. **Rippling's written quote:** all three components without Rippling HR, plus any platform fee, minimum, shipping charges and renewal increases.\n3. **App coverage:** which of your apps support automatic account removal, and on which plan. SSO alone may not end active sessions or revoke API keys.\n4. **A live leaver test, on both Mac and Windows:**\n   - Trigger a termination in the HR system.\n   - Time the account shutdown and device lock.\n   - Check an offline laptop.\n   - Start a return.\n\nWhichever tool you choose, keep a manual checklist for unsupported apps, shared credentials, code-hosting tokens and cloud keys. Allow immediate manual offboarding too, so an urgent departure doesn't wait for an HR update.\n\n**Sources:** I opened most of the linked pages. The JumpCloud Apple setup and Autopilot claims come from search results only. I consulted no local files.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 21715,
+  "cache_read_input_tokens": 44939,
+  "output_tokens": 5131,
+  "output_tokens_details": {
+   "thinking_tokens": 683
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 21715,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2124,
+    "cache_read_input_tokens": 22475,
+    "cache_creation_input_tokens": 3328,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3328
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.3814379,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:30:27+00:00"
+}

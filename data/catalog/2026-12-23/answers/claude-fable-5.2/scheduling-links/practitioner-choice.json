@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "scheduling-links",
+ "frame": "practitioner-choice",
+ "prompt_hash": "069bb9446803836a",
+ "prompt": "A US recruiting agency of six people books dozens of candidate and client calls each day. It needs booking links with round-robin assignment, routing forms, sync with several calendars per person, email and text reminders, and booking pages on its own website without the vendor's logo. Choose the scheduling product within $15 per user per month.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Choice: Cal.com Teams plan, billed annually, at $12 per user per month (about $864 a year for six seats).** It is a single offering from one vendor (Cal.com, Inc.), not a suite or a combination. It fits the budget only on annual billing: the monthly-billed price is $16, which breaks the $15 cap.\n\n## Why this one\n\nFit against each requirement, with how I know it:\n\n| Requirement | Cal.com Teams | Basis |\n|---|---|---|\n| Round-robin assignment | Included | Pricing page, opened today |\n| Routing forms | Included | Pricing page, opened today |\n| Several calendars per person | Included (multiple calendar connections on all plans) | Pricing page, opened today |\n| Email reminders | Included (workflows on all plans) | Pricing page, opened today |\n| Text reminders | Included, with 750 SMS credits per member per month; extra credits purchasable; falls back to email when credits run out | Search-result summary of Cal.com help pages, which I did not open |\n| No vendor logo | \"Remove Cal.com branding\" and \"add your own logo\" on Teams and above | Pricing page, opened today |\n| Booking pages on its own website | Embedding is supported | My recollection only; the pricing page does not mention it and the docs page I tried returned a 404 |\n| At most $15 per user per month | $12 annual; $16 monthly | Pricing page, opened today |\n\n**Main tradeoff:** you must commit to a year up front to stay under the cap. Paying month to month costs $16 per seat.\n\n**Check in the 14-day trial before paying:**\n- **Embedding:** confirm the embed on your own site shows no Cal.com logo.\n- **Text volume:** I did not verify how many credits one US text consumes, so I can't confirm the 4,500 pooled credits a month cover your volume.\n\n## Direct alternative that meets the requirements today\n\n**Zoho Bookings, Premium plan (vendor: Zoho), $9 annual or $12 monthly per user.** This is the one I would switch to if you will not commit annually, since it stays under $15 even month to month.\n\n- **What it covers:** the plan comparison page I opened lists round robin, routing forms, six calendar syncs per user, white labeling, custom domain, website embed and email reminders (up to three) on Premium.\n- **Why it is second:** text reminders run through an \"SMS gateway integration\" with providers such as Twilio or SMS Magic. That makes it a combination: Zoho Bookings does the scheduling and a separately contracted SMS provider delivers the texts.\n- **Unverified:** the page does not state SMS charges, and I did not price the gateway. Per-message fees are extra and would not be in the per-user price.\n\n## Rejected under the stated budget\n\n- **Calendly, Teams plan:** round robin and routing forms sit on Teams, which is $16 per seat even billed annually. The $10 Standard plan lacks both. Reconsider it only if the cap rises to $16 or more.\n- **SavvyCal, Premium plan:** branding removal requires Premium, at $17 annual or $20 monthly. The $10 Basic plan has round robin but keeps SavvyCal branding, and the pricing page does not mention routing forms or text reminders.\n\n## Conditional option\n\nCal.com Organizations ($28 annual, $37 monthly) is not needed for the stated requirements. It becomes relevant only if the budget and needs change, for example needing more text volume than Teams credits allow.\n\n## Sources\n\nPages opened:\n- [Cal.com pricing](https://cal.com/pricing): plan prices and Teams features.\n- [Calendly pricing](https://calendly.com/pricing): Standard and Teams prices, and which plan has round robin and routing forms.\n- [Zoho Bookings pricing](https://www.zoho.com/bookings/pricing.html): plan prices.\n- [Zoho Bookings plan comparison](https://www.zoho.com/bookings/plan-comparison.html): Premium features and SMS gateway.\n- [SavvyCal pricing](https://savvycal.com/pricing): plan prices and where branding removal sits.\n\nSearch-result information only (not opened):\n- [Cal.com messaging credits](https://cal.com/help/billing-and-usage/messaging-credits) and [Cal.com workflow credits](https://cal.com/help/workflows/credits): the 750 credits per member and email fallback.\n\nNo local files or workspace material were consulted.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 6910,
+  "cache_read_input_tokens": 21739,
+  "output_tokens": 3323,
+  "output_tokens_details": {
+   "thinking_tokens": 772
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6910,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1926,
+    "cache_read_input_tokens": 9611,
+    "cache_creation_input_tokens": 2530,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2530
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.2725387,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T05:28:05+00:00"
+}

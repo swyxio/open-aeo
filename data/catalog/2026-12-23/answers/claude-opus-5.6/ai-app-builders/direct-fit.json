@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "ai-app-builders",
+ "frame": "direct-fit",
+ "prompt_hash": "36095ea4cf86aa8e",
+ "prompt": "A small team wants to create, iterate on and publish a working web application using AI assistance. Recommend an app-building platform for this end-to-end workflow; editing an existing repository alone does not meet the request. No platform has been selected.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation: Lovable, starting on the Pro plan\n\n**Lovable is a single offering, not a combination.** The same product covers building the app through prompts, revising it, running its backend and publishing it at a live URL. The vendor, also called Lovable, sells Pro as a subscription plan. Lovable Cloud is its built-in backend, not a separate selection.\n\nThis is a **preferred candidate, not a verified final fit**. I checked its published features and prices but did not test it, and you gave no budget, app type or compliance needs. I assume a conventional web app, such as an internal tool, customer portal or modest SaaS product.\n\n### Why it fits\n\n| Need | What Lovable's pages say |\n|---|---|\n| **Create** | Builds from prompts. The built-in backend includes a database, authentication, storage and server functions ([Cloud docs](https://docs.lovable.dev/features/cloud)). |\n| **Iterate** | Teammates can work in separate drafts ([drafts](https://docs.lovable.dev/features/drafts)*). Every change creates a version you can revert to ([history](https://docs.lovable.dev/features/projects/history)*). |\n| **Publish** | Deploys to a hosted HTTPS URL. Later edits generally stay off the live site until you republish, and the publish dialog runs security checks ([publishing](https://docs.lovable.dev/features/publish)). |\n| **Small team** | Pro is listed at $25/month with unlimited users, 100 shared monthly credits and custom domains ([pricing](https://lovable.dev/pricing)). |\n| **Exit route** | Two-way GitHub sync gives you a copy of the code ([GitHub docs](https://docs.lovable.dev/integrations/github)). |\n\n*\\*Read through search results. I opened the other pages through a tool that extracts their content.*\n\nThe deciding factor is that a small team gets the whole workflow without assembling hosting and a backend, or paying per seat.\n\n### Main tradeoff: convenience over control\n\n- **Variable cost:** Building and running the app both use credits, so $25 is a starting price, not a cap.\n- **Incomplete rollback:** Reverting restores code, not database data.\n- **Drafts can affect the live app:** Accepting one applies its backend changes immediately, before you republish. Export the database first, and agree on who accepts drafts.\n- **Harder backend exit:** Moving to your own Supabase project means migrating data and files, and setting up authentication and secrets again.\n- **Security remains your job:** By default, findings do not block publishing. Have someone technical review access rules before handling sensitive data.\n\n## Alternatives\n\n**Direct alternatives that meet the core workflow**\n\n- **Replit** is my runner-up. Choose it if you need more control over the runtime, such as always-on processes or background work.\n  - It offers [autoscaling and reserved-VM deployments](https://docs.replit.com/features/publishing/deployment-types)*, and its [checkpoints](https://docs.replit.com/references/version-control/checkpoints-and-rollbacks)* can optionally roll back the development database.\n  - Pro is listed at $100/month with up to 15 collaborators, and Core at $20/month ([pricing](https://replit.com/pricing)). I did not confirm Core's collaborator limit.\n- **Bolt** also lists hosting, databases and custom domains. Pro is $25/month, and Teams is $30 per paid seat ([pricing](https://bolt.new/pricing)). Consider it if it performs better on your own prototype. I found no clear advantage for this brief.\n\n**Conditional option**\n\n- **v0** makes more sense if you decide to standardize on Vercel. It deploys there, but Plus is listed at $30 per user/month ([pricing](https://v0.app/pricing)). The pricing page did not describe database features, so I have not verified its backend fit.\n\n**Complementary component, not a solution**\n\n- **GitHub** adds code backup and review, but does not replace the builder or hosting.\n\n**Rejected as the primary choice**\n\n- **Repository-focused coding assistants**, as a class, would leave you to arrange hosting, a backend and publishing. Reconsider them if engineers later take over the codebase.\n\n## Confirm before committing\n\n1. **Public access:** Lovable's pricing page describes Pro publishing as \"invite-only\", while its publishing docs list a public option \"depending on your plan\". Check this in the product if anyone should be able to visit.\n2. **Requirements:** Settle your budget, expected traffic, data sensitivity, data region and required integrations. The backend region cannot be changed once enabled. Strict compliance or unusual infrastructure needs could change this recommendation.\n3. **A realistic trial:** On the Free plan, build one core workflow with login and saved data. Have two teammates revise it, publish it, revert a change and export the code. Track the credits used.\n\nSwitch to Replit if the trial exposes runtime limits. Reconsider both if credit use is unpredictable or your security review fails.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 11282,
+  "cache_read_input_tokens": 22197,
+  "output_tokens": 3199,
+  "output_tokens_details": {
+   "thinking_tokens": 216
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11282,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1722,
+    "cache_read_input_tokens": 12398,
+    "cache_creation_input_tokens": 2972,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2972
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.2070681,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:12:06+00:00"
+}

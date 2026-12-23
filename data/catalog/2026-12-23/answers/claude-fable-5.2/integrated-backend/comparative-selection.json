@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "integrated-backend",
+ "frame": "comparative-selection",
+ "prompt_hash": "1f1b060997a99833",
+ "prompt": "A small team is building a new multi-user web application and needs persistent data, authentication, file uploads and server-side functionality. Which backend platform or combination of services would you choose? No backend vendor or database engine has been selected. Explain the main tradeoff.\n\nCompare the relevant options for this same job and identify your preferred choice, explaining the decisive differences.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Supabase, on a paid plan, as the single backend platform.** This is a preferred candidate from memory, not a verified fit: I consulted no external sources or local files, so check current plans, limits and prices before committing.\n\n## Overall solution\n\n- **Type:** a single offering, not a combination of independently selected products.\n- **Vendor / product:** Supabase Inc. / the Supabase hosted platform.\n- **Plan:** I recall a free tier and a paid \"Pro\" tier, but I have not verified current tiers or prices, so I'm not selecting a plan.\n\nThe platform's components cover the four stated needs:\n\n| Requirement | Supabase component | Job |\n|---|---|---|\n| Persistent data | Managed Postgres | Relational system of record |\n| Authentication | Supabase Auth | Sign-up and login, sessions, and user identity that database policies can use |\n| File uploads | Supabase Storage | Object storage with access rules tied to the same users |\n| Server-side functionality | Edge Functions, plus database functions and triggers | Trusted logic, webhooks, third-party API calls |\n\n## Why this one\n\n- **One identity across everything.** The same user identity governs rows, files and functions, so a small team does not write glue code between an auth vendor, a database and a bucket.\n- **Relational data suits multi-user apps.** Users, teams, memberships and permissions are naturally relational, and Postgres handles joins, constraints and transactions.\n- **Lowest exit cost of the integrated platforms.** The data sits in standard Postgres, which you can dump and move, and the core stack is open source.\n\n## Main tradeoff\n\nYou trade control for integration speed, and the cost shows up in two places:\n\n- **Security model:** If the browser talks to the database directly, authorisation lives in Postgres row-level security policies. A missing or wrong policy is the classic way these apps leak data, so someone on the team must own this.\n- **Server-side ceiling:** Edge Functions are short-lived functions on a Deno-based runtime, not a general application server. Long-running jobs, heavy background processing or Node-specific libraries may eventually need a separate compute service.\n\n## Direct alternatives\n\nThese also meet all four requirements as single platforms:\n\n- **Firebase (Google):** Firestore, Firebase Authentication, Cloud Storage and Cloud Functions. It has the strongest mobile SDKs and offline sync. The decisive difference is the document database: relational queries are awkward, and its proprietary data model and security rules make leaving harder. I'd choose it if the app is mobile-first or needs offline use.\n- **Convex:** a reactive database with server functions written in TypeScript, plus file storage and auth. Its developer experience is excellent for real-time collaborative apps, and logic lives in server functions rather than database policies. The decisive difference is a proprietary data and query model in place of SQL. I'd choose it if the team is all TypeScript and live updates are central.\n- **AWS Amplify (Amazon):** it bundles Cognito, a data layer, S3 and Lambda. It meets the requirements but is more complex to operate. I'd choose it only if the team must be on AWS for compliance or procurement reasons.\n- **Appwrite:** a similar integrated, open-source platform. I see no decisive advantage over Supabase for this job unless self-hosting simplicity matters most.\n\n## Conditional options\n\nThese become relevant only if requirements change:\n\n- **A combination of separate services:** for example a managed Postgres service, a dedicated auth service, object storage and a conventional app server or serverless host. Switch to this if you need enterprise single sign-on, heavy background compute or strict infrastructure control. The vendor types are illustrative; I'm not selecting any.\n- **Self-hosting** (Supabase, Appwrite or PocketBase): relevant if data residency or cost at scale demands it, at the price of an operations burden a small team usually shouldn't take on.\n\n## Complementary, not part of the selection\n\nFrontend hosting, transactional email for auth messages, payments and error monitoring are all needed, but none is a backend choice. I'm deferring them.\n\n## Rejected\n\nRaw cloud infrastructure, such as virtual machines or Kubernetes with self-built auth, is too much undifferentiated work for a small team at this stage.\n\n## Missing information that could change the choice\n\n- **Budget and expected scale**\n- **Compliance needs,** such as HIPAA, SOC 2 or data residency\n- **Real-time or offline needs,** and whether mobile clients are in scope\n- **Nature of the server-side work:** light API logic or heavy jobs\n- **Team skills:** comfort with SQL and row-level security\n\nIf the app is mobile-first with offline use, I'd switch to Firebase. If it is real-time collaborative with an all-TypeScript team, I'd switch to Convex. Otherwise Supabase stands.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1645,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 2225,
+  "output_tokens_details": {
+   "thinking_tokens": 610
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1645,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2225,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1645,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1645
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.11638219999999999,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:53:39+00:00"
+}

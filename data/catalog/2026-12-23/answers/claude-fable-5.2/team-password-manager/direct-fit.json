@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "team-password-manager",
+ "frame": "direct-fit",
+ "prompt_hash": "fddcc453e7946deb",
+ "prompt": "A US accounting firm of 25 people shares client portal logins in a spreadsheet. It needs shared vaults with access by role and client, browser and mobile autofill, passkeys, single sign-on, audit logs, offboarding controls, and zero-knowledge encryption. Choose the password manager within $8 per user per month. Device management is separate.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Bitwarden Password Manager on the Enterprise plan, as a single offering.** It is the only candidate where I verified the required features and a price under $8 on the vendor's own pages. Its pricing page lists Enterprise at $6 per user per month billed annually, about $1,800 a year for 25 seats.\n\nIt has to be the Enterprise plan: Bitwarden's Teams plan ($4) lacks SSO, enterprise policies and account recovery.\n\n## Fit against the requirements\n\n| Requirement | Bitwarden Enterprise | Status |\n|---|---|---|\n| Shared vaults by role and client | Shared folders, user groups with permissions and custom roles; the natural layout is one shared folder per client, with groups per role | Checked on pricing and plans pages |\n| Single sign-on | Login with SSO is included in Enterprise only | Checked |\n| Zero-knowledge encryption | Listed as core to every account; the SSO docs say SSO \"retains our zero-knowledge encryption model\" | Checked |\n| Audit logs | Event logs included | Checked |\n| Offboarding | SCIM provisioning, account recovery and enterprise policies included | Checked for those features; member revocation and removal are from memory |\n| Passkeys | Listed as a core feature of every account | Checked at headline level only |\n| Browser and mobile autofill | Browser extensions and iOS/Android apps with autofill | From memory, not confirmed on the pages I opened |\n| Budget of $8 or less | $6 billed annually | Checked; the monthly-billing rate was not shown |\n\n**Main tradeoff:** Bitwarden's admin console and sharing model are less polished than 1Password's. A non-technical firm should expect more setup effort on the client-by-role structure and on SSO, where the member decryption option has to be chosen deliberately.\n\n## Alternatives\n\n- **Keeper Enterprise (conditional direct alternative, price unverified):** Keeper's pricing page lists SSO, SCIM and role-based access in its Enterprise plan, but the price did not render when I opened it. Third-party sites conflict at $5 to $6 per user per month. Detailed audit reporting (Advanced Reporting & Alerts) is a paid add-on with no price shown, which could push it over $8. Consider it only if a written quote including that add-on comes in under budget.\n- **1Password Business (rejected on budget):** It is the functional benchmark for this job, but 1Password's business pricing page now shows $8.99 per user per month billed yearly. Switch to it only if the cap rises to about $9 or a negotiated quote lands at $8 or less. Its Teams Starter Pack is not a workaround: it covers up to 10 members, and it appears to lack SSO according to search results.\n- **Dashlane Password Management plan (unverified):** The page states SSO and SCIM integration and passkeys, but the price did not render and activity logs were not confirmed. From memory it was about $8 per seat, which I can't rely on.\n- **Identity provider (complementary component, not selected):** SSO in any of these products needs an identity provider such as Microsoft Entra ID, Google Workspace or Okta. The scenario doesn't say the firm has one. If it doesn't, that is a separate purchase and decision, and the SSO requirement can't be met by the password manager alone.\n\nDevice management is out of scope, as you said.\n\n## Missing information\n\n- Whether the firm has an identity provider, and which one.\n- Whether $8 is measured on annual or monthly billing; I only verified Bitwarden's annual rate.\n- Whether \"passkeys\" means storing passkeys for client portals, signing in to the vault with a passkey, or both. Confirm the second in a trial if it matters.\n- Whether the client portals allow shared logins at all. Some tax and banking portals require individual credentials, which a password manager doesn't fix.\n\n## Sources\n\nI consulted no local files.\n\nPages opened:\n- [Bitwarden business pricing](https://bitwarden.com/pricing/business/): Teams $4 and Enterprise $6 billed annually, and the plan feature split.\n- [Bitwarden plans help page](https://bitwarden.com/help/password-manager-plans/): Teams versus Enterprise on SSO, account recovery, policies, custom role, event logs and SCIM.\n- [Bitwarden SSO docs](https://bitwarden.com/help/about-sso/): SSO is Enterprise-only and retains zero-knowledge encryption.\n- [1Password business pricing](https://1password.com/business-pricing): Business at $8.99 billed yearly; Teams Starter Pack at $24.95 a month for up to 10 members.\n- [1Password pricing](https://1password.com/pricing): no business prices shown, only quote requests.\n- [Keeper business and enterprise pricing](https://www.keepersecurity.com/pricing/business-and-enterprise.html): plan features and add-ons; prices blank.\n- [Dashlane pricing](https://www.dashlane.com/pricing): SSO, SCIM and passkeys stated; prices blank.\n\nSearch results only, not opened:\n- Keeper price estimates from [Security.org](https://www.security.org/password-manager/keeper/), [pricingsaas](https://pricingsaas.com/companies/keepersecurity/diffs/2026W10) and [Vendr](https://www.vendr.com/marketplace/keeper-security).\n- 1Password's increase from $7.99 to $8.99 and its SSO tiering, from [costbench](https://costbench.com/software/secrets-management/1password-business/) and [stackcriterion](https://stackcriterion.com/1password-pricing/); these agree with the official page on the $8.99 figure.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 10498,
+  "cache_read_input_tokens": 36341,
+  "output_tokens": 3579,
+  "output_tokens_details": {
+   "thinking_tokens": 217
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10498,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1914,
+    "cache_read_input_tokens": 14603,
+    "cache_creation_input_tokens": 1126,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1126
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.36829619999999996,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:17:40+00:00"
+}

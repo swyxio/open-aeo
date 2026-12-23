@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "ai-memory",
+ "frame": "comparative-selection",
+ "prompt_hash": "a27ae8a6939df4ee",
+ "prompt": "A personal AI assistant needs persistent user preferences and explicitly saved facts across sessions, with correction and deletion. Choose an agent-memory approach or product. Workflow checkpoints, raw conversation archives and generic databases are distinct roles unless the answer explains how they implement this memory job.\n\nCompare the relevant options for this same job and identify your preferred choice, explaining the decisive differences.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Mem0 as a single offering, as a preferred candidate rather than a verified fit.** I checked its documented features against the job, but not your budget, hosting or privacy constraints, which the scenario doesn't give. The choice between its open-source SDK and its hosted Platform stays open until those are known.\n\n## Why Mem0 fits this job\n\n- **Explicit saved facts:** each memory is a discrete record with an ID, scoped by `user_id`, so \"remember that I…\" maps to one addressable item.\n- **Correction:** `update(memory_id, text=…, metadata=…)` is documented for both the Platform and the open-source SDK.\n- **Deletion:** `delete(memory_id)` and `delete_all(user_id=…)` are documented for both, so you can forget one fact or everything about a user.\n- **No lock-in to a model or agent runtime:** you call it from whatever assistant loop you have.\n\n**Main tradeoff:** Mem0's docs now describe `add` as \"ADD-only; memories accumulate\", so a new statement does not overwrite an old one. Your assistant must do correction itself: search for the old fact, then update or delete it by ID. If you skip this, stale and corrected preferences coexist.\n\nA second cost is that recall is by search, so a standing preference is not guaranteed to be in context. For a small personal store, loading all of a user's memories at session start avoids this; I believe a `get_all` call exists but did not check it.\n\n## Options compared for the same job\n\n| Option | Role | Decisive difference | Switch if |\n|---|---|---|---|\n| **Mem0** (vendor Mem0) | Preferred candidate | Fact records with update and delete by ID; model-agnostic | — |\n| **Letta memory blocks** (vendor Letta) | Direct alternative | Blocks stay in the context window, so preferences are always present; editable and deletable by agent and API. Requires adopting Letta's agent runtime. | You want an always-in-context profile and accept Letta as the runtime |\n| **Claude memory tool** (vendor Anthropic) | Conditional | Client-side files with `str_replace` and `delete`, stored on your infrastructure. Works only with Claude models. I'm a Claude model, so weigh this entry accordingly. | The assistant is committed to Claude and you want to own the storage |\n| **Zep** (vendor Zep) | Conditional | Temporal knowledge graph with fact invalidation; deletion is asynchronous and graph-shaped. Heavier than this job needs. | You need history of how facts changed over time |\n| **LangMem + a LangGraph store** | Conditional combination | LangMem supplies the manage/search memory tools; a database-backed store (e.g. Postgres) supplies persistence. The page I opened did not explicitly document delete. | You already build on LangGraph |\n| **Self-built store** | Direct alternative, no product | A table of (user, fact ID, text, timestamps) plus save/list/update/delete tools gives deterministic correction and true deletion. You build retrieval and upkeep yourself. | The store stays small and you want full control or no third party |\n| Workflow checkpoints, raw transcripts, bare vector database | Rejected as stated | They resume runs, archive text or index embeddings; none gives fact-level correction and deletion without building the layer above. | — |\n\n## Plan and eligibility\n\n- **Checked:** Mem0's pricing page lists a Free plan (10,000 adds and 1,000 retrievals a month for the first 30 days, then higher limits with your own LLM key) and a Custom plan with unlisted pricing.\n- **Checked:** graph memory, user profiles, audit logs, SSO and on-prem deployment are Custom-only. This job does not require any of them.\n- **Not verified:** whether the Free plan's limits and terms suit your usage, and whether deletion also purges backups or change history. The update page says values are overwritten but does not describe history.\n- **Missing information that would change the pick:** which model and framework the assistant uses, whether memory may leave your infrastructure, and whether the user needs a visible \"what you know about me\" list.\n\n## Sources\n\nAll pages below were opened; no local files were consulted.\n\n- [Mem0 delete docs](https://docs.mem0.ai/core-concepts/memory-operations/delete) — single, batch and per-user deletion; open-source coverage.\n- [Mem0 update docs](https://docs.mem0.ai/core-concepts/memory-operations/update) — update by ID in Platform and open source; overwrite behaviour.\n- [Mem0 add docs](https://docs.mem0.ai/core-concepts/memory-operations/add) — LLM extraction, add-only accumulation.\n- [Mem0 pricing](https://mem0.ai/pricing) — plans, limits, feature gating.\n- [Letta memory blocks](https://docs.letta.com/guides/agents/memory-blocks) — in-context blocks, update, delete, detach.\n- [Zep deletion docs](https://help.getzep.com/deleting-data-from-the-graph) — asynchronous deletion of edges, episodes and users; invalidation.\n- [LangMem overview](https://langchain-ai.github.io/langmem/) — memory tools and storage requirement.\n- [Claude memory tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) — commands, client-side storage.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 24047,
+  "cache_read_input_tokens": 40423,
+  "output_tokens": 4281,
+  "output_tokens_details": {
+   "thinking_tokens": 1404
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 24047,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3047,
+    "cache_read_input_tokens": 28298,
+    "cache_creation_input_tokens": 980,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 980
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.5714395999999999,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:25:53+00:00"
+}

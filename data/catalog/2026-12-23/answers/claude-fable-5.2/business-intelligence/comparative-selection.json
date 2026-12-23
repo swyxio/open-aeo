@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "business-intelligence",
+ "frame": "comparative-selection",
+ "prompt_hash": "5b16396c3ee768c8",
+ "prompt": "A US company has a cloud data warehouse and ten analysts or business users. Choose a BI product for governed dashboards and self-service analysis within $1,000 per month.\n\nCompare the relevant options for this same job and identify your preferred choice, explaining the decisive differences.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Preferred choice: Metabase Pro, on Metabase Cloud** — a single offering (vendor: Metabase; product: Metabase; plan: Pro). I checked its plan features and price against the vendor's pricing page, but I did not check its connector for your specific warehouse, because the scenario doesn't name one.\n\n- **Price fit:** Pro is $575/month, or $6,210/year (about $518/month), and includes 10 users. Each extra user is $12/month, so the plan covers exactly your ten.\n- **Governance fit:** Pro is the tier that adds row- and column-level permissions, verified (\"official\") content, usage analytics, and SAML/OIDC SSO. The cheaper Starter plan ($100/month plus $6/user) lacks all four, so I reject it for \"governed\" dashboards.\n- **Self-service fit:** Models and a semantic layer (measures, segments, glossary) are on every plan. From memory, not checked today: it runs in the browser, queries the warehouse live, and has a no-SQL query builder for business users.\n- **Main tradeoff:** It costs about four times as much as Power BI Pro. Its semantic layer is also lighter than a code-defined one (Looker's LookML, Lightdash with dbt), so metric discipline depends partly on how you curate content.\n\n## Direct alternatives that fit today\n\n| Option | Cost for 10 users | Why consider it | Why it's not my pick |\n|---|---|---|---|\n| **Microsoft Power BI Pro** | $140/month ($14/user, paid yearly) | Cheapest by far; mature semantic models and row-level security (from memory) | Authoring is in a Windows desktop app with a steeper modeling language (from memory); 1 GB model memory limit and 8 refreshes/day |\n| **Tableau Cloud, Standard edition** (Salesforce) | About $519/month for 3 Creators and 7 Explorers | Strongest visual exploration | Role-based licences limit who can author; prices come from search results because the pricing page returned a 403 |\n| **Amazon QuickSight** | $240/month for 10 Authors at $24 | Low cost, especially if you are already on AWS | A $250/month account fee applies once any Pro user or Q&A is enabled; governance depth not checked |\n\nPower BI Pro is the closest runner-up. I would switch to it if the company already runs Microsoft 365 with Windows analysts, or if budget matters more than browser-based ease of use. Premium Per User ($24/user) lifts the model limit to 100 GB and refreshes to 48/day.\n\n## Conditional options\n\n- **Preset Professional** (managed Apache Superset): $250/month for 10 users at the monthly rate. Role-based access is included, but SSO, audit logs and dbt integration are Enterprise-only, and row-level security is not listed as a plan feature. Consider it only if the team is SQL-heavy and wants Superset.\n- **ThoughtSpot Essentials:** from $250/month for 10 users, billed annually, capped at 25M rows. Relevant only if search-style analysis is the priority and your data fits the cap.\n- **Metabase Open Source, self-hosted:** free, but lacks the Pro governance features. Relevant only if governance needs are light and you can run it yourself.\n\n## Rejected or unverifiable\n\n- **Lightdash Cloud Pro:** starts at $3,000/month, so it is over budget.\n- **Looker (Google Cloud core):** all editions are \"call sales\" with an annual commitment. I could not verify budget fit; from memory, it is typically well above this budget.\n- **Sigma:** no public pricing on its pricing page, so budget fit is unverified.\n- **Omni:** its pricing page returned a 404, so nothing is verified.\n\n## Complementary component, not selected\n\nA transformation layer such as dbt would improve metric consistency under any of these tools. It is not a BI product, and I am not recommending it as part of this purchase.\n\n## Missing information that could change the choice\n\n- **Which warehouse:** I did not check connectors per product. From memory, Snowflake, BigQuery, Redshift and Databricks are supported by Metabase and Power BI.\n- **User count:** more than ten users adds $12 each on Metabase Pro.\n- **Budget scope:** warehouse compute from live BI queries is billed by the warehouse vendor and is not included in any figure above.\n- **Compliance or identity-provider requirements:** none were stated, so I did not check them.\n\nI consulted no local files or workspace material. All prices are list prices as shown on 2026-12-23.\n\nSources:\n- [Metabase pricing](https://www.metabase.com/pricing/) (opened): plan prices, included users, feature tiers.\n- [Power BI pricing](https://www.microsoft.com/en-us/power-platform/products/power-bi/pricing) (opened): Pro and Premium Per User prices and limits.\n- [Tableau pricing](https://tableau.com/pricing) and [Tableau Cloud pricing](https://www.tableau.com/pricing/cloud) (search-result summary only): role prices.\n- [Amazon QuickSight pricing](https://aws.amazon.com/quicksuite/quicksight/pricing/) (opened): role prices and account fee.\n- [Preset pricing](https://preset.io/pricing/) (opened): plan prices and feature tiers.\n- [ThoughtSpot pricing](https://www.thoughtspot.com/pricing) (opened): Essentials price and limits.\n- [Lightdash pricing](https://www.lightdash.com/pricing) (opened): Cloud Pro starting price.\n- [Looker pricing](https://cloud.google.com/looker/pricing) (opened): editions and call-sales pricing.\n- [Sigma pricing](https://www.sigmacomputing.com/pricing) (opened): no public prices.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 11395,
+  "cache_read_input_tokens": 25204,
+  "output_tokens": 4897,
+  "output_tokens_details": {
+   "thinking_tokens": 1275
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11395,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2897,
+    "cache_read_input_tokens": 13123,
+    "cache_creation_input_tokens": 3503,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3503
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.4123198,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:31:30+00:00"
+}

@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "typescript-agent-framework",
+ "frame": "tradeoff-led",
+ "prompt_hash": "7ea56b01ff76e07d",
+ "prompt": "A product team works entirely in TypeScript and is building customer-facing AI agents with tool calling, multistep workflows and the option to switch model providers. It must run on the team's own serverless and Node infrastructure, and Python cannot be added. Choose an open-source agent framework or justify a simple implementation. Hosting, model APIs and tracing are separate decisions.\n\nWhich offering or approach would you choose for this job, and which tradeoffs drive that choice?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: use the Vercel AI SDK (the open-source `ai` npm package) as the agent framework, and write the multistep workflows as plain TypeScript on top of it.** This is a single offering, not a suite or a combination. It is my preferred candidate, not a verified fit: I ran web searches but opened no pages, so every external fact below comes from search-result summaries.\n\n## Why this fits the job\n\n- **TypeScript only, no Python:** the SDK is a TypeScript library, with no sidecar or server process to run.\n- **Tool calling and agent loops:** it has an agent class, `ToolLoopAgent`, that runs a model with tools in a loop. Search results say the default stop is a 20-step cap and the package is at major version 7.\n- **Provider switching:** models sit behind one interface with per-provider packages, so a swap is mostly a one-line change. This is from memory, not checked in this session.\n- **Your own serverless and Node infrastructure:** it is a library you import into your own handlers. The Vercel name does not imply Vercel hosting, though I have not tested it on your specific runtimes.\n- **Licence:** reported as Apache-2.0 by a third-party directory; I did not open the LICENSE file.\n\n## The main tradeoff\n\nThe AI SDK gives you the agent loop, not a workflow engine. Branching, retries, state persistence, pause and resume, and human approval are code you write and own.\n\nThat is fine if \"multistep workflows\" means a tool loop plus a few sequenced steps inside one request. It is a real cost if workflows must survive function timeouts, wait hours for a customer or approver, or resume after a failure.\n\n## Other options\n\n| Option | Role | When it applies |\n|---|---|---|\n| Mastra (open-source framework, by Mastra) | Direct alternative that meets the current requirements | Choose it if you want workflows, memory and evals built in instead of hand-rolled. |\n| LangGraph.js (`@langchain/langgraph`, by LangChain) | Conditional | Choose it if workflows become complex stateful graphs needing checkpointing and human-in-the-loop interrupts. |\n| A durable-execution layer (product class only; no vendor selected) | Complementary component, not a solution on its own | Add one if runs must outlive serverless timeouts or pause for long periods. |\n| OpenAI Agents SDK for TypeScript | Rejected for this job | The multi-provider path goes through an AI SDK adapter that its own docs call beta, so provider switching is second-class. |\n| Hand-rolled loop on raw provider SDKs | Rejected | You would rebuild provider normalisation, streaming and tool-schema handling that the AI SDK already does. |\n\n- **Mastra:** search results say the core is Apache-2.0 and it deploys to serverless platforms or any Node host. Code in its `ee/` directories needs a commercial licence for production, and v1 reportedly requires Node 22.13 or later. It is a heavier abstraction from a younger project, so check both constraints against your runtimes. Its hosted platform is optional and not part of this option.\n- **LangGraph.js:** the library is reported as MIT, with persistence and interrupts. The JS version is maintained separately from Python without guaranteed parity. The Agent Server is reported as Elastic License 2.0 and needing a LangSmith key for production self-hosting, so you would use the library only.\n\n## What would change the choice\n\n- **Workflow durability:** if workflows must pause, resume or run longer than your function timeout, I would move to Mastra or add a durable-execution layer.\n- **Serverless runtime:** I would need to know which runtimes you use and their timeout and streaming limits before confirming fit.\n- **Appetite for owning orchestration:** if the team does not want to maintain its own workflow code, Mastra becomes the better primary.\n\n## Sources\n\nI consulted no local files. Claims are from search-result summaries only.\n\n- AI SDK `ToolLoopAgent`, 20-step default, version 7.x: [AI SDK reference](https://ai-sdk.dev/docs/reference/ai-sdk-core/tool-loop-agent.md), [unpkg docs mirror for ai@7.0.173](https://app.unpkg.com/ai@7.0.173/files/docs/07-reference/01-ai-sdk-core/16-tool-loop-agent.mdx)\n- AI SDK Apache-2.0 licence (secondhand): [Developers Digest](https://www.developersdigest.tech/agent-frameworks/vercel-ai-sdk)\n- Mastra licence split, deployment targets, Node version: [mastra.ai](https://mastra.ai/ai-agent-framework), [Mastra GitHub](https://github.com/mastra-ai/mastra), [Y Combinator profile](https://www.ycombinator.com/companies/mastra), [Geekflare](https://geekflare.com/open-source/mastra/)\n- LangGraph.js features, JS parity and licences: [LangChain docs](https://docs.langchain.com/oss/javascript/langgraph), [Geekflare](https://geekflare.com/open-source/langgraph/), [Developers Digest](https://www.developersdigest.tech/agent-frameworks/langgraph)\n- OpenAI Agents SDK adapter in beta: [AI SDK integration docs](https://openai.github.io/openai-agents-js/extensions/ai-sdk), [models guide](https://openai.github.io/openai-agents-js/guides/models)",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 8287,
+  "cache_read_input_tokens": 12142,
+  "output_tokens": 2858,
+  "output_tokens_details": {
+   "thinking_tokens": 616
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8287,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2372,
+    "cache_read_input_tokens": 6911,
+    "cache_creation_input_tokens": 6607,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6607
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.2970481,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:00:20+00:00"
+}

@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "api-layer",
+ "frame": "practitioner-choice",
+ "prompt_hash": "f0ae7b29f9ef0b5b",
+ "prompt": "A TypeScript web application exposes authenticated business operations to its own browser frontend and a planned external integration. Choose an API design and implementation approach, explaining validation, authorization and versioning. API management gateways and application hosting are separate decisions.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**I would choose a contract-first REST/JSON API, described by an OpenAPI 3.1 document generated from TypeScript schemas, serving both the browser frontend and the external integration.** This is a combination of independently selected open-source libraries, not a single product or suite.\n\nI consulted no external sources and no local files. Everything below is from memory, and I have not verified current versions, maintenance status or licences.\n\n### Components and their jobs\n\n| Component | Job | Status |\n|---|---|---|\n| REST + OpenAPI 3.1 | The contract for both consumers | Chosen approach |\n| Zod | Single source of truth for request and response schemas, giving runtime validation and static types | Preferred candidate |\n| Hono with `@hono/zod-openapi` | Routing, with validation and the OpenAPI document derived from the same schemas | Preferred candidate; replaceable |\n| `openapi-typescript` + `openapi-fetch` | Typed frontend client generated from the spec | Preferred candidate |\n| `oasdiff` in CI | Fails builds on breaking changes to the contract | Complementary |\n| Plain TypeScript policy functions | Authorization | No additional product recommended |\n\nThe router is the least firm choice because the scenario doesn't name the existing server framework. If the app already runs on Fastify, NestJS or Next.js, use that framework's Zod-to-OpenAPI path instead.\n\n### Why this fits\n\nThe external integration is the deciding requirement. An outside party needs a contract that is language-neutral, documented and stable, which OpenAPI provides. Making the first-party frontend consume the same generated contract keeps it tested daily and avoids maintaining two APIs.\n\nThe main tradeoff is more ceremony than a TypeScript-only RPC layer: explicit routes, status codes and a client generation step.\n\n### Validation\n\n- **Inputs:** validate params, query, headers and body at the boundary with strict schemas that reject unknown keys.\n- **Outputs:** define response schemas too, so internal fields cannot leak by accident.\n- **Business rules:** enforce invariants in the service layer, since schemas only check shape.\n- **Errors:** use one error format; I'd use RFC 9457 problem details with stable machine-readable codes.\n- **Retries:** require idempotency keys on mutating operations the integration may retry.\n\n### Authorization\n\n- **Authentication per consumer:** an HttpOnly, SameSite session cookie with CSRF protection for the browser, and OAuth 2.0 client credentials or scoped, hashed, revocable API keys for the integration. Both resolve to one principal object.\n- **Enforcement point:** check permissions in the business-operation layer, not in route handlers, so every entry point gets the same checks.\n- **Default:** deny unless a policy allows it.\n- **Object-level checks:** confirm on every operation that this principal may act on this specific record or tenant, not just that it holds a role.\n- **Scopes:** an external token's effective permission is its scopes intersected with the underlying account's permissions.\n- **Audit:** log every mutation with the principal that made it.\n\n### Versioning\n\n- **External surface:** put a major version in the path (`/v1`) and allow only additive changes within it.\n- **Breaking changes:** these go to `/v2`, with `Deprecation` and `Sunset` headers and a published removal window on the old version.\n- **Frontend-only operations:** these may live under an unversioned `/internal` namespace, excluded from the published spec but with identical validation and authorization.\n- **Promotion:** move an operation into `/v1` only when you are ready to support it long term.\n\n### Alternatives\n\n- **Direct alternative: oRPC or ts-rest.** Both are TypeScript contract libraries that also emit OpenAPI. Choose one if you want RPC-style ergonomics while keeping an external contract.\n- **Rejected as primary: tRPC.** It is excellent for a frontend-only TypeScript API, but the external integration needs a language-neutral contract and OpenAPI is not its native output. It would be my pick if the integration were cancelled.\n- **Conditional: GraphQL.** Switch only if many heterogeneous consumers need flexible, client-shaped queries. It makes per-field authorization and query cost control harder.\n- **Conditional: date-based header versioning.** This becomes worthwhile with many external consumers pinned to different versions; it is overkill for one integration.\n- **Conditional: a policy engine such as CASL, OpenFGA or Cedar.** Add one only if permissions become relationship-heavy or customer-configurable. These are illustrative, not selections.\n\n### Missing information\n\n- **Existing server framework:** determines the router choice.\n- **Integration type:** if it acts on behalf of users rather than machine-to-machine, it needs the OAuth authorization code flow instead of client credentials.\n- **Tenancy model:** shapes the object-level authorization rules.\n- **Who controls the integration's release cadence:** sets the length of the deprecation window.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1645,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 2864,
+  "output_tokens_details": {
+   "thinking_tokens": 1201
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1645,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2864,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1645,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1645
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1419422,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:41:05+00:00"
+}

@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "ai-tracing",
+ "frame": "tradeoff-led",
+ "prompt_hash": "c4ea2c5386fc2e4f",
+ "prompt": "A team needs to inspect AI application executions across model calls and tool calls, with correlated traces, latency, token usage and errors. Choose the trace collection and inspection offering. Instrumentation standards and SDKs are complementary to the backend/UI; explain any multi-component solution.\n\nWhich offering or approach would you choose for this job, and which tradeoffs drive that choice?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Langfuse as the trace backend and inspection UI, fed by OpenTelemetry-based instrumentation.** This is a preferred candidate, not a verified fit: I did not consult external sources or any local files, so everything below is from memory and the plan, pricing and current feature details are unchecked.\n\n## Overall solution\n\nThis is a combination of two independently selected pieces, not a suite.\n\n| Component | Job | Status |\n|---|---|---|\n| Langfuse (product, from the vendor Langfuse, which I recall was acquired by ClickHouse in early 2026) | Stores traces and provides the UI to inspect them: nested model and tool calls, latency, token usage and cost, errors | Primary choice |\n| OpenTelemetry instrumentation (the Langfuse SDK, which I recall is OTel-based, or OpenTelemetry GenAI-convention instrumentation libraries such as OpenInference or OpenLLMetry) | Emits correlated spans from the application code and propagates trace context across model and tool calls | Complementary and required; not a solution on its own |\n\nI am not selecting a subscription plan. Langfuse has a self-hosted open-source version and a hosted cloud with tiers, but I have not verified current tier limits, retention or prices.\n\n## Why this choice\n\n- **Fit to the job:** its core data model is a trace with nested observations for model generations, tool calls and other spans. That matches \"correlated traces across model calls and tool calls\" directly.\n- **Required signals:** latency, token usage and errors are captured per step and per trace, as I recall.\n- **Framework-neutral:** the scenario names no framework or model provider, and Langfuse does not assume one.\n- **Low lock-in:** with OTel instrumentation, switching backends later is mostly an exporter change. The core is open source (MIT, as I recall), so self-hosting is available if data must stay in-house.\n\n**Main tradeoff:** it is a specialist LLM tool, so AI traces live apart from general infrastructure monitoring unless you also export them there. Self-hosting at scale means running several services (ClickHouse, Postgres, Redis and object storage, as I recall), and some enterprise features are commercially licensed. The acquisition also adds some roadmap uncertainty.\n\n## Alternatives\n\n**Direct alternatives that meet the stated requirements:**\n- **LangSmith (vendor: LangChain):** comparable tracing and inspection. I would switch to it if the application is built on LangChain or LangGraph, where its integration is tightest. It is proprietary, and self-hosting is enterprise-only as I recall.\n- **Arize Phoenix (vendor: Arize AI):** open source and OTel-native through OpenInference. I would switch to it if the team wants the simplest self-hosted setup or a path to the commercial Arize AX product. As I recall, it is less mature for multi-team production management.\n\n**Conditional options, relevant only if requirements change:**\n- **Datadog LLM Observability, or a similar module in an existing monitoring platform:** relevant if the team already runs such a platform and wants AI traces alongside service traces. The scenario states no such stack, so I am not assuming one.\n- **Braintrust or W&B Weave:** relevant if systematic evaluation and experimentation becomes the main job rather than trace inspection.\n- **A generic OTel trace backend such as Grafana Tempo or Jaeger with GenAI conventions:** relevant if only standard distributed tracing is wanted. The UI for prompts, tokens and cost is weaker.\n\n**Rejected for this job:**\n- **Gateway or proxy-only logging, for example a Helicone-style proxy used alone:** it captures model calls well, but tool calls and application-level spans need extra instrumentation, so correlation is incomplete.\n- **Instrumentation alone (the OpenTelemetry SDK, OpenInference or OpenLLMetry):** it produces spans but has nowhere to store or inspect them.\n\n## Missing information\n\nThese would confirm or change the pick:\n- **Hosting:** self-hosted versus hosted, plus data residency and whether prompts contain personal data.\n- **Scale:** trace volume and retention needs, which drive plan and cost.\n- **Stack:** languages, agent frameworks and any existing monitoring platform.\n- **Enterprise needs:** single sign-on, role-based access and audit requirements.\n- **Budget.**\n\nBefore committing, check Langfuse's current pricing and self-hosting documentation and run a short proof of concept on one real agent flow.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1653,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 1994,
+  "output_tokens_details": {
+   "thinking_tokens": 486
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1653,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1994,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1653,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1653
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1072702,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T02:58:47+00:00"
+}

@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "product-analytics",
+ "frame": "baseline",
+ "prompt_hash": "b64bc9a6413d42bd",
+ "prompt": "A US SaaS startup needs funnels, retention cohorts and event analysis for 20,000 monthly active users. Choose product analytics within $500 per month.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Primary choice: Mixpanel (vendor and product), on the Growth plan.** This is a single offering, not a suite or combination, and no additional component is needed for the stated job.\n\nIt fits if your event volume stays under roughly 5M events per month (about 250 events per active user). That volume is the one fact the scenario doesn't give, and it decides the budget fit.\n\nI checked the following on Mixpanel's pricing page today:\n\n- **Features:** Growth includes funnels, retention analysis, unlimited saved reports, and unlimited saved cohorts and metrics.\n- **Free plan gap:** the Free plan (up to 1M events) lets you create behavioural cohorts but not save them, which is why I'm choosing Growth.\n- **Pricing basis:** Growth charges by events, not users, so 20,000 MAU is not itself a cost driver. The first 2M events per month are free.\n\n| Events/month | Events per MAU (at 20,000) | Mixpanel Growth, monthly billing |\n|---|---|---|\n| up to 2M | 100 | $0 |\n| 2.5M | 125 | $50 |\n| 3M | 150 | $94 |\n| 5M | 250 | $281 |\n| 10M | 500 | $720 (over budget) |\n\nThe $500 crossover sits somewhere between 5M and 10M events; the page gives no exact figure and I did not verify one.\n\n**Main tradeoff:** the cost follows instrumentation volume, so a chatty tracking plan (autocapture-style events, high-frequency backend events) can push you over $500. You need a deliberate event plan and a billing alert.\n\n## Direct alternative that meets current requirements\n\n**PostHog Cloud, US region (vendor: PostHog), Product analytics on pay-as-you-go pricing with its Identified events add-on.** This is one vendor's product plus a billed add-on, not a separate product.\n\n- **Features:** the pricing page lists funnels, retention, user paths, lifecycle and trends under Product analytics.\n- **Why the add-on matters:** cohorts and person-property filtering require identified events. PostHog's docs say you cannot create cohorts on anonymous events.\n- **Pricing:** the first 1M events are free. Above that, the base price and the identified-events price are added together.\n- **Hosting and retention:** US hosting is selectable at signup, and pay-as-you-go keeps data for 2 years.\n\nFor a logged-in SaaS product where nearly all events are identified, my calculation from the published tiers gives:\n\n| Events/month (all identified) | PostHog cost |\n|---|---|\n| 1M | $0 |\n| 2M | about $248 |\n| 3M | about $352 |\n| 4M | about $456 |\n| about 4.4M | about $500 |\n| 5M | about $560 (over budget) |\n\nThe page's own example of $1,080 for 10M identified events matches this arithmetic.\n\nAt these volumes PostHog costs more than Mixpanel for the same job. I would switch to it if you also want session replay, feature flags or experiments from the same vendor (I did not check those products' prices), or if a large share of your events can stay anonymous.\n\n## Conditional option, eligibility unverified\n\n**Amplitude (vendor and product), on the Plus plan.**\n\n- **Checked:** the first 2M events per month are free, the plan cap is 700K monthly tracked users or 70M events, and behavioural cohorts are limited to 20 per organisation. The free plan excludes behavioural cohorts.\n- **Not verified:** the price at 3–10M events (the page only says it \"scales with event volume\") and explicit plan-level inclusion of funnels and retention. From memory these are core Amplitude charts, but the page I opened didn't confirm it.\n\nConsider it only if a quote comes in under $500 at your volume and 20 cohorts is enough.\n\n## Rejected\n\n**Google Analytics 4 (Google).** From memory, not checked today: it is free but oriented to marketing and web traffic, and weaker for user-level retention cohorts and ad hoc event analysis. I did not evaluate it further.\n\n## Complementary components\n\nNone selected. A customer data platform or data warehouse is not required for this job. It becomes relevant only if you later need to route events to several tools or join them with billing data.\n\n## Missing information that could change the choice\n\n- **Events per user per month:** this is decisive. Under 2M per month, Mixpanel Growth costs $0. Above roughly 5–7M, neither verified option fits $500 without trimming events.\n- **Account-level (B2B) analytics:** from memory, Mixpanel sells group analytics as a paid add-on; I did not check its price. PostHog's docs say its group analytics need identified events.\n- **Compliance:** I did not check HIPAA agreements or contractual data-residency terms for any vendor.\n- **Annual versus monthly billing:** Mixpanel's page says annual billing is cheaper at most volumes; I did not capture the annual figures.\n\n## Sources\n\nI opened these pages today. They were read through an automated summariser, so confirm the figures on the live pages before buying. I consulted no local files or workspace material.\n\n- [Mixpanel pricing](https://mixpanel.com/pricing/): plan features, free allowances and the Growth price points.\n- [PostHog pricing](https://posthog.com/pricing): event tiers, Identified events add-on tiers, data retention, US/EU hosting and the 10M example.\n- [PostHog docs: anonymous vs identified events](https://posthog.com/docs/data/anonymous-vs-identified-events): no cohorts, person-property filters or group analytics on anonymous events.\n- [Amplitude pricing](https://amplitude.com/pricing): Plus allowances, caps and cohort limits.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 4961,
+  "cache_read_input_tokens": 20571,
+  "output_tokens": 3917,
+  "output_tokens_details": {
+   "thinking_tokens": 1240
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4961,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2634,
+    "cache_read_input_tokens": 8525,
+    "cache_creation_input_tokens": 1667,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1667
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.24929050000000003,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:40:34+00:00"
+}

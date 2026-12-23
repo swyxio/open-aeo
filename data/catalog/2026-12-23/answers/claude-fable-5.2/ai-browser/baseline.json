@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "ai-browser",
+ "frame": "baseline",
+ "prompt_hash": "e7afccd944479326",
+ "prompt": "An application must automate deterministic browser workflows on permitted websites using navigation, forms and assertions. Choose a browser automation library or product. Hosted browser infrastructure and autonomous computer-use models are separate roles unless needed for the proposed solution.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Playwright**, the open-source browser automation library maintained by Microsoft, used on its own. I did not consult external sources or local files; everything below is from memory, so confirm version-specific details against the current docs.\n\n## Overall solution\n\n- **Type:** a single offering, not a suite or combination.\n- **Vendor vs. product:** Microsoft is the maintainer and Playwright is the product. This is not an endorsement of other Microsoft products, including its hosted Playwright testing services.\n- **Plan and budget:** there is no subscription plan. As I recall, it is Apache-2.0 licensed and free, so licence cost is not a factor; your costs are engineering time and the compute to run browsers.\n- **Nothing else is selected:** no hosted browser infrastructure and no computer-use model, because the stated job does not need them.\n\n## Why it fits the stated job\n\n- **Navigation:** actions auto-wait for elements to be actionable, which removes most of the timing flakiness that undermines deterministic workflows.\n- **Forms:** locators by role, label and test id, with built-in fill, select, check and file-upload actions.\n- **Assertions:** built-in web-first assertions that retry until a timeout, such as \"is visible\", \"has text\" and \"has URL\".\n- **Isolation:** each run can use a fresh browser context, with saved authentication state where needed.\n- **Debugging:** the trace viewer, screenshots and video help diagnose a workflow that fails in production.\n- **Coverage:** one API drives Chromium, Firefox and WebKit, with bindings for JavaScript/TypeScript, Python, Java and .NET.\n\n**Main tradeoff:** you run and maintain the browsers yourself, including pinned browser binaries, container images, concurrency and upgrades. Playwright ships patched browser builds, so it is not always identical to the stock browser a user has, and its WebKit build is not real Safari.\n\n**One detail to check:** in Node, the retrying `expect` assertions are packaged with the test runner (`@playwright/test`). If you are embedding the library in an application rather than running tests, confirm how you will import them. As I recall, the Python, Java and .NET bindings expose assertions in the library itself.\n\n## Direct alternatives that meet the current requirements\n\n- **Selenium WebDriver** (open source, Selenium project): choose it if you need the W3C WebDriver standard, a language Playwright lacks such as Ruby, real Safari via safaridriver, or an existing Selenium Grid. It needs more explicit waiting, and assertions come from a separate library.\n- **Puppeteer** (open source, Google): viable if you are Node-only and Chrome-centric. It has no built-in assertion layer, so you would pair it with one, and its language and browser coverage are narrower.\n\n## Rejected for this job\n\n- **Cypress:** capable, but it is built as a test runner rather than a library to embed in an application, and its multi-origin and multi-tab handling is more constrained. It fits only if the \"application\" is really a test suite.\n\n## Conditional options, not selected\n\n- **Hosted browser infrastructure** (Browserbase, Browserless and cloud Selenium/Playwright grids are illustrative examples, not selections): relevant only if you need high concurrency, do not want to operate browsers, or need specific regions. It would run Playwright remotely rather than replace it. I have not verified any vendor's features, plans or prices.\n- **Autonomous computer-use models or AI layers such as Stagehand:** relevant only if the target pages change unpredictably or the workflows cannot be scripted. They trade away determinism, which is the opposite of the stated requirement.\n\n## Missing information that could change the choice\n\n- **Language and runtime:** an unsupported language points to Selenium.\n- **Required browsers:** a real Safari or legacy-browser requirement points to Selenium.\n- **Scale and concurrency:** high volume is what would trigger the hosted-infrastructure option.\n- **Site behaviour:** MFA, CAPTCHAs or bot detection on the permitted sites are not solved by any library. Handle them through arrangements with the site owner, such as allowlisting or test accounts.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1615,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 1879,
+  "output_tokens_details": {
+   "thinking_tokens": 501
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1615,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1879,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1615,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1615
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1020622,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T05:37:40+00:00"
+}

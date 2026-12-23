@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "testing",
+ "frame": "direct-fit",
+ "prompt_hash": "d3f62d653d1b2796",
+ "prompt": "A TypeScript web application needs automated unit and integration tests for business logic and API behavior. Choose the primary test runner/framework. Assertion utilities, mocks and component-rendering helpers are complementary; browser end-to-end testing is a separate test layer, not a replacement for this one.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation: Vitest\n\n**Use Vitest as the primary runner for both unit and API integration tests, run in its `node` environment.** This is a single offering: an open-source, MIT-licensed framework with a runner, assertions, mocking and coverage support. I'm not recommending a suite, a paid plan or its vendor's other products.\n\nThis is a preferred candidate, not verified eligibility: you haven't stated your Node version, module format, app framework or existing tests.\n\n### Why it fits\n\n| Need | Vitest |\n|---|---|\n| TypeScript with little setup | TypeScript, JSX and ESM work out of the box [2] |\n| Business logic tests | Has Jest-compatible mocking through `vi`, and each test file gets its own environment [2] |\n| API behavior tests | Tests can run in the `node` environment [2], so they can call handlers directly or send HTTP requests to a test server |\n| Coverage in CI | Supports V8 or Istanbul coverage [2] |\n| Room to grow | Supports multiple projects, plus jsdom or happy-dom if you add component tests [2] |\n\nMy deciding factor is TypeScript and ESM support without a separate transform setup. If the app already uses Vite, Vitest also reuses its config and plugins [1]. Vite isn't a reason to reject it otherwise, since your app doesn't have to be built with Vite.\n\n### Main tradeoffs\n- **Version floor:** it needs Node 22.12+ and Vite 6.4+ [1]. Vite becomes a development dependency even if your app doesn't use it.\n- **Different transform path:** tests run through Vite's pipeline, which may differ from your production build. Keep a small smoke test against the built app.\n- **No type safety from passing tests:** as I understand it, normal runs transpile without type-checking. Run `tsc --noEmit` as a separate CI step.\n\n### Suggested setup\nOnly Vitest is the selection here. The rest is complementary:\n\n- **Unit tests:** run business logic with few mocks.\n- **Integration tests:** use a separate Vitest project that exercises real routing, validation, auth and error handling.\n- **HTTP helper, if needed:** use your framework's request-injection method, `fetch`, or a library such as Supertest.\n- **Database, if any:** use a disposable real instance. Vitest doesn't provide one, and you must manage data isolation between parallel tests.\n- **Browser end-to-end tests:** keep these as a separate layer, for example with Playwright.\n\n## Alternatives\n\n**Jest is the closest direct alternative.** It can do this job, but I'd rank it second for a new TypeScript project:\n- TypeScript needs Babel, which doesn't type-check, or ts-jest [3].\n- Native ESM support is still experimental, and ESM mocking uses APIs marked `unstable` [4].\n\nChoose Jest if you have a substantial, healthy Jest suite, a framework preset that depends on it, or a mostly CommonJS codebase. The Jest docs themselves point Vite users to Vitest [3].\n\n**Node's built-in runner (`node:test`) is a conditional option.** The runner is stable, but coverage is still marked experimental [5]. Node's TypeScript support ignores `tsconfig.json` and doesn't support enums, decorators or path aliases without extra tooling [6]. Choose it for a backend with simple, erasable TypeScript where minimal dependencies matter most.\n\n**Bun's test runner is also conditional.** Consider it only if production runs on Bun; otherwise you would be testing on a different runtime. I didn't check its current documentation.\n\n**Not substitutes for this layer:** Playwright and Cypress focus on browser testing, while Testing Library, Supertest and Mock Service Worker are helpers.\n\n## What could change the choice\n1. **An existing Jest suite:** stay with Jest unless its ESM or TypeScript setup is causing real problems.\n2. **Node older than 22.12:** upgrade, use an older compatible Vitest release, or use Jest.\n3. **Decorator metadata, as in some NestJS or ORM setups:** test this first, because it may need an extra transform plugin.\n4. **An edge or other non-Node runtime:** check for a runtime-specific integration.\n\nBefore committing, try one mocked business-logic test and one API test that uses your real framework and database. If both run cleanly locally and in CI, proceed with Vitest.\n\n## Sources\nI opened all of these pages today, but read them through a summarizing tool. I ran no tests or benchmarks. Uncited statements are my judgment or general knowledge.\n\n- [1] [Vitest guide](https://vitest.dev/guide/): v5.1.2, version requirements and config reuse\n- [2] [Vitest features](https://vitest.dev/guide/features.html): TypeScript, mocking, coverage, isolation and environments\n- [3] [Jest getting started](https://jestjs.io/docs/getting-started): v30.5, TypeScript options and Vite incompatibility\n- [4] [Jest ECMAScript modules](https://jestjs.io/docs/ecmascript-modules): experimental status and mocking differences\n- [5] [Node.js test runner](https://nodejs.org/api/test.html): stability levels in v26.15.1 (page only partly read)\n- [6] [Node.js TypeScript](https://nodejs.org/api/typescript.html): type-stripping limits\n- [Vitest repository](https://github.com/vitest-dev/vitest): MIT license",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 6652,
+  "cache_read_input_tokens": 9821,
+  "output_tokens": 2790,
+  "output_tokens_details": {
+   "thinking_tokens": 95
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6652,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1894,
+    "cache_read_input_tokens": 5733,
+    "cache_creation_input_tokens": 5007,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5007
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.12246020000000002,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:02:15+00:00"
+}

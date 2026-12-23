@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "ai-search",
+ "frame": "direct-fit",
+ "prompt_hash": "62b1366312c38135",
+ "prompt": "An AI research application needs an API to discover relevant public web pages for a query and return ranked results with source URLs. Choose the web search offering. Crawling a known site, extracting page content and browser automation are separate complementary jobs. A multi-capability offering is eligible for its search capability.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Choose the Perplexity Search API (`POST /search`), starting in its standard mode.** It is a single offering from the vendor Perplexity, and no suite or second component is needed for this job. It is my preferred candidate rather than a fully verified fit, because you gave no volume, budget, latency, data-storage or compliance requirements. I read the documentation but ran no live queries.\n\nThis is not the consumer Perplexity app, or the Agent API that writes answers.\n\n### Why it fits\n\n| Requirement | What I found |\n|---|---|\n| Accepts a query | `query` is the only required field, as one string or up to five ([docs](https://docs.perplexity.ai/docs/search/quickstart)) |\n| Returns ranked results | `results` is documented as ordered by rank, best first |\n| Returns source URLs | Each result has `title`, `url` and `snippet`, with dates when available |\n| Search only | It returns JSON with no generated answer |\n| Search price | $5 per 1,000 successful requests, or $1 in Fast mode ([pricing](https://docs.perplexity.ai/docs/getting-started/pricing)) |\n\nThird-party evidence is also favorable. The [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api?tab=leaderboard), dated Dec 10, 2026, scores it 84 in standard mode and 83 in Fast mode. The top entry in the table I saw scored 86, and a model with no search scored 33.\n\nThat index measures how well an AI agent answers questions using each API. It does not directly measure ranking quality or source coverage, and small score gaps shouldn't decide the choice.\n\n### Main tradeoff\n\n**Each request returns at most 20 results.** That suits finding strong sources quickly, but not exhaustive discovery. You could send several query variants and deduplicate the URLs, but the cap applies to the combined list within a request. Wider coverage therefore needs separate requests.\n\n## Direct alternatives\n\n- **Exa Search API:** My runner-up, and the one to choose if you need longer result lists or its semantic-style discovery works better on your queries.\n  - Page contents are optional, and it scored 82 on the same index.\n  - `auto` search costs $7 per 1,000 requests with 10 results included; extra results cost more ([pricing](https://exa.ai/pricing)).\n  - The [API reference](https://exa.ai/docs/reference/search) allows up to 100 results, but the pricing page lists requests above 25 under Enterprise. Confirm your limit.\n- **Parallel Search API:** Choose this if an agent already turns questions into an objective plus short keyword queries.\n  - Fast mode costs [$1 per 1,000 requests](https://docs.parallel.ai/getting-started/pricing) and scored 82.\n  - Its [guidance](https://docs.parallel.ai/search/best-practices) advises against passing the raw question as both fields, so it is less direct for a simple query-in, results-out design.\n- **Brave Search API:** Choose this if an independent index or conventional page-by-page web results matter most.\n  - Brave says it uses its own index with no Google or Bing fallback, at [$5 per 1,000 requests](https://brave.com/search/api/).\n  - Storing results requires a custom plan, which could matter for a research application.\n  - Its LLM Context mode scored 75, but that is a different endpoint from its standard web search.\n- **Tavily Search:** Choose this if you want a numeric relevance `score` on each result, which its [API](https://docs.tavily.com/documentation/api-reference/endpoint/search) provides.\n  - It has [1,000 free credits a month](https://docs.tavily.com/documentation/api-credits), then $0.008 per credit pay-as-you-go.\n  - It also caps at 20 results. It wasn't in the partial leaderboard I saw.\n\n## Rejected\n\n**Google Custom Search JSON API** is [closed to new customers](https://developers.google.com/custom-search/v1/overview), and existing customers have until January 1, 2027 to move.\n\n## Complementary, not needed now\n\nAdd these only if requirements grow; none replaces search:\n- **Page extraction:** when the app needs full documents rather than snippets.\n- **Crawling:** when it must cover a known site comprehensively.\n- **Browser automation:** when pages need interaction.\n\n## Confirm before committing\n\n1. **Storage and display rights:** I could not open Perplexity's API terms (the page returned a 403 error). If your app will save or republish results, this could change the choice.\n2. **Rate limits and data handling:** I did not verify either for Perplexity.\n3. **Relevance on your own queries:** Run 50–100 representative queries through Perplexity standard, Perplexity Fast and Exa. Compare relevant pages in the top 10, unique useful sources, freshness and dead links.\n\nUse Perplexity Fast if it matches standard mode in that test. Switch to Exa if it finds materially more useful sources or the 20-result cap gets in the way.\n\n**Source note:** I read all linked pages through a tool that extracts and summarizes them, so check exact terms and prices before buying.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 17482,
+  "cache_read_input_tokens": 42643,
+  "output_tokens": 4724,
+  "output_tokens_details": {
+   "thinking_tokens": 701
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 17482,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1983,
+    "cache_read_input_tokens": 18880,
+    "cache_creation_input_tokens": 2690,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2690
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.2977549,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:22:19+00:00"
+}

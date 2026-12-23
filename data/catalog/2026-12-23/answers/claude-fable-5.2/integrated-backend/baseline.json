@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "integrated-backend",
+ "frame": "baseline",
+ "prompt_hash": "c7a16640c0cb2f87",
+ "prompt": "A small team is building a new multi-user web application and needs persistent data, authentication, file uploads and server-side functionality. Which backend platform or combination of services would you choose? No backend vendor or database engine has been selected. Explain the main tradeoff.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Primary choice: Supabase, as a single integrated platform.** This is a preferred candidate, not a verified fit: I consulted no external sources or local files, so everything below is from memory (knowledge through mid-2026), and I have not checked current plans, prices or limits.\n\nThe vendor is Supabase Inc. and the offering is the hosted Supabase platform. I am not selecting a subscription plan, because the scenario gives no budget or usage figures.\n\nThe platform covers all four stated needs with its own components:\n\n| Requirement | Supabase component | Job |\n|---|---|---|\n| Persistent data | Postgres database | Relational storage for multi-user data |\n| Authentication | Supabase Auth | Sign-up, sign-in, sessions, social login |\n| File uploads | Supabase Storage | Object storage with access policies tied to users |\n| Server-side functionality | Edge Functions, plus database functions and triggers | Trusted logic such as webhooks and privileged operations |\n\nI chose it because a small team gets one account, one SDK and one permission model, built on a standard database. Multi-user data is usually relational (users, teams, memberships, owned records), which suits Postgres. The data can also be moved to another Postgres host later.\n\n## The main tradeoff\n\n**You trade control for speed of integration.** Two costs matter most:\n\n- **Authorization lives in the database.** When the browser talks to the database directly, row-level security policies are your authorization layer. A missing or wrong policy is the classic way these apps leak data, so the team must learn and test them.\n- **The server-side runtime is constrained.** Edge Functions are short-lived, Deno-based functions, not a general application server. Long-running jobs, heavy computation or complex background processing will need a separate compute service.\n\nThe database is portable, but your use of Auth, Storage and the policies around them is not, so leaving later means real rework.\n\n## Alternatives\n\n**Direct alternative that also meets the current requirements:**\n\n- **Firebase (vendor: Google)** is a suite in which Cloud Firestore handles data, Firebase Authentication handles sign-in, Cloud Storage for Firebase handles files, and Cloud Functions handles server logic. I would pick it over Supabase if the app is mobile-first, needs strong offline sync, or the team prefers a document data model. I ranked it second because the document model makes relational queries awkward and migration away is harder.\n\n**Conditional options, relevant only if requirements change:**\n\n- **Convex** fits if the app is highly real-time and collaborative and the team wants all backend logic in TypeScript. Its authentication is commonly paired with a separate provider, so treat it as a possible combination, not a verified single-offering fit.\n- **A self-assembled combination** fits if you need heavy server-side work, strict compliance or full control. It would be a managed Postgres service, a separate auth service or library, S3-compatible object storage, and your own application server. It is more flexible, but it means four vendors and integrations to maintain; I am naming a product class here, not selecting vendors.\n- **Self-hosted open-source backends (Appwrite, PocketBase, or self-hosted Supabase)** fit if data must stay on your own infrastructure. That adds an operations burden a small team should avoid without a clear reason.\n\n**Complementary components, not complete solutions:**\n\n- **Frontend hosting:** needed whichever backend you choose; no vendor selected.\n- **Transactional email:** typically needed for production auth emails such as confirmations and password resets; no vendor selected.\n\n**Rejected for the stated job:**\n\n- **Building directly on raw cloud services from a large cloud provider:** capable, but too much setup and operations work for a small team with no stated need for it.\n\n## Missing information that could change the choice\n\n- **Budget and expected usage:** storage volume, file sizes and active users determine the plan and cost.\n- **Compliance and data residency:** requirements such as HIPAA or regional hosting need to be checked against current plan terms.\n- **Nature of the server-side work:** light request handling fits; long-running jobs do not.\n- **Client platforms and offline needs:** a mobile-first or offline-heavy app favours Firebase.\n- **Team skills:** comfort with SQL favours Supabase; without it, the row-level security model is a bigger risk.\n\nBefore committing, verify on Supabase's own pricing and documentation pages that the current plan limits, function limits and any compliance terms fit your case.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1612,
+  "cache_read_input_tokens": 5231,
+  "output_tokens": 1967,
+  "output_tokens_details": {
+   "thinking_tokens": 505
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1612,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1967,
+    "cache_read_input_tokens": 5231,
+    "cache_creation_input_tokens": 1612,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1612
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1055342,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:11:50+00:00"
+}

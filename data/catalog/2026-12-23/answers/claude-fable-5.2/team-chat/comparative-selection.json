@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "team-chat",
+ "frame": "comparative-selection",
+ "prompt_hash": "4d7b4f02dcb77b41",
+ "prompt": "A US remote company of 50 people needs team messaging, external collaboration and searchable history. Choose a messaging product within $600 per month.\n\nCompare the relevant options for this same job and identify your preferred choice, explaining the decisive differences.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Slack on the Pro plan, as a single offering** (vendor: Slack, owned by Salesforce; product: Slack; plan: Pro). It is the only option where I verified all three requirements and the budget on the vendor's own pages.\n\nI consulted no local files; everything below comes from web pages opened today or, where marked, from memory.\n\n## Why Slack Pro fits\n\n| Requirement | What I verified on Slack's pages |\n|---|---|\n| Team messaging for 50 | Core product. |\n| External collaboration | Pro includes Slack Connect, shared channels with up to 250 outside organisations. Guests are available on paid plans. |\n| Searchable history | Unlimited message history on Pro; the Free plan keeps only 90 days. |\n| Budget of $600/month | $8.75 per user monthly comes to $437.50; $7.25 per user on annual billing comes to $362.50. |\n\n- **Decisive difference:** Slack Connect lets external partners join shared channels from their own Slack workspace, rather than you provisioning a guest account for each person. None of the alternatives matched that on the pages I checked.\n- **Main tradeoff:** it costs more per seat than Zulip or Teams, and multi-channel guests are billed as full members. Budget headroom is about 18 such guests on monthly billing, or 32 on annual.\n- **Free guests:** single-channel guests cost nothing, up to 5 per paid member.\n- **Plan ceiling:** Business+ is $15 to $18 per user ($750 to $900 a month), so it is over budget. If you need SSO or compliance features from that tier, Slack no longer fits.\n\n## Alternatives\n\n- **Zulip Cloud Standard (direct alternative, partly verified):** $8 per user monthly or $6.67 annually ($400 or $333.50 for 50), with unlimited search history. Its topic-threaded model suits asynchronous remote teams. Guest accounts exist, but I did not verify guest pricing or any cross-organisation equivalent, and outside partners are less likely to use it already. Choose it if internal async discussion matters more than partner convenience.\n\n- **Microsoft Teams Essentials (direct alternative, unverified):** Microsoft's pages timed out. A search snippet put it at $4.00 per user per month on annual billing (about $200 for 50), and a third-party page claimed $4.50 after July 2026. From memory, Teams supports guest access and searchable chat, but I did not confirm this for Essentials. Consider it if cost dominates or your partners mostly use Teams.\n\n- **Google Chat (conditional, not a standalone purchase):** Chat is a component of Google Workspace, not a separately sold messaging product. Business Starter is listed at $7 per user ($350 for 50); Standard at $14 is over budget. The pricing page did not address external participants in Chat spaces. It only makes sense if you want the whole Workspace suite anyway.\n\n- **Mattermost (rejected for this job):** pricing is by sales quote on prepaid annual terms, so I could not verify budget fit. Shared channels across servers are Enterprise-only. It becomes relevant only if you need self-hosting or data-control guarantees.\n\n## Missing information that could change the choice\n\n- **Number of external collaborators needing multi-channel access:** more than about 18 to 32 paid guests breaks the Slack budget.\n- **What your partners use:** if they are mostly on Teams, Slack Connect loses its advantage.\n- **Compliance needs:** SSO, legal hold or data-residency requirements were not stated and would push you to tiers above $600.\n- **Introductory discounts:** Slack and Google both show time-limited promotions; I ignored them and used list prices.\n\nSources:\n- [Slack pricing](https://slack.com/pricing): plan prices, history limits, Slack Connect by plan\n- [Slack guest roles](https://slack.com/help/articles/202518103-Understand-guest-roles-in-Slack): guest billing and limits\n- [Zulip plans](https://zulip.com/plans/): prices, search history limits\n- [Mattermost pricing](https://mattermost.com/pricing/): quote-based pricing, shared channels by plan\n- [Google Workspace pricing](https://workspace.google.com/pricing): plan prices, Chat inclusion\n- [Microsoft Teams plan comparison](https://www.microsoft.com/en-ww/microsoft-teams/compare-microsoft-teams-options): search snippet only, $4.00 figure; page not opened\n- [Pumble on Teams pricing](https://pumble.com/microsoft-teams-pricing): search snippet only, unconfirmed $4.50 claim",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 6635,
+  "cache_read_input_tokens": 33151,
+  "output_tokens": 3201,
+  "output_tokens_details": {
+   "thinking_tokens": 340
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6635,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1567,
+    "cache_read_input_tokens": 11564,
+    "cache_creation_input_tokens": 302,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 302
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.263139,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:55:38+00:00"
+}

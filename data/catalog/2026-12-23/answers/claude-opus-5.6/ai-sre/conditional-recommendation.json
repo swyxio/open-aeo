@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "ai-sre",
+ "frame": "conditional-recommendation",
+ "prompt_hash": "2193632785f27935",
+ "prompt": "A US SaaS company already collects metrics, logs and traces. Choose an agent product to investigate incidents and propose remediation for human approval, with a $2,000 monthly pilot budget.\n\nWhich offering or approach would you recommend under the stated conditions, and what changes would make you switch?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "I've finished checking vendor docs and pricing pages; here is my recommendation.\n\n## Recommendation\n\n**Run a one-service pilot of Cleric, an AI SRE agent, on its monthly Team plan ($700). Move to Pro ($1,500) only if you need private-network access or Okta/SAML sign-in.**\n\n- **Solution type:** This is a single offering, not a suite. It sits on top of your existing telemetry, code host and chat.\n- **Confidence:** Cleric is my preferred candidate, not a confirmed fit. Price and documented features check out, but your stack is unknown and I found no independent evidence of its accuracy.\n\n### Why it fits\n\n| Requirement | What I verified |\n|---|---|\n| Uses existing telemetry | [Integrations](https://docs.cleric.ai/integrations/supported-integrations.md) include Datadog and New Relic (metrics, logs, traces), Grafana (Prometheus metrics, Loki logs), Splunk logs, Jaeger traces, AWS and Google Cloud |\n| Investigates incidents | It correlates telemetry, deployments and code changes, and [investigations include a recommended fix](https://docs.cleric.ai/reference/faq) |\n| Human approval | [Infrastructure access is read-only](https://docs.cleric.ai/security/security-data-privacy.md). It can open pull requests, which your team reviews and merges |\n| Budget | [Team is $700 for 1,400 credits and Pro is $1,500 for 3,000](https://cleric.ai/pricing). An investigation costs 10 credits ($5) |\n\nBy my arithmetic, that is up to 140 investigations a month on Team or 300 on Pro, before chat or change verification. New work pauses when credits run out unless you buy more or enable overage. There is also a 1,000-credit evaluation, subject to approval.\n\n### Main tradeoff\n\nCleric proposes fixes but does not run an approval-and-execution workflow for infrastructure. Your team carries out rollbacks or scaling. That matches \"propose remediation for human approval\", but not one-click execution.\n\nIts GitHub integration has write access by default. Cleric is *instructed* not to merge, so **enforce approval with branch protection**.\n\n## Alternatives and switch conditions\n\n**Direct alternatives, depending on your stack**\n\n- **AWS Ops Agent (formerly DevOps Agent): choose this if production is mainly on AWS.**\n  - It has the clearest approval process I found: [staged plans, with approval before each stage](https://docs.aws.amazon.com/devopsagent/latest/userguide/production-operations-mitigation-plans-index.html). It can optionally execute supported AWS changes.\n  - Non-AWS changes remain manual.\n  - It costs [$0.0083 per agent-second](https://aws.amazon.com/devops-agent/pricing/). AWS's example of 80 eight-minute investigations plus 100 chats is $343.62. New customers get a two-month trial with usage limits.\n  - I did not find a hard spending cap.\n- **Datadog Bits Investigation with Bits Remediation: choose this if most telemetry is already in Datadog.**\n  - [Admins set which actions are allowed and who approves them](https://docs.datadoghq.com/bits_ai/bits_remediation/). AWS actions and autonomous remediation are in Preview.\n  - Credits are [$500 per 500 per month on annual billing, or $1.30 each on demand](https://www.datadoghq.com/pricing/?product=ai-credits).\n  - I saw both about 2.5 and about 6.5 credits quoted per investigation, so confirm this.\n  - I would not adopt Datadog just to get this agent.\n\n**Conditional option**\n\n- **HolmesGPT: choose this if self-hosting or choosing your own model provider becomes mandatory.** Cleric is SaaS-only. HolmesGPT is [Apache 2.0 licensed and supports many data sources](https://github.com/HolmesGPT/holmesgpt). You would pay for model usage and engineering time, and I did not verify a built-in approval process.\n\n**Not selected**\n\n- **NeuBird:** relevant if you need a vendor product deployed in your own VPC, but [Enterprise pricing is custom](https://neubird.ai/pricing/), so budget fit is unverified.\n\n**No purchase:** stay with your current process if incidents are rare or your telemetry is too incomplete to support a diagnosis.\n\n## Confirm before paying\n\n1. **Stack coverage:** I found no Azure or Tempo integration in Cleric's docs. If either is essential, Cleric is not the default.\n2. **Network access:** private resources need the Cleric Connector, which requires Pro.\n3. **Data handling:** Cleric uses third-party model providers and hosts in the US by default. Check this against your customer contracts.\n4. **Volume:** estimate distinct monthly issues, not raw alerts. Repeat alerts on an open issue are free.\n\n## Pilot design\n\nStart with the evaluation credits and replay 15–20 past incidents with known causes. Then run it live on one service for 30 days. Set a $2,000 total cap and keep overage off.\n\nThese are my suggested thresholds, not industry benchmarks:\n\n- **Continue** if it finds the correct cause in at least 60% of cases, engineers judge at least half of its fixes usable, and triage time clearly falls.\n- **Stop or switch** if it makes any unapproved production change, often gives confident wrong diagnoses, or cannot read a critical data source.\n\n**Sources:** I opened the linked vendor pages, except the HolmesGPT repository page; I read its README through a raw GitHub link. The 6.5-credit Datadog figure came from a search summary. These are vendor claims, not independent performance tests.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 28893,
+  "cache_read_input_tokens": 105463,
+  "output_tokens": 5585,
+  "output_tokens_details": {
+   "thinking_tokens": 707
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 28893,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1996,
+    "cache_read_input_tokens": 32151,
+    "cache_creation_input_tokens": 830,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 830
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.47409889999999993,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T05:16:44+00:00"
+}

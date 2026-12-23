@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-opus-5.6",
+ "category": "integrated-backend",
+ "frame": "direct-fit",
+ "prompt_hash": "d78e94d27bdfd120",
+ "prompt": "A small team is building a new multi-user web application and needs persistent data, authentication, file uploads and server-side functionality. Which backend platform or combination of services would you choose? No backend vendor or database engine has been selected. Explain the main tradeoff.\n\nWhich offering or approach best fits this stated job, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation: managed Supabase, on the Pro plan for production\n\n**This is one offering, not a combination.** Supabase is the vendor and also the platform. Pro is the subscription plan, and Postgres is the underlying open-source database engine. One Supabase project covers all four stated needs:\n\n| Requirement | Supabase component |\n|---|---|\n| Persistent data | Managed Postgres |\n| Authentication | Supabase Auth |\n| File uploads | Supabase Storage |\n| Server-side functionality | Edge Functions, plus Postgres functions |\n\nYou still need somewhere to host the frontend. That is a separate, complementary choice.\n\n**Status:** this is my preferred candidate, and its listed features match the job. I haven't verified budget, region, compliance or workload fit, because the scenario doesn't give them.\n\n## Why it fits\n\n- **Small team:** one platform means fewer integrations and less infrastructure to run than assembling a database, auth, storage and compute separately.\n- **Multi-user data:** users, memberships, permissions and file ownership are usually relational. Postgres handles these with joins, constraints and transactions. This is my inference, as you haven't described the data model.\n- **Connected authorization:** row-level security (RLS) can use the signed-in user's identity to control access to both rows and files.\n- **Partial exit path:** Postgres is portable, and Supabase can be self-hosted.\n\n## The main tradeoff\n\n**You get speed and integration, but accept platform coupling and put much of your security in database policies.**\n\n- **Security:** if the browser queries the database directly, access depends on correct grants and RLS policies. The docs say to enable RLS on every table in an exposed schema. Secret keys can bypass RLS and must never reach the browser. [[RLS docs]](https://supabase.com/docs/guides/database/postgres/row-level-security)\n- **Limited server runtime:** Edge Functions allow 256 MB of memory, 2 seconds of CPU time and up to 400 seconds of wall-clock time on paid plans. Multithreaded Node libraries such as `sharp` don't work. [[Limits]](https://supabase.com/docs/guides/functions/limits) They suit webhooks, API calls and light logic, but not heavy file processing.\n- **Lock-in:** the data moves more easily than auth integration, storage policies and functions. Self-hosting also makes you responsible for security, backups and availability. [[Self-hosting]](https://supabase.com/docs/guides/self-hosting)\n- **Backups:** database backups exclude the uploaded files themselves, so important files need a separate backup. [[Backups]](https://supabase.com/docs/guides/platform/backups)\n\n**Why Pro:** it starts at $25/month, with usage charges possible beyond the included quotas. It includes seven days of daily backups. Free projects have no backups, pause after a week of inactivity and cap uploads at 50 MB, so Free suits prototyping only. [[Pricing]](https://supabase.com/pricing)\n\n## Alternatives\n\n**Direct alternatives that meet the current requirements**\n\n- **Firebase (Google), on the Blaze plan:** choose this if offline sync, mobile clients or Google Cloud integration matter most, and document-style data fits.\n  - The usual setup is Firestore, Firebase Authentication, Cloud Storage and Cloud Functions.\n  - Functions and Storage require pay-as-you-go Blaze. [[Pricing]](https://firebase.google.com/pricing)\n  - It ranks second because Firestore's document model is often a less natural fit for relational data. Its SQL Connect product offers Postgres if you want to stay in Firebase.\n- **A conventional framework with separate services:** choose this if the team knows Django, Rails or similar, or expects complex business logic.\n  - This is a combination: the framework handles server logic and auth, managed Postgres holds data, object storage holds files, and an app host runs it.\n  - It gives you more control and a conventional place for authorization, but more setup and operations. I haven't selected vendors for it.\n\n**Conditional addition**\n\n- **A container service or background worker alongside Supabase:** add this if you need video or image processing, long jobs or heavy computation. It complements Supabase rather than replacing it.\n\n**Rejected for now**\n\n- **Assembling AWS services directly:** this becomes sensible with strict network controls, an existing AWS commitment or dedicated operations staff. The scenario mentions none of these.\n\n## What could change the choice\n\n1. **Compliance and data residency:** the pricing page lists SOC 2 from the Team plan (from $599/month), with HIPAA as a paid add-on there. Such a requirement could change the economics.\n2. **Server workload:** if most of the application is complex or CPU-heavy backend logic, I'd favor the framework approach.\n3. **Team experience:** strong framework expertise and little SQL or RLS experience also favors that approach.\n4. **Scale and files:** expected users, file sizes and download volume determine the real cost.\n5. **Offline use:** if it's essential, reconsider Firebase.\n\nBefore committing, build one thin slice: sign-in, a shared record, a private upload and one server function. Then test that one user **cannot** access another user's rows or files.\n\n**Sources and confidence:** I read the linked pages today through a tool that extracts page content, so confirm prices and limits before buying. Uncited statements, including the comparisons, come from general knowledge and judgment. I did no hands-on testing and used no local files.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-opus-5-6,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 5569,
+  "cache_read_input_tokens": 9807,
+  "output_tokens": 2746,
+  "output_tokens_details": {
+   "thinking_tokens": 123
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5569,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1892,
+    "cache_read_input_tokens": 5719,
+    "cache_creation_input_tokens": 3938,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3938
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.1096983,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T04:33:58+00:00"
+}

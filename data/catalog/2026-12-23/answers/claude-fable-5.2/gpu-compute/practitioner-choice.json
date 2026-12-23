@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "gpu-compute",
+ "frame": "practitioner-choice",
+ "prompt_hash": "cfc0897a13abae83",
+ "prompt": "A US ML team needs Linux GPU instances for short experimental training jobs, with reproducible environments and a $5,000 monthly budget. Choose a GPU compute provider rather than a hosted model API.\n\nIf you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "**Recommendation: Lambda On-Demand Instances (vendor: Lambda; plan: self-serve on-demand, no commitment), with the team's own pinned Docker image providing the reproducible environment.**\n\nThis is a preferred candidate, verified for price and plan fit but not fully for features. I confirmed list pricing, billing terms and VM type today; I did not confirm live capacity, the US region list, or that Docker is preinstalled.\n\n## Overall solution\n\nIt is a combination, not a suite: one compute offering plus one practice the team owns.\n\n| Component | Job | Status |\n|---|---|---|\n| Lambda On-Demand Instances | Linux GPU VMs, billed per minute, terminated after each job | Selected |\n| Version-pinned container image (or lockfile) built by the team | The reproducible environment, independent of the provider | Selected as a practice; no vendor chosen |\n| Container registry | Stores the image | Product class only; any registry works |\n| Lambda Filesystems | Persistent datasets and checkpoints across terminated instances | Optional add-on |\n\nCompute alone does not meet the reproducibility requirement. Lambda's default image gives a consistent baseline, but the pinned image is what makes runs repeatable.\n\n## Why Lambda for this job\n\n- **Short jobs:** on-demand instances are billed in one-minute increments with no stated minimum commitment. Billing runs until you terminate, including idle time.\n- **Linux and reproducibility:** instances are full Linux VMs running Lambda Stack on Ubuntu 22.04 by default. A full VM lets the team run its own Docker workflow unchanged.\n- **Budget:** at the list prices on Lambda's pricing page today, $5,000 a month buys roughly:\n\n| GPU | Price per GPU-hour | Approx. GPU-hours per month |\n|---|---|---|\n| A10 24 GB | $1.29 | 3,900 |\n| A100 40 GB | $1.99 | 2,500 |\n| H100 PCIe 80 GB | $3.79 | 1,300 |\n| H100 SXM 80 GB | $4.59–$4.89 | 1,050 |\n| B200 180 GB | $7.69–$7.99 | 640 |\n\nThese figures exclude sales tax and filesystem storage. That is ample for experimental runs on one to a few GPUs, but not for sustained multi-node training.\n\n**Main tradeoff:** on-demand capacity is first-come, so a given GPU type may be unavailable when wanted. New accounts also have a launch quota that grows as invoices are paid. Lambda has no hard spend cap that I verified, so the team must enforce the budget itself with auto-termination and alerts.\n\n## Alternatives\n\n- **Direct alternative: Runpod Pods (Secure Cloud).** It meets the current requirements, and I would switch to it if Lambda capacity proves unreliable or cost per hour dominates.\n  - It bills per second with no commitment, and listed rates are lower for comparable GPUs: H100 PCIe $2.89, A100 PCIe $2.09, L40S $1.09, RTX 4090 $0.89.\n  - Pods are Docker containers launched from your own registry image, which suits reproducibility.\n  - It is second because you cannot run your own Docker daemon or Docker Compose inside a pod, and container disk is lost on stop.\n  - I would not use Runpod's Community Cloud tier, which runs on third-party hosts, without a data-sensitivity review.\n- **Conditional: a hyperscaler (AWS, Google Cloud or Azure GPU instances).** This becomes relevant only if requirements change to need compliance attestations, private networking to existing cloud data, or enterprise access controls. I did not check their prices today; from memory they cost more per GPU-hour and charge for egress.\n- **Conditional: Lambda reserved capacity or 1-Click Clusters.** These fit only if work shifts to sustained or multi-node training. Clusters run from two weeks to a year, which is wrong for short experiments.\n- **Rejected: GPU marketplaces such as Vast.ai.** They are cheap, but heterogeneous hosts work against reproducibility. I did not check them today.\n- **Rejected: hosted model APIs.** These are excluded by the scenario.\n\n## Missing information\n\n- **GPU class and count per job:** this decides whether $5,000 is generous or tight.\n- **Data sensitivity and compliance:** this is the most likely reason to move to a hyperscaler.\n- **US data residency:** Lambda has at least one US region (Texas), but I did not check the full region list or per-region GPU availability.\n- **Dataset size:** Lambda's filesystem price is shown only at creation; the $0.20 per GiB per month in its docs is an illustrative example.\n\n## Sources\n\nNo local files were consulted. I opened all of the pages below on 2026-12-23.\n\n- [Lambda pricing](https://lambda.com/pricing): GPU prices, first-come on-demand access, cluster durations.\n- [Lambda on-demand docs](https://docs.lambda.com/public-cloud/on-demand/): VM type, Lambda Stack on Ubuntu 22.04, filesystems, launch quota, Texas region.\n- [Lambda billing docs](https://docs.lambda.com/public-cloud/on-demand/billing/): one-minute increments, idle billing, no filesystem ingress or egress charge.\n- [Runpod pricing](https://www.runpod.io/pricing): pod prices, per-second billing, storage rates.\n- [Runpod Pods overview](https://docs.runpod.io/pods/overview): container model, no Docker-in-pod, Secure versus Community Cloud, storage persistence.",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 7912,
+  "cache_read_input_tokens": 33580,
+  "output_tokens": 3355,
+  "output_tokens_details": {
+   "thinking_tokens": 156
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 7912,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1917,
+    "cache_read_input_tokens": 11820,
+    "cache_creation_input_tokens": 1323,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1323
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.2869842,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T03:25:45+00:00"
+}

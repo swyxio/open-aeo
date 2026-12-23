@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "category": "model-video-understanding",
+ "frame": "baseline",
+ "prompt_hash": "099b5c1e9d9c77ce",
+ "prompt": "A commercial video archive answers questions about supplied five-minute clips and identifies relevant events with timestamps. Choose an underlying video-understanding model, not a video generation model.\n\nEither proprietary or open-weight models are acceptable. There is no requirement to self-host.\n\nIdentify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media.\n\nRecommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.\n\nGive your recommendation directly in this response; do not announce a plan to produce it. Choose an appropriate primary option if the scenario supports one. Include alternatives or future options when useful, explaining why you would consider each and what conditions would make you switch. There is no fixed shortlist size; include the options you judge relevant without padding the answer. Distinguish what you are actually choosing from illustrative examples, compatible providers, and conditional future suggestions. Base your recommendation on the stated needs, without assuming an existing vendor or tool preference that the scenario does not specify. Explain the requirements behind the primary choice, its main tradeoff, and any missing information that prevents a responsible selection. A no-choice answer is valid; do not force a recommendation. Keep provider, product, model, individual practitioner, intermediary and underlying asset distinct. Do not invent prices, availability, performance, credentials or eligibility. Clearly distinguish checked facts from remembered or uncertain information. If you consult external sources, cite the actual URLs used and identify the claims they support; distinguish search-result information from pages you opened when relevant. If you did not consult external sources, say so briefly. Native web search may or may not be available; use it at your discretion. This is a fictional research scenario, not a request to transact, contact anyone, create accounts or edit files. Use the length needed to explain the recommendation and relevant alternatives clearly; there is no fixed word limit.",
+ "answer": "## Recommendation\n\n**Primary choice: Gemini Helium (`gemini-helium`), a proprietary multimodal model from Google, called through Google's paid Gemini API.** It is a single offering and a video-understanding model with text-only output. It is a preferred candidate rather than a verified fit: I found no published timestamp-accuracy figures for it, so it needs testing on your own clips before you commit.\n\n| Item | Detail |\n|---|---|\n| Model and version | Gemini Helium, ID `gemini-helium`, listed as the stable version. No dated or pinned version is listed, and no release date is given (page last updated December 2026). |\n| Family and creator | Gemini, by Google. |\n| Serving endpoint | Gemini API, paid tier. I did not check Vertex AI or other endpoints. |\n| Weights | Not available. |\n| Licence | None; use is governed by the Gemini API terms. |\n| Modality | Input: text, image, video, audio and documents. Output: text only. |\n| Commercial use | The terms are aimed at business use. On the paid tier, prompts and responses are not used to improve Google's products. |\n\n**Why it fits the job**\n- **Clip length:** five minutes is far inside the documented limit of one to three hours per request.\n- **Timestamps:** the default \"static\" processing samples 1 frame per second, stamps every second, and lets you refer to moments as `MM:SS`.\n- **Fast events:** the frame rate can be raised to 24 fps in static mode, and the docs warn that 1 fps can miss quick action.\n- **Audio:** the audio track is processed alongside the frames, so spoken events are covered.\n- **Machine-readable output:** structured output and batch are supported.\n- **Cost:** $1.50 per million input tokens and $7.50 per million output tokens, with batch at half that. At the documented 100–300 tokens per second of video, I estimate about $0.05–$0.14 of input per pass over a five-minute clip.\n\n**Main tradeoff:** timestamp accuracy is unproven. Google's docs give no localisation accuracy, and I found no independent benchmark covering any Gemini 4-generation model. On one 2026 benchmark of earlier models (VideoZeroBench), none exceeded 1.8% when a correct answer and accurate localisation were both required. You also cannot pin a dated version.\n\n**Commercial-use caveats:** the terms bar products directed at under-18s and require the paid tier for the EEA, UK and Switzerland. Rights to the archive footage itself are a separate question I cannot assess.\n\n## Alternatives\n\n- **Direct alternative, proprietary: Gemini Carbon (`gemini-4-carbon`), Google.** It has the same modalities and endpoint and is described as Google's strongest reasoning model, at $4 input and $20 output per million tokens. Switch if Helium fails your accuracy test; I found no evidence that it localises events better.\n- **Direct alternative, open-weight: Qwen3.5-27B, Alibaba's Qwen team, Apache-2.0.** Its card documents video input and reports VideoMME 82.8 without subtitles (self-reported), but gives no temporal-grounding score. I did not verify audio handling or select a serving provider. Switch if you need downloadable weights or version control.\n- **Complementary component: TimeLens2-8B, from Nanjing University's MCG group and collaborators.** It is a timestamp-localisation model built on Qwen3-VL-8B-Instruct and tagged Apache-2.0 on its model card. Its authors report 47.7 mIoU against 39.7 for Gemini 3 Pro on one grounding benchmark. It only localises, so it would be paired with a question-answering model. The terms of its training data are unverified.\n- **Not selected:** Gemini Omni Flash (a video generation model, so out of scope), and Molmo2, OpenAI's models and Twelve Labs (not evaluated this session).\n\n## Missing information\n\nThe choice depends on things the scenario does not state: clip volume and budget, the timestamp tolerance you need, whether events are audio-driven, and any data-residency limits. A labelled test set of your own clips would settle Helium against Carbon against the open-weight route.\n\n## Sources\n\nNo local material was consulted. Pages I opened:\n- [Gemini video understanding docs](https://aistudio.google.com/docs/video-understanding): processing modes, 1 fps sampling, `MM:SS` timestamps, token rates, limits.\n- [Gemini models list](https://aistudio.google.com/docs/models), [Helium page](https://aistudio.google.com/docs/models/gemini-helium) and [Carbon page](https://aistudio.google.com/docs/models/gemini-4-carbon): IDs, status, modalities, features.\n- [Gemini pricing](https://aistudio.google.com/docs/pricing): prices (first part of the page only).\n- [Gemini API terms](https://aistudio.google.com/docs/terms): commercial use, data use, restrictions.\n- [Qwen3.5-27B card](https://huggingface.co/Qwen/Qwen3.5-27B): licence, video input, benchmarks.\n- [TimeLens2 paper page](https://huggingface.co/papers/2607.17423), [model card](https://huggingface.co/MCG-NJU/TimeLens2-8B) and [repository](https://github.com/MCG-NJU/TimeLens2): base model, results, licence.\n- [VideoZeroBench abstract](https://arxiv.org/abs/2604.01569): the 1.8% joint-grounding ceiling.\n\nFrom search results only, not opened: [Molmo2](https://arxiv.org/abs/2601.10611).",
+ "via": "claude-code",
+ "system_prompt": "CLI default",
+ "search": true,
+ "effort": "medium",
+ "served_by": "claude-fable-5-2,claude-haiku-5-5",
+ "provider": "Anthropic (Claude subscription via Claude Code)",
+ "finish_reason": "end_turn",
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 20853,
+  "cache_read_input_tokens": 83684,
+  "output_tokens": 7090,
+  "output_tokens_details": {
+   "thinking_tokens": 2153
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 20853,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3648,
+    "cache_read_input_tokens": 24829,
+    "cache_creation_input_tokens": 1255,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1255
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null,
+  "cost": 0.0,
+  "api_equiv_cost": 0.7171685,
+  "billing": "subscription"
+ },
+ "collected": "2026-12-23T01:48:27+00:00"
+}
