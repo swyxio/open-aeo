@@ -10,6 +10,7 @@ format, so new waves continue that series. Our own scenarios stay in categories/
   python3 catalog.py list              write catalog/QUESTIONS.md: every question, theirs and ours
   python3 catalog.py doctor            check that each harness is installed, logged in and answering
   python3 catalog.py run               ask the questions, each model through its own CLI
+  python3 catalog.py status            how many questions each model has answered in this wave
   python3 catalog.py extract           pull products + roles + quotes out of each answer
   python3 catalog.py build             score, then write site/data/catalog/ and the report API files
 
@@ -479,6 +480,21 @@ def cmd_run(args) -> int:
     return 1 if aeo.run_parallel(jobs, aeo.collect_one, "answers") else 0
 
 
+def cmd_status(_args) -> int:
+    """How far the current wave is. A question counts once all its wordings are answered."""
+    waves, q = our_waves(), questions()
+    if not waves:
+        print("no wave has started")
+        return 0
+    wave = waves[-1]
+    total, ways = len(q["categories"]), len(q["frames"])
+    print(f"wave {wave['id']}: {total} questions, each asked {ways} ways")
+    for m in wave["models"]:
+        got = [sum(answer_path(wave["id"], m, c, f).exists() for f in q["frames"]) for c in q["categories"]]
+        print(f"  {m['name']:<18} {sum(n == ways for n in got):>3} of {total} questions   {sum(got):>5} of {total * ways} answers")
+    return 0
+
+
 def cmd_doctor(args) -> int:
     """One tiny question to each harness, so a fresh machine fails here and not mid-run."""
     failed = 0
@@ -737,7 +753,7 @@ SEPTEMBER_MODELS = {"gpt-5.6-sol": "GPT-5.6 Sol", "gpt-6-astra": "GPT-6 Astra", 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    commands = {"import": cmd_import, "verify": cmd_verify, "list": cmd_list, "doctor": cmd_doctor, "run": cmd_run,
+    commands = {"import": cmd_import, "verify": cmd_verify, "list": cmd_list, "doctor": cmd_doctor, "status": cmd_status, "run": cmd_run,
                 "extract": cmd_extract, "build": cmd_build, "tick": cmd_tick}
     ap.add_argument("command", choices=commands)
     for name in ("model", "category", "frame"):
