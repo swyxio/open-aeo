@@ -616,8 +616,10 @@ def call_devin(model: dict, prompt: str) -> dict:
 def call_antigravity(model: dict, prompt: str) -> dict:
     """Gemini through Antigravity CLI, Google's replacement for Gemini CLI. It may read web pages but
     not run commands. An unknown model name is an error, so the model is the one we asked for."""
-    settings = {"permissions": {"allow": ["read_url(*)"], "deny": ["command(*)"]}}
-    if os.environ.get("GEMINI_API_KEY"):
+    settings = {"permissions": {"allow": ["read_url(*)"], "deny": ["command(*)"]}, "useG1Credits": False}
+    # The key bills by usage, so it is used only when asked for, never because a login ran out.
+    metered = os.environ.get("AEO_GEMINI_BY_USAGE") == "1"
+    if metered:
         settings["modelProvider"] = "gemini"  # without this the CLI ignores the key
     else:  # logged out, `-p` waits for someone to sign in instead of failing
         try:
@@ -625,15 +627,15 @@ def call_antigravity(model: dict, prompt: str) -> dict:
         except FileNotFoundError:
             raise RuntimeError("agy is not installed (see docs/harnesses.md)") from None
         if status.returncode:
-            raise SubscriptionLimited("not logged in (agy login --no-browser), and no GEMINI_API_KEY")
+            raise SubscriptionLimited("not logged in: agy login --no-browser (or AEO_GEMINI_BY_USAGE=1 to bill the API key)")
     out = run_cli(["agy", "--no-server", "--sandbox", "--output-format", "json", "--settings", json.dumps(settings),
-                   "--model", model["cli_model"], "-p", prompt])
+                   "--model", model["cli_model"], "-p", prompt], env=None if metered else {"GEMINI_API_KEY": ""})
     d = json.loads(out.splitlines()[-1])
     text = (d.get("response") or "").strip()
     if d.get("status") != "SUCCESS" or not text:
         raise RuntimeError(f"Antigravity: {d.get('error') or d.get('status') or 'empty answer'}"[:300])
     return cli_result(text, f"{model['cli_model']} (requested)", "Antigravity CLI", d.get("usage"),
-                      metered=bool(os.environ.get("GEMINI_API_KEY")))
+                      metered=metered)
 
 
 BACKENDS = {"claude-code": call_claude_code, "codex": call_codex, "cursor": call_cursor,
