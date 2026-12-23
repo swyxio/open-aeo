@@ -1,0 +1,61 @@
+{
+ "answer_hash": "7a37a3c208eeaaaf",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.0001,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Amazon S3",
+   "plan": "S3 Standard",
+   "role": "first",
+   "quote": "Choose Amazon S3 (vendor: AWS), using a private general purpose bucket and the S3 Standard storage class."
+  },
+  {
+   "name": "Cloudflare R2",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Cloudflare R2: This is the strongest challenger. It supports presigned GET and PUT URLs"
+  },
+  {
+   "name": "Google Cloud Storage",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Google Cloud Storage or Azure Blob Storage: Both offer comparable signed access"
+  },
+  {
+   "name": "Azure Blob Storage",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Google Cloud Storage or Azure Blob Storage: Both offer comparable signed access"
+  },
+  {
+   "name": "Supabase Storage",
+   "plan": "",
+   "role": "mention",
+   "quote": "Supabase Storage: Access can be controlled through database row-level policies"
+  },
+  {
+   "name": "CloudFront",
+   "plan": "",
+   "role": "mention",
+   "quote": "CDN such as CloudFront: Add one if users are global or the same files are downloaded repeatedly."
+  },
+  {
+   "name": "Local server disk",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Local server disk or database blobs: These make durability, scaling and backups harder at this size."
+  },
+  {
+   "name": "database blobs",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Local server disk or database blobs: These make durability, scaling and backups harder at this size."
+  }
+ ],
+ "dropped": []
+}

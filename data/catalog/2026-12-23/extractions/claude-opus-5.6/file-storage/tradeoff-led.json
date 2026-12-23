@@ -1,0 +1,63 @@
+{
+ "answer_hash": "857be6b749785877",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000465,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Amazon S3",
+   "plan": "S3 Standard",
+   "role": "first",
+   "quote": "Choose Amazon S3: the S3 Standard storage class in a private, general-purpose bucket"
+  },
+  {
+   "name": "Cloudflare R2",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Cloudflare R2: choose it if download cost outweighs built-in version recovery and tag-based rules."
+  },
+  {
+   "name": "Azure Blob Storage",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Azure Blob Storage: choose it if you run on Azure."
+  },
+  {
+   "name": "Supabase Storage",
+   "plan": "",
+   "role": "mention",
+   "quote": "Supabase Storage: attractive if you also adopt Supabase authentication and Postgres"
+  },
+  {
+   "name": "CloudFront",
+   "plan": "",
+   "role": "mention",
+   "quote": "A CDN such as CloudFront: consider it for global latency or repeated downloads"
+  },
+  {
+   "name": "Local server disks",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Local server disks or database blobs as the main store: they make durability, scaling and lifecycle handling your problem."
+  },
+  {
+   "name": "Database blobs",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Local server disks or database blobs as the main store: they make durability, scaling and lifecycle handling your problem."
+  }
+ ],
+ "dropped": [
+  {
+   "name": "Google Cloud Storage",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Google Cloud Storage: offers signed URLs and rich lifecycle conditions.",
+   "why": "quote not found in answer"
+  }
+ ]
+}

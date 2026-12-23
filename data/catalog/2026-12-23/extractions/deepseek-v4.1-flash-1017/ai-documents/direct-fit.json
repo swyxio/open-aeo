@@ -1,0 +1,91 @@
+{
+ "answer_hash": "c6a20de306ff1ac0",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000521,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Azure AI Document Intelligence",
+   "plan": "S0 pay-as-you-go",
+   "role": "first",
+   "quote": "Use Azure AI Document Intelligence — `prebuilt-layout` (the Layout model) — as the PDF parsing offering, on an S0 pay-as-you-go resource."
+  },
+  {
+   "name": "AWS Textract",
+   "plan": "",
+   "role": "alternative",
+   "quote": "AWS Textract is the direct alternative and is close enough that an AWS-standardized buyer should treat it as the default"
+  },
+  {
+   "name": "Google Document AI Layout Parser",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Google’s **Layout Parser** understands document structure, tables, figures, lists, headers, and page-level relationships, and supports PDFs"
+  },
+  {
+   "name": "Mistral OCR",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Mistral OCR** returns each page as Markdown, optional typed content blocks with bounding boxes, confidence scores, and tables"
+  },
+  {
+   "name": "Docling",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Docling** is an open-source document-conversion pipeline. It produces a `DoclingDocument` with text, tables, figures, hierarchy, reading order, and provenance"
+  },
+  {
+   "name": "RapidOCR",
+   "plan": "",
+   "role": "mention",
+   "quote": "An **OCR engine** such as RapidOCR or Tesseract is a legitimate complementary component **inside a self-hosted Docling pipeline**"
+  },
+  {
+   "name": "Tesseract",
+   "plan": "",
+   "role": "mention",
+   "quote": "An **OCR engine** such as RapidOCR or Tesseract is a legitimate complementary component **inside a self-hosted Docling pipeline**"
+  },
+  {
+   "name": "Unstructured",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Unstructured** (`partition_pdf` with `strategy=\"hi_res\"` and `infer_table_structure=True`) can supply element-level chunks"
+  },
+  {
+   "name": "Tesseract OCR",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Tesseract OCR alone** — rejected. It produces text but not reliable table objects, paragraph roles, or cell-level page coordinates."
+  },
+  {
+   "name": "pdfplumber",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**pdfplumber / PyMuPDF text extraction alone** — rejected for this job."
+  },
+  {
+   "name": "PyMuPDF",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**pdfplumber / PyMuPDF text extraction alone** — rejected for this job."
+  },
+  {
+   "name": "Azure Read",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Azure Read or AWS `DetectDocumentText` alone** — rejected. They are OCR/text-only paths and do not meet the table/layout requirement."
+  },
+  {
+   "name": "AWS DetectDocumentText",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Azure Read or AWS `DetectDocumentText` alone** — rejected. They are OCR/text-only paths and do not meet the table/layout requirement."
+  }
+ ],
+ "dropped": []
+}

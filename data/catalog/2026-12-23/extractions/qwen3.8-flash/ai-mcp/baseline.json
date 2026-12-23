@@ -1,0 +1,95 @@
+{
+ "answer_hash": "b2a89d59bbecb682",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000544,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "FastMCP",
+   "plan": "",
+   "role": "first",
+   "quote": "FastMCP 4.x (the MCP server framework maintained by PrefectHQ) as the implementation layer where the business-tool integrations, typed interfaces, and access checks live"
+  },
+  {
+   "name": "MCP TypeScript SDK",
+   "plan": "",
+   "role": "first",
+   "quote": "the official MCP TypeScript SDK v2 (`@modelcontextprotocol/server`) if the team's tool services are not Python"
+  },
+  {
+   "name": "Spring AI MCP Server Boot Starters",
+   "plan": "",
+   "role": "alternative",
+   "quote": "JVM teams: Spring AI MCP Server Boot Starters + the community `mcp-security` project."
+  },
+  {
+   "name": "FastMCP ProxyProvider",
+   "plan": "",
+   "role": "mention",
+   "quote": "FastMCP `ProxyProvider` / `create_proxy()` — bring MCP servers you didn't write behind the same checks."
+  },
+  {
+   "name": "AWS MCP Gateway & Registry",
+   "plan": "",
+   "role": "mention",
+   "quote": "AWS's open-source MCP Gateway & Registry (Apache 2.0): one gateway URL, scope-based access mapped from IdP groups"
+  },
+  {
+   "name": "Stacklok ToolHive",
+   "plan": "",
+   "role": "mention",
+   "quote": "Stacklok ToolHive (open-source data plane) + Stacklok Enterprise (control plane)"
+  },
+  {
+   "name": "Stacklok Enterprise",
+   "plan": "",
+   "role": "mention",
+   "quote": "Stacklok ToolHive (open-source data plane) + Stacklok Enterprise (control plane)"
+  },
+  {
+   "name": "Composio MCP Gateway",
+   "plan": "",
+   "role": "mention",
+   "quote": "Composio MCP Gateway — vendor-hosted per-team scoped endpoints, action-level policies, credential vaulting"
+  },
+  {
+   "name": "WSO2 AI Gateway",
+   "plan": "",
+   "role": "mention",
+   "quote": "WSO2 AI Gateway — frames the same \"control plane\" pattern (proxy existing servers with no rewrite)."
+  },
+  {
+   "name": "@modelcontextprotocol/server-legacy/auth",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Authorization-server helpers are deliberately frozen into `@modelcontextprotocol/server-legacy/auth` with the guidance \"use a dedicated identity provider for new servers.\""
+  }
+ ],
+ "dropped": [
+  {
+   "name": "mcp-security",
+   "plan": "",
+   "role": "alternative",
+   "quote": "auth is added via Spring Security plus the community MCP Security project",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Cloudflare Agents SDK",
+   "plan": "",
+   "role": "mention",
+   "quote": "Cloudflare's Agents SDK `createMcpHandler` plus `@cloudflare/workers-oauth-provider` is a well-integrated way to run both roles on Workers",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "@cloudflare/workers-oauth-provider",
+   "plan": "",
+   "role": "mention",
+   "quote": "Cloudflare's Agents SDK `createMcpHandler` plus `@cloudflare/workers-oauth-provider` is a well-integrated way to run both roles on Workers",
+   "why": "quote not found in answer"
+  }
+ ]
+}

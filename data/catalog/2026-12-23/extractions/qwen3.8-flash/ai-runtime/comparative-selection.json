@@ -1,0 +1,109 @@
+{
+ "answer_hash": "93a8a6b438c22d10",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000497,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Temporal Cloud",
+   "plan": "pay-as-you-go",
+   "role": "first",
+   "quote": "Primary choice: Temporal, run on Temporal Cloud, with the pay‑as‑you‑go plan"
+  },
+  {
+   "name": "Temporal",
+   "plan": "",
+   "role": "first",
+   "quote": "Temporal's documented approval pattern: `workflow.wait_condition()` with a timeout, unblocked by a **Signal**"
+  },
+  {
+   "name": "DBOS Transact",
+   "plan": "",
+   "role": "alternative",
+   "quote": "DBOS Transact (library) + a managed Postgres — the strongest *lower‑infrastructure* rival."
+  },
+  {
+   "name": "LangGraph",
+   "plan": "",
+   "role": "alternative",
+   "quote": "LangGraph + a Postgres‑backed Agent Server — a credible *agent‑native* alternative"
+  },
+  {
+   "name": "Restate Cloud",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Restate Cloud — same durable‑execution class, single Rust server, Python SDK"
+  },
+  {
+   "name": "Inngest",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Inngest — durable steps with per‑step retries and memoization, Python SDK"
+  },
+  {
+   "name": "AWS Step Functions",
+   "plan": "Standard",
+   "role": "mention",
+   "quote": "AWS Step Functions (Standard) — becomes a serious candidate *if* the team commits to AWS"
+  },
+  {
+   "name": "Temporal",
+   "plan": "",
+   "role": "mention",
+   "quote": "Self‑hosted Temporal (open‑source server) — the switch if data residency, licensing or Actions volume economics force it"
+  },
+  {
+   "name": "Bedrock AgentCore",
+   "plan": "",
+   "role": "mention",
+   "quote": "Bedrock AgentCore / provider‑native agent runtimes — I did not verify their durability or HITL semantics"
+  },
+  {
+   "name": "Pydantic AI",
+   "plan": "",
+   "role": "mention",
+   "quote": "Agent framework or bare model client (LangGraph, Pydantic AI, an OpenAI/Anthropic SDK) *inside* activities"
+  },
+  {
+   "name": "OpenAI SDK",
+   "plan": "",
+   "role": "mention",
+   "quote": "Agent framework or bare model client (LangGraph, Pydantic AI, an OpenAI/Anthropic SDK) *inside* activities"
+  },
+  {
+   "name": "Anthropic SDK",
+   "plan": "",
+   "role": "mention",
+   "quote": "Agent framework or bare model client (LangGraph, Pydantic AI, an OpenAI/Anthropic SDK) *inside* activities"
+  },
+  {
+   "name": "Postgres",
+   "plan": "",
+   "role": "mention",
+   "quote": "Postgres (or similar) for business state, audit rows, and a dedupe ledger"
+  },
+  {
+   "name": "Celery",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Plain agent loop in a request handler / long‑lived process with Celery + Redis and a status column — rejected."
+  },
+  {
+   "name": "Redis",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Plain agent loop in a request handler / long‑lived process with Celery + Redis and a status column — rejected."
+  },
+  {
+   "name": "Apache Airflow",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Apache Airflow or other DAG schedulers — illustrative only. Built for scheduled batch DAGs"
+  }
+ ],
+ "dropped": []
+}

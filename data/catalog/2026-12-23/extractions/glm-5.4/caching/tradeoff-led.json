@@ -1,0 +1,85 @@
+{
+ "answer_hash": "1144982aa60761bb",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.0003,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Redis",
+   "plan": "",
+   "role": "first",
+   "quote": "use a Redis-compatible in-memory store as a cache-aside layer with a 60-second TTL"
+  },
+  {
+   "name": "Valkey",
+   "plan": "",
+   "role": "alternative",
+   "quote": "self-managed open-source Redis or a compatible fork (e.g. Valkey)"
+  },
+  {
+   "name": "AWS ElastiCache",
+   "plan": "",
+   "role": "example",
+   "quote": "AWS Elastrocache/MemoryDB, Azure Cache for Redis, GCP Memorystore — illustrative, not selections"
+  },
+  {
+   "name": "AWS MemoryDB",
+   "plan": "",
+   "role": "example",
+   "quote": "AWS Elastrocache/MemoryDB, Azure Cache for Redis, GCP Memorystore — illustrative, not selections"
+  },
+  {
+   "name": "Azure Cache for Redis",
+   "plan": "",
+   "role": "example",
+   "quote": "AWS Elastrocache/MemoryDB, Azure Cache for Redis, GCP Memorystore — illustrative, not selections"
+  },
+  {
+   "name": "GCP Memorystore",
+   "plan": "",
+   "role": "example",
+   "quote": "AWS Elastrocache/MemoryDB, Azure Cache for Redis, GCP Memorystore — illustrative, not selections"
+  },
+  {
+   "name": "HybridCache",
+   "plan": "",
+   "role": "mention",
+   "quote": "Microsoft's `HybridCache` is one implementation of the L1+L2 pattern"
+  },
+  {
+   "name": "IMemoryCache",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "An in-process cache (e.g. `IMemoryCache`) is not enough here"
+  },
+  {
+   "name": "IDistributedCache",
+   "plan": "",
+   "role": "alternative",
+   "quote": "SQL/Postgres-backed `IDistributedCache` using the existing database — direct alternative only if the team refuses a new component"
+  },
+  {
+   "name": "NCache",
+   "plan": "",
+   "role": "alternative",
+   "quote": "NCache (Alachisoft) or Hazelcast — direct alternatives in the same class."
+  },
+  {
+   "name": "Hazelcast",
+   "plan": "",
+   "role": "alternative",
+   "quote": "NCache (Alachisoft) or Hazelcast — direct alternatives in the same class."
+  },
+  {
+   "name": "Memcached",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Memcached — illustrative; viable for pure get/set/TTL but lacks the atomic/Lua features useful for stampede locks, so not chosen."
+  }
+ ],
+ "dropped": []
+}

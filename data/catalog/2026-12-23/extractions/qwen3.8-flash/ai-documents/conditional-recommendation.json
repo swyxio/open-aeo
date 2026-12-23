@@ -1,0 +1,172 @@
+{
+ "answer_hash": "af874f241eed6fe4",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.001054,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Reducto Parse",
+   "plan": "r-1",
+   "role": "first",
+   "quote": "Primary: Reducto Parse, using the `r-1` model, with `return_citations` on"
+  },
+  {
+   "name": "LlamaParse",
+   "plan": "agentic",
+   "role": "first",
+   "quote": "Co-primary, essentially tied on requirement coverage: LlamaParse (LlamaIndex's commercial parsing service) at the `agentic` tier"
+  },
+  {
+   "name": "Docling",
+   "plan": "",
+   "role": "alternative",
+   "quote": "move to self-hosted **Docling**, or step Reducto down to **`r-1 mini`**"
+  },
+  {
+   "name": "Reducto Parse",
+   "plan": "r-1 mini",
+   "role": "alternative",
+   "quote": "step Reducto down to **`r-1 mini`** ($1/1k plus $1/1k OCR/citations add-on ≈ $2/1k)"
+  },
+  {
+   "name": "Unstructured",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Unstructured's open-source `partition_pdf(strategy=\"hi_res\", infer_table_structure=True, coordinates=True)` is the second self-host candidate"
+  },
+  {
+   "name": "Amazon Textract",
+   "plan": "Tables",
+   "role": "alternative",
+   "quote": "Amazon Textract (Tables, with its Page/Geometry block graph giving page references natively"
+  },
+  {
+   "name": "Mistral OCR",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Mistral OCR** is a genuine third direct candidate on cost ($4/1k) with typed blocks, bboxes and HTML tables"
+  },
+  {
+   "name": "Tesseract",
+   "plan": "",
+   "role": "mention",
+   "quote": "Raw OCR (Tesseract, EasyOCR, RapidOCR, PaddleOCR), a layout detector"
+  },
+  {
+   "name": "EasyOCR",
+   "plan": "",
+   "role": "mention",
+   "quote": "Raw OCR (Tesseract, EasyOCR, RapidOCR, PaddleOCR), a layout detector"
+  },
+  {
+   "name": "RapidOCR",
+   "plan": "",
+   "role": "mention",
+   "quote": "Raw OCR (Tesseract, EasyOCR, RapidOCR, PaddleOCR), a layout detector"
+  },
+  {
+   "name": "PaddleOCR",
+   "plan": "",
+   "role": "mention",
+   "quote": "Raw OCR (Tesseract, EasyOCR, RapidOCR, PaddleOCR), a layout detector"
+  },
+  {
+   "name": "TableFormer",
+   "plan": "",
+   "role": "mention",
+   "quote": "a table-structure model (TableFormer), and a chunker"
+  },
+  {
+   "name": "HybridChunker",
+   "plan": "",
+   "role": "mention",
+   "quote": "a chunker (e.g. Docling's `HybridChunker` or a vendor's chunking option)"
+  },
+  {
+   "name": "Azure Read",
+   "plan": "",
+   "role": "mention",
+   "quote": "Azure's `Read` model and Textract's text-only pricing tier sit here too"
+  },
+  {
+   "name": "Granite-Docling",
+   "plan": "",
+   "role": "mention",
+   "quote": "Add a VLM stage (Granite-Docling or another preset in Docling's catalog) only for pages"
+  },
+  {
+   "name": "Reducto Extract",
+   "plan": "",
+   "role": "mention",
+   "quote": "add an extraction product (Reducto Extract, LlamaExtract, LandingAI ADE, or cloud prebuilt/custom models)"
+  },
+  {
+   "name": "LlamaExtract",
+   "plan": "",
+   "role": "mention",
+   "quote": "add an extraction product (Reducto Extract, LlamaExtract, LandingAI ADE, or cloud prebuilt/custom models)"
+  },
+  {
+   "name": "LandingAI ADE",
+   "plan": "",
+   "role": "mention",
+   "quote": "add an extraction product (Reducto Extract, LlamaExtract, LandingAI ADE, or cloud prebuilt/custom models)"
+  },
+  {
+   "name": "pypdf",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Text-layer extractors alone (`pypdf`, `pdfminer.six`, `pdfplumber`, PyMuPDF/PyMuPDF4LLM) and `Camelot`/`Tabula`: nothing on scanned pages"
+  },
+  {
+   "name": "pdfminer.six",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Text-layer extractors alone (`pypdf`, `pdfminer.six`, `pdfplumber`, PyMuPDF/PyMuPDF4LLM) and `Camelot`/`Tabula`: nothing on scanned pages"
+  },
+  {
+   "name": "pdfplumber",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Text-layer extractors alone (`pypdf`, `pdfminer.six`, `pdfplumber`, PyMuPDF/PyMuPDF4LLM) and `Camelot`/`Tabula`: nothing on scanned pages"
+  },
+  {
+   "name": "PyMuPDF4LLM",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Text-layer extractors alone (`pypdf`, `pdfminer.six`, `pdfplumber`, PyMuPDF/PyMuPDF4LLM) and `Camelot`/`Tabula`: nothing on scanned pages"
+  },
+  {
+   "name": "Camelot",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "and `Camelot`/`Tabula`: nothing on scanned pages, which is half your input"
+  },
+  {
+   "name": "Tabula",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "and `Camelot`/`Tabula`: nothing on scanned pages, which is half your input"
+  }
+ ],
+ "dropped": [
+  {
+   "name": "Azure AI Document Intelligence",
+   "plan": "prebuilt-layout",
+   "role": "alternative",
+   "quote": "Azure `prebuilt-layout`, Google Document AI Layout Parser, and Amazon Textract (Tables... all satisfy text + tables + page positions",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Google Document AI Layout Parser",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Azure `prebuilt-layout`, Google Document AI Layout Parser, and Amazon Textract (Tables... all satisfy text + tables + page positions",
+   "why": "quote not found in answer"
+  }
+ ]
+}

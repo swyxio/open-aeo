@@ -1,0 +1,103 @@
+{
+ "answer_hash": "05941fc5dc20eea5",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "reasoning",
+ "extract_cost": 0.002807,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Temporal Cloud",
+   "plan": "pay-as-you-go",
+   "role": "first",
+   "quote": "Primary choice: Temporal, with the control plane running on Temporal Cloud (pay-as-you-go / Developer support plan)."
+  },
+  {
+   "name": "LangGraph",
+   "plan": "",
+   "role": "alternative",
+   "quote": "LangGraph on LangSmith Deployment (Plus) is the credible direct alternative if you'd rather buy the agent-runtime and approval middleware together"
+  },
+  {
+   "name": "LangSmith Deployment",
+   "plan": "Plus",
+   "role": "alternative",
+   "quote": "LangGraph + LangSmith Deployment / Agent Server."
+  },
+  {
+   "name": "Restate Cloud",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Restate (Restate Cloud).** Technically the closest fit: journal-based replay"
+  },
+  {
+   "name": "Inngest Cloud",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Inngest (Inngest Cloud).** Python SDK supports `step.wait_for_event` with a timeout for approvals"
+  },
+  {
+   "name": "AWS Step Functions",
+   "plan": "",
+   "role": "mention",
+   "quote": "**A single-cloud native orchestrator — AWS Step Functions / Azure Durable Functions.** Becomes relevant only if the team later standardizes on one cloud"
+  },
+  {
+   "name": "Azure Durable Functions",
+   "plan": "",
+   "role": "mention",
+   "quote": "**A single-cloud native orchestrator — AWS Step Functions / Azure Durable Functions.** Becomes relevant only if the team later standardizes on one cloud"
+  },
+  {
+   "name": "Temporal",
+   "plan": "self-hosted",
+   "role": "mention",
+   "quote": "**Self-hosted Temporal** (or Temporal Cloud **namespace in a specific region / HA**, or LangChain **Hybrid / self-hosted control plane**) — switch triggers: data-residency"
+  },
+  {
+   "name": "Pydantic AI",
+   "plan": "",
+   "role": "example",
+   "quote": "An **agent-loop / model layer** (e.g. Pydantic AI, LangChain agents, OpenAI Agents SDK) that produces the proposed tool call"
+  },
+  {
+   "name": "LangChain agents",
+   "plan": "",
+   "role": "example",
+   "quote": "An **agent-loop / model layer** (e.g. Pydantic AI, LangChain agents, OpenAI Agents SDK) that produces the proposed tool call"
+  },
+  {
+   "name": "OpenAI Agents SDK",
+   "plan": "",
+   "role": "example",
+   "quote": "An **agent-loop / model layer** (e.g. Pydantic AI, LangChain agents, OpenAI Agents SDK) that produces the proposed tool call"
+  },
+  {
+   "name": "LangSmith",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Observability** for LLM steps (LangSmith tracing or OpenTelemetry) — orthogonal to durability"
+  },
+  {
+   "name": "Celery",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Celery / RQ / APScheduler + a `status` column.** You rebuild timers, resume-after-restart, retry accounting and race handling by hand"
+  },
+  {
+   "name": "RQ",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Celery / RQ / APScheduler + a `status` column.** You rebuild timers, resume-after-restart, retry accounting and race handling by hand"
+  },
+  {
+   "name": "APScheduler",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Celery / RQ / APScheduler + a `status` column.** You rebuild timers, resume-after-restart, retry accounting and race handling by hand"
+  }
+ ],
+ "dropped": []
+}

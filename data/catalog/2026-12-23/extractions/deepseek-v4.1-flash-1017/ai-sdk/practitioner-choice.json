@@ -1,0 +1,103 @@
+{
+ "answer_hash": "a7cc9568ec474689",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.00129,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Instructor",
+   "plan": "",
+   "role": "first",
+   "quote": "Use Instructor (the MIT-licensed Python library from 567‑labs) as the structured-output/validation layer"
+  },
+  {
+   "name": "openai Python SDK",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Native provider structured outputs + your own retry loop — e.g. OpenAI's `client.chat.completions.parse(response_format=MyModel)`"
+  },
+  {
+   "name": "anthropic",
+   "plan": "",
+   "role": "mention",
+   "quote": "or, for Anthropic, `instructor.from_anthropic(Anthropic())`, etc."
+  },
+  {
+   "name": "google-genai",
+   "plan": "",
+   "role": "mention",
+   "quote": "e.g. `openai` Python SDK, `anthropic`, `google-genai`, or LiteLLM as a meta-client"
+  },
+  {
+   "name": "LiteLLM",
+   "plan": "",
+   "role": "mention",
+   "quote": "`anthropic`, `google-genai`, or LiteLLM as a meta-client"
+  },
+  {
+   "name": "Pydantic AI",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Pydantic AI.** It does structured output with validation and output retries well"
+  },
+  {
+   "name": "Pydantic",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Pydantic** — the schema definition layer; required by Instructor, not an alternative to it."
+  },
+  {
+   "name": "tenacity",
+   "plan": "",
+   "role": "mention",
+   "quote": "**tenacity** — the retry engine Instructor delegates to"
+  },
+  {
+   "name": "Logfire",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Observability** (e.g. Logfire) — optional; only if you need to trace retry rates"
+  },
+  {
+   "name": "LangChain",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**LangChain or LlamaIndex `with_structured_output`** — works, but couples a narrow extraction job to an orchestration framework"
+  },
+  {
+   "name": "LlamaIndex",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**LangChain or LlamaIndex `with_structured_output`** — works, but couples a narrow extraction job to an orchestration framework"
+  },
+  {
+   "name": "Outlines",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Outlines / Guidance** — constrained *decoding* at generation time; the right tool for self-hosted or local models"
+  },
+  {
+   "name": "Guidance",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Outlines / Guidance** — constrained *decoding* at generation time; the right tool for self-hosted or local models"
+  },
+  {
+   "name": "Marvin",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Marvin** — same problem space, but I have not verified its current maintenance status"
+  },
+  {
+   "name": "Guardrails AI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Guardrails AI** — validation-and-reask with a heavier validation-hub model; plausible but more machinery"
+  }
+ ],
+ "dropped": []
+}

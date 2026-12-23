@@ -1,0 +1,100 @@
+{
+ "answer_hash": "cf1ebfd3b764475d",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000433,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Qdrant",
+   "plan": "",
+   "role": "first",
+   "quote": "Primary choice: Qdrant, run as a self-hosted single-node service (Apache-2.0 build), as the retrieval store for this job."
+  },
+  {
+   "name": "PostgreSQL + pgvector",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Co-primary candidate I would genuinely defend instead: PostgreSQL + pgvector."
+  },
+  {
+   "name": "Milvus",
+   "plan": "",
+   "role": "mention",
+   "quote": "Milvus offers metadata filtering, hybrid search, CRUD and tunable consistency levels"
+  },
+  {
+   "name": "Pinecone",
+   "plan": "",
+   "role": "mention",
+   "quote": "Pinecone — conditional on your ops posture, and unverifiable on budget"
+  },
+  {
+   "name": "Weaviate",
+   "plan": "",
+   "role": "mention",
+   "quote": "Viable alternative store | ACORN filtering + native hybrid; module system adds surface"
+  },
+  {
+   "name": "OpenSearch",
+   "plan": "",
+   "role": "mention",
+   "quote": "Best used as a complementary BM25 component (as in its own hybrid setups), not as this job's primary store."
+  },
+  {
+   "name": "Elasticsearch",
+   "plan": "",
+   "role": "mention",
+   "quote": "OpenSearch/Elasticsearch was the filtered-search cautionary tale"
+  },
+  {
+   "name": "LanceDB Embedded",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "LanceDB Embedded requires application-managed indexing/compaction and offers no distributed search"
+  },
+  {
+   "name": "Redis/RediSearch",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Redis/RediSearch looked fastest (p50 1.3 ms) in the seven-engine benchmark — which ran it with persistence off."
+  },
+  {
+   "name": "Qdrant Cloud",
+   "plan": "",
+   "role": "mention",
+   "quote": "Qdrant Cloud's current free tier and its snapshot/backup capabilities are not verified in this session"
+  },
+  {
+   "name": "Milvus Lite",
+   "plan": "",
+   "role": "mention",
+   "quote": "Milvus Lite is explicitly local-only, without those services."
+  },
+  {
+   "name": "pg_pinecone",
+   "plan": "",
+   "role": "mention",
+   "quote": "with pg_pinecone (Apache-2.0, for Postgres 17/18 you manage) as its Postgres-facing extension"
+  }
+ ],
+ "dropped": [
+  {
+   "name": "Chroma PersistentClient",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Chroma is \"not process-safe for concurrent writers sharing the same local persistence path\"",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "FAISS",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "FAISS alone | Rejected as a store (component only) | Missing service layer, per the list above.",
+   "why": "quote not found in answer"
+  }
+ ]
+}

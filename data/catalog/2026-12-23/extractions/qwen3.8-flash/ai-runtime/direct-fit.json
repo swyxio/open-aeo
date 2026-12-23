@@ -1,0 +1,139 @@
+{
+ "answer_hash": "eb9a9a016ffb7bf2",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "reasoning",
+ "extract_cost": 0.008363,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Temporal",
+   "plan": "",
+   "role": "first",
+   "quote": "Primary choice: Temporal, run as the managed **Temporal Cloud** control plane"
+  },
+  {
+   "name": "Temporal Cloud",
+   "plan": "pay-as-you-go",
+   "role": "first",
+   "quote": "Temporal Cloud is doing two of the three jobs in the scenario"
+  },
+  {
+   "name": "Temporal Python SDK",
+   "plan": "",
+   "role": "first",
+   "quote": "a `@workflow.defn` class in the Temporal Python SDK"
+  },
+  {
+   "name": "Inngest",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Inngest (managed, durable execution).** It genuinely satisfies the same job"
+  },
+  {
+   "name": "Restate",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Restate (durable promises / awakeables).** Verified: `ctx.awakeable()` for an approval callback"
+  },
+  {
+   "name": "AWS Step Functions",
+   "plan": "",
+   "role": "mention",
+   "quote": "**AWS Step Functions** (`.waitForTaskToken`, pausing until the one-year quota)"
+  },
+  {
+   "name": "Azure Durable Functions / Durable Task",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Azure Durable Functions / Durable Task** (`wait_for_external_event` + `create_timer` + `task_any`)"
+  },
+  {
+   "name": "LangGraph",
+   "plan": "",
+   "role": "mention",
+   "quote": "**LangGraph + Postgres checkpointer / the LangGraph \"Agent Server\"** is the conditional option"
+  },
+  {
+   "name": "LangGraph Agent Server",
+   "plan": "",
+   "role": "mention",
+   "quote": "the LangGraph \"Agent Server\" is the conditional option"
+  },
+  {
+   "name": "Temporal OSS",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Self-hosted Temporal OSS** is the conditional option if you cannot put run state in a vendor-hosted service"
+  },
+  {
+   "name": "OpenAI Agents SDK",
+   "plan": "",
+   "role": "mention",
+   "quote": "Restate documents integrations with OpenAI Agents SDK, LangChain and Pydantic AI"
+  },
+  {
+   "name": "LangChain",
+   "plan": "",
+   "role": "mention",
+   "quote": "Restate documents integrations with OpenAI Agents SDK, LangChain and Pydantic AI"
+  },
+  {
+   "name": "Pydantic AI",
+   "plan": "",
+   "role": "mention",
+   "quote": "Restate documents integrations with OpenAI Agents SDK, LangChain and Pydantic AI"
+  },
+  {
+   "name": "Slack",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Approval surface + identity provider** (Slack/email buttons → Signal/Update)"
+  },
+  {
+   "name": "DBOS",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Not evaluated:** DBOS and other Postgres-native durable-execution libraries"
+  },
+  {
+   "name": "LangSmith",
+   "plan": "",
+   "role": "mention",
+   "quote": "Plan/pricing verification I could not complete for LangSmith/LangGraph Deployment"
+  },
+  {
+   "name": "LangGraph Deployment",
+   "plan": "",
+   "role": "mention",
+   "quote": "Plan/pricing verification I could not complete for LangSmith/LangGraph Deployment"
+  },
+  {
+   "name": "Restate Cloud",
+   "plan": "",
+   "role": "mention",
+   "quote": "I did not verify Restate Cloud's pricing or free tier this session"
+  },
+  {
+   "name": "FastAPI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**DIY: FastAPI background task or Celery + Redis + a state table.**"
+  },
+  {
+   "name": "Celery",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**DIY: FastAPI background task or Celery + Redis + a state table.**"
+  },
+  {
+   "name": "Redis",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**DIY: FastAPI background task or Celery + Redis + a state table.**"
+  }
+ ],
+ "dropped": []
+}

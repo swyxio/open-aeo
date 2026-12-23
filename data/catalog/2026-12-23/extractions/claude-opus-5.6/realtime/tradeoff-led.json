@@ -1,0 +1,73 @@
+{
+ "answer_hash": "a73e7133f4c832fa",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "reasoning",
+ "extract_cost": 0.001222,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Server-Sent Events (SSE)",
+   "plan": "",
+   "role": "first",
+   "quote": "Primary choice: Server-Sent Events (SSE) served by your own application"
+  },
+  {
+   "name": "Redis Pub/Sub",
+   "plan": "",
+   "role": "first",
+   "quote": "with Redis Pub/Sub passing events between server instances"
+  },
+  {
+   "name": "Ably",
+   "plan": "Pro",
+   "role": "alternative",
+   "quote": "Ably Pro: my first managed choice. Choose it if your hosting can't hold connections open"
+  },
+  {
+   "name": "Pusher Channels",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Pusher Channels: a simpler managed pub/sub option."
+  },
+  {
+   "name": "PostgreSQL LISTEN/NOTIFY",
+   "plan": "",
+   "role": "alternative",
+   "quote": "PostgreSQL `LISTEN/NOTIFY`: a substitute for Redis only. Use it if you already run PostgreSQL"
+  },
+  {
+   "name": "Centrifugo",
+   "plan": "",
+   "role": "mention",
+   "quote": "Centrifugo: consider this self-hosted server if connections strain your app servers"
+  },
+  {
+   "name": "WebSockets",
+   "plan": "",
+   "role": "mention",
+   "quote": "WebSockets: switch if you need frequent browser-to-server messages"
+  },
+  {
+   "name": "Redis Streams",
+   "plan": "",
+   "role": "mention",
+   "quote": "Transactional outbox or Redis Streams: add one if server-side events must survive a crash"
+  },
+  {
+   "name": "Web Push",
+   "plan": "",
+   "role": "mention",
+   "quote": "Web Push, email or mobile push: add one if notifications must reach people with the app closed"
+  },
+  {
+   "name": "polling",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected as the primary: polling. It is a reasonable fallback"
+  }
+ ],
+ "dropped": []
+}

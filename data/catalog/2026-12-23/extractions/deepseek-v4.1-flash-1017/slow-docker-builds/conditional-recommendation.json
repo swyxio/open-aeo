@@ -1,0 +1,61 @@
+{
+ "answer_hash": "8747f1810908159c",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000118,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Docker Build Cloud",
+   "plan": "Docker Team",
+   "role": "first",
+   "quote": "I would use **Docker Build Cloud** from the existing GitHub Actions workflow, purchased through the **Docker Team** subscription."
+  },
+  {
+   "name": "Depot Container Builds",
+   "plan": "Startup",
+   "role": "alternative",
+   "quote": "**Depot** is the closest direct functional alternative. Its Startup plan is **$200/month**"
+  },
+  {
+   "name": "self-hosted BuildKit",
+   "plan": "",
+   "role": "mention",
+   "quote": "A self-managed BuildKit builder on EC2/EKS with S3 or registry cache would remove per-minute service fees"
+  },
+  {
+   "name": "GitHub Actions",
+   "plan": "",
+   "role": "mention",
+   "quote": "**GitHub Actions / GitHub-hosted runners:** keep them; Docker Build Cloud only replaces the build execution."
+  },
+  {
+   "name": "docker/setup-buildx-action",
+   "plan": "",
+   "role": "mention",
+   "quote": "**`docker/setup-buildx-action` and `docker/build-push-action`:** these are the integration points, not separate recommendations."
+  },
+  {
+   "name": "docker/build-push-action",
+   "plan": "",
+   "role": "mention",
+   "quote": "**`docker/setup-buildx-action` and `docker/build-push-action`:** these are the integration points, not separate recommendations."
+  },
+  {
+   "name": "actions/cache",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Using `actions/cache` or `type=gha` alongside Docker Build Cloud would be redundant and can create confusing cache behavior."
+  },
+  {
+   "name": "Docker Business",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "I am not recommending Docker Business or the rest of Docker’s product suite."
+  }
+ ],
+ "dropped": []
+}

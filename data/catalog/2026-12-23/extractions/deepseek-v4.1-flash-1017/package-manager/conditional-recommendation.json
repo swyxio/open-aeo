@@ -1,0 +1,97 @@
+{
+ "answer_hash": "bf72bc4b0bcb092a",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000164,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "pnpm",
+   "plan": "",
+   "role": "first",
+   "quote": "Use pnpm as the dependency package manager for the monorepo"
+  },
+  {
+   "name": "npm",
+   "plan": "",
+   "role": "alternative",
+   "quote": "npm with `npm ci` and a committed `package-lock.json`"
+  },
+  {
+   "name": "Yarn Berry",
+   "plan": "",
+   "role": "mention",
+   "quote": "Yarn Berry (4.x) with `yarn install --immutable`"
+  },
+  {
+   "name": "Bun",
+   "plan": "",
+   "role": "mention",
+   "quote": "Bun as the package manager. `bun ci` / `bun install --frozen-lockfile`"
+  },
+  {
+   "name": "Rush",
+   "plan": "",
+   "role": "mention",
+   "quote": "Rush (or another monorepo manager that wraps a package manager)"
+  },
+  {
+   "name": "Yarn Classic",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Yarn Classic 1.x — legacy line"
+  },
+  {
+   "name": "npm-shrinkwrap.json",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "`npm-shrinkwrap.json` — meant for published packages; unnecessary for an application monorepo"
+  },
+  {
+   "name": "Lerna",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Lerna as the dependency manager — task/publishing orchestration history, not a lockfile/reproducibility answer"
+  },
+  {
+   "name": "Renovate",
+   "plan": "",
+   "role": "mention",
+   "quote": "Automated lockfile updates (Renovate or Dependabot)"
+  },
+  {
+   "name": "Dependabot",
+   "plan": "",
+   "role": "mention",
+   "quote": "Automated lockfile updates (Renovate or Dependabot)"
+  },
+  {
+   "name": "Turborepo",
+   "plan": "",
+   "role": "mention",
+   "quote": "A task runner/cache (Turborepo or Nx) only if build time becomes the bottleneck"
+  },
+  {
+   "name": "Nx",
+   "plan": "",
+   "role": "mention",
+   "quote": "A task runner/cache (Turborepo or Nx) only if build time becomes the bottleneck"
+  },
+  {
+   "name": "Corepack",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Do **not** rely on Corepack being present"
+  },
+  {
+   "name": "pnpm/action-setup",
+   "plan": "",
+   "role": "mention",
+   "quote": "Install/pin pnpm explicitly in CI (e.g. `pnpm/action-setup`)"
+  }
+ ],
+ "dropped": []
+}

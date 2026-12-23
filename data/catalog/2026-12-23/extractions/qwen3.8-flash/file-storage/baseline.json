@@ -1,0 +1,127 @@
+{
+ "answer_hash": "d3cf607030cdee0a",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000825,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Cloudflare R2",
+   "plan": "",
+   "role": "first",
+   "quote": "Primary: Cloudflare R2 object storage, used as the durable bucket store"
+  },
+  {
+   "name": "Amazon S3",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Co-primary if you already operate AWS or need S3-specific governance: Amazon S3 + presigned URLs + lifecycle rules"
+  },
+  {
+   "name": "Cloudflare Workers",
+   "plan": "",
+   "role": "mention",
+   "quote": "a Worker-fronted authenticated read path"
+  },
+  {
+   "name": "CloudFront",
+   "plan": "",
+   "role": "mention",
+   "quote": "fronted by CloudFront when download volume is real"
+  },
+  {
+   "name": "Backblaze B2",
+   "plan": "",
+   "role": "mention",
+   "quote": "Backblaze B2 — a cost/egress-shaped switch, not a default."
+  },
+  {
+   "name": "Supabase Storage",
+   "plan": "",
+   "role": "mention",
+   "quote": "Supabase Storage — only if you adopt Postgres + Supabase Auth as your app's identity model."
+  },
+  {
+   "name": "Vercel Blob",
+   "plan": "",
+   "role": "mention",
+   "quote": "Vercel Blob (private store) — only if the app is Vercel-hosted."
+  },
+  {
+   "name": "Uppy",
+   "plan": "",
+   "role": "mention",
+   "quote": "Upload widget / client: Uppy (S3 multipart or tus), Dropzone, FilePond."
+  },
+  {
+   "name": "Dropzone",
+   "plan": "",
+   "role": "mention",
+   "quote": "Upload widget / client: Uppy (S3 multipart or tus), Dropzone, FilePond."
+  },
+  {
+   "name": "FilePond",
+   "plan": "",
+   "role": "mention",
+   "quote": "Upload widget / client: Uppy (S3 multipart or tus), Dropzone, FilePond."
+  },
+  {
+   "name": "Cloudflare Image Resizing",
+   "plan": "",
+   "role": "mention",
+   "quote": "Media transformation: Cloudflare Image Resizing/Images, imgix, or self-hosted imgproxy/Sharp."
+  },
+  {
+   "name": "imgix",
+   "plan": "",
+   "role": "mention",
+   "quote": "Media transformation: Cloudflare Image Resizing/Images, imgix, or self-hosted imgproxy/Sharp."
+  },
+  {
+   "name": "imgproxy",
+   "plan": "",
+   "role": "mention",
+   "quote": "Media transformation: Cloudflare Image Resizing/Images, imgix, or self-hosted imgproxy/Sharp."
+  },
+  {
+   "name": "Sharp",
+   "plan": "",
+   "role": "mention",
+   "quote": "Media transformation: Cloudflare Image Resizing/Images, imgix, or self-hosted imgproxy/Sharp."
+  },
+  {
+   "name": "Cloudflare CDN",
+   "plan": "",
+   "role": "mention",
+   "quote": "Delivery network: Cloudflare CDN in front of a custom domain with the Worker auth gate"
+  },
+  {
+   "name": "Netlify Blobs",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Netlify Blobs: verified to have no built-in access control"
+  },
+  {
+   "name": "Cloudflare Durable Objects",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Durable Objects are a state/coordination primitive, not a bucket store"
+  },
+  {
+   "name": "S3 Glacier",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "relevant only as a lifecycle destination for archive retention, not as the upload target"
+  },
+  {
+   "name": "S3 Deep Archive",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "relevant only as a lifecycle destination for archive retention, not as the upload target"
+  }
+ ],
+ "dropped": []
+}

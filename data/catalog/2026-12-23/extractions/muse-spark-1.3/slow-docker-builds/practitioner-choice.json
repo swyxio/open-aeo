@@ -1,0 +1,55 @@
+{
+ "answer_hash": "cf798c25c43ad908",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000295,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Depot Container Builds",
+   "plan": "Startup",
+   "role": "first",
+   "quote": "I recommend a single offering: **Depot Container Builds from vendor Depot, on its Startup subscription**"
+  },
+  {
+   "name": "Docker Build Cloud",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Direct alternative: Docker Build Cloud from Docker"
+  },
+  {
+   "name": "Blacksmith",
+   "plan": "",
+   "role": "mention",
+   "quote": "Conditional option: faster GitHub Actions runners such as Blacksmith"
+  },
+  {
+   "name": "type=registry",
+   "plan": "",
+   "role": "mention",
+   "quote": "`type=registry` cache to GHCR or another registry"
+  },
+  {
+   "name": "type=gha",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "That is why I do not recommend `type=gha` alone for four images."
+  },
+  {
+   "name": "QEMU",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Building both architectures with QEMU emulation on default GitHub runners illustrates the slow path"
+  },
+  {
+   "name": "self-hosted BuildKit",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "A self-hosted BuildKit cluster or persistent self-managed runners could provide native builds and cache, but it violates “nothing to host,” so I reject it here."
+  }
+ ],
+ "dropped": []
+}

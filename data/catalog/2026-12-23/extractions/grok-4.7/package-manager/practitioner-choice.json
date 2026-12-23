@@ -1,0 +1,103 @@
+{
+ "answer_hash": "5a3112ad5c1be166",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000604,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "pnpm",
+   "plan": "",
+   "role": "first",
+   "quote": "**Use pnpm as the monorepo’s JavaScript/TypeScript dependency package manager.**"
+  },
+  {
+   "name": "npm",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**npm** (npm CLI, typically from the Node.js distribution) is the closest substitute."
+  },
+  {
+   "name": "Yarn",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Yarn 6** is the current Yarn line documented on yarnpkg.com."
+  },
+  {
+   "name": "Bun",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Bun’s package manager** (`bun install`, `bun.lock`, `bun ci`, workspaces) can install a Node.js project and pin versions."
+  },
+  {
+   "name": "Yarn zero-installs",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Yarn zero-installs** (committing cache / install artifacts) become relevant only if CI must skip network installs after clone."
+  },
+  {
+   "name": "npm install-strategy=linked",
+   "plan": "",
+   "role": "mention",
+   "quote": "**npm `install-strategy=linked`** is a later hardening step if the team chooses npm"
+  },
+  {
+   "name": "Node.js",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Node.js** (or another chosen runtime): execute the app and package scripts."
+  },
+  {
+   "name": "Turborepo",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Task runners / monorepo orchestrators** such as Turborepo or Nx: build and test scheduling."
+  },
+  {
+   "name": "Nx",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Task runners / monorepo orchestrators** such as Turborepo or Nx: build and test scheduling."
+  },
+  {
+   "name": "Changesets",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Release tools** such as Changesets: versioning and publishing shared packages."
+  },
+  {
+   "name": "Yarn Classic",
+   "plan": "",
+   "role": "avoid",
+   "quote": "**Yarn Classic (1.x):** official Classic docs say it entered maintenance in January 2020 and will reach end of life."
+  },
+  {
+   "name": "npm install",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**`npm install` / unfrozen installs in CI:** npm docs say `npm install` may update the lockfile"
+  },
+  {
+   "name": "apt",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**OS package managers** (`apt`, Homebrew, and similar): they install system software, not this repo’s npm dependency tree."
+  },
+  {
+   "name": "Homebrew",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**OS package managers** (`apt`, Homebrew, and similar): they install system software, not this repo’s npm dependency tree."
+  },
+  {
+   "name": "Deno",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Language runtimes as the package-manager choice:** Node.js, Deno, and Bun-as-runtime are separate from the dependency manager role."
+  }
+ ],
+ "dropped": []
+}

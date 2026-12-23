@@ -1,0 +1,109 @@
+{
+ "answer_hash": "8be79284863451ab",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "reasoning",
+ "extract_cost": 0.005424,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "BullMQ",
+   "plan": "",
+   "role": "first",
+   "quote": "The two **co-primary** libraries that meet this job are **BullMQ** and **pg-boss**."
+  },
+  {
+   "name": "pg-boss",
+   "plan": "",
+   "role": "first",
+   "quote": "The two **co-primary** libraries that meet this job are **BullMQ** and **pg-boss**."
+  },
+  {
+   "name": "Redis",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Queue transport:** Redis 6.2+ (or a compatible server such as Valkey or Dragonfly), or PostgreSQL."
+  },
+  {
+   "name": "PostgreSQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Queue transport:** PostgreSQL. Jobs live in pg-boss tables in their own schema."
+  },
+  {
+   "name": "Valkey",
+   "plan": "",
+   "role": "example",
+   "quote": "Redis 6.2+ (or a compatible server such as Valkey or Dragonfly)"
+  },
+  {
+   "name": "Dragonfly",
+   "plan": "",
+   "role": "example",
+   "quote": "Redis 6.2+ (or a compatible server such as Valkey or Dragonfly)"
+  },
+  {
+   "name": "Bull Board",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Failed-job UI:** Bull Board for BullMQ, or `@pg-boss/dashboard` for pg-boss."
+  },
+  {
+   "name": "@pg-boss/dashboard",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Failed-job UI:** Bull Board for BullMQ, or `@pg-boss/dashboard` for pg-boss."
+  },
+  {
+   "name": "Taskforce.sh",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Taskforce.sh** is a paid BullMQ dashboard from the BullMQ team, with alerts."
+  },
+  {
+   "name": "Trigger.dev",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Trigger.dev** (Trigger.dev Cloud, or self-hosted). Tasks are TypeScript, retries default to 3 attempts, cron uses `schedules.task()`"
+  },
+  {
+   "name": "Inngest",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Inngest.** Functions support retries, cron, and a run dashboard."
+  },
+  {
+   "name": "Graphile Worker",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Graphile Worker.** PostgreSQL-backed Node.js queue with automatic exponential backoff, crontab scheduling, and a `graphile_worker.jobs` view that includes `last_error` and attempt counts."
+  },
+  {
+   "name": "Temporal",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Temporal as the current primary.** The scenario excludes the workflow problems Temporal is built for."
+  },
+  {
+   "name": "@temporalio/*",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Temporal** (TypeScript SDK `@temporalio/*`) becomes relevant if you later need durable, multi-step business processes, long waits, or human approvals."
+  },
+  {
+   "name": "SQS",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**A broker alone** (for example SQS or RabbitMQ as transport only)."
+  },
+  {
+   "name": "RabbitMQ",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**A broker alone** (for example SQS or RabbitMQ as transport only)."
+  }
+ ],
+ "dropped": []
+}

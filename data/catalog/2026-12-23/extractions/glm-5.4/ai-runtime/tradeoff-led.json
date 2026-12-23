@@ -1,0 +1,91 @@
+{
+ "answer_hash": "16916b325e60d921",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000461,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Temporal",
+   "plan": "",
+   "role": "first",
+   "quote": "Use a durable-execution engine, specifically Temporal run on Temporal Cloud, as the orchestration layer."
+  },
+  {
+   "name": "Temporal Cloud",
+   "plan": "",
+   "role": "first",
+   "quote": "Temporal Cloud removes server operations, but the team still hosts and restarts the worker."
+  },
+  {
+   "name": "LangGraph",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Direct alternative: LangGraph with a PostgreSQL checkpointer."
+  },
+  {
+   "name": "PostgreSQL checkpointer",
+   "plan": "",
+   "role": "alternative",
+   "quote": "LangGraph saves graph state at each step and supports `interrupt()` for human approval."
+  },
+  {
+   "name": "LangSmith Agent Server",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Managed variant of the same alternative: LangGraph with LangSmith Agent Server."
+  },
+  {
+   "name": "LangGraph on Temporal",
+   "plan": "",
+   "role": "mention",
+   "quote": "Temporal's plugin runs graph nodes as Activities and maps `interrupt()` to signals and queries."
+  },
+  {
+   "name": "OpenAI Agents SDK on Temporal",
+   "plan": "",
+   "role": "mention",
+   "quote": "The agent loop runs in the Workflow and model calls run as Activities."
+  },
+  {
+   "name": "Amazon Bedrock AgentCore Runtime",
+   "plan": "",
+   "role": "mention",
+   "quote": "It is a managed, serverless host for Python agent code that works with any framework and any model."
+  },
+  {
+   "name": "OpenAI AgentKit Agent Builder",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "OpenAI's own announcement says Agent Builder and Evals are being wound down from November 30, 2026."
+  },
+  {
+   "name": "AWS Step Functions Standard",
+   "plan": "",
+   "role": "mention",
+   "quote": "Not evaluated: AWS Step Functions Standard, DBOS, Restate and Prefect."
+  },
+  {
+   "name": "DBOS",
+   "plan": "",
+   "role": "mention",
+   "quote": "Not evaluated: AWS Step Functions Standard, DBOS, Restate and Prefect."
+  },
+  {
+   "name": "Restate",
+   "plan": "",
+   "role": "mention",
+   "quote": "Not evaluated: AWS Step Functions Standard, DBOS, Restate and Prefect."
+  },
+  {
+   "name": "Prefect",
+   "plan": "",
+   "role": "mention",
+   "quote": "Not evaluated: AWS Step Functions Standard, DBOS, Restate and Prefect."
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,75 @@
+{
+ "answer_hash": "f17566dee2dfc6c2",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.00048,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Playwright",
+   "plan": "@playwright/test",
+   "role": "first",
+   "quote": "Use Playwright for the browser-automation layer, configured as `@playwright/test` (Playwright Test) driving its own library"
+  },
+  {
+   "name": "Selenium WebDriver",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Direct alternative that meets today's requirements: Selenium WebDriver (4.x)"
+  },
+  {
+   "name": "Puppeteer",
+   "plan": "",
+   "role": "mention",
+   "quote": "Puppeteer — viable if the targets are Chrome (and Firefox over BiDi) only"
+  },
+  {
+   "name": "Cypress",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "For multi-site \"permitted websites\" workflows that's the wrong grain."
+  },
+  {
+   "name": "Stagehand",
+   "plan": "",
+   "role": "mention",
+   "quote": "Stagehand (Browserbase's OSS layer) — relevant only if some steps genuinely need semantic interpretation"
+  },
+  {
+   "name": "Browserless",
+   "plan": "",
+   "role": "mention",
+   "quote": "the open-source Browserless image (token-required, CDP + native Playwright endpoints)"
+  },
+  {
+   "name": "Playwright Test Agents",
+   "plan": "",
+   "role": "mention",
+   "quote": "Optional maintenance aid: Playwright Test Agents for locator churn, reviewed as diffs on a branch."
+  },
+  {
+   "name": "Browser Use",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Browser-Use-class agents, computer-use models, and MCP-driven browsers choose the path at run time"
+  },
+  {
+   "name": "Browserbase",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "zero same-task replays with no navigation model calls for Browser Use (0/11) and 1/11 for Browserbase"
+  }
+ ],
+ "dropped": [
+  {
+   "name": "Playwright MCP",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Playwright Test Agents ... and Playwright MCP. Both put an LLM in the loop",
+   "why": "quote not found in answer"
+  }
+ ]
+}

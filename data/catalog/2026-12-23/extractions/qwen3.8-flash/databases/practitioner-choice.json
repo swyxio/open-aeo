@@ -1,0 +1,211 @@
+{
+ "answer_hash": "dc88e28f44f3a118",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000481,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "PostgreSQL",
+   "plan": "",
+   "role": "first",
+   "quote": "PostgreSQL (the community open-source engine, i.e. \"vanilla Postgres\" from postgresql.org) as the transactional system of record"
+  },
+  {
+   "name": "Redgate Flyway",
+   "plan": "Community Edition",
+   "role": "first",
+   "quote": "specifically Redgate Flyway Community Edition, unless your framework already ships a first-class migrator"
+  },
+  {
+   "name": "MySQL",
+   "plan": "",
+   "role": "alternative",
+   "quote": "MySQL with InnoDB (or MariaDB Server) as the relational OLTP store, with a framework-driven migration tool."
+  },
+  {
+   "name": "MariaDB Server",
+   "plan": "",
+   "role": "alternative",
+   "quote": "MySQL with InnoDB (or MariaDB Server) as the relational OLTP store, with a framework-driven migration tool."
+  },
+  {
+   "name": "SQL Server",
+   "plan": "",
+   "role": "alternative",
+   "quote": "SQL Server / Azure SQL is also a real direct alternative — it supports transactional DDL rollback too"
+  },
+  {
+   "name": "Azure SQL",
+   "plan": "",
+   "role": "alternative",
+   "quote": "SQL Server / Azure SQL is also a real direct alternative — it supports transactional DDL rollback too"
+  },
+  {
+   "name": "Liquibase",
+   "plan": "Community",
+   "role": "alternative",
+   "quote": "Liquibase Community is a direct alternative within component 2, not a competing overall solution"
+  },
+  {
+   "name": "CockroachDB",
+   "plan": "",
+   "role": "mention",
+   "quote": "CockroachDB, YugabyteDB, or a Postgres-compatible distributed/strongly-consistent service (including things like Aurora DSQL). Trigger: you need multi-region writes"
+  },
+  {
+   "name": "YugabyteDB",
+   "plan": "",
+   "role": "mention",
+   "quote": "CockroachDB, YugabyteDB, or a Postgres-compatible distributed/strongly-consistent service (including things like Aurora DSQL). Trigger: you need multi-region writes"
+  },
+  {
+   "name": "Aurora DSQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "CockroachDB, YugabyteDB, or a Postgres-compatible distributed/strongly-consistent service (including things like Aurora DSQL). Trigger: you need multi-region writes"
+  },
+  {
+   "name": "Citus",
+   "plan": "",
+   "role": "mention",
+   "quote": "Postgres partitioning / Citus-style extensions / TimescaleDB. Trigger: one table (say tasks or task events) growing into hundreds of millions of rows"
+  },
+  {
+   "name": "TimescaleDB",
+   "plan": "",
+   "role": "mention",
+   "quote": "Postgres partitioning / Citus-style extensions / TimescaleDB. Trigger: one table (say tasks or task events) growing into hundreds of millions of rows"
+  },
+  {
+   "name": "SQLite",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "As a client/server multi-user web app store, it fails on the vendor's own concurrency and network-filesystem guidance."
+  },
+  {
+   "name": "Spanner",
+   "plan": "",
+   "role": "mention",
+   "quote": "Spanner, Oracle, Db2, TiDB/OceanBase. Trigger: regulated multi-region consistency, a mandated enterprise-vendor relationship, or HTAP scale."
+  },
+  {
+   "name": "Oracle",
+   "plan": "",
+   "role": "mention",
+   "quote": "Spanner, Oracle, Db2, TiDB/OceanBase. Trigger: regulated multi-region consistency, a mandated enterprise-vendor relationship, or HTAP scale."
+  },
+  {
+   "name": "Db2",
+   "plan": "",
+   "role": "mention",
+   "quote": "Spanner, Oracle, Db2, TiDB/OceanBase. Trigger: regulated multi-region consistency, a mandated enterprise-vendor relationship, or HTAP scale."
+  },
+  {
+   "name": "TiDB",
+   "plan": "",
+   "role": "mention",
+   "quote": "Spanner, Oracle, Db2, TiDB/OceanBase. Trigger: regulated multi-region consistency, a mandated enterprise-vendor relationship, or HTAP scale."
+  },
+  {
+   "name": "OceanBase",
+   "plan": "",
+   "role": "mention",
+   "quote": "Spanner, Oracle, Db2, TiDB/OceanBase. Trigger: regulated multi-region consistency, a mandated enterprise-vendor relationship, or HTAP scale."
+  },
+  {
+   "name": "Redis",
+   "plan": "",
+   "role": "mention",
+   "quote": "Redis/Memcached or an in-process cache: complements for hot reads/sessions/rate limits."
+  },
+  {
+   "name": "Memcached",
+   "plan": "",
+   "role": "mention",
+   "quote": "Redis/Memcached or an in-process cache: complements for hot reads/sessions/rate limits."
+  },
+  {
+   "name": "pgvector",
+   "plan": "",
+   "role": "mention",
+   "quote": "pgvector or other Postgres extensions: complementary capability on the same engine"
+  },
+  {
+   "name": "PgBouncer",
+   "plan": "",
+   "role": "mention",
+   "quote": "A pooler (PgBouncer-class), a backup/PITR and monitoring story: these arrive with the hosting decision"
+  },
+  {
+   "name": "Snowflake",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Snowflake / BigQuery / Redshift / Databricks: analytical warehouses; excluded by the scenario and by fit"
+  },
+  {
+   "name": "BigQuery",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Snowflake / BigQuery / Redshift / Databricks: analytical warehouses; excluded by the scenario and by fit"
+  },
+  {
+   "name": "Redshift",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Snowflake / BigQuery / Redshift / Databricks: analytical warehouses; excluded by the scenario and by fit"
+  },
+  {
+   "name": "Databricks",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Snowflake / BigQuery / Redshift / Databricks: analytical warehouses; excluded by the scenario and by fit"
+  },
+  {
+   "name": "DynamoDB",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "DynamoDB / Cosmos DB / MongoDB-style document stores: you can model orgs and tasks document-style, but the stated requirements are enforced cross-entity relational queries"
+  },
+  {
+   "name": "Cosmos DB",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "DynamoDB / Cosmos DB / MongoDB-style document stores: you can model orgs and tasks document-style, but the stated requirements are enforced cross-entity relational queries"
+  },
+  {
+   "name": "MongoDB",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "DynamoDB / Cosmos DB / MongoDB-style document stores: you can model orgs and tasks document-style, but the stated requirements are enforced cross-entity relational queries"
+  },
+  {
+   "name": "Supabase",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "BaaS/bundled \"Postgres + auth + storage\" platforms (Supabase-class) or Firebase/Firestore: these are hosting-and-bundle decisions that would consume my deferred hosting decision"
+  },
+  {
+   "name": "Firebase",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "BaaS/bundled \"Postgres + auth + storage\" platforms (Supabase-class) or Firebase/Firestore: these are hosting-and-bundle decisions that would consume my deferred hosting decision"
+  },
+  {
+   "name": "Firestore",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "BaaS/bundled \"Postgres + auth + storage\" platforms (Supabase-class) or Firebase/Firestore: these are hosting-and-bundle decisions that would consume my deferred hosting decision"
+  },
+  {
+   "name": "MySQL Enterprise",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Oracle/MySQL Enterprise paid editions: no requirement here justifies a per-socket subscription before the free tier is proven insufficient."
+  }
+ ],
+ "dropped": []
+}

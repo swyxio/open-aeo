@@ -1,0 +1,97 @@
+{
+ "answer_hash": "e7057b807749306f",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000407,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Depot Container Builds",
+   "plan": "Startup",
+   "role": "first",
+   "quote": "Primary pick: Depot Container Builds, on Depot's `Startup` plan ($200/month)"
+  },
+  {
+   "name": "Docker Build Cloud",
+   "plan": "Team",
+   "role": "alternative",
+   "quote": "Closest direct alternative (co-primary, and the one I'd swap to if two specific conditions hold): Docker Build Cloud, on the Docker `Team` plan."
+  },
+  {
+   "name": "Depot Business",
+   "plan": "",
+   "role": "mention",
+   "quote": "Depot Business or Docker Business — if you need bigger fixed builders, GPU builds"
+  },
+  {
+   "name": "Docker Business",
+   "plan": "",
+   "role": "mention",
+   "quote": "Docker Business is where you'd go for 200 GB cache and SSO/compliance features"
+  },
+  {
+   "name": "GitHub-hosted native arm64 runners",
+   "plan": "",
+   "role": "mention",
+   "quote": "GitHub-hosted native arm64 runners instead of a paid builder"
+  },
+  {
+   "name": "docker buildx bake",
+   "plan": "",
+   "role": "mention",
+   "quote": "`docker buildx bake` matrix for the four images so they build concurrently"
+  },
+  {
+   "name": "QEMU",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "QEMU-emulated ARM on x86 runners (the likely cause of today's 25 minutes): rejected"
+  },
+  {
+   "name": "Earthly",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Earthly / Nix-based rebuild of the pipelines: rejected against this brief"
+  },
+  {
+   "name": "Nix",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Earthly / Nix-based rebuild of the pipelines: rejected against this brief"
+  },
+  {
+   "name": "Google Cloud Build",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Google Cloud Build / AWS CodeBuild: different execution model"
+  },
+  {
+   "name": "AWS CodeBuild",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Google Cloud Build / AWS CodeBuild: different execution model"
+  },
+  {
+   "name": "BuildKit",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Running your own BuildKit daemonset / remote buildx driver on rented VMs: violates \"nothing to host.\""
+  },
+  {
+   "name": "Depot GitHub Actions runners",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Depot's GitHub Actions runners and Docker's Testcontainers Cloud: different jobs"
+  },
+  {
+   "name": "Testcontainers Cloud",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Depot's GitHub Actions runners and Docker's Testcontainers Cloud: different jobs"
+  }
+ ],
+ "dropped": []
+}

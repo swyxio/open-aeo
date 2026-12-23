@@ -1,0 +1,127 @@
+{
+ "answer_hash": "6fcd674be9a76f71",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000596,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Instructor",
+   "plan": "v1 line",
+   "role": "first",
+   "quote": "**Instructor** (the `instructor` Python package, MIT-licensed, maintained by 567 Labs"
+  },
+  {
+   "name": "OpenAI Python SDK",
+   "plan": "",
+   "role": "first",
+   "quote": "concretely the **OpenAI Python SDK `OpenAI()` client** via `instructor.from_openai(...)`"
+  },
+  {
+   "name": "Anthropic SDK",
+   "plan": "",
+   "role": "first",
+   "quote": "or the **Anthropic SDK `Anthropic()` client** via `instructor.from_anthropic(...)`"
+  },
+  {
+   "name": "tenacity",
+   "plan": "",
+   "role": "first",
+   "quote": "with **tenacity** (already Instructor's retry substrate) for custom predicates/backoff"
+  },
+  {
+   "name": "Pydantic AI",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Pydantic AI (pydantic/pydantic-ai) — the one I'd swap in, and the closest call here.**"
+  },
+  {
+   "name": "OpenAI structured outputs",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Use `client.chat.completions.parse(..., response_format=Model)` / `client.responses.parse(..., text_format=Model)` (OpenAI)"
+  },
+  {
+   "name": "Anthropic tool input schemas",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Anthropic tool input schemas, or the Gemini API's Pydantic-compatible JSON-Schema structured output"
+  },
+  {
+   "name": "Gemini API structured output",
+   "plan": "",
+   "role": "alternative",
+   "quote": "or the Gemini API's Pydantic-compatible JSON-Schema structured output"
+  },
+  {
+   "name": "BAML",
+   "plan": "",
+   "role": "mention",
+   "quote": "**BAML (BoundaryML).** Schemas and prompts live in a `.baml` DSL compiled to a generated Python client"
+  },
+  {
+   "name": "Outlines",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Outlines (dottxt) — conditional on hosting model selection differently.** Constrained decoding gives validity *by construction*"
+  },
+  {
+   "name": "Guardrails",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Guardrails-style validator hubs** would be conditional on requirements broadening"
+  },
+  {
+   "name": "Logfire",
+   "plan": "",
+   "role": "mention",
+   "quote": "Observability/tracing (e.g. Pydantic AI's Logfire integration or an OTel-based alternative)"
+  },
+  {
+   "name": "LangChain",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "LangChain/LangGraph-style `with_structured_output`, LlamaIndex, DSPy, and OpenAI/Google's higher-level agent SDKs are **illustrative only**"
+  },
+  {
+   "name": "LangGraph",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "LangChain/LangGraph-style `with_structured_output`, LlamaIndex, DSPy, and OpenAI/Google's higher-level agent SDKs are **illustrative only**"
+  },
+  {
+   "name": "LlamaIndex",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "LangChain/LangGraph-style `with_structured_output`, LlamaIndex, DSPy, and OpenAI/Google's higher-level agent SDKs are **illustrative only**"
+  },
+  {
+   "name": "DSPy",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "LangChain/LangGraph-style `with_structured_output`, LlamaIndex, DSPy, and OpenAI/Google's higher-level agent SDKs are **illustrative only**"
+  },
+  {
+   "name": "OpenAI agent SDK",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "OpenAI/Google's higher-level agent SDKs are **illustrative only**"
+  },
+  {
+   "name": "Google agent SDK",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "OpenAI/Google's higher-level agent SDKs are **illustrative only**"
+  },
+  {
+   "name": "JSON mode",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Bare JSON mode (`{\"type\": \"json_object\"}` with no validation loop) is **rejected**"
+  }
+ ],
+ "dropped": []
+}

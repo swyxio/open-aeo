@@ -1,0 +1,73 @@
+{
+ "answer_hash": "335cadb65123294e",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000266,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Valkey",
+   "plan": "",
+   "role": "first",
+   "quote": "Use one shared Valkey cache, with cache-aside reads and a hard expiry of about 45 seconds."
+  },
+  {
+   "name": "Memcached",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Memcached: the closest runner-up."
+  },
+  {
+   "name": "Redis",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Redis: technically suitable for the same design."
+  },
+  {
+   "name": "in-process cache",
+   "plan": "",
+   "role": "mention",
+   "quote": "In-process cache only: avoids new infrastructure, but each instance loads its own copy"
+  },
+  {
+   "name": "materialized view",
+   "plan": "",
+   "role": "mention",
+   "quote": "Materialized view or summary table: prefer this if a few known queries cause most of the cost"
+  },
+  {
+   "name": "summary table",
+   "plan": "",
+   "role": "mention",
+   "quote": "Materialized view or summary table: prefer this if a few known queries cause most of the cost"
+  },
+  {
+   "name": "small in-process layer",
+   "plan": "",
+   "role": "mention",
+   "quote": "Small in-process layer in front of Valkey: useful if network latency or a few hot keys become a problem."
+  },
+  {
+   "name": "browser query caches",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected as substitutes: browser query caches, static-asset CDNs and client UI state."
+  },
+  {
+   "name": "static-asset CDNs",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected as substitutes: browser query caches, static-asset CDNs and client UI state."
+  },
+  {
+   "name": "client UI state",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected as substitutes: browser query caches, static-asset CDNs and client UI state."
+  }
+ ],
+ "dropped": []
+}

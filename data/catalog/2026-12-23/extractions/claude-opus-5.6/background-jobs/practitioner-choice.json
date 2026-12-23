@@ -1,0 +1,73 @@
+{
+ "answer_hash": "10db38055e731408",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000225,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "BullMQ",
+   "plan": "",
+   "role": "first",
+   "quote": "I would use BullMQ v6 on Redis, with workers running as a separate"
+  },
+  {
+   "name": "Redis",
+   "plan": "",
+   "role": "mention",
+   "quote": "Queue transport: Redis. The web app writes a job to Redis"
+  },
+  {
+   "name": "bull-board",
+   "plan": "",
+   "role": "mention",
+   "quote": "bull-board for viewing failed jobs"
+  },
+  {
+   "name": "pg-boss",
+   "plan": "",
+   "role": "alternative",
+   "quote": "If you already run PostgreSQL and don't want Redis, I would choose pg-boss instead."
+  },
+  {
+   "name": "Trigger.dev Cloud",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Trigger.dev Cloud: My choice if you don't want to operate a queue or workers."
+  },
+  {
+   "name": "Inngest",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Inngest: Worth considering if you want managed orchestration but want code to stay in your app."
+  },
+  {
+   "name": "BullMQ",
+   "plan": "PostgreSQL",
+   "role": "alternative",
+   "quote": "BullMQ on PostgreSQL: Added in v6.0.0 in July 2026."
+  },
+  {
+   "name": "Temporal",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Temporal: Relevant only if you later need multi-day approvals or durable workflows across services."
+  },
+  {
+   "name": "BullMQ Pro",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "BullMQ Pro isn't needed."
+  },
+  {
+   "name": "In-process timers or cron inside the web server",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "In-process timers or cron inside the web server: Jobs can be lost on restart"
+  }
+ ],
+ "dropped": []
+}

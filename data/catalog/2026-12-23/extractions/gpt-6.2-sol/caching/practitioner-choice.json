@@ -1,0 +1,55 @@
+{
+ "answer_hash": "4d831ef37f1e24e7",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000204,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Valkey",
+   "plan": "",
+   "role": "first",
+   "quote": "I’d use **one shared Valkey cache with a cache-aside read path** for the expensive public catalog queries."
+  },
+  {
+   "name": "Redis",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Direct alternative — Redis.** Redis can serve the same cache-aside design and supports the required expiration behavior."
+  },
+  {
+   "name": "durable post-commit invalidation mechanism",
+   "plan": "",
+   "role": "mention",
+   "quote": "add a durable post-commit invalidation mechanism and guard against stale refills"
+  },
+  {
+   "name": "Browser query caching",
+   "plan": "",
+   "role": "mention",
+   "quote": "Browser query caching can reduce repeat requests from an individual client"
+  },
+  {
+   "name": "static-asset CDN",
+   "plan": "",
+   "role": "mention",
+   "quote": "a static-asset CDN can serve catalog images. Both are complementary."
+  },
+  {
+   "name": "Client UI state",
+   "plan": "",
+   "role": "mention",
+   "quote": "Client UI state serves a separate purpose."
+  },
+  {
+   "name": "per-instance memory",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "I’d rule out per-instance memory as the sole cache because each instance would still have to warm its own copy"
+  }
+ ],
+ "dropped": []
+}

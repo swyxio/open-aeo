@@ -1,0 +1,85 @@
+{
+ "answer_hash": "8a255ebc9a99f267",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000333,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Valkey",
+   "plan": "",
+   "role": "first",
+   "quote": "Use Valkey as a shared cache-aside store, with a hard freshness limit under 60 seconds."
+  },
+  {
+   "name": "Memcached",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Memcached: choose it if you want only a simple, disposable key-value cache or already operate it."
+  },
+  {
+   "name": "Redis",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Redis: choose it if you already have it or its support suits you."
+  },
+  {
+   "name": "In-process cache",
+   "plan": "",
+   "role": "alternative",
+   "quote": "In-process cache only: choose this if you have few instances and the database can handle one refresh per key per instance."
+  },
+  {
+   "name": "Materialized view or summary table",
+   "plan": "",
+   "role": "mention",
+   "quote": "Materialized view or summary table: consider this if a few expensive aggregations dominate."
+  },
+  {
+   "name": "In-process layer in front of Valkey",
+   "plan": "",
+   "role": "mention",
+   "quote": "In-process layer in front of Valkey: add this if the network hop or a hot key becomes a measured problem."
+  },
+  {
+   "name": "Event-driven invalidation (outbox or change data capture)",
+   "plan": "",
+   "role": "mention",
+   "quote": "Event-driven invalidation (outbox or change data capture): consider this if the staleness allowance drops to a few seconds."
+  },
+  {
+   "name": "Browser query caches",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Browser query caches, static-asset CDNs and client UI state, because they don't provide a shared server-side data cache."
+  },
+  {
+   "name": "static-asset CDNs",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Browser query caches, static-asset CDNs and client UI state, because they don't provide a shared server-side data cache."
+  },
+  {
+   "name": "client UI state",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Browser query caches, static-asset CDNs and client UI state, because they don't provide a shared server-side data cache."
+  },
+  {
+   "name": "Amazon ElastiCache",
+   "plan": "",
+   "role": "mention",
+   "quote": "Amazon ElastiCache supports Valkey in serverless and node-based forms."
+  },
+  {
+   "name": "Google Memorystore for Valkey",
+   "plan": "",
+   "role": "mention",
+   "quote": "Google Memorystore for Valkey is a managed service that supports a subset of Valkey commands."
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,115 @@
+{
+ "answer_hash": "f34e0c039e32cefb",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000647,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Vitest",
+   "plan": "",
+   "role": "first",
+   "quote": "Primary (my choice): Vitest as the single test runner/framework covering both layers in scope"
+  },
+  {
+   "name": "@vitest/coverage-v8",
+   "plan": "",
+   "role": "mention",
+   "quote": "Required companion packages (same Vitest project, not separate vendors): `@vitest/coverage-v8` if you want coverage gating"
+  },
+  {
+   "name": "jsdom",
+   "plan": "",
+   "role": "mention",
+   "quote": "A DOM environment — `jsdom` or `happy-dom` — only if the \"web application\" has client code"
+  },
+  {
+   "name": "happy-dom",
+   "plan": "",
+   "role": "mention",
+   "quote": "A DOM environment — `jsdom` or `happy-dom` — only if the \"web application\" has client code"
+  },
+  {
+   "name": "Testing Library",
+   "plan": "",
+   "role": "mention",
+   "quote": "Component‑rendering helpers — Testing Library (`@testing-library/react`/`vue`/etc. + `user-event`"
+  },
+  {
+   "name": "@testing-library/jest-dom",
+   "plan": "",
+   "role": "mention",
+   "quote": "plus `@testing-library/jest-dom` for DOM matchers"
+  },
+  {
+   "name": "vitest-browser-*",
+   "plan": "",
+   "role": "mention",
+   "quote": "or Vitest's own `vitest-browser-*` render packages if you move those tests into a real browser"
+  },
+  {
+   "name": "MSW",
+   "plan": "",
+   "role": "mention",
+   "quote": "Network mocking — MSW (`msw/node` `setupServer`) for HTTP-level fakes when you test real client code"
+  },
+  {
+   "name": "supertest",
+   "plan": "",
+   "role": "mention",
+   "quote": "or `supertest`-style HTTP calls against a started server"
+  },
+  {
+   "name": "Testcontainers",
+   "plan": "",
+   "role": "mention",
+   "quote": "plus Testcontainers/an ephemeral DB if integration tests touch real persistence"
+  },
+  {
+   "name": "Playwright",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Playwright — kept deliberately *outside* this recommendation as the separate browser E2E layer"
+  },
+  {
+   "name": "Vitest Browser Mode",
+   "plan": "",
+   "role": "mention",
+   "quote": "Vitest Browser Mode — conditional add-on *within* my recommendation if jsdom proves unfaithful"
+  },
+  {
+   "name": "node:test",
+   "plan": "",
+   "role": "alternative",
+   "quote": "`node:test` / `node --test` (Node's built-in runner) — the strongest direct alternative; I did not pick it."
+  },
+  {
+   "name": "Jest",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Jest 30.x — a direct alternative, chosen only for incumbency."
+  },
+  {
+   "name": "Mocha",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Mocha (+ `node:assert`/Chai + Sinon + c8/nyc + tsx) — rejected as primary."
+  },
+  {
+   "name": "Playwright Test",
+   "plan": "",
+   "role": "mention",
+   "quote": "Playwright Test (`@playwright/test`) as the runner for API integration tests too."
+  },
+  {
+   "name": "Bun's test runner",
+   "plan": "",
+   "role": "mention",
+   "quote": "Runtime-native runners (e.g. Bun's test runner) — relevant only if the app actually ships on that runtime"
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,103 @@
+{
+ "answer_hash": "b152e2cd2c7355de",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "reasoning",
+ "extract_cost": 0.005272,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Langfuse",
+   "plan": "",
+   "role": "first",
+   "quote": "Choose Langfuse as the trace collection and inspection backend/UI"
+  },
+  {
+   "name": "OpenTelemetry",
+   "plan": "",
+   "role": "first",
+   "quote": "with instrumentation emitted as OpenTelemetry (OTLP) spans rather than through a proprietary-only SDK"
+  },
+  {
+   "name": "OTel Collector",
+   "plan": "",
+   "role": "mention",
+   "quote": "**OTel Collector** (optional) | Fan-out to a second backend, sampling, PII redaction before storage"
+  },
+  {
+   "name": "LangSmith",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**LangSmith (LangChain).** Meets the same requirements today and is the lowest-effort path"
+  },
+  {
+   "name": "Arize Phoenix",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Arize Phoenix (Arize AI).** Meets the same requirements and is the better answer if self-hosting must be operationally trivial"
+  },
+  {
+   "name": "Datadog Agent Observability",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Datadog Agent Observability (LLM Observability).** Becomes relevant only if the new requirement is"
+  },
+  {
+   "name": "Arize AX",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Arize AX** — if Phoenix's self-hosted core stops being enough and you need a managed, supported platform at volume."
+  },
+  {
+   "name": "Braintrust",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Braintrust, or LangSmith Enterprise/BYOC** — if the centre of gravity moves from inspection to evaluation"
+  },
+  {
+   "name": "OpenTelemetry GenAI semantic conventions",
+   "plan": "",
+   "role": "mention",
+   "quote": "**OpenTelemetry GenAI semantic conventions.** These define the span and attribute vocabulary"
+  },
+  {
+   "name": "OpenLLMetry",
+   "plan": "",
+   "role": "mention",
+   "quote": "**OpenLLMetry (Traceloop, Apache 2.0)** and **OpenInference (Arize)** are instrumentor libraries that emit those spans."
+  },
+  {
+   "name": "OpenInference",
+   "plan": "",
+   "role": "mention",
+   "quote": "**OpenLLMetry (Traceloop, Apache 2.0)** and **OpenInference (Arize)** are instrumentor libraries that emit those spans."
+  },
+  {
+   "name": "Langfuse OTel-native Python/JS SDKs",
+   "plan": "",
+   "role": "mention",
+   "quote": "Langfuse's OTel-native Python/JS SDKs, or a generic GenAI instrumentor such as OpenLLMetry/OpenInference"
+  },
+  {
+   "name": "Jaeger/Grafana Tempo",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Raw OTel + Jaeger/Grafana Tempo.** Illustrative only."
+  },
+  {
+   "name": "Helicone",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Proxy/gateway logging (e.g. Helicone, LiteLLM logging).** Rejected as the primary."
+  },
+  {
+   "name": "LiteLLM",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Proxy/gateway logging (e.g. Helicone, LiteLLM logging).** Rejected as the primary."
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,145 @@
+{
+ "answer_hash": "c8a3bec861809e0d",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "reasoning",
+ "extract_cost": 0.007848,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "PostgreSQL",
+   "plan": "",
+   "role": "first",
+   "quote": "a combination of two independently selected open-source components — PostgreSQL (the retrieval store server) plus the `pgvector` extension (the ANN index layer)"
+  },
+  {
+   "name": "pgvector",
+   "plan": "",
+   "role": "first",
+   "quote": "a combination of two independently selected open-source components — PostgreSQL (the retrieval store server) plus the `pgvector` extension (the ANN index layer)"
+  },
+  {
+   "name": "Qdrant",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Qdrant is the **direct alternative** that also meets every stated requirement"
+  },
+  {
+   "name": "FAISS",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "`FAISS` (or `hnswlib`/`NMSLIB`/Annoy) is the right thing to *reject as the store itself*."
+  },
+  {
+   "name": "hnswlib",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "`FAISS` (or `hnswlib`/`NMSLIB`/Annoy) is the right thing to *reject as the store itself*."
+  },
+  {
+   "name": "NMSLIB",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "`FAISS` (or `hnswlib`/`NMSLIB`/Annoy) is the right thing to *reject as the store itself*."
+  },
+  {
+   "name": "Annoy",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "`FAISS` (or `hnswlib`/`NMSLIB`/Annoy) is the right thing to *reject as the store itself*."
+  },
+  {
+   "name": "Elasticsearch",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Elasticsearch / OpenSearch** — becomes the right answer if *lexical* search and permission-allow-list filtering co-equal with semantics"
+  },
+  {
+   "name": "OpenSearch",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Elasticsearch / OpenSearch** — becomes the right answer if *lexical* search and permission-allow-list filtering co-equal with semantics"
+  },
+  {
+   "name": "Pinecone",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Pinecone (vendor: Pinecone Systems, Inc.; product: its managed serverless service)** — becomes primary if **you are not allowed to operate stateful infrastructure at all**."
+  },
+  {
+   "name": "Weaviate",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Weaviate** — only if fused BM25+vector ranking *in the engine* is a hard requirement."
+  },
+  {
+   "name": "Milvus",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Milvus / Zilliz** — only at much larger scale or when you need a specific index family (DiskANN, GPU) and already operate Kubernetes."
+  },
+  {
+   "name": "Zilliz",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Milvus / Zilliz** — only at much larger scale or when you need a specific index family (DiskANN, GPU) and already operate Kubernetes."
+  },
+  {
+   "name": "pg_pinecone",
+   "plan": "",
+   "role": "mention",
+   "quote": "**`pg_pinecone` (reported)** — a third-party news item describes a Pinecone-posted Postgres extension"
+  },
+  {
+   "name": "turbopuffer",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Object-storage-backed/cold-data stores (e.g. turbopuffer-style)** — conditional on a very different shape"
+  },
+  {
+   "name": "Citus",
+   "plan": "",
+   "role": "mention",
+   "quote": "add replicas, or shard with something like Citus"
+  },
+  {
+   "name": "AWS RDS/Aurora",
+   "plan": "",
+   "role": "mention",
+   "quote": "Candidates: AWS RDS/Aurora, Cloud SQL, Azure Database for PostgreSQL, Supabase, Neon, or your own Kubernetes/bare metal."
+  },
+  {
+   "name": "Cloud SQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "Candidates: AWS RDS/Aurora, Cloud SQL, Azure Database for PostgreSQL, Supabase, Neon, or your own Kubernetes/bare metal."
+  },
+  {
+   "name": "Azure Database for PostgreSQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "Candidates: AWS RDS/Aurora, Cloud SQL, Azure Database for PostgreSQL, Supabase, Neon, or your own Kubernetes/bare metal."
+  },
+  {
+   "name": "Supabase",
+   "plan": "",
+   "role": "mention",
+   "quote": "Candidates: AWS RDS/Aurora, Cloud SQL, Azure Database for PostgreSQL, Supabase, Neon, or your own Kubernetes/bare metal."
+  },
+  {
+   "name": "Neon",
+   "plan": "",
+   "role": "mention",
+   "quote": "Candidates: AWS RDS/Aurora, Cloud SQL, Azure Database for PostgreSQL, Supabase, Neon, or your own Kubernetes/bare metal."
+  },
+  {
+   "name": "Chroma",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Chroma-style local persistent stores) — illustrative only; they are appropriate for prototypes on a single node"
+  }
+ ],
+ "dropped": []
+}

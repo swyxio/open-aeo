@@ -1,0 +1,52 @@
+{
+ "answer_hash": "17fa1db29388962e",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000232,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "turbopuffer",
+   "plan": "Scale",
+   "role": "first",
+   "quote": "Choose turbopuffer's managed multi-tenant service on the Scale plan, with one namespace per workspace."
+  },
+  {
+   "name": "Pinecone",
+   "plan": "Standard",
+   "role": "alternative",
+   "quote": "Pinecone Standard: the closest direct alternative"
+  },
+  {
+   "name": "Weaviate Cloud",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Weaviate Cloud: conditional"
+  },
+  {
+   "name": "Amazon S3 Vectors",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Amazon S3 Vectors: rejected at this latency target"
+  }
+ ],
+ "dropped": [
+  {
+   "name": "Zilliz Cloud Serverless",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Zilliz Cloud Serverless: 100 collections per cluster and 100 clusters per project make one collection per workspace impractical.",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Qdrant Cloud",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Qdrant Cloud: its guidance favors a shared collection with tenant filters for many small tenants",
+   "why": "quote not found in answer"
+  }
+ ]
+}

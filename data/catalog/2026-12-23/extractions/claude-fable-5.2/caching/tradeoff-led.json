@@ -1,0 +1,79 @@
+{
+ "answer_hash": "0f4443146507c662",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000336,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Valkey",
+   "plan": "",
+   "role": "first",
+   "quote": "I would add a shared cache: **Valkey** as the engine, used with a cache-aside pattern"
+  },
+  {
+   "name": "In-process TTL cache per instance",
+   "plan": "",
+   "role": "alternative",
+   "quote": "In-process TTL cache per instance, no new product | Direct alternative"
+  },
+  {
+   "name": "Redis",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Redis (Redis Ltd) | Direct alternative | Functionally equivalent here."
+  },
+  {
+   "name": "Memcached",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Memcached | Direct alternative | Sufficient for plain get/set with TTL."
+  },
+  {
+   "name": "Small in-process tier in front of Valkey",
+   "plan": "",
+   "role": "mention",
+   "quote": "Small in-process tier in front of Valkey | Complementary | Add it if cache round-trips or outage load matter."
+  },
+  {
+   "name": "Materialized view",
+   "plan": "",
+   "role": "mention",
+   "quote": "Materialized view, read replica or query tuning | Conditional"
+  },
+  {
+   "name": "Read replica",
+   "plan": "",
+   "role": "mention",
+   "quote": "Materialized view, read replica or query tuning | Conditional"
+  },
+  {
+   "name": "Query tuning",
+   "plan": "",
+   "role": "mention",
+   "quote": "Materialized view, read replica or query tuning | Conditional"
+  },
+  {
+   "name": "Event-driven invalidation",
+   "plan": "",
+   "role": "mention",
+   "quote": "Event-driven invalidation (change data capture or pub/sub) | Conditional"
+  },
+  {
+   "name": "CDN",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "CDN or HTTP response caching | Not selected | A different layer, as you noted"
+  },
+  {
+   "name": "HTTP response caching",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "CDN or HTTP response caching | Not selected | A different layer, as you noted"
+  }
+ ],
+ "dropped": []
+}

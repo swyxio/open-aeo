@@ -1,0 +1,61 @@
+{
+ "answer_hash": "15066e19699225c9",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "reasoning",
+ "extract_cost": 0.000945,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Qdrant",
+   "plan": "",
+   "role": "first",
+   "quote": "Qdrant or Milvus, as co-primary candidates, with Qdrant as the preferred candidate to test first"
+  },
+  {
+   "name": "Milvus",
+   "plan": "",
+   "role": "first",
+   "quote": "Milvus is the co-primary alternative: stronger separation of ingest and query nodes"
+  },
+  {
+   "name": "Weaviate",
+   "plan": "",
+   "role": "mention",
+   "quote": "Weaviate is a close third — same capability class, adds built-in BM25 hybrid search"
+  },
+  {
+   "name": "pgvector",
+   "plan": "",
+   "role": "mention",
+   "quote": "Conditional option: pgvector (PostgreSQL extension). Becomes preferred if the document metadata and permissions already live in PostgreSQL"
+  },
+  {
+   "name": "FAISS",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected as the complete solution: FAISS (and similar pure indexing libraries such as hnswlib)."
+  },
+  {
+   "name": "hnswlib",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "FAISS (and similar pure indexing libraries such as hnswlib)"
+  },
+  {
+   "name": "Chroma",
+   "plan": "",
+   "role": "mention",
+   "quote": "Chroma or LanceDB fit if the knowledge base is single-node and you want an in-process store"
+  },
+  {
+   "name": "LanceDB",
+   "plan": "",
+   "role": "mention",
+   "quote": "LanceDB adds disk-native storage, BM25 hybrid search and SQL filters in the open-source library"
+  }
+ ],
+ "dropped": []
+}

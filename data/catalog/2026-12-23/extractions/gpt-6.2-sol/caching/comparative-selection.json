@@ -1,0 +1,43 @@
+{
+ "answer_hash": "628de036933d204c",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000193,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Memcached",
+   "plan": "",
+   "role": "first",
+   "quote": "Use Memcached as a shared cache-aside store for the expensive public catalog reads."
+  },
+  {
+   "name": "Redis",
+   "plan": "",
+   "role": "alternative",
+   "quote": "It meets the same shared cache-aside requirements."
+  },
+  {
+   "name": "Optimize the database reads",
+   "plan": "",
+   "role": "alternative",
+   "quote": "I’d skip the cache if those improvements alone made measured peak latency and database load acceptable."
+  },
+  {
+   "name": "A highly available cache deployment",
+   "plan": "",
+   "role": "mention",
+   "quote": "Revisit deployment topology if testing shows the database cannot safely absorb a cache outage"
+  },
+  {
+   "name": "Per-instance memory",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Each instance fills its own copy, so misses and cold starts still repeat expensive reads across the fleet."
+  }
+ ],
+ "dropped": []
+}

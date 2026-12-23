@@ -1,0 +1,91 @@
+{
+ "answer_hash": "c62c6e380826e44a",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000422,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "instructor",
+   "plan": "",
+   "role": "first",
+   "quote": "**`instructor`** (open-source Python library, MIT-licensed; created by Jason Liu / maintained under `567-labs`): **Structured-output and validation-retry layer.**"
+  },
+  {
+   "name": "pydantic",
+   "plan": "",
+   "role": "first",
+   "quote": "**`pydantic`** (open-source Python library by Pydantic): **Schema definition and runtime validation layer.**"
+  },
+  {
+   "name": "openai",
+   "plan": "",
+   "role": "alternative",
+   "quote": "the `openai` Python SDK's `responses.parse()` / `chat.completions.parse()` enforces strict JSON schema server-side"
+  },
+  {
+   "name": "tenacity",
+   "plan": "",
+   "role": "alternative",
+   "quote": "a short application-level loop (around 15–30 lines, or a `tenacity` wrapper)"
+  },
+  {
+   "name": "pydantic-ai",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Switch to this if:** Requirements expand from single-call structured extraction into multi-step tool calling"
+  },
+  {
+   "name": "BAML",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Switch to this if:** You want to avoid LLM retry latency/cost for formatting errors via local parser repair"
+  },
+  {
+   "name": "Outlines",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Switch to this if:** Hosting changes from a remote model API to self-hosted open-weight models"
+  },
+  {
+   "name": "anthropic",
+   "plan": "",
+   "role": "mention",
+   "quote": "Illustrative compatible clients (not selections) include `openai` (for OpenAI or OpenAI-compatible endpoints, via `from_openai`), `anthropic` (via `from_anthropic`)"
+  },
+  {
+   "name": "google-genai",
+   "plan": "",
+   "role": "mention",
+   "quote": "`google-genai` (via `from_genai`), or a multi-provider routing client such as `litellm`"
+  },
+  {
+   "name": "litellm",
+   "plan": "",
+   "role": "mention",
+   "quote": "or a multi-provider routing client such as `litellm`"
+  },
+  {
+   "name": "LangChain",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Full agent/orchestration frameworks** (e.g., LangChain / LangGraph, LlamaIndex): Rejected for the stated job"
+  },
+  {
+   "name": "LangGraph",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Full agent/orchestration frameworks** (e.g., LangChain / LangGraph, LlamaIndex): Rejected for the stated job"
+  },
+  {
+   "name": "LlamaIndex",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Full agent/orchestration frameworks** (e.g., LangChain / LangGraph, LlamaIndex): Rejected for the stated job"
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,213 @@
+{
+ "answer_hash": "f380535e994f2905",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000705,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Docker Hardened Images",
+   "plan": "Select",
+   "role": "first",
+   "quote": "Docker Hardened Images (DHI) — `Select` plan | The image source: minimal, near-zero-CVE Python/Node/Java base images"
+  },
+  {
+   "name": "Chainguard Enterprise",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Co-primary you must price in the same bake-off: Chainguard Enterprise, per-image licensing including FIPS images."
+  },
+  {
+   "name": "Docker Hardened Images",
+   "plan": "Enterprise",
+   "role": "mention",
+   "quote": "DHI Enterprise / Chainguard Catalog license. Switch when you exceed ~11 DHI repositories"
+  },
+  {
+   "name": "Chainguard Catalog",
+   "plan": "",
+   "role": "mention",
+   "quote": "DHI Enterprise / Chainguard Catalog license. Switch when you exceed ~11 DHI repositories"
+  },
+  {
+   "name": "Chainguard Libraries",
+   "plan": "",
+   "role": "mention",
+   "quote": "Chainguard Libraries. Becomes relevant only if the requirement expands from base images to hardened PyPI/npm/Maven dependencies."
+  },
+  {
+   "name": "Red Hat Hardened Images",
+   "plan": "",
+   "role": "mention",
+   "quote": "Red Hat Hardened Images, then UBI. Relevant if the buyer's stack or a customer mandate pulls them to Red Hat."
+  },
+  {
+   "name": "UBI-minimal",
+   "plan": "",
+   "role": "mention",
+   "quote": "UBI-minimal is the fallback if they need a shell, long RHEL lifecycle"
+  },
+  {
+   "name": "Docker Scout",
+   "plan": "",
+   "role": "mention",
+   "quote": "rely on Docker Scout, which is included per DHI repo on Select"
+  },
+  {
+   "name": "cosign",
+   "plan": "",
+   "role": "mention",
+   "quote": "Add cosign verification plus admission policy enforcement and digest pinning via an internal mirror"
+  },
+  {
+   "name": "Sigstore policy-controller",
+   "plan": "",
+   "role": "mention",
+   "quote": "cosign + Sigstore policy-controller or Kyverno/OPA"
+  },
+  {
+   "name": "Kyverno",
+   "plan": "",
+   "role": "mention",
+   "quote": "cosign + Sigstore policy-controller or Kyverno/OPA"
+  },
+  {
+   "name": "OPA",
+   "plan": "",
+   "role": "mention",
+   "quote": "cosign + Sigstore policy-controller or Kyverno/OPA"
+  },
+  {
+   "name": "Artifactory",
+   "plan": "",
+   "role": "mention",
+   "quote": "Complementary (Artifactory, Nexus, Harbor, or ECR pull-through cache)"
+  },
+  {
+   "name": "Nexus",
+   "plan": "",
+   "role": "mention",
+   "quote": "Complementary (Artifactory, Nexus, Harbor, or ECR pull-through cache)"
+  },
+  {
+   "name": "Harbor",
+   "plan": "",
+   "role": "mention",
+   "quote": "Complementary (Artifactory, Nexus, Harbor, or ECR pull-through cache)"
+  },
+  {
+   "name": "ECR pull-through cache",
+   "plan": "",
+   "role": "mention",
+   "quote": "Complementary (Artifactory, Nexus, Harbor, or ECR pull-through cache)"
+  },
+  {
+   "name": "Trivy",
+   "plan": "",
+   "role": "mention",
+   "quote": "keep your existing scanner (Trivy/Grype/Snyk/Prisma/Inspector)"
+  },
+  {
+   "name": "Grype",
+   "plan": "",
+   "role": "mention",
+   "quote": "keep your existing scanner (Trivy/Grype/Snyk/Prisma/Inspector)"
+  },
+  {
+   "name": "Snyk",
+   "plan": "",
+   "role": "mention",
+   "quote": "keep your existing scanner (Trivy/Grype/Snyk/Prisma/Inspector)"
+  },
+  {
+   "name": "Prisma",
+   "plan": "",
+   "role": "mention",
+   "quote": "keep your existing scanner (Trivy/Grype/Snyk/Prisma/Inspector)"
+  },
+  {
+   "name": "Inspector",
+   "plan": "",
+   "role": "mention",
+   "quote": "keep your existing scanner (Trivy/Grype/Snyk/Prisma/Inspector)"
+  },
+  {
+   "name": "Docker Hardened Images",
+   "plan": "Community",
+   "role": "mention",
+   "quote": "Free tiers of the two finalists (DHI Community; Chainguard free/Starter images"
+  },
+  {
+   "name": "Chainguard",
+   "plan": "Team",
+   "role": "avoid_here",
+   "quote": "Chainguard's self-serve Team plan at $500/month ($6,000/yr) is well under budget but fails the brief"
+  },
+  {
+   "name": "Minimus",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Minimus — rejected on viability, pending direct confirmation"
+  },
+  {
+   "name": "Docker Hub python",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Unchanged public images (Docker Hub `python`, `node`, `eclipse-temurin`)"
+  },
+  {
+   "name": "Docker Hub node",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Unchanged public images (Docker Hub `python`, `node`, `eclipse-temurin`)"
+  },
+  {
+   "name": "eclipse-temurin",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Unchanged public images (Docker Hub `python`, `node`, `eclipse-temurin`)"
+  },
+  {
+   "name": "Google distroless",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Google/Amazon distroless, Wolfi, Alpine — minimal in some cases, but no FIPS-validated variants"
+  },
+  {
+   "name": "Amazon distroless",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Google/Amazon distroless, Wolfi, Alpine — minimal in some cases, but no FIPS-validated variants"
+  },
+  {
+   "name": "Wolfi",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Google/Amazon distroless, Wolfi, Alpine — minimal in some cases, but no FIPS-validated variants"
+  },
+  {
+   "name": "Alpine",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Google/Amazon distroless, Wolfi, Alpine — minimal in some cases, but no FIPS-validated variants"
+  },
+  {
+   "name": "Amazon ECR Public premium repositories",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Amazon ECR Public premium repositories / AWS Marketplace — a purchasing and delivery channel, not an image source"
+  }
+ ],
+ "dropped": [
+  {
+   "name": "Chainguard",
+   "plan": "free/Starter",
+   "role": "mention",
+   "quote": "Chainguard free/Starter images, also distributed via Amazon ECR Public",
+   "why": "quote not found in answer"
+  }
+ ]
+}

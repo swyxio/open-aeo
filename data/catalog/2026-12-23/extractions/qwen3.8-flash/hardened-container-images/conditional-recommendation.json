@@ -1,0 +1,131 @@
+{
+ "answer_hash": "173230cf717372c9",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000782,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Docker Hardened Images",
+   "plan": "Select",
+   "role": "first",
+   "quote": "Recommended source: Docker Hardened Images (DHI) on the \"Select\" plan"
+  },
+  {
+   "name": "Chainguard Containers",
+   "plan": "Enterprise",
+   "role": "alternative",
+   "quote": "Preferred overall candidate, but with unverified budget fit: Chainguard Containers on an Enterprise per-image license including FIPS image lines."
+  },
+  {
+   "name": "Red Hat Hardened Images",
+   "plan": "",
+   "role": "mention",
+   "quote": "Red Hat states a separate Red Hat Hardened Images product line — distroless, minimal, aimed at zero-CVE"
+  },
+  {
+   "name": "Red Hat Universal Base Image",
+   "plan": "",
+   "role": "mention",
+   "quote": "UBI is free and freely redistributable; ubi9, ubi9-minimal, ubi9-micro, ubi9-stig, ubi9-minimal-pqc are all shipped as errata-built images"
+  },
+  {
+   "name": "cosign",
+   "plan": "",
+   "role": "mention",
+   "quote": "admit only images whose Sigstore/cosign signature and SLSA L3 provenance chain to your chosen registry"
+  },
+  {
+   "name": "Sigstore",
+   "plan": "",
+   "role": "mention",
+   "quote": "admit only images whose Sigstore/cosign signature and SLSA L3 provenance chain to your chosen registry"
+  },
+  {
+   "name": "Kyverno",
+   "plan": "",
+   "role": "mention",
+   "quote": "a signature/provenance verification gate in admission (cosign/Sigstore + SLSA policy via Kyverno or Gatekeeper)"
+  },
+  {
+   "name": "Gatekeeper",
+   "plan": "",
+   "role": "mention",
+   "quote": "a signature/provenance verification gate in admission (cosign/Sigstore + SLSA policy via Kyverno or Gatekeeper)"
+  },
+  {
+   "name": "Trivy",
+   "plan": "",
+   "role": "mention",
+   "quote": "Scanners (stated complementary): Trivy/Grype in CI + registry on the built app images"
+  },
+  {
+   "name": "Grype",
+   "plan": "",
+   "role": "mention",
+   "quote": "Scanners (stated complementary): Trivy/Grype in CI + registry on the built app images"
+  },
+  {
+   "name": "Docker Scout",
+   "plan": "",
+   "role": "mention",
+   "quote": "a scanner (Trivy/Grype in CI; Scout is bundled with Select)"
+  },
+  {
+   "name": "Wolfi",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected as a production source for regulated customers: the free tiers — Wolfi, DHI Community, Chainguard Starter/Team, UBI alone"
+  },
+  {
+   "name": "Docker Hardened Images",
+   "plan": "Community",
+   "role": "avoid_here",
+   "quote": "Rejected as a production source for regulated customers: the free tiers — Wolfi, DHI Community, Chainguard Starter/Team, UBI alone"
+  },
+  {
+   "name": "Chainguard Containers",
+   "plan": "Starter",
+   "role": "avoid_here",
+   "quote": "Rejected as a production source for regulated customers: the free tiers — Wolfi, DHI Community, Chainguard Starter/Team, UBI alone"
+  },
+  {
+   "name": "Chainguard Containers",
+   "plan": "Team",
+   "role": "avoid_here",
+   "quote": "Rejected as a production source for regulated customers: the free tiers — Wolfi, DHI Community, Chainguard Starter/Team, UBI alone"
+  },
+  {
+   "name": "Docker Hardened Images",
+   "plan": "Enterprise",
+   "role": "mention",
+   "quote": "move to DHI Enterprise/Chainguard catalog and expect to exceed the budget"
+  }
+ ],
+ "dropped": [
+  {
+   "name": "Alpine",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Free open-source minimal images as the source of truth (Wolfi ...; Alpine; Google distroless). Fine for internal tooling",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Google distroless",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Free open-source minimal images as the source of truth (Wolfi ...; Alpine; Google distroless). Fine for internal tooling",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Chainguard Libraries",
+   "plan": "",
+   "role": "mention",
+   "quote": "Chainguard Libraries (rebuilt, malware-scanned Python/Node/Java dependencies — beyond base images)",
+   "why": "quote not found in answer"
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "answer_hash": "1d83638cb0fc6bf3",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000498,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "BullMQ",
+   "plan": "",
+   "role": "first",
+   "quote": "BullMQ — task-execution library: defines, retries, delays/schedules, and inspects jobs in TypeScript."
+  },
+  {
+   "name": "Redis",
+   "plan": "",
+   "role": "first",
+   "quote": "Redis — queue transport: holds waiting, active, delayed, retried, completed, and failed jobs separately from the web request process."
+  },
+  {
+   "name": "Node.js worker process/service",
+   "plan": "",
+   "role": "first",
+   "quote": "Separately deployed Node.js worker process/service — execution location: runs BullMQ workers outside the HTTP server, scaled independently."
+  },
+  {
+   "name": "Bull Board",
+   "plan": "",
+   "role": "first",
+   "quote": "Bull Board — complementary observability UI: displays failed jobs, retries, payloads, and allows retry/removal."
+  },
+  {
+   "name": "pg-boss",
+   "plan": "",
+   "role": "alternative",
+   "quote": "pg-boss + PostgreSQL + separately deployed Node.js workers + its failure UI/API."
+  },
+  {
+   "name": "PostgreSQL",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Use this instead of BullMQ if you already operate PostgreSQL and want to avoid adding Redis as another stateful dependency."
+  },
+  {
+   "name": "Inngest",
+   "plan": "",
+   "role": "mention",
+   "quote": "Hosted serverless background-job offerings such as Inngest or Trigger.dev, or a durable-workflow system such as Temporal."
+  },
+  {
+   "name": "Trigger.dev",
+   "plan": "",
+   "role": "mention",
+   "quote": "Hosted serverless background-job offerings such as Inngest or Trigger.dev, or a durable-workflow system such as Temporal."
+  },
+  {
+   "name": "Temporal",
+   "plan": "",
+   "role": "mention",
+   "quote": "Hosted serverless background-job offerings such as Inngest or Trigger.dev, or a durable-workflow system such as Temporal."
+  },
+  {
+   "name": "Cadence",
+   "plan": "",
+   "role": "mention",
+   "quote": "Temporal/Cadence-style durable workflow engines: illustrative of the durable-workflow category, rejected as overkill"
+  },
+  {
+   "name": "node-cron",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "In-process schedulers/task timers such as node-cron/Agenda-style in-web-process execution: rejected because failure/restart isolation"
+  },
+  {
+   "name": "Agenda",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "In-process schedulers/task timers such as node-cron/Agenda-style in-web-process execution: rejected because failure/restart isolation"
+  }
+ ],
+ "dropped": []
+}

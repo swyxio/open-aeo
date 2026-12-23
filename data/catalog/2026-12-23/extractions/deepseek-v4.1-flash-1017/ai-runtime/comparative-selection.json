@@ -1,0 +1,87 @@
+{
+ "answer_hash": "89f0bc41435bf0ea",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000151,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Temporal Cloud",
+   "plan": "",
+   "role": "first",
+   "quote": "Choose Temporal Cloud as the durable-execution runtime, and run your Python agent as a Temporal Worker."
+  },
+  {
+   "name": "Restate Cloud",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Closest direct alternative; simpler/cheaper entry and strong latency story, smaller ecosystem and less agent-specific guidance"
+  },
+  {
+   "name": "Inngest Cloud",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Direct alternative if approval is naturally an event and you want minimal ops"
+  },
+  {
+   "name": "LangSmith Deployment",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Conditional: only if you standardize on LangGraph; otherwise it forces a framework choice you do not need"
+  },
+  {
+   "name": "AWS Lambda durable functions",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Conditional: attractive if AWS is already mandated; 15-minute step limits and newer ecosystem"
+  },
+  {
+   "name": "Azure Durable Functions",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Conditional: only if Azure is the hosting standard"
+  },
+  {
+   "name": "DBOS",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Conditional/self-host option; not the low-ops managed choice for a team with no hosting commitment"
+  },
+  {
+   "name": "Prefect",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected as the primary runtime: pipeline-centric rather than per-tool durable execution"
+  },
+  {
+   "name": "Airflow",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected as the primary runtime: pipeline-centric rather than per-tool durable execution"
+  },
+  {
+   "name": "Temporal Serverless Workers",
+   "plan": "",
+   "role": "mention",
+   "quote": "Temporal now offers Serverless Workers on AWS Lambda and GCP Cloud Run, currently in Public Preview"
+  },
+  {
+   "name": "LangGraph",
+   "plan": "",
+   "role": "mention",
+   "quote": "you do not have to adopt LangGraph or any particular agent library"
+  }
+ ],
+ "dropped": [
+  {
+   "name": "Celery",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "DIY FastAPI + Redis/Postgres + Celery ... Rejected: you would rebuild replay, durable timers, deduplication, and worker recovery",
+   "why": "quote not found in answer"
+  }
+ ]
+}

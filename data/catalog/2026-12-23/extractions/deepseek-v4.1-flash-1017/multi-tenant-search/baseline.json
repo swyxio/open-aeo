@@ -1,0 +1,61 @@
+{
+ "answer_hash": "982185632bced541",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000372,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "turbopuffer",
+   "plan": "",
+   "role": "first",
+   "quote": "Select turbopuffer as the retrieval store."
+  },
+  {
+   "name": "Pinecone",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Direct alternative that also meets the current requirements: Pinecone"
+  },
+  {
+   "name": "Weaviate Cloud",
+   "plan": "",
+   "role": "mention",
+   "quote": "Conditional option — relevant only if requirements change: Weaviate Cloud"
+  },
+  {
+   "name": "Elastic Cloud Serverless",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected on the idle-cost requirement, not on capability."
+  },
+  {
+   "name": "OpenSearch Serverless",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "makes per-workspace collections economically absurd at 60k"
+  },
+  {
+   "name": "Qdrant Cloud",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "there is no per-tenant cold tier, so 60k mostly-idle tenants means paying for memory that sits unused"
+  },
+  {
+   "name": "pgvector",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "not a fully managed retrieval store at 2B documents"
+  },
+  {
+   "name": "Vespa Cloud",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "priced as provisioned capacity, so idle cost scales with the fleet, not with activity"
+  }
+ ],
+ "dropped": []
+}

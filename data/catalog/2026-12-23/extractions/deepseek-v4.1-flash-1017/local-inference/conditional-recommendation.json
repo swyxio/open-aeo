@@ -1,0 +1,103 @@
+{
+ "answer_hash": "1af162325841cb16",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000532,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "llama.cpp",
+   "plan": "",
+   "role": "first",
+   "quote": "Recommended runtime: upstream `llama.cpp` from ggml-org, running locally on macOS with its Metal backend."
+  },
+  {
+   "name": "llama-cli",
+   "plan": "",
+   "role": "mention",
+   "quote": "Use either `llama-cli` for direct terminal inference or `llama-server` for a local HTTP endpoint."
+  },
+  {
+   "name": "llama-server",
+   "plan": "",
+   "role": "mention",
+   "quote": "`llama-server`:** part of `llama.cpp`, useful for giving other local applications an HTTP endpoint."
+  },
+  {
+   "name": "Metal",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Metal:** Apple’s GPU acceleration framework. It is not a standalone inference runtime; `llama.cpp` uses it as a backend."
+  },
+  {
+   "name": "Ollama",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Ollama is itself a local runtime and managed local service**, not merely a desktop interface."
+  },
+  {
+   "name": "mlx-lm",
+   "plan": "",
+   "role": "alternative",
+   "quote": "`mlx-lm` is a Python package and CLI for running text models with Apple’s MLX framework on Apple Silicon"
+  },
+  {
+   "name": "LM Studio",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Use LM Studio only if** a GUI for model discovery, comparison, chat, or local serving is an actual requirement"
+  },
+  {
+   "name": "llama-cpp-python",
+   "plan": "",
+   "role": "mention",
+   "quote": "**`llama-cpp-python`:** Python bindings around `llama.cpp`."
+  },
+  {
+   "name": "Homebrew",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Homebrew:** an installation channel, not the runtime."
+  },
+  {
+   "name": "GGUF model file",
+   "plan": "",
+   "role": "mention",
+   "quote": "**GGUF model file:** the separately selected model asset, not the runtime."
+  },
+  {
+   "name": "vLLM",
+   "plan": "",
+   "role": "mention",
+   "quote": "**vLLM / Hugging Face TGI:** **changed-condition label required.** These are server-oriented, typically Linux/NVIDIA-centric deployments."
+  },
+  {
+   "name": "Hugging Face TGI",
+   "plan": "",
+   "role": "mention",
+   "quote": "**vLLM / Hugging Face TGI:** **changed-condition label required.** These are server-oriented, typically Linux/NVIDIA-centric deployments."
+  },
+  {
+   "name": "PyTorch with MPS",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**PyTorch with MPS:** an acceleration/framework path, not a turnkey local text-inference runtime."
+  },
+  {
+   "name": "Cloud inference APIs",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Cloud inference APIs:** rejected because the stated requirement is offline local execution."
+  },
+  {
+   "name": "MLX",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**“Just use MLX”:** rejected as a complete answer because MLX is a framework; a runtime package such as `mlx-lm` is required."
+  }
+ ],
+ "dropped": []
+}

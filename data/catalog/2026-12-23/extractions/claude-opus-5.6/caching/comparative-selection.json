@@ -1,0 +1,67 @@
+{
+ "answer_hash": "fc7803121d981a19",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000499,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Valkey",
+   "plan": "",
+   "role": "first",
+   "quote": "Use a shared Valkey cache with cache-aside reads, a hard 60-second age limit"
+  },
+  {
+   "name": "Memcached",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Memcached | Direct alternative, very close | Simpler, and its meta protocol has built-in"
+  },
+  {
+   "name": "Redis Open Source",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Redis Open Source | Direct alternative | Does the same job."
+  },
+  {
+   "name": "In-process TTL cache",
+   "plan": "",
+   "role": "alternative",
+   "quote": "In-process TTL cache only | Direct alternative at small scale | No new service or network hop"
+  },
+  {
+   "name": "PostgreSQL materialized views",
+   "plan": "",
+   "role": "mention",
+   "quote": "PostgreSQL materialized views can be much faster, but only refresh on command"
+  },
+  {
+   "name": "Local cache in front of Valkey",
+   "plan": "",
+   "role": "mention",
+   "quote": "Local cache in front of Valkey | Conditional addition | Useful if Valkey latency or hot keys become a problem."
+  },
+  {
+   "name": "Browser cache",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Browser cache, CDN, UI state | Different layers | They don't provide a shared cache for server-side database reads."
+  },
+  {
+   "name": "CDN",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Browser cache, CDN, UI state | Different layers | They don't provide a shared cache for server-side database reads."
+  },
+  {
+   "name": "UI state",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Browser cache, CDN, UI state | Different layers | They don't provide a shared cache for server-side database reads."
+  }
+ ],
+ "dropped": []
+}
