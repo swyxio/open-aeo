@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TRACKER, DATA = ROOT / "tracker", ROOT / "site" / "data"
 PUBLIC = "https://ai.rhyslindmark.com/aeo/"
 PAGES = {
+    "charts": ("Charts", "Where AI models agree on what to buy, where they split, and which ones recommend their own maker."),
     "models": ("Models", "What each AI model recommends first, question by question, and where two models disagree."),
     "entities": ("Products", "Every product AI models recommended, and the questions it leads."),
     "compare": ("Compare products", "Two products side by side: how often each AI model picks one over the other."),

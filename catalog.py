@@ -37,6 +37,7 @@ import urllib.request
 from pathlib import Path
 
 import aeo
+import charts
 
 ROOT = Path(__file__).resolve().parent
 CATALOG = ROOT / "catalog"
@@ -890,10 +891,15 @@ def cmd_build(_args) -> int:
         save(site_catalog / f"{c['id']}.json", {**c, "waves": waves})
         index.append({"id": c["id"], "name": c["name"], "group": c["group"], "group_name": group_name(c["group"]),
                       "by": c.get("by", "Latent Space"), "question": c["question"][0], "waves": summary})
+    model_names = SEPTEMBER_MODELS | {m["id"]: m["name"] for plan in plans.values() for m in plan["models"]}
+    kept = {c["id"]: c for c in index}
+    save(site_catalog / "charts.json", {wid: charts.charts(
+        {c: by_cat[c] for c in kept if c in by_cat}, {c: kept[c]["waves"][wid]["top"][0][2] for c in kept if c in by_cat},
+        {c: kept[c]["group"] for c in kept}, model_names) for wid, by_cat in files.items()})
     save(site_catalog / "index.json", {
         "waves": [metas[w] for w in sorted(metas)], "frames": q["frames"], "shared_rules": q["shared_rules"], "categories": index,
         "scoring": {"points": POINTS, "bonus_roles": sorted(BONUS), "full": aeo.FULL},
-        "models": SEPTEMBER_MODELS | {m["id"]: m["name"] for plan in plans.values() for m in plan["models"]}})
+        "models": model_names})
     save(site_catalog / "models.json", by_model)
     save(site_catalog / "products.json", sorted(products.values(), key=lambda p: p["name"].lower()))
     print(f"built {len(index)} questions, {len(products)} products, waves: {', '.join(files)}")

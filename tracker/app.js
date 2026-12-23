@@ -490,7 +490,7 @@ async function methodology() {
     <table style="max-width:520px"><tbody>
       ${[['First choice', p.primary], ['Alternative', p.alternative], ['Other mention', p.supporting], ['Advised against for this buyer', p.negative], ['Advised against for anyone', p.strong_negative]].map(([t, n]) => `<tr><th scope="row">${t}</th><td class="n">${n < 0 ? `−${-n}` : n}</td></tr>`).join('')}
     </tbody></table>
-    <p class="question" style="margin-top:1rem">Alternatives and mentions also earn up to 12.5 points for being named early. The total is divided by ${ix.scoring.full} and averaged over all scored answers, so 100% means first choice every time. Answers that could not be scored are left out. This is version 5 of Latent Space's scoring.</p>
+    <p class="question" style="margin-top:1rem">Alternatives and mentions also earn up to 12.5 points for being named early. The total is divided by ${ix.scoring.full} and averaged over all scored answers, so 100% means first choice every time. Answers that could not be scored are left out. This is version 5 of Latent Space's scoring. Two names for one product count as one in every round, so September's scores can differ a little from the ones Latent Space published.</p>
     <h2>What this can't tell you</h2>
     <ul class="question"><li>Scores show what models recommend, not which product is better or sells more.</li>
       <li>Each model answers each wording once, so small differences can be chance.</li>
@@ -503,6 +503,7 @@ const missing = (text) => show('Not found', `<h1>Not found</h1><p>${esc(text)}</
 // The Open AEO look opens on the rankings; the Latent Space look has a front page.
 const HOME = document.body.dataset.home === 'rankings' ? categories : home;
 const PAGES = { '': HOME, categories: (p) => (p.get('cat') ? category(p) : categories(p)), models, entities, compare, methodology,
+  charts: async (p) => (await import('./charts.js')).default(p, { get, esc, link, go, show, bindParams, roundPicker, collecting, modelName, catById }),
   differences: () => models(new URLSearchParams({ mode: 'compare' })) };
 let turn = 0;
 // The Latent Space look lists every category beside the rankings.

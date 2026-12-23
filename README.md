@@ -27,6 +27,7 @@ model and rerun it.
 | `aeo.py` | The whole pipeline: run, extract, score. Python 3.11+, standard library only. |
 | `data/answers/` | Every raw answer, with its prompt, model, provider and cost. |
 | `data/extractions/` | Products, roles and supporting quotes pulled from each answer. |
+| `charts.py` | The numbers behind the [Charts page](https://ai.rhyslindmark.com/aeo/charts), which `tracker/charts.js` draws. |
 | `tracker/` | The website for the 183 questions, in two looks: `open-aeo/` and `latent-space/`. Plain HTML/JS/CSS, no build step. |
 | `site/` | The static results page for Rhys' earlier study (plain HTML/JS/CSS). `site/data/` is generated. |
 | `scripts/build_pages.py` | Writes one HTML file per clean path (`/aeo/<slug>`, `/aeo/method`, …) with its own title and social tags, plus `sitemap.xml`. `scripts/publish.sh` runs it. |
