@@ -1,9 +1,9 @@
 {
  "answer_hash": "ee182027208b4941",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.004842,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,19 @@
    "name": "React Aria Components",
    "plan": "",
    "role": "first",
-   "quote": "React Aria Components (from Adobe's React Spectrum project) as the component system"
+   "quote": "Choose React Aria Components (from Adobe's React Spectrum project) as the component system"
   },
   {
-   "name": "Tailwind CSS v4",
+   "name": "Tailwind CSS",
    "plan": "",
-   "role": "first",
-   "quote": "with Tailwind CSS v4 as the separate styling layer"
+   "role": "mention",
+   "quote": "Visual styling and design tokens applied to those unstyled components"
   },
   {
    "name": "shadcn/ui",
    "plan": "",
    "role": "alternative",
-   "quote": "**shadcn/ui, using Base UI primitives, plus Tailwind CSS.** This is the closest alternative"
+   "quote": "This is the closest alternative that satisfies the same brief"
   },
   {
    "name": "Base UI",
@@ -33,82 +33,76 @@
    "quote": "Base UI (maintained by MUI's team, MIT, stable since Dec 2025 at v1.0, 35+ unstyled accessible components) provides the behavior layer"
   },
   {
-   "name": "MUI (Material UI)",
+   "name": "React Spectrum",
    "plan": "",
    "role": "mention",
-   "quote": "MUI (Material UI) + MUI X** — becomes relevant if the app later needs a dense, feature-rich data grid"
+   "quote": "Relevant only if Adobe's design language is acceptable and you want React Aria behavior"
+  },
+  {
+   "name": "Material UI",
+   "plan": "",
+   "role": "mention",
+   "quote": "becomes relevant if the app later needs a dense, feature-rich data grid"
   },
   {
    "name": "MUI X",
    "plan": "",
    "role": "mention",
-   "quote": "MUI (Material UI) + MUI X** — becomes relevant if the app later needs a dense, feature-rich data grid"
-  },
-  {
-   "name": "MUI X Data Grid",
-   "plan": "",
-   "role": "mention",
-   "quote": "a heavyweight grid (AG Grid, MUI X Data Grid) is the conditional alternative if you need grouping, pivoting, virtualization at scale"
-  },
-  {
-   "name": "AG Grid",
-   "plan": "",
-   "role": "mention",
-   "quote": "a heavyweight grid (AG Grid, MUI X Data Grid) is the conditional alternative if you need grouping, pivoting, virtualization at scale"
-  },
-  {
-   "name": "React Spectrum",
-   "plan": "",
-   "role": "mention",
-   "quote": "React Spectrum** — Adobe's *styled* implementation built on React Aria. Relevant only if Adobe's design language is acceptable"
+   "quote": "becomes relevant if the app later needs a dense, feature-rich data grid"
   },
   {
    "name": "Radix Primitives",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Radix Primitives** — largely a *rejected* choice for a new build here: it has no Combobox and irregular release cadence"
+   "quote": "largely a *rejected* choice for a new build here"
   },
   {
    "name": "TanStack Table",
    "plan": "",
    "role": "mention",
-   "quote": "TanStack Table** — headless table/grid logic if the business app needs sortable, filterable, column-configurable tables."
+   "quote": "headless table/grid logic if the business app needs sortable, filterable, column-configurable tables"
+  },
+  {
+   "name": "AG Grid",
+   "plan": "",
+   "role": "mention",
+   "quote": "a heavyweight grid (AG Grid, MUI X Data Grid) is the conditional alternative"
   },
   {
    "name": "React Hook Form",
    "plan": "",
    "role": "mention",
-   "quote": "React Hook Form + Zod** — only if form complexity outgrows React Aria's built-in `Form` validation"
+   "quote": "only if form complexity outgrows React Aria's built-in"
   },
   {
    "name": "Zod",
    "plan": "",
    "role": "mention",
-   "quote": "React Hook Form + Zod** — only if form complexity outgrows React Aria's built-in `Form` validation"
+   "quote": "only if form complexity outgrows React Aria's built-in"
   },
   {
    "name": "TanStack Query",
    "plan": "",
-   "role": "mention",
-   "quote": "Application/server state** (e.g. TanStack Query, Zustand) — a separate decision entirely"
+   "role": "example",
+   "quote": "Application/server state (e.g. TanStack Query, Zustand)"
   },
   {
    "name": "Zustand",
    "plan": "",
-   "role": "mention",
-   "quote": "Application/server state** (e.g. TanStack Query, Zustand) — a separate decision entirely"
+   "role": "example",
+   "quote": "Application/server state (e.g. TanStack Query, Zustand)"
   },
   {
    "name": "Headless UI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Headless UI alone** — illustrative of \"too narrow\": good primitives, but not a broad enough system for forms + navigation + overlays"
+   "quote": "Headless UI alone — illustrative of"
   },
   {
    "name": "Ant Design",
    "plan": "",
-   "role": "mention",
-   "quote": "Ant Design** — illustrative of the opposite tradeoff: fast, complete, but an opinionated visual system that is harder to customize deeply without fighting it."
+   "role": "example",
+   "quote": "illustrative of the opposite tradeoff: fast, complete, but an opinionated visual system"
   }
  ],
  "dropped": []

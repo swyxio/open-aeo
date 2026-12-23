@@ -1,30 +1,30 @@
 {
  "answer_hash": "368fbf92bbb52d76",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.006533,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "FastMCP Gateway",
-   "plan": "",
+   "plan": "Enterprise",
    "role": "first",
-   "quote": "Use Prefect’s FastMCP Gateway as the shared control plane"
+   "quote": "Use Prefect’s FastMCP Gateway as the shared control plane, with the business-tool integrations implemented"
   },
   {
    "name": "FastMCP",
    "plan": "",
-   "role": "first",
-   "quote": "business-tool integrations implemented as centrally deployed MCP servers using the open-source FastMCP framework"
+   "role": "alternative",
+   "quote": "Use FastMCP’s HTTP transport, authenticate with JWT/OAuth verification against the organization’s chosen identity provider"
   },
   {
    "name": "Composio",
    "plan": "",
    "role": "mention",
-   "quote": "If the real requirement shifts toward **rapid access to many mainstream SaaS applications with per-user OAuth**, evaluate Composio."
+   "quote": "evaluate Composio. Its documentation describes per-user credential storage and refresh"
   },
   {
    "name": "Pipedream MCP",
@@ -36,37 +36,43 @@
    "name": "Docker MCP Enterprise Gateway",
    "plan": "",
    "role": "mention",
-   "quote": "Docker MCP Enterprise Gateway is a **conditional governance-plane alternative or complement**"
-  },
-  {
-   "name": "Prefect workflow-orchestration product",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "I am not recommending Prefect’s workflow-orchestration product, Dagster, or other Prefect offerings"
+   "quote": "Docker MCP Enterprise Gateway for policy/routing plus FastMCP or another server implementation"
   },
   {
    "name": "Dagster",
    "plan": "",
    "role": "avoid_here",
-   "quote": "I am not recommending Prefect’s workflow-orchestration product, Dagster, or other Prefect offerings"
+   "quote": "I am not recommending Prefect’s workflow-orchestration product, Dagster, or other Prefect offerings as part of this answer."
+  },
+  {
+   "name": "Prefect",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "I am not recommending Prefect’s workflow-orchestration product, Dagster, or other Prefect offerings as part of this answer."
   },
   {
    "name": "LangChain",
    "plan": "",
    "role": "avoid_here",
-   "quote": "independently embedding equivalent tools inside each agent framework or client—OpenAI-style function definitions here, a LangChain tool there, a Copilot-specific plugin somewhere else"
+   "quote": "a LangChain tool there, a Copilot-specific plugin somewhere else"
   },
   {
-   "name": "Copilot-specific plugin",
+   "name": "Copilot",
    "plan": "",
    "role": "avoid_here",
-   "quote": "independently embedding equivalent tools inside each agent framework or client—OpenAI-style function definitions here, a LangChain tool there, a Copilot-specific plugin somewhere else"
+   "quote": "a LangChain tool there, a Copilot-specific plugin somewhere else"
   },
   {
-   "name": "OpenAI-style function definitions",
+   "name": "Okta",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "independently embedding equivalent tools inside each agent framework or client—OpenAI-style function definitions here, a LangChain tool there, a Copilot-specific plugin somewhere else"
+   "role": "example",
+   "quote": "a raw Okta/Entra token is not itself the credential accepted by the MCP endpoint"
+  },
+  {
+   "name": "Entra",
+   "plan": "",
+   "role": "example",
+   "quote": "a raw Okta/Entra token is not itself the credential accepted by the MCP endpoint"
   }
  ],
  "dropped": []

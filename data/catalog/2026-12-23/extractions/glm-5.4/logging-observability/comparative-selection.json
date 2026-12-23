@@ -1,9 +1,9 @@
 {
  "answer_hash": "ec1cacc73853924a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000501,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,13 @@
    "name": "SigNoz Cloud",
    "plan": "",
    "role": "first",
-   "quote": "I recommend **SigNoz Cloud (the vendor is SigNoz; the offering is its managed Cloud platform, usage-based plan)** as the preferred candidate"
+   "quote": "SigNoz Cloud (the vendor is SigNoz; the offering is its managed Cloud platform, usage-based plan)"
   },
   {
    "name": "Grafana Cloud",
    "plan": "",
    "role": "alternative",
-   "quote": "Grafana Cloud is a suite from Grafana Labs: Loki for logs, Mimir (hosted Prometheus) for metrics, Tempo for traces"
+   "quote": "Grafana Cloud is a suite from Grafana Labs"
   },
   {
    "name": "Datadog",
@@ -36,55 +36,61 @@
    "name": "Splunk Cloud",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Splunk Cloud | About $822 per GB/day per year at the 1,000–1,999 GB/day band | ~$68,000 per month | Rejected on budget"
+   "quote": "I rejected Datadog, New Relic and Splunk on budget."
+  },
+  {
+   "name": "Google Cloud Logging",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Google Cloud Logging at $0.50/GiB, about $15,000 for logs alone"
   },
   {
    "name": "OpenObserve Cloud",
    "plan": "",
    "role": "mention",
-   "quote": "It is a budget-compatible candidate, but I did not check its SLO, per-source retention or US-region support, so I am not recommending it."
-  },
-  {
-   "name": "SigNoz",
-   "plan": "",
-   "role": "mention",
-   "quote": "Self-hosted SigNoz or self-hosted Grafana/Loki: a conditional option if $15,000 proves too little"
-  },
-  {
-   "name": "Grafana",
-   "plan": "",
-   "role": "mention",
-   "quote": "Self-hosted SigNoz or self-hosted Grafana/Loki: a conditional option if $15,000 proves too little"
-  },
-  {
-   "name": "Loki",
-   "plan": "",
-   "role": "mention",
-   "quote": "Self-hosted SigNoz or self-hosted Grafana/Loki: a conditional option if $15,000 proves too little"
+   "quote": "OpenObserve Cloud: $0.30/GB for logs, metrics and traces"
   },
   {
    "name": "Elastic Cloud",
    "plan": "",
    "role": "mention",
-   "quote": "Elastic Cloud, Sumo Logic, Google Cloud Operations: listed rates are either unverified at this volume"
+   "quote": "Elastic Cloud, Sumo Logic, Google Cloud Operations"
   },
   {
    "name": "Sumo Logic",
    "plan": "",
    "role": "mention",
-   "quote": "Elastic Cloud, Sumo Logic, Google Cloud Operations: listed rates are either unverified at this volume"
+   "quote": "Elastic Cloud, Sumo Logic, Google Cloud Operations"
   },
   {
-   "name": "Google Cloud Operations",
+   "name": "Loki",
    "plan": "",
    "role": "mention",
-   "quote": "or too high (Google Cloud Logging at $0.50/GiB, about $15,000 for logs alone"
+   "quote": "Loki for logs, Mimir (hosted Prometheus) for metrics, Tempo for traces"
+  },
+  {
+   "name": "Mimir",
+   "plan": "",
+   "role": "mention",
+   "quote": "Loki for logs, Mimir (hosted Prometheus) for metrics, Tempo for traces"
+  },
+  {
+   "name": "Tempo",
+   "plan": "",
+   "role": "mention",
+   "quote": "Loki for logs, Mimir (hosted Prometheus) for metrics, Tempo for traces"
   },
   {
    "name": "OpenTelemetry Collector",
    "plan": "",
    "role": "mention",
-   "quote": "OpenTelemetry Collector, deployed by you in Kubernetes: a complementary component, not part of the platform."
+   "quote": "OpenTelemetry Collector, deployed by you in Kubernetes"
+  },
+  {
+   "name": "ClickHouse",
+   "plan": "",
+   "role": "mention",
+   "quote": "logs, metrics and traces are stored in ClickHouse, a columnar store"
   }
  ],
  "dropped": []

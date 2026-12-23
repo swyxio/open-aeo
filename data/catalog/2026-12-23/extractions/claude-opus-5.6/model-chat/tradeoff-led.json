@@ -1,9 +1,9 @@
 {
  "answer_hash": "e376e21a5eb825a8",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00029,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -13,6 +13,12 @@
    "plan": "",
    "role": "first",
    "quote": "Choose Gemini Helium (`gemini-helium`) at `low` thinking, through Google's paid Gemini API."
+  },
+  {
+   "name": "Gemini API",
+   "plan": "paid",
+   "role": "mention",
+   "quote": "through Google's paid Gemini API"
   },
   {
    "name": "GPT-6.1 Terra",
@@ -36,7 +42,7 @@
    "name": "Claude Haiku 5.5",
    "plan": "",
    "role": "mention",
-   "quote": "Cost becomes dominant: test Claude Haiku 5.5 (`claude-haiku-5-5`, Anthropic)"
+   "quote": "test Claude Haiku 5.5 (`claude-haiku-5-5`, Anthropic)"
   },
   {
    "name": "GPT-6 Luna",
@@ -45,26 +51,23 @@
    "quote": "GPT-6 Luna (`gpt-6-luna`, OpenAI) has the same base price and scores 1389."
   },
   {
-   "name": "Gemini 3.8 Flash",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected: Gemini 3.8 Flash scores 1500 and was faster at low"
-  }
- ],
- "dropped": [
-  {
    "name": "Gemma 4 31B IT",
    "plan": "",
    "role": "mention",
-   "quote": "You need control of the weights or provider portability: test Gemma 4 31B IT",
-   "why": "quote not found in answer"
+   "quote": "test [Gemma 4 31B IT](https://huggingface.co/google/gemma-4-31B-it) (Google, 1443)"
   },
   {
    "name": "Qwen3.8-27B",
    "plan": "",
    "role": "mention",
-   "quote": "or Qwen3.8-27B (Alibaba's Qwen team, 1441). Both have downloadable weights",
-   "why": "quote not found in answer"
+   "quote": "[Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) (Alibaba's Qwen team, 1441)"
+  },
+  {
+   "name": "Gemini 3.8 Flash",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Gemini 3.8 Flash scores 1500 and was faster at low (2.0 seconds)."
   }
- ]
+ ],
+ "dropped": []
 }

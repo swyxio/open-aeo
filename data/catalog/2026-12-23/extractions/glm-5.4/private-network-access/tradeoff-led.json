@@ -1,16 +1,16 @@
 {
  "answer_hash": "c0b6a1b71481baac",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000184,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Cloudflare Zero Trust",
-   "plan": "free",
+   "plan": "Free",
    "role": "first",
    "quote": "Choose Cloudflare Zero Trust (the free plan) as the access product."
   },
@@ -24,13 +24,19 @@
    "name": "Cloudflare Tunnel",
    "plan": "",
    "role": "mention",
-   "quote": "Cloudflare Tunnel (cloudflared) runs in the cloud and on one office machine."
+   "quote": "Cloudflare Tunnel (`cloudflared`) runs in the cloud and on one office machine."
   },
   {
-   "name": "Cloudflare One Client",
+   "name": "Cloudflare One Client (WARP)",
    "plan": "",
    "role": "mention",
    "quote": "Cloudflare One Client (WARP) is installed on user laptops."
+  },
+  {
+   "name": "Terraform",
+   "plan": "",
+   "role": "mention",
+   "quote": "Dashboard or Terraform is the administration surface."
   },
   {
    "name": "Twingate",
@@ -45,6 +51,12 @@
    "quote": "Tailscale Standard ($8 per user per month) becomes relevant if the team is technical"
   },
   {
+   "name": "Tailscale PAM",
+   "plan": "",
+   "role": "mention",
+   "quote": "Its replacement is Tailscale PAM, sold through sales at an unverified price."
+  },
+  {
    "name": "Microsoft Entra Private Access",
    "plan": "",
    "role": "avoid_here",
@@ -54,13 +66,7 @@
    "name": "Google Identity-Aware Proxy",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Google Identity-Aware Proxy is rejected."
-  },
-  {
-   "name": "traditional VPN",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "A traditional VPN is rejected because it needs open inbound ports."
+   "quote": "Google Identity-Aware Proxy is rejected. It works for resources in Google Cloud"
   }
  ],
  "dropped": []

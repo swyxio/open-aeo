@@ -1,42 +1,36 @@
 {
  "answer_hash": "389a623426679aef",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000794,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "OpenAPI",
-   "plan": "3.1",
+   "plan": "",
    "role": "first",
-   "quote": "one contract-first HTTP/JSON API described by OpenAPI 3.1 and versioned at a major path segment"
+   "quote": "one contract-first HTTP/JSON API described by OpenAPI 3.1"
   },
   {
    "name": "Zod",
-   "plan": "4",
-   "role": "first",
-   "quote": "Zod schemas as the single source of truth for validation, types and the generated spec"
-  },
-  {
-   "name": "OAuth 2.0 client credentials",
    "plan": "",
-   "role": "first",
-   "quote": "External → OAuth 2.0 client credentials with short-lived bearer tokens"
+   "role": "mention",
+   "quote": "Zod schemas as the single source of truth for validation, types and the generated spec"
   },
   {
    "name": "Hey API",
    "plan": "",
    "role": "mention",
-   "quote": "Generate a typed client from the spec (Hey API, Orval, openapi-typescript)"
+   "quote": "Generate a typed client from the spec (Hey API, Orval,"
   },
   {
    "name": "Orval",
    "plan": "",
    "role": "mention",
-   "quote": "Generate a typed client from the spec (Hey API, Orval, openapi-typescript)"
+   "quote": "Generate a typed client from the spec (Hey API, Orval,"
   },
   {
    "name": "openapi-typescript",
@@ -48,19 +42,25 @@
    "name": "@hono/zod-openapi",
    "plan": "",
    "role": "mention",
-   "quote": "`@hono/zod-openapi` / Fastify's Zod type provider / oRPC's generator do route-level generation"
+   "quote": "If you'd rather not hand-assemble paths, `@hono/zod-openapi`"
   },
   {
-   "name": "Fastify Zod type provider",
+   "name": "Fastify",
    "plan": "",
    "role": "mention",
-   "quote": "`@hono/zod-openapi` / Fastify's Zod type provider / oRPC's generator do route-level generation"
+   "quote": "Fastify's Zod type provider / oRPC's generator do route-level generation"
   },
   {
    "name": "oRPC",
    "plan": "",
    "role": "mention",
-   "quote": "`@hono/zod-openapi` / Fastify's Zod type provider / oRPC's generator do route-level generation"
+   "quote": "oRPC's generator do route-level generation from the same schema"
+  },
+  {
+   "name": "tRPC",
+   "plan": "",
+   "role": "alternative",
+   "quote": "a tRPC (or server-action) BFF for your own frontend"
   },
   {
    "name": "CASL",
@@ -87,76 +87,40 @@
    "quote": "run a breaking-change diff (`oasdiff` / `openapi-diff`) against the last released spec"
   },
   {
-   "name": "tRPC",
-   "plan": "",
-   "role": "alternative",
-   "quote": "a tRPC (or server-action) BFF for your own frontend, plus a separately-shaped versioned REST API for externals"
-  },
-  {
-   "name": "@trpc/openapi",
-   "plan": "",
-   "role": "mention",
-   "quote": "`@trpc/openapi` — generating the public spec from an existing tRPC router"
-  },
-  {
-   "name": "gRPC",
-   "plan": "",
-   "role": "mention",
-   "quote": "gRPC / Connect or Protobuf — only if the \"external integration\" turns out to be a server-to-server"
-  },
-  {
-   "name": "Connect",
-   "plan": "",
-   "role": "mention",
-   "quote": "gRPC / Connect or Protobuf — only if the \"external integration\" turns out to be a server-to-server"
-  },
-  {
-   "name": "Protobuf",
-   "plan": "",
-   "role": "mention",
-   "quote": "gRPC / Connect or Protobuf — only if the \"external integration\" turns out to be a server-to-server"
-  },
-  {
-   "name": "GraphQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "GraphQL — a legitimate alternative that meets both current consumers with schema-based, deprecation-driven evolution"
-  },
-  {
    "name": "Spectral",
    "plan": "",
    "role": "mention",
-   "quote": "Spectral for OpenAPI linting and Schemathesis (or Dredd) for spec-driven fuzzing/contract tests"
+   "quote": "**Spectral** for OpenAPI linting and **Schemathesis** (or Dredd)"
   },
   {
    "name": "Schemathesis",
    "plan": "",
    "role": "mention",
-   "quote": "Spectral for OpenAPI linting and Schemathesis (or Dredd) for spec-driven fuzzing/contract tests"
+   "quote": "**Spectral** for OpenAPI linting and **Schemathesis** (or Dredd)"
   },
   {
    "name": "Dredd",
    "plan": "",
    "role": "mention",
-   "quote": "Spectral for OpenAPI linting and Schemathesis (or Dredd) for spec-driven fuzzing/contract tests"
+   "quote": "**Spectral** for OpenAPI linting and **Schemathesis** (or Dredd)"
   },
   {
-   "name": "tRPC",
+   "name": "@trpc/openapi",
    "plan": "",
    "role": "avoid_here",
-   "quote": "tRPC as the external contract. Rejected: it is a compile-time boundary, not a published one"
+   "quote": "`@trpc/openapi`** — generating the public spec from an existing tRPC router"
   },
   {
-   "name": "API key",
+   "name": "gRPC",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "API key as the sole external credential. Acceptable only for one trusted partner in a first iteration"
+   "role": "mention",
+   "quote": "gRPC / Connect or Protobuf"
   },
   {
-   "name": "Header-based versioning",
+   "name": "GraphQL",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Header-only or per-client-forked versioning. Hides the version from caches and logs"
+   "role": "mention",
+   "quote": "a legitimate alternative that meets both current consumers with schema-based, deprecation-driven evolution"
   }
  ],
  "dropped": []

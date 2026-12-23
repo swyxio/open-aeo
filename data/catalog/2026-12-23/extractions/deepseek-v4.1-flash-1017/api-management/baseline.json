@@ -1,9 +1,9 @@
 {
  "answer_hash": "e39773d3b565746b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000553,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,25 +12,61 @@
    "name": "Kong Konnect",
    "plan": "Plus",
    "role": "first",
-   "quote": "Kong Konnect, on the **Plus** plan, with these components and jobs"
+   "quote": "Kong Konnect, Plus subscription (preferred candidate — not a verified purchase fit)"
   },
   {
    "name": "Kong Gateway",
    "plan": "",
    "role": "mention",
-   "quote": "Kong Gateway (data plane) | Routing; authentication plugins"
+   "quote": "Kong Gateway (data plane) | Routing; authentication plugins (key auth, OAuth 2.0, JWT, OIDC)"
   },
   {
    "name": "Konnect Dev Portal",
    "plan": "",
    "role": "mention",
-   "quote": "Konnect Dev Portal | The external-consumer surface: self-service registration"
+   "quote": "Konnect Dev Portal | The external-consumer surface"
+  },
+  {
+   "name": "Advanced Analytics",
+   "plan": "",
+   "role": "mention",
+   "quote": "Advanced Analytics | Usage visibility sliced by consumer/app, API and status code"
+  },
+  {
+   "name": "Catalog",
+   "plan": "",
+   "role": "mention",
+   "quote": "Catalog / API versions | API inventory linking specs to gateway services"
+  },
+  {
+   "name": "Mesh Manager",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Mesh Manager, AI Gateway are separate purchases and out of scope here"
+  },
+  {
+   "name": "AI Gateway",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Mesh Manager, AI Gateway are separate purchases and out of scope here"
   },
   {
    "name": "Azure API Management",
-   "plan": "Standard v2",
+   "plan": "Standard v2 or higher",
    "role": "alternative",
-   "quote": "Direct alternative that also meets the current requirements — Azure API Management, Standard v2 or higher."
+   "quote": "Azure API Management, Standard v2 or higher."
+  },
+  {
+   "name": "Azure Monitor",
+   "plan": "",
+   "role": "mention",
+   "quote": "in favour of an Azure Monitor/Log Analytics workspace"
+  },
+  {
+   "name": "Log Analytics",
+   "plan": "",
+   "role": "mention",
+   "quote": "in favour of an Azure Monitor/Log Analytics workspace"
   },
   {
    "name": "Tyk",
@@ -45,34 +81,40 @@
    "quote": "Conditional option — Google Cloud Apigee (only if requirements change)."
   },
   {
-   "name": "Entra ID",
+   "name": "Amazon API Gateway",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Illustrative / rejected — Amazon API Gateway on its own."
+  },
+  {
+   "name": "Redis",
    "plan": "",
    "role": "mention",
+   "quote": "aren't supported in hybrid/Konnect mode; Redis sits in between"
+  },
+  {
+   "name": "Entra ID",
+   "plan": "",
+   "role": "example",
    "quote": "An identity provider (e.g. Entra ID, Okta, Keycloak) to issue OAuth 2.0/OIDC tokens"
   },
   {
    "name": "Okta",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "An identity provider (e.g. Entra ID, Okta, Keycloak) to issue OAuth 2.0/OIDC tokens"
   },
   {
    "name": "Keycloak",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "An identity provider (e.g. Entra ID, Okta, Keycloak) to issue OAuth 2.0/OIDC tokens"
   },
   {
    "name": "Postman",
    "plan": "",
-   "role": "mention",
-   "quote": "A design/contract toolchain (Postman, OpenAPI linting) — deliberately *not* part of this recommendation"
-  },
-  {
-   "name": "Amazon API Gateway",
-   "plan": "",
    "role": "avoid_here",
-   "quote": "Illustrative / rejected — Amazon API Gateway on its own."
+   "quote": "A design/contract toolchain (Postman, OpenAPI linting) — deliberately *not* part of this recommendation"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "4ffb20e561f85c15",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000268,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,67 +12,73 @@
    "name": "llama.cpp",
    "plan": "",
    "role": "first",
-   "quote": "Primary Recommendation (Preferred Candidate): **`llama.cpp`**"
+   "quote": "`llama.cpp` is a pure local inference runtime in C/C++ with native Apple Silicon Metal acceleration"
   },
   {
    "name": "Ollama",
    "plan": "",
    "role": "alternative",
-   "quote": "**`Ollama`** *(Maintainer/Vendor: Ollama; License: MIT"
+   "quote": "Choose Ollama if fast setup, simple model lifecycle management, and out-of-the-box integration with developer tools matter more"
   },
   {
    "name": "mlx-lm",
    "plan": "",
    "role": "alternative",
-   "quote": "**`mlx-lm`** *(Maintainer: Apple `ml-explore` research team"
+   "quote": "Choose `mlx-lm` if the developer works primarily in Python, wants native MLX unified-memory execution"
   },
   {
    "name": "LM Studio",
    "plan": "",
    "role": "alternative",
-   "quote": "**`LM Studio`** *(Vendor: Element Labs; License: Proprietary"
+   "quote": "Choose LM Studio if the developer wants a visual interface and point-and-click runtime/model management"
   },
   {
    "name": "vLLM",
    "plan": "",
    "role": "mention",
-   "quote": "**`vLLM` with `vllm-metal`** — **[Changed condition: high-concurrency local serving"
+   "quote": "Core `vLLM` is a server-oriented inference engine designed for continuous batching"
   },
   {
    "name": "vllm-metal",
    "plan": "",
    "role": "mention",
-   "quote": "a community/project plugin (`vllm-metal`, requiring macOS 15+)"
+   "quote": "a community/project plugin (`vllm-metal`, requiring macOS 15+) now bridges vLLM's serving layer to MLX and Metal"
   },
   {
    "name": "NVIDIA TensorRT-LLM",
    "plan": "",
    "role": "mention",
-   "quote": "NVIDIA TensorRT-LLM, SGLang"
+   "quote": "Illustrative server-class runtimes targeting NVIDIA GPUs on Linux."
   },
   {
    "name": "SGLang",
    "plan": "",
    "role": "mention",
-   "quote": "NVIDIA TensorRT-LLM, SGLang"
+   "quote": "Illustrative server-class runtimes targeting NVIDIA GPUs on Linux."
   },
   {
    "name": "Apple Metal",
    "plan": "",
    "role": "mention",
-   "quote": "**Apple Metal** (built into macOS; used by `llama.cpp`)"
+   "quote": "It relies on macOS's built-in **Apple Metal** framework for GPU acceleration"
   },
   {
    "name": "Apple MLX",
    "plan": "",
    "role": "mention",
-   "quote": "**Apple MLX** (`ml-explore/mlx`, MIT License; used by `mlx-lm`"
+   "quote": "**Apple MLX** (`ml-explore/mlx`, MIT License; used by `mlx-lm` and Ollama's MLX runner)"
   },
   {
    "name": "Open WebUI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Standalone UIs without a bundled runtime** (e.g., Open WebUI alone): Rejected"
+   "quote": "Standalone UIs without a bundled runtime** (e.g., Open WebUI alone): Rejected"
+  },
+  {
+   "name": "PyTorch MPS",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Raw frameworks alone** (Metal, MLX, or PyTorch MPS without an inference runtime): Rejected"
   }
  ],
  "dropped": []

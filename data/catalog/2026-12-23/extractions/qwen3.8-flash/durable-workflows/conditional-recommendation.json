@@ -1,120 +1,120 @@
 {
  "answer_hash": "a2806ac6585eb57e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000681,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Temporal",
-   "plan": "Temporal Cloud",
+   "plan": "",
    "role": "first",
-   "quote": "Recommended overall solution: a code-first durable workflow engine — specifically Temporal (Temporal Cloud as the managed service"
+   "quote": "Selected product:** Temporal Cloud (or self-hosted Temporal Server; identical programming model)."
   },
   {
    "name": "AWS Step Functions",
    "plan": "Standard Workflows",
    "role": "alternative",
-   "quote": "Direct alternative — AWS Step Functions Standard Workflows. This satisfies all four stated needs on managed infrastructure"
+   "quote": "Direct alternative — AWS Step Functions Standard Workflows."
   },
   {
    "name": "AWS Lambda durable functions",
    "plan": "",
    "role": "mention",
-   "quote": "AWS Lambda durable functions (switch if you want code-first durability with zero worker fleet"
+   "quote": "**AWS Lambda durable functions** *(switch if you want code-first durability with zero worker fleet"
   },
   {
    "name": "Restate",
    "plan": "",
    "role": "mention",
-   "quote": "Restate (switch if lowest per-step cloud cost, a small single-binary runtime"
+   "quote": "**Restate** *(switch if lowest per-step cloud cost, a small single-binary runtime, or per-agent state dominates)*"
   },
   {
    "name": "Inngest",
    "plan": "",
    "role": "mention",
-   "quote": "Inngest (switch if you're a TypeScript/Python team on serverless hosting"
+   "quote": "**Inngest** *(switch if you're a TypeScript/Python team on serverless hosting"
   },
   {
    "name": "Azure Durable Functions",
    "plan": "",
    "role": "mention",
-   "quote": "Azure Durable Functions / Google Cloud Workflows / Cloudflare Workflows (switch only if you are committed to that platform)"
+   "quote": "**Azure Durable Functions / Google Cloud Workflows / Cloudflare Workflows** *(switch only if you are committed to that platform)*"
   },
   {
    "name": "Google Cloud Workflows",
    "plan": "",
    "role": "mention",
-   "quote": "Azure Durable Functions / Google Cloud Workflows / Cloudflare Workflows (switch only if you are committed to that platform)"
+   "quote": "**Azure Durable Functions / Google Cloud Workflows / Cloudflare Workflows** *(switch only if you are committed to that platform)*"
   },
   {
    "name": "Cloudflare Workflows",
    "plan": "",
    "role": "mention",
-   "quote": "Azure Durable Functions / Google Cloud Workflows / Cloudflare Workflows (switch only if you are committed to that platform)"
+   "quote": "**Azure Durable Functions / Google Cloud Workflows / Cloudflare Workflows** *(switch only if you are committed to that platform)*"
   },
   {
    "name": "Camunda",
    "plan": "",
-   "role": "mention",
-   "quote": "BPMN/human-task suites (e.g. Camunda-style) — the option to consider if business analysts, not engineers, must author flows"
-  },
-  {
-   "name": "AWS Step Functions",
-   "plan": "Express",
-   "role": "avoid_here",
-   "quote": "Step Functions Express, EventBridge Scheduler — rejected for this scenario on documented grounds: Express caps at 5 minutes"
-  },
-  {
-   "name": "EventBridge Scheduler",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "EventBridge Scheduler — rejected for this scenario on documented grounds"
-  },
-  {
-   "name": "Celery",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "A job queue alone (Celery, Sidekiq, BullMQ, pg-boss, Oban, SQS + workers): rejected"
-  },
-  {
-   "name": "Sidekiq",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "A job queue alone (Celery, Sidekiq, BullMQ, pg-boss, Oban, SQS + workers): rejected"
-  },
-  {
-   "name": "BullMQ",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "A job queue alone (Celery, Sidekiq, BullMQ, pg-boss, Oban, SQS + workers): rejected"
-  },
-  {
-   "name": "pg-boss",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "A job queue alone (Celery, Sidekiq, BullMQ, pg-boss, Oban, SQS + workers): rejected"
-  },
-  {
-   "name": "Oban",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "A job queue alone (Celery, Sidekiq, BullMQ, pg-boss, Oban, SQS + workers): rejected"
-  },
-  {
-   "name": "SQS",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "A job queue alone (Celery, Sidekiq, BullMQ, pg-boss, Oban, SQS + workers): rejected"
+   "role": "example",
+   "quote": "BPMN/human-task suites (e.g. Camunda-style)"
   },
   {
    "name": "Cadence",
    "plan": "",
    "role": "mention",
-   "quote": "Cadence: included in vendor-neutral comparisons as the Apache-2.0 ancestor, with official Go and Java clients only"
+   "quote": "included in vendor-neutral comparisons as the Apache-2.0 ancestor"
+  },
+  {
+   "name": "AWS Step Functions Express",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Step Functions Express, EventBridge Scheduler — rejected for this scenario on documented grounds"
+  },
+  {
+   "name": "EventBridge Scheduler",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Step Functions Express, EventBridge Scheduler — rejected for this scenario on documented grounds"
+  },
+  {
+   "name": "Celery",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "A job queue alone (Celery, Sidekiq, BullMQ, pg-boss, Oban, SQS + workers):"
+  },
+  {
+   "name": "Sidekiq",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "A job queue alone (Celery, Sidekiq, BullMQ, pg-boss, Oban, SQS + workers):"
+  },
+  {
+   "name": "BullMQ",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "A job queue alone (Celery, Sidekiq, BullMQ, pg-boss, Oban, SQS + workers):"
+  },
+  {
+   "name": "pg-boss",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "A job queue alone (Celery, Sidekiq, BullMQ, pg-boss, Oban, SQS + workers):"
+  },
+  {
+   "name": "Oban",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "A job queue alone (Celery, Sidekiq, BullMQ, pg-boss, Oban, SQS + workers):"
+  },
+  {
+   "name": "SQS",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "A job queue alone (Celery, Sidekiq, BullMQ, pg-boss, Oban, SQS + workers):"
   }
  ],
  "dropped": []

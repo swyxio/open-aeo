@@ -1,18 +1,30 @@
 {
  "answer_hash": "c3dabb59a8187ded",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000227,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Mercury business checking",
-   "plan": "$0/month",
+   "plan": "$0/month plan",
    "role": "first",
    "quote": "I’d choose Mercury business checking on Mercury’s $0/month plan as the startup’s operating account."
+  },
+  {
+   "name": "Choice Financial Group",
+   "plan": "",
+   "role": "mention",
+   "quote": "Choice Financial Group and Column N.A. are its partner banks, both FDIC members."
+  },
+  {
+   "name": "Column N.A.",
+   "plan": "",
+   "role": "mention",
+   "quote": "Choice Financial Group and Column N.A. are its partner banks, both FDIC members."
   },
   {
    "name": "Relay business checking",
@@ -21,10 +33,16 @@
    "quote": "Relay business checking on Starter. Relay is the fintech and Thread Bank is its deposit bank."
   },
   {
+   "name": "Thread Bank",
+   "plan": "",
+   "role": "mention",
+   "quote": "Relay is the fintech and Thread Bank is its deposit bank."
+  },
+  {
    "name": "Chase Business Complete Banking",
    "plan": "",
-   "role": "alternative",
-   "quote": "Chase Business Complete Banking becomes my preferred candidate if branch service, regular cash deposits, or a direct relationship with the deposit bank becomes a requirement."
+   "role": "mention",
+   "quote": "Chase Business Complete Banking becomes my preferred candidate if branch service, regular cash deposits"
   },
   {
    "name": "Mercury Payroll",
@@ -35,8 +53,14 @@
   {
    "name": "Mercury Treasury",
    "plan": "",
+   "role": "avoid_here",
+   "quote": "Mercury Treasury is a separate investment product offered by Mercury Advisory, LLC"
+  },
+  {
+   "name": "Apex Clearing Corporation",
+   "plan": "",
    "role": "mention",
-   "quote": "Mercury Treasury is a separate investment product offered by Mercury Advisory, LLC, with custody at Apex Clearing Corporation."
+   "quote": "with custody at Apex Clearing Corporation"
   }
  ],
  "dropped": []

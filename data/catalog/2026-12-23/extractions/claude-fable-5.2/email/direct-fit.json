@@ -1,9 +1,9 @@
 {
  "answer_hash": "4d983939eecc410f",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000261,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Postmark",
    "plan": "Basic",
    "role": "first",
-   "quote": "Recommendation: Postmark (vendor: ActiveCampaign), on its Basic plan, as a single offering."
+   "quote": "Recommendation: Postmark (vendor: ActiveCampaign), on its Basic plan"
   },
   {
    "name": "Resend",
@@ -21,10 +21,16 @@
    "quote": "Direct alternative (meets current requirements): Resend, Pro plan."
   },
   {
-   "name": "Amazon SES",
+   "name": "Amazon SNS",
    "plan": "",
-   "role": "alternative",
-   "quote": "Conditional option: Amazon SES."
+   "role": "mention",
+   "quote": "configuration sets route events to SNS or EventBridge, and you build the webhook consumer"
+  },
+  {
+   "name": "Amazon EventBridge",
+   "plan": "",
+   "role": "mention",
+   "quote": "configuration sets route events to SNS or EventBridge, and you build the webhook consumer"
   },
   {
    "name": "Mailgun",
@@ -51,5 +57,13 @@
    "quote": "Not evaluated: SendGrid, Mailtrap, Brevo and others."
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Amazon SES",
+   "plan": "",
+   "role": "mention",
+   "quote": "Conditional option: Amazon SES. $0.10 per 1,000 emails, so about $2/month at this volume.",
+   "why": "quote not found in answer"
+  }
+ ]
 }

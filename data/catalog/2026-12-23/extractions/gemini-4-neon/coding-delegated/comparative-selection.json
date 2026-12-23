@@ -1,9 +1,9 @@
 {
  "answer_hash": "2aefaf9b29ec8ced",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000459,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,19 @@
    "name": "Devin",
    "plan": "Devin Teams",
    "role": "first",
-   "quote": "Recommended Agent Product: Devin (asynchronous software engineering agent)"
+   "quote": "Devin runs tasks in managed cloud sandboxes and opens pull/merge requests for human review"
+  },
+  {
+   "name": "Cursor Cloud Agents",
+   "plan": "Cursor Teams",
+   "role": "alternative",
+   "quote": "Executes async tasks in isolated Firecracker Ubuntu VMs and opens draft PRs"
+  },
+  {
+   "name": "OpenAI Codex cloud agent",
+   "plan": "ChatGPT Business",
+   "role": "alternative",
+   "quote": "Runs delegated coding tasks in isolated cloud sandboxes and integrates with GitHub, GitLab, Linear, and Slack"
   },
   {
    "name": "GitHub Copilot coding agent",
@@ -21,46 +33,65 @@
    "quote": "Only viable if the team hosts code on GitHub and enables GitHub Actions"
   },
   {
+   "name": "Claude Code",
+   "plan": "Claude Team",
+   "role": "mention",
+   "quote": "Best if the team is comfortable owning a combination"
+  },
+  {
+   "name": "OpenHands",
+   "plan": "OpenHands Teams",
+   "role": "mention",
+   "quote": "Relevant if the team requires an open-source agent core (MIT-licensed)"
+  },
+  {
    "name": "Google Jules",
    "plan": "",
    "role": "avoid_here",
-   "quote": "makes it a poor fit for a self-serve 10-developer US team pilot"
+   "quote": "Although Jules executes GitHub issues asynchronously in cloud VMs and opens PRs"
   },
   {
    "name": "Amazon Q Developer",
    "plan": "",
    "role": "avoid_here",
-   "quote": "therefore not recommended for a new pilot"
+   "quote": "Search results indicate new sign-ups closed in May 2026 ahead of an April 30, 2027 end-of-support date"
+  },
+  {
+   "name": "GitHub",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g., GitHub, GitLab, Bitbucket, Azure DevOps"
+  },
+  {
+   "name": "GitLab",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g., GitHub, GitLab, Bitbucket, Azure DevOps"
+  },
+  {
+   "name": "Bitbucket",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g., GitHub, GitLab, Bitbucket, Azure DevOps"
+  },
+  {
+   "name": "Azure DevOps",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g., GitHub, GitLab, Bitbucket, Azure DevOps"
+  },
+  {
+   "name": "Linear",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g., Linear, Jira, GitHub Issues, GitLab Issues"
+  },
+  {
+   "name": "Jira",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g., Linear, Jira, GitHub Issues, GitLab Issues"
   }
  ],
- "dropped": [
-  {
-   "name": "Cursor Cloud Agents",
-   "plan": "Cursor Teams",
-   "role": "alternative",
-   "quote": "Cursor Cloud Agents (Cursor / Anysphere) ... Direct alternative",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "OpenAI Codex cloud agent",
-   "plan": "ChatGPT Business",
-   "role": "alternative",
-   "quote": "OpenAI Codex cloud agent (OpenAI) ... Direct alternative",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Claude Code",
-   "plan": "Anthropic Console API",
-   "role": "mention",
-   "quote": "Claude Code (CI/CD or Cloud Sessions) ... Best if the team is comfortable owning a combination",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "OpenHands Teams",
-   "plan": "",
-   "role": "mention",
-   "quote": "OpenHands Teams + BYO LLM API ... Relevant if the team requires an open-source agent core",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

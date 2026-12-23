@@ -1,9 +1,9 @@
 {
  "answer_hash": "7757cbb409b4a31b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000244,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,7 @@
    "name": "LlamaFirewall",
    "plan": "",
    "role": "first",
-   "quote": "Detection layer, added as a complementary component: LlamaFirewall (Meta, open source), as a preferred candidate"
-  },
-  {
-   "name": "PromptGuard 2",
-   "plan": "",
-   "role": "mention",
-   "quote": "PromptGuard 2 classifies jailbreak-style injection in user input and in untrusted content"
-  },
-  {
-   "name": "AlignmentCheck",
-   "plan": "",
-   "role": "mention",
-   "quote": "AlignmentCheck uses a second LLM to judge whether each proposed action still serves the user's original goal"
+   "quote": "LlamaFirewall (Meta, open source), as a preferred candidate, not a verified selection"
   },
   {
    "name": "NVIDIA NeMo Guardrails",
@@ -33,34 +21,34 @@
    "quote": "Co-primary candidate for the detection layer: NVIDIA NeMo Guardrails."
   },
   {
-   "name": "Microsoft Prompt Shields",
+   "name": "Prompt Shields",
    "plan": "",
    "role": "alternative",
-   "quote": "Managed alternative, if you prefer a vendor-hosted detector: Microsoft Prompt Shields in Azure AI Content Safety"
+   "quote": "Microsoft Prompt Shields in Azure AI Content Safety screens user prompts and documents, including tool results, for injection."
   },
   {
-   "name": "Azure AI Content Safety",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Microsoft Prompt Shields in Azure AI Content Safety screens user prompts and documents"
-  },
-  {
-   "name": "Microsoft Agent 365 tool threat protection",
+   "name": "PromptGuard 2",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option, not needed now: a gateway-side tool threat policy such as Microsoft's Agent 365 tool threat protection"
+   "quote": "**PromptGuard 2** classifies jailbreak-style injection in user input"
   },
   {
-   "name": "input/output keyword or regex filtering",
+   "name": "AlignmentCheck",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected as a primary choice: input/output keyword or regex filtering alone, and schema validation alone."
+   "role": "mention",
+   "quote": "**AlignmentCheck** uses a second LLM to judge whether each proposed action still serves the user's original goal"
   },
   {
-   "name": "schema validation",
+   "name": "Agent 365",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "A schema-valid tool call can still be harmful, and filters miss rephrased or encoded attacks."
+   "role": "mention",
+   "quote": "a gateway-side tool threat policy such as Microsoft's Agent 365 tool threat protection"
+  },
+  {
+   "name": "LangChain",
+   "plan": "",
+   "role": "mention",
+   "quote": "It integrates with LangChain through Microsoft's middleware, where a blocked verdict stops execution."
   }
  ],
  "dropped": []

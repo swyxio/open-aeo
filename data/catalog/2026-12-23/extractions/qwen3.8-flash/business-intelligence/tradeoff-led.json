@@ -1,78 +1,66 @@
 {
  "answer_hash": "493faaf5ff756a4c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000671,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Power BI",
-   "plan": "Premium Per User + Pro",
+   "plan": "Pro and Premium Per User",
    "role": "first",
-   "quote": "Overall recommended solution: one product, not a bundle. Microsoft's Power BI"
+   "quote": "Microsoft's **Power BI** (product), from vendor **Microsoft**, delivered through the **Microsoft Fabric** service"
   },
   {
    "name": "Microsoft Fabric",
    "plan": "",
    "role": "mention",
-   "quote": "delivered through the Microsoft Fabric service"
+   "quote": "delivered through the **Microsoft Fabric** service, bought on the"
   },
   {
    "name": "Tableau Cloud",
    "plan": "Enterprise edition",
    "role": "alternative",
-   "quote": "Tableau Cloud, Enterprise edition, role mix — 2 Creators + 5 Explorers + 3 Viewers = $685/month"
-  },
-  {
-   "name": "Tableau Cloud",
-   "plan": "Standard edition",
-   "role": "mention",
-   "quote": "The Standard edition fits at $750/mo for 10 Creators, but then you're buying the category without the governance tier"
+   "quote": "Tableau Cloud, Enterprise edition, role mix — 2 Creators + 5 Explorers + 3 Viewers"
   },
   {
    "name": "Metabase",
    "plan": "Pro",
    "role": "alternative",
-   "quote": "Metabase Pro, $575/month including 10 users is the cheapest self-hosted-optional option"
+   "quote": "**Metabase Pro, $575/month including 10 users** is the cheapest *self-hosted-optional* option"
+  },
+  {
+   "name": "Looker",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Looker (Google):** the best *fit of philosophy* for \"governed metrics + self-service on top of a model\""
   },
   {
    "name": "Looker Studio",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Do not conflate it with Looker Studio, a different, much cheaper product"
+   "quote": "Looker Studio and spreadsheet-class tools (illustrative of the \"cheap and under-governed\" end)"
   },
   {
    "name": "Sigma Computing",
    "plan": "",
    "role": "mention",
-   "quote": "Sigma Computing: switch if the ten people are spreadsheet-first"
+   "quote": "**Sigma Computing:** switch if the ten people are spreadsheet-first and need warehouse-native compute"
+  },
+  {
+   "name": "Lightdash",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Lightdash:** switch if \"metrics as code from dbt\" becomes a hard requirement"
   },
   {
    "name": "Amazon Quick",
    "plan": "",
    "role": "mention",
-   "quote": "Amazon Quick / QuickSight: switch if the company turns out to be AWS-committed"
-  },
-  {
-   "name": "Fabric capacity",
-   "plan": "F2",
-   "role": "mention",
-   "quote": "Fabric capacity (F2 → F64) / Tableau Cloud+ / Tableau+ bundle"
-  },
-  {
-   "name": "Tableau Cloud+",
-   "plan": "",
-   "role": "mention",
-   "quote": "Fabric capacity (F2 → F64) / Tableau Cloud+ / Tableau+ bundle"
-  },
-  {
-   "name": "Tableau+",
-   "plan": "",
-   "role": "mention",
-   "quote": "Fabric capacity (F2 → F64) / Tableau Cloud+ / Tableau+ bundle"
+   "quote": "**Amazon Quick / QuickSight:** switch if the company turns out to be AWS-committed and cost-per-seat dominates"
   },
   {
    "name": "dbt Semantic Layer",
@@ -87,44 +75,23 @@
    "quote": "Optional headless semantic layer (dbt Semantic Layer or Cube)"
   },
   {
-   "name": "Domo",
+   "name": "Apache Superset",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Domo- and ThoughtSpot-class contract-led suites"
+   "quote": "Apache Superset self-hosted is a legitimate $0-licence path but transfers the \"governed operations\" cost onto your engineers"
+  },
+  {
+   "name": "Domo",
+   "plan": "",
+   "role": "example",
+   "quote": "Domo- and ThoughtSpot-class contract-led suites, Salesforce Tableau Next, and embedded-analytics SKUs"
   },
   {
    "name": "ThoughtSpot",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Domo- and ThoughtSpot-class contract-led suites"
-  },
-  {
-   "name": "Tableau Next",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Salesforce Tableau Next, and embedded-analytics SKUs"
-  },
-  {
-   "name": "Apache Superset",
-   "plan": "",
-   "role": "mention",
-   "quote": "Apache Superset self-hosted is a legitimate $0-licence path"
+   "role": "example",
+   "quote": "Domo- and ThoughtSpot-class contract-led suites, Salesforce Tableau Next, and embedded-analytics SKUs"
   }
  ],
- "dropped": [
-  {
-   "name": "Looker",
-   "plan": "",
-   "role": "mention",
-   "quote": "Looker (Google): the best fit of philosophy for governed metrics + self-service",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Lightdash",
-   "plan": "Cloud Pro",
-   "role": "mention",
-   "quote": "Lightdash: switch if metrics as code from dbt becomes a hard requirement",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

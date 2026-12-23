@@ -1,9 +1,9 @@
 {
  "answer_hash": "aeb1ffd65af86970",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.004379,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,41 +15,31 @@
    "quote": "Choose llama.cpp with its Metal backend."
   },
   {
-   "name": "MLX-LM",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Keep **MLX-LM** as the strongest direct alternative."
-  },
-  {
    "name": "Apple Metal",
    "plan": "",
    "role": "mention",
-   "quote": "**Apple Metal** | Complementary component | Used underneath llama.cpp to accelerate inference."
+   "quote": "Metal alone supplies GPU acceleration."
   },
   {
    "name": "Apple MLX",
    "plan": "",
    "role": "mention",
-   "quote": "**Apple MLX** | Complementary framework for an alternative solution | Used underneath MLX-LM for numerical computation and acceleration."
+   "quote": "MLX alone is a machine-learning framework."
   },
   {
-   "name": "llama-cli",
+   "name": "NVIDIA CUDA",
    "plan": "",
    "role": "mention",
-   "quote": "Execution interface | Included `llama-cli` or `llama-server`"
-  },
-  {
-   "name": "llama-server",
-   "plan": "",
-   "role": "mention",
-   "quote": "Execution interface | Included `llama-cli` or `llama-server`"
-  },
-  {
-   "name": "NVIDIA CUDA-based server inference",
-   "plan": "",
-   "role": "mention",
-   "quote": "**NVIDIA CUDA-based server inference** | Conditional future approach | Only if deployment moves to suitable NVIDIA hardware."
+   "quote": "CUDA-based inference requires different hardware."
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "MLX-LM",
+   "plan": "",
+   "role": "alternative",
+   "quote": "MLX-LM is a credible alternative that addresses the current Apple Silicon requirement.",
+   "why": "quote not found in answer"
+  }
+ ]
 }

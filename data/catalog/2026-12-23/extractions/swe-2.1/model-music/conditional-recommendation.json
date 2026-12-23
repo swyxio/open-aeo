@@ -1,9 +1,9 @@
 {
  "answer_hash": "fbdce4706ae0467b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000131,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,25 +12,43 @@
    "name": "Sonilo V1.1 Text to Music",
    "plan": "",
    "role": "first",
-   "quote": "Choose Sonilo V1.1 Text to Music, a proprietary text-to-instrumental-music model"
+   "quote": "a proprietary text-to-instrumental-music model created by"
   },
   {
    "name": "Sonilo Text-to-Music API",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "accessed through Sonilo’s first-party Text-to-Music API"
+  },
+  {
+   "name": "Shutterstock",
+   "plan": "",
+   "role": "mention",
+   "quote": "Shutterstock is a training-data licensing partner, not the model creator or serving provider."
+  },
+  {
+   "name": "fal",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "fal and Scenario are possible intermediaries, but they are not my selected serving provider."
+  },
+  {
+   "name": "Scenario",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Using fal or Scenario merely because they list Sonilo: not selected."
   },
   {
    "name": "Stable Audio 3.0 Large",
    "plan": "",
    "role": "alternative",
-   "quote": "my direct alternative is Stable Audio 3.0 Large, accessed through Stability AI’s API"
+   "quote": "Stable Audio 3.0 Large — Stability AI"
   },
   {
    "name": "ElevenLabs Music v2.5",
    "plan": "",
    "role": "mention",
-   "quote": "Use if stricter instrumental enforcement, longer compositions, or section-level composition become requirements."
+   "quote": "ElevenLabs Music v2.5 Use if stricter instrumental enforcement, longer compositions"
   },
   {
    "name": "Stable Audio 3 Medium",
@@ -42,32 +60,22 @@
    "name": "Google Lyria 4",
    "plan": "",
    "role": "mention",
-   "quote": "Potentially relevant later if multi-turn editing, stem-level editing"
-  },
-  {
-   "name": "Meta FAIR MusicGen v1",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "rejected for this commercial use case because its code is MIT but its weights are CC-BY-NC 4.0"
+   "quote": "Potentially relevant later if multi-turn editing, stem-level editing, instrumental-reference conditioning"
   },
   {
    "name": "Sonilo Music 1.5",
    "plan": "",
    "role": "avoid_here",
-   "quote": "not selected. Despite being from the same vendor, it is positioned as a lyrics/full-song model"
-  },
-  {
-   "name": "fal",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Using fal or Scenario merely because they list Sonilo: not selected."
-  },
-  {
-   "name": "Scenario",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Using fal or Scenario merely because they list Sonilo: not selected."
+   "quote": "Despite being from the same vendor, it is positioned as a lyrics/full-song model with sung vocals"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Meta FAIR MusicGen v1",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Meta FAIR MusicGen v1 rejected for this commercial use case because its code is MIT",
+   "why": "quote not found in answer"
+  }
+ ]
 }

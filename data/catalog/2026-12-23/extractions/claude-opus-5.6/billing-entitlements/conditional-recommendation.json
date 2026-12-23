@@ -1,9 +1,9 @@
 {
  "answer_hash": "0a3617dfbb3e230e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000314,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -30,25 +30,19 @@
    "name": "Orb",
    "plan": "",
    "role": "mention",
-   "quote": "Orb: Consider it if complex pricing and finance operations outweigh entitlements."
+   "quote": "Consider it if complex pricing and finance operations outweigh entitlements."
   },
   {
    "name": "Metronome",
    "plan": "",
    "role": "mention",
-   "quote": "Metronome (owned by Stripe): Consider it if you choose Stripe for payments."
+   "quote": "Consider it if you choose Stripe for payments."
   },
   {
-   "name": "Anrok",
+   "name": "Stripe Entitlements",
    "plan": "",
-   "role": "mention",
-   "quote": "Lago lists Anrok and Avalara integrations."
-  },
-  {
-   "name": "Avalara",
-   "plan": "",
-   "role": "mention",
-   "quote": "Lago lists Anrok and Avalara integrations."
+   "role": "avoid_here",
+   "quote": "It is neither a meter nor a usage-limit enforcer."
   },
   {
    "name": "Stripe",
@@ -67,16 +61,21 @@
    "plan": "",
    "role": "mention",
    "quote": "Lago lists Stripe, Adyen and GoCardless integrations."
+  },
+  {
+   "name": "Anrok",
+   "plan": "",
+   "role": "mention",
+   "quote": "Lago lists Anrok and Avalara integrations."
+  },
+  {
+   "name": "Avalara",
+   "plan": "",
+   "role": "mention",
+   "quote": "Lago lists Anrok and Avalara integrations."
   }
  ],
  "dropped": [
-  {
-   "name": "Stripe Entitlements",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Stripe Entitlements alone: It maps features to subscriptions",
-   "why": "quote not found in answer"
-  },
   {
    "name": "QuickBooks",
    "plan": "",

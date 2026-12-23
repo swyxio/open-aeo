@@ -1,9 +1,9 @@
 {
  "answer_hash": "e2ec373301820aad",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000299,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,38 +12,22 @@
    "name": "Qwen3-VL-32B-Instruct",
    "plan": "",
    "role": "first",
-   "quote": "I would choose **Alibaba’s Qwen3-VL-32B-Instruct** as the underlying video-understanding model"
-  },
-  {
-   "name": "Qwen3-VL-8B-Instruct",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Qwen3-VL-8B-Instruct** | Direct alternative | If evaluation demonstrates sufficient timestamp accuracy"
+   "quote": "Select Qwen3-VL-32B-Instruct as the preferred underlying model."
   },
   {
    "name": "Google Gemini API",
    "plan": "",
    "role": "alternative",
-   "quote": "**Google Gemini API with a video-capable Gemini model** | Alternative managed approach"
-  },
-  {
-   "name": "Timestamped speech recognition",
-   "plan": "",
-   "role": "mention",
-   "quote": "Timestamped speech recognition | Complementary component | If questions depend on dialogue"
-  },
-  {
-   "name": "Video embedding and retrieval model",
-   "plan": "",
-   "role": "mention",
-   "quote": "Video embedding and retrieval model | Conditional future addition"
-  },
-  {
-   "name": "Video generation models",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Video generation models | Rejected category | Their primary task is producing video"
+   "quote": "Google Gemini API with a video-capable Gemini model"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Qwen3-VL-8B-Instruct",
+   "plan": "",
+   "role": "alternative",
+   "quote": "The smaller Qwen3-VL-8B-Instruct also publishes video comprehension and timestamp localization capabilities.",
+   "why": "quote not found in answer"
+  }
+ ]
 }

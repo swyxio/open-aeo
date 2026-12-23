@@ -1,16 +1,16 @@
 {
  "answer_hash": "06839353bbc415e1",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000495,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Schematic",
-   "plan": "",
+   "plan": "Growth",
    "role": "first",
    "quote": "Choose Schematic as the primary entitlement and monetization layer"
   },
@@ -18,13 +18,7 @@
    "name": "Stripe Billing",
    "plan": "",
    "role": "first",
-   "quote": "paired with Stripe Billing for subscription and invoice management"
-  },
-  {
-   "name": "Stripe Invoicing",
-   "plan": "",
-   "role": "mention",
-   "quote": "Stripe Billing / Stripe Invoicing — vendor: Stripe; component product: Stripe Billing"
+   "quote": "paired with Stripe Billing for subscription and invoice management."
   },
   {
    "name": "Stripe Payments",
@@ -33,52 +27,40 @@
    "quote": "I am not selecting Stripe Payments or any payment processor."
   },
   {
-   "name": "Lago Cloud",
+   "name": "Stripe Entitlements",
    "plan": "",
+   "role": "avoid_here",
+   "quote": "map product features to customers through Stripe Entitlements"
+  },
+  {
+   "name": "Lago",
+   "plan": "Cloud",
    "role": "alternative",
-   "quote": "Lago Cloud is the strongest single-offering alternative"
+   "quote": "**Lago Cloud** is the strongest single-offering alternative when payment-processor independence"
   },
   {
    "name": "Stigg",
    "plan": "",
    "role": "alternative",
-   "quote": "Stigg is a strong alternative to Schematic for the runtime entitlement component"
-  },
-  {
-   "name": "Zuora",
-   "plan": "",
-   "role": "mention",
-   "quote": "paired with Stripe Billing, Zuora, Airwallex, or another invoicing/billing system"
-  },
-  {
-   "name": "Airwallex",
-   "plan": "",
-   "role": "mention",
-   "quote": "paired with Stripe Billing, Zuora, Airwallex, or another invoicing/billing system"
+   "quote": "**Stigg** is a strong alternative to Schematic for the runtime entitlement component"
   },
   {
    "name": "Metronome",
    "plan": "",
    "role": "mention",
-   "quote": "Metronome: contracts, rating, invoicing, billable metrics, ERP/CRM/marketplace integrations."
+   "quote": "**Metronome:** contracts, rating, invoicing, billable metrics, ERP/CRM/marketplace integrations."
   },
   {
    "name": "Kong Konnect Metering & Billing",
    "plan": "",
    "role": "mention",
-   "quote": "Kong Konnect Metering & Billing is attractive if the company is already using"
+   "quote": "**Kong Konnect Metering & Billing** is attractive if the company is already using"
   },
   {
    "name": "Kong Gateway",
    "plan": "",
    "role": "mention",
-   "quote": "if the company is already using, or deliberately adopting, Kong Gateway"
-  },
-  {
-   "name": "Kong AI Gateway",
-   "plan": "",
-   "role": "mention",
-   "quote": "deliberately adopting, Kong Gateway or Kong AI Gateway"
+   "quote": "is attractive if the company is already using, or deliberately adopting, Kong Gateway or Kong AI Gateway."
   },
   {
    "name": "OpenMeter",
@@ -87,10 +69,16 @@
    "quote": "OpenMeter is the underlying open-source project/product lineage here"
   },
   {
-   "name": "Stripe Entitlements",
+   "name": "Zuora",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Stripe Billing alone can meter usage, create invoices, and map product features to customers through Stripe Entitlements."
+   "role": "example",
+   "quote": "must be paired with Stripe Billing, Zuora, Airwallex, or another invoicing/billing system"
+  },
+  {
+   "name": "Airwallex",
+   "plan": "",
+   "role": "example",
+   "quote": "must be paired with Stripe Billing, Zuora, Airwallex, or another invoicing/billing system"
   }
  ],
  "dropped": []

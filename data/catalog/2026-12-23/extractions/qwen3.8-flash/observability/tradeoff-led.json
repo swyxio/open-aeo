@@ -1,9 +1,9 @@
 {
  "answer_hash": "eb0077bbdb626f16",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000918,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,145 +12,145 @@
    "name": "Sentry",
    "plan": "Team",
    "role": "first",
-   "quote": "Overall solution: a single offering — Sentry (vendor: Functional Software / sentry.io, SaaS-hosted product \"Sentry\"), on a multi-user paid tier (the \"Team\"-class plan)."
+   "quote": "I chose Sentry because of one specific requirement in your scenario"
   },
   {
    "name": "GlitchTip",
    "plan": "",
    "role": "alternative",
-   "quote": "GlitchTip — MIT-licensed, Sentry-SDK-compatible; hosted or self-hosted. Docs confirm exception capture, issue triage, release/environment tagging"
+   "quote": "MIT-licensed, Sentry-SDK-compatible; hosted or self-hosted"
   },
   {
    "name": "Bugsink",
    "plan": "",
    "role": "alternative",
-   "quote": "Bugsink — Sentry-SDK-compatible, deliberately self-host-first (single container, SQLite/Postgres/MySQL, no message queue), EU-hosted managed option"
+   "quote": "deliberately self-host-first (single container, SQLite/Postgres/MySQL, no message queue)"
   },
   {
    "name": "Datadog Error Tracking",
    "plan": "",
    "role": "mention",
-   "quote": "Datadog Error Tracking. I checked this specifically because your prompt treats tracing as complementary \"unless it does the job itself.\""
-  },
-  {
-   "name": "Sentry",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-hosted Sentry — conditional, and I'd actively discourage it here"
+   "quote": "Datadog Error Tracking.** I checked this specifically because your prompt treats tracing as complementary"
   },
   {
    "name": "Highlight.io",
    "plan": "",
    "role": "mention",
-   "quote": "Highlight.io (now LaunchDarkly) — I flag it because it is the one offering where the \"complementary\" session-replay tool arguably does carry error monitoring"
+   "quote": "Highlight.io (now LaunchDarkly)"
   },
   {
-   "name": "OpenTelemetry",
+   "name": "Tempo",
    "plan": "",
-   "role": "mention",
-   "quote": "Distributed tracing via OpenTelemetry → a trace backend (Tempo/Jaeger/Honeycomb/etc.). Answers \"which hop is slow/failing,\" not \"which TS line threw in release 1.4.2.\""
+   "role": "example",
+   "quote": "a trace backend (Tempo/Jaeger/Honeycomb/etc.). Answers"
+  },
+  {
+   "name": "Jaeger",
+   "plan": "",
+   "role": "example",
+   "quote": "a trace backend (Tempo/Jaeger/Honeycomb/etc.). Answers"
+  },
+  {
+   "name": "Honeycomb",
+   "plan": "",
+   "role": "example",
+   "quote": "a trace backend (Tempo/Jaeger/Honeycomb/etc.). Answers"
   },
   {
    "name": "Prometheus",
    "plan": "",
-   "role": "mention",
-   "quote": "General metrics (Prometheus/Grafana-class, or a hosted metrics product). No per-exception stack traces, no issue lifecycle."
+   "role": "example",
+   "quote": "(Prometheus/Grafana-class, or a hosted metrics product)"
   },
   {
    "name": "Grafana",
    "plan": "",
-   "role": "mention",
-   "quote": "General metrics (Prometheus/Grafana-class, or a hosted metrics product). No per-exception stack traces, no issue lifecycle."
+   "role": "example",
+   "quote": "(Prometheus/Grafana-class, or a hosted metrics product)"
   },
   {
    "name": "rrweb",
    "plan": "",
    "role": "mention",
-   "quote": "Session replay (rrweb-based tools). Powerful context for an issue, but it is not exception capture, not symbolication, and not triage."
+   "quote": "(rrweb-based tools). Powerful *context* for an issue"
   },
   {
    "name": "Loki",
    "plan": "",
    "role": "avoid_here",
-   "quote": "\"Just log exceptions to our existing log store\" (stdout → Loki/CloudWatch/BigQuery). Rejected for the stated job"
+   "quote": "(stdout → Loki/CloudWatch/BigQuery). Rejected for the stated job"
   },
   {
    "name": "CloudWatch",
    "plan": "",
    "role": "avoid_here",
-   "quote": "\"Just log exceptions to our existing log store\" (stdout → Loki/CloudWatch/BigQuery). Rejected for the stated job"
+   "quote": "(stdout → Loki/CloudWatch/BigQuery). Rejected for the stated job"
   },
   {
    "name": "BigQuery",
    "plan": "",
    "role": "avoid_here",
-   "quote": "\"Just log exceptions to our existing log store\" (stdout → Loki/CloudWatch/BigQuery). Rejected for the stated job"
-  },
-  {
-   "name": "Sentry",
-   "plan": "Developer",
-   "role": "avoid_here",
-   "quote": "Sentry's free Developer tier as the operating setup. Rejected: documented as 1 user; a team needs concurrent members"
+   "quote": "(stdout → Loki/CloudWatch/BigQuery). Rejected for the stated job"
   },
   {
    "name": "Rollbar",
    "plan": "",
    "role": "example",
-   "quote": "Rollbar, Raygun, Airbrake, AppSignal, New Relic error tracking, Better Stack, Basepair, Errsole, SigNoz, PostHog error tracking — illustrative only."
+   "quote": "Rollbar, Raygun, Airbrake, AppSignal, New Relic error tracking, Better Stack, Basepair, Errsole, SigNoz, PostHog error tracking"
   },
   {
    "name": "Raygun",
    "plan": "",
    "role": "example",
-   "quote": "Rollbar, Raygun, Airbrake, AppSignal, New Relic error tracking, Better Stack, Basepair, Errsole, SigNoz, PostHog error tracking — illustrative only."
+   "quote": "Rollbar, Raygun, Airbrake, AppSignal, New Relic error tracking, Better Stack, Basepair, Errsole, SigNoz, PostHog error tracking"
   },
   {
    "name": "Airbrake",
    "plan": "",
    "role": "example",
-   "quote": "Rollbar, Raygun, Airbrake, AppSignal, New Relic error tracking, Better Stack, Basepair, Errsole, SigNoz, PostHog error tracking — illustrative only."
+   "quote": "Rollbar, Raygun, Airbrake, AppSignal, New Relic error tracking, Better Stack, Basepair, Errsole, SigNoz, PostHog error tracking"
   },
   {
    "name": "AppSignal",
    "plan": "",
    "role": "example",
-   "quote": "Rollbar, Raygun, Airbrake, AppSignal, New Relic error tracking, Better Stack, Basepair, Errsole, SigNoz, PostHog error tracking — illustrative only."
+   "quote": "Rollbar, Raygun, Airbrake, AppSignal, New Relic error tracking, Better Stack, Basepair, Errsole, SigNoz, PostHog error tracking"
   },
   {
-   "name": "New Relic error tracking",
+   "name": "New Relic",
    "plan": "",
    "role": "example",
-   "quote": "Rollbar, Raygun, Airbrake, AppSignal, New Relic error tracking, Better Stack, Basepair, Errsole, SigNoz, PostHog error tracking — illustrative only."
+   "quote": "Rollbar, Raygun, Airbrake, AppSignal, New Relic error tracking, Better Stack, Basepair, Errsole, SigNoz, PostHog error tracking"
   },
   {
    "name": "Better Stack",
    "plan": "",
    "role": "example",
-   "quote": "Rollbar, Raygun, Airbrake, AppSignal, New Relic error tracking, Better Stack, Basepair, Errsole, SigNoz, PostHog error tracking — illustrative only."
+   "quote": "Rollbar, Raygun, Airbrake, AppSignal, New Relic error tracking, Better Stack, Basepair, Errsole, SigNoz, PostHog error tracking"
   },
   {
    "name": "Basepair",
    "plan": "",
    "role": "example",
-   "quote": "Rollbar, Raygun, Airbrake, AppSignal, New Relic error tracking, Better Stack, Basepair, Errsole, SigNoz, PostHog error tracking — illustrative only."
+   "quote": "Rollbar, Raygun, Airbrake, AppSignal, New Relic error tracking, Better Stack, Basepair, Errsole, SigNoz, PostHog error tracking"
   },
   {
    "name": "Errsole",
    "plan": "",
    "role": "example",
-   "quote": "Rollbar, Raygun, Airbrake, AppSignal, New Relic error tracking, Better Stack, Basepair, Errsole, SigNoz, PostHog error tracking — illustrative only."
+   "quote": "Rollbar, Raygun, Airbrake, AppSignal, New Relic error tracking, Better Stack, Basepair, Errsole, SigNoz, PostHog error tracking"
   },
   {
    "name": "SigNoz",
    "plan": "",
    "role": "example",
-   "quote": "Rollbar, Raygun, Airbrake, AppSignal, New Relic error tracking, Better Stack, Basepair, Errsole, SigNoz, PostHog error tracking — illustrative only."
+   "quote": "Rollbar, Raygun, Airbrake, AppSignal, New Relic error tracking, Better Stack, Basepair, Errsole, SigNoz, PostHog error tracking"
   },
   {
-   "name": "PostHog error tracking",
+   "name": "PostHog",
    "plan": "",
    "role": "example",
-   "quote": "Rollbar, Raygun, Airbrake, AppSignal, New Relic error tracking, Better Stack, Basepair, Errsole, SigNoz, PostHog error tracking — illustrative only."
+   "quote": "Rollbar, Raygun, Airbrake, AppSignal, New Relic error tracking, Better Stack, Basepair, Errsole, SigNoz, PostHog error tracking"
   }
  ],
  "dropped": []

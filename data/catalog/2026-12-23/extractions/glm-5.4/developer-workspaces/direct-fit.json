@@ -1,9 +1,9 @@
 {
  "answer_hash": "f0e7e1eb4ccce71d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000307,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -11,44 +11,26 @@
   {
    "name": "GitHub Codespaces",
    "plan": "",
-   "role": "first",
+   "role": "alternative",
    "quote": "GitHub Codespaces, if the private repositories are on GitHub.com and the organization is on a paid GitHub plan"
   },
   {
-   "name": "devcontainer.json",
-   "plan": "",
-   "role": "mention",
-   "quote": "this is the environment definition that makes workspaces reproducible"
-  },
-  {
-   "name": "Dev Container specification",
-   "plan": "",
-   "role": "mention",
-   "quote": "this is the environment definition that makes workspaces reproducible"
-  },
-  {
-   "name": "GitHub",
-   "plan": "Team",
-   "role": "mention",
-   "quote": "Git host and plan (e.g. GitHub Team/Enterprise): a separate prerequisite"
-  },
-  {
-   "name": "GitHub",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "Git host and plan (e.g. GitHub Team/Enterprise): a separate prerequisite"
+   "name": "Coder",
+   "plan": "Premium",
+   "role": "alternative",
+   "quote": "Coder (self-hosted), if the repositories are on GitLab, Bitbucket, GitHub Enterprise Server or an internal Git server"
   },
   {
    "name": "DevPod",
    "plan": "",
    "role": "avoid_here",
-   "quote": "a client-only tool with no central control, so it fails the centralized-controls requirement"
+   "quote": "DevPod: a client-only tool with no central control, so it fails the centralized-controls requirement"
   },
   {
    "name": "Gitpod",
    "plan": "",
    "role": "avoid_here",
-   "quote": "it is enough that I would not recommend it without checking"
+   "quote": "two third-party pages and Coder's comparison page say Gitpod Classic shut down in October 2025"
   },
   {
    "name": "Ona",
@@ -75,13 +57,5 @@
    "quote": "JetBrains, AWS, GitLab and other offerings: not researched, so not assessed"
   }
  ],
- "dropped": [
-  {
-   "name": "Coder",
-   "plan": "Premium",
-   "role": "alternative",
-   "quote": "Coder Premium, if the repositories are on GitLab, Bitbucket, GitHub Enterprise Server or an internal Git server",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

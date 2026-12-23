@@ -1,9 +1,9 @@
 {
  "answer_hash": "1f92b255bb69c0ac",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000265,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,67 +12,61 @@
    "name": "pnpm",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: pnpm, using its built-in workspaces, a single committed pnpm-lock.yaml"
+   "quote": "Why pnpm fits the stated priorities"
   },
   {
    "name": "Yarn",
-   "plan": "v4",
+   "plan": "",
    "role": "alternative",
-   "quote": "Yarn (modern, v4 line) | Workspaces, yarn install --immutable for CI"
+   "quote": "Plug'n'Play has more tool-compatibility friction than pnpm"
   },
   {
    "name": "npm",
    "plan": "",
    "role": "alternative",
-   "quote": "npm (workspaces) | Ships with Node, so nothing extra to install or pin."
+   "quote": "Ships with Node, so nothing extra to install or pin."
   },
   {
-   "name": "Bun's package manager",
+   "name": "Bun",
    "plan": "",
    "role": "mention",
-   "quote": "To Bun's package manager (conditional only): install speed becomes the dominant requirement"
+   "quote": "To Bun's package manager (conditional only)"
   },
   {
    "name": "Turborepo",
    "plan": "",
-   "role": "example",
-   "quote": "Task orchestration and build caching: Turborepo or Nx."
+   "role": "mention",
+   "quote": "Turborepo or Nx. Each works on top of pnpm, Yarn or npm."
   },
   {
    "name": "Nx",
    "plan": "",
-   "role": "example",
-   "quote": "Task orchestration and build caching: Turborepo or Nx."
+   "role": "mention",
+   "quote": "Turborepo or Nx. Each works on top of pnpm, Yarn or npm."
   },
   {
    "name": "Renovate",
    "plan": "",
-   "role": "example",
-   "quote": "Automated dependency updates: Renovate or Dependabot"
+   "role": "mention",
+   "quote": "Renovate or Dependabot, which keep the lockfile current through reviewed pull requests."
   },
   {
    "name": "Dependabot",
    "plan": "",
-   "role": "example",
-   "quote": "Automated dependency updates: Renovate or Dependabot"
+   "role": "mention",
+   "quote": "Renovate or Dependabot, which keep the lockfile current through reviewed pull requests."
   },
   {
    "name": "Corepack",
    "plan": "",
    "role": "mention",
-   "quote": "Package-manager version shim: Corepack."
-  },
-  {
-   "name": "Yarn Classic",
-   "plan": "1.x",
-   "role": "avoid",
-   "quote": "Yarn Classic (1.x): in maintenance mode, so not a sensible choice"
+   "quote": "Corepack. I recall it is no longer bundled with the newest Node releases"
   },
   {
    "name": "Lerna",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Lerna on its own: an orchestration and publishing layer, not an installer."
+   "quote": "an orchestration and publishing layer, not an installer."
   }
  ],
  "dropped": []

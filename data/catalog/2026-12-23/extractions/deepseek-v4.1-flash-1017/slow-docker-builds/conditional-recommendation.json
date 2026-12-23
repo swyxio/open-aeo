@@ -1,9 +1,9 @@
 {
  "answer_hash": "8747f1810908159c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000118,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,43 +18,49 @@
    "name": "Depot Container Builds",
    "plan": "Startup",
    "role": "alternative",
-   "quote": "**Depot** is the closest direct functional alternative. Its Startup plan is **$200/month**"
+   "quote": "**Depot** is the closest direct functional alternative. Its Startup plan is **$200/month**, includes **5,000 container build minutes**"
   },
   {
-   "name": "self-hosted BuildKit",
+   "name": "Docker Business",
+   "plan": "",
+   "role": "mention",
+   "quote": "Docker Business raises this to 200 GB total, but at a higher seat cost."
+  },
+  {
+   "name": "BuildKit",
    "plan": "",
    "role": "mention",
    "quote": "A self-managed BuildKit builder on EC2/EKS with S3 or registry cache would remove per-minute service fees"
   },
   {
-   "name": "GitHub Actions",
+   "name": "GitHub Actions cache",
    "plan": "",
-   "role": "mention",
-   "quote": "**GitHub Actions / GitHub-hosted runners:** keep them; Docker Build Cloud only replaces the build execution."
+   "role": "avoid_here",
+   "quote": "The common alternative is `docker/build-push-action` with `cache-from: type=gha` / `cache-to: type=gha`, building ARM under QEMU on a standard x86 GitHub runner."
   },
   {
    "name": "docker/setup-buildx-action",
    "plan": "",
    "role": "mention",
-   "quote": "**`docker/setup-buildx-action` and `docker/build-push-action`:** these are the integration points, not separate recommendations."
+   "quote": "The GitHub Actions steps `docker/setup-buildx-action` and `docker/build-push-action` are integration components, not separate build services."
   },
   {
    "name": "docker/build-push-action",
    "plan": "",
    "role": "mention",
-   "quote": "**`docker/setup-buildx-action` and `docker/build-push-action`:** these are the integration points, not separate recommendations."
+   "quote": "then keep using `docker/build-push-action`. For pull requests, Docker documents `type=cacheonly` output"
   },
   {
-   "name": "actions/cache",
+   "name": "GHCR",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Using `actions/cache` or `type=gha` alongside Docker Build Cloud would be redundant and can create confusing cache behavior."
+   "role": "mention",
+   "quote": "**Your existing container registry**—GHCR, ECR, or similar: keep it for image storage."
   },
   {
-   "name": "Docker Business",
+   "name": "ECR",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "I am not recommending Docker Business or the rest of Docker’s product suite."
+   "role": "mention",
+   "quote": "**Your existing container registry**—GHCR, ECR, or similar: keep it for image storage."
   }
  ],
  "dropped": []

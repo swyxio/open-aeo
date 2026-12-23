@@ -1,9 +1,9 @@
 {
  "answer_hash": "0b8d76f87a50ed56",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000774,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,25 +12,25 @@
    "name": "Cloudflare R2",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: Cloudflare R2 (object storage), used via its S3-compatible API with SigV4 presigned URLs and bucket lifecycle rules."
+   "quote": "Cloudflare R2 (object storage), used via its S3-compatible API with SigV4 presigned URLs and bucket lifecycle rules"
   },
   {
    "name": "Amazon S3",
    "plan": "",
    "role": "alternative",
-   "quote": "Amazon S3 (+ your own signed-URL endpoint). It satisfies every requirement, and with more lifecycle semantics than R2"
+   "quote": "Amazon S3 (+ your own signed-URL endpoint). It satisfies every requirement"
   },
   {
    "name": "Backblaze B2",
    "plan": "",
-   "role": "alternative",
-   "quote": "Backblaze B2. Verified: first 10 GB storage free, $6.95/TB per 30 days, free egress up to 3× average monthly stored data"
+   "role": "mention",
+   "quote": "Cost-driven alternative worth pricing, but with a functional caveat"
   },
   {
    "name": "Cloudinary",
    "plan": "",
    "role": "mention",
-   "quote": "Cloudinary becomes the right single pick if media transformation stops being optional."
+   "quote": "Cloudinary becomes the right single pick if media transformation stops being optional"
   },
   {
    "name": "UploadThing",
@@ -48,7 +48,7 @@
    "name": "Uppy",
    "plan": "",
    "role": "mention",
-   "quote": "Upload widget / client uploader (Uppy, tus-compatible clients, a hand-rolled PUT uploader): only handles the client flow."
+   "quote": "Upload widget / client uploader (Uppy, tus-compatible clients, a hand-rolled PUT uploader)"
   },
   {
    "name": "Cloudflare Image Resizing",
@@ -61,6 +61,12 @@
    "plan": "",
    "role": "mention",
    "quote": "Media transformation (Cloudflare Image Resizing, imgix, a Worker that fetches from a bucket binding)"
+  },
+  {
+   "name": "Cloudflare Workers",
+   "plan": "",
+   "role": "mention",
+   "quote": "put a **Worker in front that checks your session/DB and reads via the bucket binding**"
   },
   {
    "name": "Cloudflare CDN",
@@ -84,19 +90,13 @@
    "name": "Pinata",
    "plan": "",
    "role": "avoid_here",
-   "quote": "IPFS-style content-addressed stores (e.g., Pinata) and Arweave-style permanent stores — listed to show why that class is wrong here"
+   "quote": "IPFS-style content-addressed stores (e.g., Pinata) and Arweave-style permanent stores"
   },
   {
    "name": "Arweave",
    "plan": "",
    "role": "avoid_here",
-   "quote": "IPFS-style content-addressed stores (e.g., Pinata) and Arweave-style permanent stores — listed to show why that class is wrong here"
-  },
-  {
-   "name": "R2 public bucket",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "R2 public bucket / r2.dev domain — that path is for public buckets; enabling it for user uploads would defeat the requirement."
+   "quote": "IPFS-style content-addressed stores (e.g., Pinata) and Arweave-style permanent stores"
   }
  ],
  "dropped": []

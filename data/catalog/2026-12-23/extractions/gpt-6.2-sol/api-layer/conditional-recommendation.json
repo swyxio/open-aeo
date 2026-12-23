@@ -1,9 +1,9 @@
 {
  "answer_hash": "cba99c84cee6db88",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000398,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,55 +12,37 @@
    "name": "Fastify",
    "plan": "",
    "role": "first",
-   "quote": "Implement it in TypeScript with **Fastify and `@fastify/swagger`**"
+   "quote": "Implement it in TypeScript with **Fastify and `@fastify/swagger`**."
   },
   {
    "name": "@fastify/swagger",
    "plan": "",
    "role": "first",
-   "quote": "Implement it in TypeScript with **Fastify and `@fastify/swagger`**"
+   "quote": "`@fastify/swagger` generates the OpenAPI document from the route schemas."
   },
   {
-   "name": "OpenAPI",
-   "plan": "",
-   "role": "first",
-   "quote": "one versioned JSON over HTTP API, documented with OpenAPI, for both the browser frontend"
-  },
-  {
-   "name": "NestJS REST",
+   "name": "NestJS",
    "plan": "",
    "role": "alternative",
-   "quote": "**NestJS REST with `ValidationPipe` and `@nestjs/swagger`**"
-  },
-  {
-   "name": "ValidationPipe",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**NestJS REST with `ValidationPipe` and `@nestjs/swagger`**"
+   "quote": "**NestJS REST with `ValidationPipe` and `@nestjs/swagger`**, plus the same application-level policy and versioned contract"
   },
   {
    "name": "@nestjs/swagger",
    "plan": "",
    "role": "alternative",
-   "quote": "**NestJS REST with `ValidationPipe` and `@nestjs/swagger`**"
+   "quote": "**NestJS REST with `ValidationPipe` and `@nestjs/swagger`**, plus the same application-level policy and versioned contract"
   },
   {
    "name": "tRPC",
    "plan": "",
    "role": "mention",
-   "quote": "I’d consider it if the external integration is dropped and all consumers can share TypeScript types"
-  },
-  {
-   "name": "API management gateway",
-   "plan": "",
-   "role": "mention",
-   "quote": "Add one if centralized partner onboarding, per-client quotas or cross-service traffic policy becomes a requirement."
+   "quote": "I’d consider it if the external integration is dropped and all consumers can share TypeScript types and coordinate upgrades."
   },
   {
    "name": "GraphQL",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Illustrative option I’d pass over here | **GraphQL**"
+   "quote": "I’d revisit it if clients demonstrably need different, evolving views across related data."
   }
  ],
  "dropped": []

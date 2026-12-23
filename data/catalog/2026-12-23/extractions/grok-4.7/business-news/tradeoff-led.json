@@ -1,16 +1,16 @@
 {
  "answer_hash": "3bd976bd00922661",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001263,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Bloomberg Digital",
-   "plan": "Annual",
+   "name": "Bloomberg",
+   "plan": "Digital Annual",
    "role": "first",
    "quote": "Bloomberg Digital, annual plan, is the subscription I would buy for this job."
   },
@@ -27,34 +27,10 @@
    "quote": "Financial Times Standard Digital. The FT covers global business, companies, markets, and technology, with original reporting."
   },
   {
-   "name": "The Economist",
-   "plan": "Premium digital",
-   "role": "alternative",
-   "quote": "The Economist Premium digital. I opened The Economist’s U.S. subscribe page: annual Premium is $289"
-  },
-  {
    "name": "The Wall Street Journal",
    "plan": "Digital",
-   "role": "alternative",
-   "quote": "The Wall Street Journal Digital. The WSJ app listing covers business, markets, technology, and the economy"
-  },
-  {
-   "name": "The Information",
-   "plan": "Pro",
    "role": "mention",
-   "quote": "The Information Pro adds databases, org charts, and research tools."
-  },
-  {
-   "name": "Financial Times",
-   "plan": "Premium Digital",
-   "role": "mention",
-   "quote": "FT Premium Digital becomes relevant if the budget rises and the founder wants the Premium newsletters"
-  },
-  {
-   "name": "The Information",
-   "plan": "30-or-under rate",
-   "role": "mention",
-   "quote": "The Information’s 30-or-under rate is $225 a year for two years, then $449."
+   "quote": "WSJ Digital becomes a live candidate if checkout shows an ongoing annual cost at or under $500"
   },
   {
    "name": "Semafor",
@@ -69,8 +45,8 @@
    "quote": "Rest of World publishes original tech reporting and, on pages I opened, keeps journalism free"
   },
   {
-   "name": "Stratechery Plus",
-   "plan": "",
+   "name": "Stratechery",
+   "plan": "Plus",
    "role": "mention",
    "quote": "Stratechery Plus is analysis and interviews."
   },
@@ -109,13 +85,15 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "The New York Times is a general newspaper."
-  },
-  {
-   "name": "Fortune",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Fortune.com/subscribe returned an empty page, so I am not using Fortune prices."
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "The Economist",
+   "plan": "Premium digital",
+   "role": "alternative",
+   "quote": "The Economist Premium digital. It is a verified under-budget option.",
+   "why": "quote not found in answer"
+  }
+ ]
 }

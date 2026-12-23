@@ -1,9 +1,9 @@
 {
  "answer_hash": "d23c39700cb3dd10",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000508,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,6 +15,24 @@
    "quote": "Primary choice: Kong Konnect — specifically the Konnect control plane plus a Kong Gateway data plane"
   },
   {
+   "name": "Kong Gateway",
+   "plan": "",
+   "role": "mention",
+   "quote": "a Kong Gateway data plane and its built-in Dev Portal"
+  },
+  {
+   "name": "Kong Dev Portal",
+   "plan": "",
+   "role": "mention",
+   "quote": "its built-in Dev Portal and Konnect Observability apps, as one platform subscription"
+  },
+  {
+   "name": "Konnect Observability",
+   "plan": "",
+   "role": "mention",
+   "quote": "its built-in Dev Portal and Konnect Observability apps, as one platform subscription"
+  },
+  {
    "name": "Azure API Management",
    "plan": "",
    "role": "alternative",
@@ -24,85 +42,19 @@
    "name": "Google Cloud Apigee",
    "plan": "",
    "role": "alternative",
-   "quote": "Google Cloud Apigee (vendor: Google Cloud; product: Apigee X / Apigee hybrid"
+   "quote": "Google Cloud Apigee (vendor: Google Cloud; product: Apigee X / Apigee hybrid;"
   },
   {
-   "name": "Tyk OSS",
+   "name": "Microsoft Entra",
    "plan": "",
    "role": "mention",
-   "quote": "Self-hosted open-source gateways — Tyk OSS, Apache APISIX, KrakenD CE, or plain Kong Gateway OSS"
-  },
-  {
-   "name": "Apache APISIX",
-   "plan": "",
-   "role": "mention",
-   "quote": "Tyk OSS, Apache APISIX, KrakenD CE, or plain Kong Gateway OSS"
-  },
-  {
-   "name": "KrakenD CE",
-   "plan": "",
-   "role": "mention",
-   "quote": "Tyk OSS, Apache APISIX, KrakenD CE, or plain Kong Gateway OSS"
-  },
-  {
-   "name": "Kong Gateway OSS",
-   "plan": "",
-   "role": "mention",
-   "quote": "KrakenD CE, or plain Kong Gateway OSS"
-  },
-  {
-   "name": "Amazon API Gateway",
-   "plan": "",
-   "role": "mention",
-   "quote": "AWS-centric combination: Amazon API Gateway + Cognito + WAF + CloudWatch + a separate portal"
-  },
-  {
-   "name": "Cognito",
-   "plan": "",
-   "role": "mention",
-   "quote": "Amazon API Gateway + Cognito + WAF + CloudWatch + a separate portal"
-  },
-  {
-   "name": "WAF",
-   "plan": "",
-   "role": "mention",
-   "quote": "Amazon API Gateway + Cognito + WAF + CloudWatch + a separate portal"
-  },
-  {
-   "name": "CloudWatch",
-   "plan": "",
-   "role": "mention",
-   "quote": "Amazon API Gateway + Cognito + WAF + CloudWatch + a separate portal"
-  },
-  {
-   "name": "MuleSoft Anypoint",
-   "plan": "",
-   "role": "mention",
-   "quote": "MuleSoft Anypoint, IBM API Connect, WSO2/Choreo, Gravitee"
-  },
-  {
-   "name": "IBM API Connect",
-   "plan": "",
-   "role": "mention",
-   "quote": "MuleSoft Anypoint, IBM API Connect, WSO2/Choreo, Gravitee"
-  },
-  {
-   "name": "WSO2/Choreo",
-   "plan": "",
-   "role": "mention",
-   "quote": "MuleSoft Anypoint, IBM API Connect, WSO2/Choreo, Gravitee"
-  },
-  {
-   "name": "Gravitee",
-   "plan": "",
-   "role": "mention",
-   "quote": "MuleSoft Anypoint, IBM API Connect, WSO2/Choreo, Gravitee"
+   "quote": "Entra-backed portal sign-in and policy-based control in one service is cleaner"
   },
   {
    "name": "Kong AI Gateway",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Kong AI Gateway, Kong Mesh, Kong Event Gateway, Insomnia are out of scope"
+   "role": "mention",
+   "quote": "Kong (AI Gateway, with paid AI plugins listed as an add-on on Plus"
   },
   {
    "name": "Kong Mesh",
@@ -121,6 +73,120 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "Kong AI Gateway, Kong Mesh, Kong Event Gateway, Insomnia are out of scope"
+  },
+  {
+   "name": "Tyk OSS",
+   "plan": "",
+   "role": "mention",
+   "quote": "Self-hosted open-source gateways — Tyk OSS, Apache APISIX, KrakenD CE, or plain Kong Gateway OSS."
+  },
+  {
+   "name": "Apache APISIX",
+   "plan": "",
+   "role": "mention",
+   "quote": "Self-hosted open-source gateways — Tyk OSS, Apache APISIX, KrakenD CE, or plain Kong Gateway OSS."
+  },
+  {
+   "name": "KrakenD CE",
+   "plan": "",
+   "role": "mention",
+   "quote": "Self-hosted open-source gateways — Tyk OSS, Apache APISIX, KrakenD CE, or plain Kong Gateway OSS."
+  },
+  {
+   "name": "Amazon API Gateway",
+   "plan": "",
+   "role": "mention",
+   "quote": "AWS-centric combination: Amazon API Gateway + Cognito + WAF + CloudWatch + a separate portal."
+  },
+  {
+   "name": "Amazon Cognito",
+   "plan": "",
+   "role": "mention",
+   "quote": "AWS-centric combination: Amazon API Gateway + Cognito + WAF + CloudWatch + a separate portal."
+  },
+  {
+   "name": "AWS WAF",
+   "plan": "",
+   "role": "mention",
+   "quote": "AWS-centric combination: Amazon API Gateway + Cognito + WAF + CloudWatch + a separate portal."
+  },
+  {
+   "name": "Amazon CloudWatch",
+   "plan": "",
+   "role": "mention",
+   "quote": "AWS-centric combination: Amazon API Gateway + Cognito + WAF + CloudWatch + a separate portal."
+  },
+  {
+   "name": "MuleSoft Anypoint",
+   "plan": "",
+   "role": "mention",
+   "quote": "MuleSoft Anypoint, IBM API Connect, WSO2/Choreo, Gravitee. Conditional on integration-led (MuleSoft)"
+  },
+  {
+   "name": "IBM API Connect",
+   "plan": "",
+   "role": "mention",
+   "quote": "MuleSoft Anypoint, IBM API Connect, WSO2/Choreo, Gravitee. Conditional on integration-led (MuleSoft)"
+  },
+  {
+   "name": "WSO2 Choreo",
+   "plan": "",
+   "role": "mention",
+   "quote": "MuleSoft Anypoint, IBM API Connect, WSO2/Choreo, Gravitee. Conditional on integration-led (MuleSoft)"
+  },
+  {
+   "name": "Gravitee",
+   "plan": "",
+   "role": "mention",
+   "quote": "MuleSoft Anypoint, IBM API Connect, WSO2/Choreo, Gravitee. Conditional on integration-led (MuleSoft)"
+  },
+  {
+   "name": "Konnect Metering & Billing",
+   "plan": "",
+   "role": "mention",
+   "quote": "Konnect Metering & Billing, Apigee Monetization"
+  },
+  {
+   "name": "Postman",
+   "plan": "",
+   "role": "mention",
+   "quote": "I deliberately did not select a design tool: Postman, Stoplight, Speakeasy"
+  },
+  {
+   "name": "Stoplight",
+   "plan": "",
+   "role": "mention",
+   "quote": "I deliberately did not select a design tool: Postman, Stoplight, Speakeasy"
+  },
+  {
+   "name": "Speakeasy",
+   "plan": "",
+   "role": "mention",
+   "quote": "I deliberately did not select a design tool: Postman, Stoplight, Speakeasy"
+  },
+  {
+   "name": "Prometheus",
+   "plan": "",
+   "role": "mention",
+   "quote": "Prometheus/Grafana, OpenTelemetry collector, Datadog, etc."
+  },
+  {
+   "name": "Grafana",
+   "plan": "",
+   "role": "mention",
+   "quote": "Prometheus/Grafana, OpenTelemetry collector, Datadog, etc."
+  },
+  {
+   "name": "Datadog",
+   "plan": "",
+   "role": "mention",
+   "quote": "Prometheus/Grafana, OpenTelemetry collector, Datadog, etc."
+  },
+  {
+   "name": "Terraform",
+   "plan": "",
+   "role": "mention",
+   "quote": "Kong publishes Terraform and declarative config tooling for Konnect and gateway runtimes"
   }
  ],
  "dropped": []

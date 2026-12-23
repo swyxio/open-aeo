@@ -1,15 +1,15 @@
 {
  "answer_hash": "b15be3020dc5024c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000132,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Server-Sent Events (SSE)",
+   "name": "Server-Sent Events",
    "plan": "",
    "role": "first",
    "quote": "Use Server-Sent Events (SSE), served by your own application over HTTP/2"
@@ -17,70 +17,65 @@
   {
    "name": "Redis Pub/Sub",
    "plan": "",
-   "role": "first",
-   "quote": "with Redis Pub/Sub carrying events between app instances"
+   "role": "mention",
+   "quote": "Redis Pub/Sub carrying events between app instances"
   },
   {
    "name": "Ably",
-   "plan": "",
+   "plan": "Pro",
    "role": "alternative",
-   "quote": "Ably (managed) | Runs connections and fan-out for you, but adds a vendor"
-  },
-  {
-   "name": "Pusher Channels",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Pusher Channels (managed) | Similar job, but priced by connections and daily messages"
+   "quote": "Ably** (managed) | Runs connections and fan-out for you, but adds a vendor"
   },
   {
    "name": "WebSockets",
    "plan": "",
    "role": "alternative",
-   "quote": "WebSockets, directly or through a library such as Socket.IO"
+   "quote": "WebSockets**, directly or through a library such as Socket.IO"
   },
   {
    "name": "Socket.IO",
    "plan": "",
-   "role": "example",
-   "quote": "through a library such as Socket.IO"
-  },
-  {
-   "name": "Short polling",
-   "plan": "",
    "role": "alternative",
-   "quote": "Short polling | Simplest, but slower and creates repeated requests"
+   "quote": "WebSockets**, directly or through a library such as Socket.IO"
   },
   {
    "name": "PostgreSQL LISTEN/NOTIFY",
    "plan": "",
    "role": "mention",
-   "quote": "PostgreSQL `LISTEN/NOTIFY` could replace Redis if you already run PostgreSQL"
+   "quote": "PostgreSQL `LISTEN/NOTIFY`** could replace Redis if you already run PostgreSQL and volume is modest."
   },
   {
    "name": "Redis Streams",
    "plan": "",
    "role": "mention",
-   "quote": "Redis Streams or a transactional outbox: every intermediate event must be delivered"
+   "quote": "Redis Streams or a transactional outbox: every intermediate event must be delivered or audited"
   },
   {
    "name": "Web Push",
    "plan": "",
    "role": "mention",
-   "quote": "Web Push: users must be notified when the app is closed"
+   "quote": "Web Push:** users must be notified when the app is closed"
   },
   {
    "name": "Kafka",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected as the complete solution: Kafka and similar event-streaming systems"
+   "quote": "Rejected as the complete solution: Kafka and similar event-streaming systems."
   }
  ],
  "dropped": [
   {
+   "name": "Pusher Channels",
+   "plan": "Business",
+   "role": "alternative",
+   "quote": "Pusher:** it counts both the publish and each delivery",
+   "why": "quote not found in answer"
+  },
+  {
    "name": "Centrifugo",
    "plan": "",
    "role": "alternative",
-   "quote": "Centrifugo (self-hosted) | A dedicated server with several transports, channel history and recovery",
+   "quote": "Centrifugo** (self-hosted) | A dedicated server with several transports, channel history and recovery",
    "why": "quote not found in answer"
   }
  ]

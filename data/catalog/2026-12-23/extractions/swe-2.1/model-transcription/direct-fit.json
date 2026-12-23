@@ -1,72 +1,66 @@
 {
  "answer_hash": "17f7e109faa34321",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000161,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
-   "plan": "BF16 reference checkpoint",
+   "name": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+   "plan": "",
    "role": "first",
-   "quote": "Choose `nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` — preferably the BF16 reference checkpoint"
+   "quote": "Choose `nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B`"
   },
   {
    "name": "NVIDIA Nemotron Transcribe NIM",
-   "plan": "nvcr.io/nim/nvidia/nemotron-transcribe:1.0.0",
+   "plan": "",
    "role": "mention",
-   "quote": "The official serving artifact is the **NVIDIA Nemotron Transcribe NIM**."
+   "quote": "The official serving artifact is the NVIDIA Nemotron Transcribe NIM"
   },
   {
    "name": "Deepgram Nova-3",
    "plan": "",
    "role": "alternative",
-   "quote": "If “no requirement to self-host” actually means “we do not want to operate inference infrastructure,” I would switch to **Deepgram Nova-3**."
+   "quote": "I would switch to Deepgram Nova-3."
   },
   {
    "name": "Deepgram diarizer",
-   "plan": "v2",
+   "plan": "",
    "role": "mention",
-   "quote": "Diarization component:** separate versioned Deepgram diarizer; for batch, pin `diarize_model=v2`"
+   "quote": "separate versioned Deepgram diarizer"
   },
   {
    "name": "AssemblyAI-STT-3.7",
    "plan": "",
    "role": "mention",
-   "quote": "`AssemblyAI-STT-3.7` / API value `assemblyai-stt-3-7` is technically relevant"
+   "quote": "Contract-conditional option: AssemblyAI-STT-3.7"
   },
   {
    "name": "nvidia/canary-1b-v2",
    "plan": "",
-   "role": "mention",
-   "quote": "Transcription/timestamps:** `nvidia/canary-1b-v2`"
+   "role": "alternative",
+   "quote": "Conditional open-weight pipeline: Canary-1B-v2 + pyannote diarization"
   },
   {
    "name": "pyannote/speaker-diarization-3.1",
    "plan": "",
    "role": "mention",
-   "quote": "Speaker diarization:** `pyannote/speaker-diarization-3.1`"
-  },
-  {
-   "name": "gpt-transcribe",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "OpenAI’s current file-transcription guidance recommends `gpt-transcribe`, but the documented speaker-label workflow relies on deprecated"
-  },
-  {
-   "name": "gpt-4o-transcribe-diarize",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "relies on deprecated `gpt-4o-transcribe-diarize`, scheduled for shutdown in February 2027"
+   "quote": "Conditional open-weight pipeline: Canary-1B-v2 + pyannote diarization"
   },
   {
    "name": "Whisper large-v3",
    "plan": "",
    "role": "mention",
-   "quote": "open-weight **Whisper large-v3** is only the ASR component"
+   "quote": "Whisper large-v3 is only the ASR component"
+  },
+  {
+   "name": "gpt-4o-transcribe-diarize",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected for a new implementation: OpenAI hosted transcription"
   }
  ],
  "dropped": []

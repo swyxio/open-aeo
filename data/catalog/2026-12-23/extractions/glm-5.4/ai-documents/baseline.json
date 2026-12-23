@@ -1,60 +1,42 @@
 {
  "answer_hash": "6e7219857c850824",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.003862,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Azure AI Document Intelligence",
-   "plan": "prebuilt-layout",
+   "name": "Microsoft Azure AI Document Intelligence",
+   "plan": "prebuilt-layout model",
    "role": "first",
-   "quote": "Microsoft Azure AI Document Intelligence's `prebuilt-layout` model is my preferred candidate"
+   "quote": "Microsoft Azure AI Document Intelligence's `prebuilt-layout` model"
   },
   {
    "name": "Google Cloud Document AI",
    "plan": "Enterprise Document OCR",
-   "role": "first",
-   "quote": "Google Cloud Document AI (Enterprise Document OCR, optionally with the Gemini layout parser) is a co‑primary candidate"
-  },
-  {
-   "name": "Gemini layout parser",
-   "plan": "",
-   "role": "mention",
-   "quote": "The Gemini layout parser (a separate Document AI processor version) adds a document layout tree"
+   "role": "alternative",
+   "quote": "Google Cloud Document AI (Enterprise Document OCR, optionally with the Gemini layout parser)"
   },
   {
    "name": "Amazon Textract",
-   "plan": "AnalyzeDocument with TABLES + LAYOUT",
+   "plan": "",
    "role": "alternative",
-   "quote": "Amazon Textract (AnalyzeDocument with TABLES + LAYOUT) — AWS's docs show layout elements"
+   "quote": "Amazon Textract (AnalyzeDocument with TABLES + LAYOUT)"
   },
   {
-   "name": "PaddleOCR",
-   "plan": "PP-StructureV3",
+   "name": "PaddleOCR PP-StructureV3",
+   "plan": "",
    "role": "mention",
-   "quote": "Self‑hosted open source (e.g., PaddleOCR PP‑StructureV3) — becomes relevant only if you require on‑premise/air‑gapped processing"
+   "quote": "Self‑hosted open source (e.g., PaddleOCR PP‑StructureV3)"
   },
   {
    "name": "ABBYY FineReader Engine",
-   "plan": "",
+   "plan": "FlexiCapture",
    "role": "mention",
-   "quote": "ABBYY FineReader Engine / FlexiCapture — relevant only if you need very broad language coverage"
-  },
-  {
-   "name": "ABBYY FlexiCapture",
-   "plan": "",
-   "role": "mention",
-   "quote": "ABBYY FineReader Engine / FlexiCapture — relevant only if you need very broad language coverage"
-  },
-  {
-   "name": "Azure Read/Layout models",
-   "plan": "on-prem containers",
-   "role": "mention",
-   "quote": "On‑prem containers for Azure's Read/Layout models — reported as available in 2025"
+   "quote": "ABBYY FineReader Engine / FlexiCapture"
   },
   {
    "name": "BigQuery AI.PARSE_DOCUMENT",
@@ -63,10 +45,10 @@
    "quote": "BigQuery's `AI.PARSE_DOCUMENT` already bundle chunking"
   },
   {
-   "name": "Tesseract",
+   "name": "Tesseract OCR",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Standalone OCR engines (e.g., Tesseract‑style OCR or a raw OCR model) — rejected"
+   "quote": "Standalone OCR engines (e.g., Tesseract‑style OCR or a raw OCR model)"
   }
  ],
  "dropped": []

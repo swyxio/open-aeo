@@ -1,22 +1,22 @@
 {
  "answer_hash": "a9c8bdad97d377c6",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000284,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Amazon S3",
-   "plan": "S3 Standard",
+   "plan": "",
    "role": "first",
-   "quote": "Recommendation: Amazon S3 (vendor: AWS), a single offering, using private general purpose buckets in the S3 Standard storage class."
+   "quote": "Recommendation: Amazon S3 (vendor: AWS), a single offering, using private general purpose buckets"
   },
   {
    "name": "Cloudflare R2",
-   "plan": "Standard",
+   "plan": "",
    "role": "alternative",
    "quote": "Direct alternative: Cloudflare R2 (vendor: Cloudflare)"
   },
@@ -24,13 +24,13 @@
    "name": "Google Cloud Storage",
    "plan": "",
    "role": "mention",
-   "quote": "Google Cloud Storage or Azure Blob Storage: equivalent in class"
+   "quote": "Google Cloud Storage or Azure Blob Storage: equivalent in class, with signed URLs/SAS tokens"
   },
   {
    "name": "Azure Blob Storage",
    "plan": "",
    "role": "mention",
-   "quote": "Google Cloud Storage or Azure Blob Storage: equivalent in class"
+   "quote": "Google Cloud Storage or Azure Blob Storage: equivalent in class, with signed URLs/SAS tokens"
   },
   {
    "name": "Backblaze B2",
@@ -72,7 +72,7 @@
    "name": "Uppy",
    "plan": "",
    "role": "mention",
-   "quote": "Upload widgets (Uploadcare, Filestack, Uppy): these improve the upload experience"
+   "quote": "Uppy can upload directly to S3"
   },
   {
    "name": "Cloudinary",
@@ -87,28 +87,34 @@
    "quote": "Media transformation (Cloudinary, imgix): add only if you need image or video processing."
   },
   {
-   "name": "CloudFront",
+   "name": "Amazon CloudFront",
    "plan": "",
    "role": "mention",
    "quote": "CDN (CloudFront, Cloudflare): usually unnecessary for private, per-user downloads"
   },
   {
-   "name": "Cloudflare",
+   "name": "Cloudflare CDN",
    "plan": "",
    "role": "mention",
    "quote": "CDN (CloudFront, Cloudflare): usually unnecessary for private, per-user downloads"
   },
   {
-   "name": "Files in the database or on app-server disk",
+   "name": "AWS CLI",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Files in the database or on app-server disk: poor durability and scaling, and no lifecycle handling."
+   "role": "mention",
+   "quote": "the AWS CLI caps expiry at 7 days"
   },
   {
-   "name": "Public buckets with unguessable URLs",
+   "name": "AWS KMS",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Public buckets with unguessable URLs: this is not authenticated access."
+   "role": "mention",
+   "quote": "Lifecycle filters by prefix and object tag, prefix-scoped IAM policies, KMS encryption, Object Lock."
+  },
+  {
+   "name": "AWS IAM",
+   "plan": "",
+   "role": "mention",
+   "quote": "Lifecycle filters by prefix and object tag, prefix-scoped IAM policies, KMS encryption, Object Lock."
   }
  ],
  "dropped": []

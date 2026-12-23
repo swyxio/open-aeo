@@ -1,9 +1,9 @@
 {
  "answer_hash": "35835c0e01a41721",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000389,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,85 +12,127 @@
    "name": "Instructor",
    "plan": "",
    "role": "first",
-   "quote": "Instructor (the open-source `instructor` Python package, MIT-licensed"
+   "quote": "**Instructor** (the open-source `instructor` Python package"
   },
   {
    "name": "openai",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "for OpenAI that is the `openai` Python package, which Instructor carries as a core dependency"
   },
   {
    "name": "anthropic",
    "plan": "",
-   "role": "mention",
-   "quote": "for other providers you install that vendor's SDK (e.g. `anthropic`"
+   "role": "example",
+   "quote": "for other providers you install that vendor's SDK (e.g. `anthropic`, `google-genai`, `mistralai`, `groq`, `boto3` for Bedrock)"
   },
   {
    "name": "google-genai",
    "plan": "",
-   "role": "mention",
-   "quote": "`google-genai`, `mistralai`, `groq`, `boto3` for Bedrock"
+   "role": "example",
+   "quote": "for other providers you install that vendor's SDK (e.g. `anthropic`, `google-genai`, `mistralai`, `groq`, `boto3` for Bedrock)"
   },
   {
    "name": "mistralai",
    "plan": "",
-   "role": "mention",
-   "quote": "`google-genai`, `mistralai`, `groq`, `boto3` for Bedrock"
+   "role": "example",
+   "quote": "for other providers you install that vendor's SDK (e.g. `anthropic`, `google-genai`, `mistralai`, `groq`, `boto3` for Bedrock)"
   },
   {
    "name": "groq",
    "plan": "",
-   "role": "mention",
-   "quote": "`google-genai`, `mistralai`, `groq`, `boto3` for Bedrock"
+   "role": "example",
+   "quote": "for other providers you install that vendor's SDK (e.g. `anthropic`, `google-genai`, `mistralai`, `groq`, `boto3` for Bedrock)"
   },
   {
    "name": "boto3",
    "plan": "",
+   "role": "example",
+   "quote": "for other providers you install that vendor's SDK (e.g. `anthropic`, `google-genai`, `mistralai`, `groq`, `boto3` for Bedrock)"
+  },
+  {
+   "name": "cohere",
+   "plan": "",
+   "role": "example",
+   "quote": "`anthropic`, `google-genai`, `mistralai`, `groq`, `cohere`, `cerebras-cloud-sdk`, `boto3`, etc."
+  },
+  {
+   "name": "cerebras-cloud-sdk",
+   "plan": "",
+   "role": "example",
+   "quote": "`anthropic`, `google-genai`, `mistralai`, `groq`, `cohere`, `cerebras-cloud-sdk`, `boto3`, etc."
+  },
+  {
+   "name": "Pydantic",
+   "plan": "",
    "role": "mention",
-   "quote": "`google-genai`, `mistralai`, `groq`, `boto3` for Bedrock"
+   "quote": "Pydantic models written by your team"
   },
   {
    "name": "Pydantic AI",
    "plan": "",
    "role": "alternative",
-   "quote": "Pydantic AI — the strongest co-primary candidate on pure capability."
+   "quote": "**Pydantic AI** — the strongest co-primary candidate on pure capability."
   },
   {
    "name": "BAML",
    "plan": "",
    "role": "alternative",
-   "quote": "BAML (Boundary) — meets the job with a different philosophy"
+   "quote": "**BAML (Boundary)** — meets the job with a different philosophy"
   },
   {
    "name": "Outlines",
    "plan": "",
    "role": "mention",
-   "quote": "Outlines (dottxt-ai) — I would revisit this **only if"
+   "quote": "**Outlines (dottxt-ai)** — I would revisit this"
   },
   {
    "name": "tenacity",
    "plan": "",
    "role": "mention",
-   "quote": "`tenacity` — already Instructor's retry dependency"
+   "quote": "**`tenacity`** — already Instructor's retry dependency"
+  },
+  {
+   "name": "token_budget",
+   "plan": "",
+   "role": "mention",
+   "quote": "**`token_budget`** (Instructor feature) — per-call ceiling on cumulative spend across retries."
   },
   {
    "name": "LangChain",
    "plan": "",
    "role": "avoid_here",
-   "quote": "I reject it *for this brief* because you'd take a `Runnable` framework dependency"
+   "quote": "**LangChain / LlamaIndex `with_structured_output`**"
   },
   {
    "name": "LlamaIndex",
    "plan": "",
    "role": "avoid_here",
-   "quote": "LangChain / LlamaIndex `with_structured_output`"
+   "quote": "**LangChain / LlamaIndex `with_structured_output`**"
+  },
+  {
+   "name": "Guardrails",
+   "plan": "",
+   "role": "example",
+   "quote": "Guardrails / input-output firewall frameworks"
   },
   {
    "name": "DSPy",
    "plan": "",
    "role": "avoid_here",
-   "quote": "DSPy — belongs to prompt/model optimisation, not this requirement; out of scope."
+   "quote": "**DSPy** — belongs to prompt/model optimisation, not this requirement"
+  },
+  {
+   "name": "OpenRouter",
+   "plan": "",
+   "role": "mention",
+   "quote": "Instructor can also target OpenRouter, LiteLLM, Azure OpenAI, Bedrock, Vertex and OpenAI-compatible gateways via `base_url`"
+  },
+  {
+   "name": "LiteLLM",
+   "plan": "",
+   "role": "mention",
+   "quote": "Instructor can also target OpenRouter, LiteLLM, Azure OpenAI, Bedrock, Vertex and OpenAI-compatible gateways via `base_url`"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "167b583739f7a5bd",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00055,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,14 +15,14 @@
    "quote": "use **turbopuffer** as the retrieval store, on the **Scale** plan"
   },
   {
-   "name": "Pinecone serverless document indexes",
+   "name": "Pinecone",
    "plan": "Standard",
    "role": "alternative",
    "quote": "**Pinecone serverless document indexes**, on **Standard** unless Enterprise controls are required."
   },
   {
-   "name": "Azure AI Search Serverless",
-   "plan": "",
+   "name": "Azure AI Search",
+   "plan": "Serverless",
    "role": "mention",
    "quote": "**Azure AI Search Serverless** (Microsoft currently brands this Foundry IQ) becomes relevant if the company must run on Azure"
   },
@@ -30,17 +30,17 @@
    "name": "Weaviate Cloud",
    "plan": "",
    "role": "mention",
-   "quote": "**Weaviate Cloud** becomes relevant if the team wants Weaviate’s hybrid search and native tenants"
+   "quote": "**Weaviate Cloud** becomes relevant if the team wants Weaviate’s hybrid search"
   },
   {
-   "name": "Zilliz Cloud Serverless",
-   "plan": "",
+   "name": "Zilliz Cloud",
+   "plan": "Serverless",
    "role": "mention",
    "quote": "**Zilliz Cloud Serverless** becomes relevant if GCP `us-west1` is acceptable and partition-key isolation is enough."
   },
   {
-   "name": "Qdrant Serverless",
-   "plan": "",
+   "name": "Qdrant",
+   "plan": "Serverless",
    "role": "mention",
    "quote": "**Qdrant Serverless** is a future option only."
   },
@@ -48,25 +48,13 @@
    "name": "Vespa Cloud",
    "plan": "Premium",
    "role": "avoid_here",
-   "quote": "Vespa Cloud bills allocated vCPU, memory, and disk; Premium has a **$20,000/month** minimum, which is already over this budget."
+   "quote": "Vespa Cloud bills allocated vCPU, memory, and disk; Premium has a **$20,000/month** minimum"
   },
   {
-   "name": "Elasticsearch Vector Database",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Elasticsearch Vector Database** projects are capped at **1 TB**, and that limit is marked not adjustable."
-  },
-  {
-   "name": "Elasticsearch Serverless",
-   "plan": "",
+   "name": "Elasticsearch",
+   "plan": "Serverless",
    "role": "avoid_here",
    "quote": "**Elasticsearch Serverless** keeps a search baseline provisioned so data stays queryable"
-  },
-  {
-   "name": "Azure AI Search Dedicated",
-   "plan": "S3 HD",
-   "role": "avoid_here",
-   "quote": "**Azure AI Search Dedicated S3 HD** is built for many small indexes, but one service tops out at **3,000** indexes"
   }
  ],
  "dropped": []

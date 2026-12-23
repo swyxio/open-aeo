@@ -1,24 +1,24 @@
 {
  "answer_hash": "b12ab703fac974ab",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000604,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Server-Sent Events",
+   "name": "Server-Sent Events (SSE)",
    "plan": "",
    "role": "first",
-   "quote": "I would use **first-party Server-Sent Events (SSE) over HTTP/2** as the browser realtime transport"
+   "quote": "SSE is the preferred candidate because the required realtime flow is specifically"
   },
   {
    "name": "Pusher Channels",
    "plan": "Pro",
    "role": "alternative",
-   "quote": "**Pusher Channels** is a direct alternative that meets the current requirements."
+   "quote": "I would switch to Pusher Channels if minimizing operational work and time-to-production mattered more than avoiding a recurring external dependency."
   },
   {
    "name": "Ably Pub/Sub",
@@ -36,25 +36,13 @@
    "name": "Socket.IO",
    "plan": "",
    "role": "mention",
-   "quote": "Plain WebSockets or Socket.IO — conditional if requirements change."
+   "quote": "Socket.IO's own documentation shows that multi-node deployments introduce load-balancing"
   },
   {
    "name": "Web Push",
    "plan": "",
    "role": "mention",
-   "quote": "Web Push — complementary future component, not a replacement."
-  },
-  {
-   "name": "Kafka",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Kafka/Redpanda-style event streaming — rejected for this job."
-  },
-  {
-   "name": "Redpanda",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Kafka/Redpanda-style event streaming — rejected for this job."
+   "quote": "add Web Push/service workers or a notification product for that specific job"
   },
   {
    "name": "Redis",
@@ -67,6 +55,18 @@
    "plan": "",
    "role": "mention",
    "quote": "Redis, NATS, or an existing internal queue could serve this role"
+  },
+  {
+   "name": "Kafka",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Kafka/Redpanda-style event streaming — rejected for this job."
+  },
+  {
+   "name": "Redpanda",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Kafka/Redpanda-style event streaming — rejected for this job."
   }
  ],
  "dropped": []

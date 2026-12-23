@@ -1,9 +1,9 @@
 {
  "answer_hash": "9a089c3b2afbbc58",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000643,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,61 +12,43 @@
    "name": "Depot Container Builds",
    "plan": "Startup",
    "role": "first",
-   "quote": "I would choose **Depot Container Builds on Depot’s Startup plan**"
+   "quote": "I would choose Depot Container Builds on Depot’s Startup plan"
   },
   {
    "name": "Docker Build Cloud",
-   "plan": "Team",
+   "plan": "",
    "role": "alternative",
-   "quote": "**Docker Build Cloud** is the closest direct alternative and arguably the most “native Docker” option."
+   "quote": "Docker Build Cloud is the closest direct alternative"
+  },
+  {
+   "name": "GitHub-hosted runners",
+   "plan": "",
+   "role": "alternative",
+   "quote": "GitHub-native Buildx with GitHub-hosted ARM runners — fallback, not preferred"
   },
   {
    "name": "GitHub Actions",
    "plan": "",
    "role": "mention",
-   "quote": "**Existing GitHub Actions** — PR triggers, job orchestration, registry authentication."
+   "quote": "Existing GitHub Actions — PR triggers, job orchestration, registry authentication"
   },
   {
-   "name": "Depot’s GitHub Action",
+   "name": "Depot GitHub Action",
    "plan": "",
    "role": "mention",
-   "quote": "**Depot’s GitHub Action or Docker CLI plugin** — the integration component, not the service itself."
-  },
-  {
-   "name": "Docker CLI plugin",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Depot’s GitHub Action or Docker CLI plugin** — the integration component, not the service itself."
-  },
-  {
-   "name": "Depot CI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "This is **not** a recommendation for Depot CI or Depot’s GitHub Actions runners."
-  },
-  {
-   "name": "Depot’s GitHub Actions runners",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "This is **not** a recommendation for Depot CI or Depot’s GitHub Actions runners."
-  },
-  {
-   "name": "GitHub-native Buildx with GitHub-hosted ARM runners",
-   "plan": "",
-   "role": "mention",
-   "quote": "GitHub-native Buildx with GitHub-hosted ARM runners — fallback, not preferred"
-  },
-  {
-   "name": "Blacksmith",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Blacksmith — rejected for this job, relevant if replacing runners"
+   "quote": "It also provides `depot/build-push-action` for GitHub Actions"
   },
   {
    "name": "Self-hosted BuildKit",
    "plan": "",
    "role": "mention",
    "quote": "Self-hosted BuildKit — conditional future option"
+  },
+  {
+   "name": "Blacksmith",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Blacksmith — rejected for this job, relevant if replacing runners"
   }
  ],
  "dropped": []

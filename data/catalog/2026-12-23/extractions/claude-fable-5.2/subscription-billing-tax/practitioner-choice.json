@@ -1,9 +1,9 @@
 {
  "answer_hash": "6025bd2676cde4aa",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000304,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,38 +15,47 @@
    "quote": "I would choose Paddle Billing on the pay-as-you-go plan, with Paddle as the merchant of record"
   },
   {
+   "name": "Polar",
+   "plan": "Pro",
+   "role": "alternative",
+   "quote": "Polar (vendor and product; the Pro plan is the one I would look at) is also a merchant of record"
+  },
+  {
    "name": "Stripe Managed Payments",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Stripe Managed Payments (Stripe is merchant of record). Fees stack"
+   "quote": "Stripe Managed Payments (Stripe is merchant of record)"
   },
   {
    "name": "Stripe Billing",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Stripe Billing + Stripe Tax, with the company as merchant of record"
+   "quote": "Stripe Billing + Stripe Tax, with the company as merchant of record."
   },
   {
    "name": "Stripe Tax",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Stripe Billing + Stripe Tax, with the company as merchant of record"
-  }
- ],
- "dropped": [
-  {
-   "name": "Polar",
-   "plan": "Pro",
-   "role": "alternative",
-   "quote": "Direct alternative: Polar ... the Pro plan is the one I would look at",
-   "why": "quote not found in answer"
+   "quote": "Stripe Billing + Stripe Tax, with the company as merchant of record."
   },
   {
    "name": "m3ter",
    "plan": "",
    "role": "mention",
-   "quote": "Paddle partners with m3ter, a metering service ... I would add it only if usage pricing outgrows in-app counting",
-   "why": "quote not found in answer"
+   "quote": "Paddle partners with m3ter, a metering service (search result only)."
+  },
+  {
+   "name": "Paddle Retain",
+   "plan": "",
+   "role": "mention",
+   "quote": "Payment Recovery (retries, run through Paddle's Retain tooling)"
+  },
+  {
+   "name": "Lemon Squeezy",
+   "plan": "",
+   "role": "mention",
+   "quote": "I did not evaluate Lemon Squeezy or other merchant-of-record providers."
   }
- ]
+ ],
+ "dropped": []
 }

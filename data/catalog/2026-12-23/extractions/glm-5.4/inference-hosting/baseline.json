@@ -1,9 +1,9 @@
 {
  "answer_hash": "3a81841eeccfb4d7",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000229,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,19 @@
    "name": "Amazon SageMaker AI real-time endpoints",
    "plan": "",
    "role": "first",
-   "quote": "Preferred candidate: Amazon SageMaker AI real-time endpoints (provider: Amazon Web Services), hosting the team's chosen open-weight model"
+   "quote": "Amazon SageMaker AI real-time endpoints (provider: Amazon Web Services), hosting the team's chosen open-weight model"
   },
   {
    "name": "Azure Machine Learning managed online endpoints",
    "plan": "",
    "role": "alternative",
-   "quote": "Azure Machine Learning managed online endpoints (Microsoft). They deploy Hugging Face and custom models on managed GPU instances with autoscaling"
+   "quote": "They deploy Hugging Face and custom models on managed GPU instances with autoscaling"
   },
   {
    "name": "Vertex AI Model Garden self-deployed open models",
    "plan": "",
    "role": "alternative",
-   "quote": "Vertex AI Model Garden self-deployed open models (Google Cloud). Deployments run on a dedicated endpoint with autoscaling"
+   "quote": "Deployments run on a dedicated endpoint with autoscaling between a minimum and maximum replica count"
   },
   {
    "name": "Amazon Bedrock Custom Model Import",
@@ -36,13 +36,19 @@
    "name": "Modal",
    "plan": "",
    "role": "mention",
-   "quote": "Serverless GPU platforms such as Modal (provider: Modal). These become relevant if traffic is spiky and cold starts are acceptable."
+   "quote": "Serverless GPU platforms such as Modal (provider: Modal)."
   },
   {
    "name": "SageMaker Serverless Inference",
    "plan": "",
    "role": "avoid_here",
-   "quote": "SageMaker Serverless Inference. Despite its name, it has no GPU support, a maximum of 6 GB of memory"
+   "quote": "SageMaker Serverless Inference. Despite its name, it has no GPU support"
+  },
+  {
+   "name": "Amazon Bedrock",
+   "plan": "",
+   "role": "example",
+   "quote": "such as a base model in Amazon Bedrock or a managed partner model in Vertex AI"
   }
  ],
  "dropped": []

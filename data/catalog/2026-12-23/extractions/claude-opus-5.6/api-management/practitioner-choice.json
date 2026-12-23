@@ -1,9 +1,9 @@
 {
  "answer_hash": "9564317e12c9724f",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000271,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -17,20 +17,32 @@
   {
    "name": "Dedicated Cloud Gateways",
    "plan": "",
-   "role": "first",
-   "quote": "with its Dedicated Cloud Gateways as the default runtime"
+   "role": "mention",
+   "quote": "Dedicated Cloud Gateways, where Kong runs the gateways"
+  },
+  {
+   "name": "Self-hosted gateways",
+   "plan": "",
+   "role": "mention",
+   "quote": "Konnect also supports self-hosted gateways"
+  },
+  {
+   "name": "Serverless gateways",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Konnect's cheaper serverless gateways have no SLA"
   },
   {
    "name": "Zuplo",
    "plan": "",
    "role": "alternative",
-   "quote": "Closest rival: Zuplo. I would switch to it under the conditions below."
+   "quote": "Closest rival:** Zuplo. I would switch to it under the conditions below."
   },
   {
    "name": "Azure API Management",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative, conditional on Azure"
+   "quote": "You are committed to Azure. It covers keys, JWTs, quotas, routing, a portal and analytics"
   },
   {
    "name": "Google Apigee",
@@ -42,37 +54,13 @@
    "name": "Amazon API Gateway",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Not my default"
-  },
-  {
-   "name": "Self-run open-source gateway",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected as the complete solution"
-  },
-  {
-   "name": "Kong serverless gateways",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "I would not use them for production external APIs."
+   "quote": "AWS says usage plan limits are best-effort and that API keys should not be used for authentication"
   },
   {
    "name": "Redis",
    "plan": "",
    "role": "mention",
    "quote": "Redis, for shared rate-limit counters."
-  },
-  {
-   "name": "identity provider",
-   "plan": "",
-   "role": "mention",
-   "quote": "An identity provider, if consumers need OAuth or OpenID Connect."
-  },
-  {
-   "name": "web application firewall",
-   "plan": "",
-   "role": "mention",
-   "quote": "A web application firewall or DDoS protection."
   }
  ],
  "dropped": []

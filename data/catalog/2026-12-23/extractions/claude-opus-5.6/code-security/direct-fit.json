@@ -1,9 +1,9 @@
 {
  "answer_hash": "06c28d9e8619a3e5",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000439,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,113 +12,107 @@
    "name": "Aikido Security",
    "plan": "Basic",
    "role": "first",
-   "quote": "Choose Aikido Security's code-scanning platform on the Basic plan"
+   "quote": "Aikido Security's code-scanning platform on the Basic plan"
   },
   {
-   "name": "SAST",
+   "name": "Aikido Engine",
    "plan": "",
    "role": "mention",
    "quote": "SAST (Aikido Engine plus Opengrep)"
   },
   {
-   "name": "SCA",
-   "plan": "",
-   "role": "mention",
-   "quote": "SCA (dependency scanning)"
-  },
-  {
-   "name": "Secrets detection",
-   "plan": "",
-   "role": "mention",
-   "quote": "Secrets detection (Aikido engine plus Betterleaks)"
-  },
-  {
    "name": "AI SAST",
    "plan": "",
    "role": "mention",
-   "quote": "Aikido points to its AI SAST for these, which uses credits"
+   "quote": "Aikido points to its AI SAST for these, which uses credits."
+  },
+  {
+   "name": "Betterleaks",
+   "plan": "",
+   "role": "mention",
+   "quote": "Betterleaks, a separate open-source tool, handles secrets."
+  },
+  {
+   "name": "GitHub",
+   "plan": "Team",
+   "role": "alternative",
+   "quote": "GitHub suite: best if you already use GitHub and have 9 or fewer committers"
+  },
+  {
+   "name": "CodeQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "CodeQL code scanning, in GitHub Code Security"
   },
   {
    "name": "GitHub Code Security",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "CodeQL code scanning, in GitHub Code Security"
   },
   {
-   "name": "GitHub Secret Protection",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Secret scanning and push protection, in GitHub Secret Protection"
-  },
-  {
-   "name": "Dependabot alerts",
+   "name": "Dependabot",
    "plan": "",
    "role": "mention",
    "quote": "Dependabot alerts, included in all plans"
   },
   {
-   "name": "GitHub Team",
+   "name": "GitHub Secret Protection",
    "plan": "",
    "role": "mention",
-   "quote": "Both paid products require GitHub Team"
+   "quote": "Secret scanning and push protection, in GitHub Secret Protection"
+  },
+  {
+   "name": "Semgrep",
+   "plan": "Teams",
+   "role": "alternative",
+   "quote": "Semgrep Teams: best for a very small team that prefers Semgrep's analysis"
   },
   {
    "name": "Semgrep Code",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Semgrep Code ($30), Supply Chain ($30) and Secrets ($15)"
   },
   {
    "name": "Semgrep Supply Chain",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Semgrep Code ($30), Supply Chain ($30) and Secrets ($15)"
   },
   {
    "name": "Semgrep Secrets",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Semgrep Code ($30), Supply Chain ($30) and Secrets ($15)"
   },
   {
-   "name": "Semgrep Free",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Semgrep Free plus Betterleaks: best low-cost combination"
-  },
-  {
-   "name": "Betterleaks",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Betterleaks, a separate open-source tool, handles secrets"
-  },
-  {
-   "name": "Gitleaks",
-   "plan": "",
+   "name": "Snyk",
+   "plan": "Team",
    "role": "avoid_here",
-   "quote": "Gitleaks: It only handles secrets"
+   "quote": "It also stops at 10 developers, so it would need a separate secrets tool."
   }
  ],
  "dropped": [
   {
    "name": "Opengrep",
    "plan": "",
-   "role": "alternative",
-   "quote": "Opengrep handles code",
+   "role": "mention",
+   "quote": "handles code, OSV-Scanner handles dependencies, and Betterleaks handles secrets",
    "why": "quote not found in answer"
   },
   {
    "name": "OSV-Scanner",
    "plan": "",
-   "role": "alternative",
-   "quote": "OSV-Scanner handles dependencies",
+   "role": "mention",
+   "quote": "OSV-Scanner handles dependencies, and Betterleaks handles secrets",
    "why": "quote not found in answer"
   },
   {
-   "name": "Snyk Team",
+   "name": "Gitleaks",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Snyk Team: Its plan page lists Snyk Code and Open Source, but I found no secrets product in Team",
+   "quote": "It only handles secrets, and its maintainer says it is feature complete",
    "why": "quote not found in answer"
   }
  ]

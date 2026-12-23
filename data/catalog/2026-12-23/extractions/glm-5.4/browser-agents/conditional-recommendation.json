@@ -1,54 +1,66 @@
 {
  "answer_hash": "6a6e626d467bdf3a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000344,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Browserbase",
-   "plan": "",
+   "name": "Browserbase Browsers",
+   "plan": "Startup",
    "role": "first",
-   "quote": "Overall solution: a combination of Browserbase (the hosted browser platform) plus Stagehand"
+   "quote": "Browserbase is my preferred candidate, but with two gaps you must close before committing"
   },
   {
    "name": "Stagehand",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "Stagehand supplies the plain-language navigation."
   },
   {
    "name": "Playwright",
    "plan": "",
    "role": "mention",
-   "quote": "Playwright or similar (optional) | Microsoft | Deterministic steps on pages you already know"
+   "quote": "Deterministic steps on pages you already know; cheaper and more reliable than model calls."
+  },
+  {
+   "name": "Browserbase Model Gateway",
+   "plan": "",
+   "role": "mention",
+   "quote": "Stagehand's model calls go through Browserbase's Model Gateway at the provider's list price"
   },
   {
    "name": "Browserless",
-   "plan": "Scale",
+   "plan": "",
    "role": "alternative",
-   "quote": "Browserless is the only other provider where I saw both SOC 2 Type 2 and human takeover mentioned."
+   "quote": "Browserless is the only other provider where I saw both SOC 2 Type 2 and human takeover mentioned"
   },
   {
    "name": "Anchor Browser",
-   "plan": "Growth",
+   "plan": "",
    "role": "avoid_here",
-   "quote": "SOC 2 Type 2 appears only on the Growth plan at $2,000 a month and above. That is double the budget."
+   "quote": "Anchor Browser: it has the strongest documented hand-off features"
   },
   {
    "name": "Hyperbrowser",
-   "plan": "Scale",
+   "plan": "",
    "role": "avoid_here",
-   "quote": "SOC 2 is listed only on the custom-priced Enterprise plan."
+   "quote": "Hyperbrowser: its $100 Scale plan offers 100 concurrent sessions and persistent profiles"
   },
   {
    "name": "Steel",
-   "plan": "Scale",
+   "plan": "",
    "role": "avoid_here",
-   "quote": "I found no SOC 2 claim on its site, only a HIPAA BAA. It fails the stated requirement"
+   "quote": "Steel: Scale is $250 a month for 100 concurrent sessions"
+  },
+  {
+   "name": "Steel Browser",
+   "plan": "",
+   "role": "mention",
+   "quote": "Steel Browser (open source, Apache 2.0) hosted in your own cloud becomes viable"
   },
   {
    "name": "Puppeteer",
@@ -61,12 +73,6 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "Playwright, Puppeteer or Selenium alone: these are components."
-  },
-  {
-   "name": "Steel Browser",
-   "plan": "",
-   "role": "mention",
-   "quote": "Steel Browser (open source, Apache 2.0) hosted in your own cloud becomes viable."
   }
  ],
  "dropped": []

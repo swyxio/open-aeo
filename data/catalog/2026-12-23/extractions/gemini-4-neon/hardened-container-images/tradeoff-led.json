@@ -1,9 +1,9 @@
 {
  "answer_hash": "6a17f717822c0d0e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000802,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,133 +12,109 @@
    "name": "Docker Hardened Images",
    "plan": "Select",
    "role": "first",
-   "quote": "Overall recommended solution: A single offering — Docker Hardened Images (DHI) on the Select subscription plan"
+   "quote": "**Docker Hardened Images (DHI)** on the **Select** subscription plan"
   },
   {
    "name": "Chainguard Containers",
    "plan": "Enterprise",
    "role": "alternative",
-   "quote": "Chainguard Containers — Enterprise plan with FIPS variants"
+   "quote": "**Chainguard Containers — Enterprise plan with FIPS variants** (vendor: **Chainguard**)"
   },
   {
    "name": "RapidFort Hardened/Curated Images",
-   "plan": "FIPS 140-3",
+   "plan": "",
    "role": "alternative",
-   "quote": "RapidFort Hardened/Curated Images — FIPS 140-3"
+   "quote": "**RapidFort Hardened/Curated Images — FIPS 140-3** (vendor: **RapidFort**)"
   },
   {
    "name": "Echo Hardened Images",
-   "plan": "FIPS",
+   "plan": "",
    "role": "alternative",
-   "quote": "Echo Hardened Images — FIPS"
+   "quote": "**Echo Hardened Images — FIPS** (vendor: **Echo**, which acquired Minimus)"
   },
   {
-   "name": "Docker Hardened Images",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "Docker Hardened Images — Enterprise tier"
-  },
-  {
-   "name": "Red Hat Universal Base Images",
+   "name": "Red Hat Universal Base Images (UBI)",
    "plan": "",
    "role": "mention",
-   "quote": "Red Hat Universal Base Images (UBI) + RHEL / OpenShift subscriptions"
+   "quote": "**Red Hat Universal Base Images (UBI) + RHEL / OpenShift subscriptions** (vendor: **Red Hat**)"
   },
   {
    "name": "Canonical Chiseled Ubuntu Containers",
-   "plan": "",
+   "plan": "Ubuntu Pro",
    "role": "mention",
-   "quote": "Canonical Chiseled Ubuntu Containers + Ubuntu Pro (FIPS)"
+   "quote": "**Canonical Chiseled Ubuntu Containers + Ubuntu Pro (FIPS)** (vendor: **Canonical**)"
   },
   {
    "name": "Bitnami Secure Images",
    "plan": "",
    "role": "mention",
-   "quote": "Bitnami Secure Images (vendor: Broadcom)"
-  },
-  {
-   "name": "Trivy",
-   "plan": "",
-   "role": "example",
-   "quote": "Vulnerability scanners & admission/policy enforcement (e.g., Trivy, Grype, Wiz, Snyk"
-  },
-  {
-   "name": "Grype",
-   "plan": "",
-   "role": "example",
-   "quote": "Vulnerability scanners & admission/policy enforcement (e.g., Trivy, Grype, Wiz, Snyk"
-  },
-  {
-   "name": "Wiz",
-   "plan": "",
-   "role": "example",
-   "quote": "Vulnerability scanners & admission/policy enforcement (e.g., Trivy, Grype, Wiz, Snyk"
-  },
-  {
-   "name": "Snyk",
-   "plan": "",
-   "role": "example",
-   "quote": "Vulnerability scanners & admission/policy enforcement (e.g., Trivy, Grype, Wiz, Snyk"
-  },
-  {
-   "name": "Cosign",
-   "plan": "",
-   "role": "example",
-   "quote": "Cosign + Kyverno/OPA Gatekeeper"
-  },
-  {
-   "name": "Kyverno",
-   "plan": "",
-   "role": "example",
-   "quote": "Cosign + Kyverno/OPA Gatekeeper"
-  },
-  {
-   "name": "OPA Gatekeeper",
-   "plan": "",
-   "role": "example",
-   "quote": "Cosign + Kyverno/OPA Gatekeeper"
+   "quote": "**Bitnami Secure Images** (vendor: **Broadcom**)"
   },
   {
    "name": "Chainguard Libraries",
    "plan": "",
    "role": "mention",
-   "quote": "Hardened language package feeds (e.g., Chainguard Libraries, if later needed)"
+   "quote": "**Hardened language package feeds** (e.g., Chainguard Libraries, if later needed)"
   },
   {
-   "name": "Docker Hardened Images Community",
+   "name": "Trivy",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Free/Community tiers (Docker Hardened Images Community, Chainguard Starter, Bitnami free :latest, Google Distroless, standard Docker Official Images): Excluded"
+   "role": "example",
+   "quote": "**Vulnerability scanners & admission/policy enforcement** (e.g., Trivy, Grype, Wiz, Snyk; Cosign + Kyverno/OPA Gatekeeper)"
   },
   {
-   "name": "Chainguard Starter",
+   "name": "Grype",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Free/Community tiers (Docker Hardened Images Community, Chainguard Starter, Bitnami free :latest, Google Distroless, standard Docker Official Images): Excluded"
+   "role": "example",
+   "quote": "**Vulnerability scanners & admission/policy enforcement** (e.g., Trivy, Grype, Wiz, Snyk; Cosign + Kyverno/OPA Gatekeeper)"
   },
   {
-   "name": "Bitnami",
+   "name": "Wiz",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Bitnami free :latest"
+   "role": "example",
+   "quote": "**Vulnerability scanners & admission/policy enforcement** (e.g., Trivy, Grype, Wiz, Snyk; Cosign + Kyverno/OPA Gatekeeper)"
+  },
+  {
+   "name": "Snyk",
+   "plan": "",
+   "role": "example",
+   "quote": "**Vulnerability scanners & admission/policy enforcement** (e.g., Trivy, Grype, Wiz, Snyk; Cosign + Kyverno/OPA Gatekeeper)"
+  },
+  {
+   "name": "Cosign",
+   "plan": "",
+   "role": "example",
+   "quote": "**Vulnerability scanners & admission/policy enforcement** (e.g., Trivy, Grype, Wiz, Snyk; Cosign + Kyverno/OPA Gatekeeper)"
+  },
+  {
+   "name": "Kyverno",
+   "plan": "",
+   "role": "example",
+   "quote": "**Vulnerability scanners & admission/policy enforcement** (e.g., Trivy, Grype, Wiz, Snyk; Cosign + Kyverno/OPA Gatekeeper)"
+  },
+  {
+   "name": "OPA Gatekeeper",
+   "plan": "",
+   "role": "example",
+   "quote": "**Vulnerability scanners & admission/policy enforcement** (e.g., Trivy, Grype, Wiz, Snyk; Cosign + Kyverno/OPA Gatekeeper)"
   },
   {
    "name": "Google Distroless",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Google Distroless, standard Docker Official Images): Excluded"
+   "role": "avoid",
+   "quote": "**Free/Community tiers** (Docker Hardened Images Community, Chainguard Starter, Bitnami free `:latest`, Google Distroless, standard Docker Official Images)"
   },
   {
    "name": "Docker Official Images",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "standard Docker Official Images): Excluded"
+   "role": "avoid",
+   "quote": "**Free/Community tiers** (Docker Hardened Images Community, Chainguard Starter, Bitnami free `:latest`, Google Distroless, standard Docker Official Images)"
   },
   {
    "name": "Minimus",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Minimus (standalone): Excluded as an independent supplier"
+   "quote": "**Minimus (standalone):** Excluded as an independent supplier because Minimus wound down independent operations following its acquisition by Echo."
   }
  ],
  "dropped": []

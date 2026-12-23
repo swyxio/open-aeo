@@ -1,9 +1,9 @@
 {
  "answer_hash": "0d17b65e56004716",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000209,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -13,6 +13,12 @@
    "plan": "",
    "role": "first",
    "quote": "Use GitHub Actions as the pipeline orchestrator, with the repository hosted on GitHub."
+  },
+  {
+   "name": "GitHub",
+   "plan": "",
+   "role": "mention",
+   "quote": "GitHub is the vendor and repository host"
   },
   {
    "name": "GitLab CI/CD",
@@ -48,13 +54,19 @@
    "name": "Jenkins",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Jenkins: consider it if you need full self-hosting and have people to maintain it. Otherwise, I would reject it because of the upkeep."
+   "quote": "Otherwise, I would reject it because of the upkeep."
   },
   {
    "name": "Argo CD",
    "plan": "",
    "role": "mention",
    "quote": "Argo CD: a complementary deployment component if you adopt Kubernetes."
+  },
+  {
+   "name": "Docker",
+   "plan": "",
+   "role": "example",
+   "quote": "Package managers, test runners, Docker and release-version tools run inside the pipeline."
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "51da2a0166fae15c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000325,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,97 +12,103 @@
    "name": "instructor",
    "plan": "",
    "role": "first",
-   "quote": "Preferred overall solution: `instructor` (the structured-output / validate-and-retry layer)"
+   "quote": "Preferred overall solution: `instructor` (the structured-output / validate-and-retry layer) wrapping"
   },
   {
    "name": "pydantic",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "with `pydantic` models as the schema"
-  },
-  {
-   "name": "openai.OpenAI()",
-   "plan": "",
-   "role": "first",
-   "quote": "Provider SDK client — e.g. `openai.OpenAI()` / `AsyncOpenAI()`"
-  },
-  {
-   "name": "AsyncOpenAI()",
-   "plan": "",
-   "role": "first",
-   "quote": "`openai.OpenAI()` / `AsyncOpenAI()`"
-  },
-  {
-   "name": "anthropic.Anthropic()",
-   "plan": "",
-   "role": "first",
-   "quote": "`anthropic.Anthropic()`"
-  },
-  {
-   "name": "google-genai",
-   "plan": "",
-   "role": "first",
-   "quote": "`google-genai`"
-  },
-  {
-   "name": "mistralai",
-   "plan": "",
-   "role": "first",
-   "quote": "`mistralai`"
-  },
-  {
-   "name": "cohere.ClientV2",
-   "plan": "",
-   "role": "first",
-   "quote": "`cohere.ClientV2`"
   },
   {
    "name": "Pydantic AI",
    "plan": "",
    "role": "alternative",
-   "quote": "Pydantic AI is the one other option that genuinely satisfies"
+   "quote": "**Pydantic AI** is the one other option that genuinely satisfies"
   },
   {
-   "name": "BAML",
-   "plan": "",
-   "role": "mention",
-   "quote": "Same for BAML: a typed prompt DSL that generates clients"
-  },
-  {
-   "name": "OpenAI SDK's native client.chat.completions.parse",
+   "name": "openai",
    "plan": "",
    "role": "avoid_here",
-   "quote": "it validates but does not retry on a validation failure"
+   "quote": "**OpenAI SDK's native `client.chat.completions.parse(..., response_format=Model)`**"
+  },
+  {
+   "name": "anthropic",
+   "plan": "",
+   "role": "example",
+   "quote": "`anthropic.Anthropic()`, `google-genai`, `mistralai`, `cohere.ClientV2`"
+  },
+  {
+   "name": "google-genai",
+   "plan": "",
+   "role": "example",
+   "quote": "`anthropic.Anthropic()`, `google-genai`, `mistralai`, `cohere.ClientV2`"
+  },
+  {
+   "name": "mistralai",
+   "plan": "",
+   "role": "example",
+   "quote": "`anthropic.Anthropic()`, `google-genai`, `mistralai`, `cohere.ClientV2`"
+  },
+  {
+   "name": "cohere",
+   "plan": "",
+   "role": "example",
+   "quote": "`anthropic.Anthropic()`, `google-genai`, `mistralai`, `cohere.ClientV2`"
   },
   {
    "name": "Outlines",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Wrong tool for \"calls a model API,\""
+   "quote": "Wrong tool for \"calls a model API,\" and would be *complementary*"
   },
   {
-   "name": "LangChain with_structured_output",
+   "name": "vLLM",
+   "plan": "",
+   "role": "example",
+   "quote": "(local weights or a vLLM/TGI/SGLang server) and it ships no Pydantic retry loop"
+  },
+  {
+   "name": "TGI",
+   "plan": "",
+   "role": "example",
+   "quote": "(local weights or a vLLM/TGI/SGLang server) and it ships no Pydantic retry loop"
+  },
+  {
+   "name": "SGLang",
+   "plan": "",
+   "role": "example",
+   "quote": "(local weights or a vLLM/TGI/SGLang server) and it ships no Pydantic retry loop"
+  },
+  {
+   "name": "LangChain",
    "plan": "",
    "role": "avoid_here",
-   "quote": "drags a large abstraction over the client for a one-call job"
+   "quote": "works, but drags a large abstraction over the client for a one-call job"
   },
   {
    "name": "Guardrails AI",
    "plan": "",
    "role": "mention",
-   "quote": "Guardrails AI / hand-rolled `pydantic` + `tenacity`"
+   "quote": "**Guardrails AI / hand-rolled `pydantic` + `tenacity`** — the hand-rolled version is essentially reimplementing Instructor"
   },
   {
    "name": "tenacity",
    "plan": "",
    "role": "mention",
-   "quote": "hand-rolled `pydantic` + `tenacity`"
+   "quote": "**Guardrails AI / hand-rolled `pydantic` + `tenacity`** — the hand-rolled version is essentially reimplementing Instructor"
   },
   {
    "name": "LiteLLM",
    "plan": "",
    "role": "mention",
-   "quote": "not an alternative but a possible **complementary gateway**"
+   "quote": "not an alternative but a possible **complementary gateway** if/when you need one credential"
+  },
+  {
+   "name": "BAML",
+   "plan": "",
+   "role": "mention",
+   "quote": "Same for BAML: a typed prompt DSL that generates clients for Python/TypeScript"
   }
  ],
  "dropped": []

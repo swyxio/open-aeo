@@ -1,34 +1,34 @@
 {
  "answer_hash": "debba619b4dad955",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000242,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Typesense",
-   "plan": "self-hosted",
+   "plan": "",
    "role": "first",
-   "quote": "self-hosted Typesense as the search engine, deployed by your team (primary choice)"
+   "quote": "Recommendation: self-hosted Typesense as the search engine, deployed by your team (primary choice)"
   },
   {
    "name": "Typesense Cloud",
    "plan": "",
    "role": "alternative",
-   "quote": "Verified managed alternative: Typesense Cloud (co-primary if you don't want to operate it)"
+   "quote": "Typesense Cloud (co-primary if you don't want to operate it)"
   },
   {
    "name": "Meilisearch",
    "plan": "",
-   "role": "alternative",
-   "quote": "Conditional alternative: Meilisearch (self-hosted or Cloud)"
+   "role": "mention",
+   "quote": "I would switch to Meilisearch if its developer ergonomics/simplicity matter more to you"
   },
   {
    "name": "Algolia",
-   "plan": "Grow",
+   "plan": "",
    "role": "avoid_here",
    "quote": "Rejected for this job: Algolia (hosted, not open source)"
   },
@@ -36,13 +36,19 @@
    "name": "Elasticsearch",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional future option: Elasticsearch / OpenSearch"
+   "quote": "Choose this only if requirements grow toward complex relevance tuning"
   },
   {
    "name": "OpenSearch",
    "plan": "",
    "role": "mention",
-   "quote": "Self-hosted and open-source (OpenSearch; Elastic's licence is not OSI-open)"
+   "quote": "Choose this only if requirements grow toward complex relevance tuning"
+  },
+  {
+   "name": "InstantSearch",
+   "plan": "",
+   "role": "mention",
+   "quote": "Typesense ships an InstantSearch adapter and Meilisearch has its own"
   }
  ],
  "dropped": []

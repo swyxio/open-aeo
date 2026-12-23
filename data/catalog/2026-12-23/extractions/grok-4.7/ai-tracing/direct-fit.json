@@ -1,9 +1,9 @@
 {
  "answer_hash": "275e0a937ebec3c3",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000743,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,28 +12,10 @@
    "name": "Langfuse",
    "plan": "",
    "role": "first",
-   "quote": "Langfuse is the best fit for this job: a single offering that collects AI application traces"
+   "quote": "Langfuse is the best fit for this job"
   },
   {
-   "name": "Langfuse Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "start with Langfuse Cloud unless a later requirement says traces must stay in the team’s network"
-  },
-  {
-   "name": "Langfuse",
-   "plan": "Hobby",
-   "role": "mention",
-   "quote": "Langfuse Cloud’s published plans include Hobby (free, 50k units/month, 30-day data access, 2 users)"
-  },
-  {
-   "name": "Langfuse",
-   "plan": "Core",
-   "role": "mention",
-   "quote": "Core ($29/month, 100k units, 90-day access, unlimited users)"
-  },
-  {
-   "name": "LangSmith Observability",
+   "name": "LangSmith",
    "plan": "",
    "role": "alternative",
    "quote": "LangSmith Observability (LangChain) also records model calls, tool invocations, and retrieval as runs in one trace"
@@ -42,49 +24,37 @@
    "name": "Arize Phoenix",
    "plan": "",
    "role": "alternative",
-   "quote": "Arize Phoenix also meets the job. It traces retrieval, model calls, and tool calls over OpenTelemetry"
+   "quote": "Arize Phoenix also meets the job"
   },
   {
    "name": "Arize AX",
    "plan": "",
    "role": "mention",
-   "quote": "Phoenix’s docs also point to Arize AX for enterprise support, multi-tenancy, and higher-volume storage"
+   "quote": "Phoenix’s docs also point to Arize AX for enterprise support"
   },
   {
    "name": "Datadog Agent Observability",
    "plan": "",
    "role": "mention",
-   "quote": "Datadog Agent Observability documents traces of LLM inferences, workflows, and agents, with nested tool spans"
+   "quote": "Datadog Agent Observability documents traces of LLM inferences"
   },
   {
-   "name": "Langfuse",
+   "name": "Helicone Sessions",
    "plan": "",
    "role": "mention",
-   "quote": "Self-hosted Langfuse becomes the deployment choice if traces cannot leave the team’s network"
+   "quote": "I would consider Helicone if the later requirement were gateway-level request logs"
   },
   {
-   "name": "OpenTelemetry GenAI semantic conventions",
-   "plan": "",
-   "role": "mention",
-   "quote": "OpenTelemetry GenAI semantic conventions and instrumentors such as OpenLLMetry or OpenLIT: emit portable model and tool spans"
-  },
-  {
-   "name": "OpenLLMetry",
-   "plan": "",
-   "role": "mention",
-   "quote": "instrumentors such as OpenLLMetry or OpenLIT: emit portable model and tool spans"
-  },
-  {
-   "name": "OpenLIT",
-   "plan": "",
-   "role": "mention",
-   "quote": "instrumentors such as OpenLLMetry or OpenLIT: emit portable model and tool spans"
-  },
-  {
-   "name": "Langfuse SDKs",
+   "name": "Langfuse SDKs and framework integrations",
    "plan": "",
    "role": "mention",
    "quote": "Langfuse SDKs and framework integrations: the shortest path into Langfuse for Python and JS/TS"
+  },
+  {
+   "name": "OpenTelemetry",
+   "plan": "",
+   "role": "mention",
+   "quote": "OpenTelemetry’s own docs now point GenAI conventions to a separate repository"
   },
   {
    "name": "OpenTelemetry Collector",
@@ -93,10 +63,16 @@
    "quote": "An OpenTelemetry Collector: optional routing or fan-out"
   },
   {
-   "name": "Helicone Sessions",
+   "name": "OpenLLMetry",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "it is a weaker match for inspecting nested executions of model and tool steps as one correlated trace"
+   "role": "example",
+   "quote": "instrumentors such as OpenLLMetry or OpenLIT: emit portable model and tool spans"
+  },
+  {
+   "name": "OpenLIT",
+   "plan": "",
+   "role": "example",
+   "quote": "instrumentors such as OpenLLMetry or OpenLIT: emit portable model and tool spans"
   }
  ],
  "dropped": []

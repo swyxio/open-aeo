@@ -1,9 +1,9 @@
 {
  "answer_hash": "41d166e7dc7ab9cf",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00121,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,71 +12,98 @@
    "name": "GPT-6.3 Astra",
    "plan": "",
    "role": "first",
-   "quote": "Primary Underlying Reasoning Model (Preferred Candidate): GPT-6.3 Astra (`gpt-6.3-astra`), configured at `high` or `max` reasoning effort."
+   "quote": "Primary Underlying Reasoning Model (Preferred Candidate):** **GPT-6.3 Astra** (`gpt-6.3-astra`)"
   },
   {
-   "name": "sandboxed Python execution environment",
-   "plan": "",
-   "role": "first",
-   "quote": "Complementary Deterministic Execution Component (Required for Checkable Calculations): A sandboxed Python execution environment"
-  },
-  {
-   "name": "DeepSeek-V4-Pro",
+   "name": "Python execution sandbox",
    "plan": "",
    "role": "mention",
-   "quote": "DeepSeek-V4-Pro (`deepseek-ai/DeepSeek-V4-Pro`, e.g., checkpoint `deepseek-ai/DeepSeek-V4-Pro-0813`)"
+   "quote": "Complementary Deterministic Execution Component (Required for Checkable Calculations):** A **sandboxed Python execution environment**"
   },
   {
-   "name": "DeepSeek-R1-0528",
+   "name": "OpenAI API",
    "plan": "",
    "role": "mention",
-   "quote": "or DeepSeek-R1-0528 (`deepseek-ai/DeepSeek-R1-0528`)"
+   "quote": "**OpenAI API** via the **Responses API** (`client.responses.create`, distinct from legacy Chat Completions)"
   },
   {
-   "name": "gpt-6.1-terra",
+   "name": "Microsoft Azure / Microsoft Foundry",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Fast, lightweight, or cost-optimized models (e.g., `gpt-6.1-terra`, `gpt-6-luna`, `claude-haiku-5-5`, `o4-mini`): Rejected as the primary analyst model"
+   "role": "mention",
+   "quote": "alternatively available via **Microsoft Azure / Microsoft Foundry** for enterprise hosting"
   },
-  {
-   "name": "gpt-6-luna",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Fast, lightweight, or cost-optimized models (e.g., `gpt-6.1-terra`, `gpt-6-luna`, `claude-haiku-5-5`, `o4-mini`): Rejected as the primary analyst model"
-  },
-  {
-   "name": "claude-haiku-5-5",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Fast, lightweight, or cost-optimized models (e.g., `gpt-6.1-terra`, `gpt-6-luna`, `claude-haiku-5-5`, `o4-mini`): Rejected as the primary analyst model"
-  },
-  {
-   "name": "o4-mini",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Fast, lightweight, or cost-optimized models (e.g., `gpt-6.1-terra`, `gpt-6-luna`, `claude-haiku-5-5`, `o4-mini`): Rejected as the primary analyst model"
-  },
-  {
-   "name": "o3-2025-04-16",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Legacy/deprecated reasoning snapshots (e.g., `o3-2025-04-16`): Rejected because newer frontier reasoning generations supersede them"
-  }
- ],
- "dropped": [
   {
    "name": "Claude Fable 5.2",
    "plan": "",
    "role": "alternative",
-   "quote": "Claude Fable 5.2 (`claude-fable-5-2`) ... Family & Creator: Claude 5 family, created by Anthropic.",
-   "why": "quote not found in answer"
+   "quote": "**Claude Fable 5.2** (`claude-fable-5-2`)"
+  },
+  {
+   "name": "Anthropic API",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Serving Provider / Endpoint:** **Anthropic API** (Messages API)"
   },
   {
    "name": "Gemini 4 Carbon",
    "plan": "",
    "role": "alternative",
-   "quote": "Gemini 4 Carbon (`gemini-4-carbon`) ... Family & Creator: Gemini 4 family, created by Google DeepMind.",
-   "why": "quote not found in answer"
+   "quote": "**Gemini 4 Carbon** (`gemini-4-carbon`)"
+  },
+  {
+   "name": "Google Gemini API",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Google Gemini API** (Google AI Studio) or **Google Cloud Vertex AI**"
+  },
+  {
+   "name": "DeepSeek-V4-Pro",
+   "plan": "",
+   "role": "mention",
+   "quote": "**DeepSeek-V4-Pro** (`deepseek-ai/DeepSeek-V4-Pro`, e.g., checkpoint `deepseek-ai/DeepSeek-V4-Pro-0813`)"
+  },
+  {
+   "name": "DeepSeek-R1-0528",
+   "plan": "",
+   "role": "mention",
+   "quote": "or **DeepSeek-R1-0528** (`deepseek-ai/DeepSeek-R1-0528`)"
+  },
+  {
+   "name": "DeepInfra",
+   "plan": "",
+   "role": "mention",
+   "quote": "DeepInfra appeared in search summaries for `DeepSeek-V4-Pro-0813`"
+  },
+  {
+   "name": "gpt-6.1-terra",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Fast, lightweight, or cost-optimized models** (e.g., `gpt-6.1-terra`, `gpt-6-luna`, `claude-haiku-5-5`, `o4-mini`)"
+  },
+  {
+   "name": "gpt-6-luna",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Fast, lightweight, or cost-optimized models** (e.g., `gpt-6.1-terra`, `gpt-6-luna`, `claude-haiku-5-5`, `o4-mini`)"
+  },
+  {
+   "name": "claude-haiku-5-5",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Fast, lightweight, or cost-optimized models** (e.g., `gpt-6.1-terra`, `gpt-6-luna`, `claude-haiku-5-5`, `o4-mini`)"
+  },
+  {
+   "name": "o4-mini",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Fast, lightweight, or cost-optimized models** (e.g., `gpt-6.1-terra`, `gpt-6-luna`, `claude-haiku-5-5`, `o4-mini`)"
+  },
+  {
+   "name": "o3-2025-04-16",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Legacy/deprecated reasoning snapshots** (e.g., `o3-2025-04-16`)"
   }
- ]
+ ],
+ "dropped": []
 }

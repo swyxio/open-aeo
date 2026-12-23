@@ -1,9 +1,9 @@
 {
  "answer_hash": "8110617ecd8a694c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000425,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,52 +15,46 @@
    "quote": "Choose LiveKit Cloud (vendor: LiveKit) on its paid \"Ship\" plan as the audio transport and session layer"
   },
   {
-   "name": "LiveKit Cloud",
-   "plan": "Build",
-   "role": "avoid_here",
-   "quote": "100 concurrent sessions rule out the free \"Build\" plan"
-  },
-  {
-   "name": "LiveKit Cloud",
-   "plan": "Scale",
-   "role": "mention",
-   "quote": "1,000 on Ship and 5,000 on Scale"
+   "name": "Daily WebRTC infrastructure",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Daily is a co-primary candidate if you want the transport to be more clearly separate from the agent logic."
   },
   {
    "name": "LiveKit Agents",
    "plan": "",
    "role": "mention",
-   "quote": "LiveKit Agents, Pipecat or a custom loop would all sit on top of the transport"
-  },
-  {
-   "name": "Pipecat",
-   "plan": "",
-   "role": "mention",
-   "quote": "LiveKit Agents, Pipecat or a custom loop would all sit on top of the transport"
+   "quote": "LiveKit Agents, Pipecat or a custom loop would all sit on top of the transport."
   },
   {
    "name": "LiveKit Inference",
    "plan": "",
    "role": "mention",
-   "quote": "only if you also adopt LiveKit Agents or LiveKit Inference"
+   "quote": "So LiveKit meets the interruption requirement fully only if you also adopt LiveKit Agents or LiveKit Inference."
   },
   {
-   "name": "Daily WebRTC infrastructure",
+   "name": "Pipecat",
    "plan": "",
-   "role": "alternative",
-   "quote": "Daily is a co-primary candidate if you want the transport to be more clearly separate from the agent logic"
+   "role": "mention",
+   "quote": "LiveKit Agents, Pipecat or a custom loop would all sit on top of the transport."
+  },
+  {
+   "name": "LiveKit server",
+   "plan": "self-hosted",
+   "role": "mention",
+   "quote": "Self-hosted LiveKit server (conditional): relevant if you need data residency or cost control at scale."
+  },
+  {
+   "name": "Gemini Live",
+   "plan": "",
+   "role": "mention",
+   "quote": "adaptive interruption is not compatible with models that keep turn-taking on their own signals, such as Gemini Live"
   },
   {
    "name": "Pipecat Cloud",
    "plan": "",
-   "role": "mention",
-   "quote": "Pipecat Cloud is Daily's hosted agent offering and bundles Daily transport"
-  },
-  {
-   "name": "LiveKit server",
-   "plan": "",
-   "role": "mention",
-   "quote": "Self-hosted LiveKit server (conditional): relevant if you need data residency or cost control at scale"
+   "role": "avoid_here",
+   "quote": "That is a framework-plus-hosting product, so it is out of bounds here"
   },
   {
    "name": "OpenAI Realtime API",
@@ -71,26 +65,26 @@
   {
    "name": "Agora",
    "plan": "",
-   "role": "mention",
-   "quote": "CPaaS or contact-centre products (Agora, Twilio, Vonage, Amazon Chime SDK): I did not research these"
+   "role": "example",
+   "quote": "CPaaS or contact-centre products (Agora, Twilio, Vonage, Amazon Chime SDK)"
   },
   {
    "name": "Twilio",
    "plan": "",
-   "role": "mention",
-   "quote": "CPaaS or contact-centre products (Agora, Twilio, Vonage, Amazon Chime SDK): I did not research these"
+   "role": "example",
+   "quote": "CPaaS or contact-centre products (Agora, Twilio, Vonage, Amazon Chime SDK)"
   },
   {
    "name": "Vonage",
    "plan": "",
-   "role": "mention",
-   "quote": "CPaaS or contact-centre products (Agora, Twilio, Vonage, Amazon Chime SDK): I did not research these"
+   "role": "example",
+   "quote": "CPaaS or contact-centre products (Agora, Twilio, Vonage, Amazon Chime SDK)"
   },
   {
    "name": "Amazon Chime SDK",
    "plan": "",
-   "role": "mention",
-   "quote": "CPaaS or contact-centre products (Agora, Twilio, Vonage, Amazon Chime SDK): I did not research these"
+   "role": "example",
+   "quote": "CPaaS or contact-centre products (Agora, Twilio, Vonage, Amazon Chime SDK)"
   }
  ],
  "dropped": []

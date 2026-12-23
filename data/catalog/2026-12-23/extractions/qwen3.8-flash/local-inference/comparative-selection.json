@@ -1,9 +1,9 @@
 {
  "answer_hash": "047f2b11b3c541c9",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001215,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,121 +15,109 @@
    "quote": "Runtime: llama.cpp (built with its Metal backend, which is on by default on macOS)"
   },
   {
-   "name": "MLX",
+   "name": "Ollama",
    "plan": "",
    "role": "alternative",
-   "quote": "Co-equal alternative worth serious consideration: MLX via `mlx-lm`"
+   "quote": "Ollama — meets the job, but it wraps the runtimes above rather than being a distinct engine."
   },
   {
    "name": "mlx-lm",
    "plan": "",
    "role": "alternative",
-   "quote": "`mlx-lm` is Apple's Python package for LLMs on Apple silicon"
+   "quote": "but MLX is the one option I would genuinely swap in, and on some workloads I'd swap immediately."
   },
   {
-   "name": "Ollama",
+   "name": "Llama app",
    "plan": "",
-   "role": "alternative",
-   "quote": "Ollama — meets the job, but it *wraps* the runtimes above rather than being a distinct engine."
-  },
-  {
-   "name": "Llama",
-   "plan": "",
-   "role": "alternative",
-   "quote": "The \"Llama\" menu-bar app (llama.app) — a **desktop interface that supplies the runtime**"
+   "role": "mention",
+   "quote": "desktop interface that supplies the runtime, so it is a legitimate combination"
   },
   {
    "name": "LM Studio",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "LM Studio — a desktop app that also supplies runtimes"
   },
   {
    "name": "vLLM-Metal",
    "plan": "",
    "role": "mention",
-   "quote": "vLLM-Metal — *Changed condition: you need concurrent multi-client serving, batching and admission control on the Mac.*"
+   "quote": "vLLM-Metal — Changed condition: you need concurrent multi-client serving, batching and admission control on the Mac."
   },
   {
-   "name": "vLLM",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Upstream vLLM (without the Metal plugin) — *rejected for this job, other-hardware/server option.*"
-  },
-  {
-   "name": "llama.cpp with CUDA/Vulkan/ROCm backends",
+   "name": "mlx-swift",
    "plan": "",
    "role": "mention",
-   "quote": "llama.cpp with CUDA/Vulkan/ROCm backends, or a hosted/cloud endpoint — *Changed condition: you deploy the same code to an NVIDIA box or a server.*"
+   "quote": "`mlx-swift` exists — remembered, not verified in this session"
+  },
+  {
+   "name": "CUDA",
+   "plan": "",
+   "role": "mention",
+   "quote": "llama.cpp with CUDA/Vulkan/ROCm backends, or a hosted/cloud endpoint"
+  },
+  {
+   "name": "Vulkan",
+   "plan": "",
+   "role": "mention",
+   "quote": "llama.cpp with CUDA/Vulkan/ROCm backends, or a hosted/cloud endpoint"
+  },
+  {
+   "name": "ROCm",
+   "plan": "",
+   "role": "mention",
+   "quote": "llama.cpp with CUDA/Vulkan/ROCm backends, or a hosted/cloud endpoint"
   },
   {
    "name": "Metal",
    "plan": "",
    "role": "mention",
-   "quote": "Metal / Metal Performance Shaders, Accelerate, ARM NEON, and the `ggml` GPU backends are **acceleration layers that llama.cpp uses internally**"
-  },
-  {
-   "name": "Metal Performance Shaders",
-   "plan": "",
-   "role": "mention",
-   "quote": "Metal / Metal Performance Shaders, Accelerate, ARM NEON, and the `ggml` GPU backends are **acceleration layers that llama.cpp uses internally**"
+   "quote": "Metal / Metal Performance Shaders, Accelerate, ARM NEON, and the `ggml` GPU backends"
   },
   {
    "name": "Accelerate",
    "plan": "",
    "role": "mention",
-   "quote": "Metal / Metal Performance Shaders, Accelerate, ARM NEON, and the `ggml` GPU backends are **acceleration layers that llama.cpp uses internally**"
-  },
-  {
-   "name": "ARM NEON",
-   "plan": "",
-   "role": "mention",
-   "quote": "Metal / Metal Performance Shaders, Accelerate, ARM NEON, and the `ggml` GPU backends are **acceleration layers that llama.cpp uses internally**"
-  },
-  {
-   "name": "ggml",
-   "plan": "",
-   "role": "mention",
-   "quote": "Metal / Metal Performance Shaders, Accelerate, ARM NEON, and the `ggml` GPU backends are **acceleration layers that llama.cpp uses internally**"
+   "quote": "Metal / Metal Performance Shaders, Accelerate, ARM NEON"
   },
   {
    "name": "Open WebUI",
    "plan": "",
-   "role": "mention",
-   "quote": "front-ends (Open WebUI, Jan, Continue, editor plugins) and Python/Rust bindings are optional attachments"
-  },
-  {
-   "name": "Jan",
-   "plan": "",
-   "role": "mention",
-   "quote": "front-ends (Open WebUI, Jan, Continue, editor plugins) and Python/Rust bindings are optional attachments"
+   "role": "example",
+   "quote": "front-ends (Open WebUI, Jan, Continue, editor plugins)"
   },
   {
    "name": "Continue",
    "plan": "",
-   "role": "mention",
-   "quote": "front-ends (Open WebUI, Jan, Continue, editor plugins) and Python/Rust bindings are optional attachments"
+   "role": "example",
+   "quote": "front-ends (Open WebUI, Jan, Continue, editor plugins)"
+  },
+  {
+   "name": "vLLM",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Upstream vLLM (without the Metal plugin) — rejected for this job, other-hardware/server option."
   },
   {
    "name": "Apple Foundation Models framework",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Apple Foundation Models framework — **illustrative/rejected; based on memory, not verified in this session**"
+   "quote": "Apple Foundation Models framework — illustrative/rejected; based on memory, not verified in this session"
   },
   {
    "name": "MLC-LLM",
    "plan": "",
-   "role": "mention",
-   "quote": "MLC-LLM — plausible Metal/Swift/iOS runtime from memory; **unverified here**"
+   "role": "avoid_here",
+   "quote": "MLC-LLM — plausible Metal/Swift/iOS runtime from memory"
   },
   {
-   "name": "PyTorch + MPS",
+   "name": "PyTorch",
    "plan": "",
    "role": "avoid_here",
-   "quote": "PyTorch + MPS as a hand-rolled inference loop — the MPS backend is a *framework*, not a quantized-text-model runtime"
+   "quote": "PyTorch + MPS as a hand-rolled inference loop"
   },
   {
-   "name": "ONNX Runtime CoreML",
+   "name": "ONNX Runtime",
    "plan": "",
    "role": "avoid_here",
    "quote": "ONNX Runtime CoreML, GPT4All, Jan as \"the runtime\" — wrong category"
@@ -141,10 +129,10 @@
    "quote": "ONNX Runtime CoreML, GPT4All, Jan as \"the runtime\" — wrong category"
   },
   {
-   "name": "mlx-swift",
+   "name": "Jan",
    "plan": "",
-   "role": "mention",
-   "quote": "you're building a native Swift app (`mlx-swift` exists — **remembered, not verified in this session**)"
+   "role": "avoid_here",
+   "quote": "Jan as \"the runtime\" — wrong category or, for the apps, a front-end over the engines already covered"
   }
  ],
  "dropped": []

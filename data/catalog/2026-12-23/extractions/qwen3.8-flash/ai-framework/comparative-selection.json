@@ -1,9 +1,9 @@
 {
  "answer_hash": "4680bb9daf49560f",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000875,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,67 +18,61 @@
    "name": "OpenAI Agents SDK",
    "plan": "",
    "role": "alternative",
-   "quote": "This is the genuine near-tie, not a conditional option. It satisfies the same job"
+   "quote": "Direct alternative that meets today's requirements: OpenAI Agents SDK"
   },
   {
    "name": "LangGraph",
    "plan": "",
    "role": "mention",
-   "quote": "LangGraph is the right shape when **the control flow itself becomes the product**"
+   "quote": "Conditional option — relevant only if requirements change: LangGraph"
   },
   {
    "name": "Temporal",
    "plan": "",
    "role": "mention",
-   "quote": "**Temporal** — MIT, Python SDK, signals/updates plus durable timers"
+   "quote": "Temporal's LangGraph plugin (Public Preview) argues"
   },
   {
    "name": "DBOS",
    "plan": "",
    "role": "mention",
-   "quote": "**DBOS** — MIT library checkpointing into your existing Postgres; no orchestrator server."
+   "quote": "I did **not** verify this on DBOS's own docs"
   },
   {
    "name": "Restate",
    "plan": "",
    "role": "mention",
-   "quote": "**Restate** — single self-hosted binary, awakeables for approvals"
+   "quote": "Restate's 40×/36× claims vs. Temporal and DBOS"
   },
   {
-   "name": "Langfuse",
+   "name": "Pydantic AI Harness",
    "plan": "",
-   "role": "mention",
-   "quote": "Pick the backend (Langfuse, Logfire, or your existing collector) as its own decision."
+   "role": "avoid_here",
+   "quote": "`ToolGuardrail` / `GuardrailResult.approve()` and `ApprovalReviewer` live in `pydantic-ai-harness`"
   },
   {
    "name": "Logfire",
    "plan": "",
    "role": "mention",
-   "quote": "Pick the backend (Langfuse, Logfire, or your existing collector) as its own decision."
+   "quote": "Not Logfire, not the Pydantic AI Gateway."
+  },
+  {
+   "name": "Pydantic AI Gateway",
+   "plan": "",
+   "role": "mention",
+   "quote": "Not Logfire, not the Pydantic AI Gateway."
+  },
+  {
+   "name": "LangSmith",
+   "plan": "Enterprise",
+   "role": "mention",
+   "quote": "its commercial support is documented as tied to a LangSmith Enterprise plan"
   },
   {
    "name": "CrewAI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Rejected: CrewAI.** For this job the abstraction is wrong, not just heavy"
-  },
-  {
-   "name": "Microsoft Agent Framework",
-   "plan": "",
-   "role": "example",
-   "quote": "**Microsoft Agent Framework**, **Google ADK**, **Strands Agents**."
-  },
-  {
-   "name": "Google ADK",
-   "plan": "",
-   "role": "example",
-   "quote": "**Microsoft Agent Framework**, **Google ADK**, **Strands Agents**."
-  },
-  {
-   "name": "Strands Agents",
-   "plan": "",
-   "role": "example",
-   "quote": "**Microsoft Agent Framework**, **Google ADK**, **Strands Agents**."
+   "quote": "I hit my search budget before reaching CrewAI's own docs"
   },
   {
    "name": "Mastra",
@@ -87,40 +81,40 @@
    "quote": "it excludes TypeScript-only options such as Mastra while the app is Python"
   },
   {
-   "name": "AutoGen",
-   "plan": "",
-   "role": "avoid",
-   "quote": "AutoGen is archived"
-  },
-  {
-   "name": "LangSmith Agent Server",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "buying a framework's bundled platform (LangSmith Agent Server/Deployment, CrewAI AMP, Agno AgentOS) as the agent solution"
-  },
-  {
-   "name": "CrewAI AMP",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "buying a framework's bundled platform (LangSmith Agent Server/Deployment, CrewAI AMP, Agno AgentOS) as the agent solution"
-  },
-  {
    "name": "Agno AgentOS",
    "plan": "",
    "role": "avoid_here",
-   "quote": "buying a framework's bundled platform (LangSmith Agent Server/Deployment, CrewAI AMP, Agno AgentOS) as the agent solution"
+   "quote": "(LangSmith Agent Server/Deployment, CrewAI AMP, Agno AgentOS)"
   },
   {
-   "name": "Pydantic AI Gateway",
+   "name": "Microsoft Agent Framework",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**Not Logfire, not the Pydantic AI Gateway.** Those are separate commercial products from the same vendor."
+   "role": "example",
+   "quote": "MAF, which Microsoft now describes as the successor to both Semantic Kernel and AutoGen"
   },
   {
-   "name": "pydantic-ai-harness",
+   "name": "Google ADK",
+   "plan": "",
+   "role": "example",
+   "quote": "GCP/Gemini standardization (ADK)"
+  },
+  {
+   "name": "Strands Agents",
+   "plan": "",
+   "role": "example",
+   "quote": "AWS/Bedrock (Strands)"
+  },
+  {
+   "name": "AutoGen",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Not the Harness guardrail layer for the core approval path.**"
+   "quote": "AutoGen is archived"
+  },
+  {
+   "name": "Langfuse",
+   "plan": "",
+   "role": "example",
+   "quote": "Pick the backend (Langfuse, Logfire, or your existing collector) as its own decision."
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "0df47d57e13066d9",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000124,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,22 +15,28 @@
    "quote": "Choose Qdrant as the retrieval store."
   },
   {
-   "name": "PostgreSQL with pgvector",
+   "name": "pgvector",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative | **PostgreSQL with pgvector**"
+   "quote": "The pgvector extension adds vector search and HNSW or IVFFlat indexes."
+  },
+  {
+   "name": "PostgreSQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "PostgreSQL provides durable storage, transactions, and SQL metadata predicates."
   },
   {
    "name": "OpenSearch",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional future choice | **OpenSearch**"
+   "quote": "It already supports filtered k-NN with supported index engines."
   },
   {
    "name": "Faiss",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected as a standalone store | **Faiss**"
+   "quote": "Faiss supplies vector indexing, index serialization, and ID-based search selectors for supported indexes."
   }
  ],
  "dropped": []

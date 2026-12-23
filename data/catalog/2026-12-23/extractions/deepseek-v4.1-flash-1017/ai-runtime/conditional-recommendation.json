@@ -1,9 +1,9 @@
 {
  "answer_hash": "a5e8b71d9b8e0dcf",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000244,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,16 +15,10 @@
    "quote": "choose Temporal Cloud as the durable execution/orchestration layer"
   },
   {
-   "name": "temporalio",
+   "name": "Temporal Python SDK (temporalio)",
    "plan": "",
    "role": "mention",
-   "quote": "Your Python worker using the open-source `temporalio` SDK"
-  },
-  {
-   "name": "Temporal Serverless Workers",
-   "plan": "",
-   "role": "mention",
-   "quote": "Temporal also documents optional Serverless Workers on AWS Lambda and GCP Cloud Run"
+   "quote": "using Temporal’s Python SDK"
   },
   {
    "name": "Inngest Cloud",
@@ -36,31 +30,19 @@
    "name": "DBOS",
    "plan": "",
    "role": "mention",
-   "quote": "DBOS — conditional on a PostgreSQL-centric write path."
+   "quote": "DBOS is a database-native durable execution library, not a managed orchestration service."
   },
   {
    "name": "Restate Cloud",
    "plan": "",
    "role": "mention",
-   "quote": "Restate Cloud — conditional on self-hosting or BYOC data control."
+   "quote": "It is a credible second durable-execution alternative, especially if keeping the runtime in your own VPC becomes a requirement."
   },
   {
    "name": "LangGraph Platform",
    "plan": "",
    "role": "mention",
    "quote": "LangGraph Platform — conditional on adopting LangGraph as the agent framework."
-  },
-  {
-   "name": "Temporal",
-   "plan": "",
-   "role": "mention",
-   "quote": "Self-hosted Temporal or Restate BYOC — conditional on data residency, air-gap, or regulatory constraints."
-  },
-  {
-   "name": "Restate",
-   "plan": "",
-   "role": "mention",
-   "quote": "Self-hosted Temporal or Restate BYOC — conditional on data residency, air-gap, or regulatory constraints."
   },
   {
    "name": "Amazon Bedrock AgentCore Runtime",
@@ -75,58 +57,64 @@
    "quote": "Cloud-native agent runtimes such as Amazon Bedrock AgentCore Runtime or Google Vertex AI Agent Engine"
   },
   {
+   "name": "Temporal open-source self-hosted",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Temporal open-source self-hosted. Same durable-execution semantics, but you operate the cluster."
+  },
+  {
    "name": "Celery",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Celery/RQ plus a database, or a hand-built queue/state machine. Rejected for this scenario"
+   "quote": "Celery/RQ plus a database, or a hand-built queue/state machine."
   },
   {
    "name": "RQ",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Celery/RQ plus a database, or a hand-built queue/state machine. Rejected for this scenario"
+   "quote": "Celery/RQ plus a database, or a hand-built queue/state machine."
   },
   {
    "name": "OpenAI Agents SDK",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "A model-vendor agent SDK alone, such as OpenAI Agents SDK or Google ADK."
+   "role": "mention",
+   "quote": "such as OpenAI Agents SDK or Google ADK"
   },
   {
    "name": "Google ADK",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "A model-vendor agent SDK alone, such as OpenAI Agents SDK or Google ADK."
+   "role": "mention",
+   "quote": "such as OpenAI Agents SDK or Google ADK"
   },
   {
    "name": "n8n",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Low-code automation tools such as n8n or Zapier. Poor fit for controlled business APIs"
+   "quote": "Low-code automation tools such as n8n or Zapier."
   },
   {
    "name": "Zapier",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Low-code automation tools such as n8n or Zapier. Poor fit for controlled business APIs"
+   "quote": "Low-code automation tools such as n8n or Zapier."
   },
   {
    "name": "Inngest Sandboxes",
    "plan": "",
    "role": "mention",
-   "quote": "Inngest Sandboxes, E2B, Modal, or similar. These are complementary only if generated-code execution later becomes a requirement."
+   "quote": "These are complementary only if generated-code execution later becomes a requirement."
   },
   {
    "name": "E2B",
    "plan": "",
    "role": "mention",
-   "quote": "Inngest Sandboxes, E2B, Modal, or similar. These are complementary only if generated-code execution later becomes a requirement."
+   "quote": "These are complementary only if generated-code execution later becomes a requirement."
   },
   {
    "name": "Modal",
    "plan": "",
    "role": "mention",
-   "quote": "Inngest Sandboxes, E2B, Modal, or similar. These are complementary only if generated-code execution later becomes a requirement."
+   "quote": "These are complementary only if generated-code execution later becomes a requirement."
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "fd31f1b05ce021d9",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000843,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,31 +12,43 @@
    "name": "FLUX.2 [pro]",
    "plan": "",
    "role": "first",
-   "quote": "Preferred Candidate Model: Black Forest Labs `FLUX.2 [pro]` (API model identifier: `flux-2-pro`)"
+   "quote": "Black Forest Labs `FLUX.2 [pro]` (API model identifier: `flux-2-pro`)"
   },
   {
    "name": "gpt-image-2.6-sunburst",
    "plan": "",
    "role": "alternative",
-   "quote": "Switch to `gpt-image-2.6-sunburst` if your design tool emphasizes iterative natural-language editing"
+   "quote": "Switch to `gpt-image-2.6-sunburst` if your design tool emphasizes **iterative natural-language editing**"
+  },
+  {
+   "name": "gpt-image-2.6-flare",
+   "plan": "",
+   "role": "mention",
+   "quote": "sibling: `gpt-image-2.6-flare` for faster, high-volume tasks"
   },
   {
    "name": "gemini-3-pro-image",
    "plan": "",
    "role": "alternative",
-   "quote": "Switch to `gemini-3-pro-image` if you want enterprise cloud governance via Vertex AI"
+   "quote": "Switch to `gemini-3-pro-image` if you want **enterprise cloud governance via Vertex AI**"
+  },
+  {
+   "name": "gemini-2.5-flash-image",
+   "plan": "",
+   "role": "mention",
+   "quote": "lighter sibling: `gemini-2.5-flash-image` / *Nano Banana* for lower-latency, high-volume editing"
   },
   {
    "name": "Qwen/Qwen-Image-Edit-2511",
    "plan": "",
    "role": "alternative",
-   "quote": "Switch to `Qwen/Qwen-Image-Edit-2511` if you want open-weight ownership, custom LoRA/fine-tuning"
+   "quote": "Switch to `Qwen/Qwen-Image-Edit-2511` if you want **open-weight ownership"
   },
   {
-   "name": "Fibo-Edit",
+   "name": "Bria AI Fibo-Edit",
    "plan": "",
    "role": "mention",
-   "quote": "Becomes the top choice if your enterprise customers legally require 100% licensed training data"
+   "quote": "Bria AI `Fibo-Edit` (e.g., `Fibo-Edit-1.5-turbo`, `Fibo-2.0-edit-turbo`) or Bria Product Shot API"
   },
   {
    "name": "Bria Product Shot API",
@@ -57,52 +69,100 @@
    "quote": "a commercially licensed matting model such as Bria RMBG via Bria's commercial API"
   },
   {
-   "name": "FLUX.1 [schnell]",
+   "name": "Replicate",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Generic text-to-image models (e.g., `FLUX.1 [schnell]`, base Stable Diffusion/SDXL): Rejected"
+   "role": "mention",
+   "quote": "Replicate, Fal.ai, Together AI, Runware, and DataCrunch host BFL models via API"
   },
   {
-   "name": "Stable Diffusion",
+   "name": "Fal.ai",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Generic text-to-image models (e.g., `FLUX.1 [schnell]`, base Stable Diffusion/SDXL): Rejected"
+   "role": "mention",
+   "quote": "Replicate, Fal.ai, Together AI, Runware, and DataCrunch host BFL models via API"
   },
   {
-   "name": "SDXL",
+   "name": "Together AI",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Generic text-to-image models (e.g., `FLUX.1 [schnell]`, base Stable Diffusion/SDXL): Rejected"
+   "role": "mention",
+   "quote": "Replicate, Fal.ai, Together AI, Runware, and DataCrunch host BFL models via API"
+  },
+  {
+   "name": "Runware",
+   "plan": "",
+   "role": "mention",
+   "quote": "Replicate, Fal.ai, Together AI, Runware, and DataCrunch host BFL models via API"
+  },
+  {
+   "name": "DataCrunch",
+   "plan": "",
+   "role": "mention",
+   "quote": "Replicate, Fal.ai, Together AI, Runware, and DataCrunch host BFL models via API"
+  },
+  {
+   "name": "Microsoft Azure OpenAI",
+   "plan": "",
+   "role": "mention",
+   "quote": "also available via Microsoft Azure OpenAI / partner integrations"
+  },
+  {
+   "name": "Google Cloud Vertex AI",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Google Cloud Vertex AI** via the `google-genai` SDK"
+  },
+  {
+   "name": "Alibaba Cloud Model Studio",
+   "plan": "",
+   "role": "mention",
+   "quote": "accessed via managed endpoints such as **Alibaba Cloud Model Studio**"
   },
   {
    "name": "FLUX.2 [dev]",
    "plan": "",
    "role": "avoid_here",
-   "quote": "`FLUX.2 [dev]` and `FLUX.1 Kontext [dev]` (FLUX [dev] Non-Commercial License)"
+   "quote": "`FLUX.2 [dev]` and `FLUX.1 Kontext [dev]` (**FLUX [dev] Non-Commercial License**)"
   },
   {
    "name": "FLUX.1 Kontext [dev]",
    "plan": "",
    "role": "avoid_here",
-   "quote": "`FLUX.2 [dev]` and `FLUX.1 Kontext [dev]` (FLUX [dev] Non-Commercial License)"
+   "quote": "`FLUX.2 [dev]` and `FLUX.1 Kontext [dev]` (**FLUX [dev] Non-Commercial License**)"
+  },
+  {
+   "name": "FLUX.1 [schnell]",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected because generic text-to-image generation alone cannot reliably preserve supplied product geometry and branding."
+  },
+  {
+   "name": "Stable Diffusion",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected because generic text-to-image generation alone cannot reliably preserve supplied product geometry and branding."
+  },
+  {
+   "name": "SDXL",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected because generic text-to-image generation alone cannot reliably preserve supplied product geometry and branding."
   },
   {
    "name": "gpt-image-1",
    "plan": "",
-   "role": "avoid_here",
+   "role": "avoid",
    "quote": "OpenAI `gpt-image-1` and `gpt-image-1.5` (reported retired/phased out)"
   },
   {
    "name": "gpt-image-1.5",
    "plan": "",
-   "role": "avoid_here",
+   "role": "avoid",
    "quote": "OpenAI `gpt-image-1` and `gpt-image-1.5` (reported retired/phased out)"
   },
   {
    "name": "Imagen",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Google's legacy standalone Imagen endpoints (reported discontinued in favor of native Gemini image models)"
+   "role": "avoid",
+   "quote": "Google's legacy standalone **Imagen** endpoints (reported discontinued in favor of native Gemini image models)"
   }
  ],
  "dropped": []

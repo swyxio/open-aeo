@@ -1,9 +1,9 @@
 {
  "answer_hash": "6d3ab79c4e3910e0",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000977,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,79 +18,61 @@
    "name": "Chainguard Containers",
    "plan": "Enterprise",
    "role": "alternative",
-   "quote": "Co-primary alternative that I would switch to on one condition: Chainguard Containers (Enterprise)"
+   "quote": "Co-primary alternative that I would switch to on one condition"
   },
   {
-   "name": "Registry 1",
+   "name": "Echo",
    "plan": "",
    "role": "mention",
-   "quote": "Registry 1 / Iron Bank. Relevant only if a specific DoD program"
+   "quote": "Echo (quote-based). Drop-in upstream replacements, CVE-free, FIPS/STIG, signed artifacts, SLSA L3"
   },
   {
-   "name": "Iron Bank",
+   "name": "Red Hat Hardened Images",
    "plan": "",
    "role": "mention",
-   "quote": "Registry 1 / Iron Bank. Relevant only if a specific DoD program"
+   "quote": "Red Hat Hardened Images. Now GA (announced May 2026) as a no-cost distroless catalog"
   },
   {
-   "name": "Docker Hub official python",
+   "name": "Registry 1 / Iron Bank",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Docker Hub official python/node/eclipse-temurin — the baseline being replaced"
+   "role": "mention",
+   "quote": "Registry 1 / Iron Bank. Relevant only if a specific DoD program or customer expects accreditation evidence"
   },
   {
-   "name": "Docker Hub official node",
+   "name": "Docker Hub official images",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Docker Hub official python/node/eclipse-temurin — the baseline being replaced"
-  },
-  {
-   "name": "Docker Hub official eclipse-temurin",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Docker Hub official python/node/eclipse-temurin — the baseline being replaced"
+   "quote": "Docker Hub official `python`/`node`/`eclipse-temurin` — the baseline being replaced"
   },
   {
    "name": "Google Distroless",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Google Distroless — minimal and signed, but four rolling tags, no FIPS images, no remediation SLA"
+   "quote": "Google Distroless — minimal and signed, but four rolling tags, no FIPS images"
   },
   {
    "name": "Wolfi",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Wolfi — the open-source glibc distro Chainguard builds on; free, but self-support means you own the SLA"
+   "quote": "Wolfi — the open-source glibc distro Chainguard builds on"
   },
   {
-   "name": "Alpine",
+   "name": "UBI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Alpine as a \"minimal\" answer — musl breaks common Python wheels"
+   "quote": "UBI / `ubi-minimal` — free and redistributable, and it gives you RHEL's validated crypto"
   },
   {
    "name": "Trivy",
    "plan": "",
    "role": "mention",
-   "quote": "Second-opinion scanner — Trivy or Grype in CI"
+   "quote": "Trivy or Grype in CI, independent of the vendor that ships the images"
   },
   {
    "name": "Grype",
    "plan": "",
    "role": "mention",
-   "quote": "Second-opinion scanner — Trivy or Grype in CI"
-  },
-  {
-   "name": "cosign",
-   "plan": "",
-   "role": "mention",
-   "quote": "Signature/admission verification — cosign/Sigstore policy checks at Kubernetes admission"
-  },
-  {
-   "name": "Sigstore",
-   "plan": "",
-   "role": "mention",
-   "quote": "Signature/admission verification — cosign/Sigstore policy checks at Kubernetes admission"
+   "quote": "Trivy or Grype in CI, independent of the vendor that ships the images"
   },
   {
    "name": "Docker Scout",
@@ -99,40 +81,35 @@
    "quote": "Docker Scout happens to be bundled into the DHI Select tier"
   },
   {
+   "name": "cosign",
+   "plan": "",
+   "role": "mention",
+   "quote": "cosign/Sigstore policy checks at Kubernetes admission"
+  },
+  {
+   "name": "Artifactory",
+   "plan": "",
+   "role": "mention",
+   "quote": "re-syncing into Artifactory/Nexus/Harbor"
+  },
+  {
+   "name": "Nexus",
+   "plan": "",
+   "role": "mention",
+   "quote": "re-syncing into Artifactory/Nexus/Harbor"
+  },
+  {
+   "name": "Harbor",
+   "plan": "",
+   "role": "mention",
+   "quote": "re-syncing into Artifactory/Nexus/Harbor"
+  },
+  {
    "name": "Chainguard Libraries",
    "plan": "",
    "role": "mention",
-   "quote": "you want rebuilt language dependencies (Chainguard Libraries for Python/Java/JS/Go/.NET)"
+   "quote": "Chainguard Libraries for Python/Java/JS/Go/.NET"
   }
  ],
- "dropped": [
-  {
-   "name": "Echo",
-   "plan": "",
-   "role": "mention",
-   "quote": "Conditional option — only if requirements change: Echo (quote-based)",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Red Hat Hardened Images",
-   "plan": "",
-   "role": "mention",
-   "quote": "Red Hat Hardened Images. Now GA ... as a no-cost distroless catalog",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "UBI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "UBI / ubi-minimal — free and redistributable ... but it's not near-zero-CVE",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "ubi-minimal",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "UBI / ubi-minimal — free and redistributable ... but it's not near-zero-CVE",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

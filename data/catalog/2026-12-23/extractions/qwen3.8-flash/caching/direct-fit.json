@@ -1,9 +1,9 @@
 {
  "answer_hash": "89870b01a97c8edb",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000582,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Valkey",
    "plan": "",
    "role": "first",
-   "quote": "Valkey — preferred engine. BSD-3-clause Linux Foundation fork of Redis 7.2.4"
+   "quote": "preferred engine: Valkey; if you are on AWS the candidate offering is Amazon ElastiCache for Valkey"
   },
   {
    "name": "Amazon ElastiCache for Valkey",
@@ -27,52 +27,40 @@
    "quote": "Redis Open Source ≥ 8 / Redis Cloud or Redis Enterprise — legitimate, conditional."
   },
   {
-   "name": "Redis Cloud",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Redis Open Source ≥ 8 / Redis Cloud or Redis Enterprise — legitimate, conditional."
-  },
-  {
-   "name": "Redis Enterprise",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Redis Open Source ≥ 8 / Redis Cloud or Redis Enterprise — legitimate, conditional."
-  },
-  {
    "name": "Memcached",
    "plan": "",
-   "role": "mention",
+   "role": "alternative",
    "quote": "Memcached — viable but narrower; I'd treat it as illustrative."
   },
   {
-   "name": "singleflight",
+   "name": "Go singleflight",
    "plan": "",
    "role": "mention",
-   "quote": "In-process single-flight (Go's `singleflight`, or a promise map) — one rebuild per process, nearly free."
+   "quote": "Go's `singleflight`, or a promise map"
   },
   {
    "name": "Nginx",
    "plan": "",
    "role": "mention",
-   "quote": "a read-through layer with `proxy_cache_lock` + `use_stale updating` (Nginx/Envoy/sidecar)"
+   "quote": "read-through layer with `proxy_cache_lock` + `use_stale updating` (Nginx/Envoy/sidecar)"
   },
   {
    "name": "Envoy",
    "plan": "",
    "role": "mention",
-   "quote": "a read-through layer with `proxy_cache_lock` + `use_stale updating` (Nginx/Envoy/sidecar)"
+   "quote": "read-through layer with `proxy_cache_lock` + `use_stale updating` (Nginx/Envoy/sidecar)"
   },
   {
    "name": "MemoryDB",
    "plan": "",
-   "role": "mention",
-   "quote": "a durable/persistent engine (e.g., an AOF/replica-backed or MemoryDB-style durable key-value *database* rather than a cache)"
+   "role": "avoid_here",
+   "quote": "this changes the cost model and is not warranted by a disposable catalog cache"
   },
   {
    "name": "TanStack Query",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "client UI state (e.g., TanStack Query-style client caches). Those are different layers"
+   "role": "mention",
+   "quote": "client UI state (e.g., TanStack Query-style client caches)"
   }
  ],
  "dropped": []

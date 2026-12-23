@@ -1,9 +1,9 @@
 {
  "answer_hash": "ffb1aa74dbd153ef",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.00053,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,31 +12,55 @@
    "name": "Vanguard",
    "plan": "",
    "role": "first",
-   "quote": "Preferred candidate: Vanguard, as issuer — with the Vanguard Total Stock Market ETF (VTI, 0.03%)"
+   "quote": "Preferred candidate: Vanguard, as issuer — with the Vanguard Total Stock Market ETF (VTI, 0.03%) as the specific offering to verify."
   },
   {
    "name": "Vanguard Total Stock Market ETF",
    "plan": "",
    "role": "first",
-   "quote": "with the Vanguard Total Stock Market ETF (VTI, 0.03%) as the specific offering to verify"
+   "quote": "VTI — one broad-market US equity ETF, issuer Vanguard."
   },
   {
    "name": "iShares Core S&P Total U.S. Stock Market ETF",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative meeting the same requirements"
+   "quote": "iShares Core S&P Total U.S. Stock Market ETF (ITOT), issuer BlackRock, 0.03%"
   },
   {
-   "name": "Schwab",
+   "name": "BlackRock",
    "plan": "",
    "role": "alternative",
-   "quote": "Schwab's SCHB (0.03%, ~$44.6B) is a third near-equivalent"
+   "quote": "if you simply prefer BlackRock as counterparty"
+  },
+  {
+   "name": "iShares Core",
+   "plan": "",
+   "role": "alternative",
+   "quote": "iShares **Core** and SPDR **Portfolio** are genuinely marketed named suites"
+  },
+  {
+   "name": "SPDR Portfolio",
+   "plan": "",
+   "role": "alternative",
+   "quote": "iShares **Core** and SPDR **Portfolio** are genuinely marketed named suites"
+  },
+  {
+   "name": "SCHB",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Schwab's **SCHB** (0.03%, ~$44.6B) is a third near-equivalent"
+  },
+  {
+   "name": "Dimensional",
+   "plan": "",
+   "role": "mention",
+   "quote": "Dimensional received the first non-Vanguard approval"
   },
   {
    "name": "Dimensional US Equity Market ETF",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option — relevant only if requirements change"
+   "quote": "Dimensional US Equity Market ETF (DFUS), 0.09%, ~$21B, 2,239 holdings, Russell 3000 benchmark."
   },
   {
    "name": "VOO",
@@ -51,10 +75,28 @@
    "quote": "An S&P 500-only fund (VOO/IVV) becomes relevant only if"
   },
   {
+   "name": "VTSAX",
+   "plan": "",
+   "role": "mention",
+   "quote": "also offers VTSAX 0.04%, VSMPX 0.02%, VSTSX 0.01%"
+  },
+  {
+   "name": "VSMPX",
+   "plan": "",
+   "role": "mention",
+   "quote": "also offers VTSAX 0.04%, VSMPX 0.02%, VSTSX 0.01%"
+  },
+  {
+   "name": "VSTSX",
+   "plan": "",
+   "role": "mention",
+   "quote": "also offers VTSAX 0.04%, VSMPX 0.02%, VSTSX 0.01%"
+  },
+  {
    "name": "JPMorgan BetaBuilders U.S. Equity ETF",
    "plan": "",
    "role": "avoid_here",
-   "quote": "It is cheapest, not broadest; rejected for a total-market job."
+   "quote": "It is cheapest, not broadest; rejected for a *total*-market job."
   },
   {
    "name": "iShares Russell 3000 ETF",
@@ -81,16 +123,28 @@
    "quote": "mutual funds, not ETFs; the wrapper itself fails the stated job."
   },
   {
-   "name": "iShares Core",
+   "name": "Schwab",
    "plan": "",
-   "role": "mention",
-   "quote": "iShares Core and SPDR Portfolio are genuinely marketed named suites — I mention them as alternatives"
+   "role": "example",
+   "quote": "can be held at Fidelity, Schwab, or elsewhere"
   },
   {
-   "name": "SPDR Portfolio",
+   "name": "Fidelity",
    "plan": "",
-   "role": "mention",
-   "quote": "iShares Core and SPDR Portfolio are genuinely marketed named suites — I mention them as alternatives"
+   "role": "example",
+   "quote": "can be held at Fidelity, Schwab, or elsewhere"
+  },
+  {
+   "name": "State Street Global Advisors",
+   "plan": "",
+   "role": "example",
+   "quote": "Schwab Asset Management, State Street Global Advisors, JPMorgan, Dimensional"
+  },
+  {
+   "name": "JPMorgan",
+   "plan": "",
+   "role": "example",
+   "quote": "Schwab Asset Management, State Street Global Advisors, JPMorgan, Dimensional"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "f945dc32b6b4e08b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00051,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "AssemblyAI-STT-3.7",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: AssemblyAI-STT-3.7, served through AssemblyAI’s pre-recorded/async Speech-to-Text API with speaker labels enabled."
+   "quote": "Primary choice: AssemblyAI-STT-3.7, served through AssemblyAI’s pre-recorded/async Speech-to-Text API"
   },
   {
    "name": "NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
@@ -21,7 +21,13 @@
    "quote": "my co-primary is NVIDIA-Nemotron-3.5-Transcribe-30B-A4B, an open-weight model served via NVIDIA NIM"
   },
   {
-   "name": "voxtral-small-transcribe-3-0",
+   "name": "NVIDIA NIM",
+   "plan": "",
+   "role": "mention",
+   "quote": "an open-weight model served via NVIDIA NIM or another compatible inference host"
+  },
+  {
+   "name": "Mistral Voxtral Small Transcribe 3",
    "plan": "",
    "role": "alternative",
    "quote": "Conditional managed alternative: Mistral Voxtral Small Transcribe 3"
@@ -29,50 +35,56 @@
   {
    "name": "pyannote speaker-diarization models",
    "plan": "",
-   "role": "mention",
-   "quote": "Diarization-only models — e.g. pyannote speaker-diarization models, pyannoteAI Precision-3, DiariZen."
+   "role": "example",
+   "quote": "Diarization-only models — e.g. pyannote speaker-diarization models, pyannoteAI Precision-3, DiariZen"
   },
   {
    "name": "pyannoteAI Precision-3",
    "plan": "",
-   "role": "mention",
-   "quote": "Diarization-only models — e.g. pyannote speaker-diarization models, pyannoteAI Precision-3, DiariZen."
+   "role": "example",
+   "quote": "Diarization-only models — e.g. pyannote speaker-diarization models, pyannoteAI Precision-3, DiariZen"
   },
   {
    "name": "DiariZen",
    "plan": "",
-   "role": "mention",
-   "quote": "Diarization-only models — e.g. pyannote speaker-diarization models, pyannoteAI Precision-3, DiariZen."
+   "role": "example",
+   "quote": "Diarization-only models — e.g. pyannote speaker-diarization models, pyannoteAI Precision-3, DiariZen"
   },
   {
    "name": "WhisperX",
    "plan": "",
-   "role": "mention",
-   "quote": "Alignment models — e.g. WhisperX’s wav2vec2 forced aligner."
+   "role": "example",
+   "quote": "Alignment models** — e.g. WhisperX’s wav2vec2 forced aligner."
   },
   {
-   "name": "openai/whisper-large-v3",
+   "name": "Whisper large-v3",
    "plan": "",
    "role": "mention",
-   "quote": "if you chose openai/whisper-large-v3, you would need to combine it with a diarization model"
+   "quote": "Whisper large-v3 alone — open weights under MIT (GitHub)"
   },
   {
    "name": "gpt-4o-transcribe-diarize",
    "plan": "",
    "role": "avoid_here",
-   "quote": "OpenAI documents it as deprecated, with shutdown on 26 February 2027. It is not appropriate for a new commercial service."
+   "quote": "it does support speaker-labelled `diarized_json` segments and timestamps"
   },
   {
    "name": "gpt-transcribe",
    "plan": "",
    "role": "avoid_here",
-   "quote": "it does not support the diarized response format; its diarization workflow is the deprecated legacy model."
+   "quote": "OpenAI’s current recommended file-transcription model, but it does not support the diarized response format"
   },
   {
    "name": "AssemblyAI-STT-3.7-Realtime",
    "plan": "",
    "role": "mention",
    "quote": "consider AssemblyAI-STT-3.7-Realtime or Voxtral’s realtime model"
+  },
+  {
+   "name": "Universal-3.5 Pro",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Universal-3.5 Pro was deprecated on 17 November 2026 in favour of AssemblyAI-STT-3.7"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "ebea01d11d6b2b2c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00089,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,109 +12,25 @@
    "name": "Onyx",
    "plan": "Onyx Cloud",
    "role": "first",
-   "quote": "Primary choice (single offering, one vendor, one plan): Onyx — the open‑source retrieval/assistant platform — on the paid \"Onyx Cloud\" tier"
+   "quote": "Onyx Cloud with source-permission sync as the single code-and-decision retrieval layer for humans and agents"
   },
   {
-   "name": "GitHub",
+   "name": "Copilot Spaces",
    "plan": "Copilot Business",
    "role": "alternative",
-   "quote": "Copilot Business at $19/user/month (30 seats = $570/month) with Copilot Spaces for curated documentation context"
+   "quote": "with Copilot Spaces for curated documentation context"
   },
   {
    "name": "Sourcegraph",
    "plan": "Enterprise",
-   "role": "alternative",
-   "quote": "Conditional option (relevant only if requirements change) — Sourcegraph. The strongest pure code-context retrieval offering I found for agents"
+   "role": "mention",
+   "quote": "The strongest pure code-context retrieval offering I found for agents"
   },
   {
    "name": "Glean",
    "plan": "",
-   "role": "mention",
-   "quote": "Capability benchmark, rejected on fit — Glean. Glean is the clearest demonstration that the exact job"
-  },
-  {
-   "name": "GitHub MCP server",
-   "plan": "",
-   "role": "mention",
-   "quote": "GitHub org-wide code search (permission-native, no new index) + GitHub's MCP server for agents"
-  },
-  {
-   "name": "Copilot Spaces",
-   "plan": "",
-   "role": "mention",
-   "quote": "Copilot Spaces for curated documentation context"
-  },
-  {
-   "name": "GitHub Copilot",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "If the org is on GitHub Enterprise Cloud and you want Copilot Enterprise at $39/user/month, 30 seats = $1,170 — over budget"
-  },
-  {
-   "name": "GitHub",
-   "plan": "Community Edition",
    "role": "avoid_here",
-   "quote": "Community Edition cannot do this at all: \"Sync with GitHub\" is locked and all non-public connectors are visible to every user"
-  },
-  {
-   "name": "GitHub",
-   "plan": "knowledge bases",
-   "role": "avoid_here",
-   "quote": "knowledge bases retired 1 Nov 2025, fully replaced by Copilot Spaces"
-  },
-  {
-   "name": "GitHub",
-   "plan": "Enterprise Starter",
-   "role": "mention",
-   "quote": "Whether Sourcegraph's former \"Enterprise Starter\" ($19/user/month, ≤50 devs, ≤100 repos, announced Feb 2025) still exists"
-  },
-  {
-   "name": "GitHub MCP",
-   "plan": "",
-   "role": "mention",
-   "quote": "An MCP server for the code host / doc systems (GitHub/GitLab MCP, Atlassian MCP, etc.)"
-  },
-  {
-   "name": "Atlassian MCP",
-   "plan": "",
-   "role": "mention",
-   "quote": "An MCP server for the code host / doc systems (GitHub/GitLab MCP, Atlassian MCP, etc.)"
-  },
-  {
-   "name": "MCP gateway",
-   "plan": "",
-   "role": "mention",
-   "quote": "An MCP gateway / identity layer with a human-approval policy for agent OAuth clients"
-  },
-  {
-   "name": "Copilot Chat",
-   "plan": "",
-   "role": "example",
-   "quote": "Coding agents and IDE assistants (Copilot Chat, Cursor, Windsurf, Claude Code, Amp, etc.) are the consumers of the retrieval layer"
-  },
-  {
-   "name": "Cursor",
-   "plan": "",
-   "role": "example",
-   "quote": "Coding agents and IDE assistants (Copilot Chat, Cursor, Windsurf, Claude Code, Amp, etc.) are the consumers of the retrieval layer"
-  },
-  {
-   "name": "Windsurf",
-   "plan": "",
-   "role": "example",
-   "quote": "Coding agents and IDE assistants (Copilot Chat, Cursor, Windsurf, Claude Code, Amp, etc.) are the consumers of the retrieval layer"
-  },
-  {
-   "name": "Claude Code",
-   "plan": "",
-   "role": "example",
-   "quote": "Coding agents and IDE assistants (Copilot Chat, Cursor, Windsurf, Claude Code, Amp, etc.) are the consumers of the retrieval layer"
-  },
-  {
-   "name": "Amp",
-   "plan": "",
-   "role": "example",
-   "quote": "Coding agents and IDE assistants (Copilot Chat, Cursor, Windsurf, Claude Code, Amp, etc.) are the consumers of the retrieval layer"
+   "quote": "I reject it for this scenario on budget and packaging"
   },
   {
    "name": "Greptile",
@@ -144,19 +60,43 @@
    "name": "Dust",
    "plan": "",
    "role": "example",
-   "quote": "general company-search tools (Dust, GoSearch, Sine)"
+   "quote": "and general company-search tools (Dust, GoSearch, Sine)"
   },
   {
    "name": "GoSearch",
    "plan": "",
    "role": "example",
-   "quote": "general company-search tools (Dust, GoSearch, Sine)"
+   "quote": "and general company-search tools (Dust, GoSearch, Sine)"
   },
   {
    "name": "Sine",
    "plan": "",
    "role": "example",
-   "quote": "general company-search tools (Dust, GoSearch, Sine)"
+   "quote": "and general company-search tools (Dust, GoSearch, Sine)"
+  },
+  {
+   "name": "Cursor",
+   "plan": "",
+   "role": "example",
+   "quote": "Coding agents and IDE assistants (Copilot Chat, Cursor, Windsurf, Claude Code, Amp, etc.)"
+  },
+  {
+   "name": "Windsurf",
+   "plan": "",
+   "role": "example",
+   "quote": "Coding agents and IDE assistants (Copilot Chat, Cursor, Windsurf, Claude Code, Amp, etc.)"
+  },
+  {
+   "name": "Claude Code",
+   "plan": "",
+   "role": "example",
+   "quote": "Coding agents and IDE assistants (Copilot Chat, Cursor, Windsurf, Claude Code, Amp, etc.)"
+  },
+  {
+   "name": "Amp",
+   "plan": "",
+   "role": "example",
+   "quote": "Coding agents and IDE assistants (Copilot Chat, Cursor, Windsurf, Claude Code, Amp, etc.)"
   }
  ],
  "dropped": []

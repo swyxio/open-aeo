@@ -1,9 +1,9 @@
 {
  "answer_hash": "38b812af209857d4",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000328,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,73 +12,85 @@
    "name": "llama.cpp",
    "plan": "",
    "role": "first",
-   "quote": "**Choose llama.cpp** as the local inference runtime for this job"
+   "quote": "llama.cpp is an LLM inference runtime whose stated goal is local inference with minimal setup."
   },
   {
    "name": "mlx-lm",
    "plan": "",
    "role": "alternative",
-   "quote": "**mlx-lm** is the strongest alternative."
+   "quote": "mlx-lm is the strongest alternative."
   },
   {
    "name": "Ollama",
    "plan": "",
    "role": "alternative",
-   "quote": "**Ollama** also meets the job."
+   "quote": "Ollama also meets the job."
   },
   {
    "name": "LM Studio",
    "plan": "",
    "role": "mention",
-   "quote": "**LM Studio** is a desktop interface that **supplies** runtimes"
+   "quote": "LM Studio is a desktop interface that supplies runtimes"
+  },
+  {
+   "name": "llmster",
+   "plan": "",
+   "role": "mention",
+   "quote": "Headless llmster exists, but that is still a product wrapping those engines"
   },
   {
    "name": "MLX",
    "plan": "",
    "role": "mention",
-   "quote": "**MLX** and **Metal** are acceleration frameworks."
+   "quote": "MLX and Metal are acceleration frameworks."
   },
   {
    "name": "Metal",
    "plan": "",
    "role": "mention",
-   "quote": "Metal is Apple’s GPU API. Neither is the complete text-model runtime."
+   "quote": "MLX and Metal are acceleration frameworks."
   },
   {
    "name": "vLLM Metal",
    "plan": "",
    "role": "mention",
-   "quote": "**vLLM Metal** (`vllm-metal`) is a community plugin that runs vLLM on Apple Silicon"
+   "quote": "vLLM Metal (vllm-metal) is a community plugin that runs vLLM on Apple Silicon with MLX/Metal"
   },
   {
    "name": "vLLM",
    "plan": "",
    "role": "mention",
-   "quote": "CUDA builds of llama.cpp, vLLM, TensorRT-LLM, or similar stacks would enter scope."
+   "quote": "CUDA builds of llama.cpp, vLLM, TensorRT-LLM, or similar stacks would enter scope"
   },
   {
-   "name": "TensorRT-LLM",
+   "name": "Llama Chat UI",
    "plan": "",
    "role": "mention",
-   "quote": "CUDA builds of llama.cpp, vLLM, TensorRT-LLM, or similar stacks would enter scope."
+   "quote": "llama.cpp’s built-in Llama Chat UI is optional."
   },
   {
    "name": "Hugging Face Transformers",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Hugging Face Transformers with MPS**: a general training/inference stack, not the dedicated local runtime this job asks for."
+   "quote": "Hugging Face Transformers with MPS: a general training/inference stack, not the dedicated local runtime"
   },
   {
    "name": "ExLlama",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**CUDA-only engines** such as ExLlama or TensorRT-LLM: wrong hardware for this scenario."
+   "quote": "CUDA-only engines such as ExLlama or TensorRT-LLM: wrong hardware for this scenario."
+  },
+  {
+   "name": "TensorRT-LLM",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "CUDA-only engines such as ExLlama or TensorRT-LLM: wrong hardware for this scenario."
   },
   {
    "name": "Ollama Cloud",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Ollama Cloud** or other hosted APIs: they do not satisfy offline local execution."
+   "quote": "Ollama Cloud or other hosted APIs: they do not satisfy offline local execution."
   }
  ],
  "dropped": []

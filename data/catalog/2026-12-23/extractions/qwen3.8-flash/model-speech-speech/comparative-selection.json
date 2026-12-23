@@ -1,9 +1,9 @@
 {
  "answer_hash": "e966305b3ccdf291",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000749,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,49 +12,25 @@
    "name": "gpt-realtime-2.1",
    "plan": "",
    "role": "first",
-   "quote": "Underlying realtime speech‑to‑speech model: `gpt-realtime-2.1`, served by OpenAI on the Realtime API"
+   "quote": "Underlying realtime speech‑to‑speech model: `gpt-realtime-2.1`, served by OpenAI on the Realtime API surface"
   },
   {
    "name": "gpt-realtime-2.1-mini",
    "plan": "",
-   "role": "alternative",
-   "quote": "use **`gpt-realtime-2.1-mini`** — I treat it as a variant of the same selection"
-  },
-  {
-   "name": "amazon.nova-2-5-sonic",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Direct alternative, best *verified* latency data | `amazon.nova-2-5-sonic`"
-  },
-  {
-   "name": "gemini-3.8-live",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Google Cloud as your platform of record or a VPC‑SC/CMEK/data‑residency requirement → `gemini-3.8-live` on Vertex"
-  },
-  {
-   "name": "gemini-live-2.5-flash-native-audio",
-   "plan": "",
    "role": "mention",
-   "quote": "GA baseline `gemini-live-2.5-flash-native-audio`"
+   "quote": "use `gpt-realtime-2.1-mini` — I treat it as a variant of the same selection"
   },
   {
-   "name": "Qwen3-Omni-30B-A3B-Instruct",
+   "name": "gpt-realtime-2",
    "plan": "",
-   "role": "mention",
-   "quote": "Conditional (only if requirements change to \"must own weights / no egress / fine‑tune the voice model\") | `Qwen3-Omni-30B-A3B-Instruct`"
+   "role": "avoid_here",
+   "quote": "`gpt-realtime-2` is explicitly marked **Deprecated, shutdown 1 Jun 2027**"
   },
   {
-   "name": "Moshi",
+   "name": "gpt-realtime",
    "plan": "",
-   "role": "mention",
-   "quote": "Conditional, architecturally closest to full duplex | Moshi (`moshi` / `moshiko` weights)"
-  },
-  {
-   "name": "Ultravox",
-   "plan": "",
-   "role": "mention",
-   "quote": "Complementary component, not a complete S2S model | Ultravox (e.g. `ultravox-v0.7`)"
+   "role": "avoid_here",
+   "quote": "the original `gpt-realtime` is marked Deprecated — do not build on either"
   },
   {
    "name": "gpt-live-1.1",
@@ -63,58 +39,106 @@
    "quote": "`gpt-live-1.1` / OpenAI `v1/live/sessions`: plausible adjacent OpenAI voice offering"
   },
   {
-   "name": "Ultravox Realtime",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Agent platforms that bundle the model with transport (e.g. Ultravox Realtime at ~$0.05/min"
-  },
-  {
-   "name": "ElevenLabs Agents",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "ElevenLabs Agents, Retell): they collapse the roles you deliberately separated"
-  },
-  {
-   "name": "Retell",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "ElevenLabs Agents, Retell): they collapse the roles you deliberately separated"
-  },
-  {
    "name": "ChatGPT Advanced Voice Mode",
    "plan": "",
    "role": "avoid_here",
-   "quote": "ChatGPT Advanced Voice Mode / consumer voice surfaces: same family, different product, not an integration path"
+   "quote": "ChatGPT Advanced Voice Mode / consumer voice surfaces"
+  },
+  {
+   "name": "amazon.nova-2-5-sonic",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Direct alternative, best *verified* latency data | `amazon.nova-2-5-sonic`"
+  },
+  {
+   "name": "Nova 2 Sonic",
+   "plan": "",
+   "role": "mention",
+   "quote": "P99 2.45 s → 1.45 s vs Nova 2 Sonic"
   },
   {
    "name": "amazon.nova-sonic-v1:0",
    "plan": "",
-   "role": "avoid",
-   "quote": "Retired: `amazon.nova-sonic-v1:0` (EOL 14 Sep 2026, lifecycle Legacy)"
+   "role": "avoid_here",
+   "quote": "`amazon.nova-sonic-v1:0` (EOL 14 Sep 2026, lifecycle Legacy)"
   },
   {
-   "name": "gpt-realtime",
+   "name": "Amazon Bedrock",
    "plan": "",
-   "role": "avoid",
-   "quote": "OpenAI `gpt-realtime` / `gpt-realtime-2` (deprecated) — avoid for new builds"
+   "role": "mention",
+   "quote": "Bedrock `bedrock-runtime` is the provider, not the model"
   },
   {
-   "name": "gpt-realtime-2",
+   "name": "gemini-3.8-live",
    "plan": "",
-   "role": "avoid",
-   "quote": "OpenAI `gpt-realtime` / `gpt-realtime-2` (deprecated) — avoid for new builds"
+   "role": "alternative",
+   "quote": "Direct alternative, Google Cloud enterprise fit | `gemini-3.8-live`"
+  },
+  {
+   "name": "gemini-live-2.5-flash-native-audio",
+   "plan": "",
+   "role": "mention",
+   "quote": "GA baseline `gemini-live-2.5-flash-native-audio`"
+  },
+  {
+   "name": "Google Vertex AI",
+   "plan": "",
+   "role": "mention",
+   "quote": "Vertex (VPC‑SC/CMEK/data residency) or Bedrock (in‑region endpoints) beat a direct API call"
+  },
+  {
+   "name": "Qwen3-Omni-30B-A3B-Instruct",
+   "plan": "",
+   "role": "mention",
+   "quote": "`Qwen3-Omni-30B-A3B-Instruct` | Qwen team, Alibaba Cloud"
+  },
+  {
+   "name": "Alibaba Model Studio",
+   "plan": "",
+   "role": "mention",
+   "quote": "Hosted path exists separately as Alibaba Model Studio realtime omni"
+  },
+  {
+   "name": "Moshi",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "→ wrong quality tier for a commercial assistant"
+  },
+  {
+   "name": "Ultravox",
+   "plan": "",
+   "role": "mention",
+   "quote": "Complementary component, not a complete S2S model | Ultravox (e.g. `ultravox-v0.7`)"
+  },
+  {
+   "name": "Ultravox Realtime",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g. Ultravox Realtime at ~$0.05/min"
+  },
+  {
+   "name": "ElevenLabs Agents",
+   "plan": "",
+   "role": "example",
+   "quote": "ElevenLabs Agents, Retell"
+  },
+  {
+   "name": "Retell",
+   "plan": "",
+   "role": "example",
+   "quote": "ElevenLabs Agents, Retell"
   },
   {
    "name": "Pipecat",
    "plan": "",
    "role": "example",
-   "quote": "Cascade as product class (STT + LLM + TTS assembled from parts, e.g. via Pipecat or LiveKit Agents)"
+   "quote": "e.g. via Pipecat or LiveKit Agents"
   },
   {
    "name": "LiveKit Agents",
    "plan": "",
    "role": "example",
-   "quote": "Cascade as product class (STT + LLM + TTS assembled from parts, e.g. via Pipecat or LiveKit Agents)"
+   "quote": "e.g. via Pipecat or LiveKit Agents"
   }
  ],
  "dropped": []

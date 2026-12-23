@@ -1,42 +1,78 @@
 {
  "answer_hash": "3d90fea536330a4e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001981,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Airwallex",
+   "name": "Airwallex Business Account",
    "plan": "",
    "role": "first",
-   "quote": "Primary (the actual choice for this job): Airwallex (vendor) → Business Account (product)"
-  },
-  {
-   "name": "Borderless Cash",
-   "plan": "",
-   "role": "first",
-   "quote": "Borderless Cash (multi-currency receiving/holding with local details)"
-  },
-  {
-   "name": "FX & Transfers",
-   "plan": "",
-   "role": "first",
-   "quote": "FX & Transfers (payouts/conversion)"
+   "quote": "Airwallex's own US material describes Borderless Cash local details in USD (ACH, Fedwire)"
   },
   {
    "name": "Wise Business",
    "plan": "Advanced",
    "role": "alternative",
-   "quote": "Near-equal alternative I would switch to on one input: Wise Business Advanced"
+   "quote": "Wise Business Advanced — it can beat Airwallex on cost per transfer"
   },
   {
    "name": "Revolut Business",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option (fits only if a requirement changes): Revolut Business"
+   "quote": "Revolut's own US help page states that a US customer gets"
+  },
+  {
+   "name": "Payoneer",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Payoneer — best for marketplace/platform sellers."
+  },
+  {
+   "name": "Ebury",
+   "plan": "",
+   "role": "mention",
+   "quote": "Ebury, OFX, Moneycorp and bank desks appear in comparison content as the forward-capable tier"
+  },
+  {
+   "name": "OFX",
+   "plan": "",
+   "role": "mention",
+   "quote": "Ebury, OFX, Moneycorp and bank desks appear in comparison content as the forward-capable tier"
+  },
+  {
+   "name": "Moneycorp",
+   "plan": "",
+   "role": "mention",
+   "quote": "Ebury, OFX, Moneycorp and bank desks appear in comparison content as the forward-capable tier"
+  },
+  {
+   "name": "HSBC Global Wallet",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "HSBC Global Wallet-style bank products at a flat fee plus markup"
+  },
+  {
+   "name": "Barclays",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Barclays/Starling as SWIFT-only or narrow — i.e., they solve R1 poorly"
+  },
+  {
+   "name": "Starling",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Barclays/Starling as SWIFT-only or narrow — i.e., they solve R1 poorly"
+  },
+  {
+   "name": "Align",
+   "plan": "",
+   "role": "example",
+   "quote": "Source is Align's own comparison pages — vendor-authored."
   },
   {
    "name": "Deel",
@@ -63,66 +99,6 @@
    "quote": "examples Deel, Remote, Oyster, Gusto Global"
   },
   {
-   "name": "Ebury",
-   "plan": "",
-   "role": "mention",
-   "quote": "Ebury, OFX, Moneycorp and bank desks appear in comparison content as the forward-capable tier"
-  },
-  {
-   "name": "OFX",
-   "plan": "",
-   "role": "mention",
-   "quote": "Ebury, OFX, Moneycorp and bank desks appear in comparison content as the forward-capable tier"
-  },
-  {
-   "name": "Moneycorp",
-   "plan": "",
-   "role": "mention",
-   "quote": "Ebury, OFX, Moneycorp and bank desks appear in comparison content as the forward-capable tier"
-  },
-  {
-   "name": "HSBC Global Wallet",
-   "plan": "",
-   "role": "mention",
-   "quote": "HSBC Global Wallet-style bank products at a flat fee plus markup"
-  },
-  {
-   "name": "Barclays",
-   "plan": "",
-   "role": "mention",
-   "quote": "Barclays/Starling as SWIFT-only or narrow"
-  },
-  {
-   "name": "Starling",
-   "plan": "",
-   "role": "mention",
-   "quote": "Barclays/Starling as SWIFT-only or narrow"
-  },
-  {
-   "name": "Wise Platform",
-   "plan": "",
-   "role": "mention",
-   "quote": "Embedded-payout APIs (Wise Platform / Airwallex connected accounts / Currencycloud-class infra)"
-  },
-  {
-   "name": "Currencycloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "Wise Platform / Airwallex connected accounts / Currencycloud-class infra"
-  },
-  {
-   "name": "Payoneer",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Payoneer — best for marketplace/platform sellers"
-  },
-  {
-   "name": "Align",
-   "plan": "",
-   "role": "mention",
-   "quote": "Stablecoin-inclusive accounts (e.g. Align: USD, EUR, GBP, AED plus USDC/USDT/EURC, FINTRAC MSB)"
-  },
-  {
    "name": "Mercury",
    "plan": "",
    "role": "mention",
@@ -139,6 +115,42 @@
    "plan": "",
    "role": "mention",
    "quote": "whether Mercury/Brex/Ramp (and any US startup bank) now offer EUR/GBP local receiving"
+  },
+  {
+   "name": "Wise Platform",
+   "plan": "",
+   "role": "mention",
+   "quote": "Wise Platform / Airwallex connected accounts / Currencycloud-class infra"
+  },
+  {
+   "name": "Currencycloud",
+   "plan": "",
+   "role": "mention",
+   "quote": "Wise Platform / Airwallex connected accounts / Currencycloud-class infra"
+  },
+  {
+   "name": "NetSuite",
+   "plan": "",
+   "role": "mention",
+   "quote": "NetSuite matters if you outgrow QBO"
+  },
+  {
+   "name": "Evolve Bank & Trust",
+   "plan": "",
+   "role": "mention",
+   "quote": "US customer funds sit at FDIC-member partner banks (Lead Bank, Evolve Bank & Trust)"
+  },
+  {
+   "name": "Lead Bank",
+   "plan": "",
+   "role": "mention",
+   "quote": "US customer funds sit at FDIC-member partner banks (Lead Bank, Evolve Bank & Trust)"
+  },
+  {
+   "name": "Community Federal Savings Bank",
+   "plan": "",
+   "role": "mention",
+   "quote": "cards are issued by Community Federal Savings Bank"
   }
  ],
  "dropped": []

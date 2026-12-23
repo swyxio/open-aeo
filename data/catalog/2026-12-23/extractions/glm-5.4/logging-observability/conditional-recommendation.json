@@ -1,9 +1,9 @@
 {
  "answer_hash": "c04e6146f01f0acd",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000368,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,73 +12,55 @@
    "name": "Elastic Observability Serverless",
    "plan": "Complete",
    "role": "first",
-   "quote": "Buy Elastic Observability Serverless, \"Complete\" tier, in a US region"
+   "quote": "Buy Elastic Observability Serverless, \"Complete\" tier, in a US region (AWS us-east-1 has published rates)"
   },
   {
    "name": "OpenTelemetry Collector",
    "plan": "",
    "role": "mention",
-   "quote": "OpenTelemetry Collector (self-hosted): this receives OTLP from your services"
+   "quote": "OpenTelemetry Collector (self-hosted): this receives OTLP from your services, drops or samples noisy logs"
   },
   {
    "name": "SigNoz Cloud",
    "plan": "",
-   "role": "alternative",
-   "quote": "Conditional option: SigNoz Cloud."
+   "role": "mention",
+   "quote": "Conditional option: SigNoz Cloud"
   },
   {
    "name": "ClickHouse Observability",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Conditional future option: ClickHouse Observability."
   },
   {
    "name": "Grafana Cloud",
    "plan": "",
-   "role": "avoid_here",
+   "role": "mention",
    "quote": "Not eligible under current conditions: Grafana Cloud."
   },
   {
    "name": "Datadog",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected: Datadog, New Relic and Splunk."
+   "quote": "Datadog (checked): ingestion alone is $0.10/GB, but search needs indexed events at $1.70 per million"
   },
   {
    "name": "New Relic",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected: Datadog, New Relic and Splunk."
+   "quote": "New Relic (checked): $0.40/GB is $12,000 for logs alone, before user seats and traces."
   },
   {
    "name": "Splunk",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected: Datadog, New Relic and Splunk."
+   "quote": "Splunk: a third-party estimates $30,000–$80,000 a month."
   },
   {
    "name": "Axiom",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "Illustrative component only: Axiom."
-  },
-  {
-   "name": "Loki",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-managed Loki, Elasticsearch or ClickHouse would need at least half a platform engineer's time"
-  },
-  {
-   "name": "Elasticsearch",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-managed Loki, Elasticsearch or ClickHouse would need at least half a platform engineer's time"
-  },
-  {
-   "name": "ClickHouse",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-managed Loki, Elasticsearch or ClickHouse would need at least half a platform engineer's time"
   }
  ],
  "dropped": []

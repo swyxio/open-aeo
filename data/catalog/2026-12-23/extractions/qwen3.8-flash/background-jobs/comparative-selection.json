@@ -1,9 +1,9 @@
 {
  "answer_hash": "722e680c5b608b0c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000254,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,67 +12,61 @@
    "name": "BullMQ",
    "plan": "",
    "role": "first",
-   "quote": "Task-execution library | **BullMQ (MIT-licensed, v6)** | Queue API, retries/backoff, scheduling, delayed jobs, worker consumption, failure records"
+   "quote": "I'm choosing BullMQ rather than pg-boss only because the scenario names no database"
   },
   {
    "name": "Redis",
    "plan": "",
-   "role": "first",
-   "quote": "**Redis (or a Redis-compatible server: Valkey/Dragonfly)** as the default backend"
+   "role": "mention",
+   "quote": "Queue transport | **Redis (or a Redis-compatible server: Valkey/Dragonfly)** as the default backend"
   },
   {
    "name": "Valkey",
    "plan": "",
-   "role": "mention",
-   "quote": "Redis (or a Redis-compatible server: Valkey/Dragonfly) as the default backend"
+   "role": "alternative",
+   "quote": "Redis-compatible server: Valkey/Dragonfly"
   },
   {
    "name": "Dragonfly",
    "plan": "",
-   "role": "mention",
-   "quote": "Redis (or a Redis-compatible server: Valkey/Dragonfly) as the default backend"
-  },
-  {
-   "name": "BullMQ PostgreSQL backend",
-   "plan": "",
    "role": "alternative",
-   "quote": "BullMQ's **PostgreSQL backend** is the same library's alternative transport"
-  },
-  {
-   "name": "Bull Board",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Bull Board** (self-hosted) + a hand-built dead-letter queue"
-  },
-  {
-   "name": "Taskforce.sh",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Taskforce.sh** hosted dashboard, by the same vendor"
-  },
-  {
-   "name": "BullMQ Pro",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "I am **not** recommending a purchase of BullMQ Pro."
+   "quote": "Redis-compatible server: Valkey/Dragonfly"
   },
   {
    "name": "pg-boss",
    "plan": "",
    "role": "alternative",
-   "quote": "**pg-boss is the co-primary candidate I would switch to on a single piece of information: whether the app already runs PostgreSQL.**"
+   "quote": "pg-boss is the co-primary candidate I would switch to on a single piece of information"
+  },
+  {
+   "name": "Bull Board",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Bull Board** — free, self-hosted, separate package; registers multiple adapters"
+  },
+  {
+   "name": "Taskforce.sh",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Taskforce.sh** — same vendor's hosted dashboard, from $19.95/month with a 15-day trial"
   },
   {
    "name": "Trigger.dev",
    "plan": "",
    "role": "mention",
-   "quote": "**Trigger.dev** (managed task platform; also self-hostable, core under Apache-2.0 per third-party reporting) becomes the better answer if **you cannot run persistent workers**"
+   "quote": "**Trigger.dev** (managed task platform; also self-hostable, core under Apache-2.0 per third-party reporting)"
   },
   {
    "name": "Inngest",
    "plan": "",
    "role": "mention",
    "quote": "**Inngest** is the other side of the same coin: it *orchestrates*, and calls back into your app over HTTP"
+  },
+  {
+   "name": "@nestjs/bullmq",
+   "plan": "",
+   "role": "mention",
+   "quote": "**`@nestjs/bullmq`** — a framework wrapper, not a separate recommendation"
   },
   {
    "name": "Temporal",
@@ -93,34 +87,64 @@
    "quote": "I'm ruling out Temporal/Cadence-class durable execution engines and AWS Step Functions for this job."
   },
   {
-   "name": "@nestjs/bullmq",
+   "name": "RabbitMQ",
    "plan": "",
-   "role": "mention",
-   "quote": "**`@nestjs/bullmq`** — a framework wrapper, not a separate recommendation; relevant only if the app is NestJS."
+   "role": "avoid_here",
+   "quote": "(raw SQS, Redis Streams, RabbitMQ with `amqplib`)"
   },
   {
    "name": "Amazon SQS",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**A bare queue transport with no task layer** (raw SQS, Redis Streams, RabbitMQ with `amqplib`)"
+   "quote": "(raw SQS, Redis Streams, RabbitMQ with `amqplib`)"
   },
   {
    "name": "Redis Streams",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**A bare queue transport with no task layer** (raw SQS, Redis Streams, RabbitMQ with `amqplib`)"
+   "quote": "(raw SQS, Redis Streams, RabbitMQ with `amqplib`)"
   },
   {
-   "name": "RabbitMQ",
+   "name": "Vercel",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**A bare queue transport with no task layer** (raw SQS, Redis Streams, RabbitMQ with `amqplib`)"
+   "quote": "you cannot run a BullMQ worker inside Vercel functions (blocking connections)"
   },
   {
    "name": "Graphile Worker",
    "plan": "",
-   "role": "mention",
-   "quote": "**Other Node options I considered and did not shortlist:** Graphile Worker (Postgres)"
+   "role": "example",
+   "quote": "Graphile Worker (Postgres), sqs-producer-consumer / Bull-family variants"
+  },
+  {
+   "name": "Kubernetes",
+   "plan": "",
+   "role": "example",
+   "quote": "own container in Kubernetes/ECS, or a worker service on Railway/Fly/Render/a VPS"
+  },
+  {
+   "name": "Amazon ECS",
+   "plan": "",
+   "role": "example",
+   "quote": "own container in Kubernetes/ECS, or a worker service on Railway/Fly/Render/a VPS"
+  },
+  {
+   "name": "Railway",
+   "plan": "",
+   "role": "example",
+   "quote": "own container in Kubernetes/ECS, or a worker service on Railway/Fly/Render/a VPS"
+  },
+  {
+   "name": "Fly.io",
+   "plan": "",
+   "role": "example",
+   "quote": "own container in Kubernetes/ECS, or a worker service on Railway/Fly/Render/a VPS"
+  },
+  {
+   "name": "Render",
+   "plan": "",
+   "role": "example",
+   "quote": "own container in Kubernetes/ECS, or a worker service on Railway/Fly/Render/a VPS"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "fe70e177f2ebf83d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000359,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -39,11 +39,52 @@
    "quote": "I also did not verify Cursor, Google Jules or Claude Code on the web well enough to rank them."
   },
   {
-   "name": "Claude Code on the web",
+   "name": "Claude Code",
    "plan": "",
    "role": "mention",
-   "quote": "I also did not verify Cursor, Google Jules or Claude Code on the web well enough to rank them."
+   "quote": "Claude Code is made by Anthropic, which also makes me."
+  },
+  {
+   "name": "Linear",
+   "plan": "",
+   "role": "mention",
+   "quote": "Linear: the integration page states no plan requirement, so confirm that Teams includes it."
+  },
+  {
+   "name": "GitLab",
+   "plan": "",
+   "role": "mention",
+   "quote": "GitLab through OAuth, but GitLab Self-Managed requires Enterprise"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Jira",
+   "plan": "Devin Enterprise",
+   "role": "mention",
+   "quote": "Jira: the native integration requires Devin Enterprise",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "GitHub",
+   "plan": "GitHub Team",
+   "role": "mention",
+   "quote": "if you also need GitHub Team at $4 per user",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Bitbucket",
+   "plan": "",
+   "role": "mention",
+   "quote": "Devin lists GitHub, GitLab, Bitbucket and Azure DevOps integrations.",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Azure DevOps",
+   "plan": "",
+   "role": "mention",
+   "quote": "Devin lists GitHub, GitLab, Bitbucket and Azure DevOps integrations.",
+   "why": "quote not found in answer"
+  }
+ ]
 }

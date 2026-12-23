@@ -1,18 +1,18 @@
 {
  "answer_hash": "b78b33eaa43532c9",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.012308,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "LiteLLM Proxy",
-   "plan": "",
+   "plan": "self-hosted",
    "role": "first",
-   "quote": "LiteLLM Proxy (the self-hosted \"LiteLLM AI Gateway\", from BerriAI/LiteLLM Labs) as the single control plane"
+   "quote": "Use LiteLLM Proxy (the self-hosted \"LiteLLM AI Gateway\", from BerriAI/LiteLLM Labs) as the single control plane"
   },
   {
    "name": "Cloudflare AI Gateway",
@@ -27,16 +27,16 @@
    "quote": "Vercel AI Gateway — genuinely usable from any cloud"
   },
   {
-   "name": "Kong AI Gateway / AI Management (Konnect)",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Kong AI Gateway / AI Management (Konnect) — the strongest fit if you already run Kong"
-  },
-  {
    "name": "OpenRouter",
    "plan": "",
    "role": "alternative",
    "quote": "OpenRouter — this is a model reseller acting as gateway"
+  },
+  {
+   "name": "Kong AI Gateway",
+   "plan": "AI Management (Konnect)",
+   "role": "alternative",
+   "quote": "Kong AI Gateway / AI Management (Konnect) — the strongest fit if you already run Kong"
   },
   {
    "name": "Prisma AIRS AI Gateway",
@@ -45,34 +45,10 @@
    "quote": "Portkey, now Prisma AIRS AI Gateway (Palo Alto Networks)."
   },
   {
-   "name": "LiteLLM Enterprise",
-   "plan": "",
+   "name": "LiteLLM",
+   "plan": "Enterprise / Cloud",
    "role": "mention",
-   "quote": "LiteLLM Enterprise / LiteLLM Cloud — same conditional treatment: relevant only if you need org/project/per-model budget scopes or want the vendor to run it"
-  },
-  {
-   "name": "LiteLLM Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "LiteLLM Enterprise / LiteLLM Cloud — same conditional treatment: relevant only if you need org/project/per-model budget scopes or want the vendor to run it"
-  },
-  {
-   "name": "PostgreSQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "PostgreSQL + Redis as required infrastructure for it"
-  },
-  {
-   "name": "Redis",
-   "plan": "",
-   "role": "mention",
-   "quote": "PostgreSQL + Redis as required infrastructure for it"
-  },
-  {
-   "name": "OpenTelemetry",
-   "plan": "",
-   "role": "mention",
-   "quote": "one observability sink (an OpenTelemetry-compatible backend or Datadog) as a complementary component"
+   "quote": "LiteLLM Enterprise / LiteLLM Cloud — same conditional treatment"
   },
   {
    "name": "Datadog",
@@ -87,22 +63,28 @@
    "quote": "OTel/Datadog/Langfuse-class backend — LiteLLM lists these as logging destinations"
   },
   {
-   "name": "Prometheus",
+   "name": "Helicone",
+   "plan": "",
+   "role": "example",
+   "quote": "Observability SDKs or self-hosted tracing alone (Langfuse-class, Helicone-class, plain OTel)"
+  },
+  {
+   "name": "Azure API Management",
    "plan": "",
    "role": "mention",
-   "quote": "export to Langfuse/Datadog/OTel/Prometheus"
+   "quote": "Helicone, Azure API Management, Apigee, LiteLLM enterprise pricing — are listed as not evaluated, not as options"
+  },
+  {
+   "name": "Apigee",
+   "plan": "",
+   "role": "mention",
+   "quote": "Helicone, Azure API Management, Apigee, LiteLLM enterprise pricing — are listed as not evaluated, not as options"
   },
   {
    "name": "Cloudflare Access",
    "plan": "",
    "role": "mention",
-   "quote": "needs Cloudflare Access identity for strong per-caller attribution"
-  },
-  {
-   "name": "Secrets Store",
-   "plan": "",
-   "role": "mention",
-   "quote": "BYOK keys stored in Secrets Store; gateway auth required"
+   "quote": "budget attribution keyed to Cloudflare Access identity pulls in another product to get strong per-caller enforcement"
   },
   {
    "name": "Cloudflare Auto Router",
@@ -111,40 +93,16 @@
    "quote": "A routing/auto-router feature (e.g., Cloudflare Auto Router, OpenRouter's provider ranking)"
   },
   {
-   "name": "OpenRouter's provider ranking",
-   "plan": "",
-   "role": "mention",
-   "quote": "A routing/auto-router feature (e.g., Cloudflare Auto Router, OpenRouter's provider ranking)"
-  },
-  {
-   "name": "Helicone",
-   "plan": "",
-   "role": "mention",
-   "quote": "Named products I could not verify in this session — Helicone, Azure API Management, Apigee"
-  },
-  {
-   "name": "Azure API Management",
-   "plan": "",
-   "role": "mention",
-   "quote": "Named products I could not verify in this session — Helicone, Azure API Management, Apigee"
-  },
-  {
-   "name": "Apigee",
-   "plan": "",
-   "role": "mention",
-   "quote": "Named products I could not verify in this session — Helicone, Azure API Management, Apigee"
-  },
-  {
    "name": "Bedrock",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Cloud native model services (Bedrock/Vertex-type endpoints) as the answer: they are providers with their own quotas"
+   "quote": "Cloud native model services (Bedrock/Vertex-type endpoints) as the answer"
   },
   {
    "name": "Vertex",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Cloud native model services (Bedrock/Vertex-type endpoints) as the answer: they are providers with their own quotas"
+   "quote": "Cloud native model services (Bedrock/Vertex-type endpoints) as the answer"
   }
  ],
  "dropped": []

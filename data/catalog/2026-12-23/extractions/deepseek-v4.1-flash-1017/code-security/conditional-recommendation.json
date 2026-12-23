@@ -1,9 +1,9 @@
 {
  "answer_hash": "fed7e6e60f60f22b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000572,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,25 +12,25 @@
    "name": "Semgrep AppSec Platform",
    "plan": "Teams",
    "role": "first",
-   "quote": "Primary choice (with explicit assumptions): Semgrep AppSec Platform on the Teams plan"
+   "quote": "Semgrep AppSec Platform on the Teams plan, using three product lines together"
   },
   {
    "name": "Semgrep Code",
    "plan": "",
    "role": "first",
-   "quote": "Semgrep Code is the SAST engine"
+   "quote": "Semgrep Code is the SAST engine, Supply Chain is the SCA engine"
   },
   {
    "name": "Semgrep Supply Chain",
    "plan": "",
    "role": "first",
-   "quote": "Supply Chain is the SCA engine"
+   "quote": "Supply Chain is the SCA engine, and Secrets is the secret-detection product."
   },
   {
    "name": "Semgrep Secrets",
    "plan": "",
    "role": "first",
-   "quote": "Secrets is the secret-detection product"
+   "quote": "Code for SAST, Supply Chain for dependency scanning, and Secrets for detecting and validating leaked secrets"
   },
   {
    "name": "Aikido Security",
@@ -42,55 +42,43 @@
    "name": "GitHub Code Security",
    "plan": "",
    "role": "alternative",
-   "quote": "GitHub Code Security — $30/active committer/month"
+   "quote": "GitHub Code Security — $30/active committer/month."
   },
   {
    "name": "GitHub Secret Protection",
    "plan": "",
    "role": "alternative",
-   "quote": "GitHub Secret Protection — $19/active committer/month"
+   "quote": "GitHub Secret Protection — $19/active committer/month."
   },
   {
-   "name": "GitLab Ultimate",
-   "plan": "",
-   "role": "alternative",
-   "quote": "If the repositories are on GitLab, GitLab Ultimate is the native suite"
-  },
-  {
-   "name": "Snyk Code",
+   "name": "CodeQL",
    "plan": "",
    "role": "mention",
-   "quote": "Snyk is a credible vendor for Snyk Code (SAST) and Snyk Open Source (SCA)"
-  },
-  {
-   "name": "Snyk Open Source",
-   "plan": "",
-   "role": "mention",
-   "quote": "Snyk is a credible vendor for Snyk Code (SAST) and Snyk Open Source (SCA)"
-  },
-  {
-   "name": "Snyk Secrets",
-   "plan": "",
-   "role": "mention",
-   "quote": "A Snyk Secrets subscription may exist separately, but its plan and budget eligibility are unverified"
-  },
-  {
-   "name": "Semgrep Free Edition",
-   "plan": "",
-   "role": "mention",
-   "quote": "Semgrep Free Edition is not a complete substitute"
-  },
-  {
-   "name": "GitHub Advanced Security",
-   "plan": "",
-   "role": "mention",
-   "quote": "GitHub Advanced Security as a single named suite is listed at $49/active committer/month"
+   "quote": "Covers code scanning with CodeQL, Copilot Autofix, security campaigns, premium Dependabot features, and dependency review."
   },
   {
    "name": "Dependabot",
    "plan": "",
    "role": "mention",
-   "quote": "GitHub’s free Dependabot functionality may cover part of the job"
+   "quote": "Dependabot alerts and dependency graph are available more broadly and are not necessarily a reason to buy Code Security by themselves."
+  },
+  {
+   "name": "GitHub Advanced Security",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "For a GitHub Team organization, the two standalone SKUs are the practical route, not a $49 add-on to Team."
+  },
+  {
+   "name": "GitLab",
+   "plan": "Ultimate",
+   "role": "mention",
+   "quote": "GitLab Ultimate — conditional host-native suite"
+  },
+  {
+   "name": "Snyk",
+   "plan": "Team",
+   "role": "avoid_here",
+   "quote": "Snyk — not verified as a complete three-job solution under the Team plan"
   }
  ],
  "dropped": []

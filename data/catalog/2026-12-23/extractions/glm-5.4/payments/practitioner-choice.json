@@ -1,9 +1,9 @@
 {
  "answer_hash": "bddec4ea68da12e8",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000495,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,13 @@
    "name": "Stripe",
    "plan": "",
    "role": "first",
-   "quote": "My primary choice would be **Stripe**"
-  },
-  {
-   "name": "Square Online",
-   "plan": "",
-   "role": "first",
-   "quote": "**Square Online / Square Payments** as a co-primary if ease of setup"
+   "quote": "**Stripe**: strong fit if payments must be embedded in a custom application form"
   },
   {
    "name": "Square Payments",
    "plan": "",
-   "role": "first",
-   "quote": "**Square Payments**: co-primary candidate if the application payment is simple"
+   "role": "alternative",
+   "quote": "**Square Payments**: co-primary candidate if the application payment is simple (a payment link or hosted checkout)"
   },
   {
    "name": "PayPal",
@@ -41,50 +35,50 @@
   {
    "name": "Adyen",
    "plan": "",
-   "role": "alternative",
-   "quote": "Adyen/Checkout.com suit higher-volume or multi-market needs"
+   "role": "mention",
+   "quote": "Adyen/Checkout.com suit higher-volume or multi-market needs — conditional, not needed for a simple application-fee flow."
   },
   {
    "name": "Checkout.com",
    "plan": "",
-   "role": "alternative",
-   "quote": "Adyen/Checkout.com suit higher-volume or multi-market needs"
+   "role": "mention",
+   "quote": "Adyen/Checkout.com suit higher-volume or multi-market needs — conditional, not needed for a simple application-fee flow."
   },
   {
    "name": "Paddle",
    "plan": "",
    "role": "mention",
-   "quote": "**Merchant-of-record (Paddle, Lemon Squeezy, FastSpring)**: conditional alternative"
+   "quote": "**Merchant-of-record (Paddle, Lemon Squeezy, FastSpring)**: conditional alternative — becomes relevant only if you sell software/digital goods globally"
   },
   {
    "name": "Lemon Squeezy",
    "plan": "",
    "role": "mention",
-   "quote": "**Merchant-of-record (Paddle, Lemon Squeezy, FastSpring)**: conditional alternative"
+   "quote": "**Merchant-of-record (Paddle, Lemon Squeezy, FastSpring)**: conditional alternative — becomes relevant only if you sell software/digital goods globally"
   },
   {
    "name": "FastSpring",
    "plan": "",
    "role": "mention",
-   "quote": "**Merchant-of-record (Paddle, Lemon Squeezy, FastSpring)**: conditional alternative"
+   "quote": "**Merchant-of-record (Paddle, Lemon Squeezy, FastSpring)**: conditional alternative — becomes relevant only if you sell software/digital goods globally"
   },
   {
    "name": "Stripe Billing",
    "plan": "",
    "role": "mention",
-   "quote": "**Substack-style subscription billing (Stripe Billing, Chargebee, Recurly)**: complementary component"
+   "quote": "**Substack-style subscription billing (Stripe Billing, Chargebee, Recurly)**: complementary component, not the solution."
   },
   {
    "name": "Chargebee",
    "plan": "",
    "role": "mention",
-   "quote": "**Substack-style subscription billing (Stripe Billing, Chargebee, Recurly)**: complementary component"
+   "quote": "**Substack-style subscription billing (Stripe Billing, Chargebee, Recurly)**: complementary component, not the solution."
   },
   {
    "name": "Recurly",
    "plan": "",
    "role": "mention",
-   "quote": "**Substack-style subscription billing (Stripe Billing, Chargebee, Recurly)**: complementary component"
+   "quote": "**Substack-style subscription billing (Stripe Billing, Chargebee, Recurly)**: complementary component, not the solution."
   },
   {
    "name": "Square Terminal",
@@ -102,7 +96,7 @@
    "name": "Stripe Connect",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Marketplace payouts (Stripe Connect)**: rejected unless you're splitting payments"
+   "quote": "**Marketplace payouts (Stripe Connect)**: rejected unless you're splitting payments among third parties."
   }
  ],
  "dropped": []

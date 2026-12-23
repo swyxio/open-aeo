@@ -1,9 +1,9 @@
 {
  "answer_hash": "c2f99b8f74180ded",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000209,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,40 +15,46 @@
    "quote": "I am recommending **BullMQ (open-source core) on Redis/Valkey**"
   },
   {
-   "name": "pg-boss",
-   "plan": "",
-   "role": "first",
-   "quote": "Direct alternative that already meets every stated requirement (co-primary)"
-  },
-  {
    "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "The queue transport (BullMQ's default, most battle-tested backend)"
+   "quote": "Redis 6.2+ / Valkey / Dragonfly / Upstash-compatible server"
   },
   {
    "name": "Valkey",
    "plan": "",
    "role": "mention",
-   "quote": "runs on Redis 6.2+ or Redis-compatible Valkey/Dragonfly/Upstash"
+   "quote": "Redis 6.2+ / Valkey / Dragonfly / Upstash-compatible server"
   },
   {
    "name": "Dragonfly",
    "plan": "",
    "role": "mention",
-   "quote": "runs on Redis 6.2+ or Redis-compatible Valkey/Dragonfly/Upstash"
+   "quote": "Redis 6.2+ / Valkey / Dragonfly / Upstash-compatible server"
   },
   {
    "name": "Upstash",
    "plan": "",
    "role": "mention",
-   "quote": "runs on Redis 6.2+ or Redis-compatible Valkey/Dragonfly/Upstash"
+   "quote": "Redis 6.2+ / Valkey / Dragonfly / Upstash-compatible server"
   },
   {
-   "name": "PostgreSQL",
+   "name": "pg-boss",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**pg-boss** on PostgreSQL you already run."
+  },
+  {
+   "name": "@pg-boss/dashboard",
    "plan": "",
    "role": "mention",
-   "quote": "pg-boss** on PostgreSQL you already run"
+   "quote": "a **free MIT `@pg-boss/dashboard`** (v1.15.0) with failed-job filtering"
+  },
+  {
+   "name": "BullMQ Pro",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "so buy nothing — run the MIT core with a self-hosted dashboard."
   },
   {
    "name": "Taskforce.sh",
@@ -57,64 +63,58 @@
    "quote": "I am not recommending \"Taskforce.sh\" or \"BullMQ Pro\""
   },
   {
-   "name": "BullMQ Pro",
-   "plan": "Standard",
-   "role": "avoid_here",
-   "quote": "Those features aren't needed by your requirements, so buy nothing"
-  },
-  {
    "name": "Inngest",
    "plan": "",
    "role": "mention",
-   "quote": "If multi-day human-in-the-loop waits, cross-service sagas, or long-running checkpointed work appear"
+   "quote": "**Inngest** — durable steps with retries/backoff; self-hostable as one binary"
   },
   {
    "name": "Trigger.dev",
    "plan": "",
    "role": "mention",
-   "quote": "typesafe tasks with no timeouts; self-host as separate `webapp` + `worker` machines"
+   "quote": "**Trigger.dev** — typesafe tasks with no timeouts"
   },
   {
    "name": "Temporal",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Temporal-class durable orchestration:** rejected on scope"
+   "quote": "**Temporal-class durable orchestration:** rejected on scope"
   },
   {
    "name": "Kafka",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Kafka/RabbitMQ as the \"job system\":** wrong shape"
+   "quote": "**Kafka/RabbitMQ as the \"job system\":** wrong shape"
   },
   {
    "name": "RabbitMQ",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Kafka/RabbitMQ as the \"job system\":** wrong shape"
+   "quote": "**Kafka/RabbitMQ as the \"job system\":** wrong shape"
   },
   {
    "name": "SQS",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Raw cloud queue alone (SQS/Cloud Tasks class):** gives transport and DLQ but not job state"
+   "quote": "Raw cloud queue alone (SQS/Cloud Tasks class): gives transport and DLQ but not job state"
   },
   {
    "name": "Cloud Tasks",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Raw cloud queue alone (SQS/Cloud Tasks class):** gives transport and DLQ but not job state"
+   "quote": "Raw cloud queue alone (SQS/Cloud Tasks class): gives transport and DLQ but not job state"
   },
   {
    "name": "Sidekiq",
    "plan": "",
    "role": "example",
-   "quote": "Sidekiq (Ruby) / Celery (Python):** illustrative equivalents of the same class"
+   "quote": "Sidekiq (Ruby) / Celery (Python): illustrative equivalents of the same class, not applicable to a TypeScript app."
   },
   {
    "name": "Celery",
    "plan": "",
    "role": "example",
-   "quote": "Sidekiq (Ruby) / Celery (Python):** illustrative equivalents of the same class"
+   "quote": "Sidekiq (Ruby) / Celery (Python): illustrative equivalents of the same class, not applicable to a TypeScript app."
   }
  ],
  "dropped": []

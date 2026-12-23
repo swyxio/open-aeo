@@ -1,9 +1,9 @@
 {
  "answer_hash": "55d4e0b278c63350",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000424,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,49 +12,55 @@
    "name": "Inngest Cloud",
    "plan": "",
    "role": "first",
-   "quote": "Choose Inngest Cloud (managed durable-execution service) as the runtime"
+   "quote": "Choose Inngest Cloud (managed durable-execution service) as the runtime, with the Python SDK"
   },
   {
    "name": "inngest",
    "plan": "",
-   "role": "first",
-   "quote": "with the Python SDK (`inngest`)"
+   "role": "mention",
+   "quote": "with the Python SDK (`inngest`), and pair it with two things you build yourself"
   },
   {
    "name": "Temporal Cloud",
-   "plan": "Developer",
+   "plan": "pay-as-you-go",
    "role": "alternative",
-   "quote": "Temporal Cloud (pay-as-you-go, Developer support tier) with the Temporal Python SDK"
+   "quote": "Temporal Cloud (pay-as-you-go, Developer support tier) with the Temporal Python SDK."
+  },
+  {
+   "name": "Restate Cloud",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Restate Cloud (or self-hosted Restate). Durable execution with a Python SDK"
   },
   {
    "name": "LangSmith Deployment",
    "plan": "",
    "role": "mention",
-   "quote": "LangSmith Deployment (the managed runtime formerly sold as LangGraph Platform) + LangGraph"
+   "quote": "LangSmith Deployment (the managed runtime formerly sold as LangGraph Platform) + LangGraph."
   },
   {
    "name": "LangGraph",
    "plan": "",
    "role": "mention",
-   "quote": "Best *if* you decide the agent itself should be a LangGraph graph"
+   "quote": "LangSmith Deployment (the managed runtime formerly sold as LangGraph Platform) + LangGraph."
   },
   {
    "name": "AWS Step Functions",
    "plan": "Standard",
    "role": "mention",
-   "quote": "AWS Step Functions (Standard) + Lambda, with task-token callbacks"
-  },
-  {
-   "name": "Restate Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "Restate Cloud (or self-hosted Restate). Durable execution with a Python SDK"
+   "quote": "AWS Step Functions (Standard) + Lambda, with task-token callbacks."
   },
   {
    "name": "DBOS",
    "plan": "",
    "role": "mention",
-   "quote": "DBOS (Python library over Postgres, plus a managed cloud)"
+   "quote": "DBOS (Python library over Postgres, plus a managed cloud). Attractive if you already run Postgres"
+  },
+  {
+   "name": "Slack",
+   "plan": "",
+   "role": "example",
+   "quote": "Approval surface (Slack app, email link, small web UI)"
   },
   {
    "name": "Celery",
@@ -90,25 +96,13 @@
    "name": "CrewAI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "CrewAI / AutoGen / a bare LangChain or OpenAI Agents-SDK loop. The in-process agent loop is not durable"
+   "quote": "CrewAI / AutoGen / a bare LangChain or OpenAI Agents-SDK loop."
   },
   {
    "name": "AutoGen",
    "plan": "",
    "role": "avoid_here",
-   "quote": "CrewAI / AutoGen / a bare LangChain or OpenAI Agents-SDK loop. The in-process agent loop is not durable"
-  },
-  {
-   "name": "LangChain",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "CrewAI / AutoGen / a bare LangChain or OpenAI Agents-SDK loop. The in-process agent loop is not durable"
-  },
-  {
-   "name": "OpenAI Agents SDK",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "CrewAI / AutoGen / a bare LangChain or OpenAI Agents-SDK loop. The in-process agent loop is not durable"
+   "quote": "CrewAI / AutoGen / a bare LangChain or OpenAI Agents-SDK loop."
   }
  ],
  "dropped": []

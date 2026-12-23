@@ -1,9 +1,9 @@
 {
  "answer_hash": "a152341eb2d3b510",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.003268,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,40 +12,34 @@
    "name": "Neon",
    "plan": "",
    "role": "first",
-   "quote": "The best fit for the stated job is a branch-capable managed Postgres service, and the one I could check is **Neon**"
-  },
-  {
-   "name": "PostgreSQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Underlying engine: PostgreSQL.** I recommend it as the default for a new web application"
+   "quote": "the one I could check is Neon (now described in its own docs as Lakebase Postgres)"
   },
   {
    "name": "Amazon RDS for PostgreSQL",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that also meets the requirements\n\n**A conventional managed PostgreSQL service, such as Amazon RDS for PostgreSQL.**"
+   "quote": "A conventional managed PostgreSQL service, such as Amazon RDS for PostgreSQL"
   },
   {
    "name": "Google Cloud SQL",
    "plan": "",
    "role": "mention",
-   "quote": "I expect Google Cloud SQL and Azure Database for PostgreSQL to be comparable, but I did not check them."
+   "quote": "I expect Google Cloud SQL and Azure Database for PostgreSQL to be comparable"
   },
   {
    "name": "Azure Database for PostgreSQL",
    "plan": "",
    "role": "mention",
-   "quote": "I expect Google Cloud SQL and Azure Database for PostgreSQL to be comparable, but I did not check them."
+   "quote": "I expect Google Cloud SQL and Azure Database for PostgreSQL to be comparable"
   },
   {
-   "name": "S3",
+   "name": "Amazon S3",
    "plan": "",
    "role": "mention",
-   "quote": "**Object storage for exported dumps (for example S3) holding scheduled `pg_dump` backups.**"
+   "quote": "Object storage for exported dumps (for example S3)"
   },
   {
-   "name": "GitHub Action",
+   "name": "GitHub Actions",
    "plan": "",
    "role": "mention",
    "quote": "using an S3 bucket plus a GitHub Action"
@@ -53,20 +47,14 @@
   {
    "name": "PlanetScale",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "PlanetScale is a MySQL service that I associate with branching"
   },
   {
-   "name": "MySQL",
+   "name": "PostgreSQL",
    "plan": "",
    "role": "mention",
-   "quote": "A second engine (MySQL, SQL Server, and others)"
-  },
-  {
-   "name": "SQL Server",
-   "plan": "",
-   "role": "mention",
-   "quote": "A second engine (MySQL, SQL Server, and others)"
+   "quote": "I recommend it as the default for a new web application, assuming relational data"
   }
  ],
  "dropped": []

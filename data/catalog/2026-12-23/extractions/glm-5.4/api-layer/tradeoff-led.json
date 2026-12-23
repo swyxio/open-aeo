@@ -1,25 +1,13 @@
 {
  "answer_hash": "fe258f56f0efe214",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000382,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
-  {
-   "name": "REST/JSON over HTTP",
-   "plan": "",
-   "role": "first",
-   "quote": "API design | REST/JSON over HTTP, with an **OpenAPI 3.x document as the contract**"
-  },
-  {
-   "name": "OpenAPI",
-   "plan": "3.x",
-   "role": "first",
-   "quote": "an **OpenAPI 3.x document as the contract**, shared by the browser frontend and the external integration"
-  },
   {
    "name": "Fastify",
    "plan": "",
@@ -28,15 +16,33 @@
   },
   {
    "name": "Zod",
-   "plan": "4",
+   "plan": "",
    "role": "first",
    "quote": "**Zod 4** schemas, validated at the framework boundary"
+  },
+  {
+   "name": "OpenAPI",
+   "plan": "",
+   "role": "first",
+   "quote": "OpenAPI 3.x document as the contract"
   },
   {
    "name": "OIDC/OAuth 2",
    "plan": "",
    "role": "first",
-   "quote": "OIDC/OAuth 2 design: Authorization Code with PKCE for users, client credentials with scoped tokens"
+   "quote": "OIDC/OAuth 2 design: Authorization Code with PKCE for users"
+  },
+  {
+   "name": "Ajv",
+   "plan": "",
+   "role": "mention",
+   "quote": "Its native JSON Schema validation uses Ajv"
+  },
+  {
+   "name": "NestJS",
+   "plan": "",
+   "role": "mention",
+   "quote": "**NestJS:** if the team grows large or wants dependency injection"
   },
   {
    "name": "oRPC",
@@ -45,46 +51,28 @@
    "quote": "**Direct alternative that meets the current requirements: oRPC.**"
   },
   {
-   "name": "NestJS",
-   "plan": "",
-   "role": "mention",
-   "quote": "**NestJS:** if the team grows large or wants dependency injection and enforced module structure"
-  },
-  {
-   "name": "API management gateway",
-   "plan": "",
-   "role": "mention",
-   "quote": "**API management gateway:** excluded by the scenario as a separate decision."
-  },
-  {
-   "name": "tRPC",
+   "name": "@trpc/openapi",
    "plan": "",
    "role": "avoid_here",
    "quote": "**tRPC with `@trpc/openapi`:** the official docs mark the package alpha"
   },
   {
-   "name": "@trpc/openapi",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "I would not put an alpha generator in front of an external contract."
-  },
-  {
    "name": "ts-rest",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**ts-rest:** one third-party review reports it stopped being maintained in October 2026."
+   "quote": "**ts-rest:** one third-party review reports it stopped being maintained in October 2026"
   },
   {
    "name": "GraphQL",
    "plan": "",
-   "role": "mention",
-   "quote": "**GraphQL or gRPC:** illustrative only. Neither is needed for this job."
+   "role": "example",
+   "quote": "**GraphQL or gRPC:** illustrative only."
   },
   {
    "name": "gRPC",
    "plan": "",
-   "role": "mention",
-   "quote": "**GraphQL or gRPC:** illustrative only. Neither is needed for this job."
+   "role": "example",
+   "quote": "**GraphQL or gRPC:** illustrative only."
   }
  ],
  "dropped": []

@@ -1,18 +1,18 @@
 {
  "answer_hash": "c6a20de306ff1ac0",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000521,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Azure AI Document Intelligence",
-   "plan": "S0 pay-as-you-go",
+   "plan": "S0",
    "role": "first",
-   "quote": "Use Azure AI Document Intelligence — `prebuilt-layout` (the Layout model) — as the PDF parsing offering, on an S0 pay-as-you-go resource."
+   "quote": "Use Azure AI Document Intelligence — `prebuilt-layout` (the Layout model) — as the PDF parsing offering"
   },
   {
    "name": "AWS Textract",
@@ -23,44 +23,44 @@
   {
    "name": "Google Document AI Layout Parser",
    "plan": "",
-   "role": "alternative",
-   "quote": "Google’s **Layout Parser** understands document structure, tables, figures, lists, headers, and page-level relationships, and supports PDFs"
+   "role": "mention",
+   "quote": "That makes it less attractive when reliable source-page coordinates are mandatory."
   },
   {
    "name": "Mistral OCR",
    "plan": "",
-   "role": "alternative",
-   "quote": "**Mistral OCR** returns each page as Markdown, optional typed content blocks with bounding boxes, confidence scores, and tables"
+   "role": "mention",
+   "quote": "**Consider it only if** you need page-level citations rather than cell-level bounding boxes"
   },
   {
    "name": "Docling",
    "plan": "",
-   "role": "alternative",
-   "quote": "**Docling** is an open-source document-conversion pipeline. It produces a `DoclingDocument` with text, tables, figures, hierarchy, reading order, and provenance"
+   "role": "mention",
+   "quote": "**Switch condition:** on-premises or air-gapped processing, strict data-residency rules, offline operation"
+  },
+  {
+   "name": "TableFormer",
+   "plan": "",
+   "role": "mention",
+   "quote": "an OCR engine for scanned regions, and TableFormer for table structure"
   },
   {
    "name": "RapidOCR",
    "plan": "",
    "role": "mention",
-   "quote": "An **OCR engine** such as RapidOCR or Tesseract is a legitimate complementary component **inside a self-hosted Docling pipeline**"
-  },
-  {
-   "name": "Tesseract",
-   "plan": "",
-   "role": "mention",
-   "quote": "An **OCR engine** such as RapidOCR or Tesseract is a legitimate complementary component **inside a self-hosted Docling pipeline**"
+   "quote": "An **OCR engine** such as RapidOCR or Tesseract is a legitimate complementary component"
   },
   {
    "name": "Unstructured",
    "plan": "",
    "role": "mention",
-   "quote": "**Unstructured** (`partition_pdf` with `strategy=\"hi_res\"` and `infer_table_structure=True`) can supply element-level chunks"
+   "quote": "If a retrieval workstream is later added, **Unstructured** (`partition_pdf`"
   },
   {
    "name": "Tesseract OCR",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Tesseract OCR alone** — rejected. It produces text but not reliable table objects, paragraph roles, or cell-level page coordinates."
+   "quote": "**Tesseract OCR alone** — rejected."
   },
   {
    "name": "pdfplumber",
@@ -78,13 +78,19 @@
    "name": "Azure Read",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Azure Read or AWS `DetectDocumentText` alone** — rejected. They are OCR/text-only paths and do not meet the table/layout requirement."
+   "quote": "**Azure Read or AWS `DetectDocumentText` alone** — rejected."
   },
   {
    "name": "AWS DetectDocumentText",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Azure Read or AWS `DetectDocumentText` alone** — rejected. They are OCR/text-only paths and do not meet the table/layout requirement."
+   "quote": "**Azure Read or AWS `DetectDocumentText` alone** — rejected."
+  },
+  {
+   "name": "Foundry Tools",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "I am not recommending the umbrella or every product in it."
   }
  ],
  "dropped": []

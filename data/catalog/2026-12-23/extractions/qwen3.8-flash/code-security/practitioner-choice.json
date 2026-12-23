@@ -1,126 +1,114 @@
 {
  "answer_hash": "5da3f88447920845",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.004391,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "GitHub Advanced Security",
-   "plan": "GitHub Team",
+   "plan": "Team",
    "role": "first",
-   "quote": "**Overall solution I'd choose: a named suite — GitHub Advanced Security, bought as two SKUs"
+   "quote": "Overall solution I'd choose: a named suite — GitHub Advanced Security, bought as two SKUs"
   },
   {
    "name": "GitHub Code Security",
    "plan": "",
    "role": "mention",
-   "quote": "**GitHub Code Security** → CodeQL code scanning on private repos (+ Copilot Autofix)"
+   "quote": "GitHub Code Security → CodeQL code scanning on private repos (+ Copilot Autofix)"
   },
   {
    "name": "GitHub Secret Protection",
    "plan": "",
    "role": "mention",
-   "quote": "**GitHub Secret Protection** → secret scanning across git history, PRs, issues, wikis, plus push protection"
+   "quote": "GitHub Secret Protection → secret scanning across git history, PRs, issues, wikis, plus push protection"
   },
   {
    "name": "CodeQL",
    "plan": "",
    "role": "mention",
-   "quote": "CodeQL code scanning on private repos (+ Copilot Autofix)"
+   "quote": "GitHub Code Security → CodeQL code scanning on private repos (+ Copilot Autofix)"
   },
   {
    "name": "Copilot Autofix",
    "plan": "",
    "role": "mention",
-   "quote": "CodeQL code scanning on private repos (+ Copilot Autofix)"
+   "quote": "GitHub Code Security → CodeQL code scanning on private repos (+ Copilot Autofix)"
   },
   {
-   "name": "Dependency graph",
+   "name": "Dependabot",
    "plan": "",
    "role": "mention",
-   "quote": "**Dependency graph + Dependabot alerts** (included on all GitHub plans, must be enabled)"
-  },
-  {
-   "name": "Dependabot alerts",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Dependency graph + Dependabot alerts** (included on all GitHub plans, must be enabled)"
+   "quote": "Dependency graph + Dependabot alerts (included on all GitHub plans, must be enabled)"
   },
   {
    "name": "Dependency review",
    "plan": "",
    "role": "mention",
-   "quote": "**dependency review / premium Dependabot** (bundled into Code Security)"
+   "quote": "dependency review / premium Dependabot (bundled into Code Security)"
   },
   {
-   "name": "Aikido Security",
+   "name": "GitHub Enterprise Cloud",
    "plan": "",
+   "role": "mention",
+   "quote": "not Enterprise Cloud at $21/user — Enterprise Cloud would lower the committer ceiling"
+  },
+  {
+   "name": "GitHub Enterprise Server",
+   "plan": "",
+   "role": "mention",
+   "quote": "not GitHub Enterprise Server (where Advanced Security is billed through a linked Enterprise Cloud account)"
+  },
+  {
+   "name": "Semgrep",
+   "plan": "Free Edition",
    "role": "alternative",
-   "quote": "**Second choice / co-primary if the host isn't GitHub — Aikido Security (single named suite, flat fee).**"
+   "quote": "Semgrep Free Edition (Code/SAST + Supply Chain/SCA, $0 for up to 10 contributors and 10 private repositories"
   },
   {
    "name": "GitGuardian",
    "plan": "Starter",
    "role": "mention",
-   "quote": "Use it as the secrets *component* (free Starter) or as a later upgrade"
+   "quote": "GitGuardian Starter, up to 25 devs, or Semgrep Secrets at $15/contributor"
   },
   {
-   "name": "Semgrep",
-   "plan": "Free Edition",
-   "role": "mention",
-   "quote": "**Semgrep Free Edition** (Code/SAST + Supply Chain/SCA, $0 for up to **10 contributors and 10 private repositories**"
-  },
-  {
-   "name": "Semgrep Secrets",
+   "name": "Aikido Security",
    "plan": "",
-   "role": "mention",
-   "quote": "secrets from a free/cheap specialist (GitGuardian Starter, up to 25 devs, or Semgrep Secrets at $15/contributor)"
+   "role": "alternative",
+   "quote": "Aikido Security (single named suite, flat fee)"
   },
   {
    "name": "GitLab",
    "plan": "Ultimate",
    "role": "mention",
-   "quote": "**Conditional future option:** **GitLab Ultimate** — docs confirm the *depth* you'd want"
+   "quote": "GitLab Ultimate — docs confirm the depth you'd want"
   },
   {
    "name": "Snyk",
    "plan": "Team",
    "role": "avoid_here",
-   "quote": "**Rejected / illustrative:** **Snyk** — Team is \"starting at $25/month\" for up to 10 developers"
-  },
-  {
-   "name": "Snyk Code",
-   "plan": "",
-   "role": "mention",
-   "quote": "Snyk Code's hardcoded-secrets rules \"do not act as a standalone secrets scanning tool\""
-  },
-  {
-   "name": "Snyk Secrets",
-   "plan": "",
-   "role": "mention",
-   "quote": "direct you to **Snyk Secrets**, which is a separately metered capability (0.66 credits/active contributor/day)"
+   "quote": "Snyk's own docs say Snyk Code's hardcoded-secrets rules"
   },
   {
    "name": "Checkmarx",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Checkmarx/Veracode/Endor-class enterprise suites** — no verified public price under $500; not evaluated, not recommended."
+   "quote": "Checkmarx/Veracode/Endor-class enterprise suites — no verified public price under $500"
   },
   {
    "name": "Veracode",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Checkmarx/Veracode/Endor-class enterprise suites** — no verified public price under $500; not evaluated, not recommended."
+   "quote": "Checkmarx/Veracode/Endor-class enterprise suites — no verified public price under $500"
   },
   {
    "name": "Endor",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Checkmarx/Veracode/Endor-class enterprise suites** — no verified public price under $500; not evaluated, not recommended."
+   "quote": "Checkmarx/Veracode/Endor-class enterprise suites — no verified public price under $500"
   }
  ],
  "dropped": []

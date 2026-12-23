@@ -1,16 +1,16 @@
 {
  "answer_hash": "cf928169d11bf3c3",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000557,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Mercury business checking",
-   "plan": "$0 base plan",
+   "name": "Mercury",
+   "plan": "",
    "role": "first",
    "quote": "Mercury business checking (the $0 base plan) as the operating account"
   },
@@ -18,145 +18,241 @@
    "name": "Mercury Payroll",
    "plan": "",
    "role": "first",
-   "quote": "plus Mercury Payroll as an add‑on component on that same account"
+   "quote": "Mercury Payroll requires a Mercury account and cannot fund from an external bank."
   },
   {
-   "name": "First Citizens Innovation Banking",
-   "plan": "SVB Edge",
-   "role": "alternative",
-   "quote": "First Citizens Innovation Banking — formerly Silicon Valley Bank"
-  },
-  {
-   "name": "Mercury Plus",
+   "name": "Choice Financial Group",
    "plan": "",
    "role": "mention",
-   "quote": "Mercury Plus ($35/mo monthly, or $29.90/mo annual)"
+   "quote": "Deposits sit at Choice Financial Group or Column N.A."
   },
   {
-   "name": "Mercury Pro",
+   "name": "Column N.A.",
    "plan": "",
    "role": "mention",
-   "quote": "Mercury Pro ($350/mo, $299/mo annual; relationship manager)"
+   "quote": "ACH and check deposits kept working and Column N.A. accounts were unaffected"
+  },
+  {
+   "name": "IntraFi ICS",
+   "plan": "",
+   "role": "mention",
+   "quote": "IntraFi ICS® and R&T DDM® for Choice"
+  },
+  {
+   "name": "R&T DDM",
+   "plan": "",
+   "role": "mention",
+   "quote": "IntraFi ICS® and R&T DDM® for Choice"
+  },
+  {
+   "name": "Patriot Bank, N.A.",
+   "plan": "",
+   "role": "mention",
+   "quote": "The IO charge card is issued by Patriot Bank, N.A."
+  },
+  {
+   "name": "IO",
+   "plan": "",
+   "role": "mention",
+   "quote": "The IO charge card is issued by Patriot Bank, N.A."
   },
   {
    "name": "Mercury Treasury",
    "plan": "",
    "role": "mention",
-   "quote": "Mercury Treasury. Conditional: only if you hold ≥$250,000"
+   "quote": "coming from Mercury Treasury, which is gated at"
   },
   {
-   "name": "Chase Business Complete",
+   "name": "Mercury Advisory",
    "plan": "",
    "role": "mention",
-   "quote": "A branch/cash-capable bank (Chase Business Complete or First Citizens Essentials)"
+   "quote": "It is offered by Mercury Advisory (an RIA)"
   },
   {
-   "name": "First Citizens Essentials",
+   "name": "MRGXX",
    "plan": "",
    "role": "mention",
-   "quote": "A branch/cash-capable bank (Chase Business Complete or First Citizens Essentials)"
+   "quote": "a State Street government money-market fund (MRGXX)"
   },
   {
-   "name": "Mercury lending",
+   "name": "MCRYX",
    "plan": "",
    "role": "mention",
-   "quote": "Credit facilities (Mercury lending via partners"
+   "quote": "a Morgan Stanley ultra-short fund (MCRYX)"
   },
   {
-   "name": "First Citizens/SVB venture debt",
+   "name": "Mercury Bank, N.A.",
    "plan": "",
    "role": "mention",
-   "quote": "First Citizens/SVB venture debt, or a Bluevine-style line"
+   "quote": "for Mercury Bank, N.A. (Salt Lake City, $300M minimum paid-in capital, no branches)"
+  },
+  {
+   "name": "First Citizens Innovation Banking",
+   "plan": "SVB Edge",
+   "role": "alternative",
+   "quote": "Treat SVB Edge as a strong co-primary candidate on the banking layer only"
+  },
+  {
+   "name": "First Citizens Bank",
+   "plan": "Essentials",
+   "role": "mention",
+   "quote": "Chase Business Complete or First Citizens Essentials"
+  },
+  {
+   "name": "Chase",
+   "plan": "Business Complete",
+   "role": "mention",
+   "quote": "Chase Business Complete or First Citizens Essentials"
+  },
+  {
+   "name": "Relay",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Relay, Novo, Bluevine and Found are the usual SMB-facing fintech accounts in this category"
+  },
+  {
+   "name": "Novo",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Relay, Novo, Bluevine and Found are the usual SMB-facing fintech accounts in this category"
   },
   {
    "name": "Bluevine",
    "plan": "",
-   "role": "mention",
-   "quote": "or a Bluevine-style line"
+   "role": "avoid_here",
+   "quote": "Relay, Novo, Bluevine and Found are the usual SMB-facing fintech accounts in this category"
+  },
+  {
+   "name": "Found",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Relay, Novo, Bluevine and Found are the usual SMB-facing fintech accounts in this category"
   },
   {
    "name": "Gusto",
    "plan": "",
-   "role": "mention",
-   "quote": "Third-party payroll system (Gusto, Rippling, Deel, Justworks, ADP, Paychex, QuickBooks Online Payroll, Square Payroll)"
+   "role": "example",
+   "quote": "(Gusto, Rippling, Deel, Justworks, ADP, Paychex, QuickBooks Online Payroll, Square Payroll)"
   },
   {
    "name": "Rippling",
    "plan": "",
    "role": "mention",
-   "quote": "Third-party payroll system (Gusto, Rippling, Deel, Justworks, ADP, Paychex, QuickBooks Online Payroll, Square Payroll)"
+   "quote": "because Rippling doesn't offer open API access"
   },
   {
    "name": "Deel",
    "plan": "",
-   "role": "mention",
-   "quote": "Third-party payroll system (Gusto, Rippling, Deel, Justworks, ADP, Paychex, QuickBooks Online Payroll, Square Payroll)"
+   "role": "example",
+   "quote": "(Gusto, Rippling, Deel, Justworks, ADP, Paychex, QuickBooks Online Payroll, Square Payroll)"
   },
   {
    "name": "Justworks",
    "plan": "",
-   "role": "mention",
-   "quote": "Third-party payroll system (Gusto, Rippling, Deel, Justworks, ADP, Paychex, QuickBooks Online Payroll, Square Payroll)"
+   "role": "example",
+   "quote": "(Gusto, Rippling, Deel, Justworks, ADP, Paychex, QuickBooks Online Payroll, Square Payroll)"
   },
   {
    "name": "ADP",
    "plan": "",
-   "role": "mention",
-   "quote": "Third-party payroll system (Gusto, Rippling, Deel, Justworks, ADP, Paychex, QuickBooks Online Payroll, Square Payroll)"
+   "role": "example",
+   "quote": "(Gusto, Rippling, Deel, Justworks, ADP, Paychex, QuickBooks Online Payroll, Square Payroll)"
   },
   {
    "name": "Paychex",
    "plan": "",
-   "role": "mention",
-   "quote": "Third-party payroll system (Gusto, Rippling, Deel, Justworks, ADP, Paychex, QuickBooks Online Payroll, Square Payroll)"
+   "role": "example",
+   "quote": "(Gusto, Rippling, Deel, Justworks, ADP, Paychex, QuickBooks Online Payroll, Square Payroll)"
   },
   {
    "name": "QuickBooks Online Payroll",
    "plan": "",
-   "role": "mention",
-   "quote": "Third-party payroll system (Gusto, Rippling, Deel, Justworks, ADP, Paychex, QuickBooks Online Payroll, Square Payroll)"
+   "role": "example",
+   "quote": "(Gusto, Rippling, Deel, Justworks, ADP, Paychex, QuickBooks Online Payroll, Square Payroll)"
   },
   {
    "name": "Square Payroll",
    "plan": "",
-   "role": "mention",
-   "quote": "Third-party payroll system (Gusto, Rippling, Deel, Justworks, ADP, Paychex, QuickBooks Online Payroll, Square Payroll)"
+   "role": "example",
+   "quote": "(Gusto, Rippling, Deel, Justworks, ADP, Paychex, QuickBooks Online Payroll, Square Payroll)"
+  },
+  {
+   "name": "TriNet",
+   "plan": "",
+   "role": "example",
+   "quote": "reverse-wire support for Gusto, Rippling, Justworks, TriNet, ADP, etc."
+  },
+  {
+   "name": "BambooHR",
+   "plan": "",
+   "role": "example",
+   "quote": "ADP Run, BambooHR, Deel, Gusto, Justworks, Paycor, QuickBooks Online Payroll, Square Payroll and Workday"
+  },
+  {
+   "name": "Paycor",
+   "plan": "",
+   "role": "example",
+   "quote": "ADP Run, BambooHR, Deel, Gusto, Justworks, Paycor, QuickBooks Online Payroll, Square Payroll and Workday"
+  },
+  {
+   "name": "Workday",
+   "plan": "",
+   "role": "example",
+   "quote": "ADP Run, BambooHR, Deel, Gusto, Justworks, Paycor, QuickBooks Online Payroll, Square Payroll and Workday"
   },
   {
    "name": "QuickBooks Online",
    "plan": "",
    "role": "mention",
-   "quote": "Accounting sync (QuickBooks Online / Xero / NetSuite)"
+   "quote": "Accounting sync (QuickBooks Online / Xero / NetSuite): free on Mercury's base plan"
   },
   {
    "name": "Xero",
    "plan": "",
    "role": "mention",
-   "quote": "Accounting sync (QuickBooks Online / Xero / NetSuite)"
+   "quote": "Accounting sync (QuickBooks Online / Xero / NetSuite): free on Mercury's base plan"
   },
   {
    "name": "NetSuite",
    "plan": "",
    "role": "mention",
-   "quote": "Accounting sync (QuickBooks Online / Xero / NetSuite)"
+   "quote": "Accounting sync (QuickBooks Online / Xero / NetSuite): free on Mercury's base plan"
   },
   {
-   "name": "Relay",
+   "name": "Human Interest",
    "plan": "",
-   "role": "example",
-   "quote": "Relay, Novo, Bluevine and Found are the usual SMB-facing fintech accounts"
+   "role": "mention",
+   "quote": "benefits via a licensed broker, 401(k) via Human Interest/Vestwell"
   },
   {
-   "name": "Novo",
+   "name": "Vestwell",
    "plan": "",
-   "role": "example",
-   "quote": "Relay, Novo, Bluevine and Found are the usual SMB-facing fintech accounts"
+   "role": "mention",
+   "quote": "benefits via a licensed broker, 401(k) via Human Interest/Vestwell"
   },
   {
-   "name": "Found",
+   "name": "Expensify",
    "plan": "",
-   "role": "example",
-   "quote": "Relay, Novo, Bluevine and Found are the usual SMB-facing fintech accounts"
+   "role": "mention",
+   "quote": "bill payments, mobile deposits, QuickBooks/Xero/Expensify connections"
+  },
+  {
+   "name": "Mercury Books",
+   "plan": "",
+   "role": "mention",
+   "quote": "endorsing Mercury's card, lending, Books or Invest products"
+  },
+  {
+   "name": "Mercury Invest",
+   "plan": "",
+   "role": "mention",
+   "quote": "endorsing Mercury's card, lending, Books or Invest products"
+  },
+  {
+   "name": "Central",
+   "plan": "",
+   "role": "mention",
+   "quote": "I did not verify whether that is the underlying payroll engine or an affiliate"
   }
  ],
  "dropped": []

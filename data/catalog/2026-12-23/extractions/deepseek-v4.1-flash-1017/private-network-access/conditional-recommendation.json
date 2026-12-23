@@ -1,9 +1,9 @@
 {
  "answer_hash": "890ba3fbe5be79c3",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00059,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,85 +12,97 @@
    "name": "Cloudflare One",
    "plan": "Pay-as-you-go",
    "role": "first",
-   "quote": "Cloudflare One — specifically the Zero Trust (SASE) suite: Access (ZTNA) + Cloudflare Tunnel + the Cloudflare One Client + Access for Infrastructure, on the Pay‑as‑you‑go plan at $7/user/month"
+   "quote": "Cloudflare One — specifically the Zero Trust (SASE) suite"
+  },
+  {
+   "name": "Cloudflare Tunnel",
+   "plan": "",
+   "role": "mention",
+   "quote": "Cloudflare Tunnel (`cloudflared`) connector in that cloud's VPC"
+  },
+  {
+   "name": "Access for Infrastructure",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Access for Infrastructure**: per‑target/per‑username SSH authorization plus SSH command logs"
   },
   {
    "name": "Twingate",
    "plan": "Teams",
    "role": "alternative",
-   "quote": "Direct alternative (meets most, fails one requirement as verified): Twingate. Twingate Teams at $5/user/month billed yearly"
+   "quote": "Direct alternative (meets most, fails one requirement as verified): Twingate."
   },
   {
    "name": "Tailscale",
    "plan": "Standard",
    "role": "alternative",
-   "quote": "Direct alternative that fails on budget/feature as packaged: Tailscale. Standard is $8/user/month"
+   "quote": "Direct alternative that fails on budget/feature as packaged: Tailscale."
   },
   {
-   "name": "Teleport Enterprise",
-   "plan": "",
+   "name": "Teleport",
+   "plan": "Enterprise",
    "role": "mention",
-   "quote": "Conditional option, only if requirements change: a real PAM layer (Teleport Enterprise, or StrongDM via Delinea)"
+   "quote": "a real PAM layer (Teleport Enterprise, or StrongDM via Delinea)"
   },
   {
    "name": "StrongDM",
    "plan": "",
    "role": "mention",
-   "quote": "StrongDM is quote‑only since the Delinea acquisition, with Marketplace figures of $840/$1,200 per 12 months"
-  },
-  {
-   "name": "Teleport Community Edition",
-   "plan": "",
-   "role": "mention",
-   "quote": "Teleport Community Edition is free for <100 employees and <$10M revenue and does record SSH/Kubernetes/DB sessions"
-  },
-  {
-   "name": "Cloudflare Logpush",
-   "plan": "",
-   "role": "mention",
-   "quote": "Cloudflare Logpush at Enterprise. If auditors demand guaranteed delivery and long retention, this is the piece to add"
-  },
-  {
-   "name": "Zscaler Private Access",
-   "plan": "",
-   "role": "example",
-   "quote": "Illustrative / rejected: Zscaler Private Access, Perimeter 81/NordLayer, Banyan and similar — quote‑based SASE/ZTNA aimed above this budget"
-  },
-  {
-   "name": "Perimeter 81",
-   "plan": "",
-   "role": "example",
-   "quote": "Illustrative / rejected: Zscaler Private Access, Perimeter 81/NordLayer, Banyan and similar — quote‑based SASE/ZTNA aimed above this budget"
-  },
-  {
-   "name": "Banyan",
-   "plan": "",
-   "role": "example",
-   "quote": "Illustrative / rejected: Zscaler Private Access, Perimeter 81/NordLayer, Banyan and similar — quote‑based SASE/ZTNA aimed above this budget"
-  },
-  {
-   "name": "Pomerium",
-   "plan": "",
-   "role": "example",
-   "quote": "self‑hosted open source (Pomerium, HashiCorp Boundary, OpenZiti) would satisfy the security model but shifts operational burden"
-  },
-  {
-   "name": "HashiCorp Boundary",
-   "plan": "",
-   "role": "example",
-   "quote": "self‑hosted open source (Pomerium, HashiCorp Boundary, OpenZiti) would satisfy the security model but shifts operational burden"
-  },
-  {
-   "name": "OpenZiti",
-   "plan": "",
-   "role": "example",
-   "quote": "self‑hosted open source (Pomerium, HashiCorp Boundary, OpenZiti) would satisfy the security model but shifts operational burden"
+   "quote": "a real PAM layer (Teleport Enterprise, or StrongDM via Delinea)"
   },
   {
    "name": "GoodAccess",
    "plan": "",
    "role": "mention",
-   "quote": "GoodAccess (~$7/user plus per‑gateway fees) is a compatible cheaper ZTNA, but I did not verify its SSH session logging"
+   "quote": "GoodAccess (~$7/user plus per‑gateway fees) is a compatible cheaper ZTNA"
+  },
+  {
+   "name": "Amazon S3",
+   "plan": "",
+   "role": "mention",
+   "quote": "e.g., S3 storage for Cloudflare's decrypted SSH logs"
+  },
+  {
+   "name": "Zscaler Private Access",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Zscaler Private Access, Perimeter 81/NordLayer, Banyan and similar"
+  },
+  {
+   "name": "Perimeter 81",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Zscaler Private Access, Perimeter 81/NordLayer, Banyan and similar"
+  },
+  {
+   "name": "NordLayer",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Zscaler Private Access, Perimeter 81/NordLayer, Banyan and similar"
+  },
+  {
+   "name": "Banyan",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Zscaler Private Access, Perimeter 81/NordLayer, Banyan and similar"
+  },
+  {
+   "name": "Pomerium",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "(Pomerium, HashiCorp Boundary, OpenZiti) would satisfy the security model"
+  },
+  {
+   "name": "HashiCorp Boundary",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "(Pomerium, HashiCorp Boundary, OpenZiti) would satisfy the security model"
+  },
+  {
+   "name": "OpenZiti",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "(Pomerium, HashiCorp Boundary, OpenZiti) would satisfy the security model"
   }
  ],
  "dropped": []

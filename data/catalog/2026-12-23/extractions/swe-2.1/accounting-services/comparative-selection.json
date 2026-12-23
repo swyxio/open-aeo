@@ -1,9 +1,9 @@
 {
  "answer_hash": "9199bff940d569f4",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00051,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -30,26 +30,28 @@
    "name": "Kruze Consulting",
    "plan": "",
    "role": "mention",
-   "quote": "Relevant if the company is or becomes a funded Delaware C-corporation backed by venture capital."
-  },
-  {
-   "name": "Keel",
-   "plan": "",
-   "role": "mention",
-   "quote": "Keel is strong conceptually for the “bookkeeping oversight” part"
+   "quote": "Relevant if the company is or becomes a funded Delaware C-corporation backed by venture capital"
   },
   {
    "name": "Pilot",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected as primary; illustrative category mismatch"
+   "quote": "it is not a public accounting firm and does not provide services requiring a license to practice public accountancy"
   },
   {
    "name": "CPA CloudBooks",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected after comparison"
+   "quote": "Do not confuse this vendor with ClearBooks CPA."
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Keel",
+   "plan": "",
+   "role": "mention",
+   "quote": "Keel is strong conceptually for the bookkeeping oversight part",
+   "why": "quote not found in answer"
+  }
+ ]
 }

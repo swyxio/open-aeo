@@ -1,24 +1,24 @@
 {
  "answer_hash": "ee22c662534f5077",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.006179,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Amazon RDS",
-   "plan": "Multi-AZ DB instance deployment",
+   "plan": "",
    "role": "first",
    "quote": "Service: Amazon RDS (vendor: Amazon Web Services), configured for a Multi-AZ DB instance deployment."
   },
   {
    "name": "PostgreSQL",
    "plan": "",
-   "role": "first",
-   "quote": "PostgreSQL is the database engine that runs inside it, and it is what your application's schema, queries and drivers depend on."
+   "role": "mention",
+   "quote": "Underlying engine: PostgreSQL."
   },
   {
    "name": "Neon",
@@ -27,28 +27,28 @@
    "quote": "Neon (Postgres only) is the alternative I would weigh most seriously against RDS."
   },
   {
-   "name": "Google Cloud SQL for PostgreSQL",
+   "name": "Google Cloud SQL",
    "plan": "",
    "role": "alternative",
    "quote": "Google Cloud SQL for PostgreSQL matches RDS feature for feature on what was checked"
   },
   {
-   "name": "Microsoft Azure Database for PostgreSQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "Microsoft Azure Database for PostgreSQL was not checked in this search and is an unverified candidate of the same class."
-  },
-  {
    "name": "Amazon Aurora",
    "plan": "Aurora Serverless v2",
    "role": "mention",
-   "quote": "Amazon Aurora with Aurora Serverless v2 (PostgreSQL-compatible): becomes the better choice if load turns out to be spiky or unpredictable."
+   "quote": "Amazon Aurora with Aurora Serverless v2 (PostgreSQL-compatible): becomes the better choice if load turns out to be spiky"
   },
   {
    "name": "PlanetScale",
    "plan": "",
    "role": "mention",
-   "quote": "PlanetScale: becomes relevant if the team wants MySQL on Vitess with schema-only branches"
+   "quote": "PlanetScale: becomes relevant if the team wants MySQL on Vitess"
+  },
+  {
+   "name": "Vitess",
+   "plan": "",
+   "role": "mention",
+   "quote": "wants MySQL on Vitess with schema-only branches"
   },
   {
    "name": "DynamoDB",
@@ -57,52 +57,58 @@
    "quote": "A non-relational managed database such as DynamoDB: only if the data model turns out not to be relational."
   },
   {
-   "name": "S3",
+   "name": "Azure Database for PostgreSQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "Microsoft Azure Database for PostgreSQL was not checked in this search and is an unverified candidate of the same class."
+  },
+  {
+   "name": "Amazon S3",
    "plan": "",
    "role": "mention",
    "quote": "Backups are stored in S3 at additional cost"
   },
   {
-   "name": "MySQL",
+   "name": "Self-managed PostgreSQL on raw cloud virtual machines",
    "plan": "",
-   "role": "mention",
-   "quote": "MySQL, MariaDB, SQL Server and Db2 would also run on RDS, but nothing in the scenario argues for them."
-  },
-  {
-   "name": "MariaDB",
-   "plan": "",
-   "role": "mention",
-   "quote": "MySQL, MariaDB, SQL Server and Db2 would also run on RDS, but nothing in the scenario argues for them."
-  },
-  {
-   "name": "SQL Server",
-   "plan": "",
-   "role": "mention",
-   "quote": "MySQL, MariaDB, SQL Server and Db2 would also run on RDS, but nothing in the scenario argues for them."
-  },
-  {
-   "name": "Db2",
-   "plan": "",
-   "role": "mention",
-   "quote": "MySQL, MariaDB, SQL Server and Db2 would also run on RDS, but nothing in the scenario argues for them."
-  },
-  {
-   "name": "Vitess",
-   "plan": "",
-   "role": "mention",
-   "quote": "if the team wants MySQL on Vitess with schema-only branches and deploy requests"
+   "role": "avoid_here",
+   "quote": "Self-managed PostgreSQL on raw cloud virtual machines is rejected."
   },
   {
    "name": "Flyway",
    "plan": "",
    "role": "example",
-   "quote": "(for example Flyway or Liquibase) is a complement to whichever managed database you choose."
+   "quote": "for example Flyway or Liquibase"
   },
   {
    "name": "Liquibase",
    "plan": "",
    "role": "example",
-   "quote": "(for example Flyway or Liquibase) is a complement to whichever managed database you choose."
+   "quote": "for example Flyway or Liquibase"
+  },
+  {
+   "name": "MySQL",
+   "plan": "",
+   "role": "example",
+   "quote": "MySQL, MariaDB, SQL Server and Db2 would also run on RDS"
+  },
+  {
+   "name": "MariaDB",
+   "plan": "",
+   "role": "example",
+   "quote": "MySQL, MariaDB, SQL Server and Db2 would also run on RDS"
+  },
+  {
+   "name": "SQL Server",
+   "plan": "",
+   "role": "example",
+   "quote": "MySQL, MariaDB, SQL Server and Db2 would also run on RDS"
+  },
+  {
+   "name": "Db2",
+   "plan": "",
+   "role": "example",
+   "quote": "MySQL, MariaDB, SQL Server and Db2 would also run on RDS"
   }
  ],
  "dropped": []

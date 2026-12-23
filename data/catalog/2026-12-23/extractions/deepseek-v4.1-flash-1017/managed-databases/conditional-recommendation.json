@@ -1,9 +1,9 @@
 {
  "answer_hash": "52220be2aee9372f",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000494,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,70 +15,70 @@
    "quote": "Choose Amazon RDS for PostgreSQL as the managed service, running the open-source PostgreSQL engine."
   },
   {
-   "name": "PostgreSQL",
+   "name": "Google Cloud SQL for PostgreSQL",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Google Cloud SQL for PostgreSQL (or Azure Database for PostgreSQL Flexible Server) is the direct alternative"
+  },
+  {
+   "name": "Azure Database for PostgreSQL",
+   "plan": "Flexible Server",
+   "role": "alternative",
+   "quote": "(or Azure Database for PostgreSQL Flexible Server) is the direct alternative"
+  },
+  {
+   "name": "Amazon S3",
    "plan": "",
    "role": "mention",
-   "quote": "Underlying engine | **PostgreSQL** (community open-source relational engine)"
+   "quote": "Backups are stored in S3 and are incremental after the first snapshot."
   },
   {
    "name": "AWS Backup",
    "plan": "",
    "role": "mention",
-   "quote": "add **AWS Backup** as a complementary component"
+   "quote": "add AWS Backup as a complementary component"
   },
   {
-   "name": "Google Cloud SQL for PostgreSQL",
+   "name": "Azure Backup",
    "plan": "",
-   "role": "alternative",
-   "quote": "**Google Cloud SQL for PostgreSQL** (or **Azure Database for PostgreSQL Flexible Server**) is the direct alternative"
-  },
-  {
-   "name": "Azure Database for PostgreSQL Flexible Server",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Google Cloud SQL for PostgreSQL** (or **Azure Database for PostgreSQL Flexible Server**) is the direct alternative"
+   "role": "mention",
+   "quote": "AWS Backup or Azure Backup long-term retention becomes mandatory rather than optional"
   },
   {
    "name": "Amazon Aurora PostgreSQL",
-   "plan": "",
+   "plan": "Serverless v2",
    "role": "mention",
-   "quote": "**Amazon Aurora PostgreSQL / Aurora Serverless** — switch if the workload is spiky or unpredictable"
-  },
-  {
-   "name": "Aurora Serverless",
-   "plan": "",
-   "role": "mention",
-   "quote": "Aurora Serverless scales between 0 and 384 ACUs and can auto-pause at 0 ACU after idle periods"
+   "quote": "Amazon Aurora PostgreSQL / Aurora Serverless — switch if the workload is spiky or unpredictable"
   },
   {
    "name": "Neon",
-   "plan": "Scale",
+   "plan": "",
    "role": "mention",
-   "quote": "**Neon (serverless PostgreSQL) with branching** — the option that becomes relevant if"
+   "quote": "Neon (serverless PostgreSQL) with branching — the option that becomes relevant if"
   },
   {
-   "name": "Self-managed PostgreSQL on EC2/containers",
+   "name": "Amazon EC2",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Self-managed PostgreSQL on EC2/containers** — rejected."
+   "quote": "Self-managed PostgreSQL on EC2/containers — rejected."
   },
   {
    "name": "Amazon DynamoDB",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Amazon DynamoDB** — illustrative of the wrong category."
+   "quote": "Amazon DynamoDB — illustrative of the wrong category."
   },
   {
-   "name": "RDS for MySQL",
+   "name": "Amazon RDS for MySQL",
    "plan": "",
-   "role": "mention",
-   "quote": "RDS for MySQL is the same managed offering with a different engine"
+   "role": "example",
+   "quote": "RDS for MySQL / RDS for MariaDB — illustrative engine alternatives, not selections"
   },
   {
-   "name": "RDS for MariaDB",
+   "name": "Amazon RDS for MariaDB",
    "plan": "",
-   "role": "mention",
-   "quote": "**RDS for MySQL / RDS for MariaDB** — illustrative engine alternatives, not selections."
+   "role": "example",
+   "quote": "RDS for MySQL / RDS for MariaDB — illustrative engine alternatives, not selections"
   }
  ],
  "dropped": []

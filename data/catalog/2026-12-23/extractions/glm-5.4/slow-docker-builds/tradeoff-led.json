@@ -1,9 +1,9 @@
 {
  "answer_hash": "6a59c5247575eed7",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000849,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,22 +18,28 @@
    "name": "Depot container builds",
    "plan": "",
    "role": "alternative",
-   "quote": "Depot's container builds product (vendor: Depot) is a remote builder that meets the stated requirements"
+   "quote": "Depot's container builds product (vendor: Depot) is a remote builder that meets the stated requirements, with one unverified point."
   },
   {
-   "name": "GitHub-hosted runners with GitHub Actions caching",
+   "name": "docker/setup-buildx-action",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "I rejected it as the main choice because four images and two architectures are likely to thrash a 10 GB cache."
+   "role": "mention",
+   "quote": "Set up with `docker/setup-buildx-action` using the `cloud` driver, then build with `docker/build-push-action`."
+  },
+  {
+   "name": "GitHub Actions",
+   "plan": "",
+   "role": "mention",
+   "quote": "GitHub-hosted runners with GitHub Actions caching."
   },
   {
    "name": "Namespace",
    "plan": "",
    "role": "mention",
-   "quote": "Its remote Docker builders have cross-invocation caching and cost $0.05 per build"
+   "quote": "Its remote Docker builders have cross-invocation caching and cost $0.05 per build or $10 per 1,000 extra builds"
   },
   {
-   "name": "Depot GitHub Actions runners with Depot Cache",
+   "name": "Depot Cache",
    "plan": "",
    "role": "mention",
    "quote": "Depot Cache for GitHub Actions works only with Depot's own runners"
@@ -43,18 +49,6 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "It is shutting down on March 31, 2026 and no longer accepts signups"
-  },
-  {
-   "name": "QEMU",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "QEMU is not a native build, and a self-hosted builder is something to host."
-  },
-  {
-   "name": "BuildKit",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "a self-hosted builder is something to host. Both are rejected."
   }
  ],
  "dropped": []

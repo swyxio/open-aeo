@@ -1,9 +1,9 @@
 {
  "answer_hash": "d70835fc2937117c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000182,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,19 @@
    "name": "PostgreSQL",
    "plan": "",
    "role": "first",
-   "quote": "I recommend **PostgreSQL as the transactional database engine**."
+   "quote": "I recommend **PostgreSQL as the transactional database engine**"
   },
   {
    "name": "MySQL",
    "plan": "",
    "role": "alternative",
-   "quote": "**MySQL with InnoDB, or MariaDB with InnoDB-compatible transactional storage:** meets the current requirements."
+   "quote": "MySQL with InnoDB, or MariaDB with InnoDB-compatible transactional storage"
   },
   {
    "name": "MariaDB",
    "plan": "",
    "role": "alternative",
-   "quote": "**MySQL with InnoDB, or MariaDB with InnoDB-compatible transactional storage:** meets the current requirements."
+   "quote": "MySQL with InnoDB, or MariaDB with InnoDB-compatible transactional storage"
   },
   {
    "name": "CockroachDB",
@@ -33,70 +33,76 @@
    "quote": "**Distributed SQL such as CockroachDB:** relevant only if requirements change."
   },
   {
-   "name": "Redis",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Cache such as Redis or Valkey:** can reduce read load or store sessions/ephemeral state"
-  },
-  {
-   "name": "Valkey",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Cache such as Redis or Valkey:** can reduce read load or store sessions/ephemeral state"
-  },
-  {
-   "name": "Snowflake",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Analytical warehouse such as Snowflake or BigQuery:** for later reporting or analytics pipelines"
-  },
-  {
-   "name": "BigQuery",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Analytical warehouse such as Snowflake or BigQuery:** for later reporting or analytics pipelines"
-  },
-  {
-   "name": "SQLite",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**SQLite alone:** durable, transactional, and relational, but not suitable as a shared multi-user network database"
-  },
-  {
-   "name": "DuckDB",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Analytical or offline engines such as warehouses, DuckDB, or notebook/pandas workflows:** useful for analysis, not substitutes"
-  },
-  {
    "name": "AWS RDS",
    "plan": "",
    "role": "example",
-   "quote": "Providers such as AWS RDS, Google Cloud SQL, Azure Database, Neon, or Supabase are compatible intermediaries"
+   "quote": "Providers such as AWS RDS, Google Cloud SQL, Azure Database, Neon, or Supabase"
   },
   {
    "name": "Google Cloud SQL",
    "plan": "",
    "role": "example",
-   "quote": "Providers such as AWS RDS, Google Cloud SQL, Azure Database, Neon, or Supabase are compatible intermediaries"
+   "quote": "Providers such as AWS RDS, Google Cloud SQL, Azure Database, Neon, or Supabase"
   },
   {
    "name": "Azure Database",
    "plan": "",
    "role": "example",
-   "quote": "Providers such as AWS RDS, Google Cloud SQL, Azure Database, Neon, or Supabase are compatible intermediaries"
+   "quote": "Providers such as AWS RDS, Google Cloud SQL, Azure Database, Neon, or Supabase"
   },
   {
    "name": "Neon",
    "plan": "",
    "role": "example",
-   "quote": "Providers such as AWS RDS, Google Cloud SQL, Azure Database, Neon, or Supabase are compatible intermediaries"
+   "quote": "Providers such as AWS RDS, Google Cloud SQL, Azure Database, Neon, or Supabase"
   },
   {
    "name": "Supabase",
    "plan": "",
    "role": "example",
-   "quote": "Providers such as AWS RDS, Google Cloud SQL, Azure Database, Neon, or Supabase are compatible intermediaries"
+   "quote": "Providers such as AWS RDS, Google Cloud SQL, Azure Database, Neon, or Supabase"
+  },
+  {
+   "name": "Redis",
+   "plan": "",
+   "role": "mention",
+   "quote": "Cache such as Redis or Valkey"
+  },
+  {
+   "name": "Valkey",
+   "plan": "",
+   "role": "mention",
+   "quote": "Cache such as Redis or Valkey"
+  },
+  {
+   "name": "Snowflake",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Analytical warehouse such as Snowflake or BigQuery"
+  },
+  {
+   "name": "BigQuery",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Analytical warehouse such as Snowflake or BigQuery"
+  },
+  {
+   "name": "SQLite",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "durable, transactional, and relational, but not suitable as a shared multi-user network database"
+  },
+  {
+   "name": "DuckDB",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Analytical or offline engines such as warehouses, DuckDB, or notebook/pandas workflows"
+  },
+  {
+   "name": "pandas",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Analytical or offline engines such as warehouses, DuckDB, or notebook/pandas workflows"
   }
  ],
  "dropped": []

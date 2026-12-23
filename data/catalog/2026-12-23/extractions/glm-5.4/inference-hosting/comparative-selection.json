@@ -1,78 +1,72 @@
 {
  "answer_hash": "7bcca6168fdd859c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000398,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Hugging Face Inference Endpoints",
-   "plan": "dedicated",
+   "plan": "Dedicated",
    "role": "first",
    "quote": "Preferred candidate: Hugging Face Inference Endpoints (dedicated), from provider Hugging Face."
   },
   {
-   "name": "Modal Dedicated Endpoints",
-   "plan": "",
+   "name": "Modal",
+   "plan": "Dedicated Endpoints",
    "role": "alternative",
    "quote": "Direct alternative: Modal Dedicated Endpoints, from provider Modal."
   },
   {
-   "name": "Baseten Dedicated Inference",
-   "plan": "",
+   "name": "Baseten",
+   "plan": "Dedicated Inference",
    "role": "alternative",
-   "quote": "Dedicated Inference | Baseten | Yes | Scale to zero is the default"
+   "quote": "Dedicated Inference** | Baseten | Yes"
   },
   {
-   "name": "Fireworks On-demand deployments",
-   "plan": "",
+   "name": "Fireworks",
+   "plan": "On-demand deployments",
    "role": "alternative",
-   "quote": "On-demand deployments | Fireworks | Yes, but custom models are limited to supported architectures"
+   "quote": "Direct alternative for a model Fireworks supports"
   },
   {
-   "name": "Fireworks Serverless",
+   "name": "Azure Machine Learning",
+   "plan": "Managed online endpoints",
+   "role": "mention",
+   "quote": "Viable, but the cloud adds more setup than the specialist options"
+  },
+  {
+   "name": "Model Garden",
+   "plan": "Self-deployed models",
+   "role": "mention",
+   "quote": "Viable, but no scale to zero in the standard configuration"
+  },
+  {
+   "name": "Private Service Connect",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional: relevant only if the selected model is in the catalogue and shared capacity is acceptable"
+   "quote": "On Google's platform it would require Private Service Connect"
   },
   {
-   "name": "Azure Machine Learning Managed online endpoints",
+   "name": "Azure managed network isolation",
    "plan": "",
    "role": "mention",
-   "quote": "Managed online endpoints | Microsoft (Azure Machine Learning) | Yes"
+   "quote": "and on Azure it would require managed network isolation"
   },
   {
-   "name": "Google Cloud Model Garden self-deployed models",
-   "plan": "",
-   "role": "mention",
-   "quote": "Model Garden self-deployed models | Google Cloud | Yes"
+   "name": "Amazon SageMaker",
+   "plan": "Serverless Inference",
+   "role": "avoid_here",
+   "quote": "Rejected:** 6 GB memory maximum and no GPU, with cold starts"
   },
   {
-   "name": "Amazon SageMaker Serverless Inference",
+   "name": "Amazon Bedrock",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected: 6 GB memory maximum and no GPU, with cold starts"
-  },
-  {
-   "name": "Amazon Bedrock custom models",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "I excluded Bedrock for that reason."
-  },
-  {
-   "name": "Baseten Model APIs",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Baseten and Fireworks \"Model APIs\") is a different job: the provider selects and hosts the model"
-  },
-  {
-   "name": "Fireworks Model APIs",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Baseten and Fireworks \"Model APIs\") is a different job: the provider selects and hosts the model"
+   "quote": "Amazon Bedrock custom models:** I recall that they require provisioned throughput billed hourly"
   }
  ],
  "dropped": []

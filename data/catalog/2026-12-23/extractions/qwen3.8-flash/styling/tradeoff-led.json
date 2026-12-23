@@ -1,21 +1,39 @@
 {
  "answer_hash": "2ee843e16305b92d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.006428,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Tailwind CSS v4",
+   "name": "Tailwind CSS",
    "plan": "",
    "role": "first",
    "quote": "specifically Tailwind CSS v4 as the engine and token host"
   },
   {
-   "name": "class-variance-authority (CVA)",
+   "name": "Panda CSS",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Choose Panda over Tailwind if: multiple brands/themes"
+  },
+  {
+   "name": "vanilla-extract",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**vanilla-extract** — genuine zero-runtime"
+  },
+  {
+   "name": "StyleX",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**StyleX (Meta)** — compile-time atomic styling, MIT, still releasing"
+  },
+  {
+   "name": "class-variance-authority",
    "plan": "",
    "role": "mention",
    "quote": "CVA turns \"the same 40 utility classes repeated per button\" into a single owned definition"
@@ -30,25 +48,49 @@
    "name": "Base UI",
    "plan": "",
    "role": "mention",
-   "quote": "**Base UI** or **Radix Primitives** (free, MIT; pick one)"
+   "quote": "new shadcn projects default to Base UI"
   },
   {
    "name": "Radix Primitives",
    "plan": "",
    "role": "mention",
-   "quote": "**Base UI** or **Radix Primitives** (free, MIT; pick one)"
+   "quote": "with Radix still supported (not deprecated) and React Aria added as a base"
   },
   {
    "name": "shadcn/ui",
    "plan": "",
    "role": "mention",
-   "quote": "**Tailwind + CVA + shadcn/ui (Base-UI-backed)** is a coherent version of my recommendation"
+   "quote": "shadcn/ui is not an alternative to the styling decision"
+  },
+  {
+   "name": "React Aria",
+   "plan": "",
+   "role": "mention",
+   "quote": "and React Aria added as a base"
+  },
+  {
+   "name": "Style Dictionary",
+   "plan": "",
+   "role": "mention",
+   "quote": "Style Dictionary is the usual remembered choice for that"
+  },
+  {
+   "name": "Mantine",
+   "plan": "",
+   "role": "mention",
+   "quote": "e.g. Mantine or Chakra-based systems"
+  },
+  {
+   "name": "Chakra",
+   "plan": "",
+   "role": "mention",
+   "quote": "e.g. Mantine or Chakra-based systems"
   },
   {
    "name": "Tailwind Plus",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Explicitly **not** part of the recommendation: Tailwind Plus"
+   "quote": "Tailwind Plus (a separate paid component/template subscription from the same vendor"
   },
   {
    "name": "Headless UI",
@@ -57,46 +99,10 @@
    "quote": "Headless UI (a Tailwind Labs component library, complementary and unneeded here)"
   },
   {
-   "name": "Panda CSS",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Panda CSS** — the strongest *direct* alternative"
-  },
-  {
-   "name": "vanilla-extract",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**vanilla-extract** — genuine zero-runtime \"Stylesheets-in-TypeScript\" with a type-safe theming contract"
-  },
-  {
-   "name": "Plain CSS Modules + native custom properties + @layer/nesting",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Plain CSS Modules + native custom properties + `@layer`/nesting, with no library at all**"
-  },
-  {
-   "name": "StyleX",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**StyleX (Meta)** — compile-time atomic styling, MIT, still releasing"
-  },
-  {
-   "name": "Mantine",
-   "plan": "",
-   "role": "mention",
-   "quote": "e.g. Mantine or Chakra-based systems) becomes primary only if the requirement shifts"
-  },
-  {
-   "name": "Chakra-based systems",
-   "plan": "",
-   "role": "mention",
-   "quote": "Chakra-based systems) becomes primary only if the requirement shifts"
-  },
-  {
    "name": "Radix Themes",
    "plan": "",
    "role": "avoid_here",
-   "quote": "bolting a pre-styled suite onto Tailwind (e.g. Radix Themes + a Tailwind layer) doubles up tokens"
+   "quote": "bolting a pre-styled suite onto Tailwind (e.g. Radix Themes + a Tailwind layer)"
   },
   {
    "name": "styled-components",
@@ -109,42 +115,6 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "**Emotion** — rejected here"
-  },
-  {
-   "name": "Sass/BEM-style global stylesheets",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Sass/BEM-style global stylesheets** — illustrative, not chosen"
-  },
-  {
-   "name": "Inline styles / hand-rolled style-object-to-style helper",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Inline styles / a hand-rolled style-object-to-`style` helper** — illustrative failure mode"
-  },
-  {
-   "name": "Style Dictionary",
-   "plan": "",
-   "role": "mention",
-   "quote": "Style Dictionary is the usual remembered choice for that"
-  },
-  {
-   "name": "React Aria",
-   "plan": "",
-   "role": "mention",
-   "quote": "React Aria added as a base"
-  },
-  {
-   "name": "Tailwind IntelliSense",
-   "plan": "",
-   "role": "mention",
-   "quote": "rely on the Tailwind IntelliSense/Prettier plugin ordering"
-  },
-  {
-   "name": "Tailwind Prettier plugin",
-   "plan": "",
-   "role": "mention",
-   "quote": "rely on the Tailwind IntelliSense/Prettier plugin ordering"
   }
  ],
  "dropped": []

@@ -1,24 +1,24 @@
 {
  "answer_hash": "617239aaaf718909",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.008445,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Sourcegraph Code Search",
-   "plan": "Enterprise Starter / Enterprise",
+   "plan": "Enterprise Starter",
    "role": "first",
    "quote": "Sourcegraph Code Search — the code-retrieval layer across the 30 private repositories."
   },
   {
    "name": "Onyx",
-   "plan": "Business / Enterprise",
+   "plan": "Business",
    "role": "first",
-   "quote": "Onyx — the document/decision-retrieval layer across the external documentation systems, plus an MCP endpoint for coding agents."
+   "quote": "Onyx — the document/decision-retrieval layer across the external documentation systems"
   },
   {
    "name": "Glean",
@@ -57,16 +57,16 @@
    "quote": "Cursor, Copilot Chat or a generic coding agent alone — useful code assistants, but not a cross-system permission-aware retrieval platform"
   },
   {
-   "name": "Cody",
-   "plan": "Free / Pro / Enterprise Starter",
-   "role": "mention",
-   "quote": "Cody Free, Cody Pro and Cody in Enterprise Starter were discontinued in July 2025; Code Search remains"
+   "name": "Claude Code",
+   "plan": "",
+   "role": "example",
+   "quote": "MCP client configuration for Claude Code, Codex or another agent runtime"
   },
   {
-   "name": "Sourcegraph Deep Search",
+   "name": "Codex",
    "plan": "",
-   "role": "mention",
-   "quote": "Sourcegraph’s Deep Search includes three free searches per user per month, pooled"
+   "role": "example",
+   "quote": "MCP client configuration for Claude Code, Codex or another agent runtime"
   },
   {
    "name": "GitHub",
@@ -87,53 +87,45 @@
    "quote": "GitLab, Bitbucket or other hosts require Sourcegraph Enterprise"
   },
   {
-   "name": "Confluence",
-   "plan": "",
-   "role": "mention",
-   "quote": "Index Confluence, Google Drive, SharePoint, Jira, Slack and other document sources"
-  },
-  {
-   "name": "Google Drive",
-   "plan": "",
-   "role": "mention",
-   "quote": "Index Confluence, Google Drive, SharePoint, Jira, Slack and other document sources"
-  },
-  {
-   "name": "SharePoint",
-   "plan": "",
-   "role": "mention",
-   "quote": "Index Confluence, Google Drive, SharePoint, Jira, Slack and other document sources"
-  },
-  {
    "name": "Jira",
    "plan": "",
    "role": "mention",
-   "quote": "Index Confluence, Google Drive, SharePoint, Jira, Slack and other document sources"
+   "quote": "Connectors for each document system actually in use — e.g. Confluence, Google Drive, SharePoint, Jira, Slack"
   },
   {
    "name": "Slack",
    "plan": "",
    "role": "mention",
-   "quote": "Index Confluence, Google Drive, SharePoint, Jira, Slack and other document sources"
+   "quote": "Connectors for each document system actually in use — e.g. Confluence, Google Drive, SharePoint, Jira, Slack"
   },
   {
    "name": "Notion",
    "plan": "",
    "role": "mention",
    "quote": "if Notion is a primary source, verify it or change the document component"
-  },
-  {
-   "name": "Claude Code",
-   "plan": "",
-   "role": "mention",
-   "quote": "MCP client configuration for Claude Code, Codex or another agent runtime"
-  },
-  {
-   "name": "Codex",
-   "plan": "",
-   "role": "mention",
-   "quote": "MCP client configuration for Claude Code, Codex or another agent runtime"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Confluence",
+   "plan": "",
+   "role": "mention",
+   "quote": "Confluence, Google Drive and SharePoint are documented Onyx sources",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Google Drive",
+   "plan": "",
+   "role": "mention",
+   "quote": "Confluence, Google Drive and SharePoint are documented Onyx sources",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "SharePoint",
+   "plan": "",
+   "role": "mention",
+   "quote": "Confluence, Google Drive and SharePoint are documented Onyx sources",
+   "why": "quote not found in answer"
+  }
+ ]
 }

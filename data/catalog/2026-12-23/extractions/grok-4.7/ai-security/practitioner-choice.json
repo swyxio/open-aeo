@@ -1,108 +1,60 @@
 {
  "answer_hash": "87b529f7e1b4c942",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.00042,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Least privilege",
-   "plan": "",
-   "role": "first",
-   "quote": "Give the agent only the tools, scopes, and credentials the task needs."
-  },
-  {
-   "name": "Deterministic authorization at execution time",
-   "plan": "",
-   "role": "first",
-   "quote": "Outside the model, check the proposed tool, target, and arguments against policy before anything runs."
-  },
-  {
-   "name": "Bound human approval",
-   "plan": "",
-   "role": "first",
-   "quote": "A person or a policy service outside the agent’s control must approve the exact action."
-  },
-  {
    "name": "CaMeL",
    "plan": "",
    "role": "alternative",
-   "quote": "a **capability / information-flow architecture** is a direct alternative that also meets the current job. CaMeL"
+   "quote": "CaMeL, described by Debenedetti et al., extracts a plan from the trusted user request"
   },
   {
    "name": "Microsoft FIDES",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Microsoft FIDES in Agent Framework is a related experimental implementation"
   },
   {
    "name": "Azure Prompt Shields",
    "plan": "",
    "role": "mention",
-   "quote": "**Azure Prompt Shields**, if you later standardize on Azure AI Content Safety or Foundry."
+   "quote": "Azure Prompt Shields, if you later standardize on Azure AI Content Safety or Foundry."
   },
   {
-   "name": "Amazon Bedrock Guardrails prompt-attack filters",
+   "name": "Amazon Bedrock Guardrails",
    "plan": "",
    "role": "mention",
-   "quote": "**Amazon Bedrock Guardrails prompt-attack filters**, if you later standardize on Bedrock."
+   "quote": "Amazon Bedrock Guardrails prompt-attack filters, if you later standardize on Bedrock."
   },
   {
-   "name": "Check Point AI Guardrails (Lakera Guard)",
+   "name": "Check Point AI Guardrails",
    "plan": "",
    "role": "mention",
-   "quote": "**Check Point AI Guardrails (Lakera Guard)**, if you later want a model-agnostic hosted screening API."
+   "quote": "Check Point AI Guardrails (Lakera Guard), if you later want a model-agnostic hosted screening API."
   },
   {
    "name": "Llama Prompt Guard 2",
    "plan": "",
    "role": "mention",
-   "quote": "**Llama Prompt Guard 2**, if you later need a self-hosted classifier."
+   "quote": "Llama Prompt Guard 2, if you later need a self-hosted classifier."
   },
   {
    "name": "NVIDIA NeMo Guardrails",
    "plan": "",
    "role": "mention",
-   "quote": "**NVIDIA NeMo Guardrails**, if you later want an open-source orchestration library."
+   "quote": "NVIDIA NeMo Guardrails, if you later want an open-source orchestration library."
   },
   {
    "name": "OpenAI Agents SDK",
    "plan": "",
-   "role": "example",
+   "role": "mention",
    "quote": "OpenAI Agents SDK human-in-the-loop pauses. It shows one way to implement approval."
-  },
-  {
-   "name": "Detector-only products or classifiers",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected as the complete solution:\n\n- Detector-only products or classifiers"
-  },
-  {
-   "name": "System-prompt hardening, delimiters, or spotlighting alone",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "System-prompt hardening, delimiters, or spotlighting alone"
-  },
-  {
-   "name": "Dual-LLM isolation without data-flow policy",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Dual-LLM isolation without data-flow policy"
-  },
-  {
-   "name": "Human approval alone",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Human approval alone, especially for every action"
-  },
-  {
-   "name": "Tool allowlist that ignores arguments and destinations",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "A tool allowlist that ignores arguments and destinations"
   }
  ],
  "dropped": []

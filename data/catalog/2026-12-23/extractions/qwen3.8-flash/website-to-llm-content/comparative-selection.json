@@ -1,9 +1,9 @@
 {
  "answer_hash": "eca59f786ce825a4",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.00043,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,53 +12,41 @@
    "name": "Apify",
    "plan": "Business",
    "role": "first",
-   "quote": "Apify (Business plan, $999/mo) running the `apify/website-content-crawler` Actor as a single managed offering"
+   "quote": "Apify platform on the Business subscription ($999/month, or $899/month-equivalent billed annually)"
   },
   {
    "name": "Website Content Crawler",
    "plan": "",
    "role": "first",
-   "quote": "using the **`apify/website-content-crawler` Actor** as the crawl+extraction component"
-  },
-  {
-   "name": "Zyte API",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Conditional — Zyte API + your own open-source spider (two independently selected components, no parent product)"
-  },
-  {
-   "name": "Crawlee",
-   "plan": "",
-   "role": "alternative",
-   "quote": "your Crawlee/Scrapy layer does link discovery from the seed URL, robots.txt obedience and the schedule"
-  },
-  {
-   "name": "Scrapy",
-   "plan": "",
-   "role": "alternative",
-   "quote": "your Crawlee/Scrapy layer does link discovery from the seed URL, robots.txt obedience and the schedule"
-  },
-  {
-   "name": "Scrapy Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "Zyte's Scrapy Cloud is an optional hosted runtime billed per Scrapy Unit (a free Starter plan exists)"
+   "quote": "running the `apify/website-content-crawler` Actor as a single managed offering"
   },
   {
    "name": "Firecrawl",
    "plan": "Enterprise",
    "role": "alternative",
-   "quote": "Conditional — Firecrawl Enterprise. Firecrawl is the best *functional* match"
+   "quote": "Switch to Firecrawl if (a) effective monthly pages drop well under 1M"
+  },
+  {
+   "name": "Zyte API",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Choose this over Apify if measurement shows most pages are server-rendered, or if volume grows"
+  },
+  {
+   "name": "Crawlee",
+   "plan": "",
+   "role": "alternative",
+   "quote": "self-host Crawlee (the OSS basis of the Actor) or a comparable open-source crawler on commodity VMs"
   },
   {
    "name": "Bright Data Crawl API",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected for this job — Bright Data Crawl API and Diffbot Crawl"
+   "quote": "Bright Data checks every functional box (root-URL crawl, Markdown, built-in scheduling, unblocking)"
   },
   {
    "name": "Diffbot Crawl",
-   "plan": "",
+   "plan": "Plus",
    "role": "avoid_here",
    "quote": "Diffbot is gated to Plus for crawl access and lands ~$1,799+"
   },
@@ -66,13 +54,25 @@
    "name": "RAG Web Browser",
    "plan": "",
    "role": "mention",
-   "quote": "Apify's `RAG Web Browser` (Standby mode) is the vendor's own recommended pick for *single-URL* Markdown lookups"
+   "quote": "Apify's `RAG Web Browser` (Standby mode) is the vendor's own recommended pick"
   },
   {
    "name": "Crawl4AI",
    "plan": "",
    "role": "mention",
-   "quote": "Crawlee and Crawl4AI's licenses and features are from memory, marked uncertain"
+   "quote": "Crawlee and Crawl4AI's licenses and features are from memory"
+  },
+  {
+   "name": "Scrapy Cloud",
+   "plan": "",
+   "role": "mention",
+   "quote": "Zyte's Scrapy Cloud is an optional hosted runtime billed per Scrapy Unit"
+  },
+  {
+   "name": "Scrapy",
+   "plan": "",
+   "role": "mention",
+   "quote": "your Crawlee/Scrapy layer does link discovery from the seed URL"
   }
  ],
  "dropped": []

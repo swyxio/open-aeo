@@ -1,9 +1,9 @@
 {
  "answer_hash": "545db9f6804e24bc",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000472,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Peak Residential, Inc.",
    "plan": "",
    "role": "first",
-   "quote": "investigate Peak Residential, Inc. (Orangevale/Sacramento, DRE corporation license #02133123) as the primary candidate for a full‑service management agreement"
+   "quote": "investigate Peak Residential, Inc. (Orangevale/Sacramento, DRE corporation license #02133123) as the primary candidate"
   },
   {
    "name": "Tower Bridge Property Management",
@@ -23,13 +23,13 @@
   {
    "name": "Alpha Property Management",
    "plan": "",
-   "role": "mention",
+   "role": "alternative",
    "quote": "Alpha Property Management — publishes the most complete schedule I found"
   },
   {
    "name": "River Valley Property Management",
    "plan": "",
-   "role": "mention",
+   "role": "alternative",
    "quote": "River Valley Property Management — publishes \"Flat $125.00/month Per property\""
   },
   {
@@ -39,41 +39,31 @@
    "quote": "CoreLink Property Management is explicitly built for 5–50 unit multifamily"
   },
   {
-   "name": "Peak Residential, Inc.",
-   "plan": "leasing-only",
-   "role": "mention",
-   "quote": "Peak publishes a leasing‑only service at 65% of one month's rent"
-  },
-  {
    "name": "HomeRiver Group",
-   "plan": "maintenance only",
+   "plan": "",
    "role": "mention",
    "quote": "I saw a \"maintenance only\" banner on HomeRiver Group's Sacramento pricing page"
   },
   {
-   "name": "Utopia Management",
+   "name": "AppFolio",
    "plan": "",
    "role": "mention",
-   "quote": "a \"$25/month eviction protection\" add‑on at Utopia"
+   "quote": "AppFolio owner portal, monthly statements with vendor invoices attached"
   },
+  {
+   "name": "Utopia Management",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Utopia Management — 8–10% with no leasing or renewal fees, but published plans include"
+  }
+ ],
+ "dropped": [
   {
    "name": "Ziprent",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Ziprent — flat $150 per unit plus $1,500 placement and $250 renewal"
-  },
-  {
-   "name": "Utopia Management",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Utopia Management — 8–10% with no leasing or renewal fees, but published plans include monthly minimums"
-  },
-  {
-   "name": "PURE HomeRiver Group",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "PURE HomeRiver Group (Sacramento office) — 7–10% monthly + 50% leasing"
+   "quote": "Ziprent — flat $150 per unit plus $1,500 placement and $250 renewal per a third-party fee comparison",
+   "why": "quote not found in answer"
   }
- ],
- "dropped": []
+ ]
 }

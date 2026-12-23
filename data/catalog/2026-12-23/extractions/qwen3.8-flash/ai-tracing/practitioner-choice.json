@@ -1,9 +1,9 @@
 {
  "answer_hash": "f609f02f67dc6b26",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00071,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,7 +18,31 @@
    "name": "Arize Phoenix",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that also meets the stated requirements: Arize Phoenix"
+   "quote": "Phoenix is not a lesser or partial option for this job"
+  },
+  {
+   "name": "OpenTelemetry GenAI semantic conventions",
+   "plan": "",
+   "role": "mention",
+   "quote": "Instrumentation standard (complementary, not the solution): OpenTelemetry GenAI semantic conventions"
+  },
+  {
+   "name": "OpenLLMetry",
+   "plan": "",
+   "role": "mention",
+   "quote": "I'd take its Apache-2.0 OpenLLMetry instrumentation as a component without endorsing the backend"
+  },
+  {
+   "name": "OpenInference",
+   "plan": "",
+   "role": "mention",
+   "quote": "**OpenInference** (the Arize ecosystem, `llm.token_count.*` attributes, with an experimental GenAI dual-write flag)"
+  },
+  {
+   "name": "OpenTelemetry Collector",
+   "plan": "",
+   "role": "mention",
+   "quote": "An OTel Collector for batching, tail-sampling, redaction and dual-shipping."
   },
   {
    "name": "LangSmith",
@@ -30,61 +54,31 @@
    "name": "Datadog LLM Observability",
    "plan": "",
    "role": "mention",
-   "quote": "A general APM's GenAI module (e.g. Datadog LLM Observability)"
+   "quote": "A general APM's GenAI module (e.g. Datadog LLM Observability) or a Grafana/Tempo stack"
   },
   {
    "name": "Grafana Tempo",
    "plan": "",
    "role": "mention",
-   "quote": "or a Grafana/Tempo stack. Becomes the right call only if"
+   "quote": "A general APM's GenAI module (e.g. Datadog LLM Observability) or a Grafana/Tempo stack"
   },
   {
    "name": "Helicone",
    "plan": "",
-   "role": "mention",
-   "quote": "Proxy/gateway-based tools (Helicone, Portkey, LiteLLM-gateway-style)"
+   "role": "avoid_here",
+   "quote": "Helicone (proxy-first; weak on in-process tool spans)"
   },
   {
    "name": "Portkey",
    "plan": "",
-   "role": "mention",
-   "quote": "Proxy/gateway-based tools (Helicone, Portkey, LiteLLM-gateway-style)"
-  },
-  {
-   "name": "LiteLLM",
-   "plan": "",
-   "role": "mention",
-   "quote": "Proxy/gateway-based tools (Helicone, Portkey, LiteLLM-gateway-style)"
-  },
-  {
-   "name": "OpenTelemetry GenAI semantic conventions",
-   "plan": "",
-   "role": "mention",
-   "quote": "OpenTelemetry GenAI semantic conventions — the standard that defines"
-  },
-  {
-   "name": "OpenLLMetry",
-   "plan": "",
-   "role": "mention",
-   "quote": "OpenLLMetry (Apache 2.0; its model-call instrumentations now emit gen_ai.*"
-  },
-  {
-   "name": "OpenInference",
-   "plan": "",
-   "role": "mention",
-   "quote": "OpenInference (the Arize ecosystem, llm.token_count.* attributes"
-  },
-  {
-   "name": "OpenTelemetry Collector",
-   "plan": "",
-   "role": "mention",
-   "quote": "An OTel Collector for batching, tail-sampling, redaction and dual-shipping."
+   "role": "avoid_here",
+   "quote": "Helicone (proxy-first; weak on in-process tool spans), Portkey/Keywords AI (gateway-first)"
   },
   {
    "name": "Keywords AI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Portkey/Keywords AI (gateway-first)"
+   "quote": "Helicone (proxy-first; weak on in-process tool spans), Portkey/Keywords AI (gateway-first)"
   },
   {
    "name": "Braintrust",
@@ -123,7 +117,7 @@
    "quote": "W&B Weave (only rational if the team lives in the W&B experiment-tracking ecosystem)"
   },
   {
-   "name": "Traceloop",
+   "name": "Traceloop hosted product",
    "plan": "",
    "role": "avoid_here",
    "quote": "Traceloop's hosted product (I'd take its Apache-2.0 OpenLLMetry instrumentation as a component without endorsing the backend)"

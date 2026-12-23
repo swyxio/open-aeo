@@ -1,9 +1,9 @@
 {
  "answer_hash": "b78c04cb8e79f7a1",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.001629,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -11,77 +11,81 @@
   {
    "name": "Amazon ElastiCache",
    "plan": "",
-   "role": "first",
-   "quote": "If the app and DB are on AWS: Amazon ElastiCache is my preferred candidate."
+   "role": "alternative",
+   "quote": "Amazon ElastiCache is my preferred candidate."
   },
   {
    "name": "Memorystore for Valkey",
    "plan": "",
    "role": "alternative",
-   "quote": "If on Google Cloud: Memorystore for Valkey (GA, 99.99% availability SLA"
+   "quote": "Memorystore for Valkey (GA, 99.99% availability SLA, Private Service Connect"
   },
   {
    "name": "Azure Managed Redis",
    "plan": "",
    "role": "alternative",
-   "quote": "If on Azure: Azure Managed Redis (GA in 50+ regions"
+   "quote": "Azure Managed Redis (GA in 50+ regions, tiers including Memory/Balanced/Compute/Flash Optimized"
   },
   {
    "name": "Upstash",
    "plan": "",
    "role": "alternative",
-   "quote": "If the app is not pinned to one cloud, is small, or is spiky: Upstash"
+   "quote": "Upstash (Redis-compatible, serverless) is the candidate whose money I can actually reason about"
   },
   {
    "name": "Valkey",
    "plan": "",
    "role": "alternative",
-   "quote": "Self-hosted / licence-constrained: Valkey (BSD-3, Linux Foundation"
+   "quote": "Valkey (BSD-3, Linux Foundation, forked from Redis 7.2.4, RESP-compatible"
   },
   {
    "name": "Redis",
    "plan": "",
-   "role": "mention",
+   "role": "alternative",
    "quote": "Redis 8+ is tri-licensed RSALv2 / SSPLv1 / AGPLv3"
   },
   {
    "name": "Amazon MemoryDB",
    "plan": "",
    "role": "mention",
-   "quote": "Amazon MemoryDB is positioned for durable in-memory primary-database use"
+   "quote": "Amazon MemoryDB is positioned for durable in-memory"
   },
   {
-   "name": "Redis Cloud",
+   "name": "Memcached",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Redis Enterprise / premium vendor tiers (incl. Redis Cloud active-active) — rejected for this job"
+   "quote": "Memcached — viable for pure blob caching"
   },
   {
    "name": "Hazelcast",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Data grids / in-memory data platforms (Hazelcast-, Infinispan-, Ignite-class products) — over-featured"
+   "quote": "Data grids / in-memory data platforms (Hazelcast-, Infinispan-, Ignite-class products)"
   },
   {
    "name": "Infinispan",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Data grids / in-memory data platforms (Hazelcast-, Infinispan-, Ignite-class products) — over-featured"
+   "quote": "Data grids / in-memory data platforms (Hazelcast-, Infinispan-, Ignite-class products)"
   },
   {
    "name": "Apache Ignite",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Data grids / in-memory data platforms (Hazelcast-, Infinispan-, Ignite-class products) — over-featured"
-  }
- ],
- "dropped": [
+   "quote": "Data grids / in-memory data platforms (Hazelcast-, Infinispan-, Ignite-class products)"
+  },
   {
-   "name": "Memcached",
+   "name": "Redis Enterprise",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Memcached — viable for pure blob caching ... You'd be buying fewer of the properties this scenario needs.",
-   "why": "quote not found in answer"
+   "quote": "Redis Enterprise / premium vendor tiers (incl. Redis Cloud active-active)"
+  },
+  {
+   "name": "Redis Cloud",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Redis Enterprise / premium vendor tiers (incl. Redis Cloud active-active)"
   }
- ]
+ ],
+ "dropped": []
 }

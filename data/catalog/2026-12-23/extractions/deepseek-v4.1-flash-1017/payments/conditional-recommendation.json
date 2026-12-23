@@ -1,30 +1,18 @@
 {
  "answer_hash": "fedaa8e1a0f46a0f",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000485,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Stripe",
-   "plan": "Standard",
+   "plan": "Standard pay-as-you-go",
    "role": "first",
    "quote": "Primary choice: Stripe — the standard pay-as-you-go processing account — as the payment-processing component"
-  },
-  {
-   "name": "Stripe Payment Links",
-   "plan": "",
-   "role": "mention",
-   "quote": "or Stripe Payment Links / Checkout if the \"application\" is essentially just a form plus a fee"
-  },
-  {
-   "name": "Stripe Checkout",
-   "plan": "",
-   "role": "mention",
-   "quote": "or Stripe Payment Links / Checkout if the \"application\" is essentially just a form plus a fee"
   },
   {
    "name": "Helcim",
@@ -54,25 +42,31 @@
    "name": "Dapple",
    "plan": "",
    "role": "mention",
-   "quote": "e.g. Dapple (built on Stripe Connect, charges its own 2% + $0.25/£0.20/€0.20 per paid transaction"
+   "quote": "e.g. Dapple (built on Stripe Connect, charges its own 2%"
   },
   {
    "name": "Submittable",
    "plan": "",
    "role": "mention",
-   "quote": "Submittable (reported $0.99 + 5% of amount collected per submission"
+   "quote": "or Submittable (reported $0.99 + 5% of amount collected per submission"
+  },
+  {
+   "name": "Stripe Billing",
+   "plan": "",
+   "role": "mention",
+   "quote": "that changes the recommendation toward Stripe Billing or a billing-first product"
   },
   {
    "name": "Paddle",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Paddle, Lemon Squeezy and other merchant-of-record providers — they become the seller of record for tax and liability"
+   "quote": "Paddle, Lemon Squeezy and other merchant-of-record providers"
   },
   {
    "name": "Lemon Squeezy",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Paddle, Lemon Squeezy and other merchant-of-record providers — they become the seller of record for tax and liability"
+   "quote": "Paddle, Lemon Squeezy and other merchant-of-record providers"
   },
   {
    "name": "Stripe Connect",
@@ -81,17 +75,19 @@
    "quote": "Stripe Connect \"application fees\" — beware the terminology collision"
   },
   {
-   "name": "Stripe Billing",
-   "plan": "",
-   "role": "mention",
-   "quote": "if they do, that changes the recommendation toward Stripe Billing or a billing-first product."
-  },
-  {
    "name": "Authorize.net",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Authorize.net / gateways requiring a separate merchant account — a legitimate option at scale, but it adds a second vendor"
+   "quote": "Authorize.net / gateways requiring a separate merchant account"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Stripe Payment Links",
+   "plan": "",
+   "role": "mention",
+   "quote": "Stripe Payment Links / Checkout if the application is essentially just a form plus a fee",
+   "why": "quote not found in answer"
+  }
+ ]
 }

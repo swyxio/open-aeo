@@ -1,9 +1,9 @@
 {
  "answer_hash": "effb8a37d954471e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000368,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,78 +12,48 @@
    "name": "DBOS Transact",
    "plan": "",
    "role": "first",
-   "quote": "Choose DBOS Transact as the orchestrator, embedded in a Python service"
+   "quote": "Choose DBOS Transact as the orchestrator, embedded in a Python service that runs a Pydantic AI agent"
   },
   {
    "name": "Pydantic AI",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "Pydantic AI, an open-source library in your process"
-  },
-  {
-   "name": "Managed Postgres",
-   "plan": "",
-   "role": "first",
-   "quote": "Managed Postgres, holding DBOS checkpoints and your proposal and approval tables"
   },
   {
    "name": "Render",
    "plan": "",
-   "role": "first",
-   "quote": "For hosting, my default is Render (web service plus Render Postgres)"
-  },
-  {
-   "name": "Render Postgres",
-   "plan": "",
-   "role": "first",
-   "quote": "Render (web service plus Render Postgres)"
+   "role": "mention",
+   "quote": "my default is Render (web service plus Render Postgres), but that part is easy to swap"
   },
   {
    "name": "Temporal Cloud",
    "plan": "",
    "role": "alternative",
-   "quote": "Temporal Cloud with Pydantic AI: the stronger choice for many long-running workflows"
+   "quote": "Temporal Cloud with Pydantic AI: the stronger choice for many long-running workflows, several teams or multiple languages"
   },
   {
-   "name": "LangGraph",
+   "name": "LangGraph on LangSmith Deployment",
    "plan": "",
    "role": "alternative",
-   "quote": "LangGraph on LangSmith Deployment: the closest runner-up"
-  },
-  {
-   "name": "LangSmith Deployment",
-   "plan": "",
-   "role": "alternative",
-   "quote": "LangGraph on LangSmith Deployment: the closest runner-up"
-  },
-  {
-   "name": "DBOS Conductor",
-   "plan": "",
-   "role": "mention",
-   "quote": "trigger recovery for permanently lost ones yourself or use DBOS Conductor"
+   "quote": "LangGraph on LangSmith Deployment: the closest runner-up, and my pick if avoiding hosting matters most"
   },
   {
    "name": "AWS Step Functions",
    "plan": "",
    "role": "mention",
-   "quote": "such as AWS Step Functions or Azure Durable Functions: consider one if you commit to that cloud"
+   "quote": "A cloud-native workflow service, such as AWS Step Functions or Azure Durable Functions: consider one if you commit to that cloud"
   },
   {
    "name": "Azure Durable Functions",
    "plan": "",
    "role": "mention",
-   "quote": "such as AWS Step Functions or Azure Durable Functions: consider one if you commit to that cloud"
-  },
-  {
-   "name": "An agent SDK",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "An agent SDK alone: it runs the loop, but durable recovery and safe application remain your job"
+   "quote": "A cloud-native workflow service, such as AWS Step Functions or Azure Durable Functions: consider one if you commit to that cloud"
   }
  ],
  "dropped": [
   {
-   "name": "DBOS Pro",
+   "name": "DBOS Conductor",
    "plan": "",
    "role": "mention",
    "quote": "Conductor is included in DBOS Pro at $99/month",

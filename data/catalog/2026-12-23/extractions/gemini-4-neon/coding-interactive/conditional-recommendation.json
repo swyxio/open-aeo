@@ -1,9 +1,9 @@
 {
  "answer_hash": "06e8fe8b7d517c9e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000713,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,13 @@
    "name": "Claude Code",
    "plan": "",
    "role": "first",
-   "quote": "Preferred coding-agent product (single offering): Claude Code"
+   "quote": "Preferred coding-agent product (single offering):** **Claude Code**"
+  },
+  {
+   "name": "Cursor",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Meets the same general-purpose coding-agent job through a visual-IDE-first paradigm"
   },
   {
    "name": "OpenAI Codex",
@@ -30,118 +36,86 @@
    "name": "Aider",
    "plan": "",
    "role": "mention",
-   "quote": "Aider or OpenCode for terminal"
+   "quote": "e.g., **Aider** or **OpenCode** for terminal; **Cline** for VS Code"
   },
   {
    "name": "OpenCode",
    "plan": "",
    "role": "mention",
-   "quote": "Aider or OpenCode for terminal"
+   "quote": "e.g., **Aider** or **OpenCode** for terminal; **Cline** for VS Code"
   },
   {
    "name": "Cline",
    "plan": "",
    "role": "mention",
-   "quote": "Cline for VS Code"
+   "quote": "e.g., **Aider** or **OpenCode** for terminal; **Cline** for VS Code"
   },
   {
    "name": "VS Code",
    "plan": "",
    "role": "mention",
-   "quote": "Code editor / IDE (e.g., VS Code, Neovim, JetBrains IDEs)"
+   "quote": "**Code editor / IDE** (e.g., VS Code, Neovim, JetBrains IDEs)"
   },
   {
    "name": "Neovim",
    "plan": "",
-   "role": "mention",
-   "quote": "Code editor / IDE (e.g., VS Code, Neovim, JetBrains IDEs)"
-  },
-  {
-   "name": "JetBrains IDEs",
-   "plan": "",
-   "role": "mention",
-   "quote": "Code editor / IDE (e.g., VS Code, Neovim, JetBrains IDEs)"
+   "role": "example",
+   "quote": "**Code editor / IDE** (e.g., VS Code, Neovim, JetBrains IDEs)"
   },
   {
    "name": "Git",
    "plan": "",
-   "role": "mention",
-   "quote": "Version control, CI/CD, and sandboxing (e.g., Git, GitHub/GitLab, containers/VMs)"
-  },
-  {
-   "name": "GitHub",
-   "plan": "",
-   "role": "mention",
-   "quote": "Version control, CI/CD, and sandboxing (e.g., Git, GitHub/GitLab, containers/VMs)"
+   "role": "example",
+   "quote": "e.g., Git, GitHub/GitLab, containers/VMs"
   },
   {
    "name": "GitLab",
    "plan": "",
-   "role": "mention",
-   "quote": "Version control, CI/CD, and sandboxing (e.g., Git, GitHub/GitLab, containers/VMs)"
+   "role": "example",
+   "quote": "e.g., Git, GitHub/GitLab, containers/VMs"
   },
   {
    "name": "AWS Bedrock",
    "plan": "",
    "role": "mention",
-   "quote": "cloud providers such as AWS Bedrock / Google Cloud Vertex AI"
+   "quote": "Relevant only if compliance, data residency, or billing requires routing model calls through enterprise cloud infrastructure"
   },
   {
    "name": "Google Cloud Vertex AI",
    "plan": "",
    "role": "mention",
-   "quote": "cloud providers such as AWS Bedrock / Google Cloud Vertex AI"
-  },
-  {
-   "name": "VS Code",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Bare editors without an agentic execution loop (e.g., stock VS Code, Vim, IntelliJ IDEA): Rejected"
-  },
-  {
-   "name": "Vim",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Bare editors without an agentic execution loop (e.g., stock VS Code, Vim, IntelliJ IDEA): Rejected"
-  },
-  {
-   "name": "IntelliJ IDEA",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Bare editors without an agentic execution loop (e.g., stock VS Code, Vim, IntelliJ IDEA): Rejected"
-  },
-  {
-   "name": "Claude.ai",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Bare foundation models or general chat web UIs (e.g., Claude.ai chat, ChatGPT chat, Gemini chat): Rejected"
-  },
-  {
-   "name": "ChatGPT",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Bare foundation models or general chat web UIs (e.g., Claude.ai chat, ChatGPT chat, Gemini chat): Rejected"
-  },
-  {
-   "name": "Gemini",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Bare foundation models or general chat web UIs (e.g., Claude.ai chat, ChatGPT chat, Gemini chat): Rejected"
+   "quote": "Relevant only if compliance, data residency, or billing requires routing model calls through enterprise cloud infrastructure"
   },
   {
    "name": "Google Antigravity",
    "plan": "",
    "role": "avoid_here",
-   "quote": "This session’s harness (Google Antigravity / agy CLI): Explicitly not selected here"
+   "quote": "Explicitly not selected here so the recommendation is not inferred from the local session environment"
+  },
+  {
+   "name": "Vim",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected as outside the decision boundary (bare editors, not coding-agent products)."
+  },
+  {
+   "name": "IntelliJ IDEA",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected as outside the decision boundary (bare editors, not coding-agent products)."
+  },
+  {
+   "name": "Claude.ai",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected as outside the decision boundary (models/chat interfaces without direct repo, shell, and test-loop execution)."
+  },
+  {
+   "name": "ChatGPT",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected as outside the decision boundary (models/chat interfaces without direct repo, shell, and test-loop execution)."
   }
  ],
- "dropped": [
-  {
-   "name": "Cursor",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Direct Alternative (Meets the Same General-Purpose Job) ... Cursor",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

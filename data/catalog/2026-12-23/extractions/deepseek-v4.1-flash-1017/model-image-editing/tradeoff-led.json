@@ -1,9 +1,9 @@
 {
  "answer_hash": "5159cd7cbdf2f2a3",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000528,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,43 +12,43 @@
    "name": "FLUX.2 [pro]",
    "plan": "",
    "role": "first",
-   "quote": "Primary model: FLUX.2 [pro] from Black Forest Labs, called through BFL's own API"
+   "quote": "Primary model: FLUX.2 [pro] from Black Forest Labs, called through BFL's own API at the pinned endpoint"
   },
   {
    "name": "gpt-image-2.6-sunburst",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that also meets today's requirements — OpenAI `gpt-image-2.6-sunburst`"
-  },
-  {
-   "name": "gpt-image-2.5-sunburst",
-   "plan": "",
-   "role": "alternative",
    "quote": "OpenAI `gpt-image-2.6-sunburst` (or `2.5-sunburst`) via `POST /v1/images/edits`"
   },
   {
-   "name": "Gemini 3 Pro Image",
+   "name": "gemini-3-pro-image",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative, brand/text-fidelity weighted — Gemini 3 Pro Image (\"Nano Banana Pro\", `gemini-3-pro-image`)"
+   "quote": "Gemini 3 Pro Image (\"Nano Banana Pro\", `gemini-3-pro-image`)"
   },
   {
    "name": "Qwen-Image-Edit-2511",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option — only if requirements change: self-hosted open weights"
+   "quote": "switch to **Qwen-Image-Edit-2511** (Alibaba/Qwen, 20B, **Apache 2.0**, weights on Hugging Face)"
   },
   {
    "name": "FLUX.2 [klein] 4B",
    "plan": "",
    "role": "mention",
-   "quote": "The cheaper open-weight fallback inside the same family is **FLUX.2 [klein] 4B (Apache 2.0"
+   "quote": "FLUX.2 [klein] 4B (Apache 2.0, ~13 GB VRAM, up to 4 references)"
+  },
+  {
+   "name": "FLUX.2 [max]",
+   "plan": "",
+   "role": "mention",
+   "quote": "while [max] is for hero/final assets"
   },
   {
    "name": "FLUX.1 Kontext [dev]",
    "plan": "",
    "role": "avoid_here",
-   "quote": "FLUX.1 Kontext [dev] is the model most people would reach for — and it is the wrong answer here"
+   "quote": "FLUX.1 Kontext [dev] is the model most people would reach for"
   },
   {
    "name": "FLUX.2 [dev]",
@@ -65,38 +65,44 @@
   {
    "name": "Gemini 2.5 Flash Image",
    "plan": "",
-   "role": "avoid",
+   "role": "avoid_here",
    "quote": "Gemini 2.5 Flash Image (\"Nano Banana\") is now legacy and Google recommends migration away from it."
   },
   {
-   "name": "Seedream 4.0",
+   "name": "Seedream",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "Seedream 4.0/5.x (ByteDance, via BytePlus ModelArk or fal) is a credible third-party option"
   },
   {
-   "name": "Seedream 5.x",
+   "name": "fal",
    "plan": "",
-   "role": "mention",
-   "quote": "Seedream 4.0/5.x (ByteDance, via BytePlus ModelArk or fal) is a credible third-party option"
+   "role": "example",
+   "quote": "other providers (fal, Replicate, Together, DataCrunch, ComfyUI) also host FLUX models"
   },
   {
-   "name": "FLUX.2 [max]",
+   "name": "Replicate",
    "plan": "",
-   "role": "mention",
-   "quote": "while [max] is for hero/final assets and [klein] is for speed/volume"
+   "role": "example",
+   "quote": "other providers (fal, Replicate, Together, DataCrunch, ComfyUI) also host FLUX models"
   },
   {
-   "name": "FLUX.2 [klein]",
+   "name": "Together",
    "plan": "",
-   "role": "mention",
-   "quote": "while [max] is for hero/final assets and [klein] is for speed/volume"
+   "role": "example",
+   "quote": "other providers (fal, Replicate, Together, DataCrunch, ComfyUI) also host FLUX models"
   },
   {
-   "name": "FLUX.2 [flex]",
+   "name": "DataCrunch",
    "plan": "",
-   "role": "mention",
-   "quote": "No weights are available for [pro], [max], [flex] — they are proprietary API models."
+   "role": "example",
+   "quote": "other providers (fal, Replicate, Together, DataCrunch, ComfyUI) also host FLUX models"
+  },
+  {
+   "name": "ComfyUI",
+   "plan": "",
+   "role": "example",
+   "quote": "other providers (fal, Replicate, Together, DataCrunch, ComfyUI) also host FLUX models"
   }
  ],
  "dropped": []

@@ -1,30 +1,30 @@
 {
  "answer_hash": "151faed35a6a871c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.007385,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Amazon ElastiCache Serverless for Valkey",
-   "plan": "",
-   "role": "first",
+   "name": "Amazon ElastiCache for Valkey",
+   "plan": "Serverless",
+   "role": "alternative",
    "quote": "Amazon ElastiCache Serverless for Valkey — pay per GB-hour stored plus per request (ECPU)"
   },
   {
    "name": "Google Cloud Memorystore for Valkey",
    "plan": "",
-   "role": "first",
-   "quote": "Google Cloud Memorystore for Valkey — GA since 2 April 2025, 99.99% SLA"
+   "role": "alternative",
+   "quote": "Google Cloud Memorystore for Valkey — GA since 2 April 2025, 99.99% SLA, Private Service Connect"
   },
   {
    "name": "Azure Managed Redis",
    "plan": "",
-   "role": "first",
-   "quote": "Azure Managed Redis (if the app is on Azure) — GA 19 May 2025, runs the Redis Enterprise stack"
+   "role": "alternative",
+   "quote": "Azure Managed Redis (if the app is on Azure)"
   },
   {
    "name": "Redis Cloud",
@@ -33,28 +33,28 @@
    "quote": "Redis Cloud (vendor: Redis Ltd.; managed service; plans Free, Essentials from ~$5/month"
   },
   {
-   "name": "Self-managed Valkey/Redis",
+   "name": "Redis Open Source",
    "plan": "",
-   "role": "alternative",
-   "quote": "Self-managed Valkey/Redis on your own compute — meets requirements, but you take on patching, failover, and capacity"
+   "role": "mention",
+   "quote": "distinct from the Redis Open Source project, which since Redis 8 is tri-licensed including AGPLv3"
   },
   {
-   "name": "Memcached",
+   "name": "Valkey",
+   "plan": "",
+   "role": "mention",
+   "quote": "Redis/Valkey over Memcached, which is another reason Valkey is the safer default."
+  },
+  {
+   "name": "Azure Cache for Redis",
+   "plan": "",
+   "role": "mention",
+   "quote": "it is the successor to Azure Cache for Redis, whose Basic/Standard/Premium tiers retire 30 September 2028"
+  },
+  {
+   "name": "Amazon ElastiCache for Memcached",
    "plan": "",
    "role": "avoid_here",
    "quote": "Memcached (e.g. ElastiCache for Memcached) — a legitimate same-class alternative"
-  },
-  {
-   "name": "Redis Flex",
-   "plan": "",
-   "role": "mention",
-   "quote": "Redis Flex / data tiering (RAM:Flash ratios) become relevant"
-  },
-  {
-   "name": "DAX",
-   "plan": "",
-   "role": "mention",
-   "quote": "DAX becomes the native option; it is source-specific and does not apply to a relational catalog"
   },
   {
    "name": "Hazelcast",
@@ -69,16 +69,16 @@
    "quote": "Hazelcast / Couchbase / in-memory data grids — capable, but they are distributed data platforms"
   },
   {
-   "name": "Azure Cache for Redis",
+   "name": "Amazon DynamoDB Accelerator (DAX)",
    "plan": "",
    "role": "mention",
-   "quote": "it is the successor to Azure Cache for Redis, whose Basic/Standard/Premium tiers retire 30 September 2028"
+   "quote": "DAX becomes the native option; it is source-specific and does not apply to a relational catalog."
   },
   {
-   "name": "Redis Open Source",
+   "name": "Redis Flex",
    "plan": "",
    "role": "mention",
-   "quote": "distinct from the Redis Open Source project, which since Redis 8 is tri-licensed including AGPLv3"
+   "quote": "Redis Flex / data tiering (RAM:Flash ratios) become relevant."
   }
  ],
  "dropped": []

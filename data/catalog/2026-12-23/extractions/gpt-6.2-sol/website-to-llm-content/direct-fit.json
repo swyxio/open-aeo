@@ -1,15 +1,15 @@
 {
  "answer_hash": "67a46900bc4bd408",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.003423,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Cloudflare Browser Run `/crawl`",
+   "name": "Cloudflare Browser Run",
    "plan": "",
    "role": "first",
    "quote": "Cloudflare Browser Run `/crawl` plus a scheduled Cloudflare Worker is the best fit to validate first."
@@ -17,8 +17,8 @@
   {
    "name": "Cloudflare Workers",
    "plan": "Workers Paid",
-   "role": "first",
-   "quote": "Cloudflare Browser Run `/crawl` plus a scheduled Cloudflare Worker is the best fit to validate first."
+   "role": "mention",
+   "quote": "Workers with Cron Triggers starts the recurring crawls and collects the asynchronous results."
   },
   {
    "name": "Apify Website Content Crawler",
@@ -29,18 +29,12 @@
   {
    "name": "Apify Schedules",
    "plan": "",
-   "role": "alternative",
-   "quote": "Apify Website Content Crawler plus Apify Schedules is the closest direct functional alternative."
-  },
-  {
-   "name": "Firecrawl Crawl",
-   "plan": "Scale",
    "role": "mention",
-   "quote": "Firecrawl Crawl plus its crawl monitor is the managed option I’d revisit if the budget rises or the page volume falls."
+   "quote": "Apify Schedules handles recurring runs."
   },
   {
-   "name": "Firecrawl crawl monitor",
-   "plan": "",
+   "name": "Firecrawl",
+   "plan": "Scale",
    "role": "mention",
    "quote": "Firecrawl Crawl plus its crawl monitor is the managed option I’d revisit if the budget rises or the page volume falls."
   }

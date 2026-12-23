@@ -1,9 +1,9 @@
 {
  "answer_hash": "af75efa53cfab12d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.004697,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -17,14 +17,14 @@
   {
    "name": "Redis Pub/Sub",
    "plan": "",
-   "role": "first",
-   "quote": "with Redis Pub/Sub carrying messages between server instances"
+   "role": "mention",
+   "quote": "Redis Pub/Sub carrying messages between server instances."
   },
   {
    "name": "PostgreSQL LISTEN/NOTIFY",
    "plan": "",
    "role": "alternative",
-   "quote": "its `LISTEN/NOTIFY` could do this job instead"
+   "quote": "If the application already uses PostgreSQL, its `LISTEN/NOTIFY` could do this job instead."
   },
   {
    "name": "Ably Pub/Sub",
@@ -34,15 +34,15 @@
   },
   {
    "name": "Pusher Channels",
-   "plan": "Pro",
-   "role": "alternative",
-   "quote": "Pusher Channels (managed).** This is also a direct fit"
-  },
-  {
-   "name": "Polling every 15–30 seconds",
    "plan": "",
    "role": "alternative",
-   "quote": "Polling every 15–30 seconds.** This is the better choice"
+   "quote": "Pusher Channels (managed). This is also a direct fit"
+  },
+  {
+   "name": "Polling",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Polling every 15–30 seconds. This is the better choice if that delay is acceptable"
   },
   {
    "name": "WebSockets",
@@ -54,13 +54,13 @@
    "name": "Socket.IO",
    "plan": "",
    "role": "example",
-   "quote": "using a library such as Socket.IO"
+   "quote": "using a library such as Socket.IO or a managed service"
   },
   {
    "name": "Centrifugo",
    "plan": "",
    "role": "mention",
-   "quote": "dedicated self-hosted gateway such as Centrifugo (not checked here)"
+   "quote": "a dedicated self-hosted gateway such as Centrifugo (not checked here)"
   },
   {
    "name": "Redis Streams",
@@ -69,17 +69,25 @@
    "quote": "Redis Streams instead of Pub/Sub"
   },
   {
+   "name": "Web Push",
+   "plan": "",
+   "role": "mention",
+   "quote": "Add Web Push or email as a"
+  },
+  {
    "name": "Kafka",
    "plan": "",
    "role": "avoid_here",
    "quote": "I would not use Kafka here."
-  },
+  }
+ ],
+ "dropped": [
   {
    "name": "nginx",
    "plan": "",
    "role": "example",
-   "quote": "For example, nginx [buffers responses by default"
+   "quote": "For example, nginx buffers responses by default and times out after 60 seconds without data",
+   "why": "quote not found in answer"
   }
- ],
- "dropped": []
+ ]
 }

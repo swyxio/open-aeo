@@ -1,9 +1,9 @@
 {
  "answer_hash": "3ab9c4bf27fada87",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000792,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,25 +12,25 @@
    "name": "Orb",
    "plan": "",
    "role": "first",
-   "quote": "Orb is the primary billing engine; Stigg is the complementary entitlement runtime."
+   "quote": "Orb is the primary billing engine"
   },
   {
    "name": "Stigg",
    "plan": "",
    "role": "first",
-   "quote": "Stigg for online entitlement and credit enforcement"
+   "quote": "Stigg is the complementary entitlement runtime."
   },
   {
    "name": "Schematic",
-   "plan": "",
+   "plan": "Growth or Enterprise",
    "role": "alternative",
-   "quote": "Schematic now markets itself as a usage-based billing engine for AI companies"
+   "quote": "Schematic (vendor Schematic; product Schematic; Growth or Enterprise plan) plus Stripe for invoices/payments/tax is a direct alternative"
   },
   {
    "name": "Stripe",
    "plan": "",
-   "role": "alternative",
-   "quote": "plus Stripe for invoices/payments/tax is a direct alternative"
+   "role": "mention",
+   "quote": "Schematic (vendor Schematic; product Schematic; Growth or Enterprise plan) plus Stripe for invoices/payments/tax is a direct alternative"
   },
   {
    "name": "Metronome",
@@ -42,67 +42,79 @@
    "name": "Lago",
    "plan": "",
    "role": "mention",
-   "quote": "Lago is a credible choice if open-source/self-hosting, data control or cost dominates"
+   "quote": "Lago is a credible choice if open-source/self-hosting, data control or cost dominates."
   },
   {
    "name": "OpenMeter",
    "plan": "",
    "role": "mention",
-   "quote": "OpenMeter provides metering and real-time entitlements"
+   "quote": "OpenMeter provides metering and real-time entitlements, including metered, boolean and static entitlements"
   },
   {
-   "name": "Stripe Billing",
+   "name": "QuickBooks",
    "plan": "",
    "role": "mention",
-   "quote": "Stripe Billing meters plus Stigg entitlements can be sufficient"
+   "quote": "tax-provider integrations, and Stripe/Adyen/QuickBooks integration"
+  },
+  {
+   "name": "Adyen",
+   "plan": "",
+   "role": "mention",
+   "quote": "tax-provider integrations, and Stripe/Adyen/QuickBooks integration"
+  },
+  {
+   "name": "NetSuite",
+   "plan": "",
+   "role": "mention",
+   "quote": "Enterprise adds commitments, license allocations, NetSuite and revenue reporting"
   },
   {
    "name": "Chargebee",
    "plan": "",
-   "role": "avoid",
-   "quote": "subscription-billing-first products with usage add-ons; usage depth is generally less"
+   "role": "avoid_here",
+   "quote": "Chargebee, Recurly, Paddle, Zuora: subscription-billing-first products with usage add-ons"
   },
   {
    "name": "Recurly",
    "plan": "",
-   "role": "avoid",
-   "quote": "subscription-billing-first products with usage add-ons; usage depth is generally less"
+   "role": "avoid_here",
+   "quote": "Chargebee, Recurly, Paddle, Zuora: subscription-billing-first products with usage add-ons"
   },
   {
    "name": "Paddle",
    "plan": "",
-   "role": "avoid",
-   "quote": "Paddle as merchant of record would also change the separate payment-processing decision"
+   "role": "avoid_here",
+   "quote": "Chargebee, Recurly, Paddle, Zuora: subscription-billing-first products with usage add-ons"
   },
   {
    "name": "Zuora",
    "plan": "",
-   "role": "avoid",
-   "quote": "Zuora is enterprise-heavy. I am not selecting them."
+   "role": "avoid_here",
+   "quote": "Chargebee, Recurly, Paddle, Zuora: subscription-billing-first products with usage add-ons"
   },
   {
    "name": "m3ter",
    "plan": "",
-   "role": "avoid",
-   "quote": "a metering/rating layer, not a complete invoicing and entitlement solution"
+   "role": "example",
+   "quote": "m3ter: a metering/rating layer, not a complete invoicing and entitlement solution. Illustrative only."
   },
   {
    "name": "UniBee",
    "plan": "",
    "role": "example",
-   "quote": "UniBee, Alguna, Togai and similar “AI billing” tools: illustrative market examples"
+   "quote": "UniBee, Alguna, Togai and similar"
   },
   {
    "name": "Alguna",
    "plan": "",
    "role": "example",
-   "quote": "UniBee, Alguna, Togai and similar “AI billing” tools: illustrative market examples"
+   "quote": "UniBee, Alguna, Togai and similar"
   },
   {
    "name": "Togai",
    "plan": "",
    "role": "example",
-   "quote": "UniBee, Alguna, Togai and similar “AI billing” tools: illustrative market examples"
+   "quote": "UniBee, Alguna, Togai and similar"
   }
  ],
  "dropped": []

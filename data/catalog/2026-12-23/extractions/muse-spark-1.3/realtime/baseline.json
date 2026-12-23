@@ -1,9 +1,9 @@
 {
  "answer_hash": "0ae5cb4cc4f7f2df",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000288,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,40 +15,34 @@
    "quote": "I'm recommending **server-originated push over Server-Sent Events (SSE), produced by your application server**"
   },
   {
-   "name": "Managed WebSocket fan-out / realtime pub-sub product class",
+   "name": "Managed WebSocket fan-out / realtime pub-sub service",
    "plan": "",
    "role": "alternative",
    "quote": "**Managed WebSocket fan-out / realtime pub-sub product class:** your server publishes task events and the hosted service delivers them to browsers."
   },
   {
-   "name": "native mobile push or a hosted push-notification gateway",
+   "name": "Hosted push-notification gateway",
    "plan": "",
    "role": "mention",
    "quote": "**Add native mobile push or a hosted push-notification gateway:** relevant only if you later need delivery to closed browsers"
   },
   {
-   "name": "transactional outbox or background job queue",
+   "name": "Kafka-style event logs",
    "plan": "",
-   "role": "mention",
-   "quote": "**Durable server-side event production, such as a transactional outbox or background job queue:** job is to generate task-status events reliably"
-  },
-  {
-   "name": "Kafka-style logs",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Analytics/event-streaming platforms such as Kafka-style logs — built for high-volume event collection and processing, not browser fan-out."
-  },
-  {
-   "name": "OT/CRDT libraries",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Concurrent document-editing sync using OT/CRDT libraries — solves joint editing, which the scenario explicitly excludes."
+   "role": "example",
+   "quote": "Analytics/event-streaming platforms such as Kafka-style logs — built for high-volume event collection and processing"
   },
   {
    "name": "WebRTC/SFU",
    "plan": "",
-   "role": "avoid_here",
+   "role": "example",
    "quote": "Audio/video transport such as WebRTC/SFU — solves media, which is also explicitly excluded."
+  },
+  {
+   "name": "OT/CRDT libraries",
+   "plan": "",
+   "role": "example",
+   "quote": "Concurrent document-editing sync using OT/CRDT libraries — solves joint editing, which the scenario explicitly excludes."
   }
  ],
  "dropped": []

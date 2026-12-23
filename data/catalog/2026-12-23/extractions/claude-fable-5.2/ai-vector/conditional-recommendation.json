@@ -1,78 +1,66 @@
 {
  "answer_hash": "e68d503f92f0b2fd",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.006796,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "PostgreSQL with pgvector",
-   "plan": "",
-   "role": "first",
-   "quote": "**Primary choice: PostgreSQL with the pgvector extension.**"
-  },
-  {
    "name": "PostgreSQL",
    "plan": "",
-   "role": "mention",
-   "quote": "**PostgreSQL (database):** durable storage of documents, chunks and metadata, transactional inserts, updates and deletes, metadata indexes, access control, backup and replication."
+   "role": "first",
+   "quote": "Primary choice: PostgreSQL with the pgvector extension."
   },
   {
    "name": "pgvector",
    "plan": "",
-   "role": "mention",
-   "quote": "**pgvector (extension):** the vector column type, distance operators and approximate nearest-neighbor indexes (HNSW and IVFFlat) inside the same tables."
+   "role": "first",
+   "quote": "the vector column type, distance operators and approximate nearest-neighbor indexes"
   },
   {
    "name": "Qdrant",
    "plan": "",
    "role": "alternative",
-   "quote": "**Qdrant** (open-source engine, with a separate managed cloud from the same company) | Direct alternative that meets the current requirements"
+   "quote": "Qdrant (open-source engine, with a separate managed cloud from the same company) | Direct alternative that meets the current requirements"
   },
   {
    "name": "OpenSearch",
    "plan": "",
    "role": "mention",
-   "quote": "**OpenSearch or Elasticsearch** | Conditional | Lexical/BM25 search, hybrid ranking, facets and aggregations become core requirements."
+   "quote": "OpenSearch or Elasticsearch | Conditional | Lexical/BM25 search, hybrid ranking, facets and aggregations become core requirements"
   },
   {
    "name": "Elasticsearch",
    "plan": "",
    "role": "mention",
-   "quote": "**OpenSearch or Elasticsearch** | Conditional | Lexical/BM25 search, hybrid ranking, facets and aggregations become core requirements."
+   "quote": "OpenSearch or Elasticsearch | Conditional | Lexical/BM25 search, hybrid ranking, facets and aggregations become core requirements"
   },
   {
    "name": "Milvus",
    "plan": "",
    "role": "mention",
-   "quote": "**Milvus** | Conditional | Scale reaches hundreds of millions to billions of vectors and you have the capacity to operate a distributed system."
+   "quote": "Milvus | Conditional | Scale reaches hundreds of millions to billions of vectors"
   },
   {
    "name": "Pinecone",
    "plan": "",
    "role": "mention",
-   "quote": "**Pinecone** (managed service) | Conditional | \"No infrastructure to operate\" becomes a hard requirement and a proprietary hosted service is acceptable."
-  },
-  {
-   "name": "Postgres full-text search",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Postgres full-text search, or a reranking model** | Complementary component | These improve retrieval quality but are not a store choice."
+   "quote": "Pinecone (managed service) | Conditional | \"No infrastructure to operate\" becomes a hard requirement"
   },
   {
    "name": "FAISS",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**FAISS or hnswlib alone** | Rejected as a complete solution"
+   "quote": "FAISS or hnswlib qualifies only as the index inside a system you build around it"
   },
   {
    "name": "hnswlib",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**FAISS or hnswlib alone** | Rejected as a complete solution"
+   "quote": "FAISS or hnswlib qualifies only as the index inside a system you build around it"
   }
  ],
  "dropped": []

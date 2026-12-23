@@ -1,9 +1,9 @@
 {
  "answer_hash": "4d9c486e5c7a50b2",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000282,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,25 +12,25 @@
    "name": "Instructor",
    "plan": "",
    "role": "first",
-   "quote": "I would choose **Instructor** as the structured-output layer"
+   "quote": "I would choose **Instructor** as the structured-output layer, used with **Pydantic** for the record schema"
   },
   {
    "name": "Pydantic",
    "plan": "",
    "role": "mention",
-   "quote": "**Pydantic** — defines the record schema and performs local validation"
+   "quote": "**Pydantic** — defines the record schema and performs local validation. It does not call the model or retry it."
   },
   {
-   "name": "openai.OpenAI",
+   "name": "OpenAI SDK",
    "plan": "",
    "role": "mention",
-   "quote": "e.g. `openai.OpenAI` or `anthropic.Anthropic`"
+   "quote": "**OpenAI SDK structured outputs plus Pydantic** is a legitimate lower-layer option **only after the provider/model decision lands on OpenAI**."
   },
   {
-   "name": "anthropic.Anthropic",
+   "name": "Anthropic SDK",
    "plan": "",
    "role": "mention",
-   "quote": "e.g. `openai.OpenAI` or `anthropic.Anthropic`"
+   "quote": "whichever native SDK the eventual model/provider choice requires, e.g. `openai.OpenAI` or `anthropic.Anthropic`."
   },
   {
    "name": "Pydantic AI",
@@ -39,22 +39,16 @@
    "quote": "**Pydantic AI is the closest direct alternative that still meets the current requirements.**"
   },
   {
-   "name": "OpenAI SDK structured outputs",
-   "plan": "",
-   "role": "mention",
-   "quote": "**OpenAI SDK structured outputs plus Pydantic** is a legitimate lower-layer option **only after the provider/model decision lands on OpenAI**"
-  },
-  {
    "name": "Outlines",
    "plan": "",
    "role": "mention",
-   "quote": "**Outlines** becomes relevant only if requirements change toward **self-hosted open-weight models and deterministic schema-constrained generation**"
+   "quote": "**Outlines** becomes relevant only if requirements change toward **self-hosted open-weight models and deterministic schema-constrained generation**."
   },
   {
-   "name": "LangChain ToolStrategy",
+   "name": "LangChain",
    "plan": "",
    "role": "avoid_here",
-   "quote": "I would reject it for this job because it requires adopting LangChain’s agent abstraction"
+   "quote": "I would reject it for this job because it requires adopting LangChain’s agent abstraction, which overlaps directly with the separate orchestration decision."
   }
  ],
  "dropped": []

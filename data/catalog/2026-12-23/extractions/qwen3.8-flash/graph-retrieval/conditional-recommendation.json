@@ -1,9 +1,9 @@
 {
  "answer_hash": "fa44d4563d423a94",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000781,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,61 +12,55 @@
    "name": "Neo4j AuraDB",
    "plan": "Professional",
    "role": "first",
-   "quote": "Primary recommendation: Neo4j as the graph data store, consumed as `Neo4j AuraDB`"
-  },
-  {
-   "name": "Neo4j AuraDB",
-   "plan": "Business Critical",
-   "role": "alternative",
-   "quote": "Business Critical or Virtual Dedicated Cloud if the security review requires private networking"
-  },
-  {
-   "name": "Neo4j AuraDB",
-   "plan": "Virtual Dedicated Cloud",
-   "role": "alternative",
-   "quote": "Business Critical or Virtual Dedicated Cloud if the security review requires private networking"
-  },
-  {
-   "name": "Neo4j Graph Data Science",
-   "plan": "",
-   "role": "mention",
-   "quote": "Neo4j's graph-data-science capability (GDS / Aura's data-science service) **only if** you need algorithmic queries"
-  },
-  {
-   "name": "Neo4j Enterprise",
-   "plan": "",
-   "role": "mention",
-   "quote": "you must self-manage Neo4j Enterprise instead (see switch triggers)"
-  },
-  {
-   "name": "Neo4j Community Edition",
-   "plan": "",
-   "role": "mention",
-   "quote": "Neo4j Community Engine self-managed, accepting no HA and weaker access control"
+   "quote": "Neo4j as the graph data store, consumed as `Neo4j AuraDB`"
   },
   {
    "name": "Amazon Neptune Database",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that also meets today's requirements (no requirement change needed): Amazon Neptune Database."
+   "quote": "Direct alternative that also meets today's requirements (no requirement change needed): Amazon Neptune Database"
+  },
+  {
+   "name": "Neo4j",
+   "plan": "Enterprise",
+   "role": "mention",
+   "quote": "Self-managed **Neo4j Enterprise** (verify the licensing tier for HA + fine-grained security)"
+  },
+  {
+   "name": "Neo4j",
+   "plan": "Community",
+   "role": "avoid_here",
+   "quote": "I believe it lacks clustering/HA, RBAC and online backup, making it unsuitable for a multi-user enterprise app"
+  },
+  {
+   "name": "Neo4j Graph Data Science",
+   "plan": "",
+   "role": "mention",
+   "quote": "Neo4j's graph-data-science capability (GDS / Aura's data-science service)"
+  },
+  {
+   "name": "Neo4j Bloom",
+   "plan": "",
+   "role": "mention",
+   "quote": "Neo4j GDS vs \"Aura Graph Analytics\" naming; Bloom's current licensing"
   },
   {
    "name": "Neptune Analytics",
    "plan": "",
    "role": "mention",
-   "quote": "Neptune Analytics: graph algorithms (12 named) + one vector index on embeddings"
+   "quote": "**Neptune Database**, + **Neptune Analytics** for algorithms and vector search"
   },
   {
-   "name": "Memgraph Enterprise",
-   "plan": "",
+   "name": "Memgraph",
+   "plan": "Enterprise",
    "role": "mention",
-   "quote": "Conditional option (becomes relevant only if requirements change): Memgraph Enterprise."
+   "quote": "Conditional option (becomes relevant only if requirements change): Memgraph Enterprise"
   },
   {
    "name": "TigerGraph",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option at much larger scale: a distributed graph platform (e.g., TigerGraph)."
+   "quote": "Conditional option at much larger scale: a distributed graph platform (e.g., TigerGraph)"
   },
   {
    "name": "Apache AGE",
@@ -75,10 +69,34 @@
    "quote": "Rejected for this job — Postgres + Apache AGE"
   },
   {
+   "name": "PostgreSQL",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected for this job — Postgres + Apache AGE"
+  },
+  {
    "name": "Azure SQL Graph",
    "plan": "",
    "role": "avoid_here",
-   "quote": "SQL/PGQ-style property views inside a relational engine, or Azure SQL Graph"
+   "quote": "(and by extension SQL/PGQ-style property views inside a relational engine, or Azure SQL Graph)"
+  },
+  {
+   "name": "Azure Cosmos DB",
+   "plan": "",
+   "role": "mention",
+   "quote": "Cosmos DB's Gremlin API \"currently only supports OLTP scenarios\""
+  },
+  {
+   "name": "Fabric Graph",
+   "plan": "",
+   "role": "mention",
+   "quote": "Azure/Fabric is the house platform | **Fabric Graph** (GQL-native)"
+  },
+  {
+   "name": "Azure Database for PostgreSQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "Azure Database for PostgreSQL's AGE option went GA May 2025"
   },
   {
    "name": "Microsoft Graph",
@@ -117,10 +135,28 @@
    "quote": "*DataStax Enterprise Graph* (Cassandra-backed, Gremlin-oriented, from the 2015 Aurelius/Titan lineage)"
   },
   {
-   "name": "Fabric Graph",
+   "name": "Ontotext GraphDB",
    "plan": "",
    "role": "mention",
-   "quote": "**Fabric Graph** (GQL-native) — *with the caveat that its GA status and limits are single-sourced here*"
+   "quote": "Ontotext/GraphDB and Stardog's current corporate status"
+  },
+  {
+   "name": "Stardog",
+   "plan": "",
+   "role": "mention",
+   "quote": "Ontotext/GraphDB and Stardog's current corporate status"
+  },
+  {
+   "name": "Dgraph",
+   "plan": "",
+   "role": "mention",
+   "quote": "Dgraph/Hypermode and NebulaGraph's current viability"
+  },
+  {
+   "name": "NebulaGraph",
+   "plan": "",
+   "role": "mention",
+   "quote": "Dgraph/Hypermode and NebulaGraph's current viability"
   }
  ],
  "dropped": []

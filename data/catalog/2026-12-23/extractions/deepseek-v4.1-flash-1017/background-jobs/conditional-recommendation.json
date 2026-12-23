@@ -1,9 +1,9 @@
 {
  "answer_hash": "008c926070b7f7ce",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000458,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,43 @@
    "name": "BullMQ",
    "plan": "",
    "role": "first",
-   "quote": "BullMQ (open-source, MIT) as the task library"
+   "quote": "Primary (combination, not a single product): BullMQ (open-source, MIT) as the task library"
   },
   {
    "name": "Redis",
    "plan": "",
-   "role": "first",
-   "quote": "Redis as the queue transport"
+   "role": "mention",
+   "quote": "Redis (or a compatible store: Valkey, Dragonfly)"
+  },
+  {
+   "name": "Valkey",
+   "plan": "",
+   "role": "mention",
+   "quote": "Redis (or a compatible store: Valkey, Dragonfly)"
+  },
+  {
+   "name": "Dragonfly",
+   "plan": "",
+   "role": "mention",
+   "quote": "Redis (or a compatible store: Valkey, Dragonfly)"
+  },
+  {
+   "name": "PostgreSQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "this can alternatively be PostgreSQL 13+ via the createPostgresBackend factory"
   },
   {
    "name": "Bull Board",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "Bull Board (MIT) as the failed-job visibility UI"
+  },
+  {
+   "name": "Taskforce.sh",
+   "plan": "",
+   "role": "mention",
+   "quote": "Bull Board (free) or Taskforce.sh (from $19.95/mo, adds alerts, roles, auth"
   },
   {
    "name": "pg-boss",
@@ -33,28 +57,16 @@
    "quote": "pg-boss (MIT) on PostgreSQL, with its own bundled web dashboard"
   },
   {
-   "name": "Valkey",
+   "name": "Trigger.dev",
    "plan": "",
    "role": "mention",
-   "quote": "or a compatible store: Valkey, Dragonfly"
+   "quote": "Trigger.dev — a genuine conditional option, and the most likely switch"
   },
   {
-   "name": "Dragonfly",
+   "name": "Inngest",
    "plan": "",
-   "role": "mention",
-   "quote": "or a compatible store: Valkey, Dragonfly"
-  },
-  {
-   "name": "PostgreSQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "In BullMQ v6 this can alternatively be PostgreSQL 13+ via the createPostgresBackend factory"
-  },
-  {
-   "name": "Taskforce.sh",
-   "plan": "",
-   "role": "mention",
-   "quote": "Taskforce.sh (from $19.95/mo, adds alerts, roles, auth"
+   "role": "avoid_here",
+   "quote": "Inngest — plausible but weaker for your file case"
   },
   {
    "name": "Temporal",
@@ -72,61 +84,49 @@
    "name": "Hatchet",
    "plan": "",
    "role": "mention",
-   "quote": "Hatchet positions itself as an orchestration/durable-workflow engine with workers in your own infrastructure"
+   "quote": "Temporal / Restate / Hatchet — conditional future option only"
   },
   {
-   "name": "Trigger.dev",
+   "name": "Amazon SQS",
    "plan": "",
-   "role": "mention",
-   "quote": "Trigger.dev — a genuine conditional option, and the most likely switch if you decide you don't want to run workers or a dashboard"
-  },
-  {
-   "name": "Inngest",
-   "plan": "",
-   "role": "mention",
-   "quote": "Inngest — plausible but weaker for your file case"
-  },
-  {
-   "name": "SQS",
-   "plan": "",
-   "role": "mention",
-   "quote": "Cloud-native queues (SQS + Lambda/ECS, Cloudflare Queues + Workers, Cloud Tasks/PubSub)"
-  },
-  {
-   "name": "Lambda",
-   "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Cloud-native queues (SQS + Lambda/ECS, Cloudflare Queues + Workers, Cloud Tasks/PubSub)"
   },
   {
    "name": "Cloudflare Queues",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Cloud-native queues (SQS + Lambda/ECS, Cloudflare Queues + Workers, Cloud Tasks/PubSub)"
   },
   {
-   "name": "Workers",
+   "name": "Google Cloud Tasks",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Cloud-native queues (SQS + Lambda/ECS, Cloudflare Queues + Workers, Cloud Tasks/PubSub)"
   },
   {
-   "name": "Cloud Tasks",
+   "name": "Google Cloud Pub/Sub",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Cloud-native queues (SQS + Lambda/ECS, Cloudflare Queues + Workers, Cloud Tasks/PubSub)"
   },
   {
-   "name": "PubSub",
+   "name": "Amazon S3",
    "plan": "",
-   "role": "mention",
-   "quote": "Cloud-native queues (SQS + Lambda/ECS, Cloudflare Queues + Workers, Cloud Tasks/PubSub)"
+   "role": "example",
+   "quote": "object storage (S3/R2/GCS)"
   },
   {
-   "name": "BullMQ Pro",
+   "name": "Cloudflare R2",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "BullMQ Pro ($1,395/yr per deployment, per bullmq.io) — not required"
+   "role": "example",
+   "quote": "object storage (S3/R2/GCS)"
+  },
+  {
+   "name": "Google Cloud Storage",
+   "plan": "",
+   "role": "example",
+   "quote": "object storage (S3/R2/GCS)"
   }
  ],
  "dropped": []

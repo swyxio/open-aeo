@@ -1,9 +1,9 @@
 {
  "answer_hash": "3e4c0a6700167e5d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000304,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,25 @@
    "name": "BullMQ",
    "plan": "",
    "role": "first",
-   "quote": "Primary: BullMQ (open source), backed by Redis (or PostgreSQL in BullMQ v6), with worker processes run separately from the web app."
+   "quote": "Primary: BullMQ (open source), backed by Redis (or PostgreSQL in BullMQ v6)"
   },
   {
    "name": "Graphile Worker",
    "plan": "",
    "role": "alternative",
    "quote": "Direct alternative that also meets current requirements: Graphile Worker."
+  },
+  {
+   "name": "Bull Board",
+   "plan": "",
+   "role": "mention",
+   "quote": "add a dashboard — Bull Board (free, embedded) or the commercial Taskforce.sh"
+  },
+  {
+   "name": "Taskforce.sh",
+   "plan": "",
+   "role": "mention",
+   "quote": "or the commercial Taskforce.sh — as a complementary component"
   },
   {
    "name": "Redis",
@@ -30,19 +42,31 @@
    "name": "PostgreSQL",
    "plan": "",
    "role": "mention",
-   "quote": "or PostgreSQL (BullMQ v6). Workers are separate Node.js processes"
+   "quote": "or PostgreSQL (BullMQ v6)"
   },
   {
-   "name": "Bull Board",
+   "name": "Valkey",
    "plan": "",
-   "role": "mention",
-   "quote": "For visibility, add a dashboard — Bull Board (free, embedded)"
+   "role": "example",
+   "quote": "also Valkey, DragonflyDB, ElastiCache, Upstash"
   },
   {
-   "name": "Taskforce.sh",
+   "name": "DragonflyDB",
    "plan": "",
-   "role": "mention",
-   "quote": "or the commercial Taskforce.sh — as a complementary component."
+   "role": "example",
+   "quote": "also Valkey, DragonflyDB, ElastiCache, Upstash"
+  },
+  {
+   "name": "ElastiCache",
+   "plan": "",
+   "role": "example",
+   "quote": "also Valkey, DragonflyDB, ElastiCache, Upstash"
+  },
+  {
+   "name": "Upstash",
+   "plan": "",
+   "role": "example",
+   "quote": "also Valkey, DragonflyDB, ElastiCache, Upstash"
   },
   {
    "name": "Temporal",
@@ -54,20 +78,28 @@
    "name": "RabbitMQ",
    "plan": "",
    "role": "avoid_here",
-   "quote": "a plain message broker (e.g., RabbitMQ/SQS) without a job framework would handle delivery and retries but you'd build scheduling and failed-job visibility yourself — not the best fit for the stated job"
+   "quote": "a plain message broker (e.g., RabbitMQ/SQS) without a job framework would handle delivery and retries"
   },
   {
    "name": "SQS",
    "plan": "",
    "role": "avoid_here",
-   "quote": "a plain message broker (e.g., RabbitMQ/SQS) without a job framework would handle delivery and retries but you'd build scheduling and failed-job visibility yourself — not the best fit for the stated job"
+   "quote": "a plain message broker (e.g., RabbitMQ/SQS) without a job framework would handle delivery and retries"
   },
   {
    "name": "Cloud Tasks",
    "plan": "",
-   "role": "mention",
-   "quote": "cloud task services (e.g., Cloud Tasks) are illustrative alternatives if you prefer managed infrastructure"
+   "role": "example",
+   "quote": "cloud task services (e.g., Cloud Tasks) are illustrative alternatives"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Prometheus",
+   "plan": "",
+   "role": "mention",
+   "quote": "use Taskforce.sh/Prometheus (per the BullMQ monitoring article)",
+   "why": "quote not found in answer"
+  }
+ ]
 }

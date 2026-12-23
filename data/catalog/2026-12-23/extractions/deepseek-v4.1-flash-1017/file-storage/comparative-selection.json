@@ -1,9 +1,9 @@
 {
  "answer_hash": "0921822735810326",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000432,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Cloudflare R2",
    "plan": "",
    "role": "first",
-   "quote": "Store the files in Cloudflare R2 (private buckets), and enforce tenant ownership"
+   "quote": "Store the files in Cloudflare R2 (private buckets), and enforce tenant ownership in your own application"
   },
   {
    "name": "Amazon S3",
@@ -24,25 +24,49 @@
    "name": "Backblaze B2",
    "plan": "",
    "role": "mention",
-   "quote": "Choose it if storage cost dominates and egress stays under 3× average stored data"
+   "quote": "Backblaze B2 — cheapest storage at $6.95/TB-month, S3-compatible, private buckets"
   },
   {
    "name": "Supabase Storage",
    "plan": "",
    "role": "mention",
-   "quote": "the one offering where per-tenant access control is a product feature"
+   "quote": "Supabase Storage — the one offering where per-tenant access control is a product feature"
   },
   {
    "name": "Google Cloud Storage",
    "plan": "",
    "role": "mention",
-   "quote": "Choose if you are already on GCP or want soft-delete as a deletion safety net."
+   "quote": "Google Cloud Storage — V4 signed URLs up to 7 days, full Object Lifecycle Management including Delete"
   },
   {
    "name": "Azure Blob Storage",
    "plan": "",
    "role": "mention",
-   "quote": "Choose if Azure is the organizational home or you need stored-policy revocation"
+   "quote": "Azure Blob Storage — SAS tokens plus stored access policies (revocable)"
+  },
+  {
+   "name": "CloudFront",
+   "plan": "",
+   "role": "mention",
+   "quote": "I would switch to S3, possibly with CloudFront, if any of these become requirements"
+  },
+  {
+   "name": "Cloudflare Workers",
+   "plan": "",
+   "role": "mention",
+   "quote": "put a Worker on a custom domain that validates the session and streams the object"
+  },
+  {
+   "name": "Uppy",
+   "plan": "",
+   "role": "mention",
+   "quote": "Upload widget (Uppy, Dropzone, etc.)"
+  },
+  {
+   "name": "Dropzone",
+   "plan": "",
+   "role": "mention",
+   "quote": "Upload widget (Uppy, Dropzone, etc.)"
   },
   {
    "name": "Cloudflare Images",
@@ -61,18 +85,6 @@
    "plan": "",
    "role": "mention",
    "quote": "Cloudflare Images/Image Resizing, Cloudinary or imgix for transformations"
-  },
-  {
-   "name": "Uppy",
-   "plan": "",
-   "role": "mention",
-   "quote": "Uppy/Dropzone for the upload widget"
-  },
-  {
-   "name": "Dropzone",
-   "plan": "",
-   "role": "mention",
-   "quote": "Uppy/Dropzone for the upload widget"
   },
   {
    "name": "UploadThing",

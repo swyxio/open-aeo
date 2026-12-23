@@ -1,66 +1,66 @@
 {
  "answer_hash": "e617cd765c3a2eb5",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000857,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Mem0 Platform",
+   "name": "Mem0",
    "plan": "",
    "role": "first",
-   "quote": "**Mem0 Platform** (vendor: Mem0; hosted product) | Stores per-user memory records"
+   "quote": "I name Mem0 as preferred only because it provides the complete record lifecycle with less assembly"
   },
   {
    "name": "LangMem",
    "plan": "",
    "role": "alternative",
-   "quote": "**LangMem with a LangGraph BaseStore** (vendor: LangChain; two components"
-  },
-  {
-   "name": "LangGraph BaseStore",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**LangMem with a LangGraph BaseStore** (vendor: LangChain; two components"
-  },
-  {
-   "name": "Zep / Graphiti",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Zep / Graphiti** (vendor: Zep): becomes relevant if facts change often"
-  },
-  {
-   "name": "Anthropic memory tool",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Anthropic memory tool** (`memory_20250818`, vendor: Anthropic): a **component, not a solution**"
-  },
-  {
-   "name": "OpenAI Agents API memory stores",
-   "plan": "",
-   "role": "mention",
-   "quote": "**OpenAI Agents API memory stores and history stores** (vendor: OpenAI): the reference is labelled beta"
+   "quote": "If you need full control over data residency, LangMem plus a self-hosted store is the better primary."
   },
   {
    "name": "LangGraph checkpointer",
    "plan": "",
    "role": "avoid_here",
-   "quote": "The LangGraph checkpointer, the conversation-history store, and a generic database are not part of this recommendation"
+   "quote": "The LangGraph checkpointer, the conversation-history store, and a generic database are not part of this recommendation."
   },
   {
-   "name": "conversation-history store",
+   "name": "LangGraph cross-thread store",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "The LangGraph checkpointer, the conversation-history store, and a generic database are not part of this recommendation"
+   "role": "mention",
+   "quote": "LangGraph's cross-thread store is a storage backend, not a complete memory solution on its own."
   },
   {
-   "name": "generic database",
+   "name": "Zep",
+   "plan": "",
+   "role": "mention",
+   "quote": "(vendor: Zep): becomes relevant if facts change often and you need history"
+  },
+  {
+   "name": "Anthropic memory tool",
+   "plan": "",
+   "role": "mention",
+   "quote": "It is a client-side tool protocol; you implement the storage backend"
+  },
+  {
+   "name": "OpenAI Agents API memory stores",
+   "plan": "",
+   "role": "alternative",
+   "quote": "direct alternative only if the assistant is built on the OpenAI Agents API"
+  },
+  {
+   "name": "OpenAI history store",
    "plan": "",
    "role": "avoid_here",
-   "quote": "The LangGraph checkpointer, the conversation-history store, and a generic database are not part of this recommendation"
+   "quote": "The history store is a raw conversation archive, which is a different role."
+  },
+  {
+   "name": "Postgres",
+   "plan": "",
+   "role": "example",
+   "quote": "a persistent store such as Postgres for holding memories"
   }
  ],
  "dropped": []

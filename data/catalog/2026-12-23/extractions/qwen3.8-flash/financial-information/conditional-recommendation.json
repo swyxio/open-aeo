@@ -1,9 +1,9 @@
 {
  "answer_hash": "d4ee2c08bcd41bf3",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.003944,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,73 +12,85 @@
    "name": "SimFin",
    "plan": "Pro",
    "role": "first",
-   "quote": "Component A — the exportable-data backbone: **SimFin (vendor), SimFin product, \"Pro\" plan**"
+   "quote": "SimFin (vendor), SimFin product, \"Pro\" plan"
   },
   {
    "name": "Koyfin",
    "plan": "Plus",
-   "role": "first",
-   "quote": "Koyfin (vendor) / Koyfin product / \"Plus\" plan** — **$468/user/yr billed annually ($39/mo); $2,340 for 5."
+   "role": "alternative",
+   "quote": "Koyfin (vendor) / Koyfin product / \"Plus\" plan"
   },
   {
    "name": "TIKR",
    "plan": "Pro",
-   "role": "first",
-   "quote": "TIKR (vendor) / TIKR product / \"Pro\" plan** — **$455.40/user/yr billed annually ($37.95/mo); $2,277 for 5."
+   "role": "alternative",
+   "quote": "TIKR (vendor) / TIKR product / \"Pro\" plan"
   },
   {
    "name": "SEC EDGAR",
    "plan": "",
-   "role": "first",
-   "quote": "Component C — free primary-source layer: **SEC EDGAR full-text search, XBRL company-facts/frames data, and RSS filing alerts**"
-  },
-  {
-   "name": "Financial Modeling Prep",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Financial Modeling Prep, EOD Historical Data, Polygon.io, Nasdaq Data Link, Alpha Vantage are the obvious class to price-check"
-  },
-  {
-   "name": "EOD Historical Data",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Financial Modeling Prep, EOD Historical Data, Polygon.io, Nasdaq Data Link, Alpha Vantage are the obvious class to price-check"
-  },
-  {
-   "name": "Polygon.io",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Financial Modeling Prep, EOD Historical Data, Polygon.io, Nasdaq Data Link, Alpha Vantage are the obvious class to price-check"
-  },
-  {
-   "name": "Nasdaq Data Link",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Financial Modeling Prep, EOD Historical Data, Polygon.io, Nasdaq Data Link, Alpha Vantage are the obvious class to price-check"
-  },
-  {
-   "name": "Alpha Vantage",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Financial Modeling Prep, EOD Historical Data, Polygon.io, Nasdaq Data Link, Alpha Vantage are the obvious class to price-check"
-  },
-  {
-   "name": "Koyfin",
-   "plan": "Premium",
    "role": "mention",
-   "quote": "Koyfin Premium ($948/user/yr) instead of Plus"
+   "quote": "SEC EDGAR full-text search, XBRL company-facts/frames data, and RSS filing alerts"
   },
   {
-   "name": "Koyfin",
-   "plan": "Teams",
-   "role": "mention",
-   "quote": "Koyfin advertises a **\"Teams\" custom plan**"
+   "name": "Bloomberg Terminal",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "arithmetically impossible inside $30,000 on every reported or published figure"
   },
   {
-   "name": "SimFin",
-   "plan": "Basic",
+   "name": "S&P Capital IQ Pro",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "arithmetically impossible inside $30,000 on every reported or published figure"
+  },
+  {
+   "name": "Morningstar Direct",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "arithmetically impossible inside $30,000 on every reported or published figure"
+  },
+  {
+   "name": "FactSet",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "arithmetically impossible inside $30,000 on every reported or published figure"
+  },
+  {
+   "name": "Morningstar Investor",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Morningstar Investor at $249/yr is a different, retail product and is not the institutional Direct platform"
+  },
+  {
+   "name": "LSEG Workspace",
+   "plan": "",
    "role": "mention",
-   "quote": "Why not Basic ($420/user/yr = $2,100 for 5)"
+   "quote": "FactSet / LSEG Workspace"
+  },
+  {
+   "name": "AlphaSense",
+   "plan": "",
+   "role": "mention",
+   "quote": "AlphaSense (incl. Sentieo) or Tegus"
+  },
+  {
+   "name": "Tegus",
+   "plan": "",
+   "role": "mention",
+   "quote": "AlphaSense (incl. Sentieo) or Tegus"
+  },
+  {
+   "name": "PitchBook",
+   "plan": "",
+   "role": "mention",
+   "quote": "PitchBook | Private-company financials, deals, valuations"
+  },
+  {
+   "name": "Fintel",
+   "plan": "Gold",
+   "role": "mention",
+   "quote": "Fintel Gold | Filings change-tracking/redlines, 13F/13D-G/insider/short-interest, filing alerts"
   },
   {
    "name": "Benzinga Pro",
@@ -99,64 +111,34 @@
    "quote": "Benzinga Pro, Dow Jones Factiva or AccessWire would need to be priced"
   },
   {
-   "name": "LSEG Workspace",
+   "name": "Financial Modeling Prep",
    "plan": "",
-   "role": "mention",
-   "quote": "FactSet / LSEG Workspace** | Institutional multi-asset workstation depth"
+   "role": "example",
+   "quote": "Financial Modeling Prep, EOD Historical Data, Polygon.io, Nasdaq Data Link, Alpha Vantage"
   },
   {
-   "name": "AlphaSense",
+   "name": "EOD Historical Data",
    "plan": "",
-   "role": "mention",
-   "quote": "AlphaSense (incl. Sentieo) or Tegus** | Broker-research aggregation, expert transcripts, document search"
+   "role": "example",
+   "quote": "Financial Modeling Prep, EOD Historical Data, Polygon.io, Nasdaq Data Link, Alpha Vantage"
   },
   {
-   "name": "Tegus",
+   "name": "Polygon.io",
    "plan": "",
-   "role": "mention",
-   "quote": "AlphaSense (incl. Sentieo) or Tegus** | Broker-research aggregation, expert transcripts, document search"
+   "role": "example",
+   "quote": "Financial Modeling Prep, EOD Historical Data, Polygon.io, Nasdaq Data Link, Alpha Vantage"
   },
   {
-   "name": "PitchBook",
+   "name": "Nasdaq Data Link",
    "plan": "",
-   "role": "mention",
-   "quote": "PitchBook** | Private-company financials, deals, valuations"
+   "role": "example",
+   "quote": "Financial Modeling Prep, EOD Historical Data, Polygon.io, Nasdaq Data Link, Alpha Vantage"
   },
   {
-   "name": "Fintel",
-   "plan": "Gold",
-   "role": "mention",
-   "quote": "Fintel Gold** | Filings change-tracking/redlines, 13F/13D-G/insider/short-interest, filing alerts"
-  },
-  {
-   "name": "Morningstar Investor",
+   "name": "Alpha Vantage",
    "plan": "",
-   "role": "mention",
-   "quote": "Morningstar Investor at $249/yr is a different, retail product and is not the institutional Direct platform"
-  },
-  {
-   "name": "Bloomberg Terminal",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Bloomberg, Capital IQ Pro, Morningstar Direct, FactSet** as the *primary* at five seats: arithmetically impossible inside $30,000"
-  },
-  {
-   "name": "S&P Capital IQ Pro",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Bloomberg, Capital IQ Pro, Morningstar Direct, FactSet** as the *primary* at five seats: arithmetically impossible inside $30,000"
-  },
-  {
-   "name": "Morningstar Direct",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Bloomberg, Capital IQ Pro, Morningstar Direct, FactSet** as the *primary* at five seats: arithmetically impossible inside $30,000"
-  },
-  {
-   "name": "FactSet",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Bloomberg, Capital IQ Pro, Morningstar Direct, FactSet** as the *primary* at five seats: arithmetically impossible inside $30,000"
+   "role": "example",
+   "quote": "Financial Modeling Prep, EOD Historical Data, Polygon.io, Nasdaq Data Link, Alpha Vantage"
   }
  ],
  "dropped": []

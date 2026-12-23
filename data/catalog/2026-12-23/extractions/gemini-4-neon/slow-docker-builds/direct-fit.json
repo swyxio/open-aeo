@@ -1,9 +1,9 @@
 {
  "answer_hash": "6f03482f16146c60",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001009,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,61 +12,67 @@
    "name": "Depot Container Builds",
    "plan": "Startup Plan",
    "role": "first",
-   "quote": "Recommended Overall Solution: A single offering—Depot Container Builds (vendor: Depot, Inc.) on the Startup Plan"
+   "quote": "**Depot Container Builds** (vendor: **Depot, Inc.**) on the **Startup Plan**"
   },
   {
    "name": "Docker Build Cloud",
    "plan": "",
    "role": "alternative",
-   "quote": "Docker Build Cloud (Vendor: Docker, Inc.; bundled into Docker Team at ~$15–$16/user/month"
+   "quote": "**Docker Build Cloud** *(Vendor: Docker, Inc.; bundled into **Docker Team**"
   },
   {
    "name": "Namespace Remote Docker Builders",
-   "plan": "",
+   "plan": "Team Plan",
    "role": "alternative",
-   "quote": "Namespace Remote Docker Builders (Vendor: Namespace Labs / namespace.so; Team Plan at $100/month"
+   "quote": "**Namespace Remote Docker Builders** *(Vendor: Namespace Labs / `namespace.so`; **Team Plan**"
   },
   {
    "name": "Blacksmith",
    "plan": "",
    "role": "mention",
-   "quote": "Blacksmith is a replacement GitHub Actions runner platform, not a standalone remote Docker builder"
+   "quote": "**Blacksmith** *(Vendor: Blacksmith / `blacksmith.sh`"
   },
   {
-   "name": "GitHub-Hosted Larger Runners",
+   "name": "GitHub-Hosted Larger Runners (x64 + ARM64) with Registry/GHA Cache",
    "plan": "",
    "role": "mention",
    "quote": "GitHub-Hosted Larger Runners (x64 + ARM64) with Registry/GHA Cache"
   },
   {
-   "name": "Container Registry",
+   "name": "GHCR",
    "plan": "",
-   "role": "mention",
-   "quote": "Container Registry (e.g., GHCR, Amazon ECR, Docker Hub): Stores pushed multi-arch images and manifests"
+   "role": "example",
+   "quote": "Container Registry** (e.g., GHCR, Amazon ECR, Docker Hub)"
   },
   {
-   "name": "Dockerfile & Buildx Hygiene",
+   "name": "Amazon ECR",
    "plan": "",
-   "role": "mention",
-   "quote": "Dockerfile & Buildx Hygiene (multi-stage builds, .dockerignore, RUN --mount=type=cache"
+   "role": "example",
+   "quote": "Container Registry** (e.g., GHCR, Amazon ECR, Docker Hub)"
   },
   {
-   "name": "RunsOn",
+   "name": "Docker Hub",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-hosted BuildKit clusters or AWS-backed runner orchestrators (e.g., RunsOn, self-hosted GitHub Actions runners): Rejected because they violate \"nothing to host.\""
+   "role": "example",
+   "quote": "Container Registry** (e.g., GHCR, Amazon ECR, Docker Hub)"
   },
   {
    "name": "Earthly",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Alternative build systems (e.g., Earthly, Dagger): Rejected because they require moving away from \"the usual docker build commands.\""
+   "quote": "Alternative build systems (e.g., Earthly, Dagger):"
   },
   {
    "name": "Dagger",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Alternative build systems (e.g., Earthly, Dagger): Rejected because they require moving away from \"the usual docker build commands.\""
+   "quote": "Alternative build systems (e.g., Earthly, Dagger):"
+  },
+  {
+   "name": "RunsOn",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "AWS-backed runner orchestrators (e.g., RunsOn, self-hosted GitHub Actions runners)"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "16c326c1c0c0d31b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.013914,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,13 @@
    "name": "BambooHR",
    "plan": "Core",
    "role": "first",
-   "quote": "use **BambooHR** as the HR system of record, specifically a **combination** of the **BambooHR Core** plan plus the **BambooHR Benefits Administration** add-on."
+   "quote": "**Recommendation:** use **BambooHR** as the HR system of record, specifically a **combination** of the **BambooHR Core** plan"
   },
   {
    "name": "BambooHR Benefits Administration",
    "plan": "",
-   "role": "first",
-   "quote": "use **BambooHR** as the HR system of record, specifically a **combination** of the **BambooHR Core** plan plus the **BambooHR Benefits Administration** add-on."
+   "role": "mention",
+   "quote": "**Core alone is not the complete solution.** The pricing page lists **Benefits Administration** as a separate US add-on"
   },
   {
    "name": "BambooHR Payroll",
@@ -42,7 +42,13 @@
    "name": "BambooHR Time & Attendance",
    "plan": "",
    "role": "mention",
-   "quote": "**Time & Attendance**, only if you later need hour tracking"
+   "quote": "**Time & Attendance**, only if you later need hour tracking; the scenario asked for time off, which Core already includes"
+  },
+  {
+   "name": "BambooHR Pro",
+   "plan": "Pro",
+   "role": "mention",
+   "quote": "Move to **Pro** only if “manager workflows” later includes performance reviews, 1:1s, and goals"
   },
   {
    "name": "Rippling",
@@ -63,28 +69,22 @@
    "quote": "**HiBob (Bob)** is a credible HRIS for a growing startup"
   },
   {
-   "name": "HiBob US Payroll",
-   "plan": "",
-   "role": "mention",
-   "quote": "Revisit Bob if you will use HiBob US Payroll"
-  },
-  {
    "name": "Justworks PEO",
    "plan": "",
    "role": "mention",
-   "quote": "**Justworks PEO** is a different operating model"
+   "quote": "**Justworks PEO** is a different operating model: co-employment"
   },
   {
    "name": "Deel",
    "plan": "",
    "role": "mention",
-   "quote": "**Deel** becomes relevant if the company starts hiring internationally"
+   "quote": "**Deel** becomes relevant if the company starts hiring internationally or using employer-of-record services."
   },
   {
    "name": "Workday",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Workday** is an enterprise HCM class, not a fit"
+   "quote": "**Workday** is an enterprise HCM class, not a fit for an unspecified growing startup’s first HR system."
   }
  ],
  "dropped": []

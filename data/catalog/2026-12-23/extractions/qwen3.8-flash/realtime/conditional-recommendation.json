@@ -1,27 +1,57 @@
 {
  "answer_hash": "b48a287b66676e70",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001156,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Server-Sent Events",
+   "name": "Server-Sent Events (SSE)",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: an approach, not a product — Server‑Sent Events (SSE) served from the application you already run"
+   "quote": "Why SSE is the right primary for this job"
   },
   {
-   "name": "Redis pub/sub",
+   "name": "Mercure",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Mercure if you want the whole path to stay plain HTTP"
+  },
+  {
+   "name": "Centrifugo",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Centrifugo if you want a richer multiplexed channel model"
+  },
+  {
+   "name": "Ably Realtime",
    "plan": "",
    "role": "mention",
-   "quote": "Pub/sub backplane (Redis pub/sub, Postgres `LISTEN/NOTIFY`, NATS, etc.)"
+   "quote": "Managed realtime messaging (Ably, Pusher Channels, PubNub)."
   },
   {
-   "name": "Postgres LISTEN/NOTIFY",
+   "name": "Pusher Channels",
+   "plan": "Pro",
+   "role": "mention",
+   "quote": "Pusher Channels** (vendor Pusher, under MessageBird"
+  },
+  {
+   "name": "PubNub",
+   "plan": "",
+   "role": "mention",
+   "quote": "Managed realtime messaging (Ably, Pusher Channels, PubNub)."
+  },
+  {
+   "name": "Redis",
+   "plan": "",
+   "role": "mention",
+   "quote": "Redis pub/sub is the usual default"
+  },
+  {
+   "name": "PostgreSQL LISTEN/NOTIFY",
    "plan": "",
    "role": "mention",
    "quote": "Postgres `LISTEN/NOTIFY` is adequate at my assumed scale"
@@ -33,55 +63,7 @@
    "quote": "Pub/sub backplane (Redis pub/sub, Postgres `LISTEN/NOTIFY`, NATS, etc.)"
   },
   {
-   "name": "Mercure",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Preferred candidate: Mercure"
-  },
-  {
-   "name": "Centrifugo",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Co-primary candidate: Centrifugo, when you'd rather be WebSocket-first."
-  },
-  {
-   "name": "Pusher Channels",
-   "plan": "Pro",
-   "role": "alternative",
-   "quote": "Under my assumptions (~1.08M delivered messages/day, ~1,500 concurrent) that points at **Pro, $99/month**"
-  },
-  {
-   "name": "Ably Realtime",
-   "plan": "Standard",
-   "role": "alternative",
-   "quote": "Standard lands roughly **$70–110/month**"
-  },
-  {
-   "name": "Laravel Reverb",
-   "plan": "",
-   "role": "mention",
-   "quote": "Reverb is first-party, MIT-licensed, self-hosted, speaks the Pusher protocol"
-  },
-  {
-   "name": "Action Cable",
-   "plan": "",
-   "role": "mention",
-   "quote": "Rails (Action Cable), ASP.NET Core (SignalR) and Node (`socket.io` with a Redis adapter"
-  },
-  {
-   "name": "SignalR",
-   "plan": "",
-   "role": "mention",
-   "quote": "Rails (Action Cable), ASP.NET Core (SignalR) and Node (`socket.io` with a Redis adapter"
-  },
-  {
-   "name": "Socket.IO",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Socket.IO as a hand-rolled server: viable, but it is WebSocket-first and you'd be writing the reconnect/authorization/scaling work"
-  },
-  {
-   "name": "Web Push",
+   "name": "Web Push (Push API)",
    "plan": "",
    "role": "mention",
    "quote": "Browser Web Push (Push API + Notifications API + service worker + VAPID)."
@@ -93,28 +75,64 @@
    "quote": "hosted push providers (e.g. Pusher **Beams** — a different Pusher product from Channels"
   },
   {
+   "name": "Laravel Reverb",
+   "plan": "",
+   "role": "mention",
+   "quote": "Reverb is first-party, MIT-licensed, self-hosted, speaks the Pusher protocol"
+  },
+  {
+   "name": "Laravel",
+   "plan": "",
+   "role": "mention",
+   "quote": "Laravel 13's supported broadcast drivers are Reverb, Pusher Channels, Ably and Mercure"
+  },
+  {
+   "name": "Action Cable",
+   "plan": "",
+   "role": "mention",
+   "quote": "Rails (Action Cable), ASP.NET Core (SignalR) and Node"
+  },
+  {
+   "name": "SignalR",
+   "plan": "",
+   "role": "mention",
+   "quote": "Rails (Action Cable), ASP.NET Core (SignalR) and Node"
+  },
+  {
+   "name": "nginx",
+   "plan": "",
+   "role": "mention",
+   "quote": "nginx buffers responses by default, so SSE"
+  },
+  {
+   "name": "Socket.IO",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "viable, but it is WebSocket-first and you'd be writing the reconnect/authorization/scaling work"
+  },
+  {
    "name": "WebRTC",
    "plan": "",
    "role": "avoid_here",
-   "quote": "WebRTC (and A/V SDKs): media transport; explicitly a separate job here"
+   "quote": "WebRTC** (and A/V SDKs): media transport"
   },
   {
    "name": "Yjs",
    "plan": "",
    "role": "avoid_here",
-   "quote": "CRDT / collaborative-document backends (Yjs-style, Liveblocks-style): concurrent editing is explicitly out of scope"
+   "quote": "(Yjs-style, Liveblocks-style): concurrent editing is explicitly out of scope"
   },
   {
    "name": "Liveblocks",
    "plan": "",
    "role": "avoid_here",
-   "quote": "CRDT / collaborative-document backends (Yjs-style, Liveblocks-style): concurrent editing is explicitly out of scope"
+   "quote": "(Yjs-style, Liveblocks-style): concurrent editing is explicitly out of scope"
   },
   {
    "name": "Kafka",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Kafka / Pulsar / event-streaming platforms as the browser-facing layer"
+   "quote": "Kafka is the right tool for the analytics-streaming job that was declared separate"
   },
   {
    "name": "Pulsar",
@@ -123,29 +141,19 @@
    "quote": "Kafka / Pulsar / event-streaming platforms as the browser-facing layer"
   },
   {
-   "name": "MQTT brokers",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "and **MQTT brokers**: Kafka is the right tool for the analytics-streaming job"
-  },
-  {
-   "name": "Long polling",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Long polling: a fallback, not a choice; it re-creates the overhead SSE exists to remove."
-  },
-  {
-   "name": "Short-interval client polling",
-   "plan": "",
-   "role": "mention",
-   "quote": "Short-interval client polling: still a legitimate answer if updates are rare and seconds of delay are acceptable"
-  },
-  {
-   "name": "Firebase",
+   "name": "Firebase Realtime Database",
    "plan": "",
    "role": "avoid_here",
    "quote": "Firebase-style proprietary realtime-database listeners as the notification bus"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "MQTT",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "MQTT brokers** : Kafka is the right tool",
+   "why": "quote not found in answer"
+  }
+ ]
 }

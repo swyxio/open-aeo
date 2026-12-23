@@ -1,9 +1,9 @@
 {
  "answer_hash": "9b610d14ba71ed54",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00041,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -21,88 +21,118 @@
    "quote": "Direct alternative; meets the requirements today"
   },
   {
-   "name": "Node.js built-in runner",
+   "name": "Node.js built-in runner (node:test)",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative with caveats"
+   "quote": "Node.js built-in runner (`node:test`)"
   },
   {
-   "name": "Bun's test runner",
+   "name": "Bun test runner",
    "plan": "",
    "role": "mention",
-   "quote": "Relevant only if the app runs on that runtime."
+   "quote": "Bun's or Deno's test runner"
   },
   {
-   "name": "Deno's test runner",
+   "name": "Deno test runner",
    "plan": "",
    "role": "mention",
-   "quote": "Relevant only if the app runs on that runtime."
+   "quote": "Bun's or Deno's test runner"
   },
   {
    "name": "Mocha",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected for a new setup"
+   "quote": "Mocha (+ Chai, Sinon)"
   },
   {
    "name": "Chai",
    "plan": "",
    "role": "avoid_here",
-   "quote": "requires assembling runner, assertions, mocks and TypeScript loading separately"
+   "quote": "Mocha (+ Chai, Sinon)"
   },
   {
    "name": "Sinon",
    "plan": "",
    "role": "avoid_here",
-   "quote": "requires assembling runner, assertions, mocks and TypeScript loading separately"
+   "quote": "Mocha (+ Chai, Sinon)"
+  },
+  {
+   "name": "ts-jest",
+   "plan": "",
+   "role": "mention",
+   "quote": "It needs a TypeScript transformer (`ts-jest`, `@swc/jest` or Babel)"
+  },
+  {
+   "name": "@swc/jest",
+   "plan": "",
+   "role": "mention",
+   "quote": "It needs a TypeScript transformer (`ts-jest`, `@swc/jest` or Babel)"
+  },
+  {
+   "name": "Babel",
+   "plan": "",
+   "role": "mention",
+   "quote": "It needs a TypeScript transformer (`ts-jest`, `@swc/jest` or Babel)"
+  },
+  {
+   "name": "Vite",
+   "plan": "",
+   "role": "mention",
+   "quote": "It also adds a dependency on Vite's config and transform model"
+  },
+  {
+   "name": "tsc",
+   "plan": "",
+   "role": "mention",
+   "quote": "You still need `tsc --noEmit` (or equivalent) in CI."
   },
   {
    "name": "Supertest",
    "plan": "",
    "role": "example",
-   "quote": "HTTP-level API assertions: Supertest"
+   "quote": "Supertest, or the framework's own request-injection facility."
   },
   {
    "name": "MSW",
    "plan": "",
    "role": "example",
-   "quote": "Network mocking for outbound calls: MSW."
+   "quote": "Network mocking for outbound calls:** MSW."
   },
   {
    "name": "Testing Library",
    "plan": "",
    "role": "example",
-   "quote": "Component rendering: Testing Library, with jsdom or happy-dom."
+   "quote": "Testing Library, with jsdom or happy-dom."
   },
   {
    "name": "jsdom",
    "plan": "",
    "role": "example",
-   "quote": "Component rendering: Testing Library, with jsdom or happy-dom."
+   "quote": "Testing Library, with jsdom or happy-dom."
   },
   {
    "name": "happy-dom",
    "plan": "",
    "role": "example",
-   "quote": "Component rendering: Testing Library, with jsdom or happy-dom."
+   "quote": "Testing Library, with jsdom or happy-dom."
   },
   {
    "name": "Testcontainers",
    "plan": "",
    "role": "example",
-   "quote": "Real dependencies in integration tests: Testcontainers for databases."
+   "quote": "Testcontainers for databases."
   },
   {
    "name": "Playwright",
    "plan": "",
-   "role": "mention",
-   "quote": "browser end-to-end tools such as Playwright or Cypress sit alongside the runner and do not replace it"
+   "role": "example",
+   "quote": "browser end-to-end tools such as Playwright or Cypress"
   },
   {
    "name": "Cypress",
    "plan": "",
-   "role": "mention",
-   "quote": "browser end-to-end tools such as Playwright or Cypress sit alongside the runner and do not replace it"
+   "role": "example",
+   "quote": "browser end-to-end tools such as Playwright or Cypress"
   }
  ],
  "dropped": []

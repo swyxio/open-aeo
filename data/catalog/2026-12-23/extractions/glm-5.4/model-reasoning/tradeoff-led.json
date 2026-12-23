@@ -1,9 +1,9 @@
 {
  "answer_hash": "324f2ebadb9b0260",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000624,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -28,21 +28,27 @@
   },
   {
    "name": "Gemini Deep Think",
+   "plan": "IMO-gold variant",
+   "role": "mention",
+   "quote": "Google's Gemini Deep Think (IMO-gold variant) led IMO-AnswerBench (80.0%) by a wide margin."
+  },
+  {
+   "name": "DeepSeek R1 0528",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option: Google's Gemini Deep Think (IMO-gold variant) led IMO-AnswerBench"
+   "quote": "DeepSeek R1 0528, MIT license, weights on Hugging Face, commercially usable without restriction per the license"
   },
   {
    "name": "Grok 4",
    "plan": "",
-   "role": "mention",
-   "quote": "Rejected/illustrative: Grok 4 (competitive on IMO-AnswerBench but I lack verified commercial/access details"
+   "role": "avoid_here",
+   "quote": "Grok 4 (competitive on IMO-AnswerBench but I lack verified commercial/access details for this scenario)"
   },
   {
    "name": "Claude Opus 4",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Claude Opus 4 — substantially behind the leaders on the hard quantitative benchmarks"
+   "quote": "substantially behind the leaders on the hard quantitative benchmarks"
   },
   {
    "name": "o4-mini",
@@ -57,13 +63,5 @@
    "quote": "smaller/cheaper models (o4-mini, o3-mini) trade accuracy for cost, contrary to the stated priority"
   }
  ],
- "dropped": [
-  {
-   "name": "DeepSeek R1 0528",
-   "plan": "",
-   "role": "mention",
-   "quote": "Open-weight alternative ... DeepSeek R1 0528, MIT license, weights on Hugging Face",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

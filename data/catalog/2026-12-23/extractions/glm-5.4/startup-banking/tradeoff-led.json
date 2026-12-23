@@ -1,16 +1,16 @@
 {
  "answer_hash": "4653dfdfce928d36",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000376,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Mercury",
-   "plan": "$0 plan",
+   "plan": "free business banking (checking and savings)",
    "role": "first",
    "quote": "Primary choice: Mercury's free business banking plan (the $0 plan: checking and savings) as the operating account."
   },
@@ -21,6 +21,24 @@
    "quote": "Brex Business Account is a direct alternative that also meets the stated needs."
   },
   {
+   "name": "Choice Financial Group",
+   "plan": "",
+   "role": "mention",
+   "quote": "Choice Financial Group and Column N.A. hold the deposits and are FDIC members."
+  },
+  {
+   "name": "Column N.A.",
+   "plan": "",
+   "role": "mention",
+   "quote": "Choice Financial Group and Column N.A. hold the deposits and are FDIC members."
+  },
+  {
+   "name": "Vault",
+   "plan": "",
+   "role": "mention",
+   "quote": "Vault: Sweeps money across program banks for up to $6M of FDIC coverage."
+  },
+  {
    "name": "Mercury Treasury",
    "plan": "",
    "role": "avoid_here",
@@ -29,18 +47,24 @@
   {
    "name": "Brex Treasury",
    "plan": "",
-   "role": "mention",
-   "quote": "Treasury: A money-market fund that is not FDIC-insured and has no minimum."
+   "role": "avoid_here",
+   "quote": "Mercury Treasury and Brex Treasury: not needed for an operating account"
   },
   {
-   "name": "Brex Vault",
+   "name": "Mercury Books",
    "plan": "",
-   "role": "mention",
-   "quote": "Vault: Sweeps money across program banks for up to $6M of FDIC coverage."
+   "role": "avoid_here",
+   "quote": "you would not need Mercury's Treasury, Books or Payroll products"
   },
   {
-   "name": "First Citizens (SVB) startup banking",
+   "name": "Mercury Payroll",
    "plan": "",
+   "role": "avoid_here",
+   "quote": "you would not need Mercury's Treasury, Books or Payroll products"
+  },
+  {
+   "name": "SVB",
+   "plan": "startup banking",
    "role": "mention",
    "quote": "Candidates I did not verify: First Citizens (SVB) startup banking and J.P. Morgan."
   },
@@ -49,24 +73,6 @@
    "plan": "",
    "role": "mention",
    "quote": "Candidates I did not verify: First Citizens (SVB) startup banking and J.P. Morgan."
-  },
-  {
-   "name": "Mercury Plus",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Mercury Plus or Pro, and Brex Premium: Mercury says its paid plans add advanced invoicing"
-  },
-  {
-   "name": "Mercury Pro",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Mercury Plus or Pro, and Brex Premium: Mercury says its paid plans add advanced invoicing"
-  },
-  {
-   "name": "Brex Premium",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Brex Premium is $12 per user per month. Neither is needed for the stated job."
   },
   {
    "name": "Ramp",

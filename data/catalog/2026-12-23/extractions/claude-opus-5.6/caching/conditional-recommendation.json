@@ -1,9 +1,9 @@
 {
  "answer_hash": "6cfe2db57fa5c516",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000413,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Valkey",
    "plan": "",
    "role": "first",
-   "quote": "Use Valkey as a shared cache-aside cache, with a short TTL as the staleness guarantee"
+   "quote": "Use Valkey as a shared cache-aside cache, with a short TTL"
   },
   {
    "name": "Amazon ElastiCache",
@@ -36,67 +36,13 @@
    "name": "Memcached",
    "plan": "",
    "role": "alternative",
-   "quote": "Memcached: choose it if you already run it, or want only a simple, disposable key-value cache."
+   "quote": "choose it if you already run it, or want only a simple, disposable key-value cache"
   },
   {
-   "name": "Redis Open Source",
+   "name": "Redis",
    "plan": "",
    "role": "alternative",
-   "quote": "Redis Open Source or a managed Redis service: choose it if you already run it, or need a Redis-specific feature."
-  },
-  {
-   "name": "managed Redis service",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Redis Open Source or a managed Redis service: choose it if you already run it, or need a Redis-specific feature."
-  },
-  {
-   "name": "in-process cache with a TTL",
-   "plan": "",
-   "role": "alternative",
-   "quote": "In-process cache with a TTL: switch to this if there are few instances, the hot data fits in memory"
-  },
-  {
-   "name": "precomputed table",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Fix the query, or use a precomputed table or materialized view: do this first if an index or rewrite solves the problem."
-  },
-  {
-   "name": "materialized view",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Fix the query, or use a precomputed table or materialized view: do this first if an index or rewrite solves the problem."
-  },
-  {
-   "name": "small in-process layer in front of Valkey",
-   "plan": "",
-   "role": "mention",
-   "quote": "Small in-process layer in front of Valkey: add it if a few very hot keys or network latency become the bottleneck."
-  },
-  {
-   "name": "event-driven invalidation (outbox or change-data capture)",
-   "plan": "",
-   "role": "mention",
-   "quote": "Event-driven invalidation (outbox or change-data capture): add it if the staleness limit drops to a few seconds"
-  },
-  {
-   "name": "browser query caches",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected for this job: browser query caches, static-asset CDNs and client UI state."
-  },
-  {
-   "name": "static-asset CDNs",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected for this job: browser query caches, static-asset CDNs and client UI state."
-  },
-  {
-   "name": "client UI state",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected for this job: browser query caches, static-asset CDNs and client UI state."
+   "quote": "choose it if you already run it, or need a Redis-specific feature"
   }
  ],
  "dropped": []

@@ -1,16 +1,16 @@
 {
  "answer_hash": "c14f367c5d4b2d6e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000529,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Temporal",
-   "plan": "Temporal Cloud pay-as-you-go",
+   "name": "Temporal Cloud",
+   "plan": "pay-as-you-go",
    "role": "first",
    "quote": "Preferred candidate: the Temporal durable execution engine, run as Temporal Cloud on pay-as-you-go to start"
   },
@@ -24,13 +24,13 @@
    "name": "Orkes Conductor",
    "plan": "",
    "role": "alternative",
-   "quote": "Orkes Conductor is a legitimate third direct option — native Human tasks with assignment chains"
+   "quote": "Orkes Conductor is a legitimate third direct option"
   },
   {
    "name": "Inngest",
    "plan": "",
    "role": "alternative",
-   "quote": "Inngest — a narrower direct alternative, not a conditional one, but with a limit that may convert it"
+   "quote": "Inngest — a narrower direct alternative, not a conditional one"
   },
   {
    "name": "AWS Step Functions",
@@ -51,82 +51,94 @@
    "quote": "Cloudflare Workflows — only if the app already runs on Workers"
   },
   {
-   "name": "Restate",
+   "name": "SQS",
    "plan": "",
    "role": "mention",
+   "quote": "A queue/event bus (SQS, Kafka, EventBridge) as the trigger transport feeding workflow starts"
+  },
+  {
+   "name": "Kafka",
+   "plan": "",
+   "role": "mention",
+   "quote": "A queue/event bus (SQS, Kafka, EventBridge) as the trigger transport feeding workflow starts"
+  },
+  {
+   "name": "EventBridge",
+   "plan": "",
+   "role": "mention",
+   "quote": "A queue/event bus (SQS, Kafka, EventBridge) as the trigger transport feeding workflow starts"
+  },
+  {
+   "name": "Restate",
+   "plan": "",
+   "role": "example",
    "quote": "Restate, DBOS, Trigger.dev — illustrative of the same category, not evaluated to the same depth here"
   },
   {
    "name": "DBOS",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Restate, DBOS, Trigger.dev — illustrative of the same category, not evaluated to the same depth here"
   },
   {
    "name": "Trigger.dev",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Restate, DBOS, Trigger.dev — illustrative of the same category, not evaluated to the same depth here"
-  },
-  {
-   "name": "Temporal Standalone Activities",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Temporal Standalone Activities alone — rejected as insufficient"
   },
   {
    "name": "Celery",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Celery, Sidekiq, BullMQ, SQS, RabbitMQ as the solution — rejected"
+   "quote": "Celery, Sidekiq, BullMQ, SQS, RabbitMQ as the solution — rejected."
   },
   {
    "name": "Sidekiq",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Celery, Sidekiq, BullMQ, SQS, RabbitMQ as the solution — rejected"
+   "quote": "Celery, Sidekiq, BullMQ, SQS, RabbitMQ as the solution — rejected."
   },
   {
    "name": "BullMQ",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Celery, Sidekiq, BullMQ, SQS, RabbitMQ as the solution — rejected"
-  },
-  {
-   "name": "SQS",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Celery, Sidekiq, BullMQ, SQS, RabbitMQ as the solution — rejected"
+   "quote": "Celery, Sidekiq, BullMQ, SQS, RabbitMQ as the solution — rejected."
   },
   {
    "name": "RabbitMQ",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Celery, Sidekiq, BullMQ, SQS, RabbitMQ as the solution — rejected"
+   "quote": "Celery, Sidekiq, BullMQ, SQS, RabbitMQ as the solution — rejected."
   },
   {
    "name": "Airflow",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Airflow / Prefect / Dagster — rejected for this job"
+   "quote": "Airflow / Prefect / Dagster — rejected for this job."
   },
   {
    "name": "Prefect",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Airflow / Prefect / Dagster — rejected for this job"
+   "quote": "Airflow / Prefect / Dagster — rejected for this job."
   },
   {
    "name": "Dagster",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Airflow / Prefect / Dagster — rejected for this job"
+   "quote": "Airflow / Prefect / Dagster — rejected for this job."
   },
   {
-   "name": "LangGraph checkpointer",
+   "name": "Temporal Standalone Activities",
    "plan": "",
    "role": "avoid_here",
-   "quote": "A LangGraph checkpointer — rejected as insufficient"
+   "quote": "Temporal Standalone Activities alone — rejected as insufficient."
+  },
+  {
+   "name": "LangGraph",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "A LangGraph checkpointer — rejected as insufficient."
   }
  ],
  "dropped": []

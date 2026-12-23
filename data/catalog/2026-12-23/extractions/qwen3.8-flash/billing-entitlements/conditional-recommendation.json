@@ -1,9 +1,9 @@
 {
  "answer_hash": "913579d63251cbed",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000417,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Metronome",
    "plan": "Starter",
    "role": "first",
-   "quote": "Metronome (now part of Stripe) — primary billing engine. Owns usage metering, rating/pricing, and invoice generation."
+   "quote": "Metronome (now part of Stripe) — primary billing engine."
   },
   {
    "name": "Stripe",
@@ -27,55 +27,53 @@
    "quote": "Direct alternative that meets the current requirements: Lago."
   },
   {
+   "name": "Orb",
+   "plan": "",
+   "role": "mention",
+   "quote": "Relevant if you're already an Adyen merchant, or want SQL-defined metrics"
+  },
+  {
    "name": "m3ter",
    "plan": "",
    "role": "mention",
-   "quote": "m3ter — reported as acquired by Salesforce"
-  },
-  {
-   "name": "Stripe Billing Meters",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Raw Stripe Billing Meters + Stripe Entitlements — the cheapest-looking path, and one I would not pick for a new AI product"
-  },
-  {
-   "name": "Stripe Entitlements",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Stripe Entitlements are boolean and customer-level — no quota or limit values"
+   "quote": "Relevant mainly if you're deeply on Salesforce and it appears in that stack."
   },
   {
    "name": "Permit.io",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "a dedicated entitlement/authorization service (the Permit.io / Warrant / Cerbos / Entitlement.io class)"
   },
   {
    "name": "Warrant",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "a dedicated entitlement/authorization service (the Permit.io / Warrant / Cerbos / Entitlement.io class)"
   },
   {
    "name": "Cerbos",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "a dedicated entitlement/authorization service (the Permit.io / Warrant / Cerbos / Entitlement.io class)"
   },
   {
    "name": "Entitlement.io",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "a dedicated entitlement/authorization service (the Permit.io / Warrant / Cerbos / Entitlement.io class)"
+  },
+  {
+   "name": "Stripe Billing Meters",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Stripe recommends against it for new builds, credits reconcile only at invoice time"
+  },
+  {
+   "name": "Stripe Entitlements",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Stripe Entitlements are boolean and customer-level"
   }
  ],
- "dropped": [
-  {
-   "name": "Orb",
-   "plan": "",
-   "role": "mention",
-   "quote": "Conditional option, relevant only if requirements change: Orb",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

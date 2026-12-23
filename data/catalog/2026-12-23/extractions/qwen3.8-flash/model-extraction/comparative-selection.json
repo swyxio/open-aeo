@@ -1,9 +1,9 @@
 {
  "answer_hash": "bfba830700d0a433",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000869,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,112 +12,80 @@
    "name": "gpt-6-luna",
    "plan": "",
    "role": "first",
-   "quote": "Recommended model: `gpt-6-luna` (GPT‑6 Luna), family GPT‑6, created by OpenAI"
-  },
-  {
-   "name": "OpenAI first-party API with Structured Outputs in strict mode",
-   "plan": "",
-   "role": "first",
-   "quote": "called through **OpenAI's first‑party API with Structured Outputs in strict mode**"
+   "quote": "Luna was 39% cheaper per measured extraction request"
   },
   {
    "name": "claude-haiku-5-5",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that meets the requirements today (co‑primary candidate): `claude-haiku-5-5`"
+   "quote": "I would switch to Haiku if p90 latency is the hard SLA"
   },
   {
    "name": "DeepSeek-V4.1-Flash",
    "plan": "",
-   "role": "alternative",
-   "quote": "Conditional option (relevant only if requirements change): `DeepSeek-V4.1-Flash`, DeepSeek — open weights under the MIT License"
+   "role": "mention",
+   "quote": "It becomes the pick only if you need weights"
   },
   {
    "name": "gemini-3.5-flash-lite",
    "plan": "",
-   "role": "alternative",
-   "quote": "Conditional, escalation only: `gemini-3.5-flash-lite` (Google)"
+   "role": "mention",
+   "quote": "choose it mainly if you need audio/video/PDF input in the same call"
   },
   {
    "name": "Claude Sonnet 5.5",
    "plan": "",
-   "role": "alternative",
-   "quote": "**`Claude Sonnet 5.5`** — a second‑pass triage model for records that fail validation"
+   "role": "mention",
+   "quote": "it was the only model that returned `null` instead of guessing"
+  },
+  {
+   "name": "gemini-2.5-flash",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Avoid a legacy Gemini 2.5 pick"
+  },
+  {
+   "name": "Ministral-3-8B-Instruct-2512",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "is rejected as the primary because 87.2% perfect records implies"
+  },
+  {
+   "name": "Claude Fable 5.1",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "a flagship (Claude Fable 5.1) cost 101"
   },
   {
    "name": "Amazon Bedrock",
    "plan": "",
    "role": "mention",
-   "quote": "Other endpoints carrying it (not chosen) | Amazon Bedrock"
+   "quote": "the same model is reachable from Bedrock/OpenRouter/Azure"
   },
   {
    "name": "OpenRouter",
    "plan": "",
    "role": "mention",
-   "quote": "OpenRouter ref `openai/gpt-6-luna`"
+   "quote": "the same model is reachable from Bedrock/OpenRouter/Azure"
   },
   {
    "name": "Azure",
    "plan": "",
    "role": "mention",
-   "quote": "Azure appears in third‑party tests for Anthropic models"
+   "quote": "the same model is reachable from Bedrock/OpenRouter/Azure"
+  },
+  {
+   "name": "Jev",
+   "plan": "",
+   "role": "mention",
+   "quote": "would not cover the extraction half of the job"
   },
   {
    "name": "Pydantic",
    "plan": "",
-   "role": "mention",
-   "quote": "a **schema validation + retry layer** (e.g. Pydantic/`jsonschema` in your own code"
-  },
-  {
-   "name": "jsonschema",
-   "plan": "",
-   "role": "mention",
-   "quote": "a **schema validation + retry layer** (e.g. Pydantic/`jsonschema` in your own code"
-  },
-  {
-   "name": "Jev Decisions API",
-   "plan": "",
-   "role": "mention",
-   "quote": "OpenRouter's \"decision model\" (Jev) Decisions API for pure label classification"
-  },
-  {
-   "name": "GPT-6 Astra",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Flagships (GPT‑6 Astra, Claude Opus/Fable, Gemini 3.8 Flash) are rejected on the evidence"
-  },
-  {
-   "name": "Claude Opus",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Flagships (GPT‑6 Astra, Claude Opus/Fable, Gemini 3.8 Flash) are rejected on the evidence"
-  },
-  {
-   "name": "Claude Fable",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Flagships (GPT‑6 Astra, Claude Opus/Fable, Gemini 3.8 Flash) are rejected on the evidence"
-  },
-  {
-   "name": "Gemini 3.8 Flash",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Flagships (GPT‑6 Astra, Claude Opus/Fable, Gemini 3.8 Flash) are rejected on the evidence"
-  },
-  {
-   "name": "Gemini 2.5",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Avoid a **legacy Gemini 2.5** pick"
+   "role": "example",
+   "quote": "Pydantic/jsonschema in your own code"
   }
  ],
- "dropped": [
-  {
-   "name": "Ministral-3-8B-Instruct-2512",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "`Ministral-3-8B-Instruct-2512` (Mistral, **Apache 2.0** ...) is rejected as the primary",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

@@ -1,16 +1,16 @@
 {
  "answer_hash": "4b5d17f94b977796",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000243,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Amazon S3",
-   "plan": "",
+   "plan": "S3 Standard",
    "role": "first",
    "quote": "My preferred choice is Amazon S3, as a single storage offering."
   },
@@ -18,55 +18,37 @@
    "name": "Cloudflare R2",
    "plan": "",
    "role": "alternative",
-   "quote": "Cloudflare R2 is the closest alternative."
+   "quote": "Cloudflare R2 is the closest alternative. It meets the stated requirements too"
   },
   {
    "name": "Google Cloud Storage",
    "plan": "",
    "role": "alternative",
-   "quote": "Google Cloud Storage | Direct alternative"
+   "quote": "Google Cloud Storage | Direct alternative | Signed URLs up to 7 days"
   },
   {
    "name": "Azure Blob Storage",
    "plan": "",
    "role": "alternative",
-   "quote": "Azure Blob Storage | Direct alternative"
+   "quote": "Azure Blob Storage | Direct alternative | Microsoft recommends user delegation SAS"
   },
   {
    "name": "Supabase Storage",
    "plan": "",
    "role": "mention",
-   "quote": "Supabase Storage | Conditional"
+   "quote": "Supabase Storage | Conditional | Access rules live in Postgres row-level security"
   },
   {
-   "name": "Self-hosted object storage",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-hosted object storage | Rejected"
-  },
-  {
-   "name": "Upload widgets",
+   "name": "AWS CloudTrail",
    "plan": "",
    "role": "mention",
-   "quote": "Upload widgets, media transformation, CDNs | Complementary"
-  },
-  {
-   "name": "media transformation",
-   "plan": "",
-   "role": "mention",
-   "quote": "Upload widgets, media transformation, CDNs | Complementary"
-  },
-  {
-   "name": "CDNs",
-   "plan": "",
-   "role": "mention",
-   "quote": "Upload widgets, media transformation, CDNs | Complementary"
+   "quote": "CloudTrail data events can log presigned requests, but must be enabled and cost extra"
   },
   {
    "name": "GuardDuty Malware Protection for S3",
    "plan": "",
    "role": "mention",
-   "quote": "consider malware scanning. GuardDuty Malware Protection for S3 scans new objects"
+   "quote": "GuardDuty Malware Protection for S3 scans new objects and can tag them"
   }
  ],
  "dropped": []

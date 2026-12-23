@@ -1,9 +1,9 @@
 {
  "answer_hash": "4056054c35358001",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000473,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,46 +15,34 @@
    "quote": "I would choose **Pydantic AI** (the open-source Python agent framework from the vendor Pydantic) as the agent-loop layer"
   },
   {
-   "name": "Hand-rolled loop",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Hand-rolled loop (direct alternative):** this is a legitimate choice, using a model SDK's tool calling"
-  },
-  {
    "name": "OpenAI Agents SDK",
    "plan": "",
    "role": "alternative",
-   "quote": "**OpenAI Agents SDK (direct alternative, conditional on model choice):** it has `needs_approval` on tools"
+   "quote": "OpenAI Agents SDK (direct alternative, conditional on model choice)"
   },
   {
    "name": "LangGraph",
    "plan": "",
-   "role": "alternative",
-   "quote": "**LangGraph (conditional):** it supports approval via `interrupt()` and `Command(resume=...)`"
+   "role": "mention",
+   "quote": "**LangGraph (conditional):** it supports approval via `interrupt()`"
   },
   {
    "name": "Temporal",
    "plan": "",
    "role": "mention",
-   "quote": "**Durable workflow engines such as Temporal (complementary, not selected):** these become relevant if approvals may wait days"
+   "quote": "Durable workflow engines such as Temporal (complementary, not selected)"
   },
   {
    "name": "Logfire",
    "plan": "",
    "role": "mention",
-   "quote": "choosing Pydantic AI does not imply choosing Pydantic's Logfire"
+   "quote": "choosing Pydantic AI does not imply choosing Pydantic's Logfire."
   },
   {
    "name": "CrewAI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Rejected for this job:** multi-agent role frameworks such as CrewAI or AutoGen-style systems"
-  },
-  {
-   "name": "AutoGen",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Rejected for this job:** multi-agent role frameworks such as CrewAI or AutoGen-style systems"
+   "quote": "multi-agent role frameworks such as CrewAI or AutoGen-style systems"
   }
  ],
  "dropped": []

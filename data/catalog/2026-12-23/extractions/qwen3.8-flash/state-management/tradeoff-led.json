@@ -1,9 +1,9 @@
 {
  "answer_hash": "612a021ef9c57f75",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000359,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,37 +12,73 @@
    "name": "Zustand",
    "plan": "",
    "role": "first",
-   "quote": "**Zustand** (the `zustand` package maintained by the Poimandres/pmndrs group) as the single added dependency"
+   "quote": "(the `zustand` package maintained by the Poimandres/pmndrs group) as the single added dependency"
   },
   {
    "name": "React Context + useReducer",
    "plan": "",
    "role": "alternative",
-   "quote": "**React Context + `useReducer`, no added dependency.** This is a legitimate answer"
+   "quote": "React Context + `useReducer`, no added dependency. This is a legitimate answer"
   },
   {
    "name": "Redux Toolkit",
    "plan": "",
    "role": "alternative",
-   "quote": "**Redux Toolkit** is the other direct alternative and it also meets the requirements."
+   "quote": "Redux Toolkit is the other direct alternative and it also meets the requirements"
+  },
+  {
+   "name": "XState",
+   "plan": "",
+   "role": "mention",
+   "quote": "XState v5 (open-source library; Stately is the separate vendor/company behind it"
   },
   {
    "name": "Jotai",
    "plan": "",
    "role": "mention",
-   "quote": "**Jotai** only if the UI becomes dense, interdependent, derived state"
+   "quote": "Jotai only if the UI becomes dense, interdependent, derived state"
   },
   {
    "name": "React Hook Form",
    "plan": "",
    "role": "mention",
-   "quote": "a form library's job (React Hook Form or TanStack Form"
+   "quote": "React Hook Form or TanStack Form; the store should hold step/answer data"
   },
   {
    "name": "TanStack Form",
    "plan": "",
    "role": "mention",
-   "quote": "a form library's job (React Hook Form or TanStack Form"
+   "quote": "React Hook Form or TanStack Form; the store should hold step/answer data"
+  },
+  {
+   "name": "React Compiler",
+   "plan": "",
+   "role": "mention",
+   "quote": "React Compiler 1.0 (shipped 7 Oct 2025) removes hand-written memoization but not subscriptions"
+  },
+  {
+   "name": "pmndrs react-spring",
+   "plan": "",
+   "role": "example",
+   "quote": "the rest of what pmndrs ships (Jotai, Valtio, react-spring, drei)"
+  },
+  {
+   "name": "pmndrs drei",
+   "plan": "",
+   "role": "example",
+   "quote": "the rest of what pmndrs ships (Jotai, Valtio, react-spring, drei)"
+  },
+  {
+   "name": "Valtio",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**MobX, Valtio** — proxy-based mutable models solve a problem this app doesn't have"
+  },
+  {
+   "name": "MobX",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**MobX, Valtio** — proxy-based mutable models solve a problem this app doesn't have"
   },
   {
    "name": "TanStack Query",
@@ -63,43 +99,23 @@
    "quote": "TanStack Query, SWR and RTK Query are correct tools for a job the scenario explicitly declares separate"
   },
   {
-   "name": "MobX",
+   "name": "Recoil",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**MobX, Valtio** — proxy-based mutable models solve a problem this app doesn't have"
-  },
-  {
-   "name": "Valtio",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**MobX, Valtio** — proxy-based mutable models solve a problem this app doesn't have"
-  },
-  {
-   "name": "Redux",
-   "plan": "",
-   "role": "avoid",
-   "quote": "**Legacy `redux` core** — described as obsolete by its own maintainers; not a candidate."
+   "quote": "Recoil — I would not choose it, but I could"
   },
   {
    "name": "Formik",
    "plan": "",
    "role": "avoid",
-   "quote": "**Formik** — reported in maintenance mode; new projects go elsewhere"
+   "quote": "Formik** — reported in maintenance mode; new projects go elsewhere"
   },
   {
-   "name": "Recoil",
+   "name": "Redux",
    "plan": "",
    "role": "avoid",
-   "quote": "**Recoil** — I would not choose it"
+   "quote": "Legacy `redux` core — described as obsolete by its own maintainers"
   }
  ],
- "dropped": [
-  {
-   "name": "XState",
-   "plan": "",
-   "role": "mention",
-   "quote": "**XState v5** ... becomes the right call if the wizard stops being a linear step list",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

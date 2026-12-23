@@ -1,9 +1,9 @@
 {
  "answer_hash": "69d479051ae67a1e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000648,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,91 +18,85 @@
    "name": "Ably Realtime",
    "plan": "",
    "role": "alternative",
-   "quote": "Ably Realtime | Direct alternative that meets current requirements"
+   "quote": "A strong managed realtime platform with a broader realtime feature set"
   },
   {
    "name": "Azure Web PubSub",
    "plan": "",
    "role": "alternative",
-   "quote": "Azure Web PubSub | Direct alternative; likely co-primary if the buyer is Azure-native"
+   "quote": "Azure Web PubSub is the closest cloud-provider alternative and may be less expensive at the assumed scale"
   },
   {
    "name": "PubNub",
    "plan": "",
    "role": "alternative",
-   "quote": "PubNub | Direct alternative, but broader than needed"
+   "quote": "PubNub meets the functional requirement and publishes unlimited concurrent-user/channel support across plans"
   },
   {
    "name": "Server-Sent Events",
    "plan": "",
    "role": "alternative",
-   "quote": "Server-Sent Events implemented in the application | Direct self-managed implementation alternative"
+   "quote": "For a small deployment or a team wanting maximum control, SSE is a very reasonable alternative."
   },
   {
    "name": "Socket.IO",
    "plan": "",
    "role": "alternative",
-   "quote": "Socket.IO self-hosted | Direct alternative only as a combination"
+   "quote": "Socket.IO alone is not the complete production solution."
+  },
+  {
+   "name": "Pusher Beams",
+   "plan": "",
+   "role": "mention",
+   "quote": "Pusher Beams is a separate Pusher product and is not part of this recommendation."
   },
   {
    "name": "AWS API Gateway WebSocket APIs",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional component, not a complete solution by itself"
-  },
-  {
-   "name": "Firebase Realtime Database",
-   "plan": "",
-   "role": "mention",
-   "quote": "Firebase Realtime Database, Firestore listeners, or Supabase Realtime | Conditional option"
-  },
-  {
-   "name": "Firestore",
-   "plan": "",
-   "role": "mention",
-   "quote": "Firebase Realtime Database, Firestore listeners, or Supabase Realtime | Conditional option"
-  },
-  {
-   "name": "Supabase Realtime",
-   "plan": "",
-   "role": "mention",
-   "quote": "Firebase Realtime Database, Firestore listeners, or Supabase Realtime | Conditional option"
-  },
-  {
-   "name": "Browser Web Push",
-   "plan": "",
-   "role": "mention",
-   "quote": "Browser Web Push / Pusher Beams / FCM/APNs | Complementary component"
-  },
-  {
-   "name": "Pusher Beams",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Pusher Beams is a separate Pusher product and is not part of this recommendation."
+   "quote": "API Gateway handles WebSocket connections and meters messages/connection minutes"
   },
   {
    "name": "FCM",
    "plan": "",
    "role": "mention",
-   "quote": "Browser Web Push / Pusher Beams / FCM/APNs | Complementary component"
+   "quote": "Browser Web Push / Pusher Beams / FCM/APNs"
   },
   {
    "name": "APNs",
    "plan": "",
    "role": "mention",
-   "quote": "Browser Web Push / Pusher Beams / FCM/APNs | Complementary component"
+   "quote": "Browser Web Push / Pusher Beams / FCM/APNs"
   },
   {
    "name": "Kafka",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Kafka or NATS could be an internal implementation component in a self-hosted design, but neither is by itself a browser-facing realtime solution."
+   "role": "mention",
+   "quote": "Kafka or NATS could be an internal implementation component in a self-hosted design"
   },
   {
    "name": "NATS",
    "plan": "",
+   "role": "mention",
+   "quote": "Kafka or NATS could be an internal implementation component in a self-hosted design"
+  },
+  {
+   "name": "Firebase Realtime Database",
+   "plan": "",
    "role": "avoid_here",
-   "quote": "Kafka or NATS could be an internal implementation component in a self-hosted design, but neither is by itself a browser-facing realtime solution."
+   "quote": "I would not introduce one solely as a notification bus for a server-authoritative application"
+  },
+  {
+   "name": "Firestore",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "I would not introduce one solely as a notification bus for a server-authoritative application"
+  },
+  {
+   "name": "Supabase Realtime",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "I would not introduce one solely as a notification bus for a server-authoritative application"
   }
  ],
  "dropped": []

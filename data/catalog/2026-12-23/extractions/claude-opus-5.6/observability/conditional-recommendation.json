@@ -1,24 +1,18 @@
 {
  "answer_hash": "eb978cf23cff58e2",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000226,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Sentry",
+   "name": "Sentry Error Monitoring",
    "plan": "Team",
    "role": "first",
    "quote": "Choose Sentry's hosted Error Monitoring, on the Team plan as a starting point."
-  },
-  {
-   "name": "Rollbar",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Rollbar: the closest substitute."
   },
   {
    "name": "BugSnag",
@@ -29,28 +23,22 @@
   {
    "name": "GlitchTip",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "GlitchTip: relevant if you need simple self-hosting or lower-cost volume."
   },
   {
    "name": "PostHog Error Tracking",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "PostHog Error Tracking: relevant if you also want product analytics in the same tool."
-  },
-  {
-   "name": "OpenTelemetry",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Building on logs or OpenTelemetry alone: these can carry exception data"
   }
  ],
  "dropped": [
   {
-   "name": "Sentry",
+   "name": "Rollbar",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-hosted Sentry: the minimum is 4 CPU cores and 16 GB RAM",
+   "role": "alternative",
+   "quote": "Rollbar: the closest substitute. Choose it if a free multi-user plan or a hard stop matters most.",
    "why": "quote not found in answer"
   }
  ]

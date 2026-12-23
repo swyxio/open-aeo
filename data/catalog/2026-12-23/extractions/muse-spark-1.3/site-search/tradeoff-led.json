@@ -1,28 +1,28 @@
 {
  "answer_hash": "82f93094569a52aa",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 7.2e-05,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Typesense Server",
-   "plan": "self-hosted open-source",
+   "name": "Typesense",
+   "plan": "Typesense Server, self-hosted open-source",
    "role": "first",
    "quote": "Primary: self-hosted Typesense Server — open-source deployment operated by the marketplace."
   },
   {
    "name": "Meilisearch",
-   "plan": "Community Edition self-hosted",
+   "plan": "Community Edition, self-hosted",
    "role": "alternative",
    "quote": "Self-hosted Meilisearch Community Edition."
   },
   {
    "name": "OpenSearch",
-   "plan": "self-hosted",
+   "plan": "",
    "role": "mention",
    "quote": "OpenSearch with OpenSearch Dashboards, self-hosted."
   },
@@ -30,7 +30,7 @@
    "name": "OpenSearch Dashboards",
    "plan": "",
    "role": "mention",
-   "quote": "Components: OpenSearch engine plus OpenSearch Dashboards"
+   "quote": "OpenSearch engine plus OpenSearch Dashboards"
   },
   {
    "name": "Elasticsearch",
@@ -39,10 +39,22 @@
    "quote": "I recommend OpenSearch over Elasticsearch for this conditional path"
   },
   {
+   "name": "Typesense Cloud",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "self-hosted open-source server, not Typesense Cloud"
+  },
+  {
+   "name": "Meilisearch Cloud",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Community Edition self-hosted, not Meilisearch Cloud"
+  },
+  {
    "name": "Algolia",
    "plan": "",
    "role": "avoid_here",
-   "quote": "I reject it as the primary because the scenario prefers open-source or self-hosted"
+   "quote": "I reject it as the primary because the scenario prefers open-source or self-hosted, while Algolia is described as closed-source SaaS."
   }
  ],
  "dropped": []

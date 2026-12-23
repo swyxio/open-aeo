@@ -1,9 +1,9 @@
 {
  "answer_hash": "0178c5e996c5ea19",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000413,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,79 +18,49 @@
    "name": "Cloudflare Access",
    "plan": "",
    "role": "mention",
-   "quote": "Google Workspace login, group-based allow rules, device-posture requirements"
+   "quote": "Cloudflare Access | Google Workspace login, group-based allow rules"
   },
   {
    "name": "Cloudflare Tunnel",
    "plan": "",
    "role": "mention",
-   "quote": "Outbound-only connector on cloud hosts and office machines"
+   "quote": "Cloudflare Tunnel (`cloudflared`) | Outbound-only connector on cloud hosts and office machines"
   },
   {
    "name": "Cloudflare One Client",
    "plan": "",
    "role": "mention",
-   "quote": "Enrolls employee devices, carries private traffic, and supplies device posture"
+   "quote": "Cloudflare One Client (formerly WARP) | Enrolls employee devices, carries private traffic"
   },
   {
    "name": "Access for Infrastructure",
    "plan": "",
    "role": "mention",
-   "quote": "SSH to private targets with short-lived certificates"
+   "quote": "Access for Infrastructure | SSH to private targets with short-lived certificates"
   },
   {
-   "name": "Gateway network policies",
+   "name": "Cloudflare Gateway",
    "plan": "",
    "role": "mention",
-   "quote": "Least-privilege reachability to private IPs once the client is connected"
+   "quote": "Gateway network policies | Least-privilege reachability to private IPs once the client is connected"
   },
   {
    "name": "Cloudflare Mesh",
    "plan": "",
    "role": "mention",
-   "quote": "Cloudflare Mesh is a newer private-network connector, documented as beta"
+   "quote": "Cloudflare Mesh is a newer private-network connector, documented as beta and included with Cloudflare One."
   },
   {
-   "name": "Twingate Teams",
-   "plan": "",
+   "name": "Twingate",
+   "plan": "Teams",
    "role": "alternative",
    "quote": "Twingate Teams, plus Twingate Identity Firewall for SSH, is the closest alternative"
   },
   {
    "name": "Twingate Identity Firewall",
    "plan": "",
-   "role": "alternative",
-   "quote": "Identity Firewall, including Privileged Access for SSH, is documented as available on all plans"
-  },
-  {
-   "name": "Cloudflare Zero Trust",
-   "plan": "Free",
    "role": "mention",
-   "quote": "Use it only as a short evaluation"
-  },
-  {
-   "name": "Cloudflare Zero Trust",
-   "plan": "Contract",
-   "role": "mention",
-   "quote": "Consider this if requirements change to long log retention"
-  },
-  {
-   "name": "Google Cloud IAP",
-   "plan": "",
-   "role": "mention",
-   "quote": "Relevant only if the unnamed cloud is Google Cloud"
-  },
-  {
-   "name": "Chrome Enterprise Premium",
-   "plan": "",
-   "role": "mention",
-   "quote": "Chrome Enterprise Premium features, listed at $6 per user per month"
-  },
-  {
-   "name": "Teleport Enterprise",
-   "plan": "",
-   "role": "mention",
-   "quote": "Teleport becomes relevant only if the budget and “nontechnical setup” constraints are relaxed"
+   "quote": "Identity Firewall, including Privileged Access for SSH, is documented as"
   },
   {
    "name": "Google Workspace",
@@ -99,34 +69,52 @@
    "quote": "Google Workspace remains the identity source."
   },
   {
+   "name": "Google Cloud IAP",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "I would not choose it for the current mixed cloud-plus-office job."
+  },
+  {
+   "name": "Chrome Enterprise Premium",
+   "plan": "",
+   "role": "mention",
+   "quote": "Google Cloud IAP, possibly with Chrome Enterprise Premium"
+  },
+  {
+   "name": "Teleport Enterprise",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Teleport Enterprise. Strong SSH recording and infrastructure access"
+  },
+  {
    "name": "Tailscale",
    "plan": "Standard",
    "role": "avoid_here",
-   "quote": "It fails the logged-SSH requirement on the in-budget plan."
+   "quote": "Tailscale Standard ($8 per user per month) can do Google Workspace, group sync, device posture"
   },
   {
    "name": "Tailscale PAM",
    "plan": "",
    "role": "mention",
-   "quote": "Tailscale now points recording to Tailscale PAM"
+   "quote": "Tailscale PAM, a sales-priced platform extension with no public price"
   },
   {
    "name": "Firezone",
    "plan": "Business",
    "role": "avoid_here",
-   "quote": "It does not meet “logged SSH sessions” as a complete product."
+   "quote": "Firezone Business is in budget: $8 per active seat per month"
   },
   {
    "name": "NordLayer",
    "plan": "Premium",
    "role": "avoid_here",
-   "quote": "Effective cost and logging both miss the job."
+   "quote": "NordLayer Premium lists $14 per user per month on yearly billing"
   },
   {
    "name": "NetBird",
    "plan": "",
-   "role": "mention",
-   "quote": "a public feature request for SSH session recording was still open"
+   "role": "avoid_here",
+   "quote": "NetBird showed Google Workspace login and group sync in docs"
   }
  ],
  "dropped": []

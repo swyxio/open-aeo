@@ -1,9 +1,9 @@
 {
  "answer_hash": "707998b08910c3ef",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00047,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,61 +12,55 @@
    "name": "Blacksmith",
    "plan": "usage-based",
    "role": "first",
-   "quote": "**What I'd choose:** **Blacksmith** — specifically its managed GitHub Actions runner service"
+   "quote": "Blacksmith managed GitHub Actions runners, usage-based plan."
   },
   {
    "name": "WarpBuild",
    "plan": "",
    "role": "alternative",
-   "quote": "**WarpBuild** — also a single managed-runner offering, also drop-in, also x86 + ARM"
+   "quote": "Direct alternative, effectively co-primary on price: WarpBuild."
+  },
+  {
+   "name": "Ubicloud",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Ubicloud — cheapest by far: $0.002/min premium and $0.00125/min standard"
+  },
+  {
+   "name": "Namespace",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Namespace — real contender on features (AMD EPYC x64, AmpereOne ARM"
   },
   {
    "name": "Depot",
    "plan": "",
    "role": "mention",
-   "quote": "**Depot** — same shape of product (managed GHA runners, x64 EPYC Genoa + Graviton4"
-  },
-  {
-   "name": "Ubicloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Ubicloud** — cheapest by far: $0.002/min premium and $0.00125/min standard for 2 vCPU x64"
-  },
-  {
-   "name": "Namespace",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Namespace** — real contender on features (AMD EPYC x64, AmpereOne ARM, Cache Volumes on local NVMe"
+   "quote": "Depot — same shape of product (managed GHA runners, x64 EPYC Genoa + Graviton4"
   },
   {
    "name": "RunsOn",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**RunsOn** — rejected for this scenario: it's a licence plus a CloudFormation stack in **your AWS account**"
+   "quote": "RunsOn — rejected for this scenario: it's a licence plus a CloudFormation stack in"
   },
   {
-   "name": "GitHub Actions ARM runners",
+   "name": "GitHub-hosted runners",
    "plan": "",
    "role": "avoid_here",
-   "quote": "GitHub's standard ARM runner is $0.005/min (only ~17% below x64)"
-  },
-  {
-   "name": "GitHub Actions larger runners",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "GitHub's larger runners are *more* expensive per minute ($0.012 at 4-core) with no cache improvement"
-  },
-  {
-   "name": "Blacksmith Docker actions",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Blacksmith Docker actions** — the default `docker/build-push-action` cache path still goes to GitHub's backend"
+   "quote": "GitHub's own options — rejected, as illustrations of why the native path doesn't close the gap."
   },
   {
    "name": "Blacksmith sticky disks",
    "plan": "",
    "role": "mention",
-   "quote": "**Blacksmith sticky disks** — persist a directory across runs, $0.50/GB/mo"
+   "quote": "Blacksmith sticky disks — persist a directory across runs, $0.50/GB/mo"
+  },
+  {
+   "name": "Blacksmith Docker actions",
+   "plan": "",
+   "role": "mention",
+   "quote": "Blacksmith's own Docker actions are the fix if image builds are slow."
   }
  ],
  "dropped": []

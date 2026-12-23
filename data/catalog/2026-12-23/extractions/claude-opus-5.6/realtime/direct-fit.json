@@ -1,15 +1,15 @@
 {
  "answer_hash": "9d6afaca721e90cc",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000295,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Server-Sent Events",
+   "name": "Server-Sent Events (SSE)",
    "plan": "",
    "role": "first",
    "quote": "Build the push layer on Server-Sent Events (SSE), served by your own application"
@@ -27,43 +27,19 @@
    "quote": "Pusher Channels. This is a reasonable simple publish/subscribe service."
   },
   {
-   "name": "Short polling",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Short polling. If a delay of 10–30 seconds is acceptable, this is simpler than SSE"
-  },
-  {
-   "name": "WebSockets",
-   "plan": "",
-   "role": "mention",
-   "quote": "WebSockets, directly or through a library such as Socket.IO: switch if you need frequent client-to-server messages"
-  },
-  {
    "name": "Socket.IO",
    "plan": "",
    "role": "mention",
-   "quote": "WebSockets, directly or through a library such as Socket.IO"
+   "quote": "through a library such as Socket.IO"
   },
   {
    "name": "Centrifugo",
    "plan": "",
    "role": "mention",
-   "quote": "A self-hosted realtime gateway, such as Centrifugo: consider it if connection counts outgrow your app servers"
+   "quote": "A self-hosted realtime gateway, such as Centrifugo"
   },
   {
-   "name": "Web Push",
-   "plan": "",
-   "role": "mention",
-   "quote": "Web Push or email: needed if notifications must reach users with the app closed."
-  },
-  {
-   "name": "email",
-   "plan": "",
-   "role": "mention",
-   "quote": "Web Push or email: needed if notifications must reach users with the app closed."
-  },
-  {
-   "name": "PostgreSQL LISTEN/NOTIFY",
+   "name": "PostgreSQL",
    "plan": "",
    "role": "mention",
    "quote": "PostgreSQL `LISTEN/NOTIFY`: notifications are sent only if the transaction commits"
@@ -73,6 +49,12 @@
    "plan": "",
    "role": "mention",
    "quote": "Redis Pub/Sub: delivery is at-most-once, so a disconnected subscriber loses the message"
+  },
+  {
+   "name": "nginx",
+   "plan": "",
+   "role": "mention",
+   "quote": "nginx, for example, buffers responses by default and closes a proxied connection after 60 idle seconds"
   },
   {
    "name": "Kafka",

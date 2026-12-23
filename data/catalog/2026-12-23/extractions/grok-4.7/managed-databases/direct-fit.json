@@ -1,9 +1,9 @@
 {
  "answer_hash": "bc9428a16f3e08c7",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000565,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,61 +12,55 @@
    "name": "Neon",
    "plan": "Scale",
    "role": "first",
-   "quote": "**Recommendation:** Neon, on the **Scale** plan, as a single managed database offering."
+   "quote": "Neon is a managed serverless Postgres service."
   },
   {
    "name": "PostgreSQL",
    "plan": "",
-   "role": "first",
-   "quote": "**Underlying engine:** **PostgreSQL** (Neon’s Lakebase Postgres)."
+   "role": "mention",
+   "quote": "PostgreSQL (Neon’s Lakebase Postgres)."
   },
   {
    "name": "Amazon Aurora PostgreSQL-Compatible Edition",
    "plan": "",
    "role": "alternative",
-   "quote": "**Amazon Aurora PostgreSQL-Compatible Edition** meets the same core requirements with more AWS operational surface."
+   "quote": "Amazon Aurora PostgreSQL-Compatible Edition meets the same core requirements with more AWS operational surface."
   },
   {
    "name": "Google Cloud SQL for PostgreSQL",
    "plan": "",
    "role": "mention",
-   "quote": "**Google Cloud SQL for PostgreSQL**, if the app must live on Google Cloud."
+   "quote": "Google Cloud SQL for PostgreSQL, if the app must live on Google Cloud."
   },
   {
    "name": "Databricks Lakebase",
    "plan": "",
    "role": "mention",
-   "quote": "**Databricks Lakebase**, if the company later standardizes on Databricks."
+   "quote": "Databricks Lakebase, if the company later standardizes on Databricks."
   },
   {
    "name": "PlanetScale",
    "plan": "",
    "role": "mention",
-   "quote": "**PlanetScale**, if the engine requirement becomes MySQL/Vitess."
+   "quote": "PlanetScale, if the engine requirement becomes MySQL/Vitess."
   },
   {
    "name": "Supabase",
    "plan": "",
    "role": "mention",
-   "quote": "**Supabase**, if the team later wants a broader backend platform."
+   "quote": "Supabase, if the team later wants a broader backend platform."
   },
   {
    "name": "pg_dump",
    "plan": "",
    "role": "mention",
-   "quote": "**`pg_dump` to storage the team controls** is complementary if compliance or vendor-exit copies are required later."
+   "quote": "an off-platform copy requires `pg_dump`."
   },
   {
    "name": "Amazon RDS for PostgreSQL",
    "plan": "",
    "role": "avoid_here",
-   "quote": "It is a managed database, but it lacks Neon-style branching, so separate environments mean restore or snapshot copies."
-  },
-  {
-   "name": "Self-managed PostgreSQL on VMs",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-managed PostgreSQL on VMs is a rejected approach for this job"
+   "quote": "Amazon RDS for PostgreSQL covers automated backups and PITR up to 35 days"
   }
  ],
  "dropped": []

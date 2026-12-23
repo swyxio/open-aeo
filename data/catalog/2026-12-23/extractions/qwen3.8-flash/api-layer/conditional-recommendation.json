@@ -1,9 +1,9 @@
 {
  "answer_hash": "ad0a2c5c9740666c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000884,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,160 +12,206 @@
    "name": "oRPC",
    "plan": "",
    "role": "first",
-   "quote": "built with **oRPC** (primary choice), with **Zod** as the runtime-schema layer"
+   "quote": "built with oRPC (primary choice)"
   },
   {
    "name": "Zod",
    "plan": "",
-   "role": "first",
-   "quote": "with **Zod** as the runtime-schema layer"
-  },
-  {
-   "name": "oasdiff",
-   "plan": "",
-   "role": "first",
-   "quote": "URI-path major versioning machine-enforced with `oasdiff` + a spec-freshness gate in CI"
-  },
-  {
-   "name": "Redocly CLI",
-   "plan": "",
    "role": "mention",
-   "quote": "**`oasdiff` + Redocly CLI in CI** | Fail merges on unplanned breaking changes; lint the contract"
+   "quote": "with Zod as the runtime-schema layer"
   },
   {
-   "name": "TanStack Query",
+   "name": "Valibot",
    "plan": "",
-   "role": "mention",
-   "quote": "**TanStack Query integration for the browser** | Server-cache/dedup on top of the typed client"
+   "role": "example",
+   "quote": "oRPC supports Zod/Valibot/ArkType/Standard Schema"
   },
   {
-   "name": "openid-client",
+   "name": "ArkType",
    "plan": "",
-   "role": "mention",
-   "quote": "`openid-client` implements client credentials, DPoP, introspection, OAuth 2.1/FAPI 2.0 profiles"
+   "role": "example",
+   "quote": "oRPC supports Zod/Valibot/ArkType/Standard Schema"
   },
   {
    "name": "Fastify",
    "plan": "",
    "role": "alternative",
-   "quote": "**Fastify (v5) + Zod + `fastify-type-provider-zod` + `@fastify/swagger`, with a generated browser client.**"
+   "quote": "Fastify (v5) + Zod + fastify-type-provider-zod + @fastify/swagger, with a generated browser client"
   },
   {
    "name": "fastify-type-provider-zod",
    "plan": "",
    "role": "alternative",
-   "quote": "`fastify-type-provider-zod` 5.0.0 added Zod 4 support in June 2025"
+   "quote": "fastify-type-provider-zod 5.0.0 added Zod 4 support in June 2025"
   },
   {
    "name": "@fastify/swagger",
    "plan": "",
    "role": "alternative",
-   "quote": "OpenAPI 3.1 generation via `@fastify/swagger`"
+   "quote": "OpenAPI 3.1 generation via @fastify/swagger"
   },
   {
-   "name": "Hey API",
+   "name": "oasdiff",
    "plan": "",
    "role": "mention",
-   "quote": "**Hey API** 0.99.0 broadest SDK output but still 0.x with minor-version breaks"
+   "quote": "oasdiff + Redocly CLI in CI"
   },
   {
-   "name": "Kubb",
+   "name": "Redocly CLI",
    "plan": "",
    "role": "mention",
-   "quote": "**Kubb** 5.26.0 widest plugin set plus a `--check` CI gate"
+   "quote": "oasdiff + Redocly CLI in CI"
   },
   {
-   "name": "Orval",
+   "name": "TanStack Query",
    "plan": "",
    "role": "mention",
-   "quote": "**Orval** 8.49.0 best for TanStack hooks but huge file count"
+   "quote": "TanStack Query integration for the browser"
   },
   {
-   "name": "orqc",
+   "name": "TanStack Start",
    "plan": "",
    "role": "mention",
-   "quote": "**orqc** for React/TanStack only"
+   "quote": "oRPC supports server actions on Next.js/TanStack Start"
   },
   {
-   "name": "tRPC",
+   "name": "Next.js",
    "plan": "",
-   "role": "mention",
-   "quote": "**tRPC (v11).** Switch *only* if the external integration turns out to be TypeScript on both ends"
+   "role": "example",
+   "quote": "integrates with Express/Fastify/Hono/Next.js rather than requiring a new framework"
   },
   {
-   "name": "GraphQL",
+   "name": "Express",
    "plan": "",
-   "role": "mention",
-   "quote": "**GraphQL** (e.g., NestJS/Apollo-style code-first SDL). Becomes relevant if you get many heterogeneous clients"
-  },
-  {
-   "name": "NestJS",
-   "plan": "",
-   "role": "mention",
-   "quote": "**NestJS + `@nestjs/swagger`.** Conditional if you want opinionated structure, DI, and guards/interceptors"
-  },
-  {
-   "name": "@nestjs/swagger",
-   "plan": "",
-   "role": "mention",
-   "quote": "**NestJS + `@nestjs/swagger`.** Conditional if you want opinionated structure"
+   "role": "example",
+   "quote": "integrates with Express/Fastify/Hono/Next.js rather than requiring a new framework"
   },
   {
    "name": "Hono",
    "plan": "",
    "role": "mention",
-   "quote": "**Hono + `hono/client` RPC + a Zod→OpenAPI middleware.** Conditional on edge/multi-runtime"
+   "quote": "Hono + hono/client RPC + a Zod→OpenAPI middleware"
   },
   {
-   "name": "gRPC",
+   "name": "openid-client",
    "plan": "",
    "role": "mention",
-   "quote": "**gRPC/Connect with protobuf + buf.** Conditional if you need cross-language service-to-service calls"
-  },
-  {
-   "name": "Effect",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Effect + its Http/Schema API.** Illustrative only: strong typed-contract model"
+   "quote": "openid-client implements client credentials, DPoP, introspection"
   },
   {
    "name": "Casbin",
    "plan": "",
    "role": "mention",
-   "quote": "then evaluate Casbin (embedded, model-based) or OpenFGA/SpiceDB (ReBAC, separate service)"
+   "quote": "evaluate Casbin (embedded, model-based) or OpenFGA/SpiceDB"
   },
   {
    "name": "OpenFGA",
    "plan": "",
    "role": "mention",
-   "quote": "then evaluate Casbin (embedded, model-based) or OpenFGA/SpiceDB (ReBAC, separate service)"
+   "quote": "evaluate Casbin (embedded, model-based) or OpenFGA/SpiceDB"
   },
   {
    "name": "SpiceDB",
    "plan": "",
    "role": "mention",
-   "quote": "then evaluate Casbin (embedded, model-based) or OpenFGA/SpiceDB (ReBAC, separate service)"
+   "quote": "evaluate Casbin (embedded, model-based) or OpenFGA/SpiceDB"
+  },
+  {
+   "name": "tRPC",
+   "plan": "",
+   "role": "mention",
+   "quote": "tRPC internal + a hand-written REST external"
+  },
+  {
+   "name": "NestJS",
+   "plan": "",
+   "role": "mention",
+   "quote": "NestJS + @nestjs/swagger. Conditional if you want opinionated structure"
+  },
+  {
+   "name": "@nestjs/swagger",
+   "plan": "",
+   "role": "mention",
+   "quote": "NestJS + @nestjs/swagger. Conditional if you want opinionated structure"
+  },
+  {
+   "name": "buf",
+   "plan": "",
+   "role": "mention",
+   "quote": "gRPC/Connect with protobuf + buf"
+  },
+  {
+   "name": "Effect",
+   "plan": "",
+   "role": "mention",
+   "quote": "Effect + its Http/Schema API. Illustrative only"
+  },
+  {
+   "name": "Hey API",
+   "plan": "",
+   "role": "mention",
+   "quote": "Hey API 0.99.0 broadest SDK output but still 0.x"
+  },
+  {
+   "name": "Kubb",
+   "plan": "",
+   "role": "mention",
+   "quote": "Kubb 5.26.0 widest plugin set plus a --check CI gate"
+  },
+  {
+   "name": "Orval",
+   "plan": "",
+   "role": "mention",
+   "quote": "Orval 8.49.0 best for TanStack hooks but huge file count"
+  },
+  {
+   "name": "orqc",
+   "plan": "",
+   "role": "mention",
+   "quote": "orqc for React/TanStack only"
+  },
+  {
+   "name": "openapi-typescript",
+   "plan": "",
+   "role": "mention",
+   "quote": "openapi-typescript/openapi-fetch were dropped by their author in September 2026"
+  },
+  {
+   "name": "openapi-fetch",
+   "plan": "",
+   "role": "mention",
+   "quote": "openapi-typescript/openapi-fetch were dropped by their author in September 2026"
+  },
+  {
+   "name": "openapi-typesafe",
+   "plan": "",
+   "role": "mention",
+   "quote": "openapi-typesafe offered as a maintained fork"
+  },
+  {
+   "name": "Scalar",
+   "plan": "",
+   "role": "example",
+   "quote": "A public docs portal (Scalar/Redocly-style)"
+  },
+  {
+   "name": "ts-rest",
+   "plan": "",
+   "role": "avoid",
+   "quote": "ts-rest. The classic answer to exactly this scenario"
   },
   {
    "name": "Zodios",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**Zodios.** Reported as having no release since August 2023"
+   "role": "avoid",
+   "quote": "Zodios. Reported as having no release since August 2023"
   },
   {
    "name": "Optic",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**Optic** for change detection: reported archived January 2026"
+   "role": "avoid",
+   "quote": "Optic for change detection: reported archived January 2026"
   }
  ],
- "dropped": [
-  {
-   "name": "ts-rest",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**ts-rest.** The classic answer to exactly this scenario ... and now dead",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

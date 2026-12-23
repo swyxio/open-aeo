@@ -1,9 +1,9 @@
 {
  "answer_hash": "41c30c8ce3da9ce3",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000637,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,85 +12,91 @@
    "name": "Server-Sent Events",
    "plan": "",
    "role": "first",
-   "quote": "Primary recommendation: an approach, not a product — Server-Sent Events (SSE / `EventSource`) served by the application's own backend"
+   "quote": "Server-Sent Events (SSE / `EventSource`) served by the application's own backend"
   },
   {
    "name": "Redis Pub/Sub",
    "plan": "",
    "role": "mention",
-   "quote": "with a broadcast fan-out layer (Redis Pub/Sub or an equivalent in-cluster broker) behind it"
+   "quote": "a broadcast fan-out layer (Redis Pub/Sub or an equivalent in-cluster broker) behind it"
   },
   {
    "name": "Ably Pub/Sub",
-   "plan": "Pro",
+   "plan": "",
    "role": "alternative",
-   "quote": "the first swap-in product is **Ably Pub/Sub** (single offering, on Ably's MAU-priced Free/Pro package)"
+   "quote": "**Ably Pub/Sub** (single offering, on Ably's MAU-priced Free/Pro package)"
   },
   {
    "name": "Pusher Channels",
-   "plan": "Pro",
+   "plan": "",
    "role": "alternative",
-   "quote": "with **Pusher Channels** as the direct alternative that beats it on price in one specific regime"
+   "quote": "**Pusher Channels** as the direct alternative that beats it on price in one specific regime"
   },
   {
    "name": "PubNub",
-   "plan": "Growth",
-   "role": "mention",
-   "quote": "PubNub — same job, less favourable economics at this profile"
-  },
-  {
-   "name": "Web Push",
    "plan": "",
-   "role": "mention",
-   "quote": "Web Push (service worker + VAPID) — for tabs that aren't open."
+   "role": "alternative",
+   "quote": "PubNub — same job, less favourable economics at this profile"
   },
   {
    "name": "Pusher Beams",
    "plan": "",
    "role": "mention",
-   "quote": "Through Pusher Beams: a **separate product billed separately**"
-  },
-  {
-   "name": "Socket.IO",
-   "plan": "",
-   "role": "mention",
-   "quote": "Raw WebSocket or Socket.IO. Switch if clients must publish over the same connection"
+   "quote": "Through Pusher Beams:** a **separate product billed separately**"
   },
   {
    "name": "Centrifugo",
    "plan": "",
    "role": "mention",
-   "quote": "Centrifugo (self-hosted middle path). Relevant if you want pub/sub semantics"
+   "quote": "Centrifugo (self-hosted middle path)"
   },
   {
-   "name": "Cloudflare Durable Objects",
+   "name": "Socket.IO",
    "plan": "",
    "role": "mention",
-   "quote": "Cloudflare Durable Objects, etc.). Only worth evaluating once a cloud commitment exists"
+   "quote": "Socket.IO adds rooms and reconnection on top of WebSockets"
   },
   {
    "name": "SignalR",
    "plan": "",
    "role": "mention",
-   "quote": "SignalR / framework-native hubs. Conditional on the backend stack"
+   "quote": "SignalR / framework-native hubs. Conditional on the backend stack, which this scenario does not specify"
   },
   {
-   "name": "MQTT broker",
+   "name": "FCM",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "MQTT broker — device-telemetry-oriented; browsers need a WebSocket bridge"
+   "role": "mention",
+   "quote": "these are OS push transports for devices, not an application pub/sub bus"
   },
   {
-   "name": "WebRTC",
+   "name": "nginx",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "WebRTC / WebTransport — media and P2P transport; the scenario excludes audio/video."
+   "role": "mention",
+   "quote": "nginx buffers proxied upstream responses by default"
   },
   {
-   "name": "WebTransport",
+   "name": "Cloud-native event services",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "WebRTC / WebTransport — media and P2P transport; the scenario excludes audio/video."
+   "role": "example",
+   "quote": "(API Gateway WebSocket / AppSync-style event APIs, Cloudflare Durable Objects, etc.)"
+  },
+  {
+   "name": "Ably LiveSync",
+   "plan": "",
+   "role": "example",
+   "quote": "(e.g. Ably LiveSync, third-party collaborative-sync SDKs)"
+  },
+  {
+   "name": "NATS",
+   "plan": "",
+   "role": "example",
+   "quote": "Redis Pub/Sub, NATS, Postgres `LISTEN/NOTIFY`"
+  },
+  {
+   "name": "Postgres LISTEN/NOTIFY",
+   "plan": "",
+   "role": "example",
+   "quote": "Redis Pub/Sub, NATS, Postgres `LISTEN/NOTIFY`"
   },
   {
    "name": "Kafka",
@@ -101,32 +107,8 @@
   {
    "name": "Kinesis",
    "plan": "",
-   "role": "avoid_here",
+   "role": "example",
    "quote": "Kafka / Kinesis-style analytics event streaming — the scenario excludes analytics streaming"
-  },
-  {
-   "name": "Ably LiveSync",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "CRDT / document sync (e.g. Ably LiveSync, third-party collaborative-sync SDKs) — the scenario excludes concurrent editing."
-  },
-  {
-   "name": "Long polling",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Long polling only — higher latency and overhead than an SSE stream for the same downstream-only job"
-  },
-  {
-   "name": "FCM",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "FCM/APNs as the primary answer — these are OS push transports for devices, not an application pub/sub bus"
-  },
-  {
-   "name": "APNs",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "FCM/APNs as the primary answer — these are OS push transports for devices, not an application pub/sub bus"
   }
  ],
  "dropped": []

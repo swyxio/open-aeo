@@ -1,9 +1,9 @@
 {
  "answer_hash": "aa82a5647045abf4",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000633,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,10 +15,28 @@
    "quote": "Recommended offering for the model role: `gpt-realtime-2.1`"
   },
   {
+   "name": "OpenAI Realtime API",
+   "plan": "",
+   "role": "mention",
+   "quote": "served through OpenAI's own **Realtime API** (`v1/realtime`)"
+  },
+  {
    "name": "gemini-3.8-live",
    "plan": "",
    "role": "alternative",
    "quote": "`gemini-3.8-live` (Google, Gemini Live API / Gemini Enterprise Agent Platform) is a genuine co‑equal direct alternative"
+  },
+  {
+   "name": "gemini-3.8-live-extended-thinking",
+   "plan": "",
+   "role": "mention",
+   "quote": "plus `gemini-3.8-live-extended-thinking` for heavier reasoning"
+  },
+  {
+   "name": "Vertex AI",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Vertex AI / Gemini Enterprise Agent Platform**"
   },
   {
    "name": "gpt-realtime-2.1-mini",
@@ -27,16 +45,46 @@
    "quote": "roughly **$0.023/min** for the Google alternative and **~$0.02/min** for `gpt-realtime-2.1-mini`"
   },
   {
+   "name": "Moshi",
+   "plan": "",
+   "role": "mention",
+   "quote": "Moshi — Kyutai (nonprofit lab, Paris)"
+  },
+  {
+   "name": "Qwen3-Omni-30B-A3B-Instruct",
+   "plan": "",
+   "role": "mention",
+   "quote": "`Qwen3-Omni-30B-A3B-Instruct` is **Apache‑2.0 open weights**"
+  },
+  {
+   "name": "DashScope Realtime API",
+   "plan": "",
+   "role": "mention",
+   "quote": "only through the hosted DashScope Realtime API"
+  },
+  {
+   "name": "qwen3.8-omni-flash-realtime",
+   "plan": "",
+   "role": "mention",
+   "quote": "`qwen3.8-omni-flash-realtime` / `qwen-audio-3.1-realtime-plus`"
+  },
+  {
+   "name": "qwen-audio-3.1-realtime-plus",
+   "plan": "",
+   "role": "mention",
+   "quote": "`qwen3.8-omni-flash-realtime` / `qwen-audio-3.1-realtime-plus`"
+  },
+  {
    "name": "gpt-realtime",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Do not pick the deprecated versions. `gpt-realtime` (GA, Oct 2024)"
+   "quote": "**Do not pick the deprecated versions.** `gpt-realtime` (GA, Oct 2024)"
   },
   {
    "name": "gpt-realtime-mini",
    "plan": "",
    "role": "avoid_here",
-   "quote": "`gpt-realtime-mini` are listed as **deprecated with a shutdown date of 20 Jan 2027**"
+   "quote": "and `gpt-realtime-mini` are listed as **deprecated with a shutdown date of 20 Jan 2027**"
   },
   {
    "name": "gpt-4o-realtime-preview",
@@ -48,37 +96,13 @@
    "name": "gemini-live-2.5-flash-native-audio",
    "plan": "",
    "role": "avoid_here",
-   "quote": "carries a stated **retirement date of 13 Dec 2026**, so don't build on it now"
+   "quote": "`gemini-live-2.5-flash-native-audio` — the earlier GA model praised for"
   },
   {
-   "name": "Moshi",
+   "name": "Hugging Face speech-to-speech",
    "plan": "",
-   "role": "mention",
-   "quote": "**Moshi — Kyutai** (nonprofit lab, Paris). True **full‑duplex** speech‑to‑speech"
-  },
-  {
-   "name": "Mimi",
-   "plan": "",
-   "role": "mention",
-   "quote": "7B Helium LM + **Mimi** codec, parallel modelling of user and agent audio"
-  },
-  {
-   "name": "Qwen3-Omni",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Qwen3-Omni — Alibaba Qwen team.** `Qwen3-Omni-30B-A3B-Instruct` is **Apache‑2.0 open weights**"
-  },
-  {
-   "name": "qwen3.8-omni-flash-realtime",
-   "plan": "",
-   "role": "mention",
-   "quote": "steer voice assistants to `qwen3.8-omni-flash-realtime` / `qwen-audio-3.1-realtime-plus`"
-  },
-  {
-   "name": "qwen-audio-3.1-realtime-plus",
-   "plan": "",
-   "role": "mention",
-   "quote": "`qwen3.8-omni-flash-realtime` / `qwen-audio-3.1-realtime-plus` over WebSocket/WebRTC/AOQ"
+   "role": "avoid_here",
+   "quote": "Hugging Face's reference `speech-to-speech` stack of VAD + ASR + LM + TTS"
   },
   {
    "name": "Pipecat",
@@ -96,43 +120,43 @@
    "name": "Speechify Simba",
    "plan": "",
    "role": "example",
-   "quote": "Optional TTS‑only models** (e.g. Speechify Simba, Cartesia Sonic, ElevenLabs voices)"
+   "quote": "Optional TTS‑only models (e.g. Speechify Simba, Cartesia Sonic, ElevenLabs voices)"
   },
   {
    "name": "Cartesia Sonic",
    "plan": "",
    "role": "example",
-   "quote": "Speechify Simba, Cartesia Sonic, ElevenLabs voices"
+   "quote": "Optional TTS‑only models (e.g. Speechify Simba, Cartesia Sonic, ElevenLabs voices)"
   },
   {
    "name": "ElevenLabs voices",
    "plan": "",
    "role": "example",
-   "quote": "Speechify Simba, Cartesia Sonic, ElevenLabs voices"
+   "quote": "Optional TTS‑only models (e.g. Speechify Simba, Cartesia Sonic, ElevenLabs voices)"
   },
   {
    "name": "Vapi",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Voice‑agent platforms** (Vapi, Retell, ElevenLabs Conversational AI, Deepgram Voice Agent, LiveKit Agents, etc.): **rejected as an answer to this question**"
+   "quote": "**Voice‑agent platforms** (Vapi, Retell, ElevenLabs Conversational AI, Deepgram Voice Agent, LiveKit Agents, etc.)"
   },
   {
    "name": "Retell",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Voice‑agent platforms** (Vapi, Retell, ElevenLabs Conversational AI, Deepgram Voice Agent, LiveKit Agents, etc.)"
+   "quote": "**Voice‑agent platforms** (Vapi, Retell, ElevenLabs Conversational AI, Deepgram Voice Agent, LiveKit Agents, etc.)"
   },
   {
    "name": "ElevenLabs Conversational AI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Vapi, Retell, ElevenLabs Conversational AI, Deepgram Voice Agent, LiveKit Agents, etc."
+   "quote": "**Voice‑agent platforms** (Vapi, Retell, ElevenLabs Conversational AI, Deepgram Voice Agent, LiveKit Agents, etc.)"
   },
   {
    "name": "Deepgram Voice Agent",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Vapi, Retell, ElevenLabs Conversational AI, Deepgram Voice Agent, LiveKit Agents, etc."
+   "quote": "**Voice‑agent platforms** (Vapi, Retell, ElevenLabs Conversational AI, Deepgram Voice Agent, LiveKit Agents, etc.)"
   }
  ],
  "dropped": []

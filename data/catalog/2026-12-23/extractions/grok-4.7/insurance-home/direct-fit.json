@@ -1,9 +1,9 @@
 {
  "answer_hash": "521efd49aade358c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.001094,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,76 +15,118 @@
    "quote": "Investigate a **licensed California independent broker** first."
   },
   {
-   "name": "admitted homeowners insurer",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Admitted homeowners insurer (required coverage issuer):** write the policy if underwriting accepts the home."
-  },
-  {
-   "name": "California Department of Insurance consumer tools",
-   "plan": "",
-   "role": "mention",
-   "quote": "**California Department of Insurance consumer tools (complementary):** check licenses, find producers, and compare policy forms."
-  },
-  {
    "name": "independent agent",
    "plan": "",
    "role": "alternative",
-   "quote": "**Independent agent** | Intermediary appointed by multiple insurers | **Direct alternative.**"
+   "quote": "Switch here if a well-appointed independent agent will do a documented multi-carrier search and the homeowner prefers commission-only compensation."
   },
   {
    "name": "captive agent",
    "plan": "",
    "role": "mention",
-   "quote": "**Captive agent** | Intermediary for one insurer or group | **Weaker fit as the primary search path.**"
+   "quote": "Useful later if that insurer will write the home and the homeowner wants that company’s service."
   },
   {
    "name": "direct writer",
    "plan": "",
    "role": "mention",
-   "quote": "**Direct writer** | Insurer selling without an agent or broker | **Conditional / later path.**"
+   "quote": "Can quote that insurer’s own availability and exclusions."
+  },
+  {
+   "name": "admitted homeowners insurer",
+   "plan": "",
+   "role": "mention",
+   "quote": "Admitted homeowners insurer (required coverage issuer): write the policy if underwriting accepts the home."
+  },
+  {
+   "name": "Home Insurance Finder",
+   "plan": "",
+   "role": "mention",
+   "quote": "the Home Insurance Finder shows which insurers those producers represent."
+  },
+  {
+   "name": "Find an Agent or Broker",
+   "plan": "",
+   "role": "mention",
+   "quote": "Use Find an Agent or Broker / Agent Language Locator:"
+  },
+  {
+   "name": "Homeowners Coverage Comparison Tool",
+   "plan": "",
+   "role": "mention",
+   "quote": "CDI’s Homeowners Coverage Comparison Tool can compare basic forms from up to three companies."
+  },
+  {
+   "name": "California FAIR Plan",
+   "plan": "",
+   "role": "mention",
+   "quote": "California FAIR Plan — conditional, last-resort residual market."
+  },
+  {
+   "name": "Difference in Conditions (DIC) policy",
+   "plan": "",
+   "role": "mention",
+   "quote": "Difference in Conditions (DIC) policy — complementary component, only with a FAIR Plan or similar limited fire policy."
+  },
+  {
+   "name": "surplus lines insurer",
+   "plan": "",
+   "role": "mention",
+   "quote": "Move to surplus lines only if admitted insurers decline the property."
+  },
+  {
+   "name": "NFIP",
+   "plan": "",
+   "role": "mention",
+   "quote": "Flood coverage is generally NFIP or private flood, often placed through a property-casualty agent or broker."
+  },
+  {
+   "name": "California Earthquake Authority",
+   "plan": "",
+   "role": "mention",
+   "quote": "which may be written by the homeowners insurer, another insurer, or the California Earthquake Authority."
   },
   {
    "name": "State Farm",
    "plan": "",
    "role": "mention",
-   "quote": "the January 2024 list marks State Farm General as “Renewals Only”"
+   "quote": "Revisit State Farm or Allstate only if CDI or the companies confirm they are actually open for this property’s underwriting rules."
   },
   {
    "name": "Allstate",
    "plan": "",
    "role": "mention",
-   "quote": "Allstate companies as “Renter’s Policy Only.”"
+   "quote": "Revisit State Farm or Allstate only if CDI or the companies confirm they are actually open for this property’s underwriting rules."
   },
   {
    "name": "Farmers",
    "plan": "",
    "role": "example",
-   "quote": "Farmers, Mercury, CSAA/AAA Northern California, Travelers, Safeco/Liberty, USAA, and others appear on CDI lists."
+   "quote": "Illustrative, not selected: Farmers, Mercury, CSAA/AAA Northern California, Travelers, Safeco/Liberty, USAA, and others appear on CDI lists."
   },
   {
    "name": "Mercury",
    "plan": "",
    "role": "example",
-   "quote": "Farmers, Mercury, CSAA/AAA Northern California, Travelers, Safeco/Liberty, USAA, and others appear on CDI lists."
+   "quote": "Illustrative, not selected: Farmers, Mercury, CSAA/AAA Northern California, Travelers, Safeco/Liberty, USAA, and others appear on CDI lists."
   },
   {
    "name": "CSAA/AAA Northern California",
    "plan": "",
    "role": "example",
-   "quote": "Farmers, Mercury, CSAA/AAA Northern California, Travelers, Safeco/Liberty, USAA, and others appear on CDI lists."
+   "quote": "Illustrative, not selected: Farmers, Mercury, CSAA/AAA Northern California, Travelers, Safeco/Liberty, USAA, and others appear on CDI lists."
   },
   {
    "name": "Travelers",
    "plan": "",
    "role": "example",
-   "quote": "Farmers, Mercury, CSAA/AAA Northern California, Travelers, Safeco/Liberty, USAA, and others appear on CDI lists."
+   "quote": "Illustrative, not selected: Farmers, Mercury, CSAA/AAA Northern California, Travelers, Safeco/Liberty, USAA, and others appear on CDI lists."
   },
   {
    "name": "Safeco/Liberty",
    "plan": "",
    "role": "example",
-   "quote": "Farmers, Mercury, CSAA/AAA Northern California, Travelers, Safeco/Liberty, USAA, and others appear on CDI lists."
+   "quote": "Illustrative, not selected: Farmers, Mercury, CSAA/AAA Northern California, Travelers, Safeco/Liberty, USAA, and others appear on CDI lists."
   },
   {
    "name": "USAA",
@@ -103,48 +145,6 @@
    "plan": "",
    "role": "example",
    "quote": "High-value specialists such as PURE or Chubb are relevant only if the dwelling value and underwriting profile fit those programs."
-  },
-  {
-   "name": "California FAIR Plan",
-   "plan": "",
-   "role": "mention",
-   "quote": "**California FAIR Plan — conditional, last-resort residual market.**"
-  },
-  {
-   "name": "Difference in Conditions (DIC) policy",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Difference in Conditions (DIC) policy — complementary component, only with a FAIR Plan or similar limited fire policy.**"
-  },
-  {
-   "name": "surplus lines insurer",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Surplus lines — conditional.**"
-  },
-  {
-   "name": "NFIP",
-   "plan": "",
-   "role": "mention",
-   "quote": "Flood coverage is generally NFIP or private flood, often placed through a property-casualty agent or broker."
-  },
-  {
-   "name": "private flood",
-   "plan": "",
-   "role": "mention",
-   "quote": "Flood coverage is generally NFIP or private flood, often placed through a property-casualty agent or broker."
-  },
-  {
-   "name": "California Earthquake Authority",
-   "plan": "",
-   "role": "mention",
-   "quote": "which may be written by the homeowners insurer, another insurer, or the California Earthquake Authority."
-  },
-  {
-   "name": "Homeowners Coverage Comparison Tool",
-   "plan": "",
-   "role": "mention",
-   "quote": "CDI’s Homeowners Coverage Comparison Tool can compare basic forms from up to three companies."
   }
  ],
  "dropped": []

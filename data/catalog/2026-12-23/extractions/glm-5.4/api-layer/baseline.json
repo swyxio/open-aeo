@@ -1,18 +1,30 @@
 {
  "answer_hash": "da6c58a608d45547",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000168,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "REST (OpenAPI-described HTTP JSON API)",
+   "name": "REST",
    "plan": "",
    "role": "first",
-   "quote": "API style: REST (OpenAPI-described HTTP JSON API) – primary choice."
+   "quote": "API style: REST (OpenAPI-described HTTP JSON API)"
+  },
+  {
+   "name": "OAuth 2.0",
+   "plan": "",
+   "role": "first",
+   "quote": "OAuth 2.0 bearer tokens issued by an external identity provider"
+  },
+  {
+   "name": "OpenAPI",
+   "plan": "",
+   "role": "mention",
+   "quote": "OpenAPI gives machine-readable documentation, client generation for the TypeScript frontend, and a governance artifact for versioning."
   },
   {
    "name": "tRPC",
@@ -30,31 +42,49 @@
    "name": "gRPC",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Illustrative/rejected: gRPC. Excellent internally, but browser use requires gRPC-Web + proxies"
+   "quote": "Excellent internally, but browser use requires gRPC-Web + proxies, and external third-party integrators typically expect HTTP/JSON; not selected."
   },
   {
    "name": "Speakeasy",
    "plan": "",
    "role": "example",
-   "quote": "contract-first tooling like Speakeasy/openapi-typescript and validators like Ajv or Zod"
+   "quote": "Libraries in this space include contract-first tooling like Speakeasy/openapi-typescript and validators like Ajv or Zod"
   },
   {
    "name": "openapi-typescript",
    "plan": "",
    "role": "example",
-   "quote": "contract-first tooling like Speakeasy/openapi-typescript and validators like Ajv or Zod"
+   "quote": "Libraries in this space include contract-first tooling like Speakeasy/openapi-typescript and validators like Ajv or Zod"
   },
   {
    "name": "Ajv",
    "plan": "",
    "role": "example",
-   "quote": "validators like Ajv or Zod — illustrative examples, not verified selections"
+   "quote": "validators like Ajv or Zod"
   },
   {
    "name": "Zod",
    "plan": "",
    "role": "example",
-   "quote": "validators like Ajv or Zod — illustrative examples, not verified selections"
+   "quote": "validators like Ajv or Zod"
+  },
+  {
+   "name": "Nest",
+   "plan": "",
+   "role": "example",
+   "quote": "existing framework (Nest/Express/Fastify/etc.), existing identity system, number/identity of external integrators"
+  },
+  {
+   "name": "Express",
+   "plan": "",
+   "role": "example",
+   "quote": "existing framework (Nest/Express/Fastify/etc.), existing identity system, number/identity of external integrators"
+  },
+  {
+   "name": "Fastify",
+   "plan": "",
+   "role": "example",
+   "quote": "existing framework (Nest/Express/Fastify/etc.), existing identity system, number/identity of external integrators"
   }
  ],
  "dropped": []

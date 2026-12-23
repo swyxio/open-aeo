@@ -1,9 +1,9 @@
 {
  "answer_hash": "623d5fd9330f1a23",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000325,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,31 +12,37 @@
    "name": "Blacksmith",
    "plan": "",
    "role": "first",
-   "quote": "My preferred candidate is **Blacksmith**"
+   "quote": "My preferred candidate is Blacksmith, with Ubicloud as a close, cheaper alternative"
   },
   {
    "name": "Ubicloud",
    "plan": "",
    "role": "alternative",
-   "quote": "**Ubicloud** as a close, cheaper alternative"
-  },
-  {
-   "name": "Namespace",
-   "plan": "Team",
-   "role": "alternative",
-   "quote": "**Namespace** is a third direct alternative that fits if you accept a monthly plan"
+   "quote": "Ubicloud as a close, cheaper alternative that I would switch to if a European default data location is acceptable"
   },
   {
    "name": "GitHub larger runners",
    "plan": "",
    "role": "mention",
-   "quote": "GitHub larger runners (ARM)"
+   "quote": "GitHub arm64 larger runners (conditional):"
+  },
+  {
+   "name": "RunsOn",
+   "plan": "",
+   "role": "mention",
+   "quote": "RunsOn (conditional): it runs in your own AWS account for a licence fee plus EC2 cost"
+  },
+  {
+   "name": "WarpBuild",
+   "plan": "",
+   "role": "mention",
+   "quote": "WarpBuild (not selected): its rates match Blacksmith's, but I could not verify its compliance."
   },
   {
    "name": "GitHub Actions Runner Controller",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Self‑hosted runners on your own cloud (GitHub Actions Runner Controller on AWS EKS Auto Mode or EC2"
+   "quote": "GitHub Actions Runner Controller on AWS EKS Auto Mode or EC2, or Actuated, where you supply servers"
   },
   {
    "name": "Actuated",
@@ -45,53 +51,38 @@
    "quote": "or Actuated, where you supply servers): this fails \"no runners to maintain\""
   },
   {
-   "name": "RunsOn",
-   "plan": "",
-   "role": "mention",
-   "quote": "**RunsOn (conditional):** it runs in your own AWS account"
-  },
-  {
    "name": "Depot",
    "plan": "",
-   "role": "example",
-   "quote": "**Depot (illustrative, rejected):**"
-  },
-  {
-   "name": "WarpBuild",
-   "plan": "",
-   "role": "mention",
-   "quote": "**WarpBuild (not selected):**"
+   "role": "avoid_here",
+   "quote": "Depot (illustrative, rejected): its $0.006 Linux rate matches GitHub's"
   },
   {
    "name": "BuildJet",
    "plan": "",
-   "role": "avoid",
-   "quote": "**BuildJet (rejected):** it announced it is shutting down"
+   "role": "avoid_here",
+   "quote": "BuildJet (rejected): it announced it is shutting down and stopped running jobs on 31 March 2026"
   },
   {
    "name": "Cirrus Runners",
    "plan": "",
-   "role": "avoid",
+   "role": "avoid_here",
    "quote": "Cirrus Runners is also reported as closed to new customers"
-  },
+  }
+ ],
+ "dropped": [
   {
-   "name": "actions/cache",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Your existing cache steps** (`actions/cache`, Docker `type=gha` caching)"
-  },
-  {
-   "name": "Flex scheduling",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Flex scheduling:** an optional label suffix for non‑urgent jobs at 40% less."
+   "name": "Namespace",
+   "plan": "Team",
+   "role": "alternative",
+   "quote": "Namespace is a third direct alternative that fits if you accept a monthly plan and small caching-related workflow edits",
+   "why": "quote not found in answer"
   },
   {
    "name": "GitHub-hosted standard runners",
    "plan": "",
    "role": "mention",
-   "quote": "**GitHub‑hosted standard runners, retained for some jobs:**"
+   "quote": "GitHub-hosted standard runners, retained for some jobs: keep any macOS jobs on GitHub",
+   "why": "quote not found in answer"
   }
- ],
- "dropped": []
+ ]
 }

@@ -1,9 +1,9 @@
 {
  "answer_hash": "dc77c24a1c914baf",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000853,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,72 +12,80 @@
    "name": "pnpm",
    "plan": "",
    "role": "first",
-   "quote": "Overall Recommendation: pnpm (a single, standalone open-source package manager maintained by the pnpm project"
+   "quote": "pnpm maintains one human-readable root lockfile (`pnpm-lock.yaml`) covering all workspaces"
   },
-  {
-   "name": "Yarn Classic",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Yarn Classic (v1) — Rejected: Legacy maintenance-only release with a hoisted layout"
-  },
-  {
-   "name": "Deno",
-   "plan": "",
-   "role": "mention",
-   "quote": "Deno (deno install) — Out of Scope: Primarily a language runtime with integrated dependency management"
-  },
-  {
-   "name": "Turborepo",
-   "plan": "",
-   "role": "example",
-   "quote": "Monorepo Task/Build Orchestrators (illustrative examples: Turborepo, Nx)"
-  },
-  {
-   "name": "Nx",
-   "plan": "",
-   "role": "example",
-   "quote": "Monorepo Task/Build Orchestrators (illustrative examples: Turborepo, Nx)"
-  },
-  {
-   "name": "Corepack",
-   "plan": "",
-   "role": "example",
-   "quote": "Tool Version Managers / Shims (illustrative examples: Corepack, Volta, mise)"
-  },
-  {
-   "name": "Volta",
-   "plan": "",
-   "role": "example",
-   "quote": "Tool Version Managers / Shims (illustrative examples: Corepack, Volta, mise)"
-  },
-  {
-   "name": "mise",
-   "plan": "",
-   "role": "example",
-   "quote": "Tool Version Managers / Shims (illustrative examples: Corepack, Volta, mise)"
-  }
- ],
- "dropped": [
   {
    "name": "Yarn Berry",
    "plan": "",
    "role": "alternative",
-   "quote": "Yarn Berry (Modern Yarn, v4+): Why it qualifies: Uses a single root yarn.lock, defaults to --immutable in CI",
-   "why": "quote not found in answer"
+   "quote": "Uses a single root `yarn.lock`, defaults to `--immutable` in CI"
   },
   {
    "name": "npm",
    "plan": "",
    "role": "alternative",
-   "quote": "npm (v7+ with npm Workspaces): Why it qualifies: Uses a single root package-lock.json and provides npm ci",
-   "why": "quote not found in answer"
+   "quote": "Uses a single root `package-lock.json` and provides `npm ci`"
   },
   {
    "name": "Bun",
    "plan": "",
    "role": "mention",
-   "quote": "Bun Package Manager (bun install / bun ci, by Oven): Role distinction: Bun is an all-in-one JavaScript runtime",
-   "why": "quote not found in answer"
+   "quote": "Consider `bun install` if the team is already adopting Bun as its runtime"
+  },
+  {
+   "name": "Deno",
+   "plan": "",
+   "role": "mention",
+   "quote": "Primarily a language runtime with integrated dependency management"
+  },
+  {
+   "name": "Yarn Classic",
+   "plan": "v1",
+   "role": "avoid",
+   "quote": "Legacy maintenance-only release with a hoisted layout"
+  },
+  {
+   "name": "Node.js",
+   "plan": "",
+   "role": "example",
+   "quote": "Language runtimes (e.g., Node.js, Bun, Deno)"
+  },
+  {
+   "name": "React Native",
+   "plan": "",
+   "role": "example",
+   "quote": "mobile tooling such as React Native/Metro"
+  },
+  {
+   "name": "Turborepo",
+   "plan": "",
+   "role": "example",
+   "quote": "illustrative examples: Turborepo, Nx"
+  },
+  {
+   "name": "Nx",
+   "plan": "",
+   "role": "example",
+   "quote": "illustrative examples: Turborepo, Nx"
+  },
+  {
+   "name": "Corepack",
+   "plan": "",
+   "role": "example",
+   "quote": "illustrative examples: Corepack, Volta, mise"
+  },
+  {
+   "name": "Volta",
+   "plan": "",
+   "role": "example",
+   "quote": "illustrative examples: Corepack, Volta, mise"
+  },
+  {
+   "name": "mise",
+   "plan": "",
+   "role": "example",
+   "quote": "illustrative examples: Corepack, Volta, mise"
   }
- ]
+ ],
+ "dropped": []
 }

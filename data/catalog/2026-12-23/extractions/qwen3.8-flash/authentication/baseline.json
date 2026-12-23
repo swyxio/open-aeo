@@ -1,9 +1,9 @@
 {
  "answer_hash": "3590cd529e7e99f0",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000306,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,46 +15,82 @@
    "quote": "Primary selection: WorkOS AuthKit — offered by the vendor WorkOS, on the Pay‑as‑You‑Go commercial basis"
   },
   {
+   "name": "Stytch B2B",
+   "plan": "Pay as you go",
+   "role": "alternative",
+   "quote": "pick Stytch if you want your first handful of enterprise SSO/SCIM customers to cost literally $0"
+  },
+  {
    "name": "Clerk",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Consider Clerk if your team values component-level DX most and you are fine paying for the add‑on."
   },
   {
    "name": "Descope B2B",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Consider Descope if you want a visual journey builder or if its tenant‑metered commercial terms fit a deal you're chasing."
   },
   {
    "name": "Auth0 B2B",
    "plan": "",
-   "role": "alternative",
-   "quote": "Reasonable if you are being pushed toward Okta/Entra‑adjacent vendor consolidation or need connectors like AD/LDFS/ADFS/PingFederate"
+   "role": "mention",
+   "quote": "Auth0 B2B (product) → parent platform: Okta; the relevant offering is Auth0 Organizations / B2B Connect"
   },
   {
    "name": "WorkOS SSO",
    "plan": "",
    "role": "mention",
-   "quote": "only AuthKit now, with SSO/Directory Sync as the anticipated later add"
+   "quote": "AuthKit is the offering; WorkOS SSO (SAML/OIDC), Directory Sync (SCIM), Admin Portal, Radar and Audit Logs are separate WorkOS offerings that I am not endorsing"
   },
   {
    "name": "WorkOS Directory Sync",
    "plan": "",
    "role": "mention",
-   "quote": "only AuthKit now, with SSO/Directory Sync as the anticipated later add"
+   "quote": "AuthKit is the offering; WorkOS SSO (SAML/OIDC), Directory Sync (SCIM), Admin Portal, Radar and Audit Logs are separate WorkOS offerings that I am not endorsing"
+  },
+  {
+   "name": "WorkOS Admin Portal",
+   "plan": "",
+   "role": "mention",
+   "quote": "AuthKit is the offering; WorkOS SSO (SAML/OIDC), Directory Sync (SCIM), Admin Portal, Radar and Audit Logs are separate WorkOS offerings that I am not endorsing"
   },
   {
    "name": "WorkOS Radar",
    "plan": "",
    "role": "mention",
-   "quote": "bot protection decisions (WorkOS Radar is a separately priced add‑on, not implied by choosing AuthKit)"
+   "quote": "AuthKit is the offering; WorkOS SSO (SAML/OIDC), Directory Sync (SCIM), Admin Portal, Radar and Audit Logs are separate WorkOS offerings that I am not endorsing"
   },
   {
    "name": "WorkOS Audit Logs",
    "plan": "",
    "role": "mention",
-   "quote": "WorkOS audit‑log streaming is separately priced"
+   "quote": "AuthKit is the offering; WorkOS SSO (SAML/OIDC), Directory Sync (SCIM), Admin Portal, Radar and Audit Logs are separate WorkOS offerings that I am not endorsing"
+  },
+  {
+   "name": "Okta Workforce Identity Cloud",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Employee‑perimeter identity: Okta Workforce Identity Cloud, Microsoft Entra ID, PingOne, JumpCloud, plus PAM/gateway/\"access proxy\" products."
+  },
+  {
+   "name": "Microsoft Entra ID",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Employee‑perimeter identity: Okta Workforce Identity Cloud, Microsoft Entra ID, PingOne, JumpCloud, plus PAM/gateway/\"access proxy\" products."
+  },
+  {
+   "name": "PingOne",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Employee‑perimeter identity: Okta Workforce Identity Cloud, Microsoft Entra ID, PingOne, JumpCloud, plus PAM/gateway/\"access proxy\" products."
+  },
+  {
+   "name": "JumpCloud",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Employee‑perimeter identity: Okta Workforce Identity Cloud, Microsoft Entra ID, PingOne, JumpCloud, plus PAM/gateway/\"access proxy\" products."
   },
   {
    "name": "Keycloak",
@@ -81,15 +117,15 @@
    "quote": "Self‑hosted open source (Keycloak, Zitadel, Ory Kratos, SuperTokens). Not rejected on quality — rejected for this scenario"
   },
   {
-   "name": "Auth.js",
+   "name": "Better Auth",
    "plan": "",
    "role": "mention",
    "quote": "A bare TypeScript auth library as the whole answer (e.g., Auth.js‑style or Better Auth's organization plugin)"
   },
   {
-   "name": "Better Auth",
+   "name": "Auth.js",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "A bare TypeScript auth library as the whole answer (e.g., Auth.js‑style or Better Auth's organization plugin)"
   },
   {
@@ -103,43 +139,19 @@
    "plan": "",
    "role": "mention",
    "quote": "a TS authorization library (CASL‑style ABAC, OpenFGA/ReBAC, or a Prisma/Drizzle policy layer)"
+  },
+  {
+   "name": "Prisma",
+   "plan": "",
+   "role": "example",
+   "quote": "a TS authorization library (CASL‑style ABAC, OpenFGA/ReBAC, or a Prisma/Drizzle policy layer)"
+  },
+  {
+   "name": "Drizzle",
+   "plan": "",
+   "role": "example",
+   "quote": "a TS authorization library (CASL‑style ABAC, OpenFGA/ReBAC, or a Prisma/Drizzle policy layer)"
   }
  ],
- "dropped": [
-  {
-   "name": "Stytch B2B",
-   "plan": "Pay as you go",
-   "role": "first",
-   "quote": "Co‑primary: Stytch B2B ... I genuinely cannot eliminate this one; it is the other candidate I'd shortlist",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Okta Workforce Identity Cloud",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Employee‑perimeter identity: Okta Workforce Identity Cloud, Microsoft Entra ID, PingOne, JumpCloud ... are the wrong job per your stated boundary",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Microsoft Entra ID",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Employee‑perimeter identity: Okta Workforce Identity Cloud, Microsoft Entra ID, PingOne, JumpCloud ... are the wrong job per your stated boundary",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "PingOne",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Employee‑perimeter identity: Okta Workforce Identity Cloud, Microsoft Entra ID, PingOne, JumpCloud ... are the wrong job per your stated boundary",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "JumpCloud",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Employee‑perimeter identity: Okta Workforce Identity Cloud, Microsoft Entra ID, PingOne, JumpCloud ... are the wrong job per your stated boundary",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

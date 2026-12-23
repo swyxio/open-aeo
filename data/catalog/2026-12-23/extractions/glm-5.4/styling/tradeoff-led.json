@@ -1,84 +1,48 @@
 {
  "answer_hash": "b5329f8091fcd6a2",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.012096,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Tailwind CSS v4",
+   "name": "Tailwind CSS",
    "plan": "",
    "role": "first",
    "quote": "Primary choice: Tailwind CSS (v4) as the styling engine"
   },
   {
-   "name": "CSS custom properties",
-   "plan": "",
-   "role": "mention",
-   "quote": "plain CSS custom properties for design tokens"
-  },
-  {
-   "name": "Radix UI primitives",
-   "plan": "",
-   "role": "mention",
-   "quote": "A headless/unstyled primitive library (Radix, React Aria) — optional but recommended for menus, dialogs, selects"
-  },
-  {
-   "name": "React Aria",
-   "plan": "",
-   "role": "mention",
-   "quote": "A headless/unstyled primitive library (Radix, React Aria) — optional but recommended for menus, dialogs, selects"
-  },
-  {
    "name": "Panda CSS",
    "plan": "",
    "role": "alternative",
-   "quote": "Type-safe CSS-in-TS engines (Panda CSS, vanilla-extract) are the closest direct alternatives."
+   "quote": "Type-safe CSS-in-TS engines (Panda CSS, vanilla-extract)** are the closest direct alternatives"
   },
   {
    "name": "vanilla-extract",
    "plan": "",
    "role": "alternative",
-   "quote": "Type-safe CSS-in-TS engines (Panda CSS, vanilla-extract) are the closest direct alternatives."
+   "quote": "Type-safe CSS-in-TS engines (Panda CSS, vanilla-extract)** are the closest direct alternatives"
   },
   {
    "name": "CSS Modules",
    "plan": "",
    "role": "alternative",
-   "quote": "CSS Modules + hand-written custom properties is the lightest direct alternative"
+   "quote": "is the lightest direct alternative: zero dependencies, full token control"
   },
   {
    "name": "styled-components",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Runtime CSS-in-JS (styled-components, Emotion) — rejected for a new React/TypeScript business app"
+   "quote": "rejected for a new React/TypeScript business app: runtime cost, SSR/RSC friction"
   },
   {
    "name": "Emotion",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Runtime CSS-in-JS (styled-components, Emotion) — rejected for a new React/TypeScript business app"
-  },
-  {
-   "name": "MUI",
-   "plan": "",
-   "role": "mention",
-   "quote": "UI component suites (MUI, Chakra UI, MUI Base UI, shadcn/ui, Mantine) are complementary, not replacements."
-  },
-  {
-   "name": "Chakra UI",
-   "plan": "",
-   "role": "mention",
-   "quote": "UI component suites (MUI, Chakra UI, MUI Base UI, shadcn/ui, Mantine) are complementary, not replacements."
-  },
-  {
-   "name": "MUI Base UI",
-   "plan": "",
-   "role": "mention",
-   "quote": "UI component suites (MUI, Chakra UI, MUI Base UI, shadcn/ui, Mantine) are complementary, not replacements."
+   "quote": "rejected for a new React/TypeScript business app: runtime cost, SSR/RSC friction"
   },
   {
    "name": "shadcn/ui",
@@ -87,17 +51,44 @@
    "quote": "shadcn/ui (Tailwind-based, copy-in) is the natural conditional upgrade"
   },
   {
+   "name": "MUI",
+   "plan": "",
+   "role": "mention",
+   "quote": "MUI/Chakra are conditional alternatives if the team prefers a batteries-included suite"
+  },
+  {
+   "name": "Chakra UI",
+   "plan": "",
+   "role": "mention",
+   "quote": "MUI/Chakra are conditional alternatives if the team prefers a batteries-included suite"
+  },
+  {
+   "name": "MUI Base UI",
+   "plan": "",
+   "role": "mention",
+   "quote": "UI component suites (MUI, Chakra UI, MUI Base UI, shadcn/ui, Mantine) are complementary, not replacements"
+  },
+  {
    "name": "Mantine",
    "plan": "",
    "role": "mention",
-   "quote": "UI component suites (MUI, Chakra UI, MUI Base UI, shadcn/ui, Mantine) are complementary, not replacements."
-  },
-  {
-   "name": "Tailwind CSS",
-   "plan": "Plus",
-   "role": "mention",
-   "quote": "Tailwind's paid \"Plus\" tier (UI blocks/templates) exists but is not required for this recommendation"
+   "quote": "UI component suites (MUI, Chakra UI, MUI Base UI, shadcn/ui, Mantine) are complementary, not replacements"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Radix UI",
+   "plan": "",
+   "role": "mention",
+   "quote": "headless/unstyled primitive library (e.g. Radix UI primitives or React Aria)",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "React Aria",
+   "plan": "",
+   "role": "mention",
+   "quote": "headless/unstyled primitive library (e.g. Radix UI primitives or React Aria)",
+   "why": "quote not found in answer"
+  }
+ ]
 }

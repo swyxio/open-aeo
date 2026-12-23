@@ -1,24 +1,54 @@
 {
  "answer_hash": "8851a56780b08620",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.001772,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Ably Pub/Sub",
+   "name": "Ably",
    "plan": "",
    "role": "first",
-   "quote": "choose a managed pub/sub realtime messaging service (Ably or Pusher as co-primary candidates, unverified at plan level)"
+   "quote": "Ably Pub/Sub (or Pusher Channels as a near-equivalent co-primary candidate)"
   },
   {
-   "name": "Pusher Channels",
+   "name": "Pusher",
    "plan": "",
    "role": "first",
    "quote": "Pusher Channels as a near-equivalent co-primary candidate"
+  },
+  {
+   "name": "Supabase Realtime",
+   "plan": "",
+   "role": "example",
+   "quote": "the product class exemplified by Ably (Pub/Sub channels), Pusher (Channels), Supabase Realtime, or AWS API Gateway WebSockets"
+  },
+  {
+   "name": "AWS API Gateway WebSockets",
+   "plan": "",
+   "role": "example",
+   "quote": "the product class exemplified by Ably (Pub/Sub channels), Pusher (Channels), Supabase Realtime, or AWS API Gateway WebSockets"
+  },
+  {
+   "name": "PubNub",
+   "plan": "",
+   "role": "example",
+   "quote": "Managed pub/sub (Ably, Pusher, Supabase Realtime, PubNub, Azure Web PubSub, AWS IoT Core / API Gateway WebSockets): chosen class."
+  },
+  {
+   "name": "Azure Web PubSub",
+   "plan": "",
+   "role": "example",
+   "quote": "Managed pub/sub (Ably, Pusher, Supabase Realtime, PubNub, Azure Web PubSub, AWS IoT Core / API Gateway WebSockets): chosen class."
+  },
+  {
+   "name": "AWS IoT Core",
+   "plan": "",
+   "role": "example",
+   "quote": "Managed pub/sub (Ably, Pusher, Supabase Realtime, PubNub, Azure Web PubSub, AWS IoT Core / API Gateway WebSockets): chosen class."
   },
   {
    "name": "Socket.IO",
@@ -27,46 +57,10 @@
    "quote": "plain WebSocket endpoint on your own server (e.g., Socket.IO / native ws library, or SSE)"
   },
   {
-   "name": "native ws library",
+   "name": "ws",
    "plan": "",
    "role": "alternative",
    "quote": "plain WebSocket endpoint on your own server (e.g., Socket.IO / native ws library, or SSE)"
-  },
-  {
-   "name": "SSE",
-   "plan": "",
-   "role": "alternative",
-   "quote": "SSE over HTTP/2 is actually a very clean fit for one-way server→browser push"
-  },
-  {
-   "name": "Supabase Realtime",
-   "plan": "",
-   "role": "mention",
-   "quote": "Ably, Pusher, Supabase Realtime, PubNub, Azure Web PubSub"
-  },
-  {
-   "name": "PubNub",
-   "plan": "",
-   "role": "mention",
-   "quote": "Ably, Pusher, Supabase Realtime, PubNub, Azure Web PubSub"
-  },
-  {
-   "name": "Azure Web PubSub",
-   "plan": "",
-   "role": "mention",
-   "quote": "Ably, Pusher, Supabase Realtime, PubNub, Azure Web PubSub"
-  },
-  {
-   "name": "AWS IoT Core",
-   "plan": "",
-   "role": "mention",
-   "quote": "PubNub, Azure Web PubSub, AWS IoT Core / API Gateway WebSockets): chosen class"
-  },
-  {
-   "name": "AWS API Gateway WebSockets",
-   "plan": "",
-   "role": "mention",
-   "quote": "PubNub, Azure Web PubSub, AWS IoT Core / API Gateway WebSockets): chosen class"
   },
   {
    "name": "Redis",
@@ -81,12 +75,6 @@
    "quote": "message broker/backplane (Redis pub/sub, NATS)"
   },
   {
-   "name": "Web Push",
-   "plan": "",
-   "role": "mention",
-   "quote": "push notification service (Web Push / FCM / APNs)"
-  },
-  {
    "name": "FCM",
    "plan": "",
    "role": "mention",
@@ -99,34 +87,28 @@
    "quote": "push notification service (Web Push / FCM / APNs)"
   },
   {
-   "name": "Kafka",
-   "plan": "",
-   "role": "mention",
-   "quote": "streaming platform (Kafka + gateway, or a service like Ably's/Confluent's streaming tiers)"
-  },
-  {
    "name": "Confluent",
    "plan": "",
    "role": "mention",
-   "quote": "streaming platform (Kafka + gateway, or a service like Ably's/Confluent's streaming tiers)"
+   "quote": "a service like Ably's/Confluent's streaming tiers"
   },
   {
-   "name": "WebRTC",
+   "name": "Kafka",
    "plan": "",
    "role": "avoid_here",
-   "quote": "WebRTC (audio/video transport — explicitly out of scope)"
+   "quote": "raw Kafka exposed to browsers (wrong tool — no browser-native protocol, overkill)"
   },
   {
    "name": "Liveblocks",
    "plan": "",
    "role": "avoid_here",
-   "quote": "CRDT/collaborative-editing services like Liveblocks or Yjs hosting"
+   "quote": "CRDT/collaborative-editing services like Liveblocks or Yjs hosting (concurrent editing — out of scope)"
   },
   {
    "name": "Yjs",
    "plan": "",
    "role": "avoid_here",
-   "quote": "CRDT/collaborative-editing services like Liveblocks or Yjs hosting"
+   "quote": "CRDT/collaborative-editing services like Liveblocks or Yjs hosting (concurrent editing — out of scope)"
   }
  ],
  "dropped": []

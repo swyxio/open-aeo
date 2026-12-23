@@ -1,9 +1,9 @@
 {
  "answer_hash": "65fb2215ccf89231",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00031,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -13,6 +13,12 @@
    "plan": "",
    "role": "first",
    "quote": "Choose OpenAI’s `gpt-realtime-2.1` on the Realtime API (`v1/realtime`) as the single speech‑to‑speech model"
+  },
+  {
+   "name": "Azure OpenAI",
+   "plan": "",
+   "role": "mention",
+   "quote": "Azure OpenAI is a separate *serving provider* of the same model, not a different model"
   },
   {
    "name": "gemini-live-1",
@@ -27,40 +33,70 @@
    "quote": "Direct alternative, but a combination rather than a single model — OpenAI `gpt-live-1.2`."
   },
   {
+   "name": "gpt-live-1",
+   "plan": "",
+   "role": "mention",
+   "quote": "`gpt-live-1` is already deprecated (shutdown 1 Jun 2027, replacement `gpt-live-1.1`)"
+  },
+  {
    "name": "gemini-live-duplex-1",
    "plan": "",
-   "role": "alternative",
-   "quote": "Conditional option — Google `gemini-live-duplex-1`."
+   "role": "mention",
+   "quote": "**Conditional option — Google `gemini-live-duplex-1`.**"
   },
   {
    "name": "Moshi",
    "plan": "",
-   "role": "alternative",
-   "quote": "Kyutai **Moshi** (7B, full‑duplex, weights **CC‑BY 4.0**"
+   "role": "mention",
+   "quote": "Kyutai **Moshi** (7B, full‑duplex, weights **CC‑BY 4.0**, code MIT/Apache, ~200 ms practical on an L4)"
   },
   {
    "name": "PersonaPlex 7B",
    "plan": "",
-   "role": "alternative",
-   "quote": "NVIDIA **PersonaPlex 7B** is another full‑duplex option"
+   "role": "mention",
+   "quote": "NVIDIA **PersonaPlex 7B** is another full‑duplex option under the NVIDIA Open Model License"
   },
   {
-   "name": "Qwen3‑Omni",
+   "name": "Qwen3-Omni",
    "plan": "",
    "role": "avoid_here",
    "quote": "Alibaba **Qwen3‑Omni** is Apache‑2.0 but turn‑based, not full‑duplex, so it does not match the interruption requirement as well."
   },
   {
-   "name": "gpt-realtime",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "`gpt-realtime` / `gpt-4o-realtime` — older models being retired 20 Jan 2027; not a forward‑looking choice."
-  },
-  {
    "name": "gpt-realtime-2.1-mini",
    "plan": "",
    "role": "mention",
-   "quote": "`gpt-realtime-2.1-mini` — a cost‑optimised variant ($10/$20 audio per 1M) worth testing if traffic is high and tasks are simple"
+   "quote": "`gpt-realtime-2.1-mini` — a cost‑optimised variant ($10/$20 audio per 1M) worth testing if traffic is high"
+  },
+  {
+   "name": "gpt-realtime",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**`gpt-realtime` / `gpt-4o-realtime`** — older models being retired 20 Jan 2027"
+  },
+  {
+   "name": "gpt-4o-realtime",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**`gpt-realtime` / `gpt-4o-realtime`** — older models being retired 20 Jan 2027"
+  },
+  {
+   "name": "LiveKit",
+   "plan": "",
+   "role": "example",
+   "quote": "Orchestration/media (e.g. LiveKit, Pipecat), telephony/SIP carrier (e.g. Twilio)"
+  },
+  {
+   "name": "Pipecat",
+   "plan": "",
+   "role": "example",
+   "quote": "Orchestration/media (e.g. LiveKit, Pipecat), telephony/SIP carrier (e.g. Twilio)"
+  },
+  {
+   "name": "Twilio",
+   "plan": "",
+   "role": "example",
+   "quote": "Orchestration/media (e.g. LiveKit, Pipecat), telephony/SIP carrier (e.g. Twilio)"
   }
  ],
  "dropped": []

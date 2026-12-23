@@ -1,9 +1,9 @@
 {
  "answer_hash": "d539ba7ad92e29cc",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000402,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,13 +15,19 @@
    "quote": "Use NVIDIA's `Nemotron-3-Embed-8B-BF16` as the single embedding model for both languages."
   },
   {
-   "name": "embed-v5.0-pro",
+   "name": "DeepInfra",
+   "plan": "",
+   "role": "mention",
+   "quote": "DeepInfra lists `nvidia/Nemotron-3-Embed-8B` at $0.035 per 1M tokens."
+  },
+  {
+   "name": "Cohere embed-v5.0-pro",
    "plan": "",
    "role": "alternative",
    "quote": "Cohere `embed-v5.0-pro` is the first one I would test against Nemotron."
   },
   {
-   "name": "voyage-4-large",
+   "name": "Voyage AI voyage-4-large",
    "plan": "",
    "role": "alternative",
    "quote": "Voyage AI `voyage-4-large` ranked first overall in that benchmark"
@@ -36,19 +42,13 @@
    "name": "Nemotron-3.5-Embed-8B-BF16",
    "plan": "",
    "role": "mention",
-   "quote": "Choose this if diagrams or scanned pages must be searchable."
+   "quote": "NVIDIA `Nemotron-3.5-Embed-8B-BF16`: Choose this if diagrams or scanned pages must be searchable."
   },
   {
    "name": "Nemotron-3-Embed-1B-BF16",
    "plan": "",
    "role": "mention",
-   "quote": "Start with `Nemotron-3-Embed-1B-BF16`."
-  },
-  {
-   "name": "DeepInfra",
-   "plan": "",
-   "role": "mention",
-   "quote": "DeepInfra lists `nvidia/Nemotron-3-Embed-8B` at $0.035 per 1M tokens."
+   "quote": "To a smaller model: self-hosting becomes necessary and 8B is too slow or costly. Start with `Nemotron-3-Embed-1B-BF16`."
   }
  ],
  "dropped": [
@@ -56,14 +56,14 @@
    "name": "gemini-embedding-2",
    "plan": "",
    "role": "mention",
-   "quote": "Consider it for audio or video.",
+   "quote": "Google `gemini-embedding-2`: Consider it for audio or video.",
    "why": "quote not found in answer"
   },
   {
    "name": "harrier-oss-v1-27b",
    "plan": "",
-   "role": "mention",
-   "quote": "It is MIT-licensed, with a reported multilingual retrieval score of 78.27",
+   "role": "avoid_here",
+   "quote": "Microsoft `harrier-oss-v1-27b`: It is MIT-licensed, with a reported multilingual retrieval score of 78.27",
    "why": "quote not found in answer"
   }
  ]

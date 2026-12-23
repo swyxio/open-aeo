@@ -1,9 +1,9 @@
 {
  "answer_hash": "3b237246e7b3c1f4",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000474,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -24,50 +24,54 @@
    "name": "CSAA Insurance Group",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional direct-insurer option: CSAA Insurance Group, the insurer behind AAA homeowners"
-  },
-  {
-   "name": "State Farm",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "I would not make a single captive insurer—such as a local State Farm"
-  },
-  {
-   "name": "Farmers",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "such as a local State Farm, Farmers, Allstate, or AAA/CSAA agent"
-  },
-  {
-   "name": "Allstate",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "State Farm, Farmers, Allstate, or AAA/CSAA agent—the primary choice"
+   "quote": "Conditional direct-insurer option: CSAA Insurance Group, the insurer behind AAA homeowners in much of Northern California"
   },
   {
    "name": "California FAIR Plan",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional coverage mechanism: California FAIR Plan plus DIC"
+   "quote": "Conditional coverage mechanism: California FAIR Plan plus DIC. This becomes relevant only if the voluntary market actually declines"
   },
   {
    "name": "Difference-in-conditions (DIC) policy",
    "plan": "",
    "role": "mention",
-   "quote": "plus a separate DIC policy to add the liability, theft, water-damage"
+   "quote": "plus a separate DIC policy to add the liability, theft, water-damage, and other coverage the FAIR Plan leaves out"
   },
   {
    "name": "NFIP",
    "plan": "",
    "role": "mention",
-   "quote": "flood insurance through NFIP or a private flood insurer"
+   "quote": "flood insurance through NFIP or a private flood insurer, and earthquake coverage through the California Earthquake Authority"
   },
   {
    "name": "California Earthquake Authority",
    "plan": "",
    "role": "mention",
-   "quote": "earthquake coverage through the California Earthquake Authority or a private insurer"
+   "quote": "flood insurance through NFIP or a private flood insurer, and earthquake coverage through the California Earthquake Authority"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "State Farm",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "I would not make a single captive insurer such as a local State Farm, Farmers, Allstate",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Farmers",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "I would not make a single captive insurer such as a local State Farm, Farmers, Allstate",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Allstate",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "I would not make a single captive insurer such as a local State Farm, Farmers, Allstate",
+   "why": "quote not found in answer"
+  }
+ ]
 }

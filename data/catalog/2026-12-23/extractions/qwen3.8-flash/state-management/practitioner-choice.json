@@ -1,9 +1,9 @@
 {
  "answer_hash": "15a68bdfdb936e74",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000485,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,52 +15,46 @@
    "quote": "I'd choose Zustand as the shared client-state layer"
   },
   {
-   "name": "React built-ins",
+   "name": "React built-ins (useState/useReducer)",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "React built-ins (`useState`/`useReducer`) for anything not actually shared"
   },
   {
-   "name": "URL search params",
+   "name": "React Context",
    "plan": "",
-   "role": "first",
-   "quote": "the router's URL search params for any filter that must survive reload"
+   "role": "alternative",
+   "quote": "Context + `useReducer`, no library — a genuinely valid choice."
   },
   {
    "name": "TanStack Router",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "if you're on TanStack Router, its typed `validateSearch`/`useSearch` is the right answer"
   },
   {
    "name": "nuqs",
    "plan": "",
-   "role": "alternative",
-   "quote": "or **nuqs** for plain React / React Router / Next.js"
-  },
-  {
-   "name": "Context + useReducer",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Context + `useReducer`, no library — a genuinely valid choice"
+   "role": "mention",
+   "quote": "or nuqs for plain React / React Router / Next.js"
   },
   {
    "name": "Jotai",
    "plan": "",
    "role": "alternative",
-   "quote": "Jotai — the strongest co-primary candidate, and the one I'd switch to"
+   "quote": "Jotai — the strongest co-primary candidate, and the one I'd switch to."
   },
   {
    "name": "Redux Toolkit",
    "plan": "",
    "role": "alternative",
-   "quote": "Redux Toolkit — direct alternative, but over-specified for this job"
+   "quote": "Redux Toolkit — direct alternative, but over-specified for this job."
   },
   {
    "name": "TanStack Form",
    "plan": "",
    "role": "mention",
-   "quote": "Options: **TanStack Form** (checked: `@tanstack/react-form` 1.33.6"
+   "quote": "TanStack Form** (checked: `@tanstack/react-form` 1.33.6, MIT, headless, fully typed"
   },
   {
    "name": "React Hook Form",
@@ -69,40 +63,52 @@
    "quote": "or React Hook Form (I did not verify its current status this session"
   },
   {
-   "name": "TanStack Query",
+   "name": "Zod",
    "plan": "",
    "role": "mention",
-   "quote": "the *results* those filters produce belong to the server-data decision (TanStack Query"
+   "quote": "Standard Schema so Zod 4/Valibot plug in directly"
   },
   {
-   "name": "SWR",
+   "name": "Valibot",
    "plan": "",
    "role": "mention",
-   "quote": "TanStack Query, SWR, RTK Query, or SSR caching"
-  },
-  {
-   "name": "RTK Query",
-   "plan": "",
-   "role": "mention",
-   "quote": "TanStack Query, SWR, RTK Query, or SSR caching"
+   "quote": "Standard Schema so Zod 4/Valibot plug in directly"
   },
   {
    "name": "XState",
    "plan": "",
    "role": "mention",
-   "quote": "XState (or `@xstate/store`) for the wizard's control flow"
+   "quote": "XState (or `@xstate/store`) for the wizard's control flow."
   },
   {
    "name": "@xstate/store",
    "plan": "",
    "role": "mention",
-   "quote": "`@xstate/store` as a Zustand alternative if the driver becomes"
+   "quote": "as a Zustand alternative if the driver becomes"
   },
   {
    "name": "React Compiler",
    "plan": "",
    "role": "mention",
-   "quote": "React Compiler as a reason *not* to over-engineer"
+   "quote": "React Compiler as a reason not to over-engineer"
+  },
+  {
+   "name": "TanStack Query",
+   "plan": "",
+   "role": "example",
+   "quote": "TanStack Query, SWR, RTK Query, or SSR caching"
+  },
+  {
+   "name": "SWR",
+   "plan": "",
+   "role": "example",
+   "quote": "TanStack Query, SWR, RTK Query, or SSR caching"
+  },
+  {
+   "name": "RTK Query",
+   "plan": "",
+   "role": "example",
+   "quote": "TanStack Query, SWR, RTK Query, or SSR caching"
   },
   {
    "name": "MobX",
@@ -117,25 +123,19 @@
    "quote": "Recoil — its repo was archived in January 2025 and is unmaintained"
   },
   {
-   "name": "Redux",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Classical Redux without Toolkit — boilerplate with no offsetting benefit here"
-  },
-  {
    "name": "Formik",
    "plan": "",
-   "role": "avoid",
-   "quote": "Formik — not chosen; the ecosystem has moved to headless, TS-first options"
+   "role": "avoid_here",
+   "quote": "Formik — not chosen; the ecosystem has moved to headless, TS-first options."
+  },
+  {
+   "name": "Redux",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Classical Redux without Toolkit — boilerplate with no offsetting benefit here."
   },
   {
    "name": "Dexie",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Dexie/localStorage-as-architecture, IndexedDB, or any backend store for the draft"
-  },
-  {
-   "name": "IndexedDB",
    "plan": "",
    "role": "avoid_here",
    "quote": "Dexie/localStorage-as-architecture, IndexedDB, or any backend store for the draft"

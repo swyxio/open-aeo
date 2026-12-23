@@ -1,9 +1,9 @@
 {
  "answer_hash": "39dc9f08afd9a303",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000546,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,64 +15,82 @@
    "quote": "Primary offering: Google DeepMind's Gemini, Pro tier, accessed as a managed API"
   },
   {
-   "name": "gemini-2.5-pro",
-   "plan": "",
-   "role": "first",
-   "quote": "with `gemini-2.5-pro` as the version I can name from verified documentation"
-  },
-  {
    "name": "Gemini API",
    "plan": "",
    "role": "mention",
-   "quote": "the **Gemini API** (`generativelanguage.googleapis.com`, Google AI for Developers)"
+   "quote": "two independent serving routes are documented — the Gemini API"
   },
   {
-   "name": "Gemini on Vertex AI",
+   "name": "Vertex AI",
    "plan": "",
    "role": "mention",
-   "quote": "**Gemini on Vertex AI / the \"Gemini platform\"** on Google Cloud"
+   "quote": "Gemini on Vertex AI / the \"Gemini platform\" on Google Cloud"
   },
   {
-   "name": "TimeLens2-8B",
+   "name": "Gemini 3.1 Pro",
    "plan": "",
    "role": "mention",
-   "quote": "an open-weight specialist grounder — **TimeLens2-8B** — added as a second, self-hosted component"
+   "quote": "\"Gemini 3.1 Pro\" preview appearing in current benchmark tables"
   },
   {
    "name": "Qwen3-VL",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that meets the stated requirements today (complete substitute, not a component): Qwen3-VL, Apache-2.0 open weights."
+   "quote": "Direct alternative that meets the stated requirements today (complete substitute, not a component): Qwen3-VL, Apache-2.0 open weights"
   },
   {
-   "name": "TimeLens-8B",
+   "name": "TimeLens2-8B",
    "plan": "",
    "role": "mention",
-   "quote": "Older sibling **TencentARC/TimeLens-8B** shows **BSD-3-Clause** on Hugging Face"
+   "quote": "Complementary component, not a complete solution: TimeLens2-8B (or TimeLens-8B)"
   },
   {
-   "name": "TwelveLabs Pegasus",
-   "plan": "1.6",
+   "name": "TencentARC/TimeLens-8B",
+   "plan": "",
    "role": "mention",
-   "quote": "Conditional option, relevant if requirements shift toward \"buy the pipeline, not the model\": TwelveLabs Pegasus 1.6."
+   "quote": "Older sibling TencentARC/TimeLens-8B shows BSD-3-Clause on Hugging Face"
+  },
+  {
+   "name": "TwelveLabs Pegasus 1.6",
+   "plan": "",
+   "role": "mention",
+   "quote": "Conditional option, relevant if requirements shift toward \"buy the pipeline, not the model\": TwelveLabs Pegasus 1.6"
+  },
+  {
+   "name": "Veo",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Video generation models (Veo/Sora-class): excluded by the requirement itself"
+  },
+  {
+   "name": "Sora",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Video generation models (Veo/Sora-class): excluded by the requirement itself"
   },
   {
    "name": "GPT-5.5",
    "plan": "",
    "role": "avoid_here",
-   "quote": "I verified that the **GPT-5.5 API model lists input modalities as text and image only**"
+   "quote": "verified dead end for GPT-5.5 (inputs: text, image)"
   },
   {
    "name": "video_read",
    "plan": "",
    "role": "mention",
-   "quote": "OpenAI's `video_read` tool (agentic metadata/frames/audio reads, client-side or server-side) is the interesting *future* path here"
+   "quote": "OpenAI's `video_read` tool (agentic metadata/frames/audio reads, client-side or server-side)"
   },
   {
    "name": "Claude",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Treat as **unverified — do not select on this basis.**"
+   "quote": "Treat as unverified — do not select on this basis"
+  },
+  {
+   "name": "Whisper",
+   "plan": "",
+   "role": "example",
+   "quote": "ASR stage (Whisper-class or equivalent): a legitimate complement if speech carries the answer"
   }
  ],
  "dropped": []

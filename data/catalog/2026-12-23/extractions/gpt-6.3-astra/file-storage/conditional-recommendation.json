@@ -1,9 +1,9 @@
 {
  "answer_hash": "b58303a816894a30",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00022,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,43 +12,25 @@
    "name": "Amazon S3",
    "plan": "S3 Standard",
    "role": "first",
-   "quote": "Choose Amazon S3, using the S3 Standard storage class, with private buckets and application-controlled authorization."
+   "quote": "**Choose Amazon S3, using the S3 Standard storage class, with private buckets and application-controlled authorization.**"
   },
   {
    "name": "Cloudflare R2",
    "plan": "",
    "role": "alternative",
-   "quote": "I would choose Cloudflare R2 instead if outbound download traffic becomes a significant cost driver"
+   "quote": "**Cloudflare R2 is the strongest direct alternative I would evaluate**, especially if download bandwidth is expensive."
   },
   {
    "name": "S3 Glacier",
    "plan": "",
    "role": "mention",
-   "quote": "I would consider transitioning eligible objects into an appropriate S3 Glacier storage class"
-  },
-  {
-   "name": "upload widget",
-   "plan": "",
-   "role": "mention",
-   "quote": "I would initially avoid purchasing an upload widget, media-processing platform or CDN"
-  },
-  {
-   "name": "media transformation service",
-   "plan": "",
-   "role": "mention",
-   "quote": "I would initially avoid purchasing an upload widget, media-processing platform or CDN"
-  },
-  {
-   "name": "CDN",
-   "plan": "",
-   "role": "mention",
-   "quote": "I would initially avoid purchasing an upload widget, media-processing platform or CDN"
+   "quote": "| **S3 Glacier storage classes** | Conditional future option | A substantial proportion of files becomes archival and retrieval delays are acceptable. |"
   },
   {
    "name": "Application-server local filesystem",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Application-server local filesystem | Rejected approach"
+   "quote": "| Application-server local filesystem | Rejected approach | I would reconsider only for a materially different deployment with independently managed durable storage and recovery. |"
   }
  ],
  "dropped": []

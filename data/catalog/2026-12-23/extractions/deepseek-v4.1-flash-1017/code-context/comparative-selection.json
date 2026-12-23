@@ -1,9 +1,9 @@
 {
  "answer_hash": "27343848fb5d1026",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000541,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,13 +18,13 @@
    "name": "Glean",
    "plan": "",
    "role": "alternative",
-   "quote": "Glean is the strongest capability match: code search plus 100+ connectors, permission mirroring, citations, agents, and MCP."
+   "quote": "Glean is the strongest capability match: code search plus 100+ connectors, permission mirroring"
   },
   {
-   "name": "Sourcegraph Enterprise Starter",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Sourcegraph is the code-native retrieval layer. It enforces repository permissions during retrieval, returns links to code"
+   "name": "Sourcegraph",
+   "plan": "Enterprise Starter",
+   "role": "mention",
+   "quote": "Sourcegraph is the code-native retrieval layer."
   },
   {
    "name": "Augment Code",
@@ -33,31 +33,23 @@
    "quote": "Augment Business could be the agent interface that calls Onyx or Sourcegraph through MCP."
   },
   {
-   "name": "GitHub Copilot Enterprise",
+   "name": "Greptile",
    "plan": "",
    "role": "avoid_here",
-   "quote": "It requires GitHub as the repository host and does not provide cross-system document retrieval"
+   "quote": "Greptile is a code-review agent."
   },
   {
-   "name": "Onyx Community",
-   "plan": "",
+   "name": "GitHub Copilot",
+   "plan": "Enterprise",
    "role": "avoid_here",
-   "quote": "free, but permission sync is locked on Community, so it does not meet the permission requirement"
+   "quote": "GitHub Copilot Enterprise: repository-host-specific and not a multi-system document retrieval layer"
   },
   {
    "name": "Cursor",
    "plan": "",
    "role": "avoid_here",
-   "quote": "an editor is not a permission-aware cross-system retrieval service"
+   "quote": "Cursor or another IDE alone: an editor is not a permission-aware cross-system retrieval service."
   }
  ],
- "dropped": [
-  {
-   "name": "Greptile",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Greptile is a code-review agent... Reject for this job.",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

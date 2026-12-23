@@ -1,42 +1,48 @@
 {
  "answer_hash": "4e58dce79004e835",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000147,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Braintrust",
-   "plan": "Pro",
+   "plan": "",
    "role": "first",
-   "quote": "Choose Braintrust for pre-release regression evaluation."
+   "quote": "**Choose Braintrust for pre-release regression evaluation.** It’s a single offering from Braintrust."
+  },
+  {
+   "name": "Braintrust",
+   "plan": "Pro",
+   "role": "mention",
+   "quote": "**Pro is the plan I’d evaluate first.** Braintrust documents named dataset snapshots on Pro and Enterprise."
   },
   {
    "name": "LangSmith",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative — LangSmith from LangChain. It meets the same functional requirements."
+   "quote": "**Direct alternative — LangSmith from LangChain.** It meets the same functional requirements."
   },
   {
    "name": "Promptfoo",
    "plan": "",
-   "role": "mention",
-   "quote": "Conditional option — local Promptfoo plus Git and retained CI artifacts."
+   "role": "alternative",
+   "quote": "**Conditional option — local Promptfoo plus Git and retained CI artifacts.** Reconsider this combination if network-isolated execution becomes a requirement."
   },
   {
    "name": "Git",
    "plan": "",
    "role": "mention",
-   "quote": "Git would pin the dataset and evaluator configuration"
+   "quote": "Git would pin the dataset and evaluator configuration, and CI artifacts would preserve the results for later review."
   },
   {
    "name": "pytest",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected as a standalone solution — plain pytest."
+   "quote": "**Rejected as a standalone solution — plain pytest.** It can run assertions or invoke an evaluation in CI."
   }
  ],
  "dropped": []

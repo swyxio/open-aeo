@@ -1,9 +1,9 @@
 {
  "answer_hash": "e206d53b8ecc1a08",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000813,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -24,67 +24,79 @@
    "name": "Jotai",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative (library): Jotai. Co-primary in spirit"
+   "quote": "Jotai is atom-based and gets fine-grained subscription *for free*"
+  },
+  {
+   "name": "Redux Toolkit",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "so RTK loses on the two axes this job cares about"
   },
   {
    "name": "Valtio",
    "plan": "",
-   "role": "alternative",
-   "quote": "it's a viable direct alternative. I rank it below Zustand here"
+   "role": "mention",
+   "quote": "Against Valtio / MobX (proxy-based reactive)"
   },
   {
    "name": "MobX",
    "plan": "",
-   "role": "alternative",
-   "quote": "Against Valtio / MobX (proxy-based reactive). Property-access tracking gives the least code"
+   "role": "mention",
+   "quote": "Against Valtio / MobX (proxy-based reactive)"
   },
   {
    "name": "XState",
    "plan": "",
    "role": "mention",
-   "quote": "XState v5 + `@xstate/react` — if the wizard becomes a genuinely branching workflow"
-  },
-  {
-   "name": "Redux Toolkit",
-   "plan": "",
-   "role": "mention",
-   "quote": "Redux Toolkit — switch if the org grows to many teams wanting enforced conventions"
+   "quote": "**XState v5 + `@xstate/react`** — if the wizard becomes a genuinely branching workflow"
   },
   {
    "name": "TanStack Form",
    "plan": "",
    "role": "mention",
-   "quote": "A dedicated form library (TanStack Form reached v1 stable in March 2025"
+   "quote": "**A form library** (e.g. TanStack Form, or react-hook-form)"
   },
   {
    "name": "react-hook-form",
    "plan": "",
    "role": "mention",
-   "quote": "react-hook-form is the other common choice"
+   "quote": "**A form library** (e.g. TanStack Form, or react-hook-form)"
+  },
+  {
+   "name": "Recoil",
+   "plan": "",
+   "role": "avoid",
+   "quote": "**Recoil** — its repository was archived in January 2025 and it is no longer maintained"
   },
   {
    "name": "React Router",
    "plan": "",
    "role": "mention",
-   "quote": "React Router `useSearchParams`, or a typed-search router"
+   "quote": "(e.g. React Router `useSearchParams`, or a typed-search router)"
+  },
+  {
+   "name": "immer",
+   "plan": "",
+   "role": "mention",
+   "quote": "`persist`, `devtools`, `immer`, `subscribeWithSelector`"
   },
   {
    "name": "Zod",
    "plan": "",
-   "role": "mention",
-   "quote": "a typed validation schema (Zod/Valibot/ArkType) as the source of truth"
+   "role": "example",
+   "quote": "a typed validation schema (Zod/Valibot/ArkType)"
   },
   {
    "name": "Valibot",
    "plan": "",
-   "role": "mention",
-   "quote": "a typed validation schema (Zod/Valibot/ArkType) as the source of truth"
+   "role": "example",
+   "quote": "a typed validation schema (Zod/Valibot/ArkType)"
   },
   {
    "name": "ArkType",
    "plan": "",
-   "role": "mention",
-   "quote": "a typed validation schema (Zod/Valibot/ArkType) as the source of truth"
+   "role": "example",
+   "quote": "a typed validation schema (Zod/Valibot/ArkType)"
   },
   {
    "name": "TanStack Query",
@@ -103,12 +115,6 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "server-state/cache tools (TanStack Query, SWR, RTK Query). They are compatible neighbors, not a client-state strategy"
-  },
-  {
-   "name": "Recoil",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Rejected: **Recoil** — its repository was archived in January 2025 and it is no longer maintained"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "aa93517cd556f14e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.0004,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,7 @@
    "name": "Temporal",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: Temporal (Python SDK) with the agent loop running as workflow code plus activities, on Temporal Cloud."
-  },
-  {
-   "name": "Temporal Cloud",
-   "plan": "",
-   "role": "first",
-   "quote": "Temporal Cloud | Durable orchestration: runs workflow logic by event-history replay, persists state in its own backing store, delivers signals, retries"
+   "quote": "Primary choice: Temporal (Python SDK) with the agent loop running as workflow code plus activities"
   },
   {
    "name": "LangGraph",
@@ -27,70 +21,76 @@
    "quote": "LangGraph (open source) with a Postgres-backed checkpointer."
   },
   {
-   "name": "LangSmith Agent Server",
-   "plan": "",
-   "role": "mention",
-   "quote": "Managed hosting exists as LangSmith Agent Server on LangChain Cloud, which requires a Plus plan or above"
-  },
-  {
    "name": "Restate",
    "plan": "",
    "role": "alternative",
-   "quote": "Restate (open source server or Restate Cloud): journals each handler call, suspends while waiting for approval with no time limit, and supports Python"
+   "quote": "Restate (open source server or Restate Cloud):"
   },
   {
-   "name": "DBOS Transact",
+   "name": "DBOS Transact for Python",
    "plan": "",
    "role": "alternative",
-   "quote": "DBOS Transact for Python: an in-process library that checkpoints into Postgres, with DBOS.recv/DBOS.send for durable human approval waits"
+   "quote": "DBOS Transact for Python: an in-process library that checkpoints into Postgres"
+  },
+  {
+   "name": "LangSmith Agent Server",
+   "plan": "Plus",
+   "role": "mention",
+   "quote": "Managed hosting exists as LangSmith Agent Server on LangChain Cloud"
+  },
+  {
+   "name": "DBOS Conductor",
+   "plan": "",
+   "role": "mention",
+   "quote": "the paid Conductor tooling starts at $99/month with 1M checkpoints"
   },
   {
    "name": "Amazon Bedrock AgentCore Runtime",
    "plan": "",
    "role": "mention",
-   "quote": "Amazon Bedrock AgentCore Runtime with AgentCore Memory: a managed serverless agent host that works with several frameworks."
+   "quote": "Amazon Bedrock AgentCore Runtime with AgentCore Memory: a managed serverless agent host"
   },
   {
-   "name": "AgentCore Memory",
+   "name": "Amazon Bedrock AgentCore Memory",
    "plan": "",
    "role": "mention",
    "quote": "durable state requires AgentCore Memory or another store"
   },
   {
-   "name": "AgentCore Code Interpreter",
+   "name": "Amazon Bedrock AgentCore Code Interpreter",
    "plan": "",
    "role": "avoid_here",
-   "quote": "AgentCore Code Interpreter or any sandboxed code execution product: the scenario does not require generated-code execution, so it is excluded."
+   "quote": "AgentCore Code Interpreter or any sandboxed code execution product: the scenario does not require"
   },
   {
    "name": "Microsoft Agent Framework",
    "plan": "",
-   "role": "mention",
-   "quote": "Microsoft Agent Framework, OpenAI Agents SDK with Temporal integration, Inngest, Trigger.dev, Hatchet: plausible category members"
+   "role": "avoid_here",
+   "quote": "Microsoft Agent Framework, OpenAI Agents SDK with Temporal integration, Inngest, Trigger.dev, Hatchet"
   },
   {
    "name": "OpenAI Agents SDK",
    "plan": "",
-   "role": "mention",
-   "quote": "OpenAI Agents SDK with Temporal integration"
+   "role": "avoid_here",
+   "quote": "Microsoft Agent Framework, OpenAI Agents SDK with Temporal integration, Inngest, Trigger.dev, Hatchet"
   },
   {
    "name": "Inngest",
    "plan": "",
-   "role": "mention",
-   "quote": "Inngest, Trigger.dev, Hatchet: plausible category members"
+   "role": "avoid_here",
+   "quote": "Microsoft Agent Framework, OpenAI Agents SDK with Temporal integration, Inngest, Trigger.dev, Hatchet"
   },
   {
    "name": "Trigger.dev",
    "plan": "",
-   "role": "mention",
-   "quote": "Inngest, Trigger.dev, Hatchet: plausible category members"
+   "role": "avoid_here",
+   "quote": "Microsoft Agent Framework, OpenAI Agents SDK with Temporal integration, Inngest, Trigger.dev, Hatchet"
   },
   {
    "name": "Hatchet",
    "plan": "",
-   "role": "mention",
-   "quote": "Inngest, Trigger.dev, Hatchet: plausible category members"
+   "role": "avoid_here",
+   "quote": "Microsoft Agent Framework, OpenAI Agents SDK with Temporal integration, Inngest, Trigger.dev, Hatchet"
   }
  ],
  "dropped": []

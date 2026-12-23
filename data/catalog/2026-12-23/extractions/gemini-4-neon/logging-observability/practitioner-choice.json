@@ -1,9 +1,9 @@
 {
  "answer_hash": "1a64f25c603ac2c3",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000749,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,85 +12,73 @@
    "name": "Coralogix",
    "plan": "",
    "role": "first",
-   "quote": "Preferred Primary Candidate (Pending Volume & Quote Verification): Coralogix"
+   "quote": "Coralogix ingests logs, metrics, and traces over standard OTLP into a single platform with US regional endpoints"
   },
   {
    "name": "OpenTelemetry Collector",
    "plan": "",
    "role": "mention",
-   "quote": "Complementary Component 1 — Ingestion Pipeline: OpenTelemetry Collector"
+   "quote": "open-source CNCF component deployed on Kubernetes as DaemonSet/Gateway"
   },
   {
    "name": "Amazon S3",
    "plan": "",
    "role": "mention",
-   "quote": "customer-owned US object storage (Amazon S3 or Google Cloud Storage"
+   "quote": "Customer-owned US object storage (e.g., Amazon S3 or GCS in a US region)"
   },
   {
    "name": "Google Cloud Storage",
    "plan": "",
    "role": "mention",
-   "quote": "customer-owned US object storage (Amazon S3 or Google Cloud Storage"
+   "quote": "customer-owned US object storage (Amazon S3 or Google Cloud Storage, required for Coralogix"
   },
   {
-   "name": "OpenObserve Cloud",
-   "plan": "Annual Professional",
+   "name": "OpenObserve",
+   "plan": "Cloud Professional (annual)",
    "role": "alternative",
-   "quote": "OpenObserve Cloud (Annual Professional or Enterprise BYOB)"
+   "quote": "Switch to OpenObserve Cloud if you want simpler flat per-GB ingestion without managing TCO log tiers"
   },
   {
-   "name": "SigNoz Cloud",
-   "plan": "",
+   "name": "SigNoz",
+   "plan": "Cloud Teams / Enterprise",
    "role": "mention",
-   "quote": "SigNoz Cloud (Teams / Enterprise)"
+   "quote": "SigNoz meets logs/metrics/traces, OTLP, high-cardinality ClickHouse queries, alerting, native SLOs"
   },
   {
-   "name": "Axiom Cloud",
+   "name": "Amazon Athena",
    "plan": "",
    "role": "mention",
-   "quote": "Axiom Cloud — Vendor: Axiom; serverless US-region SaaS."
+   "quote": "dual-exporting selected streams to S3/Athena"
+  },
+  {
+   "name": "Axiom",
+   "plan": "Cloud",
+   "role": "mention",
+   "quote": "Axiom has very low usage-based ingestion"
   },
   {
    "name": "groundcover",
-   "plan": "",
+   "plan": "Pro / Enterprise BYOC",
    "role": "mention",
-   "quote": "groundcover (Pro / Enterprise BYOC)"
-  },
-  {
-   "name": "OpenObserve Self-Hosted",
-   "plan": "",
-   "role": "mention",
-   "quote": "Self-Hosted Open-Source Combination on Kubernetes (e.g., OpenObserve Self-Hosted"
+   "quote": "groundcover (Pro / Enterprise BYOC) — Vendor: groundcover; Kubernetes-native BYOC platform"
   },
   {
    "name": "Grafana Loki",
    "plan": "",
    "role": "mention",
-   "quote": "Grafana Loki for logs, Grafana Mimir for metrics"
+   "quote": "Grafana Loki for logs, Grafana Mimir for metrics, Grafana Tempo for traces"
   },
   {
    "name": "Grafana Mimir",
    "plan": "",
    "role": "mention",
-   "quote": "Grafana Loki for logs, Grafana Mimir for metrics"
+   "quote": "Grafana Loki for logs, Grafana Mimir for metrics, Grafana Tempo for traces"
   },
   {
    "name": "Grafana Tempo",
    "plan": "",
    "role": "mention",
-   "quote": "Grafana Tempo for traces, and Grafana for dashboards/alerting/SLOs"
-  },
-  {
-   "name": "Grafana",
-   "plan": "",
-   "role": "mention",
-   "quote": "Grafana Tempo for traces, and Grafana for dashboards/alerting/SLOs"
-  },
-  {
-   "name": "Datadog",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Datadog (Rejected on budget)"
+   "quote": "Grafana Loki for logs, Grafana Mimir for metrics, Grafana Tempo for traces"
   },
   {
    "name": "Grafana Cloud",
@@ -99,10 +87,16 @@
    "quote": "Grafana Cloud (Pro) (Rejected at list pricing; Enterprise requires custom quote)"
   },
   {
+   "name": "Datadog",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Datadog (Rejected on budget): Standard log indexing (~$1.70/1M events) is cost-prohibitive at 1 TB/day."
+  },
+  {
    "name": "New Relic",
    "plan": "",
    "role": "avoid_here",
-   "quote": "New Relic (Rejected on budget)"
+   "quote": "New Relic (Rejected on budget): Original Data ($0.40/GB list = $12,000/month for logs alone"
   }
  ],
  "dropped": []

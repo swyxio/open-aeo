@@ -1,9 +1,9 @@
 {
  "answer_hash": "9354575caf9c946e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000405,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,13 +18,13 @@
    "name": "Chainguard Containers",
    "plan": "Enterprise",
    "role": "alternative",
-   "quote": "Chainguard Containers (Enterprise plan) — the co-primary candidate on technical merit, whose budget fit I could not verify."
+   "quote": "Chainguard Containers (Enterprise plan) — the co-primary candidate on technical merit"
   },
   {
    "name": "Red Hat Hardened Images",
    "plan": "",
-   "role": "alternative",
-   "quote": "Red Hat Hardened Images — the conditional option that becomes relevant only if \"committed time to fix\" relaxes."
+   "role": "mention",
+   "quote": "Red Hat Hardened Images — the conditional option that becomes relevant only if"
   },
   {
    "name": "Iron Bank",
@@ -33,28 +33,16 @@
    "quote": "Iron Bank / Platform One — illustrative, and rejected for this buyer."
   },
   {
-   "name": "Docker Hardened Images",
-   "plan": "Community",
-   "role": "avoid_here",
-   "quote": "Docker DHI Community — rejected for production, as above: no SLA, no FIPS."
-  },
-  {
    "name": "Docker Scout",
    "plan": "",
    "role": "mention",
-   "quote": "Docker Scout is bundled with Select on your mirrored DHI repos, so it is free to use"
+   "quote": "Docker Scout is bundled with Select on your mirrored DHI repos"
   },
   {
-   "name": "Trivy",
+   "name": "Chainguard Libraries",
    "plan": "",
    "role": "mention",
-   "quote": "any scanner you already run (Trivy, Grype, etc.) works since SBOMs are CycloneDX + SPDX"
-  },
-  {
-   "name": "Grype",
-   "plan": "",
-   "role": "mention",
-   "quote": "any scanner you already run (Trivy, Grype, etc.) works since SBOMs are CycloneDX + SPDX"
+   "quote": "**Chainguard Libraries** (Python/Java/JavaScript dependency patching) is a genuinely relevant"
   },
   {
    "name": "Kyverno",
@@ -63,16 +51,22 @@
    "quote": "a cosign-based admission policy (Kyverno / policy-controller) so unsigned or un-attested images cannot deploy"
   },
   {
-   "name": "policy-controller",
+   "name": "Sigstore policy-controller",
    "plan": "",
    "role": "mention",
    "quote": "a cosign-based admission policy (Kyverno / policy-controller) so unsigned or un-attested images cannot deploy"
   },
   {
-   "name": "Chainguard Libraries",
+   "name": "Trivy",
    "plan": "",
-   "role": "mention",
-   "quote": "Chainguard Libraries (Python/Java/JavaScript dependency patching) is a genuinely relevant future add-on"
+   "role": "example",
+   "quote": "any scanner you already run (Trivy, Grype, etc.) works since SBOMs are CycloneDX + SPDX"
+  },
+  {
+   "name": "Grype",
+   "plan": "",
+   "role": "example",
+   "quote": "any scanner you already run (Trivy, Grype, etc.) works since SBOMs are CycloneDX + SPDX"
   }
  ],
  "dropped": []

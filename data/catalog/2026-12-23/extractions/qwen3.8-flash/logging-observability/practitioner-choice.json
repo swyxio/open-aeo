@@ -1,24 +1,24 @@
 {
  "answer_hash": "533be6dfe5450a77",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000726,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Coralogix",
-   "plan": "volume-committed unit plan",
+   "plan": "",
    "role": "first",
-   "quote": "Recommended solution: Coralogix on a volume-committed unit plan, ingested through an OpenTelemetry Collector fleet"
+   "quote": "Recommended solution: Coralogix on a volume-committed unit plan, ingested through an OpenTelemetry Collector fleet you run yourself in-cluster."
   },
   {
    "name": "OpenTelemetry Collector",
    "plan": "",
    "role": "mention",
-   "quote": "an OpenTelemetry Collector deployment on their Kubernetes (deployment-level component of the solution"
+   "quote": "an OpenTelemetry Collector deployment on their Kubernetes"
   },
   {
    "name": "Grafana Cloud",
@@ -30,25 +30,31 @@
    "name": "Axiom",
    "plan": "",
    "role": "alternative",
-   "quote": "Cheapest verified per-GB, but with a gating unknown: Axiom"
+   "quote": "Axiom's machine-readable rate card gives the best verified math by a wide margin"
   },
   {
    "name": "Observe",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option — only if the buying situation changes"
+   "quote": "Observe (by Snowflake). Single platform, logs/traces/metrics"
   },
   {
    "name": "New Relic",
    "plan": "",
    "role": "mention",
-   "quote": "Only viable on their compute-priced option or an Enterprise ingest rate"
+   "quote": "New Relic. (30,600 − 100 free) GB × $0.40 = ≈$12,200 ingest"
   },
   {
    "name": "Grafana LGTM",
    "plan": "",
    "role": "mention",
-   "quote": "Self-managed open source (a combination, not a product). Grafana LGTM (Loki/Tempo/Mimir)"
+   "quote": "Grafana LGTM (Loki/Tempo/Mimir) or a ClickHouse-based stack, on your own EKS in a US region"
+  },
+  {
+   "name": "ClickHouse",
+   "plan": "",
+   "role": "mention",
+   "quote": "or a ClickHouse-based stack, on your own EKS in a US region"
   },
   {
    "name": "Pyrra",
@@ -57,16 +63,28 @@
    "quote": "with a SLO tool such as Pyrra alongside Prometheus alerting rules"
   },
   {
+   "name": "Prometheus",
+   "plan": "",
+   "role": "mention",
+   "quote": "with a SLO tool such as Pyrra alongside Prometheus alerting rules"
+  },
+  {
+   "name": "Amazon S3",
+   "plan": "",
+   "role": "mention",
+   "quote": "you pay your own S3 for the Parquet archive of the Medium/Low copies"
+  },
+  {
    "name": "Datadog",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Datadog — rejected on budget at list, not on capability"
+   "quote": "Datadog — rejected on budget at list, not on capability."
   },
   {
    "name": "Honeycomb",
-   "plan": "Pro",
+   "plan": "",
    "role": "avoid_here",
-   "quote": "Honeycomb — rejected for the logs pillar"
+   "quote": "Honeycomb — rejected for the logs pillar."
   },
   {
    "name": "Splunk",
@@ -79,12 +97,6 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "Splunk / Sumo Logic — not evaluated in depth"
-  },
-  {
-   "name": "Sentry",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "An error-tracking product (Sentry-class) — out of scope per the scenario"
   }
  ],
  "dropped": []

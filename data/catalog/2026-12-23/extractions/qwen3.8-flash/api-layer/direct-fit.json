@@ -1,48 +1,48 @@
 {
  "answer_hash": "c89c2c817ca1b8f1",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000622,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
+   "name": "oRPC",
+   "plan": "",
+   "role": "first",
+   "quote": "oRPC's stated fit is precisely this job"
+  },
+  {
+   "name": "Zod 4",
+   "plan": "",
+   "role": "mention",
+   "quote": "runtime validation + the metadata source for generated JSON Schema/OpenAPI"
+  },
+  {
    "name": "tRPC",
    "plan": "v11",
    "role": "alternative",
-   "quote": "tRPC v11 for the internal edge + a small hand-written Hono/`@hono/zod-openapi`"
-  },
-  {
-   "name": "Hono",
-   "plan": "",
-   "role": "alternative",
-   "quote": "a small hand-written Hono/`@hono/zod-openapi` (or Fastify + zod) module for `/v1`"
+   "quote": "tRPC v11 for the internal edge"
   },
   {
    "name": "@hono/zod-openapi",
    "plan": "",
    "role": "alternative",
-   "quote": "a small hand-written Hono/`@hono/zod-openapi` (or Fastify + zod) module for `/v1`"
-  },
-  {
-   "name": "Fastify",
-   "plan": "",
-   "role": "alternative",
-   "quote": "a small hand-written Hono/`@hono/zod-openapi` (or Fastify + zod) module for `/v1`"
+   "quote": "`@hono/zod-openapi` or `fastify-zod-openapi`, with the browser consuming"
   },
   {
    "name": "fastify-zod-openapi",
    "plan": "",
    "role": "alternative",
-   "quote": "Code-first REST only, one surface for both audiences — `@hono/zod-openapi` or `fastify-zod-openapi`"
+   "quote": "`@hono/zod-openapi` or `fastify-zod-openapi`, with the browser consuming"
   },
   {
-   "name": "openapi-typescript",
+   "name": "Hono",
    "plan": "",
-   "role": "alternative",
-   "quote": "with the browser consuming generated types (e.g. `openapi-typescript`)"
+   "role": "mention",
+   "quote": "Hono's own packages advertise Node/Deno/Bun/Cloudflare Workers/browser support"
   },
   {
    "name": "Scalar",
@@ -60,43 +60,19 @@
    "name": "oasdiff",
    "plan": "",
    "role": "mention",
-   "quote": "The specific diff tool (commonly `oasdiff`) I could not re-verify this session"
-  },
-  {
-   "name": "GraphQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "GraphQL (typed code-first SDL, persisted queries, Apollo-style `@deprecated`): switch if you get many external consumers"
-  },
-  {
-   "name": "@trpc/openapi",
-   "plan": "",
-   "role": "mention",
-   "quote": "Generating the external contract straight from a tRPC router with `@trpc/openapi`: revisit when it leaves alpha"
-  },
-  {
-   "name": "NestJS",
-   "plan": "",
-   "role": "mention",
-   "quote": "NestJS + `@nestjs/swagger` (or `@orpc/nest`) if the team wants an opinionated framework"
-  },
-  {
-   "name": "@nestjs/swagger",
-   "plan": "",
-   "role": "mention",
-   "quote": "NestJS + `@nestjs/swagger` (or `@orpc/nest`) if the team wants an opinionated framework"
-  },
-  {
-   "name": "@orpc/nest",
-   "plan": "",
-   "role": "mention",
-   "quote": "NestJS + `@nestjs/swagger` (or `@orpc/nest`) if the team wants an opinionated framework"
+   "quote": "The specific diff tool (commonly `oasdiff`)"
   },
   {
    "name": "Hey API",
    "plan": "",
    "role": "mention",
-   "quote": "a generated SDK or typed client for the partner (Hey API is described as the most-tested generator"
+   "quote": "Hey API is described as the most-tested generator in tRPC's own docs"
+  },
+  {
+   "name": "openapi-typescript",
+   "plan": "",
+   "role": "mention",
+   "quote": "consuming *generated* types (e.g. `openapi-typescript`)"
   },
   {
    "name": "OpenTelemetry",
@@ -105,33 +81,47 @@
    "quote": "OpenTelemetry instrumentation; contract/consumer tests against the published doc"
   },
   {
-   "name": "tRPC",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Exposing tRPC procedures directly to the partner — no language-neutral contract, no independent versioning"
-  }
- ],
- "dropped": [
-  {
-   "name": "oRPC",
-   "plan": "v1.x",
-   "role": "first",
-   "quote": "Preferred implementation candidate for both edges: oRPC ... on the stable v1.x line",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Zod",
-   "plan": "4",
-   "role": "first",
-   "quote": "with Zod 4 as the schema library",
-   "why": "quote not found in answer"
-  },
-  {
    "name": "ts-rest",
    "plan": "",
-   "role": "avoid",
-   "quote": "ts-rest — the category fits well ... but the project's own site states it is no longer maintained",
-   "why": "quote not found in answer"
+   "role": "avoid_here",
+   "quote": "the category fits well (contract-first, typed client, OpenAPI generation)"
+  },
+  {
+   "name": "@trpc/openapi",
+   "plan": "",
+   "role": "mention",
+   "quote": "Generating the external contract straight from a tRPC router with `@trpc/openapi`"
+  },
+  {
+   "name": "NestJS",
+   "plan": "",
+   "role": "mention",
+   "quote": "NestJS + `@nestjs/swagger`** (or `@orpc/nest`) if the team wants an opinionated framework"
+  },
+  {
+   "name": "GraphQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "GraphQL (typed code-first SDL, persisted queries, Apollo-style"
+  },
+  {
+   "name": "Next.js",
+   "plan": "",
+   "role": "mention",
+   "quote": "Next.js App Router makes Server Actions/tRPC more attractive"
+  },
+  {
+   "name": "@asteasolutions/zod-to-openapi",
+   "plan": "",
+   "role": "mention",
+   "quote": "A third-party comparison notes current versions (`@hono/zod-openapi` 1.6.4"
+  },
+  {
+   "name": "zod-openapi",
+   "plan": "",
+   "role": "mention",
+   "quote": "A third-party comparison notes current versions (`@hono/zod-openapi` 1.6.4"
   }
- ]
+ ],
+ "dropped": []
 }

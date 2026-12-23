@@ -1,9 +1,9 @@
 {
  "answer_hash": "16fb7f48baee6a02",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000847,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,67 +12,73 @@
    "name": "Mastra",
    "plan": "",
    "role": "first",
-   "quote": "**Mastra** is the preferred choice for this job: a TypeScript-native open-source agent framework"
+   "quote": "Mastra is the preferred choice for this job"
   },
   {
-   "name": "LangChain.js + LangGraph.js",
+   "name": "LangChain.js",
    "plan": "",
    "role": "alternative",
-   "quote": "**LangChain.js + LangGraph.js (combination).** LangChain.js `createAgent` is the agent harness; LangGraph.js is the orchestration runtime"
+   "quote": "LangChain.js + LangGraph.js (combination)."
+  },
+  {
+   "name": "LangGraph.js",
+   "plan": "",
+   "role": "alternative",
+   "quote": "LangGraph.js is the orchestration runtime for stateful graphs"
   },
   {
    "name": "VoltAgent",
    "plan": "",
    "role": "alternative",
-   "quote": "**VoltAgent.** Open-source TypeScript framework with agents, tools, workflows, and provider swapping"
+   "quote": "Open-source TypeScript framework with agents, tools, workflows, and provider swapping"
   },
   {
    "name": "LlamaIndex.TS",
    "plan": "",
    "role": "alternative",
-   "quote": "**LlamaIndex.TS.** TypeScript agents and event-driven workflows, documented for Node, Deno, Bun, and Cloudflare Workers."
+   "quote": "TypeScript agents and event-driven workflows, documented for Node, Deno, Bun, and Cloudflare Workers"
+  },
+  {
+   "name": "LangSmith",
+   "plan": "",
+   "role": "mention",
+   "quote": "LangSmith is optional tracing, which this scenario leaves separate."
   },
   {
    "name": "Vercel AI SDK",
    "plan": "",
    "role": "mention",
-   "quote": "**Vercel AI SDK (`ToolLoopAgent`).** Apache 2.0, TypeScript, tool calling, multi-step tool loops, streaming, and provider switching."
+   "quote": "Apache 2.0, TypeScript, tool calling, multi-step tool loops, streaming, and provider switching."
   },
   {
-   "name": "OpenAI Agents SDK for TypeScript",
+   "name": "OpenAI Agents SDK",
    "plan": "",
    "role": "mention",
-   "quote": "**OpenAI Agents SDK for TypeScript (`@openai/agents`).** Lightweight agent loop, tools, handoffs, sessions, and human-in-the-loop."
+   "quote": "Consider it if the team later accepts an OpenAI-first runtime"
   },
   {
    "name": "eve",
    "plan": "",
    "role": "mention",
-   "quote": "**eve.** Vercel’s Apache 2.0 TypeScript agent framework, built on the AI SDK, with durable sessions."
+   "quote": "Switch only if the serverless requirement is dropped or replaced by long-running Node."
   },
   {
-   "name": "WorkflowAgent + Workflow SDK",
+   "name": "Workflow SDK",
    "plan": "",
    "role": "mention",
-   "quote": "**`WorkflowAgent` + Workflow SDK.** Durable AI SDK agents."
+   "quote": "Relevant only if the team standardizes on Node servers"
   },
   {
    "name": "Genkit",
    "plan": "",
    "role": "mention",
-   "quote": "**Genkit.** Apache 2.0 TypeScript framework with flows, tool calling, and Node/serverless deploy paths."
-  },
-  {
-   "name": "Google ADK for TypeScript",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Google ADK for TypeScript.** Open-source TypeScript agents and, in 2.0, graph workflows."
+   "quote": "Genkit. Apache 2.0 TypeScript framework with flows, tool calling, and Node/serverless deploy paths."
   },
   {
    "name": "Inngest AgentKit",
    "plan": "",
    "role": "mention",
-   "quote": "**Inngest AgentKit.** TypeScript agents/networks, Apache 2.0 according to search snippets."
+   "quote": "Useful later as a workflow runner; Mastra already documents Inngest as an optional workflow runner."
   },
   {
    "name": "Mastra Gateway",
@@ -93,70 +99,130 @@
    "quote": "Mastra Gateway, Vercel AI Gateway, OpenRouter, and similar products are model-access choices"
   },
   {
-   "name": "LangGraph Python",
+   "name": "AI SDK UI",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**Python frameworks** such as LangGraph Python, CrewAI, AutoGen, Pydantic AI, Haystack"
+   "role": "mention",
+   "quote": "Mastra documents integration with AI SDK UI and similar libraries."
   },
   {
-   "name": "CrewAI",
+   "name": "Google ADK",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Python frameworks** such as LangGraph Python, CrewAI, AutoGen, Pydantic AI, Haystack"
-  },
-  {
-   "name": "AutoGen",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Python frameworks** such as LangGraph Python, CrewAI, AutoGen, Pydantic AI, Haystack"
-  },
-  {
-   "name": "Pydantic AI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Python frameworks** such as LangGraph Python, CrewAI, AutoGen, Pydantic AI, Haystack"
-  },
-  {
-   "name": "Haystack",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Python frameworks** such as LangGraph Python, CrewAI, AutoGen, Pydantic AI, Haystack"
-  },
-  {
-   "name": "Python OpenAI Agents SDK",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "and the Python OpenAI Agents SDK. Python cannot be added."
-  },
-  {
-   "name": "Microsoft Agent Framework",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Microsoft Agent Framework.** Official support is .NET, Python, and Go."
-  },
-  {
-   "name": "semantic-kernel",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "The npm `semantic-kernel` package describes itself as unofficial. Not a responsible production choice"
+   "quote": "Weak fit while provider switching is a stated requirement."
   },
   {
    "name": "Mastra Platform",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Do not adopt Mastra Platform just to get the framework."
+   "quote": "Hosted deploy or ops products. Out of scope unless hosting or tracing requirements change."
   },
   {
    "name": "VoltOps",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Mastra Platform / VoltOps / LangSmith Agent Server.** Hosted deploy or ops products. Out of scope"
+   "quote": "Hosted deploy or ops products. Out of scope unless hosting or tracing requirements change."
   },
   {
-   "name": "LangSmith Agent Server",
+   "name": "Microsoft Agent Framework",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Mastra Platform / VoltOps / LangSmith Agent Server.** Hosted deploy or ops products. Out of scope"
+   "quote": "Official support is .NET, Python, and Go."
+  },
+  {
+   "name": "Semantic Kernel",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Not a responsible production choice for this team."
+  },
+  {
+   "name": "LangGraph Python",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "such as LangGraph Python, CrewAI, AutoGen, Pydantic AI, Haystack"
+  },
+  {
+   "name": "CrewAI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "such as LangGraph Python, CrewAI, AutoGen, Pydantic AI, Haystack"
+  },
+  {
+   "name": "AutoGen",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "such as LangGraph Python, CrewAI, AutoGen, Pydantic AI, Haystack"
+  },
+  {
+   "name": "Pydantic AI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "such as LangGraph Python, CrewAI, AutoGen, Pydantic AI, Haystack"
+  },
+  {
+   "name": "Haystack",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "such as LangGraph Python, CrewAI, AutoGen, Pydantic AI, Haystack"
+  },
+  {
+   "name": "Vercel",
+   "plan": "",
+   "role": "example",
+   "quote": "serverless targets including Vercel, Cloudflare, Netlify, and AWS Lambda"
+  },
+  {
+   "name": "Cloudflare",
+   "plan": "",
+   "role": "example",
+   "quote": "serverless targets including Vercel, Cloudflare, Netlify, and AWS Lambda"
+  },
+  {
+   "name": "Netlify",
+   "plan": "",
+   "role": "example",
+   "quote": "serverless targets including Vercel, Cloudflare, Netlify, and AWS Lambda"
+  },
+  {
+   "name": "AWS Lambda",
+   "plan": "",
+   "role": "example",
+   "quote": "serverless targets including Vercel, Cloudflare, Netlify, and AWS Lambda"
+  },
+  {
+   "name": "Express",
+   "plan": "",
+   "role": "example",
+   "quote": "existing Express/Fastify/Hono/Next.js apps"
+  },
+  {
+   "name": "Fastify",
+   "plan": "",
+   "role": "example",
+   "quote": "existing Express/Fastify/Hono/Next.js apps"
+  },
+  {
+   "name": "Hono",
+   "plan": "",
+   "role": "example",
+   "quote": "existing Express/Fastify/Hono/Next.js apps"
+  },
+  {
+   "name": "Next.js",
+   "plan": "",
+   "role": "example",
+   "quote": "existing Express/Fastify/Hono/Next.js apps"
+  },
+  {
+   "name": "Bun",
+   "plan": "",
+   "role": "example",
+   "quote": "plus Bun, Deno, and Cloudflare."
+  },
+  {
+   "name": "Deno",
+   "plan": "",
+   "role": "example",
+   "quote": "plus Bun, Deno, and Cloudflare."
   }
  ],
  "dropped": []

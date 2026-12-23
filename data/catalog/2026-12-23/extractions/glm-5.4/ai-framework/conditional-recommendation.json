@@ -1,15 +1,15 @@
 {
  "answer_hash": "3e45de39b0c6ba8c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000245,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "in-house agent loop",
+   "name": "In-house agent loop",
    "plan": "",
    "role": "first",
    "quote": "Primary choice: a simple in-house agent loop, written directly against a model provider's tool-calling API."
@@ -18,13 +18,7 @@
    "name": "LangGraph",
    "plan": "",
    "role": "alternative",
-   "quote": "LangGraph (with LangChain's human-in-the-loop middleware, or LangGraph's `interrupt` directly). This is a genuine alternative"
-  },
-  {
-   "name": "LangChain",
-   "plan": "",
-   "role": "mention",
-   "quote": "LangGraph (with LangChain's human-in-the-loop middleware, or LangGraph's `interrupt` directly)"
+   "quote": "LangGraph (with LangChain's human-in-the-loop middleware, or LangGraph's `interrupt` directly)."
   },
   {
    "name": "OpenAI Agents SDK",
@@ -39,21 +33,27 @@
    "quote": "Durable execution engines (e.g., Temporal-style workflow engines): relevant only if"
   },
   {
-   "name": "OpenTelemetry",
+   "name": "Pydantic",
    "plan": "",
    "role": "mention",
+   "quote": "each a typed function plus a JSON Schema or Pydantic model"
+  },
+  {
+   "name": "OpenTelemetry",
+   "plan": "",
+   "role": "example",
    "quote": "Tracing/observability: e.g., OpenTelemetry or a vendor's trace dashboard."
   },
   {
    "name": "LangSmith",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "LangSmith, Temporal, OpenAI's Traces dashboard: named above only as components of the options discussed"
   },
   {
    "name": "OpenAI Traces dashboard",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "LangSmith, Temporal, OpenAI's Traces dashboard: named above only as components of the options discussed"
   }
  ],

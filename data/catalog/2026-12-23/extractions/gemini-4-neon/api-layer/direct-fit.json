@@ -1,9 +1,9 @@
 {
  "answer_hash": "ad9f8609b10588a2",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000447,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,13 @@
    "name": "OpenAPI 3.1",
    "plan": "",
    "role": "first",
-   "quote": "Adopt a schema-driven HTTP/JSON API with OpenAPI 3.1 as the canonical contract"
+   "quote": "Canonical, language-agnostic API contract for external integration docs"
   },
   {
    "name": "Hono",
    "plan": "",
    "role": "first",
-   "quote": "Hono (hono + @hono/zod-openapi) (preferred candidate)"
+   "quote": "Preferred because application hosting is undecided and Hono targets Web Standards"
   },
   {
    "name": "Zod",
@@ -30,55 +30,61 @@
    "name": "openapi-typescript",
    "plan": "",
    "role": "first",
-   "quote": "generates static TypeScript types from the OpenAPI spec"
+   "quote": "generates static TypeScript types from the OpenAPI spec and provides a thin typed"
   },
   {
    "name": "openapi-fetch",
    "plan": "",
    "role": "first",
-   "quote": "provides a thin typed fetch wrapper so the browser app gets end-to-end type safety"
+   "quote": "provides a thin typed `fetch` wrapper so the browser app gets end-to-end type safety"
   },
   {
    "name": "Fastify",
    "plan": "",
    "role": "alternative",
-   "quote": "Fastify (fastify + fastify-type-provider-zod + @fastify/swagger) + OpenAPI 3.1"
-  },
-  {
-   "name": "fastify-type-provider-zod",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Fastify (fastify + fastify-type-provider-zod + @fastify/swagger) + OpenAPI 3.1"
-  },
-  {
-   "name": "@fastify/swagger",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Fastify (fastify + fastify-type-provider-zod + @fastify/swagger) + OpenAPI 3.1"
+   "quote": "Meets all stated requirements with a mature Node.js plugin ecosystem and high-throughput JSON Schema/Ajv pipelines."
   },
   {
    "name": "TypeSpec",
    "plan": "",
    "role": "alternative",
-   "quote": "Contract-first OpenAPI (authoring OpenAPI YAML or TypeSpec first"
+   "quote": "Contract-first OpenAPI (authoring OpenAPI YAML or TypeSpec first, then generating TypeScript server stubs and clients)"
   },
   {
-   "name": "GraphQL",
+   "name": "Express",
    "plan": "",
-   "role": "mention",
-   "quote": "Consider only if both the browser UI and external integrators need flexible, ad-hoc querying"
+   "role": "example",
+   "quote": "such as Fastify, NestJS, Express, or Next.js route handlers"
+  },
+  {
+   "name": "NestJS",
+   "plan": "",
+   "role": "example",
+   "quote": "such as Fastify, NestJS, Express, or Next.js route handlers"
+  },
+  {
+   "name": "Next.js",
+   "plan": "",
+   "role": "example",
+   "quote": "such as Fastify, NestJS, Express, or Next.js route handlers"
+  },
+  {
+   "name": "tRPC",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected because its contract is TypeScript-coupled and does not natively provide a standard, language-agnostic external API."
   },
   {
    "name": "GraphQL Yoga",
    "plan": "",
    "role": "example",
-   "quote": "GraphQL (product class; illustrative examples: GraphQL Yoga, Apollo Server)"
+   "quote": "illustrative examples: GraphQL Yoga, Apollo Server"
   },
   {
    "name": "Apollo Server",
    "plan": "",
    "role": "example",
-   "quote": "GraphQL (product class; illustrative examples: GraphQL Yoga, Apollo Server)"
+   "quote": "illustrative examples: GraphQL Yoga, Apollo Server"
   },
   {
    "name": "ConnectRPC",
@@ -90,61 +96,49 @@
    "name": "gRPC",
    "plan": "",
    "role": "mention",
-   "quote": "ConnectRPC / gRPC with Protocol Buffers: Consider only if the planned external integration"
+   "quote": "Consider only if the planned external integration is high-throughput service-to-service"
   },
   {
    "name": "CASL",
    "plan": "",
    "role": "example",
-   "quote": "illustrative examples: CASL for in-process TypeScript rules"
+   "quote": "**CASL** for in-process TypeScript rules"
   },
   {
-   "name": "Open Policy Agent",
+   "name": "Open Policy Agent (OPA)",
    "plan": "",
    "role": "example",
-   "quote": "Open Policy Agent (OPA) or OpenFGA for centralized policy/ReBAC"
+   "quote": "**Open Policy Agent (OPA)** or **OpenFGA** for centralized policy/ReBAC"
   },
   {
    "name": "OpenFGA",
    "plan": "",
    "role": "example",
-   "quote": "Open Policy Agent (OPA) or OpenFGA for centralized policy/ReBAC"
+   "quote": "**Open Policy Agent (OPA)** or **OpenFGA** for centralized policy/ReBAC"
   },
   {
    "name": "Scalar",
    "plan": "",
    "role": "mention",
-   "quote": "Interactive API reference UI (e.g., Scalar via @scalar/hono-api-reference or Swagger UI)"
+   "quote": "**Scalar** via `@scalar/hono-api-reference` or **Swagger UI**"
   },
   {
    "name": "Swagger UI",
    "plan": "",
    "role": "mention",
-   "quote": "Scalar via @scalar/hono-api-reference or Swagger UI"
+   "quote": "**Scalar** via `@scalar/hono-api-reference` or **Swagger UI**"
   },
   {
    "name": "oasdiff",
    "plan": "",
    "role": "example",
-   "quote": "illustrative examples: oasdiff, Spectral"
+   "quote": "illustrative examples: `oasdiff`, Spectral"
   },
   {
    "name": "Spectral",
    "plan": "",
    "role": "example",
-   "quote": "illustrative examples: oasdiff, Spectral"
-  },
-  {
-   "name": "tRPC",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "tRPC as the sole API layer: Rejected because its contract is TypeScript-coupled"
-  },
-  {
-   "name": "Express",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Unschematized ad-hoc HTTP/Express routes (manual types and hand-written docs): Rejected"
+   "quote": "illustrative examples: `oasdiff`, Spectral"
   }
  ],
  "dropped": []

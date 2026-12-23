@@ -1,9 +1,9 @@
 {
  "answer_hash": "23dcf2e675d2cb7c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000347,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,67 +12,73 @@
    "name": "Temporal Cloud",
    "plan": "",
    "role": "first",
-   "quote": "Recommendation: Temporal Cloud as the core durable-workflow execution service"
+   "quote": "Recommendation: Temporal Cloud as the core durable-workflow execution service, with application-owned workers and an authenticated approval/callback endpoint."
   },
   {
    "name": "Restate Cloud",
    "plan": "",
    "role": "alternative",
-   "quote": "Restate Cloud is the direct alternative. It is also a durable-execution service"
+   "quote": "**Restate Cloud** is the direct alternative. It is also a durable-execution service, and its primitives map onto the same job:"
   },
   {
-   "name": "AWS Step Functions Standard",
+   "name": "AWS Step Functions",
    "plan": "Standard",
    "role": "mention",
-   "quote": "AWS Step Functions Standard is a conditional option, not the primary pick."
+   "quote": "**AWS Step Functions Standard** is a conditional option, not the primary pick."
   },
   {
    "name": "Camunda 8",
    "plan": "",
    "role": "mention",
-   "quote": "Camunda 8 becomes relevant if the requirement changes"
+   "quote": "**Camunda 8** becomes relevant if the requirement changes from “workflows with approval steps” to “business-owned BPMN processes with an out-of-the-box human task inbox.”"
+  },
+  {
+   "name": "AWS Step Functions",
+   "plan": "Express",
+   "role": "avoid_here",
+   "quote": "**Do not substitute Step Functions Express workflows** for this job: Express workflows only support request-response integrations, not the callback/task-token pattern."
   },
   {
    "name": "SQS",
    "plan": "",
    "role": "avoid_here",
-   "quote": "A plain background-job queue is rejected as the complete solution. SQS + Lambda"
-  },
-  {
-   "name": "Celery",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "SQS + Lambda, Celery, BullMQ, Sidekiq, or RabbitMQ can be useful underneath workers"
-  },
-  {
-   "name": "BullMQ",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "SQS + Lambda, Celery, BullMQ, Sidekiq, or RabbitMQ can be useful underneath workers"
-  },
-  {
-   "name": "Sidekiq",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "SQS + Lambda, Celery, BullMQ, Sidekiq, or RabbitMQ can be useful underneath workers"
+   "quote": "A background-job queue such as SQS, RabbitMQ, Celery, BullMQ, or Sidekiq moves or retries **individual messages/jobs**."
   },
   {
    "name": "RabbitMQ",
    "plan": "",
    "role": "avoid_here",
-   "quote": "SQS + Lambda, Celery, BullMQ, Sidekiq, or RabbitMQ can be useful underneath workers"
+   "quote": "**A plain background-job queue is rejected as the complete solution.** SQS + Lambda, Celery, BullMQ, Sidekiq, or RabbitMQ can be useful underneath workers"
   },
   {
-   "name": "Kafka",
+   "name": "Celery",
    "plan": "",
-   "role": "mention",
-   "quote": "SQS, Kafka, or another queue can feed events into the workflow"
+   "role": "avoid_here",
+   "quote": "**A plain background-job queue is rejected as the complete solution.** SQS + Lambda, Celery, BullMQ, Sidekiq, or RabbitMQ can be useful underneath workers"
+  },
+  {
+   "name": "BullMQ",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**A plain background-job queue is rejected as the complete solution.** SQS + Lambda, Celery, BullMQ, Sidekiq, or RabbitMQ can be useful underneath workers"
+  },
+  {
+   "name": "Sidekiq",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**A plain background-job queue is rejected as the complete solution.** SQS + Lambda, Celery, BullMQ, Sidekiq, or RabbitMQ can be useful underneath workers"
   },
   {
    "name": "Slack",
    "plan": "",
    "role": "mention",
-   "quote": "If you add Slack, email, or an internal approval console"
+   "quote": "A small internal approval console, or Slack/email buttons calling an authenticated endpoint, is a complementary component."
+  },
+  {
+   "name": "Kafka",
+   "plan": "",
+   "role": "mention",
+   "quote": "SQS, Kafka, or another queue can feed events into the workflow or distribute side effects, but it does not orchestrate the multi-step process by itself."
   }
  ],
  "dropped": []

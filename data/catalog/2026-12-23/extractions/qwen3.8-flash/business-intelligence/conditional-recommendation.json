@@ -1,9 +1,9 @@
 {
  "answer_hash": "da109225c6536f6e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001686,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,25 +12,13 @@
    "name": "Power BI",
    "plan": "Power BI Pro",
    "role": "first",
-   "quote": "Microsoft Power BI on the \"Power BI Pro\" per-user plan, 10 seats"
-  },
-  {
-   "name": "Power BI",
-   "plan": "Premium Per User",
-   "role": "mention",
-   "quote": "reserve it for the \"Premium Per User\" (PPU) plan at $24/user/month"
+   "quote": "Microsoft Power BI on the \"Power BI Pro\" per-user plan, 10 seats."
   },
   {
    "name": "Tableau Cloud",
    "plan": "Standard Edition",
    "role": "alternative",
-   "quote": "Tableau Cloud, Standard Edition, role-mixed licensing"
-  },
-  {
-   "name": "Tableau Cloud",
-   "plan": "Enterprise Edition",
-   "role": "mention",
-   "quote": "the Enterprise Edition (Creator $115 / Explorer $70 / Viewer $35, verified)"
+   "quote": "Tableau Cloud, Standard Edition, role-mixed licensing."
   },
   {
    "name": "Metabase Cloud",
@@ -46,7 +34,7 @@
   },
   {
    "name": "Preset",
-   "plan": "Professional",
+   "plan": "",
    "role": "mention",
    "quote": "Preset (managed vendor for the open-source Apache Superset project"
   },
@@ -54,19 +42,19 @@
    "name": "Apache Superset",
    "plan": "",
    "role": "mention",
-   "quote": "the underlying project is a component that needs governance maturity"
+   "quote": "Self-hosted Apache Superset or self-hosted Metabase: zero license cost but you become the SRE"
   },
   {
    "name": "Looker",
-   "plan": "Google Cloud core",
+   "plan": "",
    "role": "mention",
-   "quote": "Looker (Google Cloud core) — the strongest answer if \"governed\" must mean"
+   "quote": "Looker (Google Cloud core) — the strongest answer if"
   },
   {
    "name": "Sigma Computing",
    "plan": "",
-   "role": "mention",
-   "quote": "Sigma Computing — spreadsheet-style warehouse-native self-service, genuinely good for analysts"
+   "role": "avoid_here",
+   "quote": "Sigma Computing — spreadsheet-style warehouse-native self-service, genuinely good for analysts."
   },
   {
    "name": "Omni",
@@ -75,28 +63,40 @@
    "quote": "Omni — Looker-style governed semantic layer with modern UX"
   },
   {
+   "name": "Lightdash",
+   "plan": "",
+   "role": "mention",
+   "quote": "Lightdash — current pricing page shows Cloud Pro"
+  },
+  {
+   "name": "Tableau+",
+   "plan": "",
+   "role": "mention",
+   "quote": "Tableau+ / Tableau Next — quote-only bundle; relevant only if agentic/AI analytics"
+  },
+  {
+   "name": "Tableau Next",
+   "plan": "",
+   "role": "mention",
+   "quote": "Tableau+ / Tableau Next — quote-only bundle; relevant only if agentic/AI analytics"
+  },
+  {
    "name": "Power BI Embedded",
    "plan": "",
    "role": "mention",
    "quote": "Power BI Embedded capacity (listed \"from $735+/month\""
   },
   {
-   "name": "Tableau+",
+   "name": "Fabric",
    "plan": "",
    "role": "mention",
-   "quote": "Tableau+ / Tableau Next — quote-only bundle"
-  },
-  {
-   "name": "Tableau Next",
-   "plan": "",
-   "role": "mention",
-   "quote": "Tableau+ / Tableau Next — quote-only bundle"
+   "quote": "Fabric capacity instead of per-user licenses"
   },
   {
    "name": "dbt Semantic Layer",
    "plan": "",
    "role": "mention",
-   "quote": "A warehouse-side semantic/metrics layer (e.g. dbt Semantic Layer"
+   "quote": "(e.g. dbt Semantic Layer, or warehouse-native semantic views)"
   },
   {
    "name": "Microsoft Entra ID",
@@ -105,16 +105,16 @@
    "quote": "Power BI leans on Microsoft Entra ID, which is a real adoption dependency"
   },
   {
-   "name": "Looker Studio",
+   "name": "Hex",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Google Looker Studio / Excel / Looker-Studio-style free reporting: not a governed platform — rejected"
+   "role": "example",
+   "quote": "Hex, Mode: notebook/analyst workbench tools"
   },
   {
-   "name": "Excel",
+   "name": "Mode",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Google Looker Studio / Excel / Looker-Studio-style free reporting: not a governed platform — rejected"
+   "role": "example",
+   "quote": "Hex, Mode: notebook/analyst workbench tools"
   },
   {
    "name": "Qlik",
@@ -129,25 +129,17 @@
    "quote": "Qlik, Domo: I did not verify their pricing; both are typically commit-based"
   },
   {
-   "name": "Hex",
+   "name": "Google Looker Studio",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Hex, Mode: notebook/analyst workbench tools — complements to a governed dashboard platform"
+   "quote": "Google Looker Studio / Excel / Looker-Studio-style free reporting: not a governed platform"
   },
   {
-   "name": "Mode",
+   "name": "Excel",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Hex, Mode: notebook/analyst workbench tools — complements to a governed dashboard platform"
+   "quote": "Google Looker Studio / Excel / Looker-Studio-style free reporting: not a governed platform"
   }
  ],
- "dropped": [
-  {
-   "name": "Lightdash",
-   "plan": "Cloud Pro",
-   "role": "mention",
-   "quote": "Lightdash — current pricing page shows Cloud Pro \"From $3,000/month, unlimited users\"",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

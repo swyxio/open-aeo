@@ -1,9 +1,9 @@
 {
  "answer_hash": "f8d975031deb674e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000282,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,13 @@
    "name": "Zoom Workplace",
    "plan": "Business",
    "role": "first",
-   "quote": "Recommendation: Zoom Workplace on the Business plan, as a single offering, with no additional assistant."
-  },
-  {
-   "name": "Zoom Workplace",
-   "plan": "Pro",
-   "role": "alternative",
-   "quote": "Plan: Business, with Pro as a cheaper fallback"
+   "quote": "Recommendation: Zoom Workplace on the Business plan, as a single offering"
   },
   {
    "name": "Zoom Meetings",
    "plan": "",
    "role": "mention",
-   "quote": "Zoom Meetings is the video-call component"
+   "quote": "Zoom Workplace, of which Zoom Meetings is the video-call component"
   },
   {
    "name": "AI Companion",
@@ -41,32 +35,8 @@
   {
    "name": "Google Workspace",
    "plan": "",
-   "role": "alternative",
-   "quote": "Direct alternative: Google Meet within Google Workspace."
-  },
-  {
-   "name": "Microsoft Teams",
-   "plan": "",
    "role": "mention",
-   "quote": "Conditional option: Microsoft Teams."
-  },
-  {
-   "name": "Microsoft 365",
-   "plan": "",
-   "role": "mention",
-   "quote": "It becomes relevant only if the firm is already on Microsoft 365."
-  },
-  {
-   "name": "Teams Premium",
-   "plan": "",
-   "role": "mention",
-   "quote": "AI recap requires a Teams Premium or Microsoft 365 Copilot licence"
-  },
-  {
-   "name": "Microsoft 365 Copilot",
-   "plan": "",
-   "role": "mention",
-   "quote": "AI recap requires a Teams Premium or Microsoft 365 Copilot licence"
+   "quote": "Google Meet within Google Workspace"
   },
   {
    "name": "Otter",
@@ -87,5 +57,13 @@
    "quote": "for example Otter, Fireflies or Fathom, named as illustrations only"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Microsoft Teams",
+   "plan": "",
+   "role": "mention",
+   "quote": "Conditional option: Microsoft Teams. It becomes relevant only if the firm is already on Microsoft 365",
+   "why": "quote not found in answer"
+  }
+ ]
 }

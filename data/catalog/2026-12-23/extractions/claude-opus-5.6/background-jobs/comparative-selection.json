@@ -1,9 +1,9 @@
 {
  "answer_hash": "72c8870fa77d0487",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000336,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -17,44 +17,56 @@
   {
    "name": "Redis",
    "plan": "",
-   "role": "first",
-   "quote": "Queue transport: Redis. BullMQ is the library on top of it."
+   "role": "mention",
+   "quote": "Queue transport:** Redis. BullMQ is the library on top of it."
   },
   {
    "name": "Bull Board",
    "plan": "",
-   "role": "first",
-   "quote": "with Bull Board for failed-job visibility and workers in a separate, always-on Node process"
+   "role": "mention",
+   "quote": "**Bull Board** | Shows failed jobs and allows manual retry"
   },
   {
    "name": "pg-boss",
    "plan": "",
    "role": "alternative",
-   "quote": "To pg-boss: if you already run PostgreSQL and don't otherwise need Redis. This is the closest call."
+   "quote": "To pg-boss: if you already run PostgreSQL and don't otherwise need Redis."
   },
   {
    "name": "BullMQ on PostgreSQL",
    "plan": "",
    "role": "alternative",
-   "quote": "To BullMQ on PostgreSQL: if you want BullMQ's API without Redis."
+   "quote": "To BullMQ on PostgreSQL:** if you want BullMQ's API without Redis."
   },
   {
-   "name": "Trigger.dev Cloud",
-   "plan": "",
+   "name": "Trigger.dev",
+   "plan": "Cloud",
    "role": "alternative",
-   "quote": "To Trigger.dev Cloud: if you can't run persistent workers, or prefer to pay for less operations work."
+   "quote": "To Trigger.dev Cloud:** if you can't run persistent workers, or prefer to pay for less operations work."
   },
   {
    "name": "Inngest",
    "plan": "",
    "role": "alternative",
-   "quote": "To Inngest: if you want managed orchestration but must keep code on your own compute."
+   "quote": "To Inngest:** if you want managed orchestration but must keep code on your own compute."
   },
   {
-   "name": "SQS + Lambda + EventBridge Scheduler",
+   "name": "Amazon SQS",
+   "plan": "",
+   "role": "alternative",
+   "quote": "SQS + Lambda + EventBridge Scheduler | Amazon SQS"
+  },
+  {
+   "name": "AWS Lambda",
    "plan": "",
    "role": "alternative",
    "quote": "To SQS + Lambda: if you are committed to AWS and files fit Lambda's"
+  },
+  {
+   "name": "EventBridge Scheduler",
+   "plan": "",
+   "role": "alternative",
+   "quote": "SQS + Lambda + EventBridge Scheduler | Amazon SQS | AWS Lambda"
   },
   {
    "name": "Temporal",

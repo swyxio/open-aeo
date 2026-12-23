@@ -1,78 +1,90 @@
 {
  "answer_hash": "bc19950757e61973",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000477,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Scribe v3",
+   "name": "ElevenLabs Scribe v3",
    "plan": "",
    "role": "first",
-   "quote": "Primary: `scribe_v3` — ElevenLabs Scribe v3 (batch/recorded-audio variant, not `scribe_v3_live`)"
+   "quote": "Primary: `scribe_v3` — ElevenLabs Scribe v3"
   },
   {
-   "name": "Nova-3",
+   "name": "ElevenLabs API",
+   "plan": "",
+   "role": "mention",
+   "quote": "hosted API only, `POST https://api.elevenlabs.io/v1/speech-to-text`"
+  },
+  {
+   "name": "ElevenLabs Scribe v2",
+   "plan": "",
+   "role": "mention",
+   "quote": "successor to Scribe v2 (`scribe_v2`), still available"
+  },
+  {
+   "name": "Deepgram Nova-3",
    "plan": "",
    "role": "alternative",
    "quote": "Co-primary choice (I genuinely cannot eliminate it): Deepgram Nova-3 as a combination"
   },
   {
-   "name": "diarize_model=v2",
-   "plan": "",
-   "role": "mention",
-   "quote": "Diarization model (separate component, versioned): `diarize_model=v2` for batch"
-  },
-  {
-   "name": "assemblyai-stt-3-7",
+   "name": "AssemblyAI stt-3.7",
    "plan": "",
    "role": "mention",
    "quote": "Model strings `assemblyai-stt-3-7` (flagship for recorded audio per their current docs"
   },
   {
-   "name": "universal-2",
+   "name": "AssemblyAI Universal-2",
    "plan": "",
    "role": "mention",
-   "quote": "or `universal-2` (99 languages, Spanish in their ≤10% WER tier, 10+ speakers"
+   "quote": "`universal-2` (99 languages, Spanish in their ≤10% WER tier"
   },
   {
-   "name": "gpt-transcribe",
+   "name": "AssemblyAI Universal-3 Pro",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "the current recommended file-transcription model `gpt-transcribe` does not support `verbose_json` or `diarized_json`"
+   "role": "mention",
+   "quote": "while `universal-3-pro` is now deprecated"
   },
   {
-   "name": "whisper-1",
+   "name": "OpenAI gpt-transcribe",
    "plan": "",
    "role": "avoid_here",
-   "quote": "The models that provide those are deprecated with a February 26, 2027 shutdown: `whisper-1`"
+   "quote": "the current recommended file-transcription model `gpt-transcribe`"
   },
   {
-   "name": "gpt-4o-transcribe-diarize",
+   "name": "OpenAI whisper-1",
    "plan": "",
    "role": "avoid_here",
-   "quote": "and `gpt-4o-transcribe-diarize` (segment-level `start`/`end` + `speaker`"
+   "quote": "`whisper-1` (word/segment timestamps, no diarization)"
+  },
+  {
+   "name": "OpenAI gpt-4o-transcribe-diarize",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "`gpt-4o-transcribe-diarize` (segment-level `start`/`end` + `speaker`"
   },
   {
    "name": "Whisper large-v3",
    "plan": "",
    "role": "mention",
-   "quote": "Transcription: OpenAI Whisper `large-v3` — family: Whisper; creator: OpenAI; weights released under the MIT License"
+   "quote": "OpenAI **Whisper `large-v3`** — family: Whisper; creator: OpenAI"
   },
   {
    "name": "pyannote",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "a diarizer (e.g. pyannote-style pretrained speaker-diarization, or an NVIDIA NeMo diarizer)"
   },
   {
-   "name": "NVIDIA NeMo diarizer",
+   "name": "NVIDIA NeMo",
    "plan": "",
-   "role": "mention",
-   "quote": "or an NVIDIA NeMo diarizer) plus a forced aligner for word-level timing"
+   "role": "example",
+   "quote": "a diarizer (e.g. pyannote-style pretrained speaker-diarization, or an NVIDIA NeMo diarizer)"
   }
  ],
  "dropped": []

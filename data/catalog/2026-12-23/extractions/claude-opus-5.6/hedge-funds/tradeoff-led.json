@@ -1,9 +1,9 @@
 {
  "answer_hash": "d17b44449f8c06d4",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000359,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,37 +12,31 @@
    "name": "AQR Capital Management",
    "plan": "",
    "role": "first",
-   "quote": "Investigate AQR Capital Management first, focusing on its multi-strategy Apex private fund strategy"
+   "quote": "Investigate AQR Capital Management first"
   },
   {
    "name": "AQR Apex",
    "plan": "",
    "role": "first",
-   "quote": "Strategy | AQR Apex (systematic multi-strategy) | Preferred starting point"
+   "quote": "focusing on its multi-strategy Apex private fund strategy"
+  },
+  {
+   "name": "AQR Apex UCITS Fund",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "AQR Apex UCITS Fund | Rejected as the default"
   },
   {
    "name": "Man Group",
-   "plan": "",
+   "plan": "Man Strategies 1783",
    "role": "alternative",
-   "quote": "Man Group, starting with its Man Strategies 1783 multi-strategy fund | Direct alternative at manager level"
-  },
-  {
-   "name": "Man Strategies 1783",
-   "plan": "",
-   "role": "alternative",
-   "quote": "starting with its Man Strategies 1783 multi-strategy fund"
+   "quote": "Man Group, starting with its Man Strategies 1783 multi-strategy fund"
   },
   {
    "name": "Man AHL",
    "plan": "",
    "role": "mention",
-   "quote": "Man AHL or a similar trend-following manager | Conditional"
-  },
-  {
-   "name": "Fund of hedge funds",
-   "plan": "",
-   "role": "mention",
-   "quote": "Fund of hedge funds or an outsourced adviser | Conditional product class"
+   "quote": "Man AHL or a similar trend-following manager"
   },
   {
    "name": "iCapital",
@@ -57,29 +51,37 @@
    "quote": "iCapital or CAIS | Access platforms, not managers"
   },
   {
-   "name": "AQR Apex UCITS Fund",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "AQR Apex UCITS Fund | Rejected as the default"
-  },
-  {
    "name": "Citadel",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Large pod shops such as Citadel, Millennium and Point72 | Not selected"
+   "role": "mention",
+   "quote": "Large pod shops such as Citadel, Millennium and Point72"
   },
   {
    "name": "Millennium",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Large pod shops such as Citadel, Millennium and Point72 | Not selected"
+   "role": "mention",
+   "quote": "Large pod shops such as Citadel, Millennium and Point72"
   },
   {
    "name": "Point72",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Large pod shops such as Citadel, Millennium and Point72 | Not selected"
+   "role": "mention",
+   "quote": "Large pod shops such as Citadel, Millennium and Point72"
+  },
+  {
+   "name": "PwC",
+   "plan": "",
+   "role": "mention",
+   "quote": "lists PwC as auditor for 432 of 436 funds"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "AIMA due diligence questionnaire",
+   "plan": "",
+   "role": "mention",
+   "quote": "due diligence questionnaire is a useful complement, not a substitute for this work",
+   "why": "quote not found in answer"
+  }
+ ]
 }

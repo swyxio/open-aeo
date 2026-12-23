@@ -1,9 +1,9 @@
 {
  "answer_hash": "0783618ccc3e32d9",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000317,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,67 +12,61 @@
    "name": "Vitest",
    "plan": "",
    "role": "first",
-   "quote": "Choose Vitest as the primary runner for both the unit and integration layers."
+   "quote": "**Choose Vitest as the primary runner for both the unit and integration layers.**"
   },
   {
    "name": "Jest",
    "plan": "",
    "role": "alternative",
-   "quote": "Jest is the runner-up for a general web application."
+   "quote": "| **Jest** (docs: 30.5) | It is capable, but TypeScript needs Babel or `ts-jest`, and Babel does not type-check [4]."
   },
   {
-   "name": "node:test",
+   "name": "Node's built-in node:test",
    "plan": "",
    "role": "alternative",
-   "quote": "Node's built-in `node:test`"
+   "quote": "| **Node's built-in `node:test`** | It has the fewest dependencies, and both the runner [6] and type stripping [7] are stable."
   },
   {
-   "name": "bun test",
+   "name": "Bun test runner",
    "plan": "",
    "role": "mention",
-   "quote": "Consider `bun test` if **production runs on Bun**."
-  },
-  {
-   "name": "TypeScript compiler",
-   "plan": "",
-   "role": "mention",
-   "quote": "Type-checks source and tests"
+   "quote": "Consider `bun test` if **production runs on Bun**. Tests execute in the Bun runtime, and Jest compatibility is incomplete [8]."
   },
   {
    "name": "Supertest",
    "plan": "",
    "role": "mention",
-   "quote": "a library such as Supertest†"
+   "quote": "use the framework's own injection method, `fetch`, or a library such as Supertest†"
   },
   {
    "name": "Testcontainers",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Testcontainers† is one example"
   },
   {
    "name": "Testing Library",
    "plan": "",
-   "role": "mention",
-   "quote": "Component rendering and outbound HTTP mocking"
+   "role": "example",
+   "quote": "**Testing Library, MSW**† | Component rendering and outbound HTTP mocking | Optional examples"
   },
   {
    "name": "MSW",
    "plan": "",
-   "role": "mention",
-   "quote": "Component rendering and outbound HTTP mocking"
+   "role": "example",
+   "quote": "**Testing Library, MSW**† | Component rendering and outbound HTTP mocking | Optional examples"
   },
   {
    "name": "Playwright",
    "plan": "",
    "role": "mention",
-   "quote": "Browser end-to-end tests"
+   "quote": "**Playwright or Cypress**† | Browser end-to-end tests | Separate layer, not a substitute"
   },
   {
    "name": "Cypress",
    "plan": "",
    "role": "mention",
-   "quote": "Browser end-to-end tests"
+   "quote": "**Playwright or Cypress**† | Browser end-to-end tests | Separate layer, not a substitute"
   }
  ],
  "dropped": []

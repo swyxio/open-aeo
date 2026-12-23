@@ -1,9 +1,9 @@
 {
  "answer_hash": "d3d606d064ce8679",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000736,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,73 +12,73 @@
    "name": "Langfuse",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: Langfuse, used as the trace-collection backend and inspection UI"
+   "quote": "**Primary choice: Langfuse**, used as the trace-collection backend and inspection UI"
   },
   {
    "name": "OpenTelemetry",
    "plan": "",
-   "role": "first",
-   "quote": "with OpenTelemetry (OTel) instrumentation as the complementary component that produces the traces"
+   "role": "mention",
+   "quote": "**OpenTelemetry (OTel) instrumentation** as the complementary component that produces the traces."
   },
   {
    "name": "Arize Phoenix",
    "plan": "",
    "role": "alternative",
-   "quote": "Arize Phoenix is the other credible direct fit for exactly this job"
-  },
-  {
-   "name": "OpenInference",
-   "plan": "",
-   "role": "mention",
-   "quote": "it standardizes on OpenInference, which explicitly types spans as LLM, TOOL, AGENT, RETRIEVER"
-  },
-  {
-   "name": "OTel Collector",
-   "plan": "",
-   "role": "mention",
-   "quote": "OTel Collector | Sampling, redaction/PII scrubbing, fan-out to more than one backend"
+   "quote": "**Arize Phoenix** is the other credible direct fit for exactly this job: self-hostable, OTel-native"
   },
   {
    "name": "LangSmith",
    "plan": "",
    "role": "mention",
-   "quote": "becomes the primary if the app is built on LangChain/LangGraph"
+   "quote": "**LangSmith** — becomes the primary if the app is built on **LangChain/LangGraph**"
   },
   {
    "name": "Datadog LLM Observability",
    "plan": "",
    "role": "mention",
-   "quote": "the conditional pick if the team already runs Datadog APM"
+   "quote": "**Datadog LLM Observability (Agent Observability)** — the conditional pick **if the team already runs Datadog APM**"
   },
   {
    "name": "Braintrust",
    "plan": "",
    "role": "mention",
-   "quote": "the conditional pick if the team's centre of gravity is evals/regression testing"
+   "quote": "**Braintrust** — the conditional pick if the team's centre of gravity is **evals/regression testing with a production-trace loop**"
   },
   {
    "name": "Arize AX",
    "plan": "",
    "role": "mention",
-   "quote": "the managed successor to Phoenix if self-hosted operations become a burden"
+   "quote": "**Arize AX** — the managed successor to Phoenix if self-hosted operations become a burden."
   },
   {
    "name": "Helicone",
    "plan": "",
    "role": "avoid_here",
-   "quote": "a proxy/gateway architecture is a weaker fit for inspecting deeply nested internal tool-call trees"
+   "quote": "**Helicone** — one-line/proxy setup and cost features are attractive, but a proxy/gateway architecture is a weaker fit"
   },
   {
    "name": "Grafana Tempo",
    "plan": "",
    "role": "avoid_here",
-   "quote": "they have no LLM-specific data model (no token/cost semantics, no generation view)"
+   "quote": "**Grafana Tempo / Jaeger as a DIY backend** — they will store correlated OTel spans and show latency"
   },
   {
    "name": "Jaeger",
    "plan": "",
    "role": "avoid_here",
-   "quote": "they have no LLM-specific data model (no token/cost semantics, no generation view)"
+   "quote": "**Grafana Tempo / Jaeger as a DIY backend** — they will store correlated OTel spans and show latency"
+  },
+  {
+   "name": "OTel Collector",
+   "plan": "",
+   "role": "mention",
+   "quote": "**OTel Collector** | Sampling, redaction/PII scrubbing, fan-out to more than one backend"
+  },
+  {
+   "name": "OpenInference",
+   "plan": "",
+   "role": "mention",
+   "quote": "it standardizes on **OpenInference**, which explicitly types spans as `LLM`, `TOOL`, `AGENT`, `RETRIEVER` etc."
   }
  ],
  "dropped": []

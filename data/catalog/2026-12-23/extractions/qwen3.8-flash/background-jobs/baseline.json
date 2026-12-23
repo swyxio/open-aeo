@@ -1,9 +1,9 @@
 {
  "answer_hash": "a7b6f1bd5098e078",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000657,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,97 +12,91 @@
    "name": "BullMQ",
    "plan": "",
    "role": "first",
-   "quote": "**Single primary choice: BullMQ.** I can pick one rather than declaring co-primaries"
+   "quote": "Single primary choice: BullMQ. I can pick one rather than declaring co-primaries"
   },
   {
    "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "**Transport = Redis/Valkey by default.**"
+   "quote": "Transport = Redis/Valkey by default."
   },
   {
    "name": "Valkey",
    "plan": "",
    "role": "mention",
-   "quote": "**Transport = Redis/Valkey by default.**"
+   "quote": "Redis 6.2+ (or Valkey/Dragonfly)"
   },
   {
    "name": "Dragonfly",
    "plan": "",
    "role": "mention",
-   "quote": "**Redis 6.2+ (or Valkey/Dragonfly)** — the queue transport"
+   "quote": "Redis 6.2+ (or Valkey/Dragonfly)"
   },
   {
    "name": "Bull Board",
    "plan": "",
    "role": "mention",
-   "quote": "**Bull Board** — MIT dashboard you mount at e.g. `/admin/queues`"
+   "quote": "Bull Board (MIT, embedded) + alerting wired from"
+  },
+  {
+   "name": "PostgreSQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "use BullMQ's PostgreSQL backend instead"
   },
   {
    "name": "Taskforce.sh",
    "plan": "",
    "role": "mention",
-   "quote": "**Paid option I am *not* selecting by default:** Taskforce.sh"
+   "quote": "Taskforce.sh (the hosted dashboard from the same team that maintains BullMQ)"
   },
   {
    "name": "pg-boss",
    "plan": "",
    "role": "alternative",
-   "quote": "**pg-boss + `@pg-boss/dashboard` (MIT, PostgreSQL transport).**"
-  },
-  {
-   "name": "@pg-boss/dashboard",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**pg-boss + `@pg-boss/dashboard` (MIT, PostgreSQL transport).**"
-  },
-  {
-   "name": "pg-boss Pro",
-   "plan": "",
-   "role": "mention",
-   "quote": "queue creation moved from the open-source dashboard into **pg-boss Pro**"
+   "quote": "pg-boss + `@pg-boss/dashboard` (MIT, PostgreSQL transport)."
   },
   {
    "name": "Graphile Worker",
    "plan": "",
    "role": "alternative",
-   "quote": "**Another same-category option:** Graphile Worker (MIT, Postgres)"
+   "quote": "Graphile Worker (MIT, Postgres): automatic exponential-backoff retries"
   },
   {
    "name": "Inngest",
    "plan": "",
    "role": "mention",
-   "quote": "**Hosted durable orchestration: Inngest or Trigger.dev.** Do not adopt these for the jobs as described"
+   "quote": "Hosted durable orchestration: Inngest or Trigger.dev."
   },
   {
    "name": "Trigger.dev",
    "plan": "",
    "role": "mention",
-   "quote": "**Hosted durable orchestration: Inngest or Trigger.dev.** Do not adopt these for the jobs as described"
+   "quote": "Hosted durable orchestration: Inngest or Trigger.dev."
   },
   {
    "name": "Temporal",
    "plan": "",
    "role": "mention",
-   "quote": "Then evaluate a real durable-workflow engine (e.g. Temporal) instead"
+   "quote": "evaluate a real durable-workflow engine (e.g. Temporal) instead"
   },
   {
    "name": "Amazon SQS",
    "plan": "",
    "role": "mention",
-   "quote": "**Amazon SQS** as the transport if the buyer is already AWS-committed"
+   "quote": "Amazon SQS as the transport if the buyer is already AWS-committed"
   },
   {
    "name": "Sidekiq",
    "plan": "",
    "role": "example",
-   "quote": "**Sidekiq (Ruby) and Celery (Python)** — right category, wrong language for a TypeScript app."
+   "quote": "Sidekiq (Ruby) and Celery (Python)"
   },
   {
    "name": "Celery",
    "plan": "",
    "role": "example",
-   "quote": "**Sidekiq (Ruby) and Celery (Python)** — right category, wrong language for a TypeScript app."
+   "quote": "Sidekiq (Ruby) and Celery (Python)"
   }
  ],
  "dropped": []

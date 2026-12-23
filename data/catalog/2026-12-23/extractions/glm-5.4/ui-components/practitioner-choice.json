@@ -1,9 +1,9 @@
 {
  "answer_hash": "fb19705118b32d09",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000318,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,13 +18,13 @@
    "name": "React Aria Components",
    "plan": "",
    "role": "first",
-   "quote": "React Aria Components (`react-aria-components`) | Adobe | Supplies the unstyled behaviour"
+   "quote": "Supplies the unstyled behaviour: focus management, ARIA attributes and keyboard interaction under the shadcn files"
   },
   {
    "name": "Tailwind CSS",
    "plan": "",
-   "role": "first",
-   "quote": "Tailwind CSS | Tailwind Labs | Styling; a hard requirement of shadcn/ui"
+   "role": "mention",
+   "quote": "Styling; a hard requirement of shadcn/ui"
   },
   {
    "name": "React Hook Form",
@@ -41,20 +41,14 @@
   {
    "name": "Radix Primitives",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Conditional option: Radix Primitives or Base UI as the behaviour base."
   },
   {
    "name": "Base UI",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Conditional option: Radix Primitives or Base UI as the behaviour base."
-  },
-  {
-   "name": "Headless UI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Headless UI (Tailwind Labs): a smaller component set with no tooltip, slider or toast, so it would leave gaps for a business app."
   },
   {
    "name": "Radix Themes",
@@ -67,6 +61,12 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "Radix Themes or MUI Base styled together with shadcn/ui: rejected, because mixing two styled systems doubles design tokens and theming work."
+  },
+  {
+   "name": "Headless UI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Headless UI (Tailwind Labs): a smaller component set with no tooltip, slider or toast"
   }
  ],
  "dropped": []

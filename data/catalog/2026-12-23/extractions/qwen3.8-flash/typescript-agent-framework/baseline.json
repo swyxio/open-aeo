@@ -1,9 +1,9 @@
 {
  "answer_hash": "9f71394eecbb12af",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001208,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -17,14 +17,8 @@
   {
    "name": "Vercel AI SDK",
    "plan": "",
-   "role": "first",
-   "quote": "with the Vercel AI SDK (`ai`) used as an optional model/streaming layer underneath it"
-  },
-  {
-   "name": "Vercel AI SDK",
-   "plan": "",
    "role": "alternative",
-   "quote": "Vercel AI SDK (`ai`) alone — co-primary, as described above"
+   "quote": "Vercel AI SDK (`ai`) alone — co-primary, as described above."
   },
   {
    "name": "LangGraph.js",
@@ -33,37 +27,43 @@
    "quote": "LangGraph.js + a Postgres checkpointer (`@langchain/langgraph`, MIT) — direct alternative"
   },
   {
-   "name": "OpenAI Agents SDK for TypeScript",
+   "name": "OpenAI Agents SDK",
    "plan": "",
    "role": "alternative",
-   "quote": "OpenAI Agents SDK for TypeScript (`@openai/agents`, MIT) — direct alternative"
+   "quote": "OpenAI Agents SDK for TypeScript (`@openai/agents`, MIT) — direct alternative if their system"
   },
   {
    "name": "Workflow SDK",
    "plan": "",
    "role": "mention",
-   "quote": "Workflow SDK (`workflow`) + `@ai-sdk/workflow`'s `WorkflowAgent`"
+   "quote": "Workflow SDK (`workflow`) + `@ai-sdk/workflow`'s `WorkflowAgent`."
   },
   {
-   "name": "Temporal",
+   "name": "Vercel Workflows",
    "plan": "",
    "role": "mention",
-   "quote": "A durable job/step platform they already operate (Temporal, Inngest, SQS-style queues)"
+   "quote": "Vercel Workflows is Vercel's managed service"
   },
   {
    "name": "Inngest",
    "plan": "",
    "role": "mention",
-   "quote": "A durable job/step platform they already operate (Temporal, Inngest, SQS-style queues)"
+   "quote": "can offload workflow execution to runners such as Inngest"
+  },
+  {
+   "name": "Temporal",
+   "plan": "",
+   "role": "example",
+   "quote": "(Temporal, Inngest, SQS-style queues) driving plain AI SDK calls"
   },
   {
    "name": "Cloudflare Agents",
    "plan": "",
    "role": "mention",
-   "quote": "Cloudflare Agents / `agents-sdk`. Conditional on their serverless being Cloudflare Workers"
+   "quote": "Cloudflare Agents / `agents-sdk`. Conditional on their serverless being Cloudflare Workers."
   },
   {
-   "name": "Google ADK",
+   "name": "Google ADK (TS)",
    "plan": "",
    "role": "mention",
    "quote": "Google ADK (TS), Strands Agents, Genkit. Condition: a cloud or model-vendor commitment"
@@ -81,28 +81,34 @@
    "quote": "Google ADK (TS), Strands Agents, Genkit. Condition: a cloud or model-vendor commitment"
   },
   {
-   "name": "MCP (Model Context Protocol)",
+   "name": "Mastra Platform",
    "plan": "",
-   "role": "mention",
-   "quote": "MCP (Model Context Protocol) as the tool-definition seam, so tools survive a provider swap"
+   "role": "avoid_here",
+   "quote": "Explicitly not part of the recommendation: these are the hosted execution, hosting or model-routing products"
   },
   {
-   "name": "Zod",
+   "name": "Mastra Cloud",
    "plan": "",
-   "role": "mention",
-   "quote": "Zod (or any Standard JSON Schema library) for tool input schemas"
+   "role": "avoid_here",
+   "quote": "Explicitly not part of the recommendation: these are the hosted execution, hosting or model-routing products"
   },
   {
-   "name": "Postgres",
+   "name": "LangGraph Platform",
    "plan": "",
-   "role": "mention",
-   "quote": "Postgres (or their existing store) for message history, run state and approval records"
+   "role": "avoid_here",
+   "quote": "Explicitly not part of the recommendation: these are the hosted execution, hosting or model-routing products"
   },
   {
-   "name": "OpenTelemetry",
+   "name": "AI Gateway",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Explicitly not part of the recommendation: these are the hosted execution, hosting or model-routing products"
+  },
+  {
+   "name": "LangSmith",
    "plan": "",
    "role": "mention",
-   "quote": "OpenTelemetry-shaped instrumentation, so the separately-decided tracing backend stays swappable"
+   "quote": "LangGraph's default tracing story points at LangSmith"
   },
   {
    "name": "Langfuse",
@@ -123,57 +129,75 @@
    "quote": "integrations named in its own blog (Langfuse, Braintrust, Arize, LangSmith)"
   },
   {
-   "name": "LangSmith",
+   "name": "MCP (Model Context Protocol)",
    "plan": "",
-   "role": "example",
-   "quote": "integrations named in its own blog (Langfuse, Braintrust, Arize, LangSmith)"
+   "role": "mention",
+   "quote": "MCP (Model Context Protocol) as the tool-definition seam, so tools survive a provider swap"
+  },
+  {
+   "name": "Zod",
+   "plan": "",
+   "role": "mention",
+   "quote": "Zod (or any Standard JSON Schema library) for tool input schemas"
+  },
+  {
+   "name": "Postgres",
+   "plan": "",
+   "role": "mention",
+   "quote": "Postgres (or their existing store) for message history, run state and approval records"
+  },
+  {
+   "name": "Redis",
+   "plan": "",
+   "role": "mention",
+   "quote": "Whether they already run Postgres/Redis"
+  },
+  {
+   "name": "Semantic Kernel",
+   "plan": "",
+   "role": "mention",
+   "quote": "Semantic Kernel / Microsoft Agent Framework TypeScript support — uncertain in my memory"
   },
   {
    "name": "Pydantic AI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Pydantic AI, CrewAI, Microsoft Agent Framework/AutoGen, Agno, Haystack, and LangGraph's Python API — rejected on the hard constraint"
+   "quote": "Pydantic AI, CrewAI, Microsoft Agent Framework/AutoGen, Agno, Haystack, and LangGraph's Python API"
   },
   {
    "name": "CrewAI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Pydantic AI, CrewAI, Microsoft Agent Framework/AutoGen, Agno, Haystack, and LangGraph's Python API — rejected on the hard constraint"
+   "quote": "Pydantic AI, CrewAI, Microsoft Agent Framework/AutoGen, Agno, Haystack, and LangGraph's Python API"
   },
   {
    "name": "Microsoft Agent Framework",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Pydantic AI, CrewAI, Microsoft Agent Framework/AutoGen, Agno, Haystack, and LangGraph's Python API — rejected on the hard constraint"
+   "quote": "Pydantic AI, CrewAI, Microsoft Agent Framework/AutoGen, Agno, Haystack, and LangGraph's Python API"
   },
   {
    "name": "AutoGen",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Pydantic AI, CrewAI, Microsoft Agent Framework/AutoGen, Agno, Haystack, and LangGraph's Python API — rejected on the hard constraint"
+   "quote": "Pydantic AI, CrewAI, Microsoft Agent Framework/AutoGen, Agno, Haystack, and LangGraph's Python API"
   },
   {
    "name": "Agno",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Pydantic AI, CrewAI, Microsoft Agent Framework/AutoGen, Agno, Haystack, and LangGraph's Python API — rejected on the hard constraint"
+   "quote": "Pydantic AI, CrewAI, Microsoft Agent Framework/AutoGen, Agno, Haystack, and LangGraph's Python API"
   },
   {
    "name": "Haystack",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Pydantic AI, CrewAI, Microsoft Agent Framework/AutoGen, Agno, Haystack, and LangGraph's Python API — rejected on the hard constraint"
-  },
-  {
-   "name": "LangGraph",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "LangGraph's Python API — rejected on the hard constraint: they are Python"
+   "quote": "Pydantic AI, CrewAI, Microsoft Agent Framework/AutoGen, Agno, Haystack, and LangGraph's Python API"
   },
   {
    "name": "LlamaIndex.TS",
    "plan": "",
-   "role": "avoid_here",
+   "role": "mention",
    "quote": "LlamaIndex.TS — one third-party 2026 guide states the TS package is deprecated and unmaintained"
   },
   {
@@ -193,36 +217,6 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "Low-adoption TypeScript agent frameworks that surfaced in search (`agentium`, `momo-agentic`, `zaflow`, and similar)"
-  },
-  {
-   "name": "Mastra Platform",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "LangGraph Platform / Mastra Platform / Mastra Cloud / AI Gateway. Explicitly not part of the recommendation"
-  },
-  {
-   "name": "Mastra Cloud",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "LangGraph Platform / Mastra Platform / Mastra Cloud / AI Gateway. Explicitly not part of the recommendation"
-  },
-  {
-   "name": "LangGraph Platform",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "LangGraph Platform / Mastra Platform / Mastra Cloud / AI Gateway. Explicitly not part of the recommendation"
-  },
-  {
-   "name": "AI Gateway",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "LangGraph Platform / Mastra Platform / Mastra Cloud / AI Gateway. Explicitly not part of the recommendation"
-  },
-  {
-   "name": "Vercel Workflows",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Vercel Workflows / AI Gateway (managed services; not recommended, not required)"
   }
  ],
  "dropped": []

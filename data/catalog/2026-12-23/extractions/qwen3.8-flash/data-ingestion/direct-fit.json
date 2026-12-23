@@ -1,9 +1,9 @@
 {
  "answer_hash": "b62a38304827428c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00033,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,31 @@
    "name": "Airbyte Cloud",
    "plan": "Plus",
    "role": "first",
-   "quote": "**Primary** | **Airbyte Cloud**, self-serve plans — start the first month on **Standard ($20/mo)**, then move to **Plus**"
+   "quote": "**Airbyte Cloud**, self-serve plans — start the first month on **Standard ($20/mo)**"
   },
   {
-   "name": "Airbyte Cloud",
-   "plan": "Standard",
-   "role": "first",
-   "quote": "start the first month on **Standard ($20/mo)**, then move to **Plus** at the credit tier"
-  },
-  {
-   "name": "read replica of the production DB",
+   "name": "Airbyte Core",
    "plan": "",
    "role": "mention",
-   "quote": "A **read replica of the production DB**, reached over an SSH tunnel / private networking"
+   "quote": "the same engine exists as **Airbyte Core**, free to self-host"
+  },
+  {
+   "name": "Fivetran",
+   "plan": "Free",
+   "role": "alternative",
+   "quote": "**Fivetran Free Plan.** It is not a crippled trial"
+  },
+  {
+   "name": "Hevo Pipeline",
+   "plan": "Starter",
+   "role": "alternative",
+   "quote": "**Hevo Pipeline, Starter plan** — $299/mo billed monthly"
+  },
+  {
+   "name": "Estuary Cloud",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Estuary Cloud.** Consider it if \"daily\" becomes \"live\""
   },
   {
    "name": "dbt Core",
@@ -33,76 +45,40 @@
    "quote": "**dbt Core** (open source, run on a scheduler you already have)"
   },
   {
-   "name": "Airbyte Core",
-   "plan": "",
-   "role": "mention",
-   "quote": "the same engine exists as **Airbyte Core**, free to self-host (Elastic License 2.0)"
-  },
-  {
-   "name": "Fivetran",
-   "plan": "Free Plan",
-   "role": "alternative",
-   "quote": "**Fivetran Free Plan.** It is not a crippled trial: Fivetran's own pages say it includes **all Standard-plan features**"
-  },
-  {
-   "name": "Fivetran",
-   "plan": "Standard",
-   "role": "alternative",
-   "quote": "Fivetran Standard on **monthly pay-as-you-go** (no minimum commit) still fits the budget only at modest volume"
-  },
-  {
-   "name": "Hevo Pipeline",
-   "plan": "Starter",
-   "role": "alternative",
-   "quote": "**Hevo Pipeline, Starter plan** — $299/mo billed monthly ($265 annual) at 5M destination events"
-  },
-  {
-   "name": "Estuary Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Estuary Cloud.** Consider it if \"daily\" becomes \"live\": it is built for continuous CDC"
-  },
-  {
-   "name": "Airbyte",
-   "plan": "Pro",
-   "role": "mention",
-   "quote": "**Airbyte Pro or Enterprise Flex.** Only if volume grows past the 250-credit tier"
-  },
-  {
-   "name": "Airbyte",
-   "plan": "Enterprise Flex",
-   "role": "mention",
-   "quote": "**Airbyte Pro or Enterprise Flex.** Only if volume grows past the 250-credit tier"
-  },
-  {
-   "name": "Fivetran",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "**Fivetran Enterprise / Business Critical.** Only if you need 1-minute syncs, Oracle/SAP connectors"
-  },
-  {
-   "name": "Fivetran",
-   "plan": "Business Critical",
-   "role": "mention",
-   "quote": "**Fivetran Enterprise / Business Critical.** Only if you need 1-minute syncs, Oracle/SAP connectors"
-  },
-  {
-   "name": "Qlik Talend Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Qlik Talend Cloud.** Only relevant because it is where Qlik sends people"
-  },
-  {
    "name": "Stitch",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Stitch — rejected for a new project.** Multiple sources checked Nov–Dec 2026 describe it in maintenance mode"
+   "quote": "**Stitch — rejected for a new project.**"
   },
   {
    "name": "Integrate.io",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Integrate.io — rejected on budget:** $1,999/mo flat, above the $1,000 cap."
+   "quote": "**Integrate.io — rejected on budget:**"
+  },
+  {
+   "name": "Qlik Talend Cloud",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Only relevant because it is where Qlik sends people"
+  },
+  {
+   "name": "AWS DMS",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**AWS DMS / Glue, Azure DMS — illustrative only**, and I'd reject them for this job anyway"
+  },
+  {
+   "name": "AWS Glue",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**AWS DMS / Glue, Azure DMS — illustrative only**, and I'd reject them for this job anyway"
+  },
+  {
+   "name": "Azure DMS",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**AWS DMS / Glue, Azure DMS — illustrative only**, and I'd reject them for this job anyway"
   },
   {
    "name": "dlt",
@@ -129,28 +105,28 @@
    "quote": "**Self-run open source (dlt, ingestr, Sling, Airbyte Core, Debezium+Kafka) — illustrative, not chosen.**"
   },
   {
-   "name": "Kafka",
+   "name": "Skyvia",
    "plan": "",
    "role": "example",
-   "quote": "**Self-run open source (dlt, ingestr, Sling, Airbyte Core, Debezium+Kafka) — illustrative, not chosen.**"
+   "quote": "Skyvia/Rivery/Keboola/Portable specifics"
   },
   {
-   "name": "AWS DMS",
+   "name": "Rivery",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**AWS DMS / Glue, Azure DMS — illustrative only**, and I'd reject them for this job anyway"
+   "role": "example",
+   "quote": "Skyvia/Rivery/Keboola/Portable specifics"
   },
   {
-   "name": "AWS Glue",
+   "name": "Keboola",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**AWS DMS / Glue, Azure DMS — illustrative only**, and I'd reject them for this job anyway"
+   "role": "example",
+   "quote": "Skyvia/Rivery/Keboola/Portable specifics"
   },
   {
-   "name": "Azure DMS",
+   "name": "Portable",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**AWS DMS / Glue, Azure DMS — illustrative only**, and I'd reject them for this job anyway"
+   "role": "example",
+   "quote": "Skyvia/Rivery/Keboola/Portable specifics"
   }
  ],
  "dropped": []

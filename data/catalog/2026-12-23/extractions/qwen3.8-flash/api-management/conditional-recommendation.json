@@ -1,9 +1,9 @@
 {
  "answer_hash": "dc0d438aa0a5e381",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00089,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -17,7 +17,7 @@
   {
    "name": "Microsoft Azure API Management",
    "plan": "",
-   "role": "first",
+   "role": "alternative",
    "quote": "Co-primary under one condition: Microsoft Azure API Management"
   },
   {
@@ -53,62 +53,8 @@
   {
    "name": "AWS Cognito",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Amazon API Gateway (+ AWS Cognito + the open-source Serverless Developer Portal)"
-  },
-  {
-   "name": "Serverless Developer Portal",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Amazon API Gateway (+ AWS Cognito + the open-source Serverless Developer Portal)"
-  },
-  {
-   "name": "GCP API Gateway",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Amazon API Gateway / GCP API Gateway / Traefik Hub / API7"
-  },
-  {
-   "name": "Traefik Hub",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Amazon API Gateway / GCP API Gateway / Traefik Hub / API7"
-  },
-  {
-   "name": "API7",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Amazon API Gateway / GCP API Gateway / Traefik Hub / API7"
-  },
-  {
-   "name": "IBM API Connect",
-   "plan": "",
-   "role": "alternative",
-   "quote": "IBM API Connect / Axway / Boomi / MuleSoft / Sensedia"
-  },
-  {
-   "name": "Axway",
-   "plan": "",
-   "role": "alternative",
-   "quote": "IBM API Connect / Axway / Boomi / MuleSoft / Sensedia"
-  },
-  {
-   "name": "Boomi",
-   "plan": "",
-   "role": "alternative",
-   "quote": "IBM API Connect / Axway / Boomi / MuleSoft / Sensedia"
-  },
-  {
-   "name": "MuleSoft",
-   "plan": "",
-   "role": "alternative",
-   "quote": "IBM API Connect / Axway / Boomi / MuleSoft / Sensedia"
-  },
-  {
-   "name": "Sensedia",
-   "plan": "",
-   "role": "alternative",
-   "quote": "IBM API Connect / Axway / Boomi / MuleSoft / Sensedia"
   },
   {
    "name": "Entra External ID",
@@ -123,184 +69,112 @@
    "quote": "An external-identity provider (Entra External ID / Auth0 / Cognito / Keycloak)"
   },
   {
-   "name": "Cognito",
-   "plan": "",
-   "role": "mention",
-   "quote": "An external-identity provider (Entra External ID / Auth0 / Cognito / Keycloak)"
-  },
-  {
    "name": "Keycloak",
    "plan": "",
    "role": "mention",
    "quote": "An external-identity provider (Entra External ID / Auth0 / Cognito / Keycloak)"
   },
   {
-   "name": "OpenTelemetry",
+   "name": "GCP API Gateway",
    "plan": "",
    "role": "mention",
-   "quote": "A log/metrics pipeline (OpenTelemetry + your APM or warehouse)"
+   "quote": "Amazon API Gateway / GCP API Gateway / Traefik Hub / API7 — conditional similarly on cloud or Kubernetes-native posture."
+  },
+  {
+   "name": "Traefik Hub",
+   "plan": "",
+   "role": "mention",
+   "quote": "Amazon API Gateway / GCP API Gateway / Traefik Hub / API7 — conditional similarly on cloud or Kubernetes-native posture."
+  },
+  {
+   "name": "API7",
+   "plan": "",
+   "role": "mention",
+   "quote": "Amazon API Gateway / GCP API Gateway / Traefik Hub / API7 — conditional similarly on cloud or Kubernetes-native posture."
+  },
+  {
+   "name": "IBM API Connect",
+   "plan": "",
+   "role": "mention",
+   "quote": "IBM API Connect / Axway / Boomi / MuleSoft / Sensedia — only if you also need the integration/ESB/connector layer"
+  },
+  {
+   "name": "Axway",
+   "plan": "",
+   "role": "mention",
+   "quote": "IBM API Connect / Axway / Boomi / MuleSoft / Sensedia — only if you also need the integration/ESB/connector layer"
+  },
+  {
+   "name": "Boomi",
+   "plan": "",
+   "role": "mention",
+   "quote": "IBM API Connect / Axway / Boomi / MuleSoft / Sensedia — only if you also need the integration/ESB/connector layer"
+  },
+  {
+   "name": "MuleSoft",
+   "plan": "",
+   "role": "mention",
+   "quote": "IBM API Connect / Axway / Boomi / MuleSoft / Sensedia — only if you also need the integration/ESB/connector layer"
+  },
+  {
+   "name": "Sensedia",
+   "plan": "",
+   "role": "mention",
+   "quote": "IBM API Connect / Axway / Boomi / MuleSoft / Sensedia — only if you also need the integration/ESB/connector layer"
+  },
+  {
+   "name": "SAP Integration Suite",
+   "plan": "",
+   "role": "example",
+   "quote": "MuleSoft / Salesforce, SAP Integration Suite, Workato — illustrative of the \"integration-suite-shaped APIM\" category"
+  },
+  {
+   "name": "Workato",
+   "plan": "",
+   "role": "example",
+   "quote": "MuleSoft / Salesforce, SAP Integration Suite, Workato — illustrative of the \"integration-suite-shaped APIM\" category"
   },
   {
    "name": "KrakenD",
    "plan": "",
    "role": "avoid_here",
-   "quote": "KrakenD, Apache APISIX, Envoy Gateway — rejected as the answer"
+   "quote": "KrakenD, Apache APISIX, Envoy Gateway — rejected as the answer (not as components)"
   },
   {
    "name": "Apache APISIX",
    "plan": "",
    "role": "avoid_here",
-   "quote": "KrakenD, Apache APISIX, Envoy Gateway — rejected as the answer"
+   "quote": "KrakenD, Apache APISIX, Envoy Gateway — rejected as the answer (not as components)"
   },
   {
    "name": "Envoy Gateway",
    "plan": "",
    "role": "avoid_here",
-   "quote": "KrakenD, Apache APISIX, Envoy Gateway — rejected as the answer"
+   "quote": "KrakenD, Apache APISIX, Envoy Gateway — rejected as the answer (not as components)"
   },
   {
    "name": "Postman",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Postman — rejected for this job."
-  },
-  {
-   "name": "MuleSoft",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "MuleSoft / Salesforce, SAP Integration Suite, Workato — illustrative"
-  },
-  {
-   "name": "Salesforce",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "MuleSoft / Salesforce, SAP Integration Suite, Workato — illustrative"
-  },
-  {
-   "name": "SAP Integration Suite",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "MuleSoft / Salesforce, SAP Integration Suite, Workato — illustrative"
-  },
-  {
-   "name": "Workato",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "MuleSoft / Salesforce, SAP Integration Suite, Workato — illustrative"
-  },
-  {
-   "name": "Kong Konnect",
-   "plan": "Plus",
-   "role": "mention",
-   "quote": "the entry Plus plan ($25/month plus usage, 30-day trial, no card)"
-  },
-  {
-   "name": "Kong Konnect",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "Move off Kong Plus to a Konnect Enterprise or Gateway Enterprise (self-managed) quote"
-  },
-  {
-   "name": "Kong Gateway",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "Move off Kong Plus to a Konnect Enterprise or Gateway Enterprise (self-managed) quote"
-  },
-  {
-   "name": "Kong Konnect",
-   "plan": "Observability",
-   "role": "mention",
-   "quote": "custom reports and per-application analytics require Konnect Observability"
-  },
-  {
-   "name": "Kong AI Gateway",
-   "plan": "",
-   "role": "mention",
-   "quote": "its AI Gateway is a separate, largely paid/add-on SKU"
-  },
-  {
-   "name": "Microsoft Azure API Management",
-   "plan": "Consumption",
-   "role": "mention",
-   "quote": "Consumption tier has no developer portal"
-  },
-  {
-   "name": "Microsoft Azure API Management",
-   "plan": "Basic",
-   "role": "mention",
-   "quote": "Basic tier lacks Microsoft Entra integration"
-  },
-  {
-   "name": "Microsoft Azure API Management",
-   "plan": "Premium",
-   "role": "mention",
-   "quote": "pick Premium or Premium v2 if you need multi-region/zone redundancy/VNet isolation"
-  },
-  {
-   "name": "Microsoft Azure API Management",
-   "plan": "Premium v2",
-   "role": "mention",
-   "quote": "pick Premium or Premium v2 if you need multi-region/zone redundancy/VNet isolation"
-  },
-  {
-   "name": "Microsoft Azure API Management",
-   "plan": "Developer",
-   "role": "mention",
-   "quote": "Entra/AAD portal sign-in needs Developer, Basic v2, Standard, Standard v2, Premium or Premium v2"
-  },
-  {
-   "name": "Microsoft Azure API Management",
-   "plan": "Basic v2",
-   "role": "mention",
-   "quote": "Entra/AAD portal sign-in needs Developer, Basic v2, Standard, Standard v2, Premium or Premium v2"
-  },
-  {
-   "name": "Microsoft Azure API Management",
-   "plan": "Standard",
-   "role": "mention",
-   "quote": "Entra/AAD portal sign-in needs Developer, Basic v2, Standard, Standard v2, Premium or Premium v2"
-  },
-  {
-   "name": "Microsoft Azure API Management",
-   "plan": "Standard v2",
-   "role": "mention",
-   "quote": "Entra/AAD portal sign-in needs Developer, Basic v2, Standard, Standard v2, Premium or Premium v2"
-  },
-  {
-   "name": "Apigee Hybrid",
-   "plan": "",
-   "role": "mention",
-   "quote": "Apigee Hybrid if runtime must be on your infra"
-  },
-  {
-   "name": "Kong Metering & Billing",
-   "plan": "",
-   "role": "mention",
-   "quote": "Apigee monetization, Kong Metering & Billing, or a dedicated billing integration (Stripe)"
-  },
-  {
-   "name": "Stripe",
-   "plan": "",
-   "role": "mention",
-   "quote": "a dedicated billing integration (Stripe)"
+   "quote": "Postman — rejected for this job. It is design/test/documentation/monitoring"
   },
   {
    "name": "Spectral",
    "plan": "",
    "role": "mention",
-   "quote": "Complementary candidates there include Spectral or SwaggerHub/Stoplight-class spec tooling"
+   "quote": "Complementary candidates there include Spectral or SwaggerHub/Stoplight-class spec tooling, Postman, or a catalog service"
   },
   {
    "name": "SwaggerHub",
    "plan": "",
    "role": "mention",
-   "quote": "Complementary candidates there include Spectral or SwaggerHub/Stoplight-class spec tooling"
+   "quote": "Complementary candidates there include Spectral or SwaggerHub/Stoplight-class spec tooling, Postman, or a catalog service"
   },
   {
    "name": "Stoplight",
    "plan": "",
    "role": "mention",
-   "quote": "Complementary candidates there include Spectral or SwaggerHub/Stoplight-class spec tooling"
+   "quote": "Complementary candidates there include Spectral or SwaggerHub/Stoplight-class spec tooling, Postman, or a catalog service"
   },
   {
    "name": "Azure API Center",
@@ -313,6 +187,42 @@
    "plan": "",
    "role": "mention",
    "quote": "a catalog service such as Azure API Center / Google API Hub"
+  },
+  {
+   "name": "Kong Mesh",
+   "plan": "",
+   "role": "mention",
+   "quote": "Kong's own product proliferation (Konnect SaaS, self-managed Kong Enterprise, Kong Mesh, Kong Insomnia, AI Gateway)"
+  },
+  {
+   "name": "Kong Insomnia",
+   "plan": "",
+   "role": "mention",
+   "quote": "Kong's own product proliferation (Konnect SaaS, self-managed Kong Enterprise, Kong Mesh, Kong Insomnia, AI Gateway)"
+  },
+  {
+   "name": "Azure Monitor",
+   "plan": "",
+   "role": "mention",
+   "quote": "and Azure Monitor/Log Analytics request logs"
+  },
+  {
+   "name": "Advanced API Security",
+   "plan": "",
+   "role": "mention",
+   "quote": "Advanced API Security add-on for abuse detection"
+  },
+  {
+   "name": "Kong Metering & Billing",
+   "plan": "",
+   "role": "mention",
+   "quote": "Apigee monetization, Kong Metering & Billing, or a dedicated billing integration (Stripe)"
+  },
+  {
+   "name": "Stripe",
+   "plan": "",
+   "role": "mention",
+   "quote": "or a dedicated billing integration (Stripe)"
   }
  ],
  "dropped": []

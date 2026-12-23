@@ -1,22 +1,22 @@
 {
  "answer_hash": "befc46fa2d3c3c89",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000692,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "E2B",
-   "plan": "Hobby",
+   "plan": "",
    "role": "first",
-   "quote": "Primary choice (single offering, not a bundle): E2B managed cloud"
+   "quote": "Primary choice (single offering, not a bundle): E2B managed cloud, used through its e2b / e2b-code-interpreter SDKs"
   },
   {
    "name": "Modal Sandboxes",
-   "plan": "Starter",
+   "plan": "",
    "role": "alternative",
    "quote": "Direct alternative that also meets today's requirements: Modal Sandboxes"
   },
@@ -24,31 +24,19 @@
    "name": "Daytona",
    "plan": "",
    "role": "mention",
-   "quote": "Relevant only if the job changes to need GPUs, Windows or macOS images"
-  },
-  {
-   "name": "E2B self-hosted runtime",
-   "plan": "",
-   "role": "mention",
-   "quote": "E2B's runtime is Apache-2.0 and can be hosted by the customer"
+   "quote": "Daytona. Relevant only if the job changes to need GPUs, Windows or macOS images"
   },
   {
    "name": "Vercel Sandbox",
    "plan": "",
    "role": "mention",
-   "quote": "Worth revisiting only if the application already lives on those platforms"
+   "quote": "Vercel Sandbox / Cloudflare Sandboxes. Worth revisiting only if the application already lives on those platforms"
   },
   {
    "name": "Cloudflare Sandboxes",
    "plan": "",
    "role": "mention",
-   "quote": "Cloudflare's container sandboxes are notable for defaulting internet access off"
-  },
-  {
-   "name": "Docker",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Plain Docker containers on a rented VM. Rejected: shared kernel is the wrong floor"
+   "quote": "Vercel Sandbox / Cloudflare Sandboxes. Worth revisiting only if the application already lives on those platforms"
   },
   {
    "name": "AWS Lambda",
@@ -57,22 +45,16 @@
    "quote": "General-purpose serverless functions (e.g., AWS Lambda). Rejected for this job"
   },
   {
+   "name": "Docker",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Plain Docker containers on a rented VM. Rejected: shared kernel is the wrong floor"
+  },
+  {
    "name": "Pyodide",
    "plan": "",
    "role": "avoid_here",
    "quote": "Browser/WebAssembly execution (Pyodide-class). Rejected here"
-  },
-  {
-   "name": "gVisor",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "DIY gVisor/Firecracker fleet on IaaS. Rejected purely on ops budget"
-  },
-  {
-   "name": "Firecracker",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "DIY gVisor/Firecracker fleet on IaaS. Rejected purely on ops budget"
   }
  ],
  "dropped": []

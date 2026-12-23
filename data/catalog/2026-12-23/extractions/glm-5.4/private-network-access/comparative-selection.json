@@ -1,16 +1,16 @@
 {
  "answer_hash": "40ff99951cc7215d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000268,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Cloudflare Zero Trust",
-   "plan": "",
+   "plan": "free",
    "role": "first",
    "quote": "My preferred choice is Cloudflare Zero Trust (the free plan now, Pay-as-you-go at $7/user/month if you outgrow it)"
   },
@@ -33,16 +33,10 @@
    "quote": "Cloudflare One Client (formerly WARP): routes user traffic and supplies device posture."
   },
   {
-   "name": "Google Workspace",
-   "plan": "",
-   "role": "mention",
-   "quote": "Google Workspace: your existing identity provider and group source. It is not part of the purchase."
-  },
-  {
    "name": "Twingate",
    "plan": "Teams",
    "role": "alternative",
-   "quote": "Direct alternative: Twingate"
+   "quote": "Twingate meets the current requirements on paper, with one gap."
   },
   {
    "name": "Tailscale",
@@ -51,22 +45,34 @@
    "quote": "Tailscale is a conditional option, not a choice for the stated job."
   },
   {
-   "name": "Google IAP",
+   "name": "Tailscale PAM",
    "plan": "",
    "role": "mention",
-   "quote": "This matters only if the \"one cloud\" is Google Cloud."
+   "quote": "Tailscale PAM is the suggested replacement, and I did not verify its plan or price."
   },
   {
-   "name": "Chrome Enterprise Premium",
+   "name": "Google Identity-Aware Proxy",
    "plan": "",
    "role": "mention",
-   "quote": "using device attributes in access levels are paid Chrome Enterprise Premium features"
+   "quote": "IAP TCP forwarding gives identity-aware SSH and RDP to VMs without external IPs."
   },
   {
-   "name": "Google Cloud Identity Premium",
-   "plan": "",
+   "name": "Chrome Enterprise",
+   "plan": "Premium",
+   "role": "mention",
+   "quote": "proxying non-Google Cloud resources and using device attributes in access levels are paid Chrome Enterprise Premium features"
+  },
+  {
+   "name": "Google Cloud Identity",
+   "plan": "Premium",
    "role": "mention",
    "quote": "Complementary component: Google Cloud Identity Premium"
+  },
+  {
+   "name": "Google Workspace",
+   "plan": "",
+   "role": "mention",
+   "quote": "Google Workspace: your existing identity provider and group source."
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "ebdb36fe444347c8",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000919,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,19 @@
    "name": "GitHub Actions",
    "plan": "",
    "role": "first",
-   "quote": "Nothing in the scenario separates **GitHub Actions** and **GitLab CI/CD**"
+   "quote": "**GitHub Actions** (GitHub, Inc.; vendor now Microsoft): pick this if the team prefers GitHub for hosting"
   },
   {
    "name": "GitLab CI/CD",
    "plan": "",
    "role": "first",
-   "quote": "I name them co-primary and cannot select between them."
+   "quote": "**GitLab CI/CD** (GitLab, Inc.): pick this if the team wants repository, CI, container registry and security scanning"
   },
   {
    "name": "Bitbucket Pipelines",
    "plan": "",
    "role": "alternative",
-   "quote": "**Bitbucket Pipelines** (Atlassian): it meets the same requirements"
+   "quote": "**Bitbucket Pipelines** (Atlassian): it meets the same requirements, but only makes sense if the team chooses Bitbucket Cloud"
   },
   {
    "name": "Buildkite",
@@ -42,13 +42,7 @@
    "name": "Jenkins",
    "plan": "",
    "role": "mention",
-   "quote": "**Jenkins** or self-hosted GitLab: relevant if builds must run on-premises"
-  },
-  {
-   "name": "GitLab",
-   "plan": "self-hosted",
-   "role": "mention",
-   "quote": "**Jenkins** or self-hosted GitLab: relevant if builds must run on-premises"
+   "quote": "**Jenkins** or self-hosted GitLab: relevant if builds must run on-premises or in an air-gapped network"
   },
   {
    "name": "Azure Pipelines",
@@ -72,79 +66,73 @@
    "name": "Argo CD",
    "plan": "",
    "role": "mention",
-   "quote": "**Argo CD or Flux**: relevant if deployments move to Kubernetes."
+   "quote": "**Argo CD or Flux**: relevant if deployments move to Kubernetes"
   },
   {
    "name": "Flux",
    "plan": "",
    "role": "mention",
-   "quote": "**Argo CD or Flux**: relevant if deployments move to Kubernetes."
-  },
-  {
-   "name": "tsc",
-   "plan": "",
-   "role": "mention",
-   "quote": "**TypeScript build and test tools:** e.g. `tsc`, a bundler and a JS test runner."
-  },
-  {
-   "name": "pip",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Python packaging:** pip, uv or Poetry, with pytest."
-  },
-  {
-   "name": "uv",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Python packaging:** pip, uv or Poetry, with pytest."
-  },
-  {
-   "name": "Poetry",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Python packaging:** pip, uv or Poetry, with pytest."
-  },
-  {
-   "name": "pytest",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Python packaging:** pip, uv or Poetry, with pytest."
-  },
-  {
-   "name": "semantic-release",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Release-version utilities:** e.g. semantic-release or a changesets-style tool."
-  },
-  {
-   "name": "GitHub Packages",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Package registry:** GitHub Packages or GitLab's registry, which come with the host."
-  },
-  {
-   "name": "GitLab's registry",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Package registry:** GitHub Packages or GitLab's registry, which come with the host."
+   "quote": "**Argo CD or Flux**: relevant if deployments move to Kubernetes"
   },
   {
    "name": "Travis CI",
    "plan": "",
    "role": "example",
-   "quote": "**Travis CI, TeamCity, Tekton:** illustrative only; I am not recommending them"
+   "quote": "**Travis CI, TeamCity, Tekton:** illustrative only; I am not recommending them for this scenario"
   },
   {
    "name": "TeamCity",
    "plan": "",
    "role": "example",
-   "quote": "**Travis CI, TeamCity, Tekton:** illustrative only; I am not recommending them"
+   "quote": "**Travis CI, TeamCity, Tekton:** illustrative only; I am not recommending them for this scenario"
   },
   {
    "name": "Tekton",
    "plan": "",
    "role": "example",
-   "quote": "**Travis CI, TeamCity, Tekton:** illustrative only; I am not recommending them"
+   "quote": "**Travis CI, TeamCity, Tekton:** illustrative only; I am not recommending them for this scenario"
+  },
+  {
+   "name": "GitHub Packages",
+   "plan": "",
+   "role": "mention",
+   "quote": "GitHub Packages or GitLab's registry, which come with the host"
+  },
+  {
+   "name": "tsc",
+   "plan": "",
+   "role": "mention",
+   "quote": "e.g. `tsc`, a bundler and a JS test runner"
+  },
+  {
+   "name": "pip",
+   "plan": "",
+   "role": "mention",
+   "quote": "pip, uv or Poetry, with pytest."
+  },
+  {
+   "name": "uv",
+   "plan": "",
+   "role": "mention",
+   "quote": "pip, uv or Poetry, with pytest."
+  },
+  {
+   "name": "Poetry",
+   "plan": "",
+   "role": "mention",
+   "quote": "pip, uv or Poetry, with pytest."
+  },
+  {
+   "name": "pytest",
+   "plan": "",
+   "role": "mention",
+   "quote": "pip, uv or Poetry, with pytest."
+  },
+  {
+   "name": "semantic-release",
+   "plan": "",
+   "role": "mention",
+   "quote": "e.g. semantic-release or a changesets-style tool"
   }
  ],
  "dropped": []

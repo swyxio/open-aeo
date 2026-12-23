@@ -1,9 +1,9 @@
 {
  "answer_hash": "c243e57e994ef4aa",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000265,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -21,10 +21,28 @@
    "quote": "If self-hosting or open source is mandatory, choose Langfuse instead."
   },
   {
-   "name": "Git",
+   "name": "LangSmith",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Your team prefers its workflow or already uses LangChain."
+  },
+  {
+   "name": "Arize Phoenix",
+   "plan": "",
+   "role": "alternative",
+   "quote": "You want simpler self-hosting and those two checks pass."
+  },
+  {
+   "name": "Promptfoo",
+   "plan": "",
+   "role": "alternative",
+   "quote": "You want config files in your repository and little infrastructure."
+  },
+  {
+   "name": "MLflow",
    "plan": "",
    "role": "mention",
-   "quote": "Git versions the dataset."
+   "quote": "You already run MLflow and can confirm both."
   },
   {
    "name": "pytest",
@@ -41,31 +59,24 @@
  ],
  "dropped": [
   {
-   "name": "LangSmith",
-   "plan": "",
-   "role": "alternative",
-   "quote": "LangSmith | Direct alternative | It has taggable dataset versions",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Arize Phoenix",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Arize Phoenix | Conditional option | It provides versioned datasets and comparable experiments",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Promptfoo",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Promptfoo + Git | Conditional combination | Promptfoo runs the tests and offers failure filtering and eval comparison",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "MLflow",
+   "name": "Postgres",
    "plan": "",
    "role": "mention",
-   "quote": "MLflow | Not selected | The overview I checked covers evaluation datasets",
+   "quote": "Self-hosting involves Postgres, ClickHouse, Redis/Valkey and blob storage",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "ClickHouse",
+   "plan": "",
+   "role": "mention",
+   "quote": "Self-hosting involves Postgres, ClickHouse, Redis/Valkey and blob storage",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Redis/Valkey",
+   "plan": "",
+   "role": "mention",
+   "quote": "Self-hosting involves Postgres, ClickHouse, Redis/Valkey and blob storage",
    "why": "quote not found in answer"
   }
  ]

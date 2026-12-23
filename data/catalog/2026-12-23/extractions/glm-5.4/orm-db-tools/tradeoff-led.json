@@ -1,9 +1,9 @@
 {
  "answer_hash": "79bacea712b9c549",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.007067,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,19 +18,25 @@
    "name": "Drizzle Kit",
    "plan": "",
    "role": "first",
-   "quote": "Use Drizzle ORM with Drizzle Kit as the database access layer for this server."
+   "quote": "Drizzle Kit generates and applies migrations"
   },
   {
    "name": "Prisma ORM",
    "plan": "",
    "role": "alternative",
-   "quote": "Prisma ORM with Prisma Migrate (direct alternative, meets the requirements):"
+   "quote": "Prisma ORM with Prisma Migrate (direct alternative, meets the requirements)"
   },
   {
    "name": "Prisma Migrate",
    "plan": "",
    "role": "alternative",
-   "quote": "Prisma ORM with Prisma Migrate (direct alternative, meets the requirements):"
+   "quote": "Prisma ORM with Prisma Migrate (direct alternative, meets the requirements)"
+  },
+  {
+   "name": "Prisma Postgres",
+   "plan": "",
+   "role": "mention",
+   "quote": "Prisma Postgres is the vendor's hosting product and is not required."
   },
   {
    "name": "Kysely",
@@ -41,8 +47,8 @@
   {
    "name": "MikroORM",
    "plan": "",
-   "role": "mention",
-   "quote": "MikroORM (illustrative, not chosen): suited to a rich domain model"
+   "role": "avoid_here",
+   "quote": "MikroORM (illustrative, not chosen): suited to a rich domain model with unit-of-work patterns"
   },
   {
    "name": "TypeORM",
@@ -51,10 +57,34 @@
    "quote": "TypeORM (rejected): third-party guides advise against it for new projects"
   },
   {
-   "name": "Prisma Postgres",
+   "name": "PostgreSQL",
    "plan": "",
-   "role": "mention",
-   "quote": "Prisma Postgres is the vendor's hosting product and is not required."
+   "role": "example",
+   "quote": "comparisons list support for PostgreSQL, MySQL, SQLite, MSSQL, CockroachDB and others"
+  },
+  {
+   "name": "MySQL",
+   "plan": "",
+   "role": "example",
+   "quote": "comparisons list support for PostgreSQL, MySQL, SQLite, MSSQL, CockroachDB and others"
+  },
+  {
+   "name": "SQLite",
+   "plan": "",
+   "role": "example",
+   "quote": "comparisons list support for PostgreSQL, MySQL, SQLite, MSSQL, CockroachDB and others"
+  },
+  {
+   "name": "MSSQL",
+   "plan": "",
+   "role": "example",
+   "quote": "comparisons list support for PostgreSQL, MySQL, SQLite, MSSQL, CockroachDB and others"
+  },
+  {
+   "name": "CockroachDB",
+   "plan": "",
+   "role": "example",
+   "quote": "comparisons list support for PostgreSQL, MySQL, SQLite, MSSQL, CockroachDB and others"
   }
  ],
  "dropped": []

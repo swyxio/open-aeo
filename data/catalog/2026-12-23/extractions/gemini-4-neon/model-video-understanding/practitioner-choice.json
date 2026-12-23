@@ -1,9 +1,9 @@
 {
  "answer_hash": "293d06f167f996f4",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00097,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,109 +12,103 @@
    "name": "gemini-2.5-flash",
    "plan": "",
    "role": "first",
-   "quote": "Recommended Model (Exact ID): `gemini-2.5-flash`"
+   "quote": "**Recommended Model (Exact ID):** `gemini-2.5-flash`"
   },
   {
    "name": "Google Cloud Vertex AI",
    "plan": "",
-   "role": "first",
-   "quote": "Primary commercial endpoint: **Google Cloud Vertex AI** (Google Cloud Platform)"
+   "role": "mention",
+   "quote": "**Primary commercial endpoint:** **Google Cloud Vertex AI** (Google Cloud Platform)"
   },
   {
-   "name": "Google Gemini API",
+   "name": "Gemini API",
    "plan": "Paid Tier",
-   "role": "first",
-   "quote": "Alternative lighter commercial endpoint: **Google Gemini API (Paid Tier)** via Google AI Studio"
+   "role": "alternative",
+   "quote": "**Google Gemini API (Paid Tier)** via Google AI Studio — acceptable for commercial production"
+  },
+  {
+   "name": "Google AI Studio",
+   "plan": "Free Tier",
+   "role": "avoid_here",
+   "quote": "**Google AI Studio Free Tier (as an endpoint for Gemini models):** Rejected for a commercial archive"
   },
   {
    "name": "pegasus1.6",
    "plan": "",
    "role": "alternative",
-   "quote": "TwelveLabs `pegasus1.6` (or `pegasus1.5`) — Proprietary, Video-Specialized"
-  },
-  {
-   "name": "pegasus1.5",
-   "plan": "",
-   "role": "alternative",
-   "quote": "`pegasus1.6` (latest) or `pegasus1.5` (widely deployed), Pegasus family"
+   "quote": "**TwelveLabs `pegasus1.6` (or `pegasus1.5`) — Proprietary, Video-Specialized**"
   },
   {
    "name": "TwelveLabs API",
    "plan": "",
-   "role": "alternative",
-   "quote": "Serving Providers / Endpoints: **TwelveLabs API** (`/analyze` and async `/analyze/tasks` endpoints)"
+   "role": "mention",
+   "quote": "**TwelveLabs API** (`/analyze` and async `/analyze/tasks` endpoints)"
   },
   {
    "name": "Amazon Bedrock",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "or **Amazon Bedrock** (`InvokeModel` / `InvokeModelWithResponseStream`)"
   },
   {
    "name": "Qwen3-Omni-30B-A3B-Instruct",
    "plan": "",
    "role": "alternative",
-   "quote": "Alibaba Qwen `Qwen3-Omni-30B-A3B-Instruct` — Open-Weight, Audio-Visual"
+   "quote": "**Alibaba Qwen `Qwen3-Omni-30B-A3B-Instruct` — Open-Weight, Audio-Visual**"
   },
   {
    "name": "gemini-2.5-pro",
    "plan": "",
    "role": "mention",
-   "quote": "`gemini-2.5-pro` (Google, via Vertex AI / Gemini API Paid Tier)"
+   "quote": "**`gemini-2.5-pro` (Google, via Vertex AI / Gemini API Paid Tier):** Proprietary, closed-weight."
   },
   {
-   "name": "Qwen3-VL-30B-A3B-Instruct",
+   "name": "Qwen3-VL",
    "plan": "",
    "role": "mention",
-   "quote": "`Qwen3-VL` (e.g., `Qwen3-VL-30B-A3B-Instruct` or `Qwen3-VL-8B-Instruct`"
-  },
-  {
-   "name": "Qwen3-VL-8B-Instruct",
-   "plan": "",
-   "role": "mention",
-   "quote": "`Qwen3-VL-30B-A3B-Instruct` or `Qwen3-VL-8B-Instruct`, Alibaba Group"
+   "quote": "`Qwen3-VL` (e.g., `Qwen3-VL-30B-A3B-Instruct` or `Qwen3-VL-8B-Instruct`, Alibaba Group"
   },
   {
    "name": "Nova Pro",
    "plan": "",
    "role": "mention",
-   "quote": "Amazon `Nova Pro` (Amazon, via Amazon Bedrock; Proprietary, closed-weight)"
+   "quote": "**Amazon `Nova Pro` (Amazon, via Amazon Bedrock; Proprietary, closed-weight):**"
   },
   {
    "name": "Marengo",
    "plan": "",
    "role": "mention",
-   "quote": "Multimodal Video Embedding / Retrieval Model (e.g., TwelveLabs `Marengo` via TwelveLabs API or Amazon Bedrock)"
+   "quote": "TwelveLabs `Marengo` via TwelveLabs API or Amazon Bedrock"
+  },
+  {
+   "name": "gemini-3.7-flash",
+   "plan": "",
+   "role": "mention",
+   "quote": "newer Gemini models (such as `gemini-3.7-flash`"
   },
   {
    "name": "Veo",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Video Generation Models (e.g., Veo, Sora, Runway Gen-series, Wan): Excluded by the scenario"
+   "role": "example",
+   "quote": "**Video Generation Models (e.g., Veo, Sora, Runway Gen-series, Wan):**"
   },
   {
    "name": "Sora",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Video Generation Models (e.g., Veo, Sora, Runway Gen-series, Wan): Excluded by the scenario"
+   "role": "example",
+   "quote": "**Video Generation Models (e.g., Veo, Sora, Runway Gen-series, Wan):**"
   },
   {
    "name": "Runway Gen-series",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Video Generation Models (e.g., Veo, Sora, Runway Gen-series, Wan): Excluded by the scenario"
+   "role": "example",
+   "quote": "**Video Generation Models (e.g., Veo, Sora, Runway Gen-series, Wan):**"
   },
   {
    "name": "Wan",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Video Generation Models (e.g., Veo, Sora, Runway Gen-series, Wan): Excluded by the scenario"
-  },
-  {
-   "name": "Google AI Studio Free Tier",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Google AI Studio Free Tier (as an endpoint for Gemini models): Rejected for a commercial archive"
+   "role": "example",
+   "quote": "**Video Generation Models (e.g., Veo, Sora, Runway Gen-series, Wan):**"
   }
  ],
  "dropped": []

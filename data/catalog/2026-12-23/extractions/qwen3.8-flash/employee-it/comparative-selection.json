@@ -1,9 +1,9 @@
 {
  "answer_hash": "70ee58caba6430bf",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000471,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,43 +12,43 @@
    "name": "JumpCloud",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: JumpCloud"
+   "quote": "JumpCloud (primary core) | Cloud directory + IdP (SSO/MFA/conditional access) + cross-OS MDM"
   },
   {
    "name": "Rippling IT",
-   "plan": "",
+   "plan": "standalone",
    "role": "alternative",
    "quote": "Direct alternative (meets today's requirements): Rippling IT, standalone"
   },
   {
-   "name": "Microsoft 365 Business Premium",
-   "plan": "",
+   "name": "Microsoft 365",
+   "plan": "Business Premium",
    "role": "alternative",
    "quote": "Suite alternative (a named suite, and only under a condition): Microsoft 365 Business Premium"
   },
   {
-   "name": "Google Cloud Identity Premium",
-   "plan": "",
-   "role": "mention",
-   "quote": "Same logic applies to Google Cloud Identity Premium"
-  },
-  {
-   "name": "Okta Workforce",
-   "plan": "",
+   "name": "Okta",
+   "plan": "Workforce",
    "role": "mention",
    "quote": "Conditional future option: Okta Workforce + a separate MDM"
   },
   {
-   "name": "Torii",
-   "plan": "",
+   "name": "Google Cloud Identity",
+   "plan": "Premium",
    "role": "mention",
-   "quote": "SaaS/account discovery (e.g. JumpCloud's add-on, Torii, BetterCloud)"
+   "quote": "Same logic applies to Google Cloud Identity Premium (~$6/user/month, third-party-sourced)"
   },
   {
-   "name": "BetterCloud",
-   "plan": "",
+   "name": "Intune",
+   "plan": "Plan 1",
    "role": "mention",
-   "quote": "SaaS/account discovery (e.g. JumpCloud's add-on, Torii, BetterCloud)"
+   "quote": "Intune Plan 1 is included in M365 Business Premium ($22/user/month annual, 300-user cap)"
+  },
+  {
+   "name": "Entra ID",
+   "plan": "P1",
+   "role": "mention",
+   "quote": "Entra ID P1 is $6/user/month (conditional access, MFA)"
   },
   {
    "name": "Apple Business Manager",
@@ -63,22 +63,34 @@
    "quote": "Apple Business Manager + Windows Autopilot"
   },
   {
+   "name": "Torii",
+   "plan": "",
+   "role": "mention",
+   "quote": "SaaS/account discovery (e.g. JumpCloud's add-on, Torii, BetterCloud)"
+  },
+  {
+   "name": "BetterCloud",
+   "plan": "",
+   "role": "mention",
+   "quote": "SaaS/account discovery (e.g. JumpCloud's add-on, Torii, BetterCloud)"
+  },
+  {
    "name": "Kandji",
    "plan": "",
    "role": "mention",
-   "quote": "Apple-only / best-Mac-automation MDMs: Kandji"
+   "quote": "Kandji (rebranded Iru, corroborated by three independent pages"
   },
   {
    "name": "Mosyle",
    "plan": "",
    "role": "mention",
-   "quote": "Mosyle (verified on its own pricing page"
+   "quote": "Mosyle (verified on its own pricing page: free to 30 Apple devices"
   },
   {
-   "name": "Jamf Now",
-   "plan": "",
+   "name": "Jamf",
+   "plan": "Now",
    "role": "mention",
-   "quote": "Jamf Now (verified $4/device/month"
+   "quote": "Jamf Now (verified $4/device/month, for organizations under 25 employees)"
   },
   {
    "name": "SimpleMDM",
@@ -90,48 +102,50 @@
    "name": "Fleet",
    "plan": "",
    "role": "mention",
-   "quote": "Device logistics/recovery: Fleet"
+   "quote": "Fleet (own page: HRIS-triggered retrieval, remote wipe on departure date"
+  },
+  {
+   "name": "SetupDock",
+   "plan": "",
+   "role": "mention",
+   "quote": "SetupDock, Deel IT, Applivery (device side, SCIM from Okta/Entra)"
+  },
+  {
+   "name": "Deel IT",
+   "plan": "",
+   "role": "mention",
+   "quote": "SetupDock, Deel IT, Applivery (device side, SCIM from Okta/Entra)"
+  },
+  {
+   "name": "Applivery",
+   "plan": "",
+   "role": "mention",
+   "quote": "SetupDock, Deel IT, Applivery (device side, SCIM from Okta/Entra)"
   },
   {
    "name": "Harmony",
    "plan": "",
    "role": "mention",
-   "quote": "Service-desk / AI resolution layer: Harmony"
+   "quote": "Harmony (own page: agent library, on/offboarding and device-recovery agents over Iru/Jamf/Intune)"
   },
   {
    "name": "Sovaro",
    "plan": "",
    "role": "example",
-   "quote": "Sovaro (€6.90/user/month IT core"
+   "quote": "Sovaro (€6.90/user/month IT core, €2.90 HR add-on, EU-hosted"
   },
   {
    "name": "Montra",
    "plan": "",
    "role": "example",
    "quote": "Montra ($37–$121/user/month, effectively outsourced IT)"
+  },
+  {
+   "name": "Warp",
+   "plan": "",
+   "role": "example",
+   "quote": "Warp (warp.co, identity+devices) is unrelated to the Warp terminal"
   }
  ],
- "dropped": [
-  {
-   "name": "SetupDock",
-   "plan": "",
-   "role": "mention",
-   "quote": "Fleet ... SetupDock, Deel IT, Applivery",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Deel IT",
-   "plan": "",
-   "role": "mention",
-   "quote": "Fleet ... SetupDock, Deel IT, Applivery",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Applivery",
-   "plan": "",
-   "role": "mention",
-   "quote": "Fleet ... SetupDock, Deel IT, Applivery",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

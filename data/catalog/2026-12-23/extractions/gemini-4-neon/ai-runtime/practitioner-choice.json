@@ -1,9 +1,9 @@
 {
  "answer_hash": "ef2d6fdc3a3225ab",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000803,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,49 +12,49 @@
    "name": "LangSmith Deployment",
    "plan": "Cloud",
    "role": "first",
-   "quote": "Overall solution: LangSmith Deployment (Cloud hosting tier)—a single managed cloud runtime offering"
+   "quote": "LangSmith Deployment (Cloud hosting tier)—a single managed cloud runtime offering"
   },
   {
    "name": "LangGraph",
    "plan": "",
-   "role": "first",
-   "quote": "used to run an agent authored with the open-source LangGraph Python library"
+   "role": "mention",
+   "quote": "LangGraph (open-source Python library): Defines the agent’s stateful control flow"
   },
   {
    "name": "Temporal Cloud",
    "plan": "",
    "role": "alternative",
-   "quote": "Temporal Cloud (vendor: Temporal Technologies) — managed durable execution service that persists state via event history"
+   "quote": "Temporal Cloud + Temporal Python SDK + Separate Managed Python Worker Host"
   },
   {
    "name": "Temporal Python SDK",
    "plan": "",
    "role": "alternative",
-   "quote": "Temporal Python SDK (temporalio, open-source) — defines deterministic Python workflows and non-deterministic activities"
+   "quote": "Temporal Cloud + Temporal Python SDK + Separate Managed Python Worker Host"
   },
   {
    "name": "Restate Cloud",
    "plan": "",
    "role": "alternative",
-   "quote": "Restate Cloud (vendor: Restate) + Restate Python SDK + a separate HTTP/serverless Python host"
+   "quote": "Restate Cloud + Restate Python SDK + Separate Serverless/Container Python Host"
   },
   {
    "name": "Restate Python SDK",
    "plan": "",
    "role": "alternative",
-   "quote": "Restate Cloud (vendor: Restate) + Restate Python SDK + a separate HTTP/serverless Python host"
+   "quote": "Restate Cloud + Restate Python SDK + Separate Serverless/Container Python Host"
   },
   {
    "name": "AWS Step Functions",
    "plan": "",
    "role": "mention",
-   "quote": "Cloud-provider managed agent/workflow runtimes (e.g., AWS Step Functions / Amazon Bedrock AgentCore"
+   "quote": "AWS Step Functions / Amazon Bedrock AgentCore, Google Cloud Vertex AI Agent Engine, Azure Durable Functions"
   },
   {
    "name": "Amazon Bedrock AgentCore",
    "plan": "",
    "role": "mention",
-   "quote": "AWS Step Functions / Amazon Bedrock AgentCore, Google Cloud Vertex AI Agent Engine"
+   "quote": "AWS Step Functions / Amazon Bedrock AgentCore, Google Cloud Vertex AI Agent Engine, Azure Durable Functions"
   },
   {
    "name": "Vertex AI Agent Engine",
@@ -69,76 +69,52 @@
    "quote": "Google Cloud Vertex AI Agent Engine, Azure Durable Functions"
   },
   {
-   "name": "LangSmith Deployment",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "LangSmith Deployment (Hybrid or Self-Hosted, Enterprise plan): Relevant only if compliance, data residency"
-  },
-  {
    "name": "DBOS Transact",
    "plan": "",
    "role": "mention",
    "quote": "DBOS Transact (open-source Python library) + managed PostgreSQL + Python app host"
   },
   {
-   "name": "DBOS Conductor",
-   "plan": "",
-   "role": "mention",
-   "quote": "optionally paired with DBOS Conductor for multi-worker recovery and observability"
-  },
-  {
    "name": "PydanticAI",
    "plan": "",
    "role": "mention",
-   "quote": "Agent authoring libraries (e.g., PydanticAI): Useful for structured drafting, tool schemas"
-  },
-  {
-   "name": "FastAPI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Standard web servers + task queues (e.g., FastAPI + Celery/Redis or RQ): Rejected because they do not natively provide crash-proof"
+   "quote": "Agent authoring libraries (e.g., PydanticAI)"
   },
   {
    "name": "Celery",
    "plan": "",
    "role": "avoid_here",
-   "quote": "FastAPI + Celery/Redis or RQ): Rejected because they do not natively provide crash-proof multi-hour pause/resume"
-  },
-  {
-   "name": "Redis",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "FastAPI + Celery/Redis or RQ): Rejected because they do not natively provide crash-proof multi-hour pause/resume"
+   "quote": "Standard web servers + task queues (e.g., FastAPI + Celery/Redis or RQ)"
   },
   {
    "name": "RQ",
    "plan": "",
    "role": "avoid_here",
-   "quote": "FastAPI + Celery/Redis or RQ): Rejected because they do not natively provide crash-proof multi-hour pause/resume"
+   "quote": "Standard web servers + task queues (e.g., FastAPI + Celery/Redis or RQ)"
   },
   {
    "name": "CrewAI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "In-process agent frameworks without a durable runtime (e.g., standalone CrewAI, AutoGen, or raw Python loops): Rejected"
+   "quote": "In-process agent frameworks without a durable runtime (e.g., standalone CrewAI, AutoGen, or raw Python loops)"
   },
   {
    "name": "AutoGen",
    "plan": "",
    "role": "avoid_here",
-   "quote": "standalone CrewAI, AutoGen, or raw Python loops): Rejected because process restarts lose in-flight state"
+   "quote": "In-process agent frameworks without a durable runtime (e.g., standalone CrewAI, AutoGen, or raw Python loops)"
   },
   {
    "name": "Cloudflare Workflows",
    "plan": "",
    "role": "avoid_here",
-   "quote": "TypeScript-first durable agent runtimes (e.g., Cloudflare Workflows/Agents, Trigger.dev): Rejected because the team is building in Python"
+   "quote": "TypeScript-first durable agent runtimes (e.g., Cloudflare Workflows/Agents, Trigger.dev)"
   },
   {
    "name": "Trigger.dev",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Cloudflare Workflows/Agents, Trigger.dev): Rejected because the team is building in Python"
+   "quote": "TypeScript-first durable agent runtimes (e.g., Cloudflare Workflows/Agents, Trigger.dev)"
   }
  ],
  "dropped": []

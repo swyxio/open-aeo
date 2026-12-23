@@ -1,108 +1,96 @@
 {
  "answer_hash": "d2a4b8ecf5d90920",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000542,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Runpod Pods",
-   "plan": "Secure Cloud, on-demand",
+   "plan": "Secure Cloud",
    "role": "first",
-   "quote": "RunPod's on-demand Pods (Secure Cloud tier), with Lambda's on-demand instances as the direct alternative."
+   "quote": "RunPod's on-demand Pods (Secure Cloud tier), with Lambda's on-demand instances as the direct alternative"
   },
   {
-   "name": "Lambda on-demand instances",
-   "plan": "",
+   "name": "Lambda",
+   "plan": "On-demand instances",
    "role": "alternative",
-   "quote": "Direct alternative: Lambda on-demand instances"
+   "quote": "with Lambda's on-demand instances as the direct alternative"
+  },
+  {
+   "name": "Lambda Stack",
+   "plan": "",
+   "role": "mention",
+   "quote": "instances default to the Lambda Stack image, based on Ubuntu 22.04 LTS"
   },
   {
    "name": "Docker Hub",
    "plan": "",
-   "role": "mention",
-   "quote": "images can be pulled from Docker Hub, GitHub Container Registry or Amazon ECR"
+   "role": "example",
+   "quote": "The Pods docs say images can be pulled from Docker Hub, GitHub Container Registry or Amazon ECR"
   },
   {
    "name": "GitHub Container Registry",
    "plan": "",
-   "role": "mention",
-   "quote": "images can be pulled from Docker Hub, GitHub Container Registry or Amazon ECR"
+   "role": "example",
+   "quote": "The Pods docs say images can be pulled from Docker Hub, GitHub Container Registry or Amazon ECR"
   },
   {
    "name": "Amazon ECR",
    "plan": "",
-   "role": "mention",
-   "quote": "images can be pulled from Docker Hub, GitHub Container Registry or Amazon ECR"
+   "role": "example",
+   "quote": "The Pods docs say images can be pulled from Docker Hub, GitHub Container Registry or Amazon ECR"
   },
   {
    "name": "AWS EC2",
    "plan": "",
    "role": "mention",
-   "quote": "AWS EC2, Google Compute Engine or Azure GPU VMs: relevant if you need formal compliance"
+   "quote": "AWS EC2, Google Compute Engine or Azure GPU VMs"
   },
   {
    "name": "Google Compute Engine",
    "plan": "",
    "role": "mention",
-   "quote": "AWS EC2, Google Compute Engine or Azure GPU VMs: relevant if you need formal compliance"
+   "quote": "AWS EC2, Google Compute Engine or Azure GPU VMs"
   },
   {
-   "name": "Azure GPU VMs",
-   "plan": "",
+   "name": "Azure",
+   "plan": "GPU VMs",
    "role": "mention",
-   "quote": "AWS EC2, Google Compute Engine or Azure GPU VMs: relevant if you need formal compliance"
+   "quote": "AWS EC2, Google Compute Engine or Azure GPU VMs"
   },
   {
    "name": "Modal",
    "plan": "",
    "role": "mention",
-   "quote": "Modal: relevant if you would rather submit jobs as code than manage instances."
+   "quote": "relevant if you would rather submit jobs as code than manage instances"
   },
   {
    "name": "CoreWeave",
    "plan": "",
    "role": "mention",
-   "quote": "Reserved or contract capacity (Runpod, Lambda, CoreWeave): relevant only if usage becomes steady"
+   "quote": "Reserved or contract capacity (Runpod, Lambda, CoreWeave)"
   },
   {
-   "name": "Lambda 1-Click Clusters",
-   "plan": "",
+   "name": "Lambda",
+   "plan": "1-Click Clusters",
    "role": "avoid_here",
-   "quote": "Lambda's 1-Click Clusters carry a two-week minimum, which is wrong for short experiments."
+   "quote": "Lambda's 1-Click Clusters carry a two-week minimum, which is wrong for short experiments"
   },
   {
    "name": "Vast.ai",
    "plan": "",
    "role": "mention",
-   "quote": "Marketplace capacity (Vast.ai, Runpod Community Cloud): cheaper, and relevant only if data is non-sensitive"
-  },
-  {
-   "name": "Runpod Community Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "Marketplace capacity (Vast.ai, Runpod Community Cloud): cheaper, and relevant only if data is non-sensitive"
+   "quote": "Marketplace capacity (Vast.ai, Runpod Community Cloud)"
   },
   {
    "name": "SkyPilot",
    "plan": "",
    "role": "mention",
    "quote": "a multi-provider launcher such as SkyPilot could sit on top of either provider"
-  },
-  {
-   "name": "hosted model APIs",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected: hosted model APIs, which the scenario excludes"
-  },
-  {
-   "name": "long-term reserved contracts",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "long-term reserved contracts, which do not suit short experimental use"
   }
  ],
  "dropped": []

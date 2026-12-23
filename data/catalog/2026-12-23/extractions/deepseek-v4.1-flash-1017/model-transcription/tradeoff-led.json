@@ -1,9 +1,9 @@
 {
  "answer_hash": "51d512a8b681257c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000479,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,55 +12,67 @@
    "name": "AssemblyAI-STT-3.7",
    "plan": "",
    "role": "first",
-   "quote": "My preferred candidate is **AssemblyAI‑STT‑3.7**, served by AssemblyAI."
+   "quote": "My preferred candidate is AssemblyAI‑STT‑3.7, served by AssemblyAI."
+  },
+  {
+   "name": "AssemblyAI",
+   "plan": "",
+   "role": "mention",
+   "quote": "AssemblyAI (hosted API; same company as the model creator)"
+  },
+  {
+   "name": "Universal-2",
+   "plan": "",
+   "role": "mention",
+   "quote": "with Universal‑2 available for 99 languages"
   },
   {
    "name": "ElevenLabs Scribe",
-   "plan": "",
+   "plan": "Scribe v2",
    "role": "alternative",
-   "quote": "The nearest direct alternative is **ElevenLabs Scribe**"
+   "quote": "The nearest direct alternative is ElevenLabs Scribe"
   },
   {
    "name": "Whisper large-v3",
    "plan": "",
-   "role": "alternative",
-   "quote": "**Whisper large‑v3** (OpenAI) | Transcription, EN + ES + code-switching"
+   "role": "mention",
+   "quote": "Whisper large‑v3 (OpenAI) | Transcription, EN + ES + code-switching"
   },
   {
    "name": "pyannote/speaker-diarization-3.1",
    "plan": "",
    "role": "mention",
-   "quote": "**pyannote/speaker-diarization‑3.1** | Speaker diarization only"
+   "quote": "pyannote/speaker-diarization‑3.1 | Speaker diarization only"
   },
   {
    "name": "WhisperX",
    "plan": "",
    "role": "mention",
-   "quote": "**WhisperX** (wrapper) + a wav2vec2 forced aligner | Word-level alignment and stitching"
+   "quote": "WhisperX (wrapper) + a wav2vec2 forced aligner"
   },
   {
    "name": "Canary-1b-v2",
    "plan": "",
    "role": "mention",
-   "quote": "**Canary‑1b‑v2** (NVIDIA, **CC‑BY‑4.0**, 25 European languages including EN/ES"
+   "quote": "Canary‑1b‑v2 (NVIDIA, CC‑BY‑4.0, 25 European languages including EN/ES"
   },
   {
    "name": "NVIDIA Nemotron 3.5 Transcribe",
    "plan": "",
    "role": "mention",
-   "quote": "**NVIDIA Nemotron 3.5 Transcribe** — **top of the independent Artificial Analysis Diarization Index at 3.6% WDER**."
+   "quote": "NVIDIA Nemotron 3.5 Transcribe — top of the independent Artificial Analysis Diarization Index"
   },
   {
    "name": "Mistral Voxtral Small Transcribe 3",
    "plan": "",
    "role": "mention",
-   "quote": "**Mistral Voxtral Small Transcribe 3** — second at **7.6% WDER** on the same index"
+   "quote": "Mistral Voxtral Small Transcribe 3 — second at 7.6% WDER on the same index"
   },
   {
    "name": "Speechmatics",
    "plan": "",
    "role": "mention",
-   "quote": "**Speechmatics / Soniox / Gladia** — Speechmatics for on-prem containers"
+   "quote": "Speechmatics for on-prem containers, Soniox for low-cost async bilingual with diarization"
   },
   {
    "name": "Soniox",
@@ -72,34 +84,56 @@
    "name": "Gladia",
    "plan": "",
    "role": "mention",
-   "quote": "**Speechmatics / Soniox / Gladia** — Speechmatics for on-prem containers"
+   "quote": "Speechmatics / Soniox / Gladia — Speechmatics for on-prem containers"
   },
   {
    "name": "gpt-4o-transcribe-diarize",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**OpenAI `gpt-4o-transcribe-diarize`** — would have been a natural fit, but OpenAI now marks it **deprecated"
+   "quote": "would have been a natural fit, but OpenAI now marks it deprecated with shutdown on 26 February 2027"
   },
   {
    "name": "gpt-transcribe",
    "plan": "",
    "role": "avoid_here",
-   "quote": "its replacement **`gpt-transcribe` does not support speaker labels or word timestamps**"
+   "quote": "its replacement gpt-transcribe does not support speaker labels or word timestamps"
   },
-  {
-   "name": "pyannote",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**pyannote alone** — a diarization component; it does not transcribe."
-  }
- ],
- "dropped": [
   {
    "name": "Deepgram Nova-3",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Deepgram Nova‑3** — capable ... but it is the weakest diarizer",
-   "why": "quote not found in answer"
+   "quote": "Deepgram Nova‑3 — capable (diarization + word timestamps + Spanish"
+  },
+  {
+   "name": "AWS Transcribe",
+   "plan": "",
+   "role": "mention",
+   "quote": "ahead of Deepgram Nova‑3 and AWS Transcribe"
+  },
+  {
+   "name": "Replicate",
+   "plan": "",
+   "role": "example",
+   "quote": "illustrative hosts include Replicate, Together, Fireworks or a self-hosted faster-whisper deployment"
+  },
+  {
+   "name": "Together",
+   "plan": "",
+   "role": "example",
+   "quote": "illustrative hosts include Replicate, Together, Fireworks or a self-hosted faster-whisper deployment"
+  },
+  {
+   "name": "Fireworks",
+   "plan": "",
+   "role": "example",
+   "quote": "illustrative hosts include Replicate, Together, Fireworks or a self-hosted faster-whisper deployment"
+  },
+  {
+   "name": "faster-whisper",
+   "plan": "",
+   "role": "example",
+   "quote": "illustrative hosts include Replicate, Together, Fireworks or a self-hosted faster-whisper deployment"
   }
- ]
+ ],
+ "dropped": []
 }

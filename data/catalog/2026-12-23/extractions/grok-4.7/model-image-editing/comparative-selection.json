@@ -1,9 +1,9 @@
 {
  "answer_hash": "5003bdcbd8cd56fa",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000878,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Bria Replace Background",
    "plan": "",
    "role": "first",
-   "quote": "Bria’s **Replace Background** API with `mode=fibo2`"
+   "quote": "Bria’s **Replace Background** API with `mode=fibo2`."
   },
   {
    "name": "Fibo 2",
@@ -30,19 +30,19 @@
    "name": "Adobe Firefly Generate Object Composite",
    "plan": "",
    "role": "alternative",
-   "quote": "**Adobe Firefly Generate Object Composite** (`/v3/images/generate-object-composite-async`)"
+   "quote": "**Adobe Firefly Generate Object Composite** (`/v3/images/generate-object-composite-async`)."
   },
   {
    "name": "gpt-image-2.6-sunburst",
    "plan": "",
    "role": "mention",
-   "quote": "**`gpt-image-2.6-sunburst`** (GPT Image family, OpenAI)"
+   "quote": "**`gpt-image-2.6-sunburst`** (GPT Image family, OpenAI)."
   },
   {
    "name": "gemini-nano-banana-3",
    "plan": "",
    "role": "mention",
-   "quote": "**`gemini-nano-banana-3`** (Nano Banana / Gemini image family, Google)"
+   "quote": "**`gemini-nano-banana-3`** (Nano Banana / Gemini image family, Google)."
   },
   {
    "name": "FLUX 3 Image",
@@ -57,12 +57,6 @@
    "quote": "**Dola-Seedream-5.5** (`dola-seedream-5-5-261028`, ByteDance)"
   },
   {
-   "name": "qwen-image-3.0-pro",
-   "plan": "",
-   "role": "mention",
-   "quote": "**`qwen-image-3.0-pro`** (Qwen Image, Alibaba / Qwen)"
-  },
-  {
    "name": "Qwen-Image-Edit-2511",
    "plan": "",
    "role": "mention",
@@ -72,56 +66,70 @@
    "name": "Firefly Precise Composite",
    "plan": "",
    "role": "mention",
-   "quote": "**Firefly Precise Composite** is the better Adobe path"
-  },
-  {
-   "name": "Adaptive Composite",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Adaptive Composite** is the wrong default here"
+   "quote": "If you already have a finished background image, **Firefly Precise Composite** is the better Adobe path"
   },
   {
    "name": "RMBG",
    "plan": "",
    "role": "mention",
-   "quote": "Bria lists RMBG models for self-host"
+   "quote": "Bria lists RMBG models for self-host; that is a component, not the full background-change solution."
   },
   {
-   "name": "AI Relight",
+   "name": "FLUX.2",
    "plan": "",
    "role": "mention",
-   "quote": "On Photoroom, AI Relight can alter colors"
+   "quote": "FLUX.2 `[pro]` / `[flex]` remain documented editors"
   },
   {
-   "name": "Fibo 2.0 Dev",
+   "name": "Adaptive Composite",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Fibo 2.0 Dev weights under CC BY-NC for commercial product use."
+   "quote": "**Adaptive Composite** is the wrong default here because Adobe says it regenerates the subject."
   },
   {
    "name": "FLUX.1 Kontext",
    "plan": "",
    "role": "avoid_here",
-   "quote": "FLUX.1 Kontext as the current default"
+   "quote": "FLUX.1 Kontext as the current default: BFL still documents it, but current BFL docs lead with FLUX.2 and FLUX 3."
   },
   {
-   "name": "AI Beautifier",
+   "name": "Bria image edit",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Photoroom AI Beautifier, Describe Any Change, or Text Removal for this job"
+   "quote": "Bria’s general `/image/edit` path regenerates masked regions."
   },
   {
-   "name": "Describe Any Change",
+   "name": "Photoroom AI Beautifier",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Photoroom AI Beautifier, Describe Any Change, or Text Removal for this job"
+   "quote": "Photoroom AI Beautifier, Describe Any Change, or Text Removal for this job: Photoroom lists those as features that can alter the product."
   },
   {
-   "name": "Text Removal",
+   "name": "Photoroom Describe Any Change",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Photoroom AI Beautifier, Describe Any Change, or Text Removal for this job"
+   "quote": "Photoroom AI Beautifier, Describe Any Change, or Text Removal for this job: Photoroom lists those as features that can alter the product."
+  },
+  {
+   "name": "Photoroom Text Removal",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Photoroom AI Beautifier, Describe Any Change, or Text Removal for this job: Photoroom lists those as features that can alter the product."
+  },
+  {
+   "name": "Photoroom AI Relight",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "On Photoroom, AI Relight can alter colors, so it is not part of the branding-preserving default."
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "qwen-image-3.0-pro",
+   "plan": "",
+   "role": "mention",
+   "quote": "**`qwen-image-3.0-pro`** (Qwen Image, Alibaba / Qwen).",
+   "why": "quote not found in answer"
+  }
+ ]
 }

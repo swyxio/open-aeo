@@ -1,9 +1,9 @@
 {
  "answer_hash": "9e15112e8ab7da80",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000658,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,13 @@
    "name": "CodeRabbit",
    "plan": "Essentials",
    "role": "first",
-   "quote": "CodeRabbit on its usage‑based Essentials plan — paired with a free, open‑source deterministic lint/type/SAST gate"
+   "quote": "Why CodeRabbit Essentials is the primary pick"
   },
   {
-   "name": "Greptile Cloud",
-   "plan": "",
+   "name": "Greptile",
+   "plan": "Cloud",
    "role": "first",
-   "quote": "Co‑primary, explicitly named: Greptile Cloud ($30/active dev/month)."
+   "quote": "explicitly named: Greptile Cloud ($30/active dev/month)"
   },
   {
    "name": "Qodo",
@@ -42,61 +42,73 @@
    "name": "Bugbot",
    "plan": "",
    "role": "mention",
-   "quote": "Bugbot by Cursor — relevant only if you are already on a Cursor Individual/Teams plan."
+   "quote": "Bugbot by Cursor — relevant only if you are already on a Cursor Individual/Teams plan"
   },
   {
    "name": "SonarQube Cloud",
    "plan": "",
    "role": "avoid_here",
-   "quote": "SonarQube Cloud / Codacy / Snyk Code — not the answer to your brief."
+   "quote": "SonarQube Cloud / Codacy / Snyk Code"
   },
   {
    "name": "Codacy",
    "plan": "",
    "role": "avoid_here",
-   "quote": "SonarQube Cloud / Codacy / Snyk Code — not the answer to your brief."
+   "quote": "not the answer to your brief. These are rules/SAST platforms"
   },
   {
    "name": "Snyk Code",
    "plan": "",
    "role": "avoid_here",
-   "quote": "SonarQube Cloud / Codacy / Snyk Code — not the answer to your brief."
+   "quote": "not the answer to your brief. These are rules/SAST platforms"
+  },
+  {
+   "name": "Anthropic Claude Code Review",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Anthropic Claude Code Review"
+  },
+  {
+   "name": "PR-Agent",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Not recommended as the primary for a small US team that just needs a reviewer"
   },
   {
    "name": "Ruff",
    "plan": "",
    "role": "mention",
-   "quote": "Ruff + mypy or pyright (Python), ESLint with typescript‑eslint or Biome (TypeScript)"
+   "quote": "Ruff + mypy or pyright"
   },
   {
    "name": "mypy",
    "plan": "",
    "role": "mention",
-   "quote": "Ruff + mypy or pyright (Python), ESLint with typescript‑eslint or Biome (TypeScript)"
+   "quote": "Ruff + mypy or pyright"
   },
   {
    "name": "pyright",
    "plan": "",
    "role": "mention",
-   "quote": "Ruff + mypy or pyright (Python), ESLint with typescript‑eslint or Biome (TypeScript)"
+   "quote": "Ruff + mypy or pyright"
   },
   {
    "name": "ESLint",
    "plan": "",
    "role": "mention",
-   "quote": "ESLint with typescript‑eslint or Biome (TypeScript)"
+   "quote": "pyright for Python; ESLint with"
   },
   {
    "name": "typescript-eslint",
    "plan": "",
    "role": "mention",
-   "quote": "ESLint with typescript‑eslint or Biome (TypeScript)"
+   "quote": "pyright for Python; ESLint with"
   },
   {
    "name": "Biome",
    "plan": "",
    "role": "mention",
-   "quote": "ESLint with typescript‑eslint or Biome (TypeScript)"
+   "quote": "or Biome for TypeScript) configured to run in CI before the reviewer"
   },
   {
    "name": "Semgrep",
@@ -108,34 +120,20 @@
    "name": "Dependabot",
    "plan": "",
    "role": "mention",
-   "quote": "plus dependency/secret scanning (Dependabot/Renovate, GitHub Secret Scanning or equivalent)"
+   "quote": "Dependabot/Renovate, GitHub Secret Scanning or equivalent"
   },
   {
    "name": "Renovate",
    "plan": "",
    "role": "mention",
-   "quote": "plus dependency/secret scanning (Dependabot/Renovate, GitHub Secret Scanning or equivalent)"
+   "quote": "Dependabot/Renovate, GitHub Secret Scanning or equivalent"
   },
   {
    "name": "GitHub Secret Scanning",
    "plan": "",
    "role": "mention",
-   "quote": "plus dependency/secret scanning (Dependabot/Renovate, GitHub Secret Scanning or equivalent)"
-  },
-  {
-   "name": "Anthropic Claude Code Review",
-   "plan": "",
-   "role": "mention",
-   "quote": "Anthropic Claude Code Review (reported GA for Team/Enterprise plans on 15 Oct 2026"
+   "quote": "Dependabot/Renovate, GitHub Secret Scanning or equivalent"
   }
  ],
- "dropped": [
-  {
-   "name": "PR-Agent",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Open‑source PR‑Agent with your own LLM key — a valid DIY path ... Not recommended as the primary",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

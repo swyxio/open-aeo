@@ -1,9 +1,9 @@
 {
  "answer_hash": "901ff58714a89d20",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001031,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -13,6 +13,12 @@
    "plan": "Select",
    "role": "first",
    "quote": "Primary: Docker Hardened Images (DHI) on the `Select` plan"
+  },
+  {
+   "name": "Chainguard Containers",
+   "plan": "Enterprise",
+   "role": "alternative",
+   "quote": "Chainguard Containers on an Enterprise contract (Catalog licensing, with FIPS included in the tier)"
   },
   {
    "name": "Docker Scout",
@@ -33,82 +39,64 @@
    "quote": "run an independent reader (Trivy or Grype) over the same images"
   },
   {
-   "name": "Chainguard Containers",
-   "plan": "Enterprise",
-   "role": "alternative",
-   "quote": "I would genuinely consider **Chainguard Containers on an Enterprise contract"
+   "name": "Cosign",
+   "plan": "",
+   "role": "mention",
+   "quote": "Both formats per image, retrievable via cosign / `docker scout attest get`"
   },
   {
    "name": "Chainguard Libraries",
    "plan": "",
    "role": "mention",
-   "quote": "Chainguard Libraries screen and ship CVE-remediated versions"
+   "quote": "Chainguard Libraries screen and ship CVE-remediated versions for"
   },
   {
    "name": "Echo",
    "plan": "",
    "role": "mention",
-   "quote": "Echo (Echo Software Ltd.). Its published SLA is arguably the best on paper"
+   "quote": "Consider it if FIPS-at-no-extra-cost and library coverage outweigh price certainty."
   },
   {
-   "name": "Docker Hardened Images",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "DHI Enterprise — switch if you exceed ~10–12 repos"
-  },
-  {
-   "name": "Docker Hardened Images",
-   "plan": "Community",
-   "role": "mention",
-   "quote": "DHI Community (free) / Chainguard free & Starter / Team — the right move only if"
-  },
-  {
-   "name": "Chainguard",
-   "plan": "Starter",
-   "role": "mention",
-   "quote": "Starter/Team ($0 / $500/month) exclude FIPS, contractual SLAs and mirroring"
-  },
-  {
-   "name": "Chainguard",
-   "plan": "Team",
-   "role": "mention",
-   "quote": "Starter/Team ($0 / $500/month) exclude FIPS, contractual SLAs and mirroring"
-  },
-  {
-   "name": "Google distroless",
+   "name": "Bouncy Castle FIPS",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Google distroless, Red Hat UBI, Alpine, Wolfi as do-it-yourself bases — illustrative/rejected"
-  },
-  {
-   "name": "Red Hat UBI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Google distroless, Red Hat UBI, Alpine, Wolfi as do-it-yourself bases — illustrative/rejected"
-  },
-  {
-   "name": "Alpine",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Google distroless, Red Hat UBI, Alpine, Wolfi as do-it-yourself bases — illustrative/rejected"
-  },
-  {
-   "name": "Wolfi",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Google distroless, Red Hat UBI, Alpine, Wolfi as do-it-yourself bases — illustrative/rejected"
+   "role": "mention",
+   "quote": "a validated Java provider (Bouncy Castle FIPS / BCJSSE)"
   },
   {
    "name": "Minimus",
    "plan": "",
    "role": "mention",
-   "quote": "one competitor, Minimus, has been acquired"
+   "quote": "one competitor, Minimus, has been"
   },
   {
    "name": "RapidFort",
    "plan": "",
    "role": "mention",
    "quote": "RapidFort publishes patch targets rather than a contractual SLA"
+  },
+  {
+   "name": "Google distroless",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "distroless gives minimal images without a remediation clock"
+  },
+  {
+   "name": "Red Hat UBI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "UBI's support and patch commitments arrive with a RHEL subscription and a much larger base"
+  },
+  {
+   "name": "Alpine",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Alpine/Wolfi give you a distro, not a contract."
+  },
+  {
+   "name": "Wolfi",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Alpine/Wolfi give you a distro, not a contract."
   }
  ],
  "dropped": []

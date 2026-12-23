@@ -1,9 +1,9 @@
 {
  "answer_hash": "6398ecedcd515fbc",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.003633,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,43 +18,49 @@
    "name": "Qwen3-Embedding-8B",
    "plan": "",
    "role": "alternative",
-   "quote": "treat 4B as the default and 8B as the quality-first alternative"
+   "quote": "with **Qwen3-Embedding-8B** as a co-primary choice if quality matters more than serving cost"
   },
   {
    "name": "text-embedding-3-large",
    "plan": "",
    "role": "alternative",
-   "quote": "**Direct alternative (meets current requirements):** `text-embedding-3-large` (OpenAI)."
+   "quote": "`text-embedding-3-large` (OpenAI). Text-only API, 3072 dims (truncatable)"
   },
   {
    "name": "Cohere Embed Multilingual v3 / Embed v4",
    "plan": "",
    "role": "alternative",
-   "quote": "**Direct alternative (meets current requirements):** Cohere Embed Multilingual v3 / Embed v4"
+   "quote": "Cohere Embed Multilingual v3 / Embed v4 — multilingual APIs with 100+ language claims"
   },
   {
    "name": "gemini-embedding-001",
    "plan": "",
    "role": "mention",
-   "quote": "**Conditional option:** `gemini-embedding-001` (Google). Strong MMTEB (68.37) and API-only"
+   "quote": "`gemini-embedding-001` (Google). Strong MMTEB (68.37) and API-only"
   },
   {
    "name": "llama-embed-nemotron-8b",
    "plan": "",
    "role": "mention",
-   "quote": "newer open models (e.g., `llama-embed-nemotron-8b` at #3, `harrier-oss-v1-27b` at #1)"
+   "quote": "`llama-embed-nemotron-8b` at #3"
   },
   {
    "name": "harrier-oss-v1-27b",
    "plan": "",
    "role": "mention",
-   "quote": "newer open models (e.g., `llama-embed-nemotron-8b` at #3, `harrier-oss-v1-27b` at #1)"
+   "quote": "`harrier-oss-v1-27b` at #1"
   },
   {
    "name": "Qwen3-Reranker-4B/8B",
    "plan": "",
    "role": "mention",
    "quote": "a reranker (e.g., Qwen3-Reranker-4B/8B, same Apache 2.0 family)"
+  },
+  {
+   "name": "Fireworks",
+   "plan": "",
+   "role": "example",
+   "quote": "(e.g., the Truvec test below served 8B via Fireworks)"
   },
   {
    "name": "jina-embeddings-v5-text-small",
@@ -73,12 +79,6 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "`bge-m3` — weakest retrieval score among the open models listed"
-  },
-  {
-   "name": "Fireworks",
-   "plan": "",
-   "role": "example",
-   "quote": "third-party inference providers (e.g., the Truvec test below served 8B via Fireworks)"
   }
  ],
  "dropped": []

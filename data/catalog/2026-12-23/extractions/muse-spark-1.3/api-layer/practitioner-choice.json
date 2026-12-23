@@ -1,78 +1,36 @@
 {
  "answer_hash": "80f00f717d380ab9",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.0035,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "REST JSON API",
+   "name": "REST",
    "plan": "",
    "role": "first",
-   "quote": "**Primary choice: one versioned REST JSON API over HTTPS, described by an OpenAPI contract, serving both the browser frontend and the planned external integration.**"
+   "quote": "Primary choice: one versioned REST JSON API over HTTPS, described by an OpenAPI contract"
   },
   {
    "name": "OpenAPI",
    "plan": "",
-   "role": "mention",
-   "quote": "**OpenAPI contract** — job: machine-readable agreement for documentation, TypeScript client generation, and compatibility checks."
+   "role": "first",
+   "quote": "described by an OpenAPI contract, serving both the browser frontend and the planned external integration"
   },
   {
    "name": "GraphQL",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that meets current requirements: GraphQL with a typed schema"
-  },
-  {
-   "name": "TypeScript-native RPC",
-   "plan": "",
-   "role": "mention",
-   "quote": "Conditional option, only if requirements change: TypeScript-native RPC for the browser plus REST for external use"
+   "quote": "GraphQL could also serve both clients and reduce over- or under-fetching for the browser."
   },
   {
    "name": "gRPC",
    "plan": "",
    "role": "mention",
    "quote": "gRPC is relevant only if internal service-to-service needs emerge."
-  },
-  {
-   "name": "API-management gateway",
-   "plan": "",
-   "role": "mention",
-   "quote": "An API-management gateway, application hosting, and an identity service remain necessary surrounding components"
-  },
-  {
-   "name": "application hosting",
-   "plan": "",
-   "role": "mention",
-   "quote": "An API-management gateway, application hosting, and an identity service remain necessary surrounding components"
-  },
-  {
-   "name": "identity service",
-   "plan": "",
-   "role": "mention",
-   "quote": "An API-management gateway, application hosting, and an identity service remain necessary surrounding components"
-  },
-  {
-   "name": "TypeScript-RPC-only API",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "A TypeScript-RPC-only API is rejected as the complete solution because it assumes a compatible client"
-  },
-  {
-   "name": "browser-direct gRPC",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Browser-direct gRPC and SOAP are illustrative only; they add client or interoperability friction"
-  },
-  {
-   "name": "SOAP",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Browser-direct gRPC and SOAP are illustrative only; they add client or interoperability friction"
   }
  ],
  "dropped": []

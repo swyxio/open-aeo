@@ -1,22 +1,28 @@
 {
  "answer_hash": "52304beeb6aa17cc",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000286,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Fidelity Account",
-   "plan": "",
+   "name": "Fidelity",
+   "plan": "The Fidelity Account",
    "role": "first",
    "quote": "Use Fidelity Investments’ The Fidelity Account®, with Fidelity’s built-in Recurring Investments feature turned on."
   },
   {
-   "name": "Vanguard Brokerage Account",
+   "name": "Recurring Investments",
    "plan": "",
+   "role": "mention",
+   "quote": "with Fidelity’s built-in Recurring Investments feature turned on"
+  },
+  {
+   "name": "Vanguard",
+   "plan": "Brokerage Account",
    "role": "alternative",
    "quote": "Vanguard Brokerage Account. This is a genuine direct alternative, not a future-only option."
   },
@@ -24,7 +30,7 @@
    "name": "Fidelity Go",
    "plan": "",
    "role": "mention",
-   "quote": "Fidelity Go® becomes relevant if the person changes the requirement"
+   "quote": "Fidelity Go® becomes relevant if the person changes the requirement from"
   },
   {
    "name": "Charles Schwab",
@@ -33,22 +39,22 @@
    "quote": "Charles Schwab is another conditional option if the person decides they want local branch access"
   },
   {
-   "name": "Fidelity Cash Management Account",
-   "plan": "",
-   "role": "mention",
-   "quote": "Fidelity Cash Management Account is an optional complementary cash account, not a substitute for the brokerage"
-  },
-  {
    "name": "Stock Slices",
    "plan": "",
    "role": "avoid_here",
-   "quote": "I would not choose Schwab expecting a Fidelity-style automatic $25 ETF buy every month."
+   "quote": "Schwab’s fractional-share/Stock Slices feature used as the automatic ETF engine is the clearest illustrative rejected option."
+  },
+  {
+   "name": "Fidelity Cash Management Account",
+   "plan": "",
+   "role": "mention",
+   "quote": "Fidelity Cash Management Account is an optional complementary cash account, not a substitute"
   },
   {
    "name": "Vanguard Digital Advisor",
    "plan": "",
    "role": "mention",
-   "quote": "move to Fidelity Go, or compare Vanguard Digital Advisor and other low-cost robos."
+   "quote": "compare Vanguard Digital Advisor and other low-cost robos"
   }
  ],
  "dropped": []

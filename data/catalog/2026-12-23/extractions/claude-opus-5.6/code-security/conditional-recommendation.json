@@ -1,9 +1,9 @@
 {
  "answer_hash": "d3a1ba5f1831afaa",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000463,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,31 +18,31 @@
    "name": "SAST / AI SAST",
    "plan": "",
    "role": "mention",
-   "quote": "SAST / AI SAST | Python and TypeScript are supported, with taint tracking"
+   "quote": "First-party code | **SAST / AI SAST** | Python and TypeScript are supported"
   },
   {
    "name": "Dependency scanning (SCA)",
    "plan": "",
    "role": "mention",
-   "quote": "Dependency scanning (SCA) | Reads Poetry, uv, PDM, Pipenv and requirements files"
+   "quote": "Vulnerable dependencies | **Dependency scanning (SCA)** | Reads Poetry, uv, PDM"
   },
   {
    "name": "Secrets detection",
    "plan": "",
    "role": "mention",
-   "quote": "Secrets detection | Searches all files in Git history and includes liveness checks"
+   "quote": "Leaked secrets | **Secrets detection** | Searches all files in Git history"
   },
   {
    "name": "GitHub Code Security",
    "plan": "",
    "role": "alternative",
-   "quote": "GitHub Code Security + GitHub Secret Protection (direct alternative)"
+   "quote": "1. GitHub Code Security + GitHub Secret Protection (direct alternative)"
   },
   {
    "name": "GitHub Secret Protection",
    "plan": "",
    "role": "alternative",
-   "quote": "Secret Protection covers secrets and adds push protection."
+   "quote": "1. GitHub Code Security + GitHub Secret Protection (direct alternative)"
   },
   {
    "name": "CodeQL",
@@ -57,10 +57,10 @@
    "quote": "Dependabot and dependency review cover dependencies."
   },
   {
-   "name": "Semgrep Free",
-   "plan": "",
+   "name": "Semgrep",
+   "plan": "Free",
    "role": "alternative",
-   "quote": "Semgrep Free + GitHub Secret Protection (lower-cost combination, two vendors)"
+   "quote": "2. Semgrep Free + GitHub Secret Protection (lower-cost combination, two vendors)"
   },
   {
    "name": "Semgrep Code",
@@ -72,38 +72,34 @@
    "name": "Semgrep Supply Chain",
    "plan": "",
    "role": "mention",
-   "quote": "Semgrep Supply Chain handles dependencies, and GitHub handles secrets."
-  },
-  {
-   "name": "Semgrep Teams",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Semgrep Teams: Code + Supply Chain + Secrets (conditional)"
+   "quote": "Semgrep Code handles code, Semgrep Supply Chain handles dependencies"
   },
   {
    "name": "Opengrep",
    "plan": "",
-   "role": "alternative",
-   "quote": "Opengrep for code, OSV-Scanner for dependencies and Gitleaks for secrets."
+   "role": "mention",
+   "quote": "for example, Opengrep for code, OSV-Scanner for dependencies and Gitleaks for secrets"
   },
   {
    "name": "OSV-Scanner",
    "plan": "",
-   "role": "alternative",
-   "quote": "Opengrep for code, OSV-Scanner for dependencies and Gitleaks for secrets."
+   "role": "mention",
+   "quote": "for example, Opengrep for code, OSV-Scanner for dependencies and Gitleaks for secrets"
   },
   {
    "name": "Gitleaks",
    "plan": "",
-   "role": "alternative",
-   "quote": "Opengrep for code, OSV-Scanner for dependencies and Gitleaks for secrets."
-  },
-  {
-   "name": "Snyk Team",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Not selected: Snyk Team."
+   "role": "mention",
+   "quote": "for example, Opengrep for code, OSV-Scanner for dependencies and Gitleaks for secrets"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Snyk",
+   "plan": "Team",
+   "role": "avoid_here",
+   "quote": "Snyk Team. Its plans page lists Code and Open Source, but not Secrets, for Team",
+   "why": "quote not found in answer"
+  }
+ ]
 }

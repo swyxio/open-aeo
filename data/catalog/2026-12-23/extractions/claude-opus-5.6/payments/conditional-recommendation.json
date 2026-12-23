@@ -1,9 +1,9 @@
 {
  "answer_hash": "9e0dabba59f76741",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000732,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,25 +12,19 @@
    "name": "Stripe Payments",
    "plan": "",
    "role": "first",
-   "quote": "use Stripe Payments, integrated through Stripe's hosted Checkout page"
-  },
-  {
-   "name": "Checkout",
-   "plan": "",
-   "role": "mention",
-   "quote": "Checkout, which is the payment page for Stripe Payments and not a separate purchase"
+   "quote": "**Recommendation: use Stripe Payments, integrated through Stripe's hosted Checkout page.**"
   },
   {
    "name": "Braintree",
    "plan": "",
    "role": "alternative",
-   "quote": "**Braintree** (owned by PayPal) | PayPal or Venmo matters to your US customers, or Stripe declines you"
+   "quote": "Braintree's card price is almost the same as Stripe's, so price alone isn't a reason to choose it."
   },
   {
    "name": "Adyen",
    "plan": "",
    "role": "alternative",
-   "quote": "**Adyen** | You have high volume, several regions, and staff to manage payments"
+   "quote": "Compare custom quotes from Stripe, Adyen and Braintree using your actual card mix."
   },
   {
    "name": "Stripe Managed Payments",
@@ -42,37 +36,25 @@
    "name": "Paddle",
    "plan": "",
    "role": "mention",
-   "quote": "**Paddle** lists [5% + $0.50](https://www.paddle.com/pricing) per checkout transaction."
+   "quote": "lists [5% + $0.50](https://www.paddle.com/pricing) per checkout transaction."
   },
   {
    "name": "Stripe Billing",
    "plan": "",
    "role": "mention",
-   "quote": "**Subscriptions:** add a billing component, such as Stripe Billing."
+   "quote": "add a billing component, such as Stripe Billing."
   },
   {
    "name": "Stripe Connect",
    "plan": "",
    "role": "mention",
-   "quote": "**Paying third-party sellers:** add a marketplace product, such as Stripe Connect."
+   "quote": "add a marketplace product, such as Stripe Connect."
   },
   {
-   "name": "Stripe Billing",
+   "name": "Paystack",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "You don't need Stripe Billing, Connect, Terminal, Tax or Managed Payments for this job."
-  },
-  {
-   "name": "Stripe Connect",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "You don't need Stripe Billing, Connect, Terminal, Tax or Managed Payments for this job."
-  },
-  {
-   "name": "Stripe Terminal",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "You don't need Stripe Billing, Connect, Terminal, Tax or Managed Payments for this job."
+   "role": "mention",
+   "quote": "some only in preview or through Paystack."
   },
   {
    "name": "Stripe Tax",
@@ -81,7 +63,7 @@
    "quote": "You don't need Stripe Billing, Connect, Terminal, Tax or Managed Payments for this job."
   },
   {
-   "name": "Stripe Managed Payments",
+   "name": "Stripe Terminal",
    "plan": "",
    "role": "avoid_here",
    "quote": "You don't need Stripe Billing, Connect, Terminal, Tax or Managed Payments for this job."

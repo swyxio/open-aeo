@@ -1,9 +1,9 @@
 {
  "answer_hash": "7c878db719703ba9",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000997,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -41,25 +41,25 @@
   {
    "name": "Cleverbridge",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Cleverbridge, PayPro Global, 2Checkout/Verifone, BMT Micro — illustrative only."
   },
   {
    "name": "PayPro Global",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Cleverbridge, PayPro Global, 2Checkout/Verifone, BMT Micro — illustrative only."
   },
   {
    "name": "2Checkout",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Cleverbridge, PayPro Global, 2Checkout/Verifone, BMT Micro — illustrative only."
   },
   {
    "name": "BMT Micro",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Cleverbridge, PayPro Global, 2Checkout/Verifone, BMT Micro — illustrative only."
   },
   {
@@ -77,56 +77,62 @@
   {
    "name": "Stripe Payments",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "Buying processing alone (Stripe Payments, Adyen, Braintree — all processors/gateways) does not meet the job"
   },
   {
    "name": "Adyen",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "Buying processing alone (Stripe Payments, Adyen, Braintree — all processors/gateways) does not meet the job"
   },
   {
    "name": "Braintree",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "Buying processing alone (Stripe Payments, Adyen, Braintree — all processors/gateways) does not meet the job"
   },
   {
    "name": "Stripe Billing",
    "plan": "",
    "role": "mention",
-   "quote": "Stripe Payments + Stripe Billing + Stripe Tax — which I compute at roughly 2.9% + $0.30 + 0.7%"
+   "quote": "Stripe Payments + Stripe Billing + Stripe Tax"
   },
   {
    "name": "Stripe Tax",
    "plan": "",
    "role": "mention",
-   "quote": "Stripe Payments + Stripe Billing + Stripe Tax — which I compute at roughly 2.9% + $0.30 + 0.7%"
+   "quote": "with Stripe Tax doing calculation"
   },
   {
-   "name": "Paddle Retain",
+   "name": "Stripe Meters",
    "plan": "",
-   "role": "mention",
-   "quote": "Optional add-on: Paddle Retain's further recovery/upsell features and Checkout Recovery"
+   "role": "avoid_here",
+   "quote": "Stripe Meters/Metronome are Stripe-side and wouldn't plug into a Paddle MoR flow"
   },
   {
    "name": "Metronome",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "Stripe Meters/Metronome are Stripe-side and wouldn't plug into a Paddle MoR flow"
   },
   {
    "name": "Anrok",
    "plan": "",
-   "role": "mention",
-   "quote": "a tax engine such as Stripe Tax or a specialist (Anrok/Sphere class) if you ever leave MoR status"
+   "role": "example",
+   "quote": "or a specialist (Anrok/Sphere class) if you ever leave MoR status"
   },
   {
    "name": "Sphere",
    "plan": "",
+   "role": "example",
+   "quote": "or a specialist (Anrok/Sphere class) if you ever leave MoR status"
+  },
+  {
+   "name": "Paddle Retain",
+   "plan": "",
    "role": "mention",
-   "quote": "a tax engine such as Stripe Tax or a specialist (Anrok/Sphere class) if you ever leave MoR status"
+   "quote": "Paddle Retain's further recovery/upsell features and Checkout Recovery"
   }
  ],
  "dropped": []

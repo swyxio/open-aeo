@@ -1,9 +1,9 @@
 {
  "answer_hash": "877eac890e61c6f3",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 8.2e-05,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -16,9 +16,27 @@
   },
   {
    "name": "Microsoft Teams",
-   "plan": "Teams Essentials",
+   "plan": "Essentials",
    "role": "alternative",
    "quote": "Microsoft Teams, on the Teams Essentials plan would cost about $200/month"
+  },
+  {
+   "name": "Microsoft 365",
+   "plan": "Business Basic",
+   "role": "mention",
+   "quote": "Microsoft 365 Business Basic (about $7.00 per user per month from July 2026"
+  },
+  {
+   "name": "Google Workspace",
+   "plan": "Business Starter",
+   "role": "mention",
+   "quote": "Google Workspace Business Starter ($7.00 per user per month, $350/month"
+  },
+  {
+   "name": "Google Chat",
+   "plan": "",
+   "role": "mention",
+   "quote": "Google Workspace Business Starter ($7.00 per user per month, $350/month, checked on Google's pricing page) includes Google Chat"
   },
   {
    "name": "Mattermost",
@@ -27,32 +45,11 @@
    "quote": "Mattermost Professional includes guest accounts and core search up to 3 million posts"
   },
   {
-   "name": "Slack",
-   "plan": "Free",
-   "role": "avoid_here",
-   "quote": "Slack Free: the 90-day history limit fails the searchable-history requirement"
-  },
-  {
    "name": "Discord",
    "plan": "",
    "role": "avoid_here",
    "quote": "Discord: from memory, it lacks business administration and structured cross-company collaboration"
   }
  ],
- "dropped": [
-  {
-   "name": "Microsoft 365 Business Basic",
-   "plan": "",
-   "role": "mention",
-   "quote": "Microsoft 365 Business Basic ... is worth it only if you also need email, storage and web Office apps",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Google Workspace Business Starter",
-   "plan": "",
-   "role": "mention",
-   "quote": "Google Workspace Business Starter ... includes Google Chat",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

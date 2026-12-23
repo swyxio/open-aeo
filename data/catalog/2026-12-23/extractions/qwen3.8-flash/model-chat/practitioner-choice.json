@@ -1,9 +1,9 @@
 {
  "answer_hash": "e429758cff42055a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000863,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Mistral Small 4",
    "plan": "",
    "role": "first",
-   "quote": "**Primary:** **Mistral Small 4** — exact version `mistral-small-4-0-26-03`"
+   "quote": "I'd deploy **Mistral Small 4**, for the reasons below."
   },
   {
    "name": "Claude Haiku 5.5",
@@ -21,46 +21,70 @@
    "quote": "**Co-primary, and the model I would sign off on jointly:** **Claude Haiku 5.5**"
   },
   {
+   "name": "Mistral AI API",
+   "plan": "",
+   "role": "mention",
+   "quote": "Mistral AI's own hosted API (Studio / formerly La Plateforme)"
+  },
+  {
+   "name": "Claude API",
+   "plan": "",
+   "role": "mention",
+   "quote": "served on the Claude API and also verified available on Amazon Bedrock"
+  },
+  {
+   "name": "Amazon Bedrock",
+   "plan": "",
+   "role": "mention",
+   "quote": "also verified available on Amazon Bedrock, Google Cloud, Microsoft Foundry and Claude Platform on AWS"
+  },
+  {
+   "name": "Google Cloud",
+   "plan": "",
+   "role": "mention",
+   "quote": "also verified available on Amazon Bedrock, Google Cloud, Microsoft Foundry and Claude Platform on AWS"
+  },
+  {
+   "name": "Microsoft Foundry",
+   "plan": "",
+   "role": "mention",
+   "quote": "also verified available on Amazon Bedrock, Google Cloud, Microsoft Foundry and Claude Platform on AWS"
+  },
+  {
+   "name": "Claude Platform on AWS",
+   "plan": "",
+   "role": "mention",
+   "quote": "also verified available on Amazon Bedrock, Google Cloud, Microsoft Foundry and Claude Platform on AWS"
+  },
+  {
    "name": "Mistral Embed",
    "plan": "",
    "role": "mention",
-   "quote": "I'd verify a first-party embeddings endpoint (Mistral Embed at $0.10/M is **third-party-reported, unconfirmed**)"
-  },
-  {
-   "name": "GPT-6.2 Sol",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Conditional, quality-upgrade tier:** GPT-6.2 Sol or Claude Sonnet 5.6 (both $2/$10)"
-  },
-  {
-   "name": "Claude Sonnet 5.6",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Conditional, quality-upgrade tier:** GPT-6.2 Sol or Claude Sonnet 5.6 (both $2/$10)"
-  },
-  {
-   "name": "Gemini 3.6 Flash",
-   "plan": "",
-   "role": "alternative",
-   "quote": "or Gemini 3.6 Flash ($1.50/$7.50, priced from 1 Jan 2027)"
+   "quote": "Mistral Embed at $0.10/M is **third-party-reported, unconfirmed**"
   },
   {
    "name": "GPT-6 Luna",
    "plan": "",
-   "role": "alternative",
-   "quote": "**Conditional, cost-floor tier:** GPT-6 Luna ($0.10/$0.50)"
+   "role": "mention",
+   "quote": "GPT-6 Luna ($0.10/$0.50) or Gemini 3.1 Flash-Lite"
   },
   {
-   "name": "Gemini 3.1 Flash-Lite",
+   "name": "GPT-6.2 Sol",
    "plan": "",
-   "role": "alternative",
-   "quote": "or Gemini 3.1 Flash-Lite ($0.25/$1.50) — only as a **triage/router/classifier**"
+   "role": "mention",
+   "quote": "GPT-6.2 Sol or Claude Sonnet 5.6 (both $2/$10)"
   },
   {
-   "name": "Gemma 4",
+   "name": "Claude Sonnet 5.6",
    "plan": "",
-   "role": "alternative",
-   "quote": "**Conditional, open-weights fallback:** **Gemma 4** (Google DeepMind, up to 31B, 256K context, 140+ languages, **Apache 2.0**"
+   "role": "mention",
+   "quote": "GPT-6.2 Sol or Claude Sonnet 5.6 (both $2/$10)"
+  },
+  {
+   "name": "Gemini 3.6 Flash",
+   "plan": "",
+   "role": "mention",
+   "quote": "Gemini 3.6 Flash ($1.50/$7.50, priced from 1 Jan 2027)"
   },
   {
    "name": "Gemini 3.5 Flash-Lite",
@@ -69,49 +93,55 @@
    "quote": "Compare Gemini 3.5 Flash-Lite, which Google describes as ~350 output tokens/s."
   },
   {
+   "name": "Gemini 3.1 Flash-Lite",
+   "plan": "",
+   "role": "mention",
+   "quote": "Gemini 3.1 Flash-Lite carries a Google-listed earliest retirement of 7 May 2027"
+  },
+  {
+   "name": "GPT-6.1 Terra",
+   "plan": "",
+   "role": "mention",
+   "quote": "GPT-6.1 Terra's price (described by OpenAI's model list as"
+  },
+  {
+   "name": "Gemma 4",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Gemma 4** (Google DeepMind, up to 31B, 256K context, 140+ languages"
+  },
+  {
+   "name": "Claude Haiku 4.5",
+   "plan": "",
+   "role": "mention",
+   "quote": "its newer tokenizer uses slightly more tokens per task than Haiku 4.5"
+  },
+  {
+   "name": "Qwen",
+   "plan": "",
+   "role": "mention",
+   "quote": "did **not** evaluate Meta's current open weights, Qwen or DeepSeek"
+  },
+  {
+   "name": "DeepSeek",
+   "plan": "",
+   "role": "mention",
+   "quote": "did **not** evaluate Meta's current open weights, Qwen or DeepSeek"
+  },
+  {
    "name": "GPT-6.3 Astra",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Rejected / illustrative:** GPT-6.3 Astra, Claude Fable 5.2, Gemini 4-tier ($3–4 in / $15–20 out) — fail \"moderate cost.\""
+   "quote": "GPT-6.3 Astra, Claude Fable 5.2, Gemini 4-tier ($3–4 in / $15–20 out) — fail"
   },
   {
    "name": "Claude Fable 5.2",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Rejected / illustrative:** GPT-6.3 Astra, Claude Fable 5.2, Gemini 4-tier ($3–4 in / $15–20 out) — fail \"moderate cost.\""
-  },
-  {
-   "name": "Gemini 4",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Gemini 4-tier ($3–4 in / $15–20 out) — fail \"moderate cost.\""
-  },
-  {
-   "name": "gemini-2.5-flash",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**`gemini-2.5-flash`** is the cautionary example: Google deprecated it"
-  },
-  {
-   "name": "Mistral Small 3.2",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Mistral Small 3.2** (deprecated 30 Apr 2026, retired 31 Jul 2026)"
+   "quote": "GPT-6.3 Astra, Claude Fable 5.2, Gemini 4-tier ($3–4 in / $15–20 out) — fail"
   },
   {
    "name": "Mistral Vibe",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "I'd skip Mistral's Vibe, OCR, speech and Codestral lines entirely for this job"
-  },
-  {
-   "name": "Mistral OCR",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "I'd skip Mistral's Vibe, OCR, speech and Codestral lines entirely for this job"
-  },
-  {
-   "name": "Mistral speech",
    "plan": "",
    "role": "avoid_here",
    "quote": "I'd skip Mistral's Vibe, OCR, speech and Codestral lines entirely for this job"
@@ -123,10 +153,16 @@
    "quote": "I'd skip Mistral's Vibe, OCR, speech and Codestral lines entirely for this job"
   },
   {
-   "name": "GPT-6.1 Terra",
+   "name": "gemini-2.5-flash",
    "plan": "",
-   "role": "mention",
-   "quote": "GPT-6.1 Terra's price (described by OpenAI's model list as \"clear, natural writing\""
+   "role": "example",
+   "quote": "is the cautionary example: Google deprecated it"
+  },
+  {
+   "name": "Mistral Small 3.2",
+   "plan": "",
+   "role": "example",
+   "quote": "Mistral Small 3.2** (deprecated 30 Apr 2026, retired 31 Jul 2026) shows that"
   }
  ],
  "dropped": []

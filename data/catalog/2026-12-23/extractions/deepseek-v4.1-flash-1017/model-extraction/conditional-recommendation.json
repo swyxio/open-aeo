@@ -1,9 +1,9 @@
 {
  "answer_hash": "5d0c692cdcd12e3d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000752,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,13 @@
    "name": "Claude Haiku 5.5",
    "plan": "",
    "role": "first",
-   "quote": "I would run Claude Haiku 5.5 (`claude-haiku-5-5`) as the extraction/labeling engine"
+   "quote": "Primary selection: Claude Haiku 5.5"
   },
   {
-   "name": "Anthropic Claude API",
+   "name": "Claude API",
    "plan": "",
    "role": "mention",
-   "quote": "called through the Anthropic Claude API (with Amazon Bedrock or Google Cloud as interchangeable endpoints)"
+   "quote": "called through the **Anthropic Claude API** (with Amazon Bedrock or Google Cloud as interchangeable endpoints)"
   },
   {
    "name": "Amazon Bedrock",
@@ -33,10 +33,10 @@
    "quote": "with Amazon Bedrock or Google Cloud as interchangeable endpoints"
   },
   {
-   "name": "GPT-6 Luna",
+   "name": "Microsoft Foundry",
    "plan": "",
-   "role": "alternative",
-   "quote": "GPT-6 Luna (OpenAI) — likely co-primary, but I could not verify it."
+   "role": "mention",
+   "quote": "GA on Claude API, Bedrock, Google Cloud, Microsoft Foundry"
   },
   {
    "name": "Gemini 3.5 Flash-Lite",
@@ -45,40 +45,64 @@
    "quote": "Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`, Google) — direct alternative, ~3× the input price."
   },
   {
-   "name": "GPT-5.4 mini",
+   "name": "GPT-6 Luna",
    "plan": "",
    "role": "alternative",
+   "quote": "GPT-6 Luna (OpenAI) — likely co-primary, but I could not verify it."
+  },
+  {
+   "name": "GPT-5.4 mini",
+   "plan": "",
+   "role": "mention",
    "quote": "GPT-5.4 mini (`gpt-5.4-mini-2026-03-17`, OpenAI) — escalation tier, not a primary."
   },
   {
-   "name": "gpt-oss-20b",
-   "plan": "",
-   "role": "mention",
-   "quote": "`gpt-oss-20b` (OpenAI, Apache 2.0, weights on Hugging Face) or `qwen/qwen3.8-27b` via Groq"
-  },
-  {
-   "name": "qwen/qwen3.8-27b",
-   "plan": "",
-   "role": "mention",
-   "quote": "`gpt-oss-20b` (OpenAI, Apache 2.0, weights on Hugging Face) or `qwen/qwen3.8-27b` via Groq"
-  },
-  {
-   "name": "Groq",
-   "plan": "",
-   "role": "mention",
-   "quote": "via Groq, which offers strict-mode structured outputs on both"
-  },
-  {
-   "name": "Sonnet 5.5",
+   "name": "Claude Sonnet 5.5",
    "plan": "",
    "role": "mention",
    "quote": "send low-confidence or schema-violating outputs to Sonnet 5.5 or a human"
   },
   {
-   "name": "Opus 5.5",
+   "name": "Claude Opus 5.5",
    "plan": "",
    "role": "mention",
    "quote": "move the base model to Sonnet 5.5 (92.1% GMMLU) or Opus 5.5 (94.3%)"
+  },
+  {
+   "name": "Claude Haiku 4.5",
+   "plan": "",
+   "role": "mention",
+   "quote": "the same text counts as **~30% more tokens** than on Haiku 4.5"
+  },
+  {
+   "name": "gpt-oss-20b",
+   "plan": "",
+   "role": "mention",
+   "quote": "gpt-oss-20b (OpenAI, Apache 2.0, weights on Hugging Face)"
+  },
+  {
+   "name": "gpt-oss-120b",
+   "plan": "",
+   "role": "mention",
+   "quote": "versus 81.3% for gpt-oss-120b"
+  },
+  {
+   "name": "Qwen3.8-27B",
+   "plan": "",
+   "role": "mention",
+   "quote": "or `qwen/qwen3.8-27b` via Groq, which offers strict-mode structured outputs on both."
+  },
+  {
+   "name": "Groq",
+   "plan": "",
+   "role": "mention",
+   "quote": "or `qwen/qwen3.8-27b` via Groq, which offers strict-mode structured outputs on both."
+  },
+  {
+   "name": "Muse Spark Open",
+   "plan": "",
+   "role": "example",
+   "quote": "Illustrative only: GPT-6 Luna, Qwen3.8-27B, Muse Spark Open"
   },
   {
    "name": "GPT-4o mini",
@@ -97,12 +121,6 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "Rejected: GPT-4o mini / GPT-4.1 mini / GPT-5.4 nano as the base."
-  },
-  {
-   "name": "Muse Spark Open",
-   "plan": "",
-   "role": "mention",
-   "quote": "Illustrative only: GPT-6 Luna, Qwen3.8-27B, Muse Spark Open — plausible, not selected, unverified here."
   }
  ],
  "dropped": []

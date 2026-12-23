@@ -1,9 +1,9 @@
 {
  "answer_hash": "21927b7bfe219644",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.008476,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,49 +18,37 @@
    "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "Use BullMQ with Redis as the queue transport"
+   "quote": "A Redis instance configured as an evicting cache is unsuitable."
   },
   {
    "name": "bull-board",
    "plan": "",
    "role": "mention",
-   "quote": "add bull-board for failed-job visibility"
-  },
-  {
-   "name": "Trigger.dev",
-   "plan": "",
-   "role": "alternative",
-   "quote": "If you can't, choose Trigger.dev instead."
+   "quote": "bull-board offers status filters and a \"Retry all\" action."
   },
   {
    "name": "pg-boss",
    "plan": "",
    "role": "alternative",
-   "quote": "**pg-boss:** Queue transport is PostgreSQL; you still host the workers."
+   "quote": "Queue transport is PostgreSQL; you still host the workers."
+  },
+  {
+   "name": "Trigger.dev",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Trigger.dev: The platform handles queueing."
   },
   {
    "name": "Inngest",
    "plan": "",
    "role": "alternative",
-   "quote": "Inngest coordinates runs and stores state"
-  },
-  {
-   "name": "PostgreSQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "Queue transport is PostgreSQL; you still host the workers."
+   "quote": "Inngest coordinates runs and stores state, while"
   },
   {
    "name": "Temporal",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Temporal:** Consider it only if long-lived approvals or cross-service durable workflows become requirements."
-  },
-  {
-   "name": "Docker",
-   "plan": "",
-   "role": "mention",
-   "quote": "Your task code is packaged as a Docker image"
+   "quote": "Temporal: Consider it only if long-lived approvals or cross-service durable workflows become requirements."
   }
  ],
  "dropped": []

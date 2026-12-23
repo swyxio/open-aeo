@@ -1,9 +1,9 @@
 {
  "answer_hash": "79fab7dd8956bc30",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000351,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Amazon S3",
    "plan": "",
    "role": "first",
-   "quote": "Primary offering: Amazon S3 (general-purpose buckets), with presigned URLs issued by your application and S3 Lifecycle rules for retention."
+   "quote": "Primary offering: Amazon S3 (general-purpose buckets), with presigned URLs issued by your application"
   },
   {
    "name": "Cloudflare R2",
@@ -21,82 +21,82 @@
    "quote": "Direct alternative that meets the current requirements: Cloudflare R2"
   },
   {
-   "name": "S3 Object Lock",
+   "name": "Supabase Storage",
    "plan": "",
    "role": "mention",
-   "quote": "S3 Object Lock / WORM — becomes relevant only if a regulator requires immutable retention."
+   "quote": "a genuine bundled alternative if you also want managed auth and policy-as-configuration"
   },
   {
-   "name": "S3 Access Points",
+   "name": "Amazon CloudFront",
    "plan": "",
    "role": "mention",
-   "quote": "S3 Access Points per tenant — worth it only at hundreds-to-thousands of tenants needing independently delegated IAM credentials."
+   "quote": "a delivery layer in front of S3, only if you need edge caching or URL revocation"
   },
   {
    "name": "MinIO",
    "plan": "",
    "role": "mention",
-   "quote": "On-prem / self-hosted S3-compatible (e.g. MinIO) or Outposts — only if data residency or on-premises mandates appear."
+   "quote": "On-prem / self-hosted S3-compatible (e.g. MinIO) or Outposts"
   },
   {
-   "name": "Supabase Storage",
+   "name": "AWS Outposts",
    "plan": "",
    "role": "mention",
-   "quote": "Supabase Storage — a genuine bundled alternative if you also want managed auth and policy-as-configuration"
+   "quote": "On-prem / self-hosted S3-compatible (e.g. MinIO) or Outposts"
   },
   {
-   "name": "CloudFront",
+   "name": "S3 Access Points",
    "plan": "",
    "role": "mention",
-   "quote": "CloudFront signed URLs/cookies — a delivery layer in front of S3, only if you need edge caching or URL revocation."
+   "quote": "S3 Access Points per tenant — worth it only at hundreds-to-thousands of tenants"
   },
   {
-   "name": "Uppy",
+   "name": "S3 Object Lock",
    "plan": "",
-   "role": "mention",
-   "quote": "Upload widgets (Uppy, FilePond, Dropzone) — client-side UX; they consume your presigned PUT, they don't authorize anything."
-  },
-  {
-   "name": "FilePond",
-   "plan": "",
-   "role": "mention",
-   "quote": "Upload widgets (Uppy, FilePond, Dropzone) — client-side UX; they consume your presigned PUT, they don't authorize anything."
-  },
-  {
-   "name": "Dropzone",
-   "plan": "",
-   "role": "mention",
-   "quote": "Upload widgets (Uppy, FilePond, Dropzone) — client-side UX; they consume your presigned PUT, they don't authorize anything."
-  },
-  {
-   "name": "imgix",
-   "plan": "",
-   "role": "mention",
-   "quote": "Media transformation (imgix, ImageKit, Cloudinary transforms, or self-hosted Sharp/libvips) — a derived-asset concern."
-  },
-  {
-   "name": "ImageKit",
-   "plan": "",
-   "role": "mention",
-   "quote": "Media transformation (imgix, ImageKit, Cloudinary transforms, or self-hosted Sharp/libvips) — a derived-asset concern."
+   "role": "avoid_here",
+   "quote": "S3 Object Lock / WORM — becomes relevant only if a regulator requires immutable retention"
   },
   {
    "name": "Cloudinary",
    "plan": "",
    "role": "avoid_here",
-   "quote": "I reject it as the primary because you would be buying a transformation/DAM platform to solve a durable-file-storage problem"
+   "quote": "you would be buying a transformation/DAM platform to solve a durable-file-storage problem"
+  },
+  {
+   "name": "Uppy",
+   "plan": "",
+   "role": "mention",
+   "quote": "Upload widgets (Uppy, FilePond, Dropzone)"
+  },
+  {
+   "name": "FilePond",
+   "plan": "",
+   "role": "mention",
+   "quote": "Upload widgets (Uppy, FilePond, Dropzone)"
+  },
+  {
+   "name": "Dropzone",
+   "plan": "",
+   "role": "mention",
+   "quote": "Upload widgets (Uppy, FilePond, Dropzone)"
+  },
+  {
+   "name": "imgix",
+   "plan": "",
+   "role": "mention",
+   "quote": "Media transformation (imgix, ImageKit, Cloudinary transforms, or self-hosted Sharp/libvips)"
+  },
+  {
+   "name": "ImageKit",
+   "plan": "",
+   "role": "mention",
+   "quote": "Media transformation (imgix, ImageKit, Cloudinary transforms, or self-hosted Sharp/libvips)"
   },
   {
    "name": "Sharp",
    "plan": "",
    "role": "mention",
-   "quote": "Media transformation (imgix, ImageKit, Cloudinary transforms, or self-hosted Sharp/libvips) — a derived-asset concern."
-  },
-  {
-   "name": "libvips",
-   "plan": "",
-   "role": "mention",
-   "quote": "Media transformation (imgix, ImageKit, Cloudinary transforms, or self-hosted Sharp/libvips) — a derived-asset concern."
+   "quote": "Media transformation (imgix, ImageKit, Cloudinary transforms, or self-hosted Sharp/libvips)"
   }
  ],
  "dropped": []

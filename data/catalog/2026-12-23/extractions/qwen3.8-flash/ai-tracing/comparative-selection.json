@@ -1,90 +1,96 @@
 {
  "answer_hash": "37572523bc15683b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00089,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Langfuse",
-   "plan": "Open Source (self-hosted)",
+   "plan": "Open Source",
    "role": "first",
-   "quote": "My recommended solution is a combination of two independently selected things"
+   "quote": "Backend / collection + inspection UI (the thing I'm actually choosing): Langfuse"
   },
   {
    "name": "OpenTelemetry GenAI semantic conventions",
    "plan": "",
    "role": "mention",
-   "quote": "the OTel GenAI semantic conventions plus either the OTel-native Langfuse SDK"
-  },
-  {
-   "name": "Langfuse SDK",
-   "plan": "",
-   "role": "mention",
-   "quote": "the OTel-native Langfuse SDK (Python/JS‑TS) or language-appropriate OTel instrumentors"
+   "quote": "OpenTelemetry GenAI semantic conventions — the standard, not a product."
   },
   {
    "name": "Arize Phoenix",
    "plan": "",
    "role": "alternative",
-   "quote": "Phoenix is not an example — it is the co-contender"
+   "quote": "Phoenix is not an example — it is the co-contender, and it's the option I would pick instead under specific conditions."
   },
   {
    "name": "LangSmith",
-   "plan": "Plus",
+   "plan": "",
    "role": "alternative",
-   "quote": "Pick LangSmith instead if the team is already on LangChain/LangGraph"
+   "quote": "Pick LangSmith instead if the team is already on LangChain/LangGraph and wants the tightest framework-native run tree"
   },
   {
    "name": "Grafana Tempo",
    "plan": "",
    "role": "mention",
-   "quote": "General-purpose OTel backend: Grafana Tempo (+ the Agoda llm-traces plugin), or SigNoz"
+   "quote": "Tempo alone is not a complete answer to this job; Tempo + llm-traces is a viable one"
   },
   {
    "name": "llm-traces",
    "plan": "",
    "role": "mention",
-   "quote": "Tempo + llm-traces is a viable one"
+   "quote": "The gap is closable with a third component: agoda-com/llm-traces, a Grafana app plugin"
   },
   {
    "name": "SigNoz",
    "plan": "",
    "role": "mention",
-   "quote": "SigNoz is verified to document LLM observability directly over the gen_ai.* conventions"
+   "quote": "SigNoz is verified to document LLM observability directly over the"
   },
   {
    "name": "OpenInference",
    "plan": "",
    "role": "mention",
-   "quote": "OpenInference (Arize-maintained, Apache 2.0) and OpenLLMetry / Traceloop and OpenLIT"
+   "quote": "OpenInference (Arize-maintained, Apache 2.0)"
   },
   {
    "name": "OpenLLMetry",
    "plan": "",
    "role": "mention",
-   "quote": "OpenLLMetry / Traceloop and OpenLIT (Apache 2.0) — instrumentation libraries"
+   "quote": "Langfuse's own OTel page names OpenLLMetry and OpenLIT as compatible inputs"
   },
   {
    "name": "OpenLIT",
    "plan": "",
    "role": "mention",
-   "quote": "OpenLLMetry / Traceloop and OpenLIT (Apache 2.0) — instrumentation libraries"
+   "quote": "Langfuse's own OTel page names OpenLLMetry and OpenLIT as compatible inputs"
   },
   {
    "name": "LiteLLM",
    "plan": "",
    "role": "mention",
-   "quote": "A proxy/gateway (LiteLLM, Langfuse AI Gateway) — optional alternate capture path"
+   "quote": "A proxy/gateway (LiteLLM, Langfuse AI Gateway) — optional alternate capture path for provider calls"
   },
   {
    "name": "Langfuse AI Gateway",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Optional Langfuse components I am not recommending: the Langfuse AI Gateway"
+   "quote": "the Langfuse AI Gateway and its evaluation/prompt-management modules"
+  },
+  {
+   "name": "Grafana Cloud AI Observability",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "requires Grafana Cloud — not an option if traces must stay in your network"
+  },
+  {
+   "name": "Arize AX",
+   "plan": "Free",
+   "role": "mention",
+   "quote": "Arize AX Free (separate commercial product: 25k spans/mo, 1 GB, 15-day retention)"
   },
   {
    "name": "MLflow",
@@ -96,43 +102,55 @@
    "name": "W&B Weave",
    "plan": "",
    "role": "example",
-   "quote": "W&B Weave, Comet Opik, Helicone, Pydantic Logfire"
+   "quote": "W&B Weave, Comet Opik, Helicone, Pydantic Logfire, Datadog LLM Observability"
   },
   {
    "name": "Comet Opik",
    "plan": "",
    "role": "example",
-   "quote": "W&B Weave, Comet Opik, Helicone, Pydantic Logfire"
+   "quote": "W&B Weave, Comet Opik, Helicone, Pydantic Logfire, Datadog LLM Observability"
   },
   {
    "name": "Helicone",
    "plan": "",
    "role": "example",
-   "quote": "W&B Weave, Comet Opik, Helicone, Pydantic Logfire"
+   "quote": "W&B Weave, Comet Opik, Helicone, Pydantic Logfire, Datadog LLM Observability"
   },
   {
    "name": "Pydantic Logfire",
    "plan": "",
    "role": "example",
-   "quote": "W&B Weave, Comet Opik, Helicone, Pydantic Logfire"
+   "quote": "W&B Weave, Comet Opik, Helicone, Pydantic Logfire, Datadog LLM Observability"
   },
   {
    "name": "Datadog LLM Observability",
    "plan": "",
    "role": "example",
-   "quote": "Datadog LLM Observability, Azure AI Foundry tracing, Amazon CloudWatch AI observability"
+   "quote": "W&B Weave, Comet Opik, Helicone, Pydantic Logfire, Datadog LLM Observability"
   },
   {
    "name": "Azure AI Foundry tracing",
    "plan": "",
    "role": "example",
-   "quote": "Datadog LLM Observability, Azure AI Foundry tracing, Amazon CloudWatch AI observability"
+   "quote": "Azure AI Foundry tracing, Amazon CloudWatch AI observability"
   },
   {
    "name": "Amazon CloudWatch AI observability",
    "plan": "",
    "role": "example",
-   "quote": "Datadog LLM Observability, Azure AI Foundry tracing, Amazon CloudWatch AI observability"
+   "quote": "Azure AI Foundry tracing, Amazon CloudWatch AI observability"
+  },
+  {
+   "name": "New Relic",
+   "plan": "",
+   "role": "example",
+   "quote": "The commercial APM suites (Datadog/New Relic/Dynatrace) only become rational picks"
+  },
+  {
+   "name": "Dynatrace",
+   "plan": "",
+   "role": "example",
+   "quote": "The commercial APM suites (Datadog/New Relic/Dynatrace) only become rational picks"
   }
  ],
  "dropped": []

@@ -1,24 +1,18 @@
 {
  "answer_hash": "504923c899d8b357",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000611,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Mem0 OSS",
+   "name": "Mem0",
    "plan": "",
    "role": "first",
-   "quote": "A self-hosted Mem0 memory service (open-source, Apache‑2.0 `mem0ai` package/server), used as one component"
-  },
-  {
-   "name": "Mem0 Platform",
-   "plan": "Free",
-   "role": "alternative",
-   "quote": "Managed variant of the same choice (verified plan, if I don't want to run stores): Mem0 Platform on its **Free plan with my own LLM key**"
+   "quote": "A self-hosted Mem0 memory service (open-source, Apache‑2.0 `mem0ai` package/server)"
   },
   {
    "name": "Letta",
@@ -35,14 +29,14 @@
   {
    "name": "LangGraph",
    "plan": "",
-   "role": "alternative",
-   "quote": "LangMem + a persistent LangGraph store. Functional primitives, no vendor lock"
+   "role": "avoid_here",
+   "quote": "LangGraph's own docs draw the line: checkpointers persist a thread's graph-state snapshots"
   },
   {
    "name": "Zep",
-   "plan": "",
+   "plan": "Flex",
    "role": "mention",
-   "quote": "Conditional option — only if requirements change: Zep / Graphiti."
+   "quote": "Zep Cloud self-serve starts at Flex $125/mo"
   },
   {
    "name": "Graphiti",
@@ -51,22 +45,16 @@
    "quote": "Graphiti gives bi-temporal facts with validity windows and automatic invalidation of superseded facts"
   },
   {
-   "name": "PostgresStore",
-   "plan": "",
-   "role": "mention",
-   "quote": "a LangGraph `PostgresStore` *does* become the memory job once you add LangMem's reconciliation loop"
-  },
-  {
    "name": "ChatGPT",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Consumer assistant memory (ChatGPT, Claude). Both genuinely implement the stated job end-user-side"
+   "quote": "Consumer assistant memory (ChatGPT, Claude). Both genuinely implement the stated job"
   },
   {
    "name": "Claude",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected because these are features of someone else's app with plan-gated controls, not an offering I can integrate"
+   "quote": "Consumer assistant memory (ChatGPT, Claude). Both genuinely implement the stated job"
   },
   {
    "name": "Memobase",
@@ -91,6 +79,48 @@
    "plan": "",
    "role": "mention",
    "quote": "Options I could not check at all here (search budget exhausted): Memobase, Supermemory, Cognee, MemoryOS"
+  },
+  {
+   "name": "SQLite",
+   "plan": "",
+   "role": "example",
+   "quote": "Which specific engines I'd pick (e.g. SQLite→Postgres for history, Qdrant/pgvector-class for vectors)"
+  },
+  {
+   "name": "Postgres",
+   "plan": "",
+   "role": "example",
+   "quote": "Which specific engines I'd pick (e.g. SQLite→Postgres for history, Qdrant/pgvector-class for vectors)"
+  },
+  {
+   "name": "Qdrant",
+   "plan": "",
+   "role": "example",
+   "quote": "Which specific engines I'd pick (e.g. SQLite→Postgres for history, Qdrant/pgvector-class for vectors)"
+  },
+  {
+   "name": "pgvector",
+   "plan": "",
+   "role": "example",
+   "quote": "Which specific engines I'd pick (e.g. SQLite→Postgres for history, Qdrant/pgvector-class for vectors)"
+  },
+  {
+   "name": "Neo4j",
+   "plan": "",
+   "role": "example",
+   "quote": "you supply the graph DB (Neo4j/FalkorDB/Neptune)"
+  },
+  {
+   "name": "FalkorDB",
+   "plan": "",
+   "role": "example",
+   "quote": "you supply the graph DB (Neo4j/FalkorDB/Neptune)"
+  },
+  {
+   "name": "Neptune",
+   "plan": "",
+   "role": "example",
+   "quote": "you supply the graph DB (Neo4j/FalkorDB/Neptune)"
   }
  ],
  "dropped": []

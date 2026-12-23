@@ -1,9 +1,9 @@
 {
  "answer_hash": "1f188caed10b0046",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000162,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,31 @@
    "name": "Claude Haiku 5.5",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: Claude Haiku 5.5 — model ID `claude-haiku-5-5` (Anthropic, Claude Haiku family)"
+   "quote": "Claude Haiku 5.5 as the default extraction/classification model for all 100k daily messages"
+  },
+  {
+   "name": "Claude Developer Platform",
+   "plan": "",
+   "role": "mention",
+   "quote": "served through the Anthropic Claude Developer Platform Messages API"
+  },
+  {
+   "name": "Amazon Bedrock",
+   "plan": "",
+   "role": "mention",
+   "quote": "or equivalently through Amazon Bedrock (`global.anthropic.claude-haiku-5-5`) or Google Vertex AI"
+  },
+  {
+   "name": "Google Vertex AI",
+   "plan": "",
+   "role": "mention",
+   "quote": "or equivalently through Amazon Bedrock (`global.anthropic.claude-haiku-5-5`) or Google Vertex AI"
+  },
+  {
+   "name": "Gemini 3.5 Flash-Lite",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`), Google DeepMind, via the Gemini API or Vertex AI"
   },
   {
    "name": "GPT-6.1 Terra",
@@ -21,7 +45,13 @@
    "quote": "Also worth benchmarking: GPT-6.1 Terra (OpenAI)."
   },
   {
-   "name": "Qwen3.5",
+   "name": "GPT-5 mini",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "GPT-5 mini — rejected."
+  },
+  {
+   "name": "Qwen3.5 open-weight models",
    "plan": "",
    "role": "mention",
    "quote": "Qwen3.5 open-weight models (Alibaba/Qwen), Apache 2.0, self-hosted via vLLM/SGLang with guided JSON decoding."
@@ -33,43 +63,35 @@
    "quote": "Qwen3.5-Flash hosted on Alibaba Cloud Model Studio."
   },
   {
+   "name": "Alibaba Cloud Model Studio",
+   "plan": "",
+   "role": "mention",
+   "quote": "Qwen3.5-Flash hosted on Alibaba Cloud Model Studio."
+  },
+  {
    "name": "Claude Sonnet 5.6",
    "plan": "",
    "role": "mention",
-   "quote": "Route low-confidence or validation-failing records to a stronger model such as Claude Sonnet 5.6"
-  },
-  {
-   "name": "GPT-5 mini",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "GPT-5 mini — rejected. OpenAI lists it as deprecated and it was delisted in November 2026"
+   "quote": "such as Claude Sonnet 5.6 ($2/$10 per MTok)"
   },
   {
    "name": "Claude Opus 5.6",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Frontier models for all traffic (Claude Opus 5.6, GPT-6.3 Astra, Gemini 4-class models) — rejected as the default."
+   "quote": "Frontier models for all traffic (Claude Opus 5.6, GPT-6.3 Astra, Gemini 4-class models)"
   },
   {
    "name": "GPT-6.3 Astra",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Frontier models for all traffic (Claude Opus 5.6, GPT-6.3 Astra, Gemini 4-class models) — rejected as the default."
+   "quote": "Frontier models for all traffic (Claude Opus 5.6, GPT-6.3 Astra, Gemini 4-class models)"
   },
   {
-   "name": "Gemini 4-class models",
+   "name": "Claude Haiku 4.5",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Frontier models for all traffic (Claude Opus 5.6, GPT-6.3 Astra, Gemini 4-class models) — rejected as the default."
+   "role": "mention",
+   "quote": "counts as roughly 30% more tokens than on Haiku 4.5"
   }
  ],
- "dropped": [
-  {
-   "name": "Gemini 3.5 Flash-Lite",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Direct alternative that meets the current requirements: Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`), Google DeepMind",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

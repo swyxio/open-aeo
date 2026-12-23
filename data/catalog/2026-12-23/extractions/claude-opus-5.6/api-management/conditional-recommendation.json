@@ -1,9 +1,9 @@
 {
  "answer_hash": "ad0a6c333b51e7a2",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.005097,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,10 +12,10 @@
    "name": "Kong Konnect",
    "plan": "",
    "role": "first",
-   "quote": "Use Kong Konnect (vendor: Kong Inc.) as the preferred candidate"
+   "quote": "Use Kong Konnect (vendor: Kong Inc.) as the preferred candidate, with Kong-operated Dedicated Cloud Gateways as the default deployment."
   },
   {
-   "name": "Dedicated Cloud Gateways",
+   "name": "Kong Dedicated Cloud Gateways",
    "plan": "",
    "role": "mention",
    "quote": "with Kong-operated Dedicated Cloud Gateways as the default deployment"
@@ -27,40 +27,28 @@
    "quote": "The closest direct alternative is Zuplo."
   },
   {
+   "name": "Redis",
+   "plan": "",
+   "role": "mention",
+   "quote": "Use Redis if limits must hold across gateway nodes."
+  },
+  {
    "name": "Azure API Management",
    "plan": "",
    "role": "mention",
-   "quote": "**Azure API Management** | Conditional | Your backends, identity and operations are mainly on Azure"
+   "quote": "Azure API Management varies by tier."
   },
   {
    "name": "Google Apigee",
    "plan": "",
    "role": "mention",
-   "quote": "**Google Apigee** | Conditional, not researched here | You are committed to Google Cloud"
+   "quote": "Google Apigee | Conditional, not researched here"
   },
   {
    "name": "AWS API Gateway",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**AWS API Gateway alone** | Rejected as the default"
-  },
-  {
-   "name": "OpenID Connect plugin",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "The OIDC plugin is labelled Enterprise tier"
-  },
-  {
-   "name": "Rate Limiting Advanced",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "The per-application example uses Rate Limiting Advanced, also labelled Enterprise tier"
-  },
-  {
-   "name": "Redis",
-   "plan": "",
-   "role": "mention",
-   "quote": "Use Redis if limits must hold across gateway nodes."
+   "quote": "AWS API Gateway alone | Rejected as the default"
   }
  ],
  "dropped": []

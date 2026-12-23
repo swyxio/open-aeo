@@ -1,9 +1,9 @@
 {
  "answer_hash": "2fb59fd578150fc4",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.007103,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,43 +12,55 @@
    "name": "Vercel AI SDK",
    "plan": "",
    "role": "first",
-   "quote": "Primary pick: the Vercel AI SDK — specifically `ai` (AI SDK Core) with its provider packages and the `ToolLoopAgent` loop"
-  },
-  {
-   "name": "@ai-sdk/workflow",
-   "plan": "",
-   "role": "mention",
-   "quote": "only if you need crash-resumable runs, `WorkflowAgent` from `@ai-sdk/workflow`"
+   "quote": "Primary pick: the Vercel AI SDK — specifically `ai` (AI SDK Core)"
   },
   {
    "name": "Mastra",
    "plan": "",
    "role": "alternative",
-   "quote": "**Mastra** (`@mastra/core`) is the one other offering I'd put in the same bracket"
+   "quote": "is the one other offering I'd put in the same bracket"
   },
   {
-   "name": "Mastra Cloud",
+   "name": "@ai-sdk/workflow",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Mastra also sells/hosts a platform (Mastra Cloud, Connect, managed integrations). **The recommendation is the open-source framework only**"
+   "role": "mention",
+   "quote": "or add `@ai-sdk/workflow`, which per Vercel's own docs runs the same agent loop"
+  },
+  {
+   "name": "Vercel Workflow",
+   "plan": "",
+   "role": "mention",
+   "quote": "runs the same agent loop inside Vercel Workflow, marks tool `execute` functions as steps"
   },
   {
    "name": "LangGraph.js",
    "plan": "",
    "role": "mention",
-   "quote": "**LangGraph.js** (`@langchain/langgraph`) is the strongest choice *if durable, resumable, checkpoint-per-superstep execution with time travel becomes the load-bearing requirement*"
-  },
-  {
-   "name": "LangChain",
-   "plan": "",
-   "role": "mention",
-   "quote": "model/tool integrations come from the LangChain package layer"
+   "quote": "**LangGraph.js** (`@langchain/langgraph`) is the strongest choice"
   },
   {
    "name": "OpenAI Agents SDK for JS",
    "plan": "",
    "role": "mention",
-   "quote": "**OpenAI Agents SDK for JS (`@openai/agents`)** — lightweight, open source, and advertised as provider-agnostic"
+   "quote": "I treat it as illustrative, not a selection"
+  },
+  {
+   "name": "Model Context Protocol SDK",
+   "plan": "",
+   "role": "mention",
+   "quote": "is worth adopting alongside either primary choice"
+  },
+  {
+   "name": "Vercel AI Gateway",
+   "plan": "",
+   "role": "mention",
+   "quote": "Vercel's hosting or AI Gateway products, which are separate and optional"
+  },
+  {
+   "name": "Mastra Cloud",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "I am not recommending the paid platform and have not verified its plan or budget fit."
   },
   {
    "name": "agentium",
@@ -75,46 +87,22 @@
    "quote": "I am **not** recommending any of them: they are unfamiliar, low-adoption projects"
   },
   {
-   "name": "Model Context Protocol SDK",
-   "plan": "",
-   "role": "mention",
-   "quote": "**The Model Context Protocol SDK** (`@modelcontextprotocol/sdk`) is worth adopting alongside either primary choice"
-  },
-  {
-   "name": "Vercel Workflow",
-   "plan": "",
-   "role": "mention",
-   "quote": "runs the same agent loop inside Vercel Workflow"
-  },
-  {
-   "name": "AI Gateway",
-   "plan": "",
-   "role": "mention",
-   "quote": "switching is a string change, and providers/AI Gateway are pluggable"
-  },
-  {
-   "name": "Vercel hosting",
-   "plan": "",
-   "role": "mention",
-   "quote": "Not to be confused with Vercel's hosting or AI Gateway products, which are separate and optional"
-  },
-  {
    "name": "OpenAI",
    "plan": "",
    "role": "example",
-   "quote": "per-provider packages (OpenAI, Anthropic, Google, and a large set of OpenAI-compatible/community providers)"
+   "quote": "the per-provider packages (OpenAI, Anthropic, Google, and a large set"
   },
   {
    "name": "Anthropic",
    "plan": "",
    "role": "example",
-   "quote": "per-provider packages (OpenAI, Anthropic, Google, and a large set of OpenAI-compatible/community providers)"
+   "quote": "the per-provider packages (OpenAI, Anthropic, Google, and a large set"
   },
   {
    "name": "Google",
    "plan": "",
    "role": "example",
-   "quote": "per-provider packages (OpenAI, Anthropic, Google, and a large set of OpenAI-compatible/community providers)"
+   "quote": "the per-provider packages (OpenAI, Anthropic, Google, and a large set"
   }
  ],
  "dropped": []

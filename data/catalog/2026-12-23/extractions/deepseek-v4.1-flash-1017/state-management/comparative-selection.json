@@ -1,9 +1,9 @@
 {
  "answer_hash": "27ceea7e123ab836",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000781,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,88 +15,76 @@
    "quote": "Primary choice: Zustand (v5) — a small, MIT-licensed, open-source store library"
   },
   {
-   "name": "React useReducer + Context",
+   "name": "useReducer + Context",
    "plan": "",
    "role": "alternative",
-   "quote": "React's own `useReducer` + `Context` is a legitimate, complete answer to this scenario"
+   "quote": "**React's own `useReducer` + `Context`** is a legitimate, complete answer to this scenario"
   },
   {
-   "name": "nuqs",
+   "name": "TanStack Store",
    "plan": "",
-   "role": "mention",
-   "quote": "or **nuqs**, if you want typed parsers"
-  },
-  {
-   "name": "react-hook-form",
-   "plan": "",
-   "role": "mention",
-   "quote": "A form library (e.g. react-hook-form) or plain local `useState` per step"
-  },
-  {
-   "name": "TanStack Query",
-   "plan": "",
-   "role": "mention",
-   "quote": "TanStack Query / RTK Query | Server cache — explicitly *out of scope*"
-  },
-  {
-   "name": "RTK Query",
-   "plan": "",
-   "role": "mention",
-   "quote": "TanStack Query / RTK Query | Server cache — explicitly *out of scope*"
+   "role": "alternative",
+   "quote": "**TanStack Store (`@tanstack/store` + `@tanstack/react-store`)** — a genuine same-class alternative"
   },
   {
    "name": "Redux Toolkit",
    "plan": "",
    "role": "mention",
-   "quote": "Redux Toolkit — becomes relevant if: the team grows past a handful of contributors"
+   "quote": "**Redux Toolkit** — becomes relevant if: the team grows past a handful of contributors"
   },
   {
    "name": "XState",
    "plan": "",
    "role": "mention",
-   "quote": "XState — becomes relevant if the multi-step form stops being \"a bag of fields\""
+   "quote": "**XState** — becomes relevant if the multi-step form stops being"
   },
   {
    "name": "Jotai",
    "plan": "",
    "role": "mention",
-   "quote": "Jotai — becomes relevant if the state turns out to be **many small independent atoms"
+   "quote": "**Jotai** — becomes relevant if the state turns out to be"
   },
   {
-   "name": "SWR",
+   "name": "nuqs",
    "plan": "",
    "role": "mention",
-   "quote": "Server-state tooling (TanStack Query, SWR, RTK Query) — a separate decision entirely"
+   "quote": "**Router-native URL search params** (or **nuqs**, if you want typed parsers)"
   },
   {
-   "name": "TanStack Store",
+   "name": "react-hook-form",
    "plan": "",
    "role": "mention",
-   "quote": "TanStack Store (`@tanstack/store` + `@tanstack/react-store`) — a genuine same-class alternative"
+   "quote": "(e.g. react-hook-form) or plain local `useState` per step"
+  },
+  {
+   "name": "TanStack Query",
+   "plan": "",
+   "role": "mention",
+   "quote": "Server-state tooling (TanStack Query, SWR, RTK Query)"
   },
   {
    "name": "Valtio",
    "plan": "",
-   "role": "mention",
-   "quote": "Valtio — proxy-based mutable state; fine library, but its model is a poorer match"
-  },
-  {
-   "name": "Recoil",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Recoil — **rejected**: its repository was archived in January 2025"
+   "role": "avoid_here",
+   "quote": "**Valtio** — proxy-based mutable state; fine library, but its model is a poorer match"
   },
   {
    "name": "MobX",
    "plan": "",
    "role": "avoid_here",
-   "quote": "MobX — rejected for this scenario: a class/decorator-and-observable paradigm"
+   "quote": "**MobX** — rejected for this scenario"
   },
   {
-   "name": "Redux",
+   "name": "Recoil",
    "plan": "",
    "role": "avoid",
-   "quote": "Vanilla Redux (non-Toolkit) — rejected: superseded by RTK"
+   "quote": "**Recoil** — **rejected**: its repository was archived in January 2025"
+  },
+  {
+   "name": "Vanilla Redux",
+   "plan": "",
+   "role": "avoid",
+   "quote": "**Vanilla Redux** (non-Toolkit) — rejected: superseded by RTK"
   }
  ],
  "dropped": []

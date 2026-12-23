@@ -1,9 +1,9 @@
 {
  "answer_hash": "07b1281aa5348fd8",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000449,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Docker Hardened Images",
    "plan": "Select",
    "role": "first",
-   "quote": "Choose Docker Hardened Images (DHI), on the DHI Select plan, for three repositories"
+   "quote": "Choose Docker Hardened Images (DHI), on the DHI Select plan, for three repositories: Python, Node.js and Eclipse Temurin (Java)."
   },
   {
    "name": "Chainguard Containers",
@@ -21,22 +21,10 @@
    "quote": "Direct alternative: Chainguard Containers, Enterprise plan"
   },
   {
-   "name": "Docker Hardened Images",
+   "name": "DHI Community",
    "plan": "Community",
    "role": "avoid_here",
-   "quote": "DHI Community (free): useful for a pilot, but has no FIPS variants or SLA"
-  },
-  {
-   "name": "Docker Hardened Images",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "Compare full-catalog quotes from Chainguard, DHI Enterprise and Echo"
-  },
-  {
-   "name": "Extended Lifecycle Support",
-   "plan": "",
-   "role": "mention",
-   "quote": "DHI Enterprise with its Extended Lifecycle Support add-on, by quote"
+   "quote": "DHI Community (free): useful for a pilot, but has no FIPS variants or SLA."
   }
  ],
  "dropped": [
@@ -44,14 +32,21 @@
    "name": "Echo",
    "plan": "",
    "role": "alternative",
-   "quote": "Possible alternatives, budget unverified - Echo: says it commits to fixing high and critical CVEs within 7 days",
+   "quote": "says it commits to fixing high and critical CVEs within 7 days",
    "why": "quote not found in answer"
   },
   {
    "name": "RapidFort",
    "plan": "",
    "role": "alternative",
-   "quote": "RapidFort: offers FIPS and STIG images, but the pricing page shows neither prices nor a contractual SLA",
+   "quote": "offers FIPS and STIG images, but the pricing page shows neither prices nor a contractual SLA",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "OpenSSL FIPS Provider",
+   "plan": "",
+   "role": "mention",
+   "quote": "Docker's Python example cites OpenSSL FIPS Provider 3.1.2, CMVP #4985",
    "why": "quote not found in answer"
   }
  ]

@@ -1,18 +1,18 @@
 {
  "answer_hash": "a62894d65f35a7d3",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000811,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "RevGenius",
-   "plan": "free Slack community",
+   "plan": "Free",
    "role": "first",
-   "quote": "RevGenius — free Slack community (RevGenius, the vendor; free tier, no plan purchase)"
+   "quote": "RevGenius — free Slack community"
   },
   {
    "name": "Exit Five",
@@ -23,50 +23,38 @@
   {
    "name": "Product Marketing Alliance",
    "plan": "Insider",
-   "role": "first",
-   "quote": "one free complementary component: Product Marketing Alliance \"Insider\" (free) Slack access"
-  },
-  {
-   "name": "RevGenius",
-   "plan": "free Slack",
-   "role": "alternative",
-   "quote": "RevGenius free Slack alone. It is a legitimate, complete answer to the brief as written"
+   "role": "mention",
+   "quote": "Product Marketing Alliance \"Insider\" (free) Slack access"
   },
   {
    "name": "RevOps Co-op",
    "plan": "Starter",
    "role": "mention",
-   "quote": "RevOps Co-op — Starter ($15/mo, 30-day trial, annual commitment after)"
-  },
-  {
-   "name": "RevOps Co-op",
-   "plan": "Rise",
-   "role": "mention",
-   "quote": "Rise adds a Knowledge Hub of templates/guides and course discounts"
+   "quote": "RevOps Co-op — Starter ($15/mo, 30-day trial, annual commitment after) or Rise ($63/mo)"
   },
   {
    "name": "Pavilion",
    "plan": "Associate",
    "role": "mention",
-   "quote": "Pavilion — Associate ($1,375/yr) or Executive ($2,700/yr)"
-  },
-  {
-   "name": "Pavilion",
-   "plan": "Executive",
-   "role": "mention",
-   "quote": "Pavilion — Associate ($1,375/yr) or Executive ($2,700/yr)"
-  },
-  {
-   "name": "RevGenius Revenue Creators Community",
-   "plan": "",
-   "role": "mention",
-   "quote": "RevGenius Revenue Creators Community ($1,499/yr). Leaders-only, private Skool community"
+   "quote": "Pavilion — Associate ($1,375/yr) or Executive ($2,700/yr)."
   },
   {
    "name": "Demand Collective",
    "plan": "",
    "role": "mention",
    "quote": "Demand Collective. Application-only, demand-gen-specific, requires 3+ years of direct demand experience"
+  },
+  {
+   "name": "Founding Unicorn",
+   "plan": "",
+   "role": "mention",
+   "quote": "Founding Unicorn is a free four-channel Slack for founding AEs/marketers"
+  },
+  {
+   "name": "Pocus",
+   "plan": "10x GTM community",
+   "role": "example",
+   "quote": "Pocus's 10x GTM community is cohort-based with application windows"
   },
   {
    "name": "Clay",
@@ -96,31 +84,37 @@
    "name": "Demand Curve",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected as the answer (newsletter/course/event, not ongoing community): Demand Curve"
+   "quote": "Demand Curve, Lenny's newsletter, SaaStr Annual and Exit Five's podcast are excluded as"
   },
   {
-   "name": "Lenny's newsletter",
+   "name": "Lenny's Newsletter",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected as the answer (newsletter/course/event, not ongoing community): Demand Curve, Lenny's newsletter"
+   "quote": "Demand Curve, Lenny's newsletter, SaaStr Annual and Exit Five's podcast are excluded as"
+  },
+  {
+   "name": "SaaStr Annual",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Demand Curve, Lenny's newsletter, SaaStr Annual and Exit Five's podcast are excluded as"
   },
   {
    "name": "Pavilion University",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Pavilion University/Pavilion School, PMA certifications"
-  },
-  {
-   "name": "Product Marketing Alliance certifications",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Pavilion University/Pavilion School, PMA certifications"
+   "quote": "Pavilion University courses, Demand Curve, Lenny's newsletter, SaaStr Annual and Exit Five's podcast are excluded"
   },
   {
    "name": "Superpath",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected on fit: Superpath (content marketing only)"
+   "quote": "Superpath (content marketing only), Online Geniuses (SEO/digital marketing, 53,000+ self-reported, free)"
+  },
+  {
+   "name": "Online Geniuses",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Superpath (content marketing only), Online Geniuses (SEO/digital marketing, 53,000+ self-reported, free)"
   },
   {
    "name": "MarketingOps.com",
@@ -133,34 +127,7 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "CMO Coffee Talk and Exit Five CMO Council (senior/invite-only"
-  },
-  {
-   "name": "Exit Five CMO Council",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "CMO Coffee Talk and Exit Five CMO Council (senior/invite-only"
-  },
-  {
-   "name": "Pocus 10x GTM community",
-   "plan": "",
-   "role": "mention",
-   "quote": "Pocus's 10x GTM community is cohort-based with application windows"
   }
  ],
- "dropped": [
-  {
-   "name": "SaaStr Annual",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected as the answer (newsletter/course/event, not ongoing community): ... SaaStr Annual",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Online Geniuses",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected on fit: ... Online Geniuses (SEO/digital marketing, 53,000+ self-reported, free)",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

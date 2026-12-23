@@ -1,24 +1,36 @@
 {
  "answer_hash": "ee2e0699badf5d19",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000371,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Render Web Service",
-   "plan": "Pro",
+   "plan": "Pro workspace",
    "role": "first",
-   "quote": "I would choose Render, specifically a paid Render Web Service running the app as a standard long-running Node.js process, in a Pro workspace."
+   "quote": "I would choose Render, specifically a paid Render Web Service running the app as a standard long-running Node.js process"
+  },
+  {
+   "name": "Render Postgres",
+   "plan": "",
+   "role": "mention",
+   "quote": "Choosing Render for hosting does not mean choosing Render Postgres."
+  },
+  {
+   "name": "Docker",
+   "plan": "",
+   "role": "mention",
+   "quote": "Docker is also supported, which gives you an exit path."
   },
   {
    "name": "Vercel",
    "plan": "Pro",
    "role": "alternative",
-   "quote": "Vercel (Pro): I would switch to this if the app uses Next.js and the team values its frontend workflow and previews."
+   "quote": "Vercel (Pro): I would switch to this if the app uses Next.js"
   },
   {
    "name": "Railway",
@@ -33,6 +45,12 @@
    "quote": "Google Cloud Run: this is the strongest choice if you want portable containers and scale-to-zero."
   },
   {
+   "name": "Cloud SQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "it can build Node.js from source, manages TLS and integrates with Cloud SQL."
+  },
+  {
    "name": "AWS ECS with Fargate",
    "plan": "",
    "role": "mention",
@@ -45,22 +63,10 @@
    "quote": "Cloudflare Workers: consider this if global edge execution becomes central and your dependencies prove compatible."
   },
   {
-   "name": "Render Postgres",
-   "plan": "",
-   "role": "mention",
-   "quote": "Choosing Render for hosting does not mean choosing Render Postgres."
-  },
-  {
    "name": "Heroku",
    "plan": "",
    "role": "avoid_here",
    "quote": "Heroku: it still accepts new card-paying customers, but says new Enterprise contracts are available only in limited cases."
-  },
-  {
-   "name": "Kubernetes",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-managed VMs or Kubernetes: both add operating work with no stated benefit."
   }
  ],
  "dropped": []

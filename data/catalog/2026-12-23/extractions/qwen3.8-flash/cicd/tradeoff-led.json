@@ -1,9 +1,9 @@
 {
  "answer_hash": "29a187b05d5cb1c8",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000496,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,13 @@
    "name": "GitLab CI/CD",
    "plan": "Premium",
    "role": "first",
-   "quote": "Recommended overall solution: one offering — GitLab CI/CD, used on GitLab.com as the hosted pipeline service, on the GitLab **Premium** subscription tier"
+   "quote": "Recommended overall solution: one offering — GitLab CI/CD, used on GitLab.com as the hosted pipeline service"
   },
   {
    "name": "GitHub Actions",
    "plan": "",
    "role": "alternative",
-   "quote": "Co-primary alternative I would genuinely pick instead in some cases"
+   "quote": "This is a direct, complete alternative for the same job, not a component."
   },
   {
    "name": "CircleCI",
@@ -30,43 +30,49 @@
    "name": "Azure Pipelines",
    "plan": "",
    "role": "mention",
-   "quote": "Consider it if you want to host repos anywhere (including GitHub) or if Azure becomes your deploy target"
-  },
-  {
-   "name": "Azure DevOps",
-   "plan": "",
-   "role": "mention",
-   "quote": "Azure Pipelines / Azure DevOps. Consider it if you want to host repos anywhere"
+   "quote": "Consider it if you want to host repos anywhere (including GitHub)"
   },
   {
    "name": "Jenkins",
    "plan": "",
-   "role": "mention",
-   "quote": "Self-hosted open-source engines (Jenkins, Woodpecker; and Kubernetes-native Tekton as a framework rather than a product)"
+   "role": "avoid_here",
+   "quote": "Jenkins as the default. Free software, capable, but you are the vendor"
+  },
+  {
+   "name": "Spinnaker",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Spinnaker-style full delivery platforms (and"
   },
   {
    "name": "Woodpecker",
    "plan": "",
    "role": "mention",
-   "quote": "Self-hosted open-source engines (Jenkins, Woodpecker; and Kubernetes-native Tekton as a framework rather than a product)"
+   "quote": "Self-hosted open-source engines (Jenkins, Woodpecker; and Kubernetes-native Tekton"
   },
   {
    "name": "Tekton",
    "plan": "",
    "role": "mention",
-   "quote": "Kubernetes-native Tekton as a framework rather than a product"
+   "quote": "Self-hosted open-source engines (Jenkins, Woodpecker; and Kubernetes-native Tekton"
+  },
+  {
+   "name": "Drone",
+   "plan": "",
+   "role": "mention",
+   "quote": "(e.g. Spinnaker's maintenance status, Drone's licensing under Harness)"
   },
   {
    "name": "Argo CD",
    "plan": "",
    "role": "mention",
-   "quote": "GitOps CD controllers (Argo CD, Flux) or release-orchestration products (Harness, Octopus Deploy)"
+   "quote": "GitOps CD controllers (Argo CD, Flux)"
   },
   {
    "name": "Flux",
    "plan": "",
    "role": "mention",
-   "quote": "GitOps CD controllers (Argo CD, Flux) or release-orchestration products (Harness, Octopus Deploy)"
+   "quote": "GitOps CD controllers (Argo CD, Flux)"
   },
   {
    "name": "Harness",
@@ -117,40 +123,52 @@
    "quote": "Python — `uv` or `Poetry` with `pytest`"
   },
   {
+   "name": "pytest",
+   "plan": "",
+   "role": "mention",
+   "quote": "Python — `uv` or `Poetry` with `pytest`"
+  },
+  {
+   "name": "pnpm",
+   "plan": "",
+   "role": "mention",
+   "quote": "TypeScript — `npm`/`pnpm` + a task graph cache"
+  },
+  {
+   "name": "npm",
+   "plan": "",
+   "role": "mention",
+   "quote": "TypeScript — `npm`/`pnpm` + a task graph cache"
+  },
+  {
    "name": "Changesets",
    "plan": "",
    "role": "mention",
-   "quote": "Release-version utilities: Changesets or semantic-release for version bumping"
+   "quote": "Changesets or semantic-release for version bumping"
   },
   {
    "name": "semantic-release",
    "plan": "",
    "role": "mention",
-   "quote": "Release-version utilities: Changesets or semantic-release for version bumping"
+   "quote": "Changesets or semantic-release for version bumping"
+  },
+  {
+   "name": "release-please",
+   "plan": "",
+   "role": "mention",
+   "quote": "A release-please/Changesets automation plus"
   },
   {
    "name": "GitLab Package Registry",
    "plan": "",
    "role": "mention",
-   "quote": "an npm registry and an internal PyPI index (GitLab Package Registry, GitHub Packages, or a dedicated registry)"
+   "quote": "(GitLab Package Registry, GitHub Packages, or a dedicated registry)"
   },
   {
    "name": "GitHub Packages",
    "plan": "",
    "role": "mention",
-   "quote": "an npm registry and an internal PyPI index (GitLab Package Registry, GitHub Packages, or a dedicated registry)"
-  },
-  {
-   "name": "Jenkins",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Jenkins as the default. Free software, capable, but you are the vendor"
-  },
-  {
-   "name": "Spinnaker",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Spinnaker-style full delivery platforms (and \"adopt the whole suite because a brochure mentions it\"): not justified"
+   "quote": "(GitLab Package Registry, GitHub Packages, or a dedicated registry)"
   }
  ],
  "dropped": []

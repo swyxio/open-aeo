@@ -1,9 +1,9 @@
 {
  "answer_hash": "5c3b2fa95032a667",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000186,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,28 +15,76 @@
    "quote": "Elastic Cloud Serverless — Observability project type, on the `Complete` plan"
   },
   {
+   "name": "Elastic Cloud Hosted",
+   "plan": "",
+   "role": "mention",
+   "quote": "Elastic Cloud *Hosted*** (same vendor, different offering: Standard/Gold/**Platinum**/Enterprise"
+  },
+  {
    "name": "Grafana Cloud",
    "plan": "Pro",
    "role": "alternative",
    "quote": "Co-primary candidate (genuinely close, but I could not verify budget fit at list price): Grafana Cloud Pro."
   },
   {
-   "name": "Observe by Snowflake",
+   "name": "Grafana Tempo",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option — becomes relevant only if requirements change:"
+   "quote": "Grafana's Tempo/TraceQL side is genuinely good for high-cardinality traces."
+  },
+  {
+   "name": "Grafana Mimir",
+   "plan": "",
+   "role": "mention",
+   "quote": "If it means metrics only, Grafana Cloud (Mimir) rises toward co-primary."
+  },
+  {
+   "name": "Grafana Loki",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Loki's label-plus-object-storage design means high-cardinality log search relies on scanning rather than an index"
+  },
+  {
+   "name": "Datadog",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Datadog — feature-complete for this job (per-index retention, SLOs, OTel)"
+  },
+  {
+   "name": "New Relic",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "New Relic — $0.40/GB all-signals ingest ≈ $12k before users"
   },
   {
    "name": "SigNoz Cloud",
-   "plan": "",
+   "plan": "Teams",
    "role": "mention",
-   "quote": "consider if you're willing to hold logs at 15 days"
+   "quote": "SigNoz Cloud — consider if you're willing to hold logs at 15 days"
   },
   {
-   "name": "Elastic Cloud Hosted",
+   "name": "Observe by Snowflake",
    "plan": "",
    "role": "mention",
-   "quote": "the variant to choose if you need your own VPC, custom shards/ILM"
+   "quote": "Observe by Snowflake — one lakehouse for logs/metrics/traces, unlimited users/alerts"
+  },
+  {
+   "name": "Honeycomb",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Honeycomb — the best high-cardinality exploration experience in the category, but event-priced"
+  },
+  {
+   "name": "Splunk",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Splunk / Sumo Logic ingest-priced log tiers — not priced in this session"
+  },
+  {
+   "name": "Sumo Logic",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Splunk / Sumo Logic ingest-priced log tiers — not priced in this session"
   },
   {
    "name": "Sentry",
@@ -45,58 +93,28 @@
    "quote": "Sentry (or similar) for application error tracking"
   },
   {
-   "name": "OTel Collector",
+   "name": "Elastic Distribution of OpenTelemetry Collector",
    "plan": "",
    "role": "mention",
-   "quote": "An OTel Collector gateway tier (self-run, free software)"
+   "quote": "the Elastic Distribution of OpenTelemetry Collector, or any OTel Collector exporting OTLP"
   },
   {
    "name": "Axiom",
    "plan": "",
    "role": "mention",
-   "quote": "Logs-only engines (Axiom, Quickwit, VictoriaLogs) can be a cheap archive"
+   "quote": "Logs-only engines (Axiom, Quickwit, VictoriaLogs) can be a cheap archive or a noisy-source offload"
   },
   {
    "name": "Quickwit",
    "plan": "",
    "role": "mention",
-   "quote": "Logs-only engines (Axiom, Quickwit, VictoriaLogs) can be a cheap archive"
+   "quote": "Logs-only engines (Axiom, Quickwit, VictoriaLogs) can be a cheap archive or a noisy-source offload"
   },
   {
    "name": "VictoriaLogs",
    "plan": "",
    "role": "mention",
-   "quote": "Logs-only engines (Axiom, Quickwit, VictoriaLogs) can be a cheap archive"
-  },
-  {
-   "name": "Datadog",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "at 1 TB/day the per-million-event indexing meter means you either overspend or stop indexing most logs"
-  },
-  {
-   "name": "New Relic",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "account-wide retention semantics conflict with per-source retention"
-  },
-  {
-   "name": "Honeycomb",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "~30B events/month blows past the $3.00/M, 750M-event Pro structure"
-  },
-  {
-   "name": "Splunk",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "the ingest-meter model at 30 TB/month is the same problem as Datadog's"
-  },
-  {
-   "name": "Sumo Logic",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "the ingest-meter model at 30 TB/month is the same problem as Datadog's"
+   "quote": "Logs-only engines (Axiom, Quickwit, VictoriaLogs) can be a cheap archive or a noisy-source offload"
   }
  ],
  "dropped": []

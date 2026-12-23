@@ -1,9 +1,9 @@
 {
  "answer_hash": "6e993c655a588f4d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00031,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -23,62 +23,32 @@
   {
    "name": "CircleCI Cloud",
    "plan": "",
-   "role": "alternative",
-   "quote": "My preferred candidate there is CircleCI Cloud from CircleCI"
+   "role": "first",
+   "quote": "My preferred candidate there is CircleCI Cloud from CircleCI, but I haven't verified its required features"
   },
   {
-   "name": "npm",
+   "name": "AWS CodePipeline",
    "plan": "",
-   "role": "mention",
-   "quote": "TypeScript build/test: npm, pnpm, or Yarn plus Jest, Vitest, or similar"
+   "role": "avoid_here",
+   "quote": "AWS CodePipeline or other cloud-native pipeline tied to one cloud: rejected here because no cloud is preselected."
   },
   {
-   "name": "pnpm",
+   "name": "Argo CD",
    "plan": "",
-   "role": "mention",
-   "quote": "TypeScript build/test: npm, pnpm, or Yarn plus Jest, Vitest, or similar"
+   "role": "avoid_here",
+   "quote": "Argo CD alone, Tekton alone, or cron plus scripts: illustrative but incomplete. Argo CD is deploy-focused without general PR CI"
   },
   {
-   "name": "Yarn",
+   "name": "Tekton",
    "plan": "",
-   "role": "mention",
-   "quote": "TypeScript build/test: npm, pnpm, or Yarn plus Jest, Vitest, or similar"
+   "role": "avoid_here",
+   "quote": "Tekton is too low-level for a team that just needs standard CI/CD"
   },
   {
-   "name": "Jest",
+   "name": "Jenkins",
    "plan": "",
    "role": "mention",
-   "quote": "TypeScript build/test: npm, pnpm, or Yarn plus Jest, Vitest, or similar"
-  },
-  {
-   "name": "Vitest",
-   "plan": "",
-   "role": "mention",
-   "quote": "TypeScript build/test: npm, pnpm, or Yarn plus Jest, Vitest, or similar"
-  },
-  {
-   "name": "pip",
-   "plan": "",
-   "role": "mention",
-   "quote": "Python build/test: pip, Poetry, or uv plus pytest"
-  },
-  {
-   "name": "Poetry",
-   "plan": "",
-   "role": "mention",
-   "quote": "Python build/test: pip, Poetry, or uv plus pytest"
-  },
-  {
-   "name": "uv",
-   "plan": "",
-   "role": "mention",
-   "quote": "Python build/test: pip, Poetry, or uv plus pytest"
-  },
-  {
-   "name": "pytest",
-   "plan": "",
-   "role": "mention",
-   "quote": "Python build/test: pip, Poetry, or uv plus pytest"
+   "quote": "Jenkins self-hosted: conditional future option only if SaaS runners or externally hosted control planes are prohibited."
   },
   {
    "name": "Changesets",
@@ -97,30 +67,6 @@
    "plan": "",
    "role": "mention",
    "quote": "Release-version utility: Changesets, semantic-release, or python-semantic-release style tooling"
-  },
-  {
-   "name": "AWS CodePipeline",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "AWS CodePipeline or other cloud-native pipeline tied to one cloud: rejected here because no cloud is preselected."
-  },
-  {
-   "name": "Argo CD",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Argo CD is deploy-focused without general PR CI"
-  },
-  {
-   "name": "Tekton",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Tekton is too low-level for a team that just needs standard CI/CD"
-  },
-  {
-   "name": "Jenkins",
-   "plan": "",
-   "role": "mention",
-   "quote": "Jenkins self-hosted: conditional future option only if SaaS runners or externally hosted control planes are prohibited."
   }
  ],
  "dropped": []

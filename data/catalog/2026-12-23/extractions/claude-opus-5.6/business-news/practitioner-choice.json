@@ -1,16 +1,16 @@
 {
  "answer_hash": "52593ad6174c5232",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000313,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Bloomberg.com",
-   "plan": "annual individual digital subscription",
+   "name": "Bloomberg",
+   "plan": "annual individual digital",
    "role": "first",
    "quote": "Choose Bloomberg.com's annual individual digital subscription"
   },
@@ -18,26 +18,22 @@
    "name": "The Information",
    "plan": "standard annual",
    "role": "alternative",
-   "quote": "Direct alternative: The Information."
+   "quote": "Choose this if the founder is building or selling in tech, or cares most about AI, startups, and venture capital."
   },
   {
    "name": "The Wall Street Journal",
-   "plan": "",
+   "plan": "digital",
    "role": "alternative",
-   "quote": "Direct alternative: The Wall Street Journal."
-  },
-  {
-   "name": "Stratechery Plus",
-   "plan": "",
-   "role": "mention",
-   "quote": "Optional complement: Stratechery Plus."
-  },
-  {
-   "name": "The Information",
-   "plan": "Pro",
-   "role": "avoid_here",
-   "quote": "Its Pro tier, reported at $749, is over budget."
+   "quote": "Choose this if the founder prefers general US business, management, and policy coverage"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Stratechery",
+   "plan": "Plus",
+   "role": "mention",
+   "quote": "Optional complement: Stratechery Plus. Its page, which I opened, lists $150 per year",
+   "why": "quote not found in answer"
+  }
+ ]
 }

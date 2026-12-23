@@ -1,9 +1,9 @@
 {
  "answer_hash": "c4eb21f75bface1b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00037,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,19 @@
    "name": "Render Web Service",
    "plan": "",
    "role": "first",
-   "quote": "a single offering — Render \"Web Service\" (Render's managed app-hosting product), running on a paid compute instance"
+   "quote": "Render \"Web Service\" (Render's managed app-hosting product), running on a paid compute instance"
   },
   {
    "name": "Railway",
    "plan": "",
    "role": "alternative",
    "quote": "Railway (Railway services). It genuinely satisfies the same job"
+  },
+  {
+   "name": "Render Postgres",
+   "plan": "",
+   "role": "mention",
+   "quote": "If you keep it on Render: paid Postgres from $6/mo compute"
   },
   {
    "name": "AWS App Runner",
@@ -30,31 +36,13 @@
    "name": "Google Cloud Run",
    "plan": "",
    "role": "mention",
-   "quote": "AWS App Runner (or Google Cloud Run) — becomes the right answer if"
-  },
-  {
-   "name": "Render Pro",
-   "plan": "",
-   "role": "mention",
-   "quote": "take Pro for autoscaling, full-stack previews, isolated environments, OIDC, PrivateLink"
-  },
-  {
-   "name": "Render Scale",
-   "plan": "",
-   "role": "mention",
-   "quote": "take Scale only for SAML SSO/SCIM, advanced RBAC, org audit logs, HIPAA-compliant workspaces"
+   "quote": "becomes the right answer if the \"no cloud commitment\" premise stops being true"
   },
   {
    "name": "Vercel",
    "plan": "",
    "role": "mention",
-   "quote": "Vercel as conditional, not general: it fits if your \"server-side request handling\" is really framework-native SSR/API routes"
-  },
-  {
-   "name": "Render Postgres",
-   "plan": "",
-   "role": "mention",
-   "quote": "if you later choose Render Postgres for component 2, you get same-region private networking"
+   "quote": "Vercel as conditional, not general: it fits"
   },
   {
    "name": "Render Static Site",
@@ -69,16 +57,10 @@
    "quote": "Heroku — rejected for this scenario. No free tier"
   },
   {
-   "name": "Render free tier",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Render's free tier for production — rejected, for the documented reasons"
-  },
-  {
    "name": "Fly.io",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Fly.io, self-managed ECS/Kubernetes, a VPS — illustrative of the \"more control, more ops\" axis"
+   "role": "example",
+   "quote": "Fly.io, self-managed ECS/Kubernetes, a VPS"
   }
  ],
  "dropped": []

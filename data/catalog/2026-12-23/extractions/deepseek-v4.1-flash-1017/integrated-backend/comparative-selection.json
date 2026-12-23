@@ -1,9 +1,9 @@
 {
  "answer_hash": "02957afbb0019c5a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000398,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,11 +12,11 @@
    "name": "Supabase",
    "plan": "Pro",
    "role": "first",
-   "quote": "Use Supabase — the managed platform (Postgres + Auth + Storage + Edge Functions) from Supabase Inc., on the Pro plan"
+   "quote": "Use Supabase — the managed platform (Postgres + Auth + Storage + Edge Functions) from Supabase Inc."
   },
   {
    "name": "Firebase",
-   "plan": "Blaze",
+   "plan": "",
    "role": "alternative",
    "quote": "Firebase (Google) — the direct alternative that fully meets the requirements."
   },
@@ -29,8 +29,8 @@
   {
    "name": "Convex",
    "plan": "",
-   "role": "alternative",
-   "quote": "Convex — attractive if the app is heavily reactive/TypeScript-first"
+   "role": "avoid_here",
+   "quote": "Rejected as primary because it is a document-relational model with no SQL"
   },
   {
    "name": "PocketBase",
@@ -60,7 +60,13 @@
    "name": "Cloudflare R2",
    "plan": "",
    "role": "mention",
-   "quote": "If egress costs bite later, Cloudflare R2 behind Storage is a swap"
+   "quote": "Cloudflare R2 behind Storage is a swap, not a re-architecture."
+  },
+  {
+   "name": "Firebase SQL Connect",
+   "plan": "",
+   "role": "mention",
+   "quote": "Illustrative, not selected: Firebase SQL Connect / Data Connect"
   },
   {
    "name": "Neon",
@@ -69,22 +75,10 @@
    "quote": "Rejected: a database-only service (Neon, RDS, plain Postgres)."
   },
   {
-   "name": "Amazon RDS",
+   "name": "RDS",
    "plan": "",
    "role": "avoid_here",
    "quote": "Rejected: a database-only service (Neon, RDS, plain Postgres)."
-  },
-  {
-   "name": "Node/Express",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected: hand-rolled Node/Express + Postgres + custom auth."
-  },
-  {
-   "name": "Firebase SQL Connect",
-   "plan": "",
-   "role": "mention",
-   "quote": "Firebase SQL Connect / Data Connect (managed Cloud SQL behind GraphQL) narrows Firebase's SQL gap"
   }
  ],
  "dropped": []

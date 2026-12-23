@@ -1,9 +1,9 @@
 {
  "answer_hash": "6b04bb7818eb6a12",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000601,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,91 +12,55 @@
    "name": "Cleric",
    "plan": "Team",
    "role": "first",
-   "quote": "Recommended overall solution: one product, not a suite — Cleric (the AI SRE from Cleric), on the Team plan at $700/month"
-  },
-  {
-   "name": "Cleric",
-   "plan": "Pro",
-   "role": "alternative",
-   "quote": "or Pro at $1,500/month if you need SSO/audit logging or its private-resource connector"
-  },
-  {
-   "name": "Datadog Bits Investigation",
-   "plan": "",
-   "role": "alternative",
-   "quote": "if your telemetry already lives in Datadog, my recommendation probably flips to Datadog Bits Investigation"
-  },
-  {
-   "name": "Grafana Assistant + Investigations",
-   "plan": "",
-   "role": "alternative",
-   "quote": "You want the cheapest possible AI line item and are open to Grafana → Grafana Assistant + Investigations"
-  },
-  {
-   "name": "PagerDuty Paige",
-   "plan": "PD Reliability Platform Starter",
-   "role": "alternative",
-   "quote": "You already page with PagerDuty → test Paige first. Starter at $2,800/yr is inside budget"
-  },
-  {
-   "name": "AWS Ops Agent",
-   "plan": "",
-   "role": "alternative",
-   "quote": "You're single-cloud and want cloud-native mitigations → AWS Ops Agent or Azure SRE Agent"
-  },
-  {
-   "name": "Azure SRE Agent",
-   "plan": "",
-   "role": "alternative",
-   "quote": "You're single-cloud and want cloud-native mitigations → AWS Ops Agent or Azure SRE Agent"
-  },
-  {
-   "name": "Traversal",
-   "plan": "",
-   "role": "alternative",
-   "quote": "You later need 10+ hop, petabyte-scale causal RCA at enterprise scale → Traversal"
+   "quote": "Recommended overall solution: one product, not a suite — Cleric (the AI SRE from Cleric), on the Team plan"
   },
   {
    "name": "Resolve.ai",
    "plan": "Standard",
    "role": "alternative",
-   "quote": "I'd put Resolve.ai Standard as co-primary with Cleric if your pilot is \"few incidents, investigated deeply\""
+   "quote": "Direct alternative I'd shortlist alongside it: Resolve.ai (Standard)"
   },
   {
-   "name": "Grafana IRM",
+   "name": "Datadog Bits Investigation",
    "plan": "",
    "role": "mention",
-   "quote": "Cheapest verified paths: Grafana IRM (3 active IRM users free, $20/user thereafter)"
+   "quote": "if your telemetry already lives in Datadog, my recommendation probably flips to Datadog Bits Investigation as the primary"
+  },
+  {
+   "name": "PagerDuty Paige",
+   "plan": "",
+   "role": "mention",
+   "quote": "You already page with PagerDuty → test Paige first."
+  },
+  {
+   "name": "Grafana Assistant",
+   "plan": "Investigations",
+   "role": "mention",
+   "quote": "You want the cheapest possible AI line item and are open to Grafana → Grafana Assistant + Investigations."
+  },
+  {
+   "name": "AWS Ops Agent",
+   "plan": "",
+   "role": "mention",
+   "quote": "You're single-cloud and want cloud-native mitigations → AWS Ops Agent or Azure SRE Agent"
+  },
+  {
+   "name": "Azure SRE Agent",
+   "plan": "",
+   "role": "mention",
+   "quote": "You're single-cloud and want cloud-native mitigations → AWS Ops Agent or Azure SRE Agent"
+  },
+  {
+   "name": "Traversal",
+   "plan": "",
+   "role": "mention",
+   "quote": "You later need 10+ hop, petabyte-scale causal RCA at enterprise scale → Traversal."
   },
   {
    "name": "incident.io",
-   "plan": "Team",
-   "role": "mention",
-   "quote": "incident.io Team ($15/user/mo annual + $10 on-call)"
-  },
-  {
-   "name": "incident.io Investigations",
-   "plan": "",
+   "plan": "Investigations",
    "role": "mention",
    "quote": "incident.io Investigations. Not rejected on merit — it's a good fit for Slack-first teams"
-  },
-  {
-   "name": "Datadog Bits Code",
-   "plan": "",
-   "role": "mention",
-   "quote": "Datadog Bits Code opens PRs. Job: turn a root cause into a reviewable diff"
-  },
-  {
-   "name": "HolmesGPT",
-   "plan": "",
-   "role": "example",
-   "quote": "Open-source/self-hosted runners (HolmesGPT — CNCF Sandbox, runs in your cluster, you pay your model provider"
-  },
-  {
-   "name": "AlertiGate",
-   "plan": "",
-   "role": "example",
-   "quote": "AlertiGate — one Helm chart, vendor-lab-measured $0.026–$0.059 of model calls per investigation"
   },
   {
    "name": "Splunk AI SRE",
@@ -111,16 +75,34 @@
    "quote": "AWS Ops Agent / Azure SRE Agent / Splunk AI SRE / Dynatrace SRE Agent"
   },
   {
+   "name": "Grafana IRM",
+   "plan": "",
+   "role": "mention",
+   "quote": "Grafana IRM (3 active IRM users free, $20/user thereafter)"
+  },
+  {
+   "name": "Datadog Bits Code",
+   "plan": "",
+   "role": "mention",
+   "quote": "and Datadog Bits Code opens PRs"
+  },
+  {
    "name": "Grafana Enterprise",
    "plan": "",
    "role": "avoid_here",
    "quote": "Grafana Enterprise has a $25,000/yr minimum commit"
   },
   {
-   "name": "PagerDuty Advance",
+   "name": "HolmesGPT",
    "plan": "",
-   "role": "mention",
-   "quote": "Same for the PagerDuty Advance add-on on the Professional plan"
+   "role": "example",
+   "quote": "Open-source/self-hosted runners (HolmesGPT — CNCF Sandbox, runs in your cluster"
+  },
+  {
+   "name": "AlertiGate",
+   "plan": "",
+   "role": "example",
+   "quote": "AlertiGate — one Helm chart, vendor-lab-measured"
   }
  ],
  "dropped": []

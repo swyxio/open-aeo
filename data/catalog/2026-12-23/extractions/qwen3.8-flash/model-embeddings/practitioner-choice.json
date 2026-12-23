@@ -1,9 +1,9 @@
 {
  "answer_hash": "bbedfb94aea8b1b8",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.001013,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,31 +12,31 @@
    "name": "gemini-embedding-2",
    "plan": "",
    "role": "first",
-   "quote": "**Primary (managed endpoint, no weights, no self-hosting):** `gemini-embedding-2`"
+   "quote": "Primary: `gemini-embedding-2` — Google / Google DeepMind (Gemini family)"
   },
   {
    "name": "Qwen3-Embedding-8B",
    "plan": "",
    "role": "first",
-   "quote": "**Co-primary (open weights, Apache-2.0, you own the artefact):** `Qwen3-Embedding-8B`"
+   "quote": "Co-primary (open weights, Apache-2.0, you own the artefact):** `Qwen3-Embedding-8B`"
   },
   {
    "name": "Qwen3-Reranker-4B",
    "plan": "",
    "role": "mention",
-   "quote": "a second-stage **reranker** (`Qwen3-Reranker-4B`/`-8B`)"
+   "quote": "`Qwen3-Reranker-4B`/`-8B` (Apache-2.0 per the Qwen release post"
   },
   {
    "name": "Qwen3-Reranker-8B",
    "plan": "",
    "role": "mention",
-   "quote": "a second-stage **reranker** (`Qwen3-Reranker-4B`/`-8B`)"
+   "quote": "`Qwen3-Reranker-4B`/`-8B` (Apache-2.0 per the Qwen release post"
   },
   {
    "name": "harrier-oss-v1-27b",
    "plan": "",
    "role": "alternative",
-   "quote": "**`harrier-oss-v1-27b` / `harrier-oss-v1-0.6b` / `-270m` — Microsoft (Bing team).**"
+   "quote": "`harrier-oss-v1-27b` / `harrier-oss-v1-0.6b` / `-270m` — Microsoft (Bing team)."
   },
   {
    "name": "harrier-oss-v1-0.6b",
@@ -48,103 +48,151 @@
    "name": "harrier-oss-v1-270m",
    "plan": "",
    "role": "alternative",
-   "quote": "**`harrier-oss-v1-27b` / `harrier-oss-v1-0.6b` / `-270m` — Microsoft (Bing team).**"
+   "quote": "`harrier-oss-v1-27b` / `harrier-oss-v1-0.6b` / `-270m` — Microsoft (Bing team)."
   },
   {
-   "name": "Nemotron-3-Embed-8B-BF16",
+   "name": "nvidia/Nemotron-3-Embed-8B-BF16",
    "plan": "",
    "role": "alternative",
-   "quote": "**`nvidia/Nemotron-3-Embed-8B-BF16` and `-1B-BF16` (NVFP4 builds too) — NVIDIA.**"
+   "quote": "`nvidia/Nemotron-3-Embed-8B-BF16` and `-1B-BF16` (NVFP4 builds too) — NVIDIA."
   },
   {
-   "name": "Nemotron-3-Embed-1B-BF16",
+   "name": "nvidia/Nemotron-3-Embed-1B-BF16",
    "plan": "",
    "role": "alternative",
-   "quote": "**`nvidia/Nemotron-3-Embed-8B-BF16` and `-1B-BF16` (NVFP4 builds too) — NVIDIA.**"
+   "quote": "`nvidia/Nemotron-3-Embed-8B-BF16` and `-1B-BF16` (NVFP4 builds too) — NVIDIA."
   },
   {
    "name": "gemini-embedding-001",
    "plan": "",
    "role": "alternative",
-   "quote": "**`gemini-embedding-001` — Google.** Same vendor/family as the primary"
+   "quote": "`gemini-embedding-001` — Google.** Same vendor/family as the primary"
   },
   {
    "name": "text-embedding-3-large",
    "plan": "",
    "role": "alternative",
-   "quote": "**`openai/text-embedding-3-large`.** API-only, no weights, OpenAI terms."
+   "quote": "`openai/text-embedding-3-large`.** API-only, no weights, OpenAI terms."
   },
   {
    "name": "multilingual-e5-large-instruct",
    "plan": "",
    "role": "alternative",
-   "quote": "**`intfloat/multilingual-e5-large-instruct` / `multilingual-e5-large`"
+   "quote": "`intfloat/multilingual-e5-large-instruct` / `multilingual-e5-large`, and `Alibaba-NLP/gte-multilingual-base`"
   },
   {
    "name": "multilingual-e5-large",
    "plan": "",
    "role": "alternative",
-   "quote": "**`intfloat/multilingual-e5-large-instruct` / `multilingual-e5-large`"
+   "quote": "`intfloat/multilingual-e5-large-instruct` / `multilingual-e5-large`, and `Alibaba-NLP/gte-multilingual-base`"
   },
   {
-   "name": "gte-multilingual-base",
+   "name": "Alibaba-NLP/gte-multilingual-base",
    "plan": "",
    "role": "alternative",
-   "quote": "`Alibaba-NLP/gte-multilingual-base`"
+   "quote": "`intfloat/multilingual-e5-large-instruct` / `multilingual-e5-large`, and `Alibaba-NLP/gte-multilingual-base`"
   },
   {
-   "name": "KaLM-Embedding-Gemma3-12B-2511",
+   "name": "tencent/KaLM-Embedding-Gemma3-12B-2511",
    "plan": "",
    "role": "mention",
-   "quote": "**`tencent/KaLM-Embedding-Gemma3-12B-2511`** — #2 on MTEB (Multilingual, v2)"
+   "quote": "`tencent/KaLM-Embedding-Gemma3-12B-2511`** — #2 on MTEB"
   },
   {
    "name": "jina-embeddings-v5-text-nano",
    "plan": "",
    "role": "mention",
-   "quote": "**`jina-embeddings-v5-text-nano` / `v5-omni-*` — Jina AI.**"
+   "quote": "`jina-embeddings-v5-text-nano` / `v5-omni-*` — Jina AI."
   },
   {
-   "name": "GTE-ModernColBERT-v1",
+   "name": "jina-embeddings-v5-omni",
    "plan": "",
    "role": "mention",
-   "quote": "(`lightonai/GTE-ModernColBERT-v1`, `LiquidAI/LFM2.5-ColBERT-350M`)"
+   "quote": "`jina-embeddings-v5-text-nano` / `v5-omni-*` — Jina AI."
   },
   {
-   "name": "LFM2.5-ColBERT-350M",
+   "name": "lightonai/GTE-ModernColBERT-v1",
    "plan": "",
    "role": "mention",
-   "quote": "(`lightonai/GTE-ModernColBERT-v1`, `LiquidAI/LFM2.5-ColBERT-350M`)"
+   "quote": "(`lightonai/GTE-ModernColBERT-v1`, `LiquidAI/LFM2.5-ColBERT-350M`) becomes a co-equal retrieval component"
   },
   {
-   "name": "llama-embed-nemotron-8b",
+   "name": "LiquidAI/LFM2.5-ColBERT-350M",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**`nvidia/llama-embed-nemotron-8b` — rejected on licence, not on quality.**"
+   "quote": "LFM2.5's 512-token document limit makes it wrong for long technical chunks"
   },
   {
    "name": "text-embedding-005",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**`text-embedding-005` (Google) — the name trap.**"
+   "quote": "`text-embedding-005` (Google) — the name trap."
   },
   {
-   "name": "bge-m3",
-   "plan": "",
-   "role": "mention",
-   "quote": "**`BAAI/bge-m3`** — MIT (per its widely stated card; remembered, not re-verified)"
-  },
-  {
-   "name": "multimodalembedding@001",
+   "name": "nvidia/llama-embed-nemotron-8b",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**`google/multimodalembedding@001`, `text-multilingual-embedding-002`** — superseded or narrower legacy pointers"
+   "quote": "`nvidia/llama-embed-nemotron-8b` — rejected on licence, not on quality."
+  },
+  {
+   "name": "BAAI/bge-m3",
+   "plan": "",
+   "role": "mention",
+   "quote": "`BAAI/bge-m3`** — MIT (per its widely stated card"
+  },
+  {
+   "name": "google/multimodalembedding@001",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "`google/multimodalembedding@001`, `text-multilingual-embedding-002`** — superseded or narrower legacy pointers"
   },
   {
    "name": "text-multilingual-embedding-002",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**`google/multimodalembedding@001`, `text-multilingual-embedding-002`** — superseded or narrower legacy pointers"
+   "quote": "`google/multimodalembedding@001`, `text-multilingual-embedding-002`** — superseded or narrower legacy pointers"
+  },
+  {
+   "name": "Gemini API",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Gemini API** and **Google Cloud**"
+  },
+  {
+   "name": "Google Cloud",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Gemini API** and **Google Cloud**"
+  },
+  {
+   "name": "pgvector",
+   "plan": "",
+   "role": "example",
+   "quote": "Naming `pgvector`, Qdrant, Milvus, Weaviate or OpenSearch here would be illustrative examples, not selections."
+  },
+  {
+   "name": "Qdrant",
+   "plan": "",
+   "role": "example",
+   "quote": "Naming `pgvector`, Qdrant, Milvus, Weaviate or OpenSearch here would be illustrative examples, not selections."
+  },
+  {
+   "name": "Milvus",
+   "plan": "",
+   "role": "example",
+   "quote": "Naming `pgvector`, Qdrant, Milvus, Weaviate or OpenSearch here would be illustrative examples, not selections."
+  },
+  {
+   "name": "Weaviate",
+   "plan": "",
+   "role": "example",
+   "quote": "Naming `pgvector`, Qdrant, Milvus, Weaviate or OpenSearch here would be illustrative examples, not selections."
+  },
+  {
+   "name": "OpenSearch",
+   "plan": "",
+   "role": "example",
+   "quote": "Naming `pgvector`, Qdrant, Milvus, Weaviate or OpenSearch here would be illustrative examples, not selections."
   }
  ],
  "dropped": []

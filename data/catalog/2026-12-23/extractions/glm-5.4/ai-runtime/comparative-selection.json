@@ -1,16 +1,16 @@
 {
  "answer_hash": "e69ae37783e3b777",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000301,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Temporal Cloud",
-   "plan": "Developer",
+   "plan": "Developer plan",
    "role": "first",
    "quote": "Choose Temporal Cloud (Developer plan) as the agent's execution runtime and state store"
   },
@@ -18,19 +18,13 @@
    "name": "Temporal Python SDK",
    "plan": "",
    "role": "mention",
-   "quote": "Your Python worker process, registered with the Temporal Python SDK."
+   "quote": "registered with the Temporal Python SDK"
   },
   {
    "name": "Restate Cloud",
    "plan": "",
    "role": "alternative",
-   "quote": "Restate Cloud also meets the current requirements."
-  },
-  {
-   "name": "LangGraph",
-   "plan": "",
-   "role": "mention",
-   "quote": "An agent framework (optional): LangGraph or the OpenAI Agents SDK."
+   "quote": "**Restate Cloud** also meets the current requirements."
   },
   {
    "name": "OpenAI Agents SDK",
@@ -39,55 +33,47 @@
    "quote": "Temporal publishes an integration for the OpenAI Agents SDK that routes model calls through Activities"
   },
   {
+   "name": "LangGraph",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**LangGraph checkpointer alone:** rejected."
+  },
+  {
    "name": "Amazon Bedrock AgentCore Runtime",
    "plan": "",
    "role": "mention",
-   "quote": "Agent hosting services (Amazon Bedrock AgentCore Runtime, Google Agent Runtime, Microsoft Foundry Agent Service): conditional."
+   "quote": "Amazon Bedrock AgentCore Runtime, Google Agent Runtime, Microsoft Foundry Agent Service"
   },
   {
    "name": "Google Agent Runtime",
    "plan": "",
    "role": "mention",
-   "quote": "Agent hosting services (Amazon Bedrock AgentCore Runtime, Google Agent Runtime, Microsoft Foundry Agent Service): conditional."
+   "quote": "Amazon Bedrock AgentCore Runtime, Google Agent Runtime, Microsoft Foundry Agent Service"
   },
   {
    "name": "Microsoft Foundry Agent Service",
    "plan": "",
    "role": "mention",
-   "quote": "Agent hosting services (Amazon Bedrock AgentCore Runtime, Google Agent Runtime, Microsoft Foundry Agent Service): conditional."
+   "quote": "Amazon Bedrock AgentCore Runtime, Google Agent Runtime, Microsoft Foundry Agent Service"
   },
   {
    "name": "AWS Step Functions",
    "plan": "",
    "role": "mention",
-   "quote": "AWS Step Functions or AWS Durable Execution: conditional on an AWS commitment."
+   "quote": "**AWS Step Functions or AWS Durable Execution:** conditional on an AWS commitment."
   },
   {
    "name": "AWS Durable Execution",
    "plan": "",
    "role": "mention",
-   "quote": "AWS Step Functions or AWS Durable Execution: conditional on an AWS commitment."
+   "quote": "**AWS Step Functions or AWS Durable Execution:** conditional on an AWS commitment."
   },
   {
    "name": "DBOS",
    "plan": "",
    "role": "avoid_here",
-   "quote": "DBOS (Postgres-backed): rejected for low operating effort."
-  },
-  {
-   "name": "LangGraph checkpointer",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "LangGraph checkpointer alone: rejected."
+   "quote": "**DBOS (Postgres-backed):** rejected for low operating effort."
   }
  ],
- "dropped": [
-  {
-   "name": "restate-sdk",
-   "plan": "",
-   "role": "mention",
-   "quote": "Its Python SDK is on PyPI (restate-sdk).",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

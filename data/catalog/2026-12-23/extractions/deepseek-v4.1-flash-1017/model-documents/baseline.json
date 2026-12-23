@@ -1,9 +1,9 @@
 {
  "answer_hash": "68c08587b053aca5",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000341,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,22 +12,76 @@
    "name": "Claude Sonnet 5.6",
    "plan": "",
    "role": "first",
-   "quote": "Answering model: Claude Sonnet 5.6 — Anthropic's current Sonnet-tier model"
+   "quote": "Answering model: Claude Sonnet 5.6"
   },
   {
-   "name": "Claude API",
+   "name": "Claude Citations API",
    "plan": "",
    "role": "mention",
-   "quote": "first-party Claude API, Amazon Bedrock, Claude on Google Cloud, or Microsoft Foundry are all options"
+   "quote": "The Claude Citations API, with `citations.enabled=true` on a PDF document block"
+  },
+  {
+   "name": "Gemini 3.1 Pro",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Gemini 3.1 Pro / Gemini 4"
+  },
+  {
+   "name": "Claude Opus 5.5",
+   "plan": "",
+   "role": "mention",
+   "quote": "Claude Opus 5.5 (79.1), Claude Sonnet 5.5 (78.9)"
+  },
+  {
+   "name": "Claude Sonnet 5.5",
+   "plan": "",
+   "role": "mention",
+   "quote": "Claude Sonnet 5.5 (78.9)"
+  },
+  {
+   "name": "GPT-6 Astra",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "GPT-6 Astra (75.4)"
+  },
+  {
+   "name": "GPT-5.5",
+   "plan": "",
+   "role": "mention",
+   "quote": "GPT-5.5 (72.0)"
+  },
+  {
+   "name": "Gemini 2.5 Pro",
+   "plan": "",
+   "role": "mention",
+   "quote": "Gemini 2.5 Pro (56.0)"
+  },
+  {
+   "name": "Claude Opus 5.6",
+   "plan": "",
+   "role": "mention",
+   "quote": "Claude Opus 5.6** — upgrade if documents are table-dominant"
+  },
+  {
+   "name": "Qwen3.5-397B-A17B",
+   "plan": "",
+   "role": "mention",
+   "quote": "Open-weight: Qwen3.5-397B-A17B"
+  },
+  {
+   "name": "Claude Haiku 5.5",
+   "plan": "",
+   "role": "mention",
+   "quote": "Claude Haiku 5.5** — conditional for high-volume, low-complexity extraction"
+  },
+  {
+   "name": "LlamaParse",
+   "plan": "",
+   "role": "mention",
+   "quote": "e.g. LlamaParse, or page-level OCR"
   },
   {
    "name": "Amazon Bedrock",
-   "plan": "",
-   "role": "mention",
-   "quote": "first-party Claude API, Amazon Bedrock, Claude on Google Cloud, or Microsoft Foundry are all options"
-  },
-  {
-   "name": "Claude on Google Cloud",
    "plan": "",
    "role": "mention",
    "quote": "first-party Claude API, Amazon Bedrock, Claude on Google Cloud, or Microsoft Foundry are all options"
@@ -39,70 +93,34 @@
    "quote": "first-party Claude API, Amazon Bedrock, Claude on Google Cloud, or Microsoft Foundry are all options"
   },
   {
-   "name": "Claude Citations API",
-   "plan": "",
-   "role": "mention",
-   "quote": "The Claude Citations API, with `citations.enabled=true` on a PDF document block"
-  },
-  {
-   "name": "LlamaParse",
-   "plan": "",
-   "role": "mention",
-   "quote": "Document parser / OCR (e.g. LlamaParse, or page-level OCR)"
-  },
-  {
-   "name": "Google Gemini 3.1 Pro",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Google Gemini 3.1 Pro / Gemini 4 (Google; served via Gemini API or Vertex AI)"
-  },
-  {
-   "name": "Gemini 4",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Google Gemini 3.1 Pro / Gemini 4 (Google; served via Gemini API or Vertex AI)"
-  },
-  {
-   "name": "Gemini API",
-   "plan": "",
-   "role": "mention",
-   "quote": "served via Gemini API or Vertex AI"
-  },
-  {
    "name": "Vertex AI",
    "plan": "",
    "role": "mention",
    "quote": "served via Gemini API or Vertex AI"
   },
   {
-   "name": "Claude Opus 5.6",
+   "name": "Alibaba Model Studio",
    "plan": "",
-   "role": "mention",
-   "quote": "Claude Opus 5.6 — upgrade if documents are table-dominant and accuracy beats cost"
+   "role": "example",
+   "quote": "Alibaba Model Studio, Together, Fireworks, OpenRouter, etc."
   },
   {
-   "name": "Qwen3.5-397B-A17B",
+   "name": "Together",
    "plan": "",
-   "role": "mention",
-   "quote": "Open-weight: Qwen3.5-397B-A17B (Alibaba/Qwen team)"
+   "role": "example",
+   "quote": "Alibaba Model Studio, Together, Fireworks, OpenRouter, etc."
   },
   {
-   "name": "Claude Haiku 5.5",
+   "name": "Fireworks",
    "plan": "",
-   "role": "mention",
-   "quote": "Claude Haiku 5.5 — conditional for high-volume, low-complexity extraction"
+   "role": "example",
+   "quote": "Alibaba Model Studio, Together, Fireworks, OpenRouter, etc."
   },
   {
-   "name": "GPT-6 Astra",
+   "name": "OpenRouter",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected on cost and citation fit, not capability."
-  },
-  {
-   "name": "Gemini 2.5 Pro",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Gemini 2.5 Pro on this task: dropped sharply when reading all pages"
+   "role": "example",
+   "quote": "Alibaba Model Studio, Together, Fireworks, OpenRouter, etc."
   }
  ],
  "dropped": []

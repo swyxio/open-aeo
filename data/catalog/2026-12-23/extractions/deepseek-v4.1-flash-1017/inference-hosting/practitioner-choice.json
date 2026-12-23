@@ -1,9 +1,9 @@
 {
  "answer_hash": "68c4f7b352450781",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000425,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,79 +12,97 @@
    "name": "Hugging Face Inference Endpoints",
    "plan": "dedicated",
    "role": "first",
-   "quote": "Host the team's chosen open-weight checkpoint on **Hugging Face Inference Endpoints (dedicated)**"
+   "quote": "Hugging Face Inference Endpoints (dedicated)"
   },
   {
    "name": "Together AI Dedicated Endpoints",
    "plan": "on-demand",
    "role": "alternative",
-   "quote": "**(a) Together AI — Dedicated Endpoints (on‑demand), provider Together AI.**"
+   "quote": "I would hold Together AI Dedicated Endpoints as the fallback if the model is on their list"
   },
   {
    "name": "Baseten Dedicated Deployments",
    "plan": "",
    "role": "alternative",
-   "quote": "**(b) Baseten — Dedicated Deployments, provider Baseten.**"
+   "quote": "Baseten as the fallback if I need a custom container or a tighter assurance posture"
   },
   {
-   "name": "Fireworks AI on-demand dedicated",
-   "plan": "",
+   "name": "Fireworks AI",
+   "plan": "on-demand dedicated",
    "role": "avoid_here",
-   "quote": "I list it as an **illustrative rejected option**, not a recommendation"
+   "quote": "(c) Illustrative / rejected on budget: Fireworks AI on‑demand dedicated."
   },
   {
    "name": "Amazon Bedrock Custom Model Import",
    "plan": "",
    "role": "mention",
-   "quote": "**Amazon Bedrock Custom Model Import (CMI), provider Amazon Web Services.**"
+   "quote": "Bedrock Custom Model Import is the option I would revisit only if the team turns out to be AWS"
   },
   {
-   "name": "SageMaker AI real-time endpoints",
-   "plan": "",
-   "role": "mention",
-   "quote": "SageMaker AI real‑time endpoints, Azure AI Foundry managed compute, and Google Vertex AI Model Garden deployments can all host open‑weight models"
+   "name": "Amazon Bedrock",
+   "plan": "foundation models (on-demand)",
+   "role": "avoid_here",
+   "quote": "I would not answer this need with Amazon Bedrock's catalog foundation models"
   },
   {
-   "name": "Azure AI Foundry managed compute",
+   "name": "OpenAI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "OpenAI/Anthropic/Google first‑party APIs are this"
+  },
+  {
+   "name": "Anthropic",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "OpenAI/Anthropic/Google first‑party APIs are this"
+  },
+  {
+   "name": "Google",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "OpenAI/Anthropic/Google first‑party APIs are this"
+  },
+  {
+   "name": "SageMaker AI",
    "plan": "",
    "role": "mention",
-   "quote": "SageMaker AI real‑time endpoints, Azure AI Foundry managed compute, and Google Vertex AI Model Garden deployments can all host open‑weight models"
+   "quote": "shifts to PrivateLink/private endpoints, SageMaker AI in a VPC, or Bedrock CMI"
+  },
+  {
+   "name": "AWS PrivateLink",
+   "plan": "",
+   "role": "mention",
+   "quote": "shifts to PrivateLink/private endpoints, SageMaker AI in a VPC, or Bedrock CMI"
+  },
+  {
+   "name": "Azure AI Foundry",
+   "plan": "managed compute",
+   "role": "mention",
+   "quote": "Azure AI Foundry managed compute, and Google Vertex AI Model Garden deployments"
   },
   {
    "name": "Google Vertex AI Model Garden",
    "plan": "",
    "role": "mention",
-   "quote": "SageMaker AI real‑time endpoints, Azure AI Foundry managed compute, and Google Vertex AI Model Garden deployments can all host open‑weight models"
+   "quote": "Azure AI Foundry managed compute, and Google Vertex AI Model Garden deployments"
+  },
+  {
+   "name": "Hugging Face Enterprise Hub",
+   "plan": "",
+   "role": "mention",
+   "quote": "I am not recommending \"Hugging Face Enterprise Hub\" as a suite"
   },
   {
    "name": "LiteLLM",
    "plan": "",
    "role": "mention",
-   "quote": "a self‑hosted LiteLLM‑style proxy in the app's own backend"
+   "quote": "e.g. a self‑hosted LiteLLM‑style proxy in the app's own backend"
   },
   {
-   "name": "Amazon Bedrock base foundation models",
+   "name": "Truss",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "I would not answer this need with Amazon Bedrock's catalog foundation models"
-  },
-  {
-   "name": "OpenAI first-party API",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "OpenAI/Anthropic/Google first‑party APIs are this"
-  },
-  {
-   "name": "Anthropic first-party API",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "OpenAI/Anthropic/Google first‑party APIs are this"
-  },
-  {
-   "name": "Google first-party API",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "OpenAI/Anthropic/Google first‑party APIs are this"
+   "role": "mention",
+   "quote": "custom container/Truss, more control over the serving stack"
   }
  ],
  "dropped": []

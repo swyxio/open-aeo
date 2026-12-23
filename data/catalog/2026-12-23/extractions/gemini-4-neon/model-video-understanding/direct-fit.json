@@ -1,120 +1,132 @@
 {
  "answer_hash": "1212e258b1e81257",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.00065,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Gemini 3.8 Flash",
+   "name": "gemini-3.8-flash",
    "plan": "",
    "role": "first",
-   "quote": "Underlying model (preferred candidate): Gemini 3.8 Flash (`gemini-3.8-flash`)"
+   "quote": "**Underlying model (preferred candidate):** **Gemini 3.8 Flash** (`gemini-3.8-flash`)"
   },
   {
    "name": "Google Cloud Vertex AI",
    "plan": "",
-   "role": "first",
-   "quote": "Serving endpoint (separate choice): Google Cloud Vertex AI (preferred for commercial/enterprise data governance)"
+   "role": "mention",
+   "quote": "**Google Cloud Vertex AI** (preferred for commercial/enterprise data governance)"
   },
   {
    "name": "Google Gemini API",
    "plan": "paid tier",
-   "role": "first",
-   "quote": "or the Google Gemini API (paid tier)"
+   "role": "mention",
+   "quote": "**Google Gemini API** (paid commercial tier; avoid free developer tiers for commercial archive footage)"
   },
   {
    "name": "TwelveLabs Pegasus 1.6",
    "plan": "",
    "role": "alternative",
-   "quote": "TwelveLabs Pegasus 1.6"
+   "quote": "across `gemini-3.8-flash`, `TwelveLabs Pegasus 1.6`, and `gpt-6.3-astra`."
   },
   {
    "name": "TwelveLabs API",
    "plan": "",
-   "role": "alternative",
-   "quote": "Serving Provider / Endpoint: TwelveLabs API directly"
+   "role": "mention",
+   "quote": "**TwelveLabs API** directly (also distributed on **Amazon Bedrock** for earlier versions"
   },
   {
    "name": "Amazon Bedrock",
    "plan": "",
-   "role": "alternative",
-   "quote": "also distributed on Amazon Bedrock for earlier versions"
+   "role": "mention",
+   "quote": "**Amazon Bedrock** for earlier versions such as `twelvelabs.pegasus-1-2-v1:0` and `twelvelabs.pegasus-1-5-v1:0`"
   },
   {
-   "name": "OpenAI GPT-6.3 Astra",
+   "name": "gpt-6.3-astra",
    "plan": "",
    "role": "alternative",
-   "quote": "OpenAI GPT-6.3 Astra (`gpt-6.3-astra`)"
+   "quote": "2. **OpenAI GPT-6.3 Astra (`gpt-6.3-astra`)**"
   },
   {
    "name": "OpenAI Responses API",
    "plan": "",
-   "role": "alternative",
-   "quote": "Serving Provider / Endpoint: OpenAI Responses API"
+   "role": "mention",
+   "quote": "**OpenAI Responses API** (paired with the server-side `video_read` tool and Files API)"
   },
   {
-   "name": "Gemini 4 Neon",
+   "name": "video_read",
    "plan": "",
-   "role": "alternative",
-   "quote": "Gemini 4 Neon (`gemini-4-neon`) / Gemini 4 Carbon (`gemini-4-carbon`)"
+   "role": "mention",
+   "quote": "with dynamic `video_read` segment/FPS inspection for exact timestamp grounding"
   },
   {
-   "name": "Gemini 4 Carbon",
+   "name": "Files API",
    "plan": "",
-   "role": "alternative",
-   "quote": "Gemini 4 Neon (`gemini-4-neon`) / Gemini 4 Carbon (`gemini-4-carbon`)"
+   "role": "mention",
+   "quote": "(paired with the server-side `video_read` tool and Files API)"
+  },
+  {
+   "name": "gemini-4-neon",
+   "plan": "",
+   "role": "mention",
+   "quote": "such as `gemini-4-neon` or `gemini-4-carbon`, or a video-specialist model"
+  },
+  {
+   "name": "gemini-4-carbon",
+   "plan": "",
+   "role": "mention",
+   "quote": "such as `gemini-4-neon` or `gemini-4-carbon`, or a video-specialist model"
   },
   {
    "name": "Qwen3-Omni",
    "plan": "",
    "role": "mention",
-   "quote": "Qwen3-Omni (Alibaba / Qwen team; open weights; Apache 2.0 license"
+   "quote": "**Qwen3-Omni** *(Alibaba / Qwen team; open weights; **Apache 2.0** license; serving provider must be chosen separately"
   },
   {
    "name": "Qwen3-VL",
    "plan": "",
    "role": "mention",
-   "quote": "Qwen3-VL (e.g., `Qwen3-VL-8B-Instruct` and larger variants"
+   "quote": "Checked search summaries confirm Qwen3-VL is **visual-only** (no native audio input)."
   },
   {
    "name": "TwelveLabs Marengo 3.5",
    "plan": "",
    "role": "mention",
-   "quote": "Multimodal Video Embedding / Search Model (e.g., TwelveLabs Marengo 3.5)"
+   "quote": "(e.g., TwelveLabs Marengo 3.5)** + vector index: **Not required** for the stated job"
   },
   {
    "name": "Veo",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Video generation models (e.g., Veo, Sora, Runway generation models): Rejected"
+   "quote": "**Video generation models** (e.g., Veo, Sora, Runway generation models): **Rejected**—explicitly excluded and wrong task"
   },
   {
    "name": "Sora",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Video generation models (e.g., Veo, Sora, Runway generation models): Rejected"
+   "quote": "**Video generation models** (e.g., Veo, Sora, Runway generation models): **Rejected**—explicitly excluded and wrong task"
   },
   {
-   "name": "Runway generation models",
+   "name": "Runway",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Video generation models (e.g., Veo, Sora, Runway generation models): Rejected"
+   "quote": "**Video generation models** (e.g., Veo, Sora, Runway generation models): **Rejected**—explicitly excluded and wrong task"
   },
   {
-   "name": "Gemini 2.5 Pro",
+   "name": "gemini-2.5-pro",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Gemini 2.5 Pro (`gemini-2.5-pro`) and Gemini 2.5 Flash (`gemini-2.5-flash`): Rejected"
+   "quote": "**Gemini 2.5 Pro (`gemini-2.5-pro`) and Gemini 2.5 Flash (`gemini-2.5-flash`):** **Rejected**"
   },
   {
-   "name": "Gemini 2.5 Flash",
+   "name": "gemini-2.5-flash",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Gemini 2.5 Pro (`gemini-2.5-pro`) and Gemini 2.5 Flash (`gemini-2.5-flash`): Rejected"
+   "quote": "**Gemini 2.5 Pro (`gemini-2.5-pro`) and Gemini 2.5 Flash (`gemini-2.5-flash`):** **Rejected**"
   }
  ],
  "dropped": []

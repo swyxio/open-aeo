@@ -1,9 +1,9 @@
 {
  "answer_hash": "ff7ef735602895e2",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000665,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,12 +12,12 @@
    "name": "Help Scout",
    "plan": "Plus",
    "role": "first",
-   "quote": "Help Scout helpdesk, **Plus** plan (5 seats, annual billing)"
+   "quote": "Plus allows up to 50 users. Help Scout's top plan (Pro, $75) has a **10-user minimum**"
   },
   {
    "name": "Envoy",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "with the **Envoy** add-on (its AI agent \"Scout\") enabled"
   },
   {
@@ -30,73 +30,13 @@
    "name": "Zoho Desk",
    "plan": "Professional",
    "role": "alternative",
-   "quote": "Zoho Desk — Professional plan, 5 users = $115/mo (annual billing)"
+   "quote": "Zoho Desk — Professional plan, 5 users = $115/mo (annual billing)."
   },
   {
    "name": "Freshdesk",
    "plan": "Growth",
-   "role": "alternative",
-   "quote": "Freshdesk — Growth ($19/agent = $95) or Pro ($55/agent = $275)"
-  },
-  {
-   "name": "Intercom",
-   "plan": "Essential",
-   "role": "alternative",
-   "quote": "Intercom — Essential ($29/seat = $145) or Advanced ($85/seat = $425), Fin at $0.99/outcome"
-  },
-  {
-   "name": "Zendesk",
-   "plan": "Suite Team",
-   "role": "alternative",
-   "quote": "Zendesk — Suite Team ($55/agent = $275)"
-  },
-  {
-   "name": "Front",
-   "plan": "Starter",
-   "role": "avoid_here",
-   "quote": "Front — Starter ($25/seat = $125) with Autopilot"
-  },
-  {
-   "name": "Gorgias",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Gorgias — priced by **ticket volume**"
-  },
-  {
-   "name": "HubSpot Service Hub",
-   "plan": "Professional",
-   "role": "avoid_here",
-   "quote": "HubSpot Service Hub — the lowest published per-resolution AI price I found ($0.50)"
-  },
-  {
-   "name": "Crisp",
-   "plan": "",
    "role": "mention",
-   "quote": "Crisp / Tidio / open-source (Chatwoot, free Freshdesk-tier alternatives) — cheaper"
-  },
-  {
-   "name": "Tidio",
-   "plan": "",
-   "role": "mention",
-   "quote": "Crisp / Tidio / open-source (Chatwoot, free Freshdesk-tier alternatives) — cheaper"
-  },
-  {
-   "name": "Chatwoot",
-   "plan": "",
-   "role": "mention",
-   "quote": "Crisp / Tidio / open-source (Chatwoot, free Freshdesk-tier alternatives) — cheaper"
-  },
-  {
-   "name": "Fin AI Agent",
-   "plan": "",
-   "role": "mention",
-   "quote": "Fin AI Agent sold standalone against an existing helpdesk"
-  },
-  {
-   "name": "Jira",
-   "plan": "",
-   "role": "mention",
-   "quote": "Jira (or equivalent engineering tracker) — the escalation destination beyond tier-1 humans"
+   "quote": "**Freshdesk — Growth ($19/agent = $95) or Pro ($55/agent = $275).**"
   },
   {
    "name": "Freshdesk",
@@ -105,40 +45,82 @@
    "quote": "skill-based routing pushes you to **Freshdesk Enterprise ($445/mo for 5)**"
   },
   {
-   "name": "Zendesk",
-   "plan": "Suite Professional",
-   "role": "mention",
-   "quote": "**Zendesk Suite Professional ($575)**"
-  },
-  {
-   "name": "Zoho Desk",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "or **Zoho Desk Enterprise ($200)**"
-  },
-  {
-   "name": "Freshdesk",
-   "plan": "Omni Pro",
-   "role": "mention",
-   "quote": "Freshdesk **Omni Pro** ($395 for 5)"
-  },
-  {
-   "name": "Zendesk",
-   "plan": "Unlimited",
-   "role": "mention",
-   "quote": "get a quote on **Zendesk Unlimited (EAP)** for unlimited seats"
-  },
-  {
    "name": "Intercom",
-   "plan": "Advanced",
+   "plan": "Essential",
    "role": "mention",
-   "quote": "**Intercom Advanced + Fin** for capability depth"
+   "quote": "**Intercom — Essential ($29/seat = $145) or Advanced ($85/seat = $425)"
   },
   {
-   "name": "Help Scout",
-   "plan": "Standard",
+   "name": "Fin",
+   "plan": "",
    "role": "mention",
-   "quote": "Help Scout **Standard ($125/mo)** or Freshdesk **Growth ($95/mo)** with a KB and human-only answering"
+   "quote": "Fin AI Agent sold standalone against an existing helpdesk"
+  },
+  {
+   "name": "Zendesk",
+   "plan": "Suite Team",
+   "role": "mention",
+   "quote": "**Zendesk — Suite Team ($55/agent = $275).**"
+  },
+  {
+   "name": "Zendesk Unlimited",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Zendesk Unlimited / Outcome AI Platform (EAP)** offers unlimited seats"
+  },
+  {
+   "name": "Front",
+   "plan": "Starter",
+   "role": "avoid_here",
+   "quote": "Rejected for this job specifically because of the metered handoff"
+  },
+  {
+   "name": "Gorgias",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "it is built for **ecommerce/Shopify** order-and-shipment support"
+  },
+  {
+   "name": "HubSpot Service Hub",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "the same third-party costing placed 5 seats on Professional at ~$450/mo"
+  },
+  {
+   "name": "Crisp",
+   "plan": "",
+   "role": "mention",
+   "quote": "Crisp / Tidio / open-source (Chatwoot, free Freshdesk-tier alternatives)"
+  },
+  {
+   "name": "Tidio",
+   "plan": "",
+   "role": "mention",
+   "quote": "Crisp / Tidio / open-source (Chatwoot, free Freshdesk-tier alternatives)"
+  },
+  {
+   "name": "Chatwoot",
+   "plan": "",
+   "role": "mention",
+   "quote": "Crisp / Tidio / open-source (Chatwoot, free Freshdesk-tier alternatives)"
+  },
+  {
+   "name": "Jira",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Jira (or equivalent engineering tracker)** — the escalation destination beyond tier-1 humans."
+  },
+  {
+   "name": "OpenAI",
+   "plan": "",
+   "role": "example",
+   "quote": "BYOK to OpenAI/Anthropic, where Zoho adds no platform fee"
+  },
+  {
+   "name": "Anthropic",
+   "plan": "",
+   "role": "example",
+   "quote": "BYOK to OpenAI/Anthropic, where Zoho adds no platform fee"
   }
  ],
  "dropped": []

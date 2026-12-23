@@ -1,9 +1,9 @@
 {
  "answer_hash": "6c7f949a2e4afdcd",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000468,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,25 +18,19 @@
    "name": "Resend",
    "plan": "Pro",
    "role": "alternative",
-   "quote": "Resend — `Pro` plan (~$20/month for 50,000 emails; overage $0.90/1,000)"
+   "quote": "Resend Pro. It meets every stated requirement today and is cheaper"
   },
   {
    "name": "Twilio SendGrid",
    "plan": "Essentials",
-   "role": "mention",
-   "quote": "Twilio SendGrid `Essentials` ($19.95/month for 50,000)"
+   "role": "avoid_here",
+   "quote": "Both can do the job, but at this size I'd reject them as the *primary*"
   },
   {
    "name": "Mailgun",
    "plan": "Basic",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "Mailgun `Basic`/`Foundation` ($15 for 10k / $35 for 50k)"
-  },
-  {
-   "name": "Mailgun",
-   "plan": "Foundation",
-   "role": "mention",
-   "quote": "Mailgun `Foundation` — 1,000 domains, $35/50k, full inbound routing"
   },
   {
    "name": "Amazon SES",
@@ -45,28 +39,28 @@
    "quote": "Amazon SES. Cheapest by an order of magnitude"
   },
   {
-   "name": "DMARC Digests",
-   "plan": "",
-   "role": "mention",
-   "quote": "Postmark sells this as an add-on (\"DMARC monitoring starts at $14/month per domain\", via DMARC Digests)"
-  },
-  {
    "name": "Google Postmaster Tools",
    "plan": "",
    "role": "mention",
-   "quote": "Mailbox-provider postmaster/monitoring consoles (Google Postmaster Tools, Microsoft SNDS)"
+   "quote": "Google Postmaster Tools, Microsoft SNDS) for spam-rate and reputation visibility"
   },
   {
    "name": "Microsoft SNDS",
    "plan": "",
    "role": "mention",
-   "quote": "Mailbox-provider postmaster/monitoring consoles (Google Postmaster Tools, Microsoft SNDS)"
+   "quote": "Google Postmaster Tools, Microsoft SNDS) for spam-rate and reputation visibility"
+  },
+  {
+   "name": "DMARC Digests",
+   "plan": "",
+   "role": "mention",
+   "quote": "\"DMARC monitoring starts at $14/month per domain\", via DMARC Digests"
   },
   {
    "name": "Rebound",
    "plan": "",
    "role": "mention",
-   "quote": "Postmark's Rebound is one implementation"
+   "quote": "Postmark's `Rebound` snippet does this in-app"
   }
  ],
  "dropped": []

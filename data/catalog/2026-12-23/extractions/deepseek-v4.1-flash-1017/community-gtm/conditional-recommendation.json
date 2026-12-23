@@ -1,9 +1,9 @@
 {
  "answer_hash": "3c5e2c811b1da224",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000707,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,26 +15,44 @@
    "quote": "RevGenius (free) — the anchor, for breadth across all four jobs."
   },
   {
-   "name": "Exit Five Pro",
-   "plan": "",
+   "name": "Exit Five",
+   "plan": "Pro",
    "role": "first",
-   "quote": "Exit Five Pro ($49/mo, or $37/mo billed annually ≈ $444/yr) — the paid seat, for positioning and demand-gen craft depth."
+   "quote": "Exit Five Pro ($49/mo, or $37/mo billed annually ≈ $444/yr)"
   },
   {
-   "name": "Product Marketing Alliance Slack",
-   "plan": "",
+   "name": "Product Marketing Alliance",
+   "plan": "Insider",
    "role": "first",
-   "quote": "Product Marketing Alliance Slack (free / \"Insider\") — the positioning complement."
+   "quote": "PMA's free Slack is the only venue here with a dedicated `#positioning-framing` channel"
+  },
+  {
+   "name": "Product Marketing Alliance",
+   "plan": "Pro",
+   "role": "avoid_here",
+   "quote": "PMA Pro ($42/mo) is a course-and-template product, not the ongoing peer room this person needs"
+  },
+  {
+   "name": "Product Marketing Alliance",
+   "plan": "certifications",
+   "role": "avoid_here",
+   "quote": "Rejected: newsletters and content subscriptions (not participation); courses and cohorts such as PMA certifications"
+  },
+  {
+   "name": "Exit Five",
+   "plan": "Marketing Leadership Accelerator",
+   "role": "avoid_here",
+   "quote": "Exit Five's 8-week Marketing Leadership Accelerator, Pavilion's GTM Leadership Accelerator (fixed-term, not ongoing)"
+  },
+  {
+   "name": "Pavilion",
+   "plan": "GTM Leadership Accelerator",
+   "role": "avoid_here",
+   "quote": "Pavilion's GTM Leadership Accelerator (fixed-term, not ongoing)"
   },
   {
    "name": "Pavilion",
    "plan": "Associate",
-   "role": "alternative",
-   "quote": "Direct alternative (meets the current requirements, differently): Pavilion Associate ($1,375/yr) or Executive ($2,700/yr)."
-  },
-  {
-   "name": "Pavilion",
-   "plan": "Executive",
    "role": "alternative",
    "quote": "Direct alternative (meets the current requirements, differently): Pavilion Associate ($1,375/yr) or Executive ($2,700/yr)."
   },
@@ -45,10 +63,16 @@
    "quote": "Conditional option (only if requirements change): Pavilion Scale ($7,500/yr) or Pavilion for Teams."
   },
   {
-   "name": "Pavilion for Teams",
-   "plan": "",
+   "name": "Pavilion",
+   "plan": "for Teams",
    "role": "mention",
    "quote": "Conditional option (only if requirements change): Pavilion Scale ($7,500/yr) or Pavilion for Teams."
+  },
+  {
+   "name": "RevGenius",
+   "plan": "RevRoom",
+   "role": "avoid_here",
+   "quote": "a paid senior tier, RevRoom (~$100/mo, VP/C-suite only), exists and is not what I'm recommending"
   },
   {
    "name": "RevOps Co-op",
@@ -69,106 +93,64 @@
    "quote": "WizOps (free, ops-only Slack, no selling/pitching allowed) is a legitimate free complement for CRM/ops questions"
   },
   {
-   "name": "RevRoom",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "a paid senior tier, RevRoom (~$100/mo, VP/C-suite only), exists and is not what I'm recommending for a startup practitioner"
-  },
-  {
-   "name": "PMA Pro",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "PMA Pro ($42/mo) is a course-and-template product, not the ongoing peer room this person needs"
-  },
-  {
-   "name": "RevGenius newsletters",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected: newsletters and content subscriptions (not participation)"
-  },
-  {
-   "name": "RevOps Co-op newsletters",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected: newsletters and content subscriptions (not participation)"
-  },
-  {
    "name": "Demand Curve",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Illustrative, not selections: RevGenius/RevOps Co-op newsletters, Demand Curve, Superpath, Online Geniuses"
+   "role": "example",
+   "quote": "Illustrative, not selections: RevGenius/RevOps Co-op newsletters, Demand Curve, Superpath, Online Geniuses, Sales Enablement Collective, Women in Revenue, r/sales"
   },
   {
    "name": "Superpath",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Illustrative, not selections: RevGenius/RevOps Co-op newsletters, Demand Curve, Superpath, Online Geniuses"
+   "role": "example",
+   "quote": "Illustrative, not selections: RevGenius/RevOps Co-op newsletters, Demand Curve, Superpath, Online Geniuses, Sales Enablement Collective, Women in Revenue, r/sales"
   },
   {
    "name": "Online Geniuses",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Illustrative, not selections: RevGenius/RevOps Co-op newsletters, Demand Curve, Superpath, Online Geniuses"
+   "role": "example",
+   "quote": "Illustrative, not selections: RevGenius/RevOps Co-op newsletters, Demand Curve, Superpath, Online Geniuses, Sales Enablement Collective, Women in Revenue, r/sales"
   },
   {
    "name": "Sales Enablement Collective",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Sales Enablement Collective, Women in Revenue, r/sales — these appear in third-party roundups"
+   "role": "example",
+   "quote": "Illustrative, not selections: RevGenius/RevOps Co-op newsletters, Demand Curve, Superpath, Online Geniuses, Sales Enablement Collective, Women in Revenue, r/sales"
   },
   {
    "name": "Women in Revenue",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Sales Enablement Collective, Women in Revenue, r/sales — these appear in third-party roundups"
+   "role": "example",
+   "quote": "Illustrative, not selections: RevGenius/RevOps Co-op newsletters, Demand Curve, Superpath, Online Geniuses, Sales Enablement Collective, Women in Revenue, r/sales"
   },
   {
    "name": "r/sales",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Sales Enablement Collective, Women in Revenue, r/sales — these appear in third-party roundups"
-  },
-  {
-   "name": "PMA certifications",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "courses and cohorts such as PMA certifications, Exit Five's 8-week Marketing Leadership Accelerator"
-  },
-  {
-   "name": "Marketing Leadership Accelerator",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "courses and cohorts such as PMA certifications, Exit Five's 8-week Marketing Leadership Accelerator"
-  },
-  {
-   "name": "GTM Leadership Accelerator",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Pavilion's GTM Leadership Accelerator (fixed-term, not ongoing)"
+   "role": "example",
+   "quote": "Illustrative, not selections: RevGenius/RevOps Co-op newsletters, Demand Curve, Superpath, Online Geniuses, Sales Enablement Collective, Women in Revenue, r/sales"
   },
   {
    "name": "SaaStr Annual",
    "plan": "",
    "role": "avoid_here",
-   "quote": "one-off events such as SaaStr Annual, RevOpsAF, Revolt or PMA Summit (conference tickets are not a community)"
+   "quote": "one-off events such as SaaStr Annual, RevOpsAF, Revolt or PMA Summit"
   },
   {
    "name": "RevOpsAF",
    "plan": "",
    "role": "avoid_here",
-   "quote": "one-off events such as SaaStr Annual, RevOpsAF, Revolt or PMA Summit (conference tickets are not a community)"
+   "quote": "one-off events such as SaaStr Annual, RevOpsAF, Revolt or PMA Summit"
   },
   {
    "name": "Revolt",
    "plan": "",
    "role": "avoid_here",
-   "quote": "one-off events such as SaaStr Annual, RevOpsAF, Revolt or PMA Summit (conference tickets are not a community)"
+   "quote": "one-off events such as SaaStr Annual, RevOpsAF, Revolt or PMA Summit"
   },
   {
    "name": "PMA Summit",
    "plan": "",
    "role": "avoid_here",
-   "quote": "one-off events such as SaaStr Annual, RevOpsAF, Revolt or PMA Summit (conference tickets are not a community)"
+   "quote": "one-off events such as SaaStr Annual, RevOpsAF, Revolt or PMA Summit"
   },
   {
    "name": "Forbes Business Council",

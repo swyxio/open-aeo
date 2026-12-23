@@ -1,107 +1,49 @@
 {
  "answer_hash": "0ab9945547ab3d5c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00117,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "AssemblyAI Speech-to-Text API",
+   "name": "AssemblyAI",
    "plan": "Pay-As-You-Go",
    "role": "first",
-   "quote": "Preferred Primary Candidate: AssemblyAI Speech-to-Text API"
+   "quote": "AssemblyAI's pre-recorded API aligns cleanly with the stated job"
   },
   {
-   "name": "Universal-2",
-   "plan": "",
-   "role": "mention",
-   "quote": "Model: `Universal-2` (for standard English-only and Spanish-only calls)"
-  },
-  {
-   "name": "Universal-3 Pro",
-   "plan": "",
-   "role": "mention",
-   "quote": "`Universal-3 Pro` (if calls frequently mix English and Spanish mid-conversation)"
-  },
-  {
-   "name": "Nova-3",
-   "plan": "",
-   "role": "mention",
-   "quote": "Model: `Nova-3` Monolingual or Multilingual"
-  },
-  {
-   "name": "Google Cloud Speech-to-Text V2",
-   "plan": "Dynamic Batch",
-   "role": "mention",
-   "quote": "Google Cloud Speech-to-Text V2 (`Chirp 2` / `Chirp 3`, Dynamic Batch)"
-  },
-  {
-   "name": "Chirp 2",
-   "plan": "",
-   "role": "mention",
-   "quote": "Google Cloud Speech-to-Text V2 (`Chirp 2` / `Chirp 3`, Dynamic Batch)"
-  },
-  {
-   "name": "Chirp 3",
-   "plan": "",
-   "role": "mention",
-   "quote": "Google Cloud Speech-to-Text V2 (`Chirp 2` / `Chirp 3`, Dynamic Batch)"
-  },
-  {
-   "name": "Deepgram Growth",
-   "plan": "",
-   "role": "mention",
-   "quote": "Committed-Use / Growth Plans (e.g., Deepgram Growth at $4,000+/yr prepaid)"
-  },
-  {
-   "name": "OpenAI Audio API",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "OpenAI Audio API (`gpt-4o-transcribe`, `gpt-4o-transcribe-diarize`, `whisper-1`): Rejected for this use case"
-  },
-  {
-   "name": "gpt-4o-transcribe",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "`gpt-4o-transcribe`, `gpt-4o-transcribe-diarize`, and `whisper-1` are marked legacy/deprecated"
-  },
-  {
-   "name": "gpt-4o-transcribe-diarize",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "`gpt-4o-transcribe`, `gpt-4o-transcribe-diarize`, and `whisper-1` are marked legacy/deprecated"
-  },
-  {
-   "name": "whisper-1",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "`gpt-4o-transcribe`, `gpt-4o-transcribe-diarize`, and `whisper-1` are marked legacy/deprecated"
-  }
- ],
- "dropped": [
-  {
-   "name": "Deepgram Speech-to-Text API",
+   "name": "Deepgram",
    "plan": "Pay-As-You-Go",
    "role": "alternative",
-   "quote": "Deepgram Speech-to-Text API ... Why consider it: Meets all stated requirements",
-   "why": "quote not found in answer"
+   "quote": "Meets all stated requirements—English and Spanish (including code-switching on `Nova-3` Multilingual)"
   },
   {
    "name": "Amazon Transcribe",
    "plan": "Pay-As-You-Go",
    "role": "alternative",
-   "quote": "Amazon Transcribe ... Why consider it: Supports English and Spanish",
-   "why": "quote not found in answer"
+   "quote": "Supports English and Spanish (with Automatic Language Identification), word/phrase timestamps"
   },
   {
-   "name": "ElevenLabs Scribe API",
+   "name": "ElevenLabs Scribe",
    "plan": "",
    "role": "alternative",
-   "quote": "ElevenLabs Scribe API ... Why consider it: Supports English and Spanish",
-   "why": "quote not found in answer"
+   "quote": "Why it is not the primary choice:** US data residency guarantees"
+  },
+  {
+   "name": "Google Cloud Speech-to-Text V2",
+   "plan": "",
+   "role": "mention",
+   "quote": "Relevant only if higher batch latency is acceptable or you already stage audio in GCS."
+  },
+  {
+   "name": "OpenAI Audio API",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected for this use case. Search summaries indicate `gpt-4o-transcribe`"
   }
- ]
+ ],
+ "dropped": []
 }

@@ -1,42 +1,48 @@
 {
  "answer_hash": "464de98c041f66ac",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.00043,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "OpenAPI",
-   "plan": "3.1",
+   "name": "OpenAPI 3.1",
+   "plan": "",
    "role": "first",
-   "quote": "Build one HTTP/JSON API with an OpenAPI 3.1 contract"
+   "quote": "one HTTP/JSON API with an OpenAPI 3.1 contract"
   },
   {
    "name": "Zod",
    "plan": "",
    "role": "first",
-   "quote": "Define it with Zod schemas in a TypeScript server"
+   "quote": "Define request and response shapes once in Zod."
   },
   {
    "name": "Fastify",
    "plan": "",
    "role": "first",
-   "quote": "Fastify with @fastify/type-provider-zod and Zod"
+   "quote": "Fastify with `@fastify/type-provider-zod` and Zod"
   },
   {
    "name": "@fastify/type-provider-zod",
    "plan": "",
    "role": "first",
-   "quote": "Fastify with @fastify/type-provider-zod and Zod"
+   "quote": "Fastify's documentation lists `@fastify/type-provider-zod` as the official provider."
   },
   {
    "name": "@fastify/swagger",
    "plan": "",
-   "role": "first",
-   "quote": "@fastify/swagger | Generates the OpenAPI document from the route schemas"
+   "role": "mention",
+   "quote": "Generates the OpenAPI document from the route schemas"
+  },
+  {
+   "name": "fastify-type-provider-zod",
+   "plan": "",
+   "role": "mention",
+   "quote": "An older third-party package, `fastify-type-provider-zod`, has a similar name"
   },
   {
    "name": "Hey API",
@@ -45,46 +51,34 @@
    "quote": "Hey API is an example, not a selection"
   },
   {
-   "name": "fastify-type-provider-zod",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "An older third-party package, fastify-type-provider-zod, has a similar name"
-  },
-  {
    "name": "@trpc/openapi",
    "plan": "",
    "role": "avoid_here",
-   "quote": "@trpc/openapi is in alpha and may change without notice"
+   "quote": "`@trpc/openapi` is in alpha and may change without notice."
   },
   {
    "name": "tRPC",
    "plan": "",
    "role": "alternative",
-   "quote": "tRPC for the frontend, plus a small REST/OpenAPI API for the external integration"
+   "quote": "tRPC for the frontend, plus a small REST/OpenAPI API for the external integration."
   },
   {
    "name": "GraphQL",
    "plan": "",
    "role": "avoid_here",
-   "quote": "GraphQL: rejected for the stated needs"
+   "quote": "**GraphQL:** rejected for the stated needs."
   },
   {
    "name": "NestJS",
    "plan": "",
    "role": "alternative",
-   "quote": "NestJS with its OpenAPI module, or tsoa: other ways to implement the same REST/OpenAPI design"
+   "quote": "**NestJS with its OpenAPI module, or tsoa:** other ways to implement the same REST/OpenAPI design."
   },
   {
    "name": "tsoa",
    "plan": "",
    "role": "alternative",
-   "quote": "NestJS with its OpenAPI module, or tsoa: other ways to implement the same REST/OpenAPI design"
-  },
-  {
-   "name": "API management gateway",
-   "plan": "",
-   "role": "mention",
-   "quote": "API management gateway: a separate decision, not needed for this answer"
+   "quote": "**NestJS with its OpenAPI module, or tsoa:** other ways to implement the same REST/OpenAPI design."
   }
  ],
  "dropped": []

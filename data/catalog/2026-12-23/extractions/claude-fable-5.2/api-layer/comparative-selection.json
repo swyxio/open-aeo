@@ -1,96 +1,90 @@
 {
  "answer_hash": "8abb4e84797ed207",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000506,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "REST + OpenAPI 3.1",
+   "name": "OpenAPI",
    "plan": "",
    "role": "first",
-   "quote": "REST + OpenAPI 3.1 | The API design and the external contract | Firm choice"
+   "quote": "Build a versioned REST-style JSON API over HTTP, described by OpenAPI 3.1"
   },
   {
    "name": "Zod",
    "plan": "",
-   "role": "first",
-   "quote": "Zod | Schema definition and runtime validation | Preferred candidate"
+   "role": "mention",
+   "quote": "Zod | Schema definition and runtime validation"
   },
   {
    "name": "Hono",
    "plan": "",
-   "role": "first",
-   "quote": "Hono with `@hono/zod-openapi` | Routes that bind schemas to handlers and emit the OpenAPI document"
-  },
-  {
-   "name": "@hono/zod-openapi",
-   "plan": "",
-   "role": "first",
-   "quote": "Hono with `@hono/zod-openapi` | Routes that bind schemas to handlers and emit the OpenAPI document"
+   "role": "mention",
+   "quote": "Hono is preferred because it is runtime-portable, which keeps the hosting decision open."
   },
   {
    "name": "openapi-typescript",
    "plan": "",
    "role": "mention",
-   "quote": "`openapi-typescript` with `openapi-fetch` | Typed frontend client generated from the spec | Complementary"
+   "quote": "Typed frontend client generated from the spec"
   },
   {
    "name": "openapi-fetch",
    "plan": "",
    "role": "mention",
-   "quote": "`openapi-typescript` with `openapi-fetch` | Typed frontend client generated from the spec | Complementary"
+   "quote": "Typed frontend client generated from the spec"
   },
   {
    "name": "oasdiff",
    "plan": "",
-   "role": "mention",
-   "quote": "OpenAPI diff check in CI (e.g. oasdiff) | Catch breaking changes before release"
+   "role": "example",
+   "quote": "OpenAPI diff check in CI (e.g. oasdiff)"
   },
   {
    "name": "Fastify",
    "plan": "",
    "role": "alternative",
-   "quote": "Fastify with a Zod or TypeBox type provider and `@fastify/swagger`"
-  },
-  {
-   "name": "@fastify/swagger",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Fastify with a Zod or TypeBox type provider and `@fastify/swagger`"
+   "quote": "Fastify with a Zod or TypeBox type provider and"
   },
   {
    "name": "TypeBox",
    "plan": "",
    "role": "alternative",
-   "quote": "Fastify with a Zod or TypeBox type provider and `@fastify/swagger`"
+   "quote": "Fastify with a Zod or TypeBox type provider and"
+  },
+  {
+   "name": "@fastify/swagger",
+   "plan": "",
+   "role": "alternative",
+   "quote": "and `@fastify/swagger`:"
   },
   {
    "name": "NestJS",
    "plan": "",
    "role": "alternative",
-   "quote": "NestJS with `@nestjs/swagger`"
+   "quote": "suits a large team that wants an enforced structure"
   },
   {
    "name": "@nestjs/swagger",
    "plan": "",
    "role": "alternative",
-   "quote": "NestJS with `@nestjs/swagger`"
+   "quote": "NestJS with `@nestjs/swagger`:"
   },
   {
    "name": "oRPC",
    "plan": "",
    "role": "alternative",
-   "quote": "oRPC or ts-rest: contract-first TypeScript with OpenAPI output"
+   "quote": "contract-first TypeScript with OpenAPI output and a good first-party experience"
   },
   {
    "name": "ts-rest",
    "plan": "",
    "role": "alternative",
-   "quote": "oRPC or ts-rest: contract-first TypeScript with OpenAPI output"
+   "quote": "contract-first TypeScript with OpenAPI output and a good first-party experience"
   },
   {
    "name": "TypeSpec",
@@ -102,19 +96,19 @@
    "name": "GraphQL",
    "plan": "",
    "role": "mention",
-   "quote": "GraphQL: if many external consumers need varied, client-shaped reads"
+   "quote": "if many external consumers need varied, client-shaped reads"
   },
   {
    "name": "gRPC",
    "plan": "",
    "role": "mention",
-   "quote": "gRPC or Connect: if the integration becomes high-volume service-to-service"
+   "quote": "if the integration becomes high-volume service-to-service"
   },
   {
    "name": "Connect",
    "plan": "",
    "role": "mention",
-   "quote": "gRPC or Connect: if the integration becomes high-volume service-to-service"
+   "quote": "if the integration becomes high-volume service-to-service"
   },
   {
    "name": "OpenFGA",
@@ -136,12 +130,6 @@
   },
   {
    "name": "tRPC",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "tRPC alone, or framework server actions, as the external contract"
-  },
-  {
-   "name": "framework server actions",
    "plan": "",
    "role": "avoid_here",
    "quote": "tRPC alone, or framework server actions, as the external contract"

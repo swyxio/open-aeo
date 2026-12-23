@@ -1,18 +1,18 @@
 {
  "answer_hash": "4d7ce6dad3017eb4",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000413,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Hugging Face Inference Endpoints",
-   "plan": "dedicated",
+   "plan": "",
    "role": "first",
-   "quote": "I recommend **Hugging Face Inference Endpoints** as the primary managed hosting product"
+   "quote": "Choose Hugging Face Inference Endpoints for the provisional pilot"
   },
   {
    "name": "Baseten Dedicated Inference",
@@ -21,28 +21,40 @@
    "quote": "Baseten is a credible alternative for the same job."
   },
   {
+   "name": "Hugging Face",
+   "plan": "",
+   "role": "mention",
+   "quote": "Hugging Face publishes the following AWS-backed GPU instance prices."
+  },
+  {
+   "name": "AWS",
+   "plan": "",
+   "role": "mention",
+   "quote": "Hugging Face publishes the following AWS-backed GPU instance prices."
+  },
+  {
+   "name": "NVIDIA L4",
+   "plan": "",
+   "role": "mention",
+   "quote": "One NVIDIA L4 24 GB per replica, provisionally"
+  },
+  {
    "name": "AWS PrivateLink",
    "plan": "",
    "role": "mention",
-   "quote": "Consider if private network connectivity becomes mandatory."
+   "quote": "AWS PrivateLink is unnecessary for the stated access requirement."
   },
   {
    "name": "vLLM",
    "plan": "",
    "role": "mention",
-   "quote": "An inference engine that could execute a compatible model within a managed deployment."
+   "quote": "describes vLLM as an example of a compatible serving engine"
   },
   {
    "name": "Baseten Model APIs",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Provides access to hosted models from a provider's available catalog."
-  },
-  {
-   "name": "Self-managed GPU virtual machines",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Would leave more responsibility for deployment, scaling, security, monitoring and maintenance with the team."
+   "quote": "calling a deployed model from using its hosted Model APIs"
   }
  ],
  "dropped": []

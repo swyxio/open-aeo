@@ -1,9 +1,9 @@
 {
  "answer_hash": "a3e99d502b5e560b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000586,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,25 +12,127 @@
    "name": "Claude Sonnet 5.6",
    "plan": "",
    "role": "first",
-   "quote": "Recommended underlying model: Claude Sonnet 5.6 — model ID `claude-sonnet-5-6`"
+   "quote": "Recommended underlying model: Claude Sonnet 5.6"
   },
   {
-   "name": "Gemini document understanding",
+   "name": "Anthropic Claude API",
    "plan": "",
-   "role": "alternative",
-   "quote": "Direct alternative that could satisfy today's requirements"
+   "role": "mention",
+   "quote": "first-party Anthropic Claude API (Messages API)"
+  },
+  {
+   "name": "Amazon Bedrock",
+   "plan": "",
+   "role": "mention",
+   "quote": "with Bedrock / Google Cloud / Microsoft Foundry as equivalent mirrors"
+  },
+  {
+   "name": "Google Cloud",
+   "plan": "",
+   "role": "mention",
+   "quote": "Claude Models on Google Cloud (Google- and Anthropic-managed)"
+  },
+  {
+   "name": "Microsoft Foundry",
+   "plan": "",
+   "role": "mention",
+   "quote": "Microsoft Foundry `claude-sonnet-5-6`"
   },
   {
    "name": "Claude Opus 5.6",
    "plan": "",
    "role": "mention",
-   "quote": "Opus 5.6 is a one-line model-ID swap"
+   "quote": "Sonnet 5.6 is the default; Opus 5.6 is a"
+  },
+  {
+   "name": "Claude Opus 5.5",
+   "plan": "",
+   "role": "mention",
+   "quote": "Fable 5.2 52.8 · Opus 5.5 51.8 · Gemini 4 Carbon 51.0"
+  },
+  {
+   "name": "Claude Fable 5.2",
+   "plan": "",
+   "role": "mention",
+   "quote": "Claude Fable 5.2 ($8/$40): highest long-PDF score (52.8)"
+  },
+  {
+   "name": "Claude Haiku 5.5",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Claude Haiku 5.5 (from $0.10/$0.50): 36.2 on long PDFs"
+  },
+  {
+   "name": "Claude Sonnet 5.5",
+   "plan": "",
+   "role": "mention",
+   "quote": "Sonnet 5.5 covered 36/36 key facts, 0 invented numbers"
+  },
+  {
+   "name": "claude-opus-4-5-20251101",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Deprecated versions — do not build on `claude-opus-4-5-20251101` or `claude-sonnet-4-5-20250929`"
+  },
+  {
+   "name": "claude-sonnet-4-5-20250929",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Deprecated versions — do not build on `claude-opus-4-5-20251101` or `claude-sonnet-4-5-20250929`"
+  },
+  {
+   "name": "GPT-6 Astra",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "GPT-6 Astra: strong (49.1) but $50/MTok output"
+  },
+  {
+   "name": "GPT-6.1 Sol",
+   "plan": "",
+   "role": "mention",
+   "quote": "GPT-6.1 Sol (47.8, $10) is the more interesting of the OpenAI tier"
+  },
+  {
+   "name": "Gemini API",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Gemini's API document understanding — native vision over PDFs up to"
+  },
+  {
+   "name": "Gemini 4 Carbon",
+   "plan": "",
+   "role": "mention",
+   "quote": "Gemini 4 Carbon also scored just above Sonnet on the long-PDF index"
+  },
+  {
+   "name": "Gemini 4 Argon",
+   "plan": "",
+   "role": "mention",
+   "quote": "tied top with Grok 4.7 and Gemini 4 Argon"
+  },
+  {
+   "name": "Grok 4.7",
+   "plan": "",
+   "role": "mention",
+   "quote": "tied top with Grok 4.7 and Gemini 4 Argon"
+  },
+  {
+   "name": "Gemini File Search",
+   "plan": "",
+   "role": "mention",
+   "quote": "Managed RAG (Gemini File Search) or your own index"
   },
   {
    "name": "Qwen3-VL",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option — only if requirements change"
+   "quote": "Qwen3-VL (Qwen team, Alibaba Cloud) — genuinely open"
+  },
+  {
+   "name": "Google Cloud Vertex AI Model Garden",
+   "plan": "",
+   "role": "mention",
+   "quote": "available through managed endpoints including Google Cloud Vertex AI Model Garden"
   },
   {
    "name": "Mistral OCR 4.1",
@@ -39,10 +141,10 @@
    "quote": "Document parser (e.g. Mistral OCR 4.1)"
   },
   {
-   "name": "Gemini File Search",
+   "name": "PyMuPDF",
    "plan": "",
    "role": "mention",
-   "quote": "Managed RAG (Gemini File Search) or your own index"
+   "quote": "driving PyMuPDF highlighting so the analyst sees the highlighted passage"
   },
   {
    "name": "NotebookLM",
@@ -55,43 +157,15 @@
    "plan": "",
    "role": "mention",
    "quote": "Adobe Acrobat AI (cites back to source)"
-  },
-  {
-   "name": "Claude Haiku 5.5",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "right for routing/extraction pre-passes, wrong for the answer role"
-  },
-  {
-   "name": "Claude Fable 5.2",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "only justified if your own eval shows Sonnet and Opus failing"
-  },
-  {
-   "name": "GPT-6 Astra",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "strong (49.1) but $50/MTok output"
-  },
-  {
-   "name": "GPT-6.1 Sol",
-   "plan": "",
-   "role": "mention",
-   "quote": "GPT-6.1 Sol (47.8, $10) is the more interesting of the OpenAI tier"
-  },
-  {
-   "name": "claude-opus-4-5-20251101",
-   "plan": "",
-   "role": "avoid",
-   "quote": "do not build on `claude-opus-4-5-20251101` or `claude-sonnet-4-5-20250929`"
-  },
-  {
-   "name": "claude-sonnet-4-5-20250929",
-   "plan": "",
-   "role": "avoid",
-   "quote": "do not build on `claude-opus-4-5-20251101` or `claude-sonnet-4-5-20250929`"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Llama Parse",
+   "plan": "",
+   "role": "mention",
+   "quote": "Llama Parse scored only Fair on multi-column layouts",
+   "why": "quote not found in answer"
+  }
+ ]
 }

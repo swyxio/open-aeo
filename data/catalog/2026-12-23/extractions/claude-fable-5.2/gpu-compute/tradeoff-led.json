@@ -1,54 +1,78 @@
 {
  "answer_hash": "474070fd74e959bd",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000435,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "RunPod Pods",
-   "plan": "Secure Cloud, on-demand",
+   "plan": "Secure Cloud",
    "role": "first",
    "quote": "I would choose RunPod Pods (on-demand, Secure Cloud tier), launched from the team's own pinned Docker image."
   },
   {
    "name": "RunPod network volume",
-   "plan": "standard tier",
+   "plan": "",
    "role": "mention",
    "quote": "A network volume for datasets and checkpoints is $0.09/GB-month on the standard tier"
   },
   {
-   "name": "Lambda on-demand instances",
+   "name": "Docker Hub",
    "plan": "",
+   "role": "mention",
+   "quote": "pulled from Docker Hub, GitHub Container Registry or Amazon ECR"
+  },
+  {
+   "name": "GitHub Container Registry",
+   "plan": "",
+   "role": "mention",
+   "quote": "pulled from Docker Hub, GitHub Container Registry or Amazon ECR"
+  },
+  {
+   "name": "Amazon ECR",
+   "plan": "",
+   "role": "mention",
+   "quote": "pulled from Docker Hub, GitHub Container Registry or Amazon ECR"
+  },
+  {
+   "name": "Lambda",
+   "plan": "On-demand",
    "role": "alternative",
    "quote": "Direct alternative: Lambda on-demand instances (vendor: Lambda)"
+  },
+  {
+   "name": "Lambda Stack",
+   "plan": "",
+   "role": "mention",
+   "quote": "full Ubuntu 22.04 virtual machines with the Lambda Stack image"
   },
   {
    "name": "AWS",
    "plan": "",
    "role": "mention",
-   "quote": "AWS, Google Cloud or Azure GPU instances: These become relevant if the team needs formal compliance"
+   "quote": "AWS, Google Cloud or Azure GPU instances"
   },
   {
    "name": "Google Cloud",
    "plan": "",
    "role": "mention",
-   "quote": "AWS, Google Cloud or Azure GPU instances: These become relevant if the team needs formal compliance"
+   "quote": "AWS, Google Cloud or Azure GPU instances"
   },
   {
    "name": "Azure",
    "plan": "",
    "role": "mention",
-   "quote": "AWS, Google Cloud or Azure GPU instances: These become relevant if the team needs formal compliance"
+   "quote": "AWS, Google Cloud or Azure GPU instances"
   },
   {
    "name": "CoreWeave",
    "plan": "",
-   "role": "mention",
-   "quote": "Reserved or cluster capacity (for example CoreWeave, or Lambda's 1-Click Clusters)"
+   "role": "example",
+   "quote": "CoreWeave is illustrative only and was not checked."
   },
   {
    "name": "Lambda 1-Click Clusters",
@@ -72,13 +96,7 @@
    "name": "Vast.ai",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Peer-to-peer marketplaces (for example Vast.ai, and RunPod's Community Cloud): Host reliability and hardware vary"
-  },
-  {
-   "name": "RunPod Community Cloud",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Peer-to-peer marketplaces (for example Vast.ai, and RunPod's Community Cloud): Host reliability and hardware vary"
+   "quote": "Peer-to-peer marketplaces (for example Vast.ai, and RunPod's Community Cloud)"
   }
  ],
  "dropped": []

@@ -1,72 +1,78 @@
 {
  "answer_hash": "31fe124ee1732359",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000369,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Together AI serverless inference",
-   "plan": "",
+   "name": "Together AI",
+   "plan": "serverless inference",
    "role": "first",
-   "quote": "Together AI serverless inference (vendor: Together AI) and Fireworks serverless inference"
+   "quote": "Together AI serverless inference (vendor: Together AI)"
   },
   {
-   "name": "Fireworks serverless inference",
-   "plan": "",
+   "name": "Fireworks",
+   "plan": "serverless inference",
    "role": "first",
-   "quote": "Together AI serverless inference (vendor: Together AI) and Fireworks serverless inference"
+   "quote": "Fireworks serverless inference (vendor: Fireworks)"
   },
   {
    "name": "Microsoft Azure AI Foundry",
    "plan": "Serverless API deployment",
    "role": "alternative",
-   "quote": "Microsoft Azure AI Foundry, Serverless API deployment, standard pay‑per‑token type"
+   "quote": "Microsoft Azure AI Foundry, Serverless API deployment"
   },
   {
-   "name": "Baseten Dedicated Inference",
+   "name": "Baseten",
+   "plan": "Dedicated Inference",
+   "role": "mention",
+   "quote": "Baseten Dedicated Inference (vendor: Baseten)"
+  },
+  {
+   "name": "Amazon Bedrock",
+   "plan": "Custom Model Import",
+   "role": "mention",
+   "quote": "Amazon Bedrock Custom Model Import"
+  },
+  {
+   "name": "Google Cloud Vertex AI",
+   "plan": "Model Garden self-deployed",
+   "role": "mention",
+   "quote": "Google Cloud Vertex AI Model Garden"
+  },
+  {
+   "name": "Private Service Connect",
    "plan": "",
    "role": "mention",
-   "quote": "for example Baseten Dedicated Inference (vendor: Baseten)"
+   "quote": "Vertex AI with Private Service Connect"
   },
   {
-   "name": "Amazon Bedrock Custom Model Import",
+   "name": "Microsoft Entra ID",
    "plan": "",
    "role": "mention",
-   "quote": "Amazon Bedrock Custom Model Import on‑demand inference (vendor: Amazon Web Services)"
+   "quote": "Entra ID authentication or an Azure SLA matters"
   },
   {
-   "name": "Azure AI Foundry managed compute",
+   "name": "Llama 3.1 8B",
    "plan": "",
-   "role": "mention",
-   "quote": "Azure AI Foundry managed compute. This serves catalog and custom‑weight open models on dedicated GPUs"
+   "role": "example",
+   "quote": "Together's catalog page currently lists Llama 3.1 8B as available on dedicated endpoints only"
   },
   {
-   "name": "Google Cloud Vertex AI Model Garden self‑deployed open models",
+   "name": "Ember",
    "plan": "",
-   "role": "mention",
-   "quote": "Google Cloud Vertex AI Model Garden self‑deployed open models. These support autoscaling bounds."
+   "role": "example",
+   "quote": "Proprietary model APIs; Fireworks' own models (Ember, Muse); Baseten Model APIs"
   },
   {
-   "name": "Fireworks Specialized Model Inference",
+   "name": "Muse",
    "plan": "",
-   "role": "mention",
-   "quote": "Serverless LoRA hosting (Fireworks Specialized Model Inference) is illustrative only"
-  },
-  {
-   "name": "Provider‑selected proprietary model APIs",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Provider‑selected proprietary model APIs are rejected because the team would not be selecting or hosting an open‑weight model."
-  },
-  {
-   "name": "Self-hosting on raw GPU VMs or Kubernetes",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Self‑hosting on raw GPU VMs or Kubernetes is rejected for the operating effort it requires."
+   "role": "example",
+   "quote": "Proprietary model APIs; Fireworks' own models (Ember, Muse); Baseten Model APIs"
   }
  ],
  "dropped": []

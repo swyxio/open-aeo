@@ -1,9 +1,9 @@
 {
  "answer_hash": "ed4e1d64ad41bb2b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.004755,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,19 @@
    "name": "Qdrant",
    "plan": "",
    "role": "first",
-   "quote": "My preferred candidate is **Qdrant**"
+   "quote": "My preferred candidate is **Qdrant** (open-source, self-hostable, or its managed cloud)"
   },
   {
    "name": "Pinecone",
    "plan": "serverless",
-   "role": "first",
-   "quote": "treat them as **co-primary**: Qdrant when self-hosting is acceptable, Pinecone when only a managed API is acceptable"
+   "role": "alternative",
+   "quote": "**Pinecone serverless** is the direct alternative I would switch to if the team cannot or will not operate stateful infrastructure."
   },
   {
    "name": "FAISS",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**FAISS** is the illustrative rejected option"
+   "quote": "**FAISS** is the illustrative rejected option: it is an in-process library with no server"
   },
   {
    "name": "pgvector",
@@ -42,19 +42,19 @@
    "name": "Elasticsearch",
    "plan": "",
    "role": "mention",
-   "quote": "a system with native full-text/BM25 and score fusion (Elasticsearch/OpenSearch kNN, Vespa"
+   "quote": "(Elasticsearch/OpenSearch kNN, Vespa, or Qdrant's sparse-vector support) deserves re-evaluation rather than bolting on"
   },
   {
    "name": "OpenSearch",
    "plan": "",
    "role": "mention",
-   "quote": "a system with native full-text/BM25 and score fusion (Elasticsearch/OpenSearch kNN, Vespa"
+   "quote": "(Elasticsearch/OpenSearch kNN, Vespa, or Qdrant's sparse-vector support) deserves re-evaluation rather than bolting on"
   },
   {
    "name": "Vespa",
    "plan": "",
    "role": "mention",
-   "quote": "a system with native full-text/BM25 and score fusion (Elasticsearch/OpenSearch kNN, Vespa"
+   "quote": "(Elasticsearch/OpenSearch kNN, Vespa, or Qdrant's sparse-vector support) deserves re-evaluation rather than bolting on"
   },
   {
    "name": "LanceDB",
@@ -66,7 +66,7 @@
    "name": "Chroma",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Chroma is illustrative of that class and fine for prototyping, but I would not select it"
+   "quote": "I would not select it for durable, filtered production retrieval without checking"
   }
  ],
  "dropped": []

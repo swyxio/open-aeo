@@ -1,54 +1,48 @@
 {
  "answer_hash": "556619a299d835d4",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.005,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "React Hook Form",
+   "name": "react-hook-form",
    "plan": "",
    "role": "first",
-   "quote": "**If it's React (the most common case):** a combination of two independently selected packages, not a suite: `react-hook-form` for form state"
+   "quote": "`react-hook-form` for form state, and `zod` with `@hookform/resolvers` for schema validation"
   },
   {
-   "name": "Zod",
+   "name": "@tanstack/form-<framework>",
    "plan": "",
-   "role": "first",
-   "quote": "and `zod` with `@hookform/resolvers` for schema validation"
+   "role": "alternative",
+   "quote": "`@tanstack/form-<framework>` is the preferred candidate, for the same job of managing state and validation."
   },
   {
-   "name": "@hookform/resolvers",
+   "name": "zod",
    "plan": "",
    "role": "mention",
    "quote": "`zod` with `@hookform/resolvers` for schema validation"
   },
   {
-   "name": "TanStack Form",
+   "name": "@hookform/resolvers",
    "plan": "",
-   "role": "alternative",
-   "quote": "When I'd switch to TanStack Form"
+   "role": "mention",
+   "quote": "The resolver package is what connects the two."
   },
   {
    "name": "Formik",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Formik is not recommended for new projects"
+   "quote": "Formik is not recommended for new projects; the sources describe it as largely superseded"
   },
   {
    "name": "Redux Form",
    "plan": "",
-   "role": "avoid",
-   "quote": "Redux Form was listed but not recommended by any source."
-  },
-  {
-   "name": "Native HTML constraint validation",
-   "plan": "",
    "role": "mention",
-   "quote": "Native HTML constraint validation is the starting point."
+   "quote": "Redux Form was listed but not recommended by any source."
   }
  ],
  "dropped": []

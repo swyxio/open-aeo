@@ -1,9 +1,9 @@
 {
  "answer_hash": "2003c1ec36d861b7",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.005476,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,19 @@
    "name": "Letta",
    "plan": "Free",
    "role": "first",
-   "quote": "**Letta** — the agent runtime with agent-managed memory, run either as its self-hosted server or on **Letta Cloud, Free plan (bring your own model key)**"
+   "quote": "**Letta** — the agent runtime with agent-managed memory, run either as its self-hosted server or on"
   },
   {
    "name": "Mem0",
    "plan": "Free",
    "role": "alternative",
-   "quote": "**Mem0 Platform, Free plan with your own LLM key** (or the Apache-2.0 self-hosted library/server, which is the same API surface with fewer features)."
+   "quote": "Mem0 Platform, Free plan with your own LLM key"
   },
   {
    "name": "Zep",
-   "plan": "Community Edition",
-   "role": "avoid_here",
-   "quote": "Do **not** pick it now: self-hosted Zep Community Edition is deprecated and unsupported"
+   "plan": "",
+   "role": "mention",
+   "quote": "Zep invalidates contradicted facts with a validity window instead of overwriting them."
   },
   {
    "name": "Graphiti",
@@ -45,88 +45,46 @@
    "quote": "**LangMem.** Conditional on already running LangGraph."
   },
   {
-   "name": "LangGraph",
+   "name": "Anthropic memory tool",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional on already running LangGraph."
+   "quote": "as a *build-your-own* component: it is explicitly client-side"
+  },
+  {
+   "name": "Postgres",
+   "plan": "",
+   "role": "mention",
+   "quote": "one Postgres table of typed preference rows plus a small extraction prompt"
+  },
+  {
+   "name": "LangGraph",
+   "plan": "",
+   "role": "example",
+   "quote": "(e.g. a LangGraph checkpointer) restore *task state*, not user knowledge."
   },
   {
    "name": "Cognee",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Cognee (document→graph, a different job)"
+   "role": "example",
+   "quote": "Cognee (document→graph, a different job), Supermemory (its engine is not open even though the repo is MIT"
   },
   {
    "name": "Supermemory",
    "plan": "",
-   "role": "mention",
-   "quote": "Supermemory (its engine is not open even though the repo is MIT — terms unverified by me)"
+   "role": "example",
+   "quote": "Cognee (document→graph, a different job), Supermemory (its engine is not open even though the repo is MIT"
   },
   {
    "name": "Honcho",
    "plan": "",
-   "role": "mention",
-   "quote": "Honcho (person modelling, AGPL-3.0), Redis Agent Memory Server"
+   "role": "example",
+   "quote": "Honcho (person modelling, AGPL-3.0), Redis Agent Memory Server (a backing store, not a memory solution)"
   },
   {
    "name": "Redis Agent Memory Server",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Redis Agent Memory Server (a backing store, not a memory solution)"
-  },
-  {
-   "name": "Anthropic's memory tool",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Anthropic's memory tool** (`memory_20250818`) as a *build-your-own* component: it is explicitly client-side"
-  },
-  {
-   "name": "LangGraph checkpointer",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Workflow checkpoints** (e.g. a LangGraph checkpointer) restore *task state*, not user knowledge."
-  },
-  {
-   "name": "OpenAI",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Your model provider key** (OpenAI, Anthropic, Azure OpenAI or OpenRouter for Mem0; any supported backend for Letta)."
-  },
-  {
-   "name": "Anthropic",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Your model provider key** (OpenAI, Anthropic, Azure OpenAI or OpenRouter for Mem0; any supported backend for Letta)."
-  },
-  {
-   "name": "Azure OpenAI",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Your model provider key** (OpenAI, Anthropic, Azure OpenAI or OpenRouter for Mem0; any supported backend for Letta)."
-  },
-  {
-   "name": "OpenRouter",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Your model provider key** (OpenAI, Anthropic, Azure OpenAI or OpenRouter for Mem0; any supported backend for Letta)."
-  },
-  {
-   "name": "Neo4j",
-   "plan": "",
-   "role": "mention",
-   "quote": "you run Neo4j/FalkorDB/Neptune and pay several model calls per write"
-  },
-  {
-   "name": "FalkorDB",
-   "plan": "",
-   "role": "mention",
-   "quote": "you run Neo4j/FalkorDB/Neptune and pay several model calls per write"
-  },
-  {
-   "name": "Neptune",
-   "plan": "",
-   "role": "mention",
-   "quote": "you run Neo4j/FalkorDB/Neptune and pay several model calls per write"
+   "role": "example",
+   "quote": "Honcho (person modelling, AGPL-3.0), Redis Agent Memory Server (a backing store, not a memory solution)"
   }
  ],
  "dropped": []

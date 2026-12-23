@@ -1,9 +1,9 @@
 {
  "answer_hash": "1670faa5590bb71a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000682,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,19 @@
    "name": "Pydantic AI",
    "plan": "",
    "role": "first",
-   "quote": "**Pydantic AI** is the choice for this job: a Python agent loop"
+   "quote": "is the choice for this job: a Python agent loop that can select among six controlled business tools"
   },
   {
-   "name": "custom Python agent loop",
+   "name": "OpenAI Agents SDK",
    "plan": "",
    "role": "alternative",
-   "quote": "A **simple custom Python agent loop** also meets the current requirements."
+   "quote": "OpenAI Agents SDK becomes relevant if the application is committed to OpenAI models"
+  },
+  {
+   "name": "LangGraph",
+   "plan": "",
+   "role": "mention",
+   "quote": "LangGraph becomes relevant if the control flow later needs an explicit multi-step graph"
   },
   {
    "name": "Pydantic",
@@ -27,16 +33,10 @@
    "quote": "Pydantic, the validation library, can sit inside that custom loop."
   },
   {
-   "name": "OpenAI Agents SDK",
+   "name": "LiteLLM",
    "plan": "",
    "role": "mention",
-   "quote": "**OpenAI Agents SDK** becomes relevant if the application is committed to OpenAI models"
-  },
-  {
-   "name": "LangGraph",
-   "plan": "",
-   "role": "mention",
-   "quote": "**LangGraph** becomes relevant if the control flow later needs an explicit multi-step graph"
+   "quote": "treats non-OpenAI adapters such as LiteLLM as best-effort beta"
   },
   {
    "name": "Temporal",
@@ -53,62 +53,38 @@
   {
    "name": "Pydantic Logfire",
    "plan": "",
-   "role": "mention",
-   "quote": "Pydantic Logfire and the Pydantic AI Gateway appear in Pydantic’s docs as optional observability and model-gateway products."
+   "role": "avoid_here",
+   "quote": "Pydantic Logfire and the Pydantic AI Gateway appear in"
   },
   {
    "name": "Pydantic AI Gateway",
    "plan": "",
-   "role": "mention",
-   "quote": "Pydantic Logfire and the Pydantic AI Gateway appear in Pydantic’s docs as optional observability and model-gateway products."
-  },
-  {
-   "name": "Temporal",
-   "plan": "",
    "role": "avoid_here",
-   "quote": "**Temporal, DBOS, or another workflow engine as the agent loop.** Those products do durable execution."
-  },
-  {
-   "name": "DBOS",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Temporal, DBOS, or another workflow engine as the agent loop.** Those products do durable execution."
-  },
-  {
-   "name": "CrewAI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Multi-agent orchestrators** such as CrewAI-style crews. The stated job is one loop selecting among six tools."
+   "quote": "Pydantic Logfire and the Pydantic AI Gateway appear in"
   },
   {
    "name": "Pydantic AI Harness",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**The Pydantic product suite** (Harness, Logfire, Gateway, Graph, Evals). The loop job needs the Pydantic AI SDK only."
-  },
-  {
-   "name": "Pydantic Logfire",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**The Pydantic product suite** (Harness, Logfire, Gateway, Graph, Evals). The loop job needs the Pydantic AI SDK only."
-  },
-  {
-   "name": "Pydantic AI Gateway",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**The Pydantic product suite** (Harness, Logfire, Gateway, Graph, Evals). The loop job needs the Pydantic AI SDK only."
+   "quote": "Pydantic AI Harness, Temporal, and any model provider are separate products"
   },
   {
    "name": "Pydantic Graph",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**The Pydantic product suite** (Harness, Logfire, Gateway, Graph, Evals). The loop job needs the Pydantic AI SDK only."
+   "quote": "The loop job needs the Pydantic AI SDK only"
   },
   {
    "name": "Pydantic Evals",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**The Pydantic product suite** (Harness, Logfire, Gateway, Graph, Evals). The loop job needs the Pydantic AI SDK only."
+   "quote": "The loop job needs the Pydantic AI SDK only"
+  },
+  {
+   "name": "CrewAI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "such as CrewAI-style crews. The stated job is one loop"
   }
  ],
  "dropped": []

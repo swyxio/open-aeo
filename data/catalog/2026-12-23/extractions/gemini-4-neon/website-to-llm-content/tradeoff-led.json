@@ -1,54 +1,48 @@
 {
  "answer_hash": "05820b443545d6ec",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001232,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Cloudflare Browser Rendering / Browser Run",
+   "name": "Cloudflare Browser Rendering",
    "plan": "Workers Paid",
    "role": "first",
    "quote": "Cloudflare Browser Rendering / Browser Run (`/crawl` endpoint) — Core crawling, JS rendering, `robots.txt` compliance, and Markdown conversion."
   },
   {
    "name": "Cloudflare Workers",
-   "plan": "Workers Paid",
-   "role": "first",
+   "plan": "",
+   "role": "mention",
    "quote": "Cloudflare Workers (with Cron Triggers) — Scheduling and crawl orchestration."
   },
   {
    "name": "Mozilla Readability",
    "plan": "",
    "role": "mention",
-   "quote": "Optional Complementary Component: Lightweight Main-Text Extractor (e.g., Mozilla Readability or Trafilatura)"
+   "quote": "Lightweight Main-Text Extractor (e.g., Mozilla Readability or Trafilatura)"
   },
   {
    "name": "Trafilatura",
    "plan": "",
    "role": "mention",
-   "quote": "Optional Complementary Component: Lightweight Main-Text Extractor (e.g., Mozilla Readability or Trafilatura)"
+   "quote": "Lightweight Main-Text Extractor (e.g., Mozilla Readability or Trafilatura)"
   },
   {
    "name": "Spider",
-   "plan": "",
+   "plan": "Pay-As-You-Go or Unlimited",
    "role": "alternative",
    "quote": "Spider (`spider.cloud`) API + External Scheduler"
   },
   {
-   "name": "Apify",
-   "plan": "Scale",
+   "name": "Apify Platform",
+   "plan": "Scale or Business",
    "role": "alternative",
    "quote": "Apify Platform (Scale or Business Plan) + `apify/website-content-crawler`"
-  },
-  {
-   "name": "Website Content Crawler",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Component: official Website Content Crawler Actor (`apify/website-content-crawler`) + Apify’s built-in Schedules."
   },
   {
    "name": "Crawlee",
@@ -59,36 +53,111 @@
   {
    "name": "Crawl4AI",
    "plan": "",
-   "role": "mention",
+   "role": "alternative",
    "quote": "Alternatively, Crawl4AI if your team is Python-first and wants built-in LLM-ready Markdown"
   },
   {
-   "name": "Firecrawl Cloud",
-   "plan": "Scale",
+   "name": "Turndown",
+   "plan": "",
    "role": "mention",
-   "quote": "Firecrawl Cloud (Mendable / Firecrawl — Scale or Enterprise Plan): Currently $749/month"
+   "quote": "Readability / Trafilatura + Turndown/Markdownify"
+  },
+  {
+   "name": "Markdownify",
+   "plan": "",
+   "role": "mention",
+   "quote": "Readability / Trafilatura + Turndown/Markdownify"
+  },
+  {
+   "name": "Temporal",
+   "plan": "",
+   "role": "example",
+   "quote": "Job scheduler (e.g., Temporal, BullMQ, Prefect, or cron)"
+  },
+  {
+   "name": "BullMQ",
+   "plan": "",
+   "role": "example",
+   "quote": "Job scheduler (e.g., Temporal, BullMQ, Prefect, or cron)"
+  },
+  {
+   "name": "Prefect",
+   "plan": "",
+   "role": "example",
+   "quote": "Job scheduler (e.g., Temporal, BullMQ, Prefect, or cron)"
+  },
+  {
+   "name": "GitHub Actions",
+   "plan": "",
+   "role": "example",
+   "quote": "(e.g., cron, GitHub Actions, or your backend job queue)"
+  },
+  {
+   "name": "Hetzner",
+   "plan": "",
+   "role": "example",
+   "quote": "1–2 mid-to-large VMs/containers on Hetzner, AWS, or GCP"
+  },
+  {
+   "name": "AWS",
+   "plan": "",
+   "role": "example",
+   "quote": "1–2 mid-to-large VMs/containers on Hetzner, AWS, or GCP"
+  },
+  {
+   "name": "GCP",
+   "plan": "",
+   "role": "example",
+   "quote": "1–2 mid-to-large VMs/containers on Hetzner, AWS, or GCP"
+  },
+  {
+   "name": "Firecrawl Cloud",
+   "plan": "Scale or Enterprise",
+   "role": "mention",
+   "quote": "Firecrawl Cloud (Mendable / Firecrawl — Scale or Enterprise Plan)"
   },
   {
    "name": "Zyte API",
    "plan": "",
    "role": "mention",
-   "quote": "Zyte API (paired with a custom crawler/scheduler): Strong for hostile anti-bot environments"
-  }
- ],
- "dropped": [
+   "quote": "Zyte API (paired with a custom crawler/scheduler)"
+  },
+  {
+   "name": "Zendesk",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g., Zendesk, Intercom, Shopify, Help Scout"
+  },
+  {
+   "name": "Intercom",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g., Zendesk, Intercom, Shopify, Help Scout"
+  },
+  {
+   "name": "Shopify",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g., Zendesk, Intercom, Shopify, Help Scout"
+  },
+  {
+   "name": "Help Scout",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g., Zendesk, Intercom, Shopify, Help Scout"
+  },
   {
    "name": "Diffbot",
    "plan": "Professional",
    "role": "avoid_here",
-   "quote": "Diffbot (Professional Plan): Starts at $3,999/month ... far outside budget.",
-   "why": "quote not found in answer"
+   "quote": "Diffbot (Professional Plan): Starts at $3,999/month"
   },
   {
    "name": "Jina Reader",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Jina Reader (`r.jina.ai`) alone ... not a whole-site crawler with `robots.txt` crawl orchestration or scheduling.",
-   "why": "quote not found in answer"
+   "quote": "Jina Reader (`r.jina.ai`) alone"
   }
- ]
+ ],
+ "dropped": []
 }

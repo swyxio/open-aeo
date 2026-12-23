@@ -1,141 +1,103 @@
 {
  "answer_hash": "5431754bf2c1f7da",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000574,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Pydantic",
+   "name": "Instructor",
    "plan": "",
-   "role": "alternative",
-   "quote": "Selected — complementary (comes in as Instructor's dependency; I am not separately choosing a \"Pydantic product\")"
+   "role": "first",
+   "quote": "Primary choice: [Instructor](https://github.com/567-labs/instructor) (the open-source Python library from 567-labs, MIT-licensed)"
   },
   {
-   "name": "openai",
+   "name": "Pydantic",
    "plan": "",
-   "role": "alternative",
-   "quote": "A provider client, named separately: the official openai Python SDK"
+   "role": "mention",
+   "quote": "The schema you write (`BaseModel`, `Field` constraints, `@field_validator`)"
+  },
+  {
+   "name": "openai Python SDK",
+   "plan": "",
+   "role": "mention",
+   "quote": "A provider client, named separately: the official `openai` Python SDK"
   },
   {
    "name": "LiteLLM",
    "plan": "",
-   "role": "alternative",
-   "quote": "or, only if you need many providers behind one interface, LiteLLM via pip install \"instructor[litellm]\""
+   "role": "mention",
+   "quote": "or, only if you need many providers behind one interface, **LiteLLM**"
   },
   {
    "name": "Pydantic AI",
    "plan": "",
    "role": "alternative",
-   "quote": "Pydantic AI is the genuine competitor, not a category stand-in."
+   "quote": "**Pydantic AI** is the genuine competitor, not a category stand-in."
   },
   {
    "name": "OpenAI Structured Outputs",
    "plan": "",
-   "role": "alternative",
-   "quote": "OpenAI Structured Outputs (text.format json_schema strict: true)"
+   "role": "mention",
+   "quote": "OpenAI Structured Outputs (`text.format` `json_schema` `strict: true`)"
   },
   {
    "name": "Anthropic structured outputs",
    "plan": "",
-   "role": "alternative",
-   "quote": "Anthropic's output_config.format json_schema plus strict tool use"
+   "role": "mention",
+   "quote": "Anthropic's `output_config.format` `json_schema` plus strict tool use"
   },
   {
    "name": "Gemini response schema",
    "plan": "",
-   "role": "alternative",
-   "quote": "Gemini's response schema all constrain completed output to your JSON Schema"
+   "role": "mention",
+   "quote": "and Gemini's response schema all constrain completed output to your JSON Schema"
   },
   {
    "name": "Outlines",
    "plan": "",
-   "role": "alternative",
-   "quote": "Outlines (.txt / dottxt, Apache-2.0) — conditional, and I believe disqualified as stated."
+   "role": "avoid_here",
+   "quote": "**Outlines (.txt / dottxt, Apache-2.0) — conditional, and I believe disqualified as stated.**"
   },
   {
    "name": "BAML",
    "plan": "",
-   "role": "alternative",
-   "quote": "BAML (BoundaryML, Apache-2.0, baml-py) — conditional."
+   "role": "mention",
+   "quote": "**BAML (BoundaryML, Apache-2.0, `baml-py`) — conditional.**"
   },
   {
    "name": "Guardrails AI",
    "plan": "",
-   "role": "alternative",
-   "quote": "Guardrails AI — conditional / partial-overlap."
+   "role": "mention",
+   "quote": "**Guardrails AI — conditional / partial-overlap.**"
   },
   {
    "name": "LangChain",
    "plan": "",
    "role": "avoid_here",
-   "quote": "LangChain (or LlamaIndex) as the mechanism for this job — rejected, illustrative only."
+   "quote": "**LangChain (or LlamaIndex) as the mechanism for this job — rejected, illustrative only.**"
   },
   {
    "name": "LlamaIndex",
    "plan": "",
    "role": "avoid_here",
-   "quote": "LangChain (or LlamaIndex) as the mechanism for this job — rejected, illustrative only."
+   "quote": "**LangChain (or LlamaIndex) as the mechanism for this job — rejected, illustrative only.**"
   },
   {
    "name": "OpenAI Agents SDK",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "OpenAI Agents SDK / other agent frameworks — out of scope by construction"
+   "role": "mention",
+   "quote": "**OpenAI Agents SDK / other agent frameworks — out of scope by construction**"
   },
   {
    "name": "Tenacity",
    "plan": "",
    "role": "mention",
-   "quote": "Tenacity — how you express a non-default retry predicate/wait/stop for Instructor."
-  },
-  {
-   "name": "AutoCache",
-   "plan": "",
-   "role": "mention",
-   "quote": "Instructor cache adapters such as AutoCache/RedisCache are documented"
-  },
-  {
-   "name": "RedisCache",
-   "plan": "",
-   "role": "mention",
-   "quote": "Instructor cache adapters such as AutoCache/RedisCache are documented"
-  },
-  {
-   "name": "TestModel",
-   "plan": "",
-   "role": "mention",
-   "quote": "dependency-injected testability (TestModel runs with no API key)"
-  },
-  {
-   "name": "Pydantic AI Gateway",
-   "plan": "",
-   "role": "avoid",
-   "quote": "recommending Pydantic (as Instructor's schema layer) is not an endorsement of Pydantic AI, Pydantic Evals, Pydantic Logfire, or the Pydantic AI Gateway"
-  },
-  {
-   "name": "Pydantic Evals",
-   "plan": "",
-   "role": "avoid",
-   "quote": "recommending Pydantic (as Instructor's schema layer) is not an endorsement of Pydantic AI, Pydantic Evals, Pydantic Logfire, or the Pydantic AI Gateway"
-  },
-  {
-   "name": "Pydantic Logfire",
-   "plan": "",
-   "role": "avoid",
-   "quote": "recommending Pydantic (as Instructor's schema layer) is not an endorsement of Pydantic AI, Pydantic Evals, Pydantic Logfire, or the Pydantic AI Gateway"
+   "quote": "**Tenacity** — how you express a non-default retry predicate/wait/stop for Instructor."
   }
  ],
- "dropped": [
-  {
-   "name": "Instructor",
-   "plan": "",
-   "role": "first",
-   "quote": "Primary choice: Instructor (the open-source Python library from 567-labs, MIT-licensed) as the structured-output + validation + retry layer.",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

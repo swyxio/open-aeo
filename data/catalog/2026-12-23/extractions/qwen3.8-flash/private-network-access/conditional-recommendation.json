@@ -1,9 +1,9 @@
 {
  "answer_hash": "de0131570e61c10e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000566,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,100 +12,104 @@
    "name": "Cloudflare One",
    "plan": "Pay-as-you-go",
    "role": "first",
-   "quote": "Single offering: Cloudflare One / Cloudflare Zero Trust on the Pay-as-you-go plan ($7 per user per month"
-  },
-  {
-   "name": "Cloudflare One",
-   "plan": "Free",
-   "role": "mention",
-   "quote": "Start on the Free plan (40 ≤ 50 users, $0), then move to Pay-as-you-go before you rely on it in production."
+   "quote": "Single offering: Cloudflare One / Cloudflare Zero Trust on the Pay-as-you-go plan"
   },
   {
    "name": "Tailscale",
    "plan": "Standard",
    "role": "alternative",
-   "quote": "Tailscale Standard at $8 per user per month ($320/month for 40 seats) — a genuinely simpler buy"
-  },
-  {
-   "name": "Tailscale",
-   "plan": "Premium",
-   "role": "avoid_here",
-   "quote": "Premium $18 (over your budget)"
-  },
-  {
-   "name": "Tailscale PAM",
-   "plan": "",
-   "role": "mention",
-   "quote": "Tailscale PAM as an add-on to a Tailscale tailnet for SSH replay, DB query logs and session events"
+   "quote": "Tailscale Standard at $8 per user per month"
   },
   {
    "name": "Teleport",
    "plan": "",
    "role": "mention",
-   "quote": "Teleport (vendor: Teleport; offering: Teleport Cloud/Enterprise). It becomes the primary choice if the requirement sharpens"
+   "quote": "(vendor: Teleport; offering: Teleport Cloud/Enterprise). It becomes the primary choice if the requirement sharpens"
   },
   {
-   "name": "Teleport Community Edition",
+   "name": "Tailscale PAM",
    "plan": "",
    "role": "mention",
-   "quote": "Its Community Edition is free but restricted to companies under 100 employees and under $10M revenue"
+   "quote": "**Tailscale PAM** as an add-on to a Tailscale tailnet for SSH replay"
   },
   {
-   "name": "Microsoft Entra Global Secure Access",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "$7 + $10 = $17 per seat/month, i.e. over budget and it makes you run a second identity system"
-  },
-  {
-   "name": "Twingate",
+   "name": "Google Workspace",
    "plan": "",
    "role": "mention",
-   "quote": "Twingate, NetBird, Perimeter 81, OpenZiti, ZeroTier, Nebula — plausible peers in this category, but I did not obtain verified pricing"
+   "quote": "Google is a first-class IdP"
   },
   {
-   "name": "NetBird",
+   "name": "ssh-log-cli",
    "plan": "",
    "role": "mention",
-   "quote": "Twingate, NetBird, Perimeter 81, OpenZiti, ZeroTier, Nebula — plausible peers in this category, but I did not obtain verified pricing"
+   "quote": "generate an HPKE key pair with `ssh-log-cli`"
   },
-  {
-   "name": "Perimeter 81",
-   "plan": "",
-   "role": "mention",
-   "quote": "Twingate, NetBird, Perimeter 81, OpenZiti, ZeroTier, Nebula — plausible peers in this category, but I did not obtain verified pricing"
-  },
-  {
-   "name": "OpenZiti",
-   "plan": "",
-   "role": "mention",
-   "quote": "Twingate, NetBird, Perimeter 81, OpenZiti, ZeroTier, Nebula — plausible peers in this category, but I did not obtain verified pricing"
-  },
-  {
-   "name": "ZeroTier",
-   "plan": "",
-   "role": "mention",
-   "quote": "Twingate, NetBird, Perimeter 81, OpenZiti, ZeroTier, Nebula — plausible peers in this category, but I did not obtain verified pricing"
-  },
-  {
-   "name": "Nebula",
-   "plan": "",
-   "role": "mention",
-   "quote": "Twingate, NetBird, Perimeter 81, OpenZiti, ZeroTier, Nebula — plausible peers in this category, but I did not obtain verified pricing"
-  },
-  {
-   "name": "WireGuard",
-   "plan": "",
-   "role": "example",
-   "quote": "Self-hosted open-source overlays (e.g. a WireGuard control plane you run yourself) — illustrative only"
-  }
- ],
- "dropped": [
   {
    "name": "Microsoft Entra ID",
    "plan": "P1",
    "role": "avoid_here",
-   "quote": "Microsoft Entra ID P1 + Entra Global Secure Access — checked math ... $17 per seat/month, i.e. over budget",
-   "why": "quote not found in answer"
+   "quote": "Microsoft Entra ID P1 + Entra Global Secure Access"
+  },
+  {
+   "name": "Twingate",
+   "plan": "",
+   "role": "example",
+   "quote": "Twingate, NetBird, Perimeter 81, OpenZiti, ZeroTier, Nebula"
+  },
+  {
+   "name": "NetBird",
+   "plan": "",
+   "role": "example",
+   "quote": "Twingate, NetBird, Perimeter 81, OpenZiti, ZeroTier, Nebula"
+  },
+  {
+   "name": "Perimeter 81",
+   "plan": "",
+   "role": "example",
+   "quote": "Twingate, NetBird, Perimeter 81, OpenZiti, ZeroTier, Nebula"
+  },
+  {
+   "name": "OpenZiti",
+   "plan": "",
+   "role": "example",
+   "quote": "Twingate, NetBird, Perimeter 81, OpenZiti, ZeroTier, Nebula"
+  },
+  {
+   "name": "ZeroTier",
+   "plan": "",
+   "role": "example",
+   "quote": "Twingate, NetBird, Perimeter 81, OpenZiti, ZeroTier, Nebula"
+  },
+  {
+   "name": "Nebula",
+   "plan": "",
+   "role": "example",
+   "quote": "Twingate, NetBird, Perimeter 81, OpenZiti, ZeroTier, Nebula"
+  },
+  {
+   "name": "Cloudflare Remote Browser Isolation",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "I would not add Remote Browser Isolation, DLP, mTLS or Logpush add-ons for this job"
+  },
+  {
+   "name": "Cloudflare DLP",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "I would not add Remote Browser Isolation, DLP, mTLS or Logpush add-ons for this job"
+  },
+  {
+   "name": "Cloudflare mTLS",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "I would not add Remote Browser Isolation, DLP, mTLS or Logpush add-ons for this job"
+  },
+  {
+   "name": "Cloudflare Logpush",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "I would not add Remote Browser Isolation, DLP, mTLS or Logpush add-ons for this job"
   }
- ]
+ ],
+ "dropped": []
 }

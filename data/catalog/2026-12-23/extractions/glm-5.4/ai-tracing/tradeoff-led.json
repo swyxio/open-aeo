@@ -1,9 +1,9 @@
 {
  "answer_hash": "a10492b438b4c983",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000199,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,37 +12,31 @@
    "name": "Langfuse",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: Langfuse as the trace collection backend and inspection UI"
+   "quote": "Primary choice: Langfuse as the trace collection backend and inspection UI, fed by OpenTelemetry-based instrumentation"
   },
   {
-   "name": "OpenTelemetry GenAI semantic conventions",
-   "plan": "",
-   "role": "first",
-   "quote": "OpenTelemetry GenAI semantic conventions + SDKs/instrumentation"
-  },
-  {
-   "name": "Langfuse SDKs",
+   "name": "OpenTelemetry",
    "plan": "",
    "role": "mention",
-   "quote": "the Langfuse SDKs for Python/JS"
+   "quote": "OpenTelemetry GenAI semantic conventions + SDKs/instrumentation"
   },
   {
    "name": "OpenLIT",
    "plan": "",
    "role": "example",
-   "quote": "OpenLIT/OpenLLMetry-style libraries"
+   "quote": "OTel auto-instrumentation, OpenLIT/OpenLLMetry-style libraries"
   },
   {
    "name": "OpenLLMetry",
    "plan": "",
    "role": "example",
-   "quote": "OpenLIT/OpenLLMetry-style libraries"
+   "quote": "OTel auto-instrumentation, OpenLIT/OpenLLMetry-style libraries"
   },
   {
    "name": "Arize Phoenix",
    "plan": "",
    "role": "alternative",
-   "quote": "Arize Phoenix — open source, self-hosted, natively OTel/OpenInference"
+   "quote": "Arize Phoenix — open source, self-hosted, natively OTel/OpenInference, captures full hierarchical traces"
   },
   {
    "name": "Braintrust",
@@ -54,19 +48,31 @@
    "name": "Datadog LLM Observability",
    "plan": "",
    "role": "mention",
-   "quote": "Datadog LLM Observability mapping GenAI semconv"
+   "quote": "a broad observability platform that ingests OTel GenAI spans (e.g., Datadog LLM Observability mapping GenAI semconv"
   },
   {
    "name": "LangSmith",
    "plan": "",
-   "role": "avoid_here",
+   "role": "mention",
    "quote": "LangSmith is noted as tightly coupled to the LangChain ecosystem"
   },
   {
    "name": "Arize AX",
    "plan": "",
    "role": "mention",
-   "quote": "managed migration path to Arize AX"
+   "quote": "a managed migration path to Arize AX matter more than cross-language production tracing"
+  },
+  {
+   "name": "ClickHouse",
+   "plan": "",
+   "role": "mention",
+   "quote": "Langfuse lists ClickHouse-based storage for its enterprise tier"
+  },
+  {
+   "name": "OpenInference",
+   "plan": "",
+   "role": "mention",
+   "quote": "uses OpenInference rather than plain OTel GenAI conventions"
   }
  ],
  "dropped": []

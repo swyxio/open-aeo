@@ -1,9 +1,9 @@
 {
  "answer_hash": "d014e8f662afa382",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000621,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,37 @@
    "name": "Kong Konnect",
    "plan": "Plus",
    "role": "first",
-   "quote": "Recommended overall solution: a single named suite from one vendor — Kong Konnect (Kong Inc.), started on the `Plus` subscription plan"
+   "quote": "Kong Konnect (Kong Inc.), started on the `Plus` subscription plan"
   },
   {
    "name": "Kong Gateway",
    "plan": "",
    "role": "mention",
-   "quote": "using self-hosted / hybrid Kong Gateway data planes rather than the serverless gateway option for production traffic"
+   "quote": "using self-hosted / hybrid Kong Gateway data planes rather than the serverless gateway option"
   },
   {
-   "name": "Konnect Enterprise",
+   "name": "Kong Mesh",
    "plan": "",
    "role": "mention",
-   "quote": "if you need OIDC-issued access tokens from an external IdP on day one, `Plus` is not the right plan and you should scope Konnect Enterprise"
+   "quote": "I am not endorsing Kong's other products (Mesh, Insomnia, Event Gateway, AI Gateway) as part of it"
+  },
+  {
+   "name": "Kong Event Gateway",
+   "plan": "",
+   "role": "mention",
+   "quote": "I am not endorsing Kong's other products (Mesh, Insomnia, Event Gateway, AI Gateway) as part of it"
+  },
+  {
+   "name": "Kong AI Gateway",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "explicitly a separate decision and not part of this recommendation, because the stated job is proxying your APIs"
+  },
+  {
+   "name": "Microsoft Azure API Management",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Microsoft Azure API Management, if — and only if — you are actually committed to Azure"
   },
   {
    "name": "Tyk Cloud",
@@ -36,103 +54,80 @@
    "name": "AWS API Gateway",
    "plan": "",
    "role": "mention",
-   "quote": "Switch to this if you turn out to be AWS-native and serverless-first, and your external APIs are REST only."
-  },
-  {
-   "name": "API Gateway Portals",
-   "plan": "",
-   "role": "mention",
-   "quote": "The portal (GA'd with developer-portal capabilities on Nov 19, 2025) is REST-only, regional"
+   "quote": "AWS API Gateway + API Gateway Portals. Switch to this if you turn out to be AWS-native"
   },
   {
    "name": "Google Apigee X",
    "plan": "",
    "role": "mention",
-   "quote": "Consider if consumer analytics depth, monetization and compliance governance become the center of gravity and you are GCP-committed."
+   "quote": "Google Apigee X. Consider if consumer analytics depth, monetization and compliance governance become the center of gravity"
   },
   {
    "name": "Kong Gateway OSS",
    "plan": "",
    "role": "mention",
-   "quote": "Kong OSS alone is a gateway, not an API management platform"
+   "quote": "Self-managed open-source (Kong Gateway OSS, Apache APISIX, Gravitee, WSO2, Tyk OSS). Consider only if a no-SaaS-control-plane"
   },
   {
    "name": "Apache APISIX",
    "plan": "",
    "role": "mention",
-   "quote": "Self-managed open-source (Kong Gateway OSS, Apache APISIX, Gravitee, WSO2, Tyk OSS)."
+   "quote": "Self-managed open-source (Kong Gateway OSS, Apache APISIX, Gravitee, WSO2, Tyk OSS). Consider only if a no-SaaS-control-plane"
   },
   {
    "name": "Gravitee",
    "plan": "",
    "role": "mention",
-   "quote": "Self-managed open-source (Kong Gateway OSS, Apache APISIX, Gravitee, WSO2, Tyk OSS)."
+   "quote": "Self-managed open-source (Kong Gateway OSS, Apache APISIX, Gravitee, WSO2, Tyk OSS). Consider only if a no-SaaS-control-plane"
   },
   {
    "name": "WSO2",
    "plan": "",
    "role": "mention",
-   "quote": "Self-managed open-source (Kong Gateway OSS, Apache APISIX, Gravitee, WSO2, Tyk OSS)."
+   "quote": "Self-managed open-source (Kong Gateway OSS, Apache APISIX, Gravitee, WSO2, Tyk OSS). Consider only if a no-SaaS-control-plane"
   },
   {
    "name": "Tyk OSS",
    "plan": "",
    "role": "mention",
-   "quote": "Self-managed open-source (Kong Gateway OSS, Apache APISIX, Gravitee, WSO2, Tyk OSS)."
-  },
-  {
-   "name": "Kong AI Gateway",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "explicitly a separate decision and not part of this recommendation"
-  },
-  {
-   "name": "LiteLLM",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "AI / LLM gateways (Kong AI Gateway, LiteLLM, Portkey-style proxies, or a cloud provider's model gateway) — explicitly a separate decision"
+   "quote": "Self-managed open-source (Kong Gateway OSS, Apache APISIX, Gravitee, WSO2, Tyk OSS). Consider only if a no-SaaS-control-plane"
   },
   {
    "name": "Postman",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Postman/Insomnia alone — testing/collaboration and design tooling, not a traffic-management or consumer-onboarding platform."
+   "quote": "Postman/Insomnia alone — testing/collaboration and design tooling, not a traffic-management or consumer-onboarding platform"
   },
   {
    "name": "Insomnia",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Postman/Insomnia alone — testing/collaboration and design tooling, not a traffic-management or consumer-onboarding platform."
-  }
- ],
- "dropped": [
-  {
-   "name": "Microsoft Azure API Management",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Direct alternative that meets the current requirements: Microsoft Azure API Management, if — and only if — you are actually committed to Azure.",
-   "why": "quote not found in answer"
+   "quote": "Postman/Insomnia alone — testing/collaboration and design tooling, not a traffic-management or consumer-onboarding platform"
   },
   {
    "name": "MuleSoft Anypoint",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Integration suites (MuleSoft Anypoint, IBM API Connect, Axway Amplify) — repeatedly characterized ... as full-lifecycle platforms for large, integration-heavy enterprises.",
-   "why": "quote not found in answer"
+   "quote": "Integration suites (MuleSoft Anypoint, IBM API Connect, Axway Amplify) — repeatedly characterized in the roundups"
   },
   {
    "name": "IBM API Connect",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Integration suites (MuleSoft Anypoint, IBM API Connect, Axway Amplify) — repeatedly characterized ... as full-lifecycle platforms for large, integration-heavy enterprises.",
-   "why": "quote not found in answer"
+   "quote": "Integration suites (MuleSoft Anypoint, IBM API Connect, Axway Amplify) — repeatedly characterized in the roundups"
   },
   {
    "name": "Axway Amplify",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Integration suites (MuleSoft Anypoint, IBM API Connect, Axway Amplify) — repeatedly characterized ... as full-lifecycle platforms for large, integration-heavy enterprises.",
-   "why": "quote not found in answer"
+   "quote": "Integration suites (MuleSoft Anypoint, IBM API Connect, Axway Amplify) — repeatedly characterized in the roundups"
+  },
+  {
+   "name": "LiteLLM",
+   "plan": "",
+   "role": "example",
+   "quote": "AI / LLM gateways (Kong AI Gateway, LiteLLM, Portkey-style proxies, or a cloud provider's model gateway)"
   }
- ]
+ ],
+ "dropped": []
 }

@@ -1,9 +1,9 @@
 {
  "answer_hash": "f99c3f839f8b42df",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000661,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,7 +18,7 @@
    "name": "Summus",
    "plan": "",
    "role": "mention",
-   "quote": "a Summus team \"will guide you through the second opinion process, help collect medical records"
+   "quote": "Clinical issuer = UCSF Health; intermediary/facilitator = Summus"
   },
   {
    "name": "Weill Cornell / ColumbiaDoctors OnDemand Second Opinion",
@@ -27,25 +27,19 @@
    "quote": "Weill Cornell / ColumbiaDoctors \"OnDemand Second Opinion\" (run with Included Health) is the closest verified analogue"
   },
   {
-   "name": "Included Health",
-   "plan": "",
-   "role": "mention",
-   "quote": "run with Included Health) is the closest verified analogue"
-  },
-  {
    "name": "Stanford Medicine Online Second Opinion",
    "plan": "",
    "role": "alternative",
-   "quote": "Stanford Medicine Online Second Opinion and Cleveland Clinic's remote written second opinion — same class"
+   "quote": "Stanford Medicine Online Second Opinion and Cleveland Clinic's remote written second opinion"
   },
   {
    "name": "Cleveland Clinic remote written second opinion",
    "plan": "",
    "role": "alternative",
-   "quote": "Cleveland Clinic's remote written second opinion — same class; I did not verify these directly"
+   "quote": "Cleveland Clinic at $1,690 report-only or $1,990 with a virtual visit"
   },
   {
-   "name": "Teladoc Medical Experts Expert Medical Opinion",
+   "name": "Teladoc Medical Experts",
    "plan": "",
    "role": "mention",
    "quote": "Teladoc Medical Experts \"Expert Medical Opinion\" is the successor to the Best Doctors product"
@@ -54,49 +48,73 @@
    "name": "2nd.MD",
    "plan": "",
    "role": "mention",
-   "quote": "2nd.MD and Included Health are the same shape (nurse/care-coordinator records gathering, matched specialist, free via employer"
+   "quote": "2nd.MD and Included Health are the same shape"
   },
   {
-   "name": "MedReview365",
+   "name": "Included Health",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected as primary: it is AI-drafted then clinician-signed"
+   "role": "mention",
+   "quote": "2nd.MD and Included Health are the same shape"
   },
   {
-   "name": "General Medicine specialist second opinion",
+   "name": "Blue Shield of California Promise",
+   "plan": "",
+   "role": "mention",
+   "quote": "Blue Shield of California Promise defines the second-opinion professional as one"
+  },
+  {
+   "name": "Health Net",
+   "plan": "",
+   "role": "mention",
+   "quote": "Health Net's provider library states second-opinion consultations include history, examination and medical decision-making"
+  },
+  {
+   "name": "Dana-Farber",
+   "plan": "",
+   "role": "mention",
+   "quote": "Dana-Farber allows up to 14 days just for records"
+  },
+  {
+   "name": "Apple Health Records",
+   "plan": "",
+   "role": "example",
+   "quote": "portals, Apple Health Records-style integrations, chart-retrieval or scanning services"
+  },
+  {
+   "name": "Medicare",
    "plan": "",
    "role": "avoid_here",
-   "quote": "its own FAQ states \"Will I speak with the specialist directly? No\""
+   "quote": "Medicare is narrower and often misread here"
   },
   {
    "name": "Medigo",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Cross-border or foreign-market second-opinion platforms — Medigo, MediGence, Hospitual, 2MDOpinion"
+   "quote": "Medigo, MediGence, Hospitual, 2MDOpinion, OpinionMD (Canadian, PHIPA, narrow specialty list)"
   },
   {
    "name": "MediGence",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Cross-border or foreign-market second-opinion platforms — Medigo, MediGence, Hospitual, 2MDOpinion"
+   "quote": "Medigo, MediGence, Hospitual, 2MDOpinion, OpinionMD (Canadian, PHIPA, narrow specialty list)"
   },
   {
    "name": "Hospitual",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Cross-border or foreign-market second-opinion platforms — Medigo, MediGence, Hospitual, 2MDOpinion"
+   "quote": "Medigo, MediGence, Hospitual, 2MDOpinion, OpinionMD (Canadian, PHIPA, narrow specialty list)"
   },
   {
    "name": "2MDOpinion",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Cross-border or foreign-market second-opinion platforms — Medigo, MediGence, Hospitual, 2MDOpinion"
+   "quote": "Medigo, MediGence, Hospitual, 2MDOpinion, OpinionMD (Canadian, PHIPA, narrow specialty list)"
   },
   {
    "name": "OpinionMD",
    "plan": "",
    "role": "avoid_here",
-   "quote": "OpinionMD (Canadian, PHIPA, narrow specialty list)"
+   "quote": "Medigo, MediGence, Hospitual, 2MDOpinion, OpinionMD (Canadian, PHIPA, narrow specialty list)"
   },
   {
    "name": "Cogent Thinking",
@@ -105,19 +123,23 @@
    "quote": "Cogent Thinking (Australia, sold to insurers/organisations)"
   },
   {
-   "name": "Best Doctors Insurance InterConsultation",
+   "name": "Best Doctors Insurance / InterConsultation",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Best Doctors Insurance / InterConsultation (CUN-affiliated international product — a different entity from Teladoc's former Best Doctors brand"
+   "quote": "Best Doctors Insurance / InterConsultation (CUN-affiliated international product"
+  },
+  {
+   "name": "MedReview365",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "MedReview365 (£149 \"Essential\" / £499 \"Specialist,\" ~5 days)"
+  },
+  {
+   "name": "General Medicine",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "General Medicine's \"specialist second opinion\" — genuine and insurance-accepted"
   }
  ],
- "dropped": [
-  {
-   "name": "MyUSADr",
-   "plan": "",
-   "role": "mention",
-   "quote": "MyUSADr how-it-works and FAQs (two-stage self-pay fees, internally inconsistent $199 vs $149 initial fee",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

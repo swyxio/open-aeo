@@ -1,42 +1,18 @@
 {
  "answer_hash": "6076c33cbae9302c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000538,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Stripe Checkout",
+   "name": "Stripe Payments",
    "plan": "",
-   "role": "mention",
-   "quote": "consumed through its included Checkout / Payment Links component"
-  },
-  {
-   "name": "Stripe Payment Links",
-   "plan": "",
-   "role": "mention",
+   "role": "first",
    "quote": "Payment Links and Checkout are included with Payments at no extra charge"
-  },
-  {
-   "name": "Stripe Elements",
-   "plan": "",
-   "role": "mention",
-   "quote": "or Elements if the fee must be captured inside your own application form"
-  },
-  {
-   "name": "Stripe Invoicing",
-   "plan": "",
-   "role": "mention",
-   "quote": "If you'd rather bill the applicant after approval, Stripe Invoicing is 0.4% per paid invoice"
-  },
-  {
-   "name": "Stripe Radar",
-   "plan": "Lite",
-   "role": "mention",
-   "quote": "Radar Lite fraud screening and standard payouts included"
   },
   {
    "name": "PayPal Braintree",
@@ -48,19 +24,49 @@
    "name": "PayPal Checkout",
    "plan": "",
    "role": "mention",
-   "quote": "Complementary component — the PayPal button. Standard PayPal Checkout is 3.49% + $0.49"
+   "quote": "Standard PayPal Checkout is 3.49% + $0.49"
   },
   {
    "name": "GoCardless",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional, only if requirements change — GoCardless / open-banking \"Pay by Bank.\""
+   "quote": "GoCardless explicitly supports one-off collections"
   },
   {
    "name": "Flywire",
    "plan": "",
    "role": "mention",
    "quote": "Conditional/vertical — Flywire and education payment specialists."
+  },
+  {
+   "name": "Stripe Invoicing",
+   "plan": "",
+   "role": "mention",
+   "quote": "Stripe Invoicing is 0.4% per paid invoice on top of processing"
+  },
+  {
+   "name": "Stripe Connect",
+   "plan": "",
+   "role": "mention",
+   "quote": "a different product (Connect, with its own per-account and per-payout fees)"
+  },
+  {
+   "name": "Full Fabric",
+   "plan": "",
+   "role": "example",
+   "quote": "Admissions/CRM platforms (Full Fabric, DreamApply, OpenApply, Slate-style systems) collect application fees"
+  },
+  {
+   "name": "DreamApply",
+   "plan": "",
+   "role": "example",
+   "quote": "Admissions/CRM platforms (Full Fabric, DreamApply, OpenApply, Slate-style systems) collect application fees"
+  },
+  {
+   "name": "OpenApply",
+   "plan": "",
+   "role": "example",
+   "quote": "Admissions/CRM platforms (Full Fabric, DreamApply, OpenApply, Slate-style systems) collect application fees"
   },
   {
    "name": "Adyen",
@@ -83,53 +89,15 @@
   {
    "name": "Stripe Managed Payments",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "Stripe Managed Payments is +3.5% on top of processing fees"
   },
   {
    "name": "Paddle",
    "plan": "",
-   "role": "mention",
-   "quote": "Paddle is ~5% + 50¢"
-  },
-  {
-   "name": "Stripe Connect",
-   "plan": "",
-   "role": "mention",
-   "quote": "that is marketplace payouts, a different product (Connect, with its own per-account and per-payout fees)"
-  },
-  {
-   "name": "Full Fabric",
-   "plan": "",
-   "role": "mention",
-   "quote": "Admissions/CRM platforms (Full Fabric, DreamApply, OpenApply, Slate-style systems) collect application fees through Stripe"
-  },
-  {
-   "name": "DreamApply",
-   "plan": "",
-   "role": "mention",
-   "quote": "Admissions/CRM platforms (Full Fabric, DreamApply, OpenApply, Slate-style systems) collect application fees through Stripe"
-  },
-  {
-   "name": "OpenApply",
-   "plan": "",
-   "role": "mention",
-   "quote": "Admissions/CRM platforms (Full Fabric, DreamApply, OpenApply, Slate-style systems) collect application fees through Stripe"
-  },
-  {
-   "name": "Slate",
-   "plan": "",
-   "role": "mention",
-   "quote": "Admissions/CRM platforms (Full Fabric, DreamApply, OpenApply, Slate-style systems) collect application fees through Stripe"
+   "role": "avoid_here",
+   "quote": "Paddle is ~5% + 50¢."
   }
  ],
- "dropped": [
-  {
-   "name": "Stripe Payments",
-   "plan": "",
-   "role": "first",
-   "quote": "Overall recommended solution: a single offering — Stripe Payments (US standard pricing)",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

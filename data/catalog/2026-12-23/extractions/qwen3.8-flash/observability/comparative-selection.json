@@ -1,9 +1,9 @@
 {
  "answer_hash": "975d518a763f1b0d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000728,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -22,7 +22,7 @@
   },
   {
    "name": "Rollbar",
-   "plan": "Free",
+   "plan": "",
    "role": "alternative",
    "quote": "Direct alternative, same job, choose it if you want $0 with a whole team on it: Rollbar."
   },
@@ -33,55 +33,83 @@
    "quote": "Conditional option — only if requirements change: Bugsnag, now sold inside SmartBear Insight Hub."
   },
   {
-   "name": "Datadog RUM + Error Tracking",
+   "name": "Datadog",
    "plan": "",
    "role": "mention",
    "quote": "Conditional, likely worse for this job: Datadog RUM + Error Tracking."
   },
   {
-   "name": "Highlight.io",
+   "name": "Sentry Logs",
    "plan": "",
    "role": "mention",
-   "quote": "Illustrative / rejected for this job: Highlight.io (replay‑first, and its ownership changed"
+   "quote": "I am not endorsing Sentry's other products (Logs, Continuous Profiling, Seer, Uptime/Cron)"
+  },
+  {
+   "name": "Sentry Continuous Profiling",
+   "plan": "",
+   "role": "mention",
+   "quote": "I am not endorsing Sentry's other products (Logs, Continuous Profiling, Seer, Uptime/Cron)"
+  },
+  {
+   "name": "Seer",
+   "plan": "",
+   "role": "mention",
+   "quote": "I am not endorsing Sentry's other products (Logs, Continuous Profiling, Seer, Uptime/Cron)"
+  },
+  {
+   "name": "Sentry Uptime/Cron",
+   "plan": "",
+   "role": "mention",
+   "quote": "I am not endorsing Sentry's other products (Logs, Continuous Profiling, Seer, Uptime/Cron)"
+  },
+  {
+   "name": "Highlight.io",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Illustrative / rejected for this job:** Highlight.io (replay‑first, and its ownership changed"
   },
   {
    "name": "PostHog",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "PostHog, OpenReplay, LogRocket, Microsoft Clarity (replay/analytics tools, they don't do release‑attributed server exception triage)"
   },
   {
    "name": "OpenReplay",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "PostHog, OpenReplay, LogRocket, Microsoft Clarity (replay/analytics tools, they don't do release‑attributed server exception triage)"
   },
   {
    "name": "LogRocket",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "PostHog, OpenReplay, LogRocket, Microsoft Clarity (replay/analytics tools, they don't do release‑attributed server exception triage)"
   },
   {
    "name": "Microsoft Clarity",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "PostHog, OpenReplay, LogRocket, Microsoft Clarity (replay/analytics tools, they don't do release‑attributed server exception triage)"
   },
   {
-   "name": "Sentry self-hosted",
+   "name": "ELK",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Sentry self‑hosted as a cost play — the web app is under the Functional Source License"
+   "quote": "plain log aggregation (ELK/CloudWatch/Loki) — you'd hand‑build grouping, ownership and regression detection"
+  },
+  {
+   "name": "CloudWatch",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "plain log aggregation (ELK/CloudWatch/Loki) — you'd hand‑build grouping, ownership and regression detection"
+  },
+  {
+   "name": "Loki",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "plain log aggregation (ELK/CloudWatch/Loki) — you'd hand‑build grouping, ownership and regression detection"
   }
  ],
- "dropped": [
-  {
-   "name": "Sentry",
-   "plan": "Developer",
-   "role": "avoid_here",
-   "quote": "Sentry's Developer plan is capped at one user ... the free tier is excluded on seats",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

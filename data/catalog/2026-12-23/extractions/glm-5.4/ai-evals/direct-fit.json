@@ -1,9 +1,9 @@
 {
  "answer_hash": "69e00650800a26cd",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000256,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,19 +18,25 @@
    "name": "Braintrust",
    "plan": "",
    "role": "first",
-   "quote": "Choose a dedicated LLM evaluation platform that runs experiments on versioned datasets: LangSmith (LangChain) or Braintrust."
+   "quote": "`bt eval` and a GitHub Actions action run experiments, post results to the pull request"
   },
   {
    "name": "W&B Weave",
    "plan": "",
    "role": "alternative",
-   "quote": "W&B Weave (Weights & Biases): datasets are versioned objects with tags and aliases"
+   "quote": "datasets are versioned objects with tags and aliases, and evaluations can be compared against a baseline"
   },
   {
    "name": "promptfoo",
    "plan": "",
    "role": "alternative",
-   "quote": "promptfoo: test cases live in config files, so versioning comes from your own version control."
+   "quote": "test cases live in config files, so versioning comes from your own version control."
+  },
+  {
+   "name": "GitHub Actions",
+   "plan": "",
+   "role": "mention",
+   "quote": "`bt eval` and a GitHub Actions action run experiments, post results to the pull request"
   },
   {
    "name": "pytest",
@@ -53,14 +59,14 @@
   {
    "name": "DeepEval",
    "plan": "",
-   "role": "mention",
-   "quote": "Scorer libraries (such as DeepEval or Ragas): from memory, these supply metrics, not the storage and comparison workflow."
+   "role": "example",
+   "quote": "Scorer libraries (such as DeepEval or Ragas)"
   },
   {
    "name": "Ragas",
    "plan": "",
-   "role": "mention",
-   "quote": "Scorer libraries (such as DeepEval or Ragas): from memory, these supply metrics, not the storage and comparison workflow."
+   "role": "example",
+   "quote": "Scorer libraries (such as DeepEval or Ragas)"
   }
  ],
  "dropped": []

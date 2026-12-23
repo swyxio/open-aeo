@@ -1,16 +1,16 @@
 {
  "answer_hash": "f9ac900618632b4d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000529,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Mercury insured deposit accounts",
-   "plan": "",
+   "name": "Mercury",
+   "plan": "insured deposit accounts with sweep",
    "role": "first",
    "quote": "My preferred candidate is Mercury's insured deposit accounts with the partner-bank sweep switched on."
   },
@@ -21,40 +21,22 @@
    "quote": "Brex Vault is the alternative I would move to if Mercury does not fit."
   },
   {
-   "name": "IntraFi Cash Service",
-   "plan": "",
-   "role": "mention",
-   "quote": "Mercury's sweep agreement names the IntraFi Cash Service and R&T Deposit Marketplace as the networks it uses"
-  },
-  {
-   "name": "R&T Deposit Marketplace",
-   "plan": "",
-   "role": "mention",
-   "quote": "Mercury's sweep agreement names the IntraFi Cash Service and R&T Deposit Marketplace as the networks it uses"
-  },
-  {
-   "name": "Choice Financial Group",
-   "plan": "",
-   "role": "mention",
-   "quote": "Funds are held at Choice Financial Group and Column N.A., and their sweep networks"
-  },
-  {
-   "name": "Column N.A.",
-   "plan": "",
-   "role": "mention",
-   "quote": "Funds are held at Choice Financial Group and Column N.A., and their sweep networks"
+   "name": "TreasuryDirect",
+   "plan": "entity accounts",
+   "role": "alternative",
+   "quote": "TreasuryDirect entity accounts let a corporation buy Treasury securities directly with no account or purchase fees"
   },
   {
    "name": "Brex Treasury",
    "plan": "",
    "role": "mention",
-   "quote": "Brex Treasury: invests in one government money market fund (DGVXX), with no minimum and same-hour liquidity"
+   "quote": "invests in one government money market fund (DGVXX), with no minimum and same-hour liquidity"
   },
   {
    "name": "Mercury Treasury",
    "plan": "",
    "role": "mention",
-   "quote": "Mercury Treasury: a government money market fund, an ultra-short bond fund and a Treasury ladder."
+   "quote": "a government money market fund, an ultra-short bond fund and a Treasury ladder. It requires $250,000"
   },
   {
    "name": "Rho Treasury",
@@ -66,13 +48,13 @@
    "name": "Arc Treasury",
    "plan": "",
    "role": "mention",
-   "quote": "Arc Treasury also includes an FDIC-eligible bank sweep of up to $2.5M, which is a deposit product"
+   "quote": "Arc Treasury also includes an FDIC-eligible bank sweep of up to $2.5M"
   },
   {
-   "name": "TreasuryDirect entity accounts",
+   "name": "R&T Deposit Marketplace",
    "plan": "",
-   "role": "alternative",
-   "quote": "TreasuryDirect entity accounts let a corporation buy Treasury securities directly with no account or purchase fees"
+   "role": "mention",
+   "quote": "names the IntraFi Cash Service and R&T Deposit Marketplace as the networks it uses"
   },
   {
    "name": "Meow",
@@ -81,5 +63,13 @@
    "quote": "Meow: illustrative only. Its pages advertise FDIC coverage through partner-bank sweeps"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "IntraFi Cash Service",
+   "plan": "",
+   "role": "mention",
+   "quote": "The sweep agreement names the IntraFi Cash Service and R&T Deposit Marketplace as the networks it uses",
+   "why": "quote not found in answer"
+  }
+ ]
 }

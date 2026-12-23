@@ -1,24 +1,18 @@
 {
  "answer_hash": "f68913322fbe883a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000968,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Playwright",
-   "plan": "@playwright/test",
-   "role": "first",
-   "quote": "Overall solution: a single open‑source offering — Playwright (Microsoft), used in the `@playwright/test` (Playwright Test) shape"
-  },
-  {
-   "name": "playwright",
    "plan": "",
    "role": "first",
-   "quote": "with the plain `playwright` library package substituted where the workflow must run inside application code"
+   "quote": "Playwright is preferred here, because assertions and actionability are integrated with the browser driver in one free package"
   },
   {
    "name": "Selenium",
@@ -30,13 +24,37 @@
    "name": "Cypress",
    "plan": "",
    "role": "alternative",
-   "quote": "Cypress covers navigation, form interaction and built‑in assertions, and the Cypress App is free"
+   "quote": "the Cypress App is free, open source under MIT"
+  },
+  {
+   "name": "Cypress Cloud",
+   "plan": "",
+   "role": "mention",
+   "quote": "Cypress Cloud features on metered plans"
+  },
+  {
+   "name": "Robot Framework",
+   "plan": "",
+   "role": "mention",
+   "quote": "Robot Framework + the Browser library"
+  },
+  {
+   "name": "Browser library",
+   "plan": "",
+   "role": "mention",
+   "quote": "Robot Framework + the Browser library"
+  },
+  {
+   "name": "SeleniumLibrary",
+   "plan": "",
+   "role": "mention",
+   "quote": "is the variant if you need Grid/Safari/IE while keeping keyword syntax"
   },
   {
    "name": "Sauce Labs",
    "plan": "",
    "role": "mention",
-   "quote": "Sauce Labs runs Playwright three ways — `saucectl`"
+   "quote": "Sauce Labs runs Playwright three ways"
   },
   {
    "name": "BrowserStack Automate",
@@ -48,55 +66,49 @@
    "name": "Stagehand",
    "plan": "",
    "role": "mention",
-   "quote": "Stagehand v4 (Browserbase; MIT; TypeScript/Python/Go; Chromium‑only; drives the browser over CDP)"
+   "quote": "Adopt Stagehand (with Browserbase) if target pages change faster than you can maintain selectors"
   },
   {
    "name": "Browserbase",
    "plan": "",
    "role": "mention",
-   "quote": "server‑side caching requires a Browserbase browser and API key"
+   "quote": "Adopt Stagehand (with Browserbase) if target pages change faster than you can maintain selectors"
   },
   {
    "name": "Playwright MCP server",
    "plan": "",
    "role": "mention",
-   "quote": "Playwright's own MCP server / Playwright CLI are better positioned as design‑time tools"
+   "quote": "Playwright's own MCP server / Playwright CLI are better positioned as"
   },
   {
-   "name": "Robot Framework",
+   "name": "Playwright CLI",
    "plan": "",
    "role": "mention",
-   "quote": "Robot Framework + the Browser library (MarketSquare; Apache‑2.0; Playwright underneath"
+   "quote": "Playwright's own MCP server / Playwright CLI are better positioned as"
   },
   {
-   "name": "Browser library",
+   "name": "NUnit",
    "plan": "",
    "role": "mention",
-   "quote": "Robot Framework + the Browser library (MarketSquare; Apache‑2.0; Playwright underneath"
-  },
-  {
-   "name": "SeleniumLibrary",
-   "plan": "",
-   "role": "mention",
-   "quote": "Robot Framework + SeleniumLibrary (Selenium 4 based, Python 3.10–3.13) is the variant"
+   "quote": "(with a test framework supplying assertions, e.g. pytest/JUnit/NUnit)"
   },
   {
    "name": "GitHub Actions",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Job scheduler / CI (GitHub Actions, GitLab CI, or your own queue)"
   },
   {
    "name": "GitLab CI",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Job scheduler / CI (GitHub Actions, GitLab CI, or your own queue)"
   },
   {
    "name": "Allure",
    "plan": "",
-   "role": "mention",
-   "quote": "Aggregated test‑result dashboards (Allure, or Playwright‑specific services) — illustrative only"
+   "role": "example",
+   "quote": "Aggregated test‑result dashboards (Allure, or Playwright‑specific services)"
   },
   {
    "name": "Puppeteer",
@@ -114,26 +126,41 @@
    "name": "UiPath",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Commercial RPA / AI‑healing suites (UiPath, Automation Anywhere, Katalon, Testim, etc.) — not evaluated"
+   "quote": "UiPath, Automation Anywhere, Katalon, Testim, etc."
   },
   {
    "name": "Automation Anywhere",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Commercial RPA / AI‑healing suites (UiPath, Automation Anywhere, Katalon, Testim, etc.) — not evaluated"
+   "quote": "UiPath, Automation Anywhere, Katalon, Testim, etc."
   },
   {
    "name": "Katalon",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Commercial RPA / AI‑healing suites (UiPath, Automation Anywhere, Katalon, Testim, etc.) — not evaluated"
+   "quote": "UiPath, Automation Anywhere, Katalon, Testim, etc."
   },
   {
    "name": "Testim",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Commercial RPA / AI‑healing suites (UiPath, Automation Anywhere, Katalon, Testim, etc.) — not evaluated"
+   "quote": "UiPath, Automation Anywhere, Katalon, Testim, etc."
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "pytest",
+   "plan": "",
+   "role": "mention",
+   "quote": "you would pair Selenium with pytest/JUnit assertions",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "JUnit",
+   "plan": "",
+   "role": "mention",
+   "quote": "you would pair Selenium with pytest/JUnit assertions",
+   "why": "quote not found in answer"
+  }
+ ]
 }

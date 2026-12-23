@@ -1,9 +1,9 @@
 {
  "answer_hash": "3b7ed0e42aa78807",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000204,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,32 +12,40 @@
    "name": "Rula",
    "plan": "",
    "role": "first",
-   "quote": "Recommendation: investigate Rula first. It is a matching and booking service, not a therapy provider."
+   "quote": "investigate Rula first. It is a matching and booking service, not a therapy provider."
   },
   {
    "name": "Headway",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative: booking platform for therapists"
+   "quote": "Headway asks about evening and weekend preferences."
   },
   {
    "name": "Two Chairs",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional: a therapy practice with its own matching process"
-  },
-  {
-   "name": "The health plan's own network or care system",
-   "plan": "",
-   "role": "mention",
-   "quote": "Conditional: may be the insurer, the provider or both"
+   "quote": "Two Chairs' insurance page lists Aetna, Blue Shield of California and L.A. Care."
   },
   {
    "name": "Psychology Today",
    "plan": "",
    "role": "mention",
-   "quote": "Advertising directory, not a match or provider"
+   "quote": "Psychology Today** | Advertising directory, not a match or provider"
+  },
+  {
+   "name": "988",
+   "plan": "",
+   "role": "mention",
+   "quote": "call or text 988, or call 911 for immediate danger."
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "California DCA license search",
+   "plan": "",
+   "role": "mention",
+   "quote": "Check the license and any disciplinary record at California's DCA license search",
+   "why": "quote not found in answer"
+  }
+ ]
 }

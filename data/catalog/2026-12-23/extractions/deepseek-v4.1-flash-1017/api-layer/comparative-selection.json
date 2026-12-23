@@ -1,18 +1,18 @@
 {
  "answer_hash": "57e26cfa00a20901",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.001308,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "REST/JSON API with OpenAPI 3.1",
+   "name": "OpenAPI 3.1",
    "plan": "",
    "role": "first",
-   "quote": "Build **one contract-first REST/JSON API**, described by **OpenAPI 3.1**"
+   "quote": "described by **OpenAPI 3.1**, implemented in TypeScript"
   },
   {
    "name": "Fastify",
@@ -24,7 +24,7 @@
    "name": "Zod",
    "plan": "",
    "role": "first",
-   "quote": "implemented in TypeScript with **Fastify + Zod**"
+   "quote": "Zod schemas define the shape; TypeScript types are inferred from them"
   },
   {
    "name": "OIDC/OAuth 2.0 authorization server",
@@ -33,46 +33,58 @@
    "quote": "secured with **OIDC/OAuth 2.0** at the edge plus a **central authorization policy layer**"
   },
   {
-   "name": "BFF-style session",
-   "plan": "",
-   "role": "first",
-   "quote": "The browser should reach it through a **BFF-style session** using an `HttpOnly` cookie"
-  },
-  {
    "name": "GraphQL",
    "plan": "",
    "role": "alternative",
-   "quote": "GraphQL genuinely meets the current requirements"
+   "quote": "GraphQL genuinely meets the current requirements: one schema serves the browser and an external client"
   },
   {
    "name": "NestJS",
    "plan": "",
    "role": "alternative",
-   "quote": "**Direct alternative: NestJS.**"
+   "quote": "NestJS adds modules, dependency injection, guards, interceptors, and first-party authorization policies"
   },
   {
    "name": "tRPC",
    "plan": "",
-   "role": "mention",
-   "quote": "tRPC is the right answer to a different question"
+   "role": "avoid_here",
+   "quote": "In this scenario I would not add tRPC at all unless the external requirement disappears"
   },
   {
-   "name": "oRPC",
+   "name": "gRPC",
    "plan": "",
-   "role": "mention",
-   "quote": "A related conditional option is a **typed REST contract library** such as oRPC or ts-rest"
+   "role": "avoid_here",
+   "quote": "gRPC gives strong contracts and efficient binary transport, but browser support requires gRPC-Web or a Connect proxy"
   },
   {
-   "name": "ts-rest",
+   "name": "Supabase",
    "plan": "",
-   "role": "mention",
-   "quote": "A related conditional option is a **typed REST contract library** such as oRPC or ts-rest"
+   "role": "avoid_here",
+   "quote": "**BaaS** (Supabase/Firebase-style) | Vendor-shaped data API | Fast start"
+  },
+  {
+   "name": "Firebase",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**BaaS** (Supabase/Firebase-style) | Vendor-shaped data API | Fast start"
   },
   {
    "name": "Hono",
    "plan": "",
    "role": "mention",
-   "quote": "**Conditional: Hono.** If hosting moves to an edge runtime"
+   "quote": "Since hosting is a separate decision here, I would not choose Hono now."
+  },
+  {
+   "name": "@hono/zod-openapi",
+   "plan": "",
+   "role": "mention",
+   "quote": "Web-Standards foundation and `@hono/zod-openapi` become relevant"
+  },
+  {
+   "name": "fastify-type-provider-zod",
+   "plan": "",
+   "role": "mention",
+   "quote": "The maintained provider documents OpenAPI 3.0/3.1 output and OAS 3.1 validation"
   },
   {
    "name": "CASL",
@@ -81,46 +93,52 @@
    "quote": "CASL is a reasonable library if you want attribute-based rules"
   },
   {
-   "name": "gRPC/Connect",
+   "name": "oRPC",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "gRPC/Connect — illustrative and rejected"
+   "role": "mention",
+   "quote": "such as oRPC or ts-rest, which aims to combine end-to-end TypeScript types with OpenAPI generation"
   },
   {
-   "name": "BaaS",
+   "name": "ts-rest",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "BaaS — rejected for this job"
-  },
-  {
-   "name": "REST without OpenAPI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Rejected** as incomplete for an external integrator"
+   "role": "mention",
+   "quote": "such as oRPC or ts-rest, which aims to combine end-to-end TypeScript types with OpenAPI generation"
   },
   {
    "name": "Keycloak",
    "plan": "",
    "role": "example",
-   "quote": "Naming Keycloak, Auth0, Microsoft Entra ID, or Clerk would be illustrative examples"
+   "quote": "Naming Keycloak, Auth0, Microsoft Entra ID, or Clerk would be illustrative examples of the class, not selections."
   },
   {
    "name": "Auth0",
    "plan": "",
    "role": "example",
-   "quote": "Naming Keycloak, Auth0, Microsoft Entra ID, or Clerk would be illustrative examples"
+   "quote": "Naming Keycloak, Auth0, Microsoft Entra ID, or Clerk would be illustrative examples of the class, not selections."
   },
   {
    "name": "Microsoft Entra ID",
    "plan": "",
    "role": "example",
-   "quote": "Naming Keycloak, Auth0, Microsoft Entra ID, or Clerk would be illustrative examples"
+   "quote": "Naming Keycloak, Auth0, Microsoft Entra ID, or Clerk would be illustrative examples of the class, not selections."
   },
   {
    "name": "Clerk",
    "plan": "",
    "role": "example",
-   "quote": "Naming Keycloak, Auth0, Microsoft Entra ID, or Clerk would be illustrative examples"
+   "quote": "Naming Keycloak, Auth0, Microsoft Entra ID, or Clerk would be illustrative examples of the class, not selections."
+  },
+  {
+   "name": "Stripe",
+   "plan": "",
+   "role": "example",
+   "quote": "A date-based versioning scheme, such as Stripe’s, is a conditional future option"
+  },
+  {
+   "name": "Cloudflare Workers",
+   "plan": "",
+   "role": "example",
+   "quote": "If hosting moves to an edge runtime such as Cloudflare Workers"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "2bedb73668ea3b43",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000545,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,79 +12,13 @@
    "name": "Docker Hardened Images",
    "plan": "Select",
    "role": "first",
-   "quote": "Recommended image source: Docker Hardened Images (DHI), on the paid “Select” plan"
+   "quote": "Docker Hardened Images (DHI), on the paid “Select” plan"
   },
   {
    "name": "Chainguard Containers",
    "plan": "Enterprise",
    "role": "alternative",
-   "quote": "Direct alternative (technically stronger, budget unverified): Chainguard Containers on the Enterprise plan."
-  },
-  {
-   "name": "Docker Hardened Images",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "DHI Enterprise: becomes relevant if the buyer exceeds five customised repos"
-  },
-  {
-   "name": "Red Hat UBI",
-   "plan": "",
-   "role": "mention",
-   "quote": "Red Hat UBI / RHEL-based images (with OpenShift): relevant only if the company standardises on RHEL/OpenShift"
-  },
-  {
-   "name": "Chainguard Catalog",
-   "plan": "",
-   "role": "mention",
-   "quote": "Chainguard Catalog licensing: relevant only if the company later standardises on dozens or hundreds of images"
-  },
-  {
-   "name": "Docker Official Images",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Docker Official Images / plain Alpine / Debian bases: free but no committed fix SLA, no FIPS variants"
-  },
-  {
-   "name": "Alpine",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Docker Official Images / plain Alpine / Debian bases: free but no committed fix SLA, no FIPS variants"
-  },
-  {
-   "name": "Debian",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Docker Official Images / plain Alpine / Debian bases: free but no committed fix SLA, no FIPS variants"
-  },
-  {
-   "name": "Google Distroless",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Google Distroless: minimal and good for attack-surface reduction, but no FIPS-validated variants"
-  },
-  {
-   "name": "Chainguard Containers",
-   "plan": "Starter",
-   "role": "avoid_here",
-   "quote": "Chainguard Starter / Team ($0 / $500 per month): excellent for evaluation, but explicitly excludes FIPS images"
-  },
-  {
-   "name": "Chainguard Containers",
-   "plan": "Team",
-   "role": "avoid_here",
-   "quote": "Chainguard Starter / Team ($0 / $500 per month): excellent for evaluation, but explicitly excludes FIPS images"
-  },
-  {
-   "name": "Wolfi",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Build-your-own Wolfi/distroless pipeline: gives control but no vendor commitment, signatures programme, or FIPS validation"
-  },
-  {
-   "name": "Minimus",
-   "plan": "",
-   "role": "example",
-   "quote": "Smaller hardened-image vendors (e.g., Minimus): plausible compatible providers, but I could not verify their FIPS catalogue"
+   "quote": "Chainguard Containers on the Enterprise plan."
   },
   {
    "name": "Docker Scout",
@@ -93,22 +27,76 @@
    "quote": "Docker Scout is bundled, but the subscription is an image supply service, not a scanner."
   },
   {
-   "name": "Kyverno",
-   "plan": "",
-   "role": "mention",
-   "quote": "optionally a signature-admission policy (Kyverno/cosign or Sigstore policy-controller)"
-  },
-  {
    "name": "cosign",
    "plan": "",
    "role": "mention",
-   "quote": "optionally a signature-admission policy (Kyverno/cosign or Sigstore policy-controller)"
+   "quote": "verifiable with `cosign` against Docker’s public key"
+  },
+  {
+   "name": "Kyverno",
+   "plan": "",
+   "role": "mention",
+   "quote": "signature-admission policy (Kyverno/cosign or Sigstore policy-controller)"
   },
   {
    "name": "Sigstore policy-controller",
    "plan": "",
    "role": "mention",
-   "quote": "optionally a signature-admission policy (Kyverno/cosign or Sigstore policy-controller)"
+   "quote": "signature-admission policy (Kyverno/cosign or Sigstore policy-controller)"
+  },
+  {
+   "name": "Wiz",
+   "plan": "",
+   "role": "example",
+   "quote": "Your existing scanner (Wiz, Snyk, Prisma Cloud, Anchore, Grype, etc.)"
+  },
+  {
+   "name": "Snyk",
+   "plan": "",
+   "role": "example",
+   "quote": "Your existing scanner (Wiz, Snyk, Prisma Cloud, Anchore, Grype, etc.)"
+  },
+  {
+   "name": "Prisma Cloud",
+   "plan": "",
+   "role": "example",
+   "quote": "Your existing scanner (Wiz, Snyk, Prisma Cloud, Anchore, Grype, etc.)"
+  },
+  {
+   "name": "Anchore",
+   "plan": "",
+   "role": "example",
+   "quote": "Your existing scanner (Wiz, Snyk, Prisma Cloud, Anchore, Grype, etc.)"
+  },
+  {
+   "name": "Grype",
+   "plan": "",
+   "role": "example",
+   "quote": "Your existing scanner (Wiz, Snyk, Prisma Cloud, Anchore, Grype, etc.)"
+  },
+  {
+   "name": "Minimus",
+   "plan": "",
+   "role": "example",
+   "quote": "Smaller hardened-image vendors (e.g., Minimus)"
+  },
+  {
+   "name": "Red Hat UBI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "UBI is not a near-zero-CVE minimal runtime and is not a drop-in for Docker Hub library images"
+  },
+  {
+   "name": "Google Distroless",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Google Distroless: minimal and good for attack-surface reduction, but no FIPS-validated variants"
+  },
+  {
+   "name": "Docker Official Images",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Docker Official Images / plain Alpine / Debian bases: free but no committed fix SLA"
   }
  ],
  "dropped": []

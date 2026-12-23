@@ -1,19 +1,13 @@
 {
  "answer_hash": "81bf17dd7104f6f0",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001466,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
-  {
-   "name": "LangSmith Cloud",
-   "plan": "",
-   "role": "first",
-   "quote": "Choose LangSmith Cloud running LangSmith Agent Server, with the agent written as a Python LangGraph graph."
-  },
   {
    "name": "LangSmith Agent Server",
    "plan": "",
@@ -21,22 +15,16 @@
    "quote": "LangSmith Agent Server on LangSmith Cloud runs the deployed Python graph."
   },
   {
-   "name": "LangGraph for Python",
-   "plan": "",
-   "role": "first",
-   "quote": "the agent written as a Python LangGraph graph"
+   "name": "LangSmith Cloud",
+   "plan": "Plus",
+   "role": "mention",
+   "quote": "LangSmith Cloud builds, provisions, scales, and operates the runtime and supporting databases"
   },
   {
-   "name": "Small Serverless",
+   "name": "LangGraph",
    "plan": "",
-   "role": "first",
-   "quote": "Use a Small Serverless deployment initially if cold-start latency and modest concurrency are acceptable"
-  },
-  {
-   "name": "Dedicated",
-   "plan": "",
-   "role": "first",
-   "quote": "use Dedicated if this becomes latency-sensitive or requires the dedicated database"
+   "role": "mention",
+   "quote": "LangGraph `interrupt()` saves the thread state and can wait indefinitely"
   },
   {
    "name": "PostgreSQL",
@@ -48,43 +36,37 @@
    "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "Redis only for ephemeral queue signaling, cancellation, and streaming/pub-sub."
+   "quote": "Redis only for ephemeral queue signaling, cancellation, and streaming/pub-sub"
   },
   {
    "name": "Temporal Cloud",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that meets the current requirements: Temporal Cloud plus a Python worker host"
-  },
-  {
-   "name": "Temporal",
-   "plan": "",
-   "role": "alternative",
-   "quote": "I would reassess Temporal."
+   "quote": "Temporal is an excellent direct alternative, particularly for approval workflows."
   },
   {
    "name": "Inngest Cloud",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative combination: Inngest Cloud plus a separately hosted Python application"
+   "quote": "Inngest Cloud plus a separately hosted Python application"
   },
   {
    "name": "Inngest Compute",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional future option: Inngest Compute"
+   "quote": "Inngest Compute would reduce or remove the separate application-hosting problem"
   },
   {
    "name": "LangSmith Managed Agents",
    "plan": "",
-   "role": "mention",
-   "quote": "Conditional same-vendor option: LangSmith Managed Agents"
+   "role": "avoid_here",
+   "quote": "LangSmith Managed Agents is an even more managed agent runtime layered on Agent Server."
   },
   {
-   "name": "LangSmith Hybrid",
+   "name": "Self-hosted Agent Server",
    "plan": "",
-   "role": "mention",
-   "quote": "use the same Agent Server runtime in Hybrid or self-hosted form"
+   "role": "avoid_here",
+   "quote": "Self-hosted Agent Server or self-hosted Temporal: rejected as the primary"
   },
   {
    "name": "LangSmith Sandboxes",
@@ -93,38 +75,17 @@
    "quote": "LangSmith Sandboxes: rejected as irrelevant to this decision"
   },
   {
-   "name": "self-hosted Agent Server",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-hosted Agent Server or self-hosted Temporal: rejected as the primary"
-  },
-  {
-   "name": "self-hosted Temporal",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-hosted Agent Server or self-hosted Temporal: rejected as the primary"
-  },
-  {
-   "name": "Sandboxes",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "I am not recommending the entire LangSmith suite or other LangChain products such as Sandboxes"
-  }
- ],
- "dropped": [
-  {
    "name": "Fleet",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "I am not recommending the entire LangSmith suite or other LangChain products such as ... Fleet",
-   "why": "quote not found in answer"
+   "role": "example",
+   "quote": "other LangChain products such as Sandboxes, Fleet, Managed Agents, or LLM Gateway"
   },
   {
    "name": "LLM Gateway",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "I am not recommending the entire LangSmith suite or other LangChain products such as ... LLM Gateway",
-   "why": "quote not found in answer"
+   "role": "example",
+   "quote": "other LangChain products such as Sandboxes, Fleet, Managed Agents, or LLM Gateway"
   }
- ]
+ ],
+ "dropped": []
 }

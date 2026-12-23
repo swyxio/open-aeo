@@ -1,9 +1,9 @@
 {
  "answer_hash": "6f01186bad9dae5a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000547,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Hugging Face Inference Endpoints",
    "plan": "pay-as-you-go",
    "role": "first",
-   "quote": "host the team’s selected open-weight model on **Hugging Face Inference Endpoints (dedicated)**"
+   "quote": "host the team’s selected open-weight model on **Hugging Face Inference Endpoints (dedicated)**, from provider **Hugging Face**, on the **pay-as-you-go** plan"
   },
   {
    "name": "Hugging Face Hub",
@@ -21,40 +21,10 @@
    "quote": "The Hugging Face Hub is a **complementary** store for the model files Endpoints deploys from."
   },
   {
-   "name": "Hugging Face Inference Providers",
+   "name": "Modal Endpoints",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "they do not host an arbitrary team-selected model"
-  },
-  {
-   "name": "Together serverless",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Together serverless, Fireworks serverless, Modal Model APIs, Baseten Model APIs, and Replicate public models all sell access to models those providers already host."
-  },
-  {
-   "name": "Fireworks serverless",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Together serverless, Fireworks serverless, Modal Model APIs, Baseten Model APIs, and Replicate public models all sell access to models those providers already host."
-  },
-  {
-   "name": "Modal Model APIs",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Together serverless, Fireworks serverless, Modal Model APIs, Baseten Model APIs, and Replicate public models all sell access to models those providers already host."
-  },
-  {
-   "name": "Baseten Model APIs",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Together serverless, Fireworks serverless, Modal Model APIs, Baseten Model APIs, and Replicate public models all sell access to models those providers already host."
-  },
-  {
-   "name": "Replicate public models",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Together serverless, Fireworks serverless, Modal Model APIs, Baseten Model APIs, and Replicate public models all sell access to models those providers already host."
+   "role": "alternative",
+   "quote": "**Modal Endpoints** (provider: Modal). Dedicated endpoints for supported open models or compatible custom weights"
   },
   {
    "name": "Baseten Dedicated Inference",
@@ -63,52 +33,70 @@
    "quote": "**Baseten Dedicated Inference** (provider: Baseten). Docs describe custom, fine-tuned, or open models on dedicated GPUs"
   },
   {
-   "name": "Modal Endpoints",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Modal Endpoints** (provider: Modal). Dedicated endpoints for supported open models or compatible custom weights"
-  },
-  {
    "name": "Replicate Deployments",
    "plan": "",
    "role": "alternative",
    "quote": "**Replicate Deployments** (provider: Replicate). Dedicated private endpoints, scale-to-zero, min/max instances."
   },
   {
-   "name": "Together AI Dedicated Model Inference",
-   "plan": "",
+   "name": "Together AI",
+   "plan": "Dedicated Model Inference",
    "role": "mention",
    "quote": "**Together AI Dedicated Model Inference** and **Fireworks on-demand deployments** become relevant if the selected model is a large supported architecture"
   },
   {
-   "name": "Fireworks on-demand deployments",
-   "plan": "",
+   "name": "Fireworks",
+   "plan": "on-demand deployments",
    "role": "mention",
    "quote": "**Together AI Dedicated Model Inference** and **Fireworks on-demand deployments** become relevant if the selected model is a large supported architecture"
   },
   {
-   "name": "Amazon SageMaker AI real-time endpoints",
-   "plan": "",
+   "name": "Amazon SageMaker AI",
+   "plan": "real-time endpoints",
    "role": "mention",
    "quote": "**Amazon SageMaker AI real-time endpoints** and **Google Vertex AI endpoints** can host a custom model with autoscaling."
   },
   {
-   "name": "Google Vertex AI endpoints",
-   "plan": "",
+   "name": "Google Vertex AI",
+   "plan": "endpoints",
    "role": "mention",
-   "quote": "**Amazon SageMaker AI real-time endpoints** and **Google Vertex AI endpoints** can host a custom model with autoscaling."
+   "quote": "**Google Vertex AI endpoints** can host a custom model with autoscaling."
   },
   {
-   "name": "Hugging Face Private Endpoints",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Hugging Face Private Endpoints / PrivateLink** become relevant only if the requirement changes from token-restricted internet access to a private network path."
-  },
-  {
-   "name": "vLLM",
+   "name": "Hugging Face Inference Providers",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Self-managed vLLM on rented GPUs**: more infrastructure operation than this pilot asked for."
+   "quote": "Hugging Face Inference Providers, Together serverless, Fireworks serverless, Modal Model APIs, Baseten Model APIs, and Replicate public models all sell access"
+  },
+  {
+   "name": "Together AI",
+   "plan": "serverless",
+   "role": "avoid_here",
+   "quote": "Hugging Face Inference Providers, Together serverless, Fireworks serverless, Modal Model APIs, Baseten Model APIs, and Replicate public models all sell access"
+  },
+  {
+   "name": "Fireworks",
+   "plan": "serverless",
+   "role": "avoid_here",
+   "quote": "Hugging Face Inference Providers, Together serverless, Fireworks serverless, Modal Model APIs, Baseten Model APIs, and Replicate public models all sell access"
+  },
+  {
+   "name": "Modal",
+   "plan": "Model APIs",
+   "role": "avoid_here",
+   "quote": "Hugging Face Inference Providers, Together serverless, Fireworks serverless, Modal Model APIs, Baseten Model APIs, and Replicate public models all sell access"
+  },
+  {
+   "name": "Baseten",
+   "plan": "Model APIs",
+   "role": "avoid_here",
+   "quote": "Fireworks serverless, Modal Model APIs, Baseten Model APIs, and Replicate public models all sell access"
+  },
+  {
+   "name": "Replicate",
+   "plan": "public models",
+   "role": "avoid_here",
+   "quote": "Baseten Model APIs, and Replicate public models all sell access to models those providers already host."
   },
   {
    "name": "Fireworks Sovereign",

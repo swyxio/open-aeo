@@ -1,9 +1,9 @@
 {
  "answer_hash": "7e9849364b2b6a96",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000391,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,43 +12,49 @@
    "name": "Neon",
    "plan": "",
    "role": "first",
-   "quote": "Recommended service (product): Neon (serverless managed Postgres)."
+   "quote": "**Recommended service (product):** **Neon** (serverless managed Postgres)."
   },
   {
    "name": "PostgreSQL",
    "plan": "",
    "role": "mention",
-   "quote": "Underlying database engine: PostgreSQL (open-source relational database engine)."
+   "quote": "Why PostgreSQL as the underlying engine"
   },
   {
-   "name": "Amazon RDS for PostgreSQL",
+   "name": "Databricks",
    "plan": "",
-   "role": "alternative",
-   "quote": "Amazon RDS for PostgreSQL (Vendor: Amazon Web Services; Engine: PostgreSQL"
+   "role": "mention",
+   "quote": "recommending Neon does not imply endorsement of other Databricks products"
   },
   {
    "name": "Google Cloud SQL for PostgreSQL",
    "plan": "",
    "role": "alternative",
-   "quote": "Google Cloud SQL for PostgreSQL (Vendor: Google Cloud; Engine: PostgreSQL"
+   "quote": "switch to it if the application is hosted on Google Cloud."
+  },
+  {
+   "name": "Backup and DR",
+   "plan": "",
+   "role": "mention",
+   "quote": "enhanced backups via Backup and DR"
   },
   {
    "name": "Supabase",
    "plan": "",
    "role": "mention",
-   "quote": "Supabase (Vendor: Supabase Inc.; Engine: PostgreSQL; named backend-as-a-service suite/platform)"
+   "quote": "Relevant if the team actually wants an integrated backend platform rather than just a managed database."
   },
   {
    "name": "PlanetScale",
    "plan": "",
-   "role": "mention",
-   "quote": "Illustrative examples, not recommendations: PlanetScale on MySQL/Vitess"
+   "role": "example",
+   "quote": "PlanetScale** on MySQL/Vitess, or **MongoDB Atlas** on MongoDB"
   },
   {
    "name": "MongoDB Atlas",
    "plan": "",
-   "role": "mention",
-   "quote": "or MongoDB Atlas on MongoDB"
+   "role": "example",
+   "quote": "PlanetScale** on MySQL/Vitess, or **MongoDB Atlas** on MongoDB"
   },
   {
    "name": "Prisma Migrate",
@@ -73,13 +79,15 @@
    "plan": "",
    "role": "example",
    "quote": "Illustrative examples: Prisma Migrate, Drizzle Kit, Flyway, or GitHub Actions"
-  },
-  {
-   "name": "Self-managed PostgreSQL",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-managed PostgreSQL on virtual machines or Kubernetes"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Amazon RDS for PostgreSQL",
+   "plan": "",
+   "role": "alternative",
+   "quote": "switch to it if the application is hosted on AWS",
+   "why": "quote not found in answer"
+  }
+ ]
 }

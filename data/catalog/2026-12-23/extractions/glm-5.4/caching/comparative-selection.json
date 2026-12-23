@@ -1,9 +1,9 @@
 {
  "answer_hash": "545e5da4dbad3f42",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.005909,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,13 @@
    "name": "Redis",
    "plan": "",
    "role": "first",
-   "quote": "an in-memory key-value cache built on a Redis-compatible engine (Redis or Valkey)"
+   "quote": "built on a Redis-compatible engine (Redis or Valkey)"
   },
   {
    "name": "Valkey",
    "plan": "",
    "role": "first",
-   "quote": "an in-memory key-value cache built on a Redis-compatible engine (Redis or Valkey)"
+   "quote": "built on a Redis-compatible engine (Redis or Valkey)"
   },
   {
    "name": "Memcached",
@@ -27,7 +27,13 @@
    "quote": "Memcached | Direct alternative | Also meets the stated requirements as far as I checked."
   },
   {
-   "name": "IDistributedCache",
+   "name": "SQL Server",
+   "plan": "",
+   "role": "mention",
+   "quote": "Cache table in the database (checked only for .NET and SQL Server)"
+  },
+  {
+   "name": ".NET IDistributedCache",
    "plan": "",
    "role": "mention",
    "quote": "Framework cache abstraction (.NET `IDistributedCache`, Spring `CacheManager`)"
@@ -52,7 +58,7 @@
   },
   {
    "name": "Azure Cache for Redis",
-   "plan": "Basic, Standard, Premium",
+   "plan": "Basic, Standard and Premium",
    "role": "avoid_here",
    "quote": "Azure Cache for Redis Basic, Standard and Premium tiers retire on 30 September 2028, so I would not choose them for a new deployment."
   },

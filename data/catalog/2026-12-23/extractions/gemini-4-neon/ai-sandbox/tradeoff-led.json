@@ -1,102 +1,72 @@
 {
  "answer_hash": "2fab5a72862f1f6f",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000536,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "E2B Sandboxes",
-   "plan": "Hobby",
+   "plan": "",
    "role": "first",
-   "quote": "Selected External Offering (Preferred Candidate): E2B Sandboxes accessed via the E2B Code Interpreter SDK"
+   "quote": "**E2B Sandboxes** accessed via the **E2B Code Interpreter SDK**"
   },
   {
    "name": "E2B Code Interpreter SDK",
    "plan": "",
    "role": "first",
-   "quote": "E2B Sandboxes accessed via the E2B Code Interpreter SDK"
+   "quote": "accessed via the **E2B Code Interpreter SDK**"
   },
   {
    "name": "Modal Sandboxes",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct Alternative | Modal Sandboxes (vendor: Modal"
+   "quote": "**Modal Sandboxes** (vendor: **Modal**; plan: Starter $0/mo + $30 included credits, up to 3 seats"
   },
   {
    "name": "Daytona Sandboxes",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct Alternative (with caveat) | Daytona Sandboxes (vendor: Daytona"
+   "quote": "**Daytona Sandboxes** (vendor: **Daytona**; pay-as-you-go)"
   },
   {
    "name": "Fly.io Sprites",
    "plan": "",
    "role": "mention",
-   "quote": "Fly.io Sprites / Fly Machines (vendor: Fly.io)"
+   "quote": "long-lived user workspaces (Sprites) or you want lower-level VM control"
   },
   {
    "name": "Fly Machines",
    "plan": "",
    "role": "mention",
-   "quote": "Fly.io Sprites / Fly Machines (vendor: Fly.io)"
+   "quote": "or you want lower-level VM control and are willing to own more orchestration/egress glue (Machines)"
   },
   {
    "name": "AWS Bedrock AgentCore Code Interpreter",
    "plan": "",
-   "role": "mention",
-   "quote": "AWS Bedrock AgentCore Code Interpreter, Azure Container Apps Dynamic Sessions, Google Cloud Run"
+   "role": "example",
+   "quote": "e.g., AWS Bedrock AgentCore Code Interpreter, Azure Container Apps Dynamic Sessions, Google Cloud Run"
   },
   {
    "name": "Azure Container Apps Dynamic Sessions",
    "plan": "",
-   "role": "mention",
-   "quote": "AWS Bedrock AgentCore Code Interpreter, Azure Container Apps Dynamic Sessions, Google Cloud Run"
+   "role": "example",
+   "quote": "e.g., AWS Bedrock AgentCore Code Interpreter, Azure Container Apps Dynamic Sessions, Google Cloud Run"
   },
   {
    "name": "Google Cloud Run",
    "plan": "",
-   "role": "mention",
-   "quote": "AWS Bedrock AgentCore Code Interpreter, Azure Container Apps Dynamic Sessions, Google Cloud Run"
-  },
-  {
-   "name": "Firecracker",
-   "plan": "",
-   "role": "mention",
-   "quote": "Self-Hosted Firecracker / Kata Containers / gVisor"
-  },
-  {
-   "name": "Kata Containers",
-   "plan": "",
-   "role": "mention",
-   "quote": "Self-Hosted Firecracker / Kata Containers / gVisor"
-  },
-  {
-   "name": "gVisor",
-   "plan": "",
-   "role": "mention",
-   "quote": "Self-Hosted Firecracker / Kata Containers / gVisor"
-  },
-  {
-   "name": "S3-compatible bucket",
-   "plan": "",
-   "role": "mention",
-   "quote": "Temporary Object Storage (e.g., S3-compatible bucket with short lifecycle TTL)"
-  },
-  {
-   "name": "Docker containers",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Standard shared-kernel Docker containers | Rejected because untrusted model-generated code shares the host Linux kernel"
+   "role": "example",
+   "quote": "e.g., AWS Bedrock AgentCore Code Interpreter, Azure Container Apps Dynamic Sessions, Google Cloud Run"
   },
   {
    "name": "RestrictedPython",
    "plan": "",
    "role": "avoid_here",
-   "quote": "In-process Python sandboxing (exec() / RestrictedPython) or pure WebAssembly/Pyodide"
+   "quote": "`RestrictedPython`/`exec()` is unsafe for untrusted code"
   },
   {
    "name": "Pyodide",

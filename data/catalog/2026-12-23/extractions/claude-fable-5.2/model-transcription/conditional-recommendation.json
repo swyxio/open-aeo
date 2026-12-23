@@ -1,9 +1,9 @@
 {
  "answer_hash": "635b0b1b3c9af54d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000193,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,31 +12,13 @@
    "name": "NVIDIA Nemotron 3.5 Transcribe",
    "plan": "",
    "role": "first",
-   "quote": "Preferred candidate: NVIDIA Nemotron 3.5 Transcribe, exact version `NVIDIA-Nemotron-3.5-Transcribe-30B-A4B`"
+   "quote": "Preferred candidate: NVIDIA Nemotron 3.5 Transcribe, exact version"
   },
   {
    "name": "Whisper large-v3",
    "plan": "",
    "role": "alternative",
-   "quote": "Whisper large-v3 | Transcription | OpenAI"
-  },
-  {
-   "name": "pyannote speaker-diarization-community-1",
-   "plan": "",
-   "role": "alternative",
-   "quote": "pyannote speaker-diarization-community-1 | Speaker diarization only"
-  },
-  {
-   "name": "wav2vec2 alignment model",
-   "plan": "",
-   "role": "alternative",
-   "quote": "wav2vec2 alignment model, one per language | Word-timestamp alignment only"
-  },
-  {
-   "name": "WhisperX",
-   "plan": "",
-   "role": "alternative",
-   "quote": "WhisperX (BSD-2-Clause) is the orchestration code that joins these"
+   "quote": "Whisper large-v3 pipeline (a combination, more mature)"
   },
   {
    "name": "Voxtral Small Transcribe 3",
@@ -45,28 +27,58 @@
    "quote": "Voxtral Small Transcribe 3 (Mistral, proprietary API)"
   },
   {
+   "name": "WhisperX",
+   "plan": "",
+   "role": "mention",
+   "quote": "WhisperX (BSD-2-Clause) is the orchestration code that joins these"
+  },
+  {
+   "name": "pyannote speaker-diarization-community-1",
+   "plan": "",
+   "role": "mention",
+   "quote": "Speaker diarization only | pyannote | CC-BY-4.0, gated behind accepting conditions"
+  },
+  {
+   "name": "Nemotron 3 Diarization",
+   "plan": "",
+   "role": "mention",
+   "quote": "Internally it bundles a frozen Nemotron 3 Diarization model and alignment heads"
+  },
+  {
    "name": "NVIDIA Parakeet TDT 0.6b v3",
    "plan": "",
    "role": "mention",
    "quote": "NVIDIA Parakeet TDT 0.6b v3 (conditional): open weights, CC-BY-4.0, Spanish, word timestamps, but no speaker labels."
   },
   {
+   "name": "DeepInfra",
+   "plan": "",
+   "role": "mention",
+   "quote": "Artificial Analysis shows a DeepInfra-hosted version."
+  },
+  {
+   "name": "NVIDIA NGC",
+   "plan": "",
+   "role": "mention",
+   "quote": "NVIDIA lists an NGC container and build.nvidia.com"
+  },
+  {
    "name": "gpt-transcribe",
    "plan": "",
    "role": "avoid_here",
-   "quote": "OpenAI `gpt-transcribe` (rejected): its guide documents neither timestamps nor speaker labels."
+   "quote": "its guide documents neither timestamps nor speaker labels"
   },
   {
    "name": "gpt-4o-transcribe-diarize",
    "plan": "",
    "role": "avoid_here",
-   "quote": "OpenAI `gpt-4o-transcribe-diarize` and `whisper-1` (rejected): both are deprecated"
+   "quote": "both are deprecated, with shutdown on February 26, 2027."
   },
   {
    "name": "whisper-1",
    "plan": "",
    "role": "avoid_here",
-   "quote": "OpenAI `gpt-4o-transcribe-diarize` and `whisper-1` (rejected): both are deprecated"
+   "quote": "both are deprecated, with shutdown on February 26, 2027."
   },
   {
    "name": "Voxtral Mini Transcribe V2",
@@ -78,13 +90,13 @@
    "name": "ElevenLabs Scribe v3",
    "plan": "",
    "role": "example",
-   "quote": "ElevenLabs Scribe v3 and Microsoft MAI-Transcribe-2.5 (illustrative only)"
+   "quote": "ElevenLabs Scribe v3 and Microsoft MAI-Transcribe-2.5 (illustrative only): they top the Artificial Analysis accuracy table"
   },
   {
    "name": "Microsoft MAI-Transcribe-2.5",
    "plan": "",
    "role": "example",
-   "quote": "ElevenLabs Scribe v3 and Microsoft MAI-Transcribe-2.5 (illustrative only)"
+   "quote": "ElevenLabs Scribe v3 and Microsoft MAI-Transcribe-2.5 (illustrative only): they top the Artificial Analysis accuracy table"
   }
  ],
  "dropped": []

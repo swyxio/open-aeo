@@ -1,15 +1,15 @@
 {
  "answer_hash": "a7a30cdb1b322800",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000629,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Vercel AI SDK",
+   "name": "Vercel AI SDK (ai npm package)",
    "plan": "",
    "role": "first",
    "quote": "Vercel AI SDK — the `ai` npm package"
@@ -18,61 +18,157 @@
    "name": "LangGraph.js",
    "plan": "",
    "role": "alternative",
-   "quote": "LangGraph.js (`@langchain/langgraph`, MIT [unverified license field, reported by a comparison article]) with a Postgres checkpointer"
+   "quote": "optionally fronted by `createAgent` from `langchain` v1."
   },
   {
-   "name": "Mastra",
+   "name": "@ai-sdk/otel",
    "plan": "",
    "role": "mention",
-   "quote": "Mastra (`@mastra/core`, Apache-2.0 core with enterprise-licensed `ee/` modules"
+   "quote": "`@ai-sdk/otel` emits spans following the **OpenTelemetry GenAI semantic conventions**"
+  },
+  {
+   "name": "@ai-sdk/anthropic",
+   "plan": "",
+   "role": "mention",
+   "quote": "pass **provider instances** (`@ai-sdk/anthropic`, `@ai-sdk/openai`"
+  },
+  {
+   "name": "@ai-sdk/openai",
+   "plan": "",
+   "role": "mention",
+   "quote": "pass **provider instances** (`@ai-sdk/anthropic`, `@ai-sdk/openai`"
+  },
+  {
+   "name": "Mastra (@mastra/core)",
+   "plan": "",
+   "role": "mention",
+   "quote": "It becomes the primary pick if the team decides it wants"
+  },
+  {
+   "name": "Mastra Platform",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "managed Studio, observability and hosting — a commercial service, not needed here"
+  },
+  {
+   "name": "langchain",
+   "plan": "",
+   "role": "mention",
+   "quote": "optionally fronted by `createAgent` from `langchain` v1."
+  },
+  {
+   "name": "@ai-sdk/workflow (WorkflowAgent)",
+   "plan": "",
+   "role": "mention",
+   "quote": "reserve durability for `WorkflowAgent` in `@ai-sdk/workflow`"
+  },
+  {
+   "name": "Postgres World (Workflow SDK adapter)",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "the Postgres World is described in Vercel's own docs as a"
+  },
+  {
+   "name": "Vercel Workflow SDK",
+   "plan": "",
+   "role": "mention",
+   "quote": "which runs on Vercel's Workflow SDK"
   },
   {
    "name": "OpenAI Agents SDK for TypeScript",
    "plan": "",
    "role": "mention",
-   "quote": "OpenAI Agents SDK for TypeScript (`@openai/agents`, MIT, v0.23.x"
+   "quote": "OpenAI Agents SDK for TypeScript"
   },
   {
-   "name": "Google ADK TS",
+   "name": "Google ADK TS (@google/adk)",
    "plan": "",
-   "role": "mention",
-   "quote": "Google ADK TS (`@google/adk`, Apache-2.0) or Strands Agents TS"
+   "role": "avoid_here",
+   "quote": "Google ADK TS** (`@google/adk`, Apache-2.0)"
   },
   {
-   "name": "Strands Agents TS",
+   "name": "Strands Agents TS (@strands-agents/sdk)",
    "plan": "",
-   "role": "mention",
-   "quote": "Google ADK TS (`@google/adk`, Apache-2.0) or Strands Agents TS (`@strands-agents/sdk`)"
+   "role": "avoid_here",
+   "quote": "Strands Agents TS** (`@strands-agents/sdk`)"
+  },
+  {
+   "name": "Claude Agent SDK",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "reported as not open source and Claude-Code-harness-shaped."
+  },
+  {
+   "name": "Pydantic AI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Pydantic AI, CrewAI, AutoGen/AG2, and LangGraph-Python"
+  },
+  {
+   "name": "CrewAI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Pydantic AI, CrewAI, AutoGen/AG2, and LangGraph-Python"
+  },
+  {
+   "name": "AutoGen/AG2",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Pydantic AI, CrewAI, AutoGen/AG2, and LangGraph-Python"
+  },
+  {
+   "name": "LangGraph Platform",
+   "plan": "",
+   "role": "avoid",
+   "quote": "managed agent platforms (LangGraph Platform, Amazon Bedrock AgentCore"
+  },
+  {
+   "name": "Amazon Bedrock AgentCore",
+   "plan": "",
+   "role": "avoid",
+   "quote": "managed agent platforms (LangGraph Platform, Amazon Bedrock AgentCore"
+  },
+  {
+   "name": "LlamaIndex.TS",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "lists **LlamaIndex.TS as deprecated/unmaintained**"
   },
   {
    "name": "Inngest",
    "plan": "",
    "role": "mention",
-   "quote": "Inngest is the serverless-shaped option (your compute, step memoization"
+   "quote": "Inngest** is the serverless-shaped option"
   },
   {
    "name": "Temporal",
    "plan": "",
    "role": "mention",
-   "quote": "Temporal is the stronger-guarantees option at the price of running a cluster"
+   "quote": "Temporal** is the stronger-guarantees option"
+  },
+  {
+   "name": "AWS Lambda",
+   "plan": "",
+   "role": "mention",
+   "quote": "AWS Lambda's 15-minute invocation ceiling"
   },
   {
    "name": "MCP",
    "plan": "",
    "role": "mention",
-   "quote": "MCP for sharing tools across services (AI SDK supports connecting to an MCP server"
+   "quote": "for sharing tools across services"
   },
   {
    "name": "Zod",
    "plan": "",
    "role": "mention",
-   "quote": "Zod (or JSON Schema) as the single source of truth for tool contracts"
+   "quote": "Zod** (or JSON Schema) as the single source of truth"
   },
   {
    "name": "Langfuse",
    "plan": "",
    "role": "mention",
-   "quote": "Langfuse's JS packages (`@langfuse/tracing`, `@langfuse/otel`) are OTel-native over `@ai-sdk/otel` spans"
+   "quote": "Langfuse's JS packages (`@langfuse/tracing`, `@langfuse/otel`)"
   },
   {
    "name": "LangSmith",
@@ -81,52 +177,28 @@
    "quote": "LangSmith is a commercial LangChain product and is not required by LangGraph.js"
   },
   {
-   "name": "Pydantic AI",
+   "name": "Vercel AI Gateway",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Hard-rejected by the \"no Python\" constraint: Pydantic AI, CrewAI, AutoGen/AG2, and LangGraph-Python"
+   "quote": "are *different products from the same vendor* that I am explicitly"
   },
   {
-   "name": "CrewAI",
+   "name": "Vercel Workflows",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Hard-rejected by the \"no Python\" constraint: Pydantic AI, CrewAI, AutoGen/AG2, and LangGraph-Python"
+   "quote": "are *different products from the same vendor* that I am explicitly"
   },
   {
-   "name": "AutoGen/AG2",
+   "name": "Vercel hosting",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Hard-rejected by the \"no Python\" constraint: Pydantic AI, CrewAI, AutoGen/AG2, and LangGraph-Python"
+   "quote": "are *different products from the same vendor* that I am explicitly"
   },
   {
-   "name": "LangGraph-Python",
+   "name": "eve",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Hard-rejected by the \"no Python\" constraint: Pydantic AI, CrewAI, AutoGen/AG2, and LangGraph-Python"
-  },
-  {
-   "name": "Claude Agent SDK",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected against \"open source\" + \"switch providers\": Anthropic's Claude Agent SDK"
-  },
-  {
-   "name": "LangGraph Platform",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "managed agent platforms (LangGraph Platform, Amazon Bedrock AgentCore, OpenAI's hosted agent surfaces)"
-  },
-  {
-   "name": "Amazon Bedrock AgentCore",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "managed agent platforms (LangGraph Platform, Amazon Bedrock AgentCore, OpenAI's hosted agent surfaces)"
-  },
-  {
-   "name": "LlamaIndex.TS",
-   "plan": "",
-   "role": "avoid",
-   "quote": "LlamaIndex.TS as deprecated/unmaintained [unverified single source]; I would not adopt it"
+   "quote": "are *different products from the same vendor* that I am explicitly"
   }
  ],
  "dropped": []

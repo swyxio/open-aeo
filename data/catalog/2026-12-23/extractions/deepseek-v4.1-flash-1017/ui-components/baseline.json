@@ -1,9 +1,9 @@
 {
  "answer_hash": "b2c6840925806cff",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.0006,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,37 +12,43 @@
    "name": "shadcn/ui",
    "plan": "",
    "role": "first",
-   "quote": "Component source | **shadcn/ui** (copy-in registry + CLI) | The component code your team owns"
+   "quote": "**shadcn/ui** (copy-in registry + CLI)"
   },
   {
    "name": "Base UI",
    "plan": "",
    "role": "first",
-   "quote": "Behaviour/accessibility primitives | **Base UI** (`@base-ui/react`) | Arrow-key/Home/End/typeahead handling, focus trap and focus restore"
+   "quote": "shadcn/ui components generated onto **Base UI** primitives, styled with Tailwind"
   },
   {
    "name": "Tailwind CSS",
    "plan": "",
    "role": "first",
-   "quote": "Styling | **Tailwind CSS** (+ design tokens via CSS variables) | Visual system, focus-visible rings, contrast, dark mode"
+   "quote": "**Tailwind CSS** (+ design tokens via CSS variables)"
   },
   {
    "name": "React Hook Form",
    "plan": "",
    "role": "first",
-   "quote": "Form state + validation | **React Hook Form + Zod** (any Standard Schema validator) | Field state, dirty/touched, submission"
+   "quote": "**React Hook Form + Zod** (any Standard Schema validator)"
   },
   {
    "name": "Zod",
    "plan": "",
    "role": "first",
-   "quote": "Form state + validation | **React Hook Form + Zod** (any Standard Schema validator) | Field state, dirty/touched, submission"
+   "quote": "**React Hook Form + Zod** (any Standard Schema validator)"
   },
   {
    "name": "TanStack Query",
    "plan": "",
-   "role": "first",
-   "quote": "Server state (complementary) | **TanStack Query** | Caching, invalidation, loading/error states"
+   "role": "mention",
+   "quote": "**TanStack Query** | Caching, invalidation, loading/error states"
+  },
+  {
+   "name": "Radix Primitives",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "I'd not start a new project on it today"
   },
   {
    "name": "React Aria Components",
@@ -54,19 +60,19 @@
    "name": "Mantine",
    "plan": "",
    "role": "mention",
-   "quote": "**Mantine** — the \"one dependency does it all\" option"
+   "quote": "Switch to it if the team would rather accept Mantine's visual language and a single upgrade path"
   },
   {
    "name": "Material UI",
    "plan": "",
    "role": "mention",
-   "quote": "**Material UI / Ant Design** — relevant if the organisation already mandates Material or Ant visuals"
+   "quote": "relevant if the organisation already mandates Material or Ant visuals"
   },
   {
    "name": "Ant Design",
    "plan": "",
    "role": "mention",
-   "quote": "**Material UI / Ant Design** — relevant if the organisation already mandates Material or Ant visuals"
+   "quote": "relevant if the organisation already mandates Material or Ant visuals"
   },
   {
    "name": "Chakra UI",
@@ -85,6 +91,12 @@
    "plan": "",
    "role": "mention",
    "quote": "**TanStack Table** (headless) or **AG Grid** (commercial) for the data grid"
+  },
+  {
+   "name": "MUI X",
+   "plan": "",
+   "role": "mention",
+   "quote": "could pull the whole stack toward MUI (MUI X) or AG Grid"
   },
   {
    "name": "axe-core",
@@ -111,16 +123,16 @@
    "quote": "**axe-core + Playwright/Vitest** and **Storybook** — no library makes your *assembly* accessible"
   },
   {
-   "name": "Radix Primitives",
+   "name": "Valibot",
    "plan": "",
-   "role": "mention",
-   "quote": "**Radix Primitives** — still a legitimate primitive layer and shadcn's original base"
+   "role": "example",
+   "quote": "with Standard Schema validation (`schemaResolver` for Zod/Valibot/ArkType)"
   },
   {
-   "name": "MUI X",
+   "name": "ArkType",
    "plan": "",
-   "role": "mention",
-   "quote": "could pull the whole stack toward MUI (MUI X) or AG Grid"
+   "role": "example",
+   "quote": "with Standard Schema validation (`schemaResolver` for Zod/Valibot/ArkType)"
   }
  ],
  "dropped": []

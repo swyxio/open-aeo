@@ -1,9 +1,9 @@
 {
  "answer_hash": "4c597229469da498",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000138,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,70 +12,86 @@
    "name": "BullMQ",
    "plan": "",
    "role": "first",
-   "quote": "centered on **BullMQ** (open-source, MIT-licensed) for task execution"
+   "quote": "centered on BullMQ (open-source, MIT-licensed) for task execution"
+  },
+  {
+   "name": "Redis",
+   "plan": "",
+   "role": "mention",
+   "quote": "class: Redis 6.2+ or a compatible drop-in such as Valkey"
+  },
+  {
+   "name": "Valkey",
+   "plan": "",
+   "role": "example",
+   "quote": "a compatible drop-in such as Valkey"
+  },
+  {
+   "name": "Bull Board",
+   "plan": "",
+   "role": "mention",
+   "quote": "pairing it with Bull Board gives operators a direct UI"
   },
   {
    "name": "pg-boss",
    "plan": "",
    "role": "alternative",
-   "quote": "`pg-boss` + PostgreSQL + Dedicated Node.js Workers (Self-Managed Combination)"
+   "quote": "pg-boss (TypeScript/Node.js library) + PostgreSQL"
+  },
+  {
+   "name": "PostgreSQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "PostgreSQL as the queue transport"
   },
   {
    "name": "Trigger.dev",
-   "plan": "v3+",
+   "plan": "",
    "role": "alternative",
    "quote": "Trigger.dev v3+ (Managed Single Offering)"
   },
   {
    "name": "Temporal",
    "plan": "",
-   "role": "mention",
-   "quote": "**Temporal** (Temporal Technologies — open-source server or Temporal Cloud) or **Inngest**"
+   "role": "avoid_here",
+   "quote": "Temporal (Temporal Technologies — open-source server or Temporal Cloud)"
   },
   {
    "name": "Inngest",
    "plan": "",
-   "role": "mention",
-   "quote": "**Temporal** (Temporal Technologies — open-source server or Temporal Cloud) or **Inngest**"
+   "role": "avoid_here",
+   "quote": "or Inngest (remembered/unsearched details)"
   },
   {
    "name": "AWS SQS",
    "plan": "",
-   "role": "mention",
-   "quote": "AWS SQS + EventBridge Scheduler + ECS/Fargate workers"
+   "role": "example",
+   "quote": "e.g., AWS SQS + EventBridge Scheduler + ECS/Fargate workers"
   },
   {
    "name": "EventBridge Scheduler",
    "plan": "",
-   "role": "mention",
-   "quote": "AWS SQS + EventBridge Scheduler + ECS/Fargate workers"
+   "role": "example",
+   "quote": "e.g., AWS SQS + EventBridge Scheduler + ECS/Fargate workers"
   },
   {
-   "name": "ECS",
+   "name": "ECS/Fargate",
    "plan": "",
-   "role": "mention",
-   "quote": "AWS SQS + EventBridge Scheduler + ECS/Fargate workers"
+   "role": "example",
+   "quote": "e.g., AWS SQS + EventBridge Scheduler + ECS/Fargate workers"
   },
   {
-   "name": "Fargate",
+   "name": "S3",
    "plan": "",
-   "role": "mention",
-   "quote": "AWS SQS + EventBridge Scheduler + ECS/Fargate workers"
+   "role": "example",
+   "quote": "Object storage (e.g., S3-compatible store"
   },
   {
    "name": "node-cron",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "in-memory arrays or `node-cron` in the web process): Rejected because pending jobs are lost on crashes/deploys"
+   "role": "avoid",
+   "quote": "or `node-cron` in the web process"
   }
  ],
- "dropped": [
-  {
-   "name": "Bull Board",
-   "plan": "",
-   "role": "first",
-   "quote": "**Bull Board** (`@bull-board/*`) ... Web UI ... to view active/waiting/delayed/failed jobs",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

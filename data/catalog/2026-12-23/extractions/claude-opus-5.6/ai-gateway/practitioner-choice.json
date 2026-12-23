@@ -1,16 +1,16 @@
 {
  "answer_hash": "048e591cd2d768b7",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000416,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "OpenRouter",
-   "plan": "Standard",
+   "plan": "pay-as-you-go Standard",
    "role": "first",
    "quote": "Choice: OpenRouter, on the pay-as-you-go Standard plan, configured with your own provider keys (BYOK)."
   },
@@ -23,12 +23,12 @@
   {
    "name": "Vercel AI Gateway",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Vercel AI Gateway fits if you buy tokens through Vercel"
   },
   {
    "name": "Bifrost",
-   "plan": "",
+   "plan": "self-hosted",
    "role": "mention",
    "quote": "Bifrost (self-hosted): consider it if prompts or keys can't pass through a hosted intermediary."
   },
@@ -40,16 +40,18 @@
   },
   {
    "name": "LiteLLM",
-   "plan": "",
+   "plan": "self-hosted",
    "role": "avoid_here",
    "quote": "LiteLLM (self-hosted): a natural candidate by category, but I wouldn't start there now."
-  },
-  {
-   "name": "Direct implementation",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Direct implementation: reasonable for two providers, one service and loose budgets."
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Workers Logs",
+   "plan": "",
+   "role": "mention",
+   "quote": "New customers' logs follow Workers Logs, which has a 7-day maximum retention",
+   "why": "quote not found in answer"
+  }
+ ]
 }

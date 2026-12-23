@@ -1,60 +1,84 @@
 {
  "answer_hash": "87837e63af6550f4",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000627,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "RunPod Pods",
-   "plan": "Secure Cloud on-demand",
+   "plan": "Secure Cloud",
    "role": "first",
-   "quote": "Primary selection (compute) | RunPod — \"Pods\" on the Secure Cloud tier, on-demand, pay-as-you-go credits"
+   "quote": "**RunPod — \"Pods\" on the Secure Cloud tier, on-demand, pay-as-you-go credits**"
   },
   {
    "name": "Modal",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that also meets the current requirements: Modal"
+   "quote": "Modal is not a fallback; it satisfies every stated requirement"
   },
   {
-   "name": "Nebius preemptible VMs",
-   "plan": "",
+   "name": "Nebius",
+   "plan": "preemptible VMs",
    "role": "mention",
-   "quote": "Nebius preemptible VMs. Switch condition: you get checkpoint-resume working and cost-per-experiment dominates everything else."
+   "quote": "Nebius preemptible VMs. Switch condition: you get checkpoint-resume working"
   },
   {
    "name": "Vast.ai",
-   "plan": "",
+   "plan": "marketplace",
    "role": "mention",
-   "quote": "Vast.ai (marketplace). Switch condition: you need maximum GPU-hours per dollar for throwaway runs"
+   "quote": "Vast.ai (marketplace). Switch condition: you need maximum GPU-hours per dollar"
   },
   {
-   "name": "AWS GPU VMs",
-   "plan": "",
+   "name": "AWS",
+   "plan": "GPU VMs",
    "role": "mention",
-   "quote": "AWS / Google Cloud / Azure GPU VMs. Switch condition: the data, IAM, invoicing/procurement or audit requirements already live in a hyperscaler"
+   "quote": "At those rates $5,000 buys ~730 (AWS) to ~450 (GCP) GPU-hours"
   },
   {
-   "name": "Google Cloud GPU VMs",
-   "plan": "",
+   "name": "Google Cloud",
+   "plan": "GPU VMs",
    "role": "mention",
-   "quote": "AWS / Google Cloud / Azure GPU VMs. Switch condition: the data, IAM, invoicing/procurement or audit requirements already live in a hyperscaler"
+   "quote": "At those rates $5,000 buys ~730 (AWS) to ~450 (GCP) GPU-hours"
   },
   {
-   "name": "Azure GPU VMs",
-   "plan": "",
+   "name": "Azure",
+   "plan": "GPU VMs",
    "role": "mention",
-   "quote": "AWS / Google Cloud / Azure GPU VMs. Switch condition: the data, IAM, invoicing/procurement or audit requirements already live in a hyperscaler"
+   "quote": "Azure ~$6.98 (NC40ads H100 v5) to $12.29 (ND H100 v5)"
   },
   {
-   "name": "Lambda on-demand instances",
-   "plan": "",
+   "name": "Lambda",
+   "plan": "on-demand instances",
    "role": "mention",
-   "quote": "Lambda on-demand instances. Switch condition: you want full VMs with a preinstalled ML stack and no driver setup"
+   "quote": "Lambda on-demand instances. Switch condition: you want full VMs"
+  },
+  {
+   "name": "CoreWeave",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "rejected for this job (not as a company)"
+  },
+  {
+   "name": "Together",
+   "plan": "dedicated GPU clusters",
+   "role": "mention",
+   "quote": "Together's *dedicated GPU clusters* ($3.99–$5.49/GPU-h H100/H200) are compute, not an API"
+  },
+  {
+   "name": "Replicate",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Hosted model APIs (Together/Replicate/OpenAI-style endpoints"
+  },
+  {
+   "name": "OpenAI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Hosted model APIs (Together/Replicate/OpenAI-style endpoints"
   },
   {
    "name": "ghcr.io",
@@ -93,28 +117,10 @@
    "quote": "Illustrative examples only, not selections: Cloudflare R2, Backblaze B2, an S3 bucket."
   },
   {
-   "name": "S3",
+   "name": "SkyPilot",
    "plan": "",
    "role": "example",
-   "quote": "Illustrative examples only, not selections: Cloudflare R2, Backblaze B2, an S3 bucket."
-  },
-  {
-   "name": "CoreWeave",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "CoreWeave — rejected for this job (not as a company): H100 is sold as 8-GPU HGX nodes"
-  },
-  {
-   "name": "Together",
-   "plan": "",
-   "role": "mention",
-   "quote": "Together's dedicated GPU clusters ($3.99–$5.49/GPU-h H100/H200) are compute, not an API"
-  },
-  {
-   "name": "Lambda 1-Click Clusters",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Reserved clusters / 2-week-minimum products generally (Lambda 1-Click Clusters, CoreWeave contracts, Nebius committed quotes) — wrong shape for experimentation"
+   "quote": "that SkyPilot-style tools exist for cross-provider spot orchestration"
   }
  ],
  "dropped": []

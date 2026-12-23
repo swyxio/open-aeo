@@ -1,9 +1,9 @@
 {
  "answer_hash": "80bda178ce81b0b7",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.00274,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,46 +15,16 @@
    "quote": "I recommend **llama.cpp**, the open-source inference engine from the ggml-org project"
   },
   {
-   "name": "llama-server",
-   "plan": "",
-   "role": "mention",
-   "quote": "used through its `llama-server` tool"
-  },
-  {
    "name": "MLX",
    "plan": "",
    "role": "alternative",
    "quote": "**MLX, via Apple's `mlx-lm` package.** It is an Apple-Silicon-only framework with unified memory"
   },
   {
-   "name": "mlx-lm",
-   "plan": "",
-   "role": "mention",
-   "quote": "MLX, via Apple's `mlx-lm` package. It is an Apple-Silicon-only framework"
-  },
-  {
-   "name": "mlx_lm.server",
-   "plan": "",
-   "role": "mention",
-   "quote": "`mlx_lm.server` provides an OpenAI-compatible API bound to localhost"
-  },
-  {
-   "name": "Metal",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Metal** is Apple's GPU API. llama.cpp and MLX both use it"
-  },
-  {
-   "name": "LM Studio",
-   "plan": "",
-   "role": "mention",
-   "quote": "A desktop chat interface** (for example LM Studio) is optional and sits on top of a runtime"
-  },
-  {
    "name": "Ollama",
    "plan": "",
-   "role": "alternative",
-   "quote": "**Ollama** becomes attractive if the developer wants one-command model management and a simpler CLI over raw llama.cpp."
+   "role": "mention",
+   "quote": "**Ollama** becomes attractive if the developer wants one-command model management"
   },
   {
    "name": "MLC-LLM",
@@ -69,10 +39,22 @@
    "quote": "**vLLM on NVIDIA hardware** is a server-only option and is out of scope unless the hardware changes."
   },
   {
+   "name": "Metal",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Metal** is Apple's GPU API. llama.cpp and MLX both use it"
+  },
+  {
+   "name": "LM Studio",
+   "plan": "",
+   "role": "mention",
+   "quote": "(for example LM Studio) is optional and sits on top of a runtime"
+  },
+  {
    "name": "PyTorch MPS",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**PyTorch MPS** as the runtime: the preprint reported memory limits that made it unsuitable for larger models on Apple Silicon."
+   "quote": "**PyTorch MPS** as the runtime: the preprint reported memory limits that made it unsuitable"
   },
   {
    "name": "Candle",

@@ -1,9 +1,9 @@
 {
  "answer_hash": "95ce34649ff87e52",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000328,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,31 +12,37 @@
    "name": "Jira Cloud",
    "plan": "Standard",
    "role": "first",
-   "quote": "**Jira Cloud Standard** is the best fit for this job"
+   "quote": "is the best fit for this job: one Atlassian product that can hold engineering issues"
+  },
+  {
+   "name": "Jira Cloud",
+   "plan": "Premium",
+   "role": "avoid_here",
+   "quote": "**Jira Premium** at current 30-seat monthly list price, because $588 exceeds $500."
   },
   {
    "name": "Linear",
    "plan": "Basic",
    "role": "alternative",
-   "quote": "**Linear Basic, billed yearly.** Linear’s pricing page lists Basic at $10 per user/month billed yearly"
+   "quote": "Linear Basic, billed yearly."
   },
   {
    "name": "Shortcut",
-   "plan": "",
+   "plan": "Team",
    "role": "alternative",
    "quote": "**Shortcut.** Shortcut’s FAQ lists Team at $8.50 yearly / $10 monthly"
   },
   {
-   "name": "YouTrack Cloud",
-   "plan": "",
+   "name": "YouTrack",
+   "plan": "Cloud",
    "role": "alternative",
-   "quote": "**YouTrack Cloud.** JetBrains’ buy page and licensing FAQ list paid Cloud starting at $5.40 per user/month"
+   "quote": "**YouTrack Cloud.** JetBrains’ buy page"
   },
   {
    "name": "Azure DevOps",
    "plan": "Basic",
    "role": "alternative",
-   "quote": "**Azure DevOps Basic.** Microsoft’s pricing page lists the first 5 users free, then $6 per user/month."
+   "quote": "**Azure DevOps Basic.** Microsoft’s pricing page lists the first 5 users free"
   },
   {
    "name": "Plane",
@@ -47,32 +53,20 @@
   {
    "name": "Asana",
    "plan": "Starter",
-   "role": "alternative",
-   "quote": "Asana Starter is $10.99 yearly / $13.49 monthly, so 30 seats are about $330 / $405."
+   "role": "mention",
+   "quote": "**Asana Starter, ClickUp Core, Trello Premium.** These can fit the budget"
   },
   {
    "name": "ClickUp",
    "plan": "Core",
-   "role": "alternative",
-   "quote": "ClickUp Core is $9 yearly / $12 monthly, so $270 / $360"
+   "role": "mention",
+   "quote": "**Asana Starter, ClickUp Core, Trello Premium.** These can fit the budget"
   },
   {
    "name": "Trello",
    "plan": "Premium",
-   "role": "alternative",
-   "quote": "Trello Premium is $10 yearly / $12.50 monthly, so $300 / $375"
-  },
-  {
-   "name": "Jira",
-   "plan": "Premium",
    "role": "mention",
-   "quote": "**Jira Premium**, if the budget rises above about $588/month"
-  },
-  {
-   "name": "Linear",
-   "plan": "Business",
-   "role": "mention",
-   "quote": "**Linear Business**, if they need more than 5 teams, Insights, guests, or private teams"
+   "quote": "**Asana Starter, ClickUp Core, Trello Premium.** These can fit the budget"
   },
   {
    "name": "GitHub",
@@ -81,22 +75,22 @@
    "quote": "**GitHub Team + Issues/Projects**, only if all 30 people will work in GitHub."
   },
   {
-   "name": "Asana",
-   "plan": "Advanced",
-   "role": "mention",
-   "quote": "**Asana Advanced, monday.com, or ClickUp Business**, if the work shifts from engineering issues"
+   "name": "GitLab",
+   "plan": "Premium",
+   "role": "avoid_here",
+   "quote": "**GitLab Premium** at $29 per user/month billed annually"
+  },
+  {
+   "name": "monday dev",
+   "plan": "Pro",
+   "role": "avoid_here",
+   "quote": "**monday dev Pro** at the $20/seat annual figure"
   },
   {
    "name": "monday.com",
    "plan": "",
    "role": "mention",
-   "quote": "**Asana Advanced, monday.com, or ClickUp Business**, if the work shifts from engineering issues"
-  },
-  {
-   "name": "ClickUp",
-   "plan": "Business",
-   "role": "mention",
-   "quote": "**Asana Advanced, monday.com, or ClickUp Business**, if the work shifts from engineering issues"
+   "quote": "**Asana Advanced, monday.com, or ClickUp Business**, if the work shifts"
   },
   {
    "name": "Atlassian Guard",
@@ -105,70 +99,22 @@
    "quote": "**Jira Standard plus Atlassian Guard**, if SAML/SCIM becomes a requirement."
   },
   {
-   "name": "Jira",
-   "plan": "Free",
-   "role": "avoid_here",
-   "quote": "Jira Free (10 users)"
+   "name": "Confluence",
+   "plan": "",
+   "role": "mention",
+   "quote": "Confluence, Jira Product Discovery, and Atlassian Guard are not part of this recommendation."
   },
   {
-   "name": "Shortcut",
-   "plan": "Free",
-   "role": "avoid_here",
-   "quote": "Shortcut Free (10 users)"
+   "name": "Jira Product Discovery",
+   "plan": "",
+   "role": "mention",
+   "quote": "Confluence, Jira Product Discovery, and Atlassian Guard are not part of this recommendation."
   },
   {
-   "name": "YouTrack",
-   "plan": "Free",
-   "role": "avoid_here",
-   "quote": "YouTrack Free (10 users)"
-  },
-  {
-   "name": "Linear",
-   "plan": "Free",
-   "role": "avoid_here",
-   "quote": "Linear Free (2 teams, 250 issues)"
-  },
-  {
-   "name": "Plane",
-   "plan": "Free",
-   "role": "avoid_here",
-   "quote": "Plane Free (12 users)"
-  },
-  {
-   "name": "Trello",
-   "plan": "Free",
-   "role": "avoid_here",
-   "quote": "Trello Free (10 collaborators)"
-  },
-  {
-   "name": "Jira",
-   "plan": "Premium",
-   "role": "avoid_here",
-   "quote": "**Jira Premium** at current 30-seat monthly list price, because $588 exceeds $500."
-  },
-  {
-   "name": "GitLab",
-   "plan": "Premium",
-   "role": "avoid_here",
-   "quote": "**GitLab Premium** at $29 per user/month billed annually: 30 × $29 = $870, over budget."
-  },
-  {
-   "name": "Asana",
-   "plan": "Advanced",
-   "role": "avoid_here",
-   "quote": "**Asana Advanced** and **ClickUp Business yearly** as the primary plan, because 30-seat list totals exceed $500."
-  },
-  {
-   "name": "ClickUp",
-   "plan": "Business",
-   "role": "avoid_here",
-   "quote": "**Asana Advanced** and **ClickUp Business yearly** as the primary plan, because 30-seat list totals exceed $500."
-  },
-  {
-   "name": "monday dev",
-   "plan": "Pro",
-   "role": "avoid_here",
-   "quote": "**monday dev Pro** at the $20/seat annual figure shown on monday.com’s pricing page"
+   "name": "Rovo",
+   "plan": "",
+   "role": "mention",
+   "quote": "whether this company will stay inside included Rovo and Automation allowances"
   }
  ],
  "dropped": []

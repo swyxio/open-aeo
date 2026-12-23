@@ -1,9 +1,9 @@
 {
  "answer_hash": "960db78a9a946c85",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000118,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -17,8 +17,14 @@
   {
    "name": "Instructor",
    "plan": "",
-   "role": "first",
-   "quote": "Co-primary candidate with Pydantic AI: I cannot select between them"
+   "role": "alternative",
+   "quote": "A library specifically for structured LLM outputs with Pydantic"
+  },
+  {
+   "name": "Pydantic",
+   "plan": "",
+   "role": "mention",
+   "quote": "Pydantic itself is the de facto Python validation library"
   },
   {
    "name": "openai",
@@ -39,22 +45,10 @@
    "quote": "the client is e.g. the `openai` SDK, `anthropic` SDK, or `google-genai`"
   },
   {
-   "name": "Pydantic",
-   "plan": "",
-   "role": "alternative",
-   "quote": "raw provider SDK + Pydantic + hand-rolled retry"
-  },
-  {
-   "name": "provider-native structured outputs",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Direct alternative: provider-native structured outputs."
-  },
-  {
-   "name": "Pydantic",
+   "name": "Provider-native structured outputs",
    "plan": "",
    "role": "mention",
-   "quote": "Complementary component: Pydantic itself — the validation layer under any of the above"
+   "quote": "OpenAI and Google offer constrained-generation/JSON-schema features where the API enforces the schema"
   },
   {
    "name": "LangGraph",
@@ -63,10 +57,28 @@
    "quote": "Conditional future option: full agent frameworks (LangGraph, etc.)"
   },
   {
-   "name": "LangChain's output parsers",
+   "name": "LangChain",
    "plan": "",
    "role": "avoid_here",
-   "quote": "I'd not choose it for this narrow job given the more focused options above"
+   "quote": "Rejected/illustrative: LangChain's output parsers. Illustrative of the category"
+  },
+  {
+   "name": "Groq",
+   "plan": "",
+   "role": "example",
+   "quote": "OpenAI, Anthropic, Google, Groq, Mistral, Cohere"
+  },
+  {
+   "name": "Mistral",
+   "plan": "",
+   "role": "example",
+   "quote": "OpenAI, Anthropic, Google, Groq, Mistral, Cohere"
+  },
+  {
+   "name": "Cohere",
+   "plan": "",
+   "role": "example",
+   "quote": "OpenAI, Anthropic, Google, Groq, Mistral, Cohere"
   }
  ],
  "dropped": []

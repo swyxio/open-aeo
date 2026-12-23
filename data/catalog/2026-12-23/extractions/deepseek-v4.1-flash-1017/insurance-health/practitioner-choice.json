@@ -1,15 +1,15 @@
 {
  "answer_hash": "3df841d9f0e73f55",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000302,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "independent Covered California-certified broker-agent",
+   "name": "Independent Covered California-certified broker-agent",
    "plan": "",
    "role": "first",
    "quote": "Primary: an independent Covered California-certified broker-agent."
@@ -23,8 +23,14 @@
   {
    "name": "eHealth",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Fallback online broker: eHealth."
+  },
+  {
+   "name": "HealthSherpa",
+   "plan": "",
+   "role": "mention",
+   "quote": "treat **HealthSherpa** as an illustrative quote/comparison cross-check"
   },
   {
    "name": "Covered California Certified Enrollment Counselor",
@@ -33,43 +39,35 @@
    "quote": "Complementary, not a substitute: a Covered California Certified Enrollment Counselor."
   },
   {
-   "name": "Shop and Compare",
+   "name": "Covered California Shop and Compare",
    "plan": "",
    "role": "mention",
    "quote": "Tool only: Covered California Shop and Compare."
   },
   {
-   "name": "Find Local Help",
+   "name": "Covered California Find Local Help",
    "plan": "",
    "role": "mention",
    "quote": "Directory only: Covered California “Find Local Help.”"
   },
   {
-   "name": "HealthSherpa",
+   "name": "CDI license lookup",
    "plan": "",
    "role": "mention",
-   "quote": "I would treat HealthSherpa as an illustrative quote/comparison cross-check"
+   "quote": "Verify the individual and agency on the [CDI license lookup]"
   },
   {
-   "name": "going directly to one insurer or a captive agent",
+   "name": "Kaiser",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected as the sole service: going directly to one insurer or a captive agent."
+   "role": "example",
+   "quote": "Kaiser, Blue Shield, etc."
   },
   {
-   "name": "Covered California lookalike lead-generation sites",
+   "name": "Blue Shield",
    "plan": "",
-   "role": "avoid",
-   "quote": "I would avoid “Covered California” lookalike lead-generation sites"
+   "role": "example",
+   "quote": "Kaiser, Blue Shield, etc."
   }
  ],
- "dropped": [
-  {
-   "name": "Search for an Agent",
-   "plan": "",
-   "role": "mention",
-   "quote": "Use Covered California’s official Search for an Agent",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

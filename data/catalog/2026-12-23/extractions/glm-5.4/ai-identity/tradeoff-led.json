@@ -1,9 +1,9 @@
 {
  "answer_hash": "bb368496b7b7431f",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000745,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -33,10 +33,16 @@
    "quote": "Pipedream Connect, Paragon, Apideck: managed connect, token storage, and refresh."
   },
   {
-   "name": "Merge",
+   "name": "Merge Link",
    "plan": "",
    "role": "alternative",
-   "quote": "Merge (Merge Link plus Agent Handler): Merge Link handles the per-user OAuth and stores an account token"
+   "quote": "Merge Link handles the per-user OAuth and stores an account token"
+  },
+  {
+   "name": "Merge Agent Handler",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Its \"passthrough credentials\" mode assumes you already manage tokens yourself, so it is not a substitute"
   },
   {
    "name": "Azure API Management Credential Manager",
@@ -48,13 +54,7 @@
    "name": "WorkOS AuthKit",
    "plan": "",
    "role": "avoid_here",
-   "quote": "WorkOS AuthKit can act as the OAuth authorization server for your MCP server or API"
-  },
-  {
-   "name": "RFC 8693 token exchange",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Token exchange does not reach third-party SaaS."
+   "quote": "WorkOS AuthKit can act as the OAuth authorization server for"
   }
  ],
  "dropped": []

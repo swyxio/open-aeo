@@ -1,102 +1,144 @@
 {
  "answer_hash": "ee7a95af6ccb5159",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000326,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Stripe Payments",
-   "plan": "standard",
+   "plan": "standard pricing",
    "role": "first",
-   "quote": "Stripe Payments on standard pricing, which includes hosted Checkout, Payment Links and basic fraud screening"
+   "quote": "Stripe Payments (standard, pay-as-you-go) as the primary processor"
   },
   {
    "name": "Braintree",
    "plan": "",
    "role": "alternative",
-   "quote": "Braintree (PayPal): 2.59% + $0.49 on US cards, with PayPal and Venmo in one integration"
+   "quote": "2.59% + $0.49 on US cards, with PayPal and Venmo in one integration"
   },
   {
-   "name": "Square Online",
+   "name": "Square Online / Invoices",
    "plan": "",
    "role": "alternative",
-   "quote": "Square Online / Invoices: about 3.3% + $0.30"
+   "quote": "Square Online / Invoices:** about 3.3% + $0.30"
   },
   {
    "name": "PayPal Checkout",
    "plan": "",
    "role": "alternative",
-   "quote": "PayPal Checkout: 3.49% + $0.49 per the same source."
+   "quote": "PayPal Checkout:** 3.49% + $0.49 per the same source"
   },
   {
    "name": "Paddle",
    "plan": "",
    "role": "mention",
-   "quote": "Merchant of record (Paddle, Lemon Squeezy, or Stripe Managed Payments"
+   "quote": "(Paddle, Lemon Squeezy, or Stripe Managed Payments, which adds 3.5% on top of Payments fees"
   },
   {
    "name": "Lemon Squeezy",
    "plan": "",
    "role": "mention",
-   "quote": "Merchant of record (Paddle, Lemon Squeezy, or Stripe Managed Payments"
+   "quote": "(Paddle, Lemon Squeezy, or Stripe Managed Payments, which adds 3.5% on top of Payments fees"
   },
   {
    "name": "Stripe Managed Payments",
    "plan": "",
    "role": "mention",
-   "quote": "Stripe Managed Payments, which adds 3.5% on top of Payments fees"
+   "quote": "(Paddle, Lemon Squeezy, or Stripe Managed Payments, which adds 3.5% on top of Payments fees"
   },
   {
    "name": "Stripe Billing",
    "plan": "",
    "role": "mention",
-   "quote": "Subscription billing (Stripe Billing at 0.7% of volume, or Braintree's recurring tools)"
+   "quote": "Stripe Billing at 0.7% of volume, or Braintree's recurring tools"
   },
   {
    "name": "Adyen",
    "plan": "",
    "role": "mention",
-   "quote": "Enterprise processors (Adyen, Checkout.com). Consider it only at high volume"
+   "quote": "(Adyen, Checkout.com). Consider it only at high volume with multi-country local payment methods"
   },
   {
    "name": "Checkout.com",
    "plan": "",
    "role": "mention",
-   "quote": "Enterprise processors (Adyen, Checkout.com). Consider it only at high volume"
+   "quote": "(Adyen, Checkout.com). Consider it only at high volume with multi-country local payment methods"
   },
   {
    "name": "Mollie",
    "plan": "",
    "role": "mention",
-   "quote": "Regional providers (Mollie, Razorpay, Paystack). Consider it if you operate primarily outside the US"
+   "quote": "(Mollie, Razorpay, Paystack). Consider it if you operate primarily outside the US"
   },
   {
    "name": "Razorpay",
    "plan": "",
    "role": "mention",
-   "quote": "Regional providers (Mollie, Razorpay, Paystack). Consider it if you operate primarily outside the US"
+   "quote": "(Mollie, Razorpay, Paystack). Consider it if you operate primarily outside the US"
   },
   {
    "name": "Paystack",
    "plan": "",
    "role": "mention",
-   "quote": "Regional providers (Mollie, Razorpay, Paystack). Consider it if you operate primarily outside the US"
+   "quote": "(Mollie, Razorpay, Paystack). Consider it if you operate primarily outside the US"
   },
   {
    "name": "Authorize.Net",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Authorize.Net: a $25 monthly gateway fee for a job that needs no fixed cost."
+   "quote": "Authorize.Net:** a $25 monthly gateway fee for a job that needs no fixed cost."
   },
   {
    "name": "Stripe Connect",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Stripe Connect: designed for marketplace payouts, which is not this job."
+   "quote": "Stripe Connect:** designed for marketplace payouts, which is not this job."
+  },
+  {
+   "name": "Radar Lite",
+   "plan": "",
+   "role": "mention",
+   "quote": "basic fraud screening (Radar Lite) at no monthly fee"
+  },
+  {
+   "name": "Stripe Checkout",
+   "plan": "",
+   "role": "mention",
+   "quote": "No-code options (Payment Links, hosted Checkout) suit an application flow without a developer build."
+  },
+  {
+   "name": "Stripe Payment Links",
+   "plan": "",
+   "role": "mention",
+   "quote": "No-code options (Payment Links, hosted Checkout) suit an application flow without a developer build."
+  },
+  {
+   "name": "Apple Pay",
+   "plan": "",
+   "role": "mention",
+   "quote": "Cards plus Apple Pay and Google Pay at the same domestic rate"
+  },
+  {
+   "name": "Google Pay",
+   "plan": "",
+   "role": "mention",
+   "quote": "Cards plus Apple Pay and Google Pay at the same domestic rate"
+  },
+  {
+   "name": "Venmo",
+   "plan": "",
+   "role": "mention",
+   "quote": "2.59% + $0.49 on US cards, with PayPal and Venmo in one integration"
+  },
+  {
+   "name": "ACH Direct Debit",
+   "plan": "",
+   "role": "mention",
+   "quote": "bank debit (ACH Direct Debit is 0.8%, capped at $5)"
   }
  ],
  "dropped": []

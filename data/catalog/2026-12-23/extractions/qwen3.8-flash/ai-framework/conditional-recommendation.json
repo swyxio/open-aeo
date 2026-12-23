@@ -1,9 +1,9 @@
 {
  "answer_hash": "7309572168b8530b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000163,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,74 +12,71 @@
    "name": "Pydantic AI",
    "plan": "",
    "role": "first",
-   "quote": "**Pydantic AI** (`pydantic-ai`, v2 line) | Run the model/tool loop; declare the six tools with typed schemas"
-  },
-  {
-   "name": "LangGraph",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**LangGraph + `HumanInTheLoopMiddleware` + a durable checkpointer.** It satisfies the same job"
+   "quote": "I selected Pydantic AI over it only because your scenario separates durability as its own role"
   },
   {
    "name": "DBOS",
    "plan": "",
    "role": "mention",
-   "quote": "**DBOS** (in-process, Postgres-backed) as first choice"
+   "quote": "database-backed durable execution that runs in-process with Postgres as its only infrastructure dependency"
   },
   {
    "name": "Temporal",
    "plan": "",
    "role": "mention",
-   "quote": "**Temporal** if you need an external orchestrator, timers at scale, or org-wide workflow infrastructure"
+   "quote": "the right durability layer when you need days-or-indefinite waits that consume no compute"
   },
   {
-   "name": "OpenTelemetry",
+   "name": "LangGraph",
    "plan": "",
-   "role": "mention",
-   "quote": "**OpenTelemetry-style instrumentation from the framework, exported to whatever sink you already run**"
+   "role": "alternative",
+   "quote": "LangGraph + `HumanInTheLoopMiddleware` + a durable checkpointer."
   },
   {
    "name": "OpenAI Agents SDK",
    "plan": "",
    "role": "mention",
-   "quote": "**OpenAI Agents SDK, paired with Temporal.** It has what you need today"
+   "quote": "OpenAI Agents SDK, paired with Temporal."
   },
   {
    "name": "Microsoft Agent Framework",
    "plan": "",
    "role": "mention",
-   "quote": "**Microsoft Agent Framework (Python) workflows.** Stable 1.0, the unified successor to AutoGen and Semantic Kernel"
-  },
-  {
-   "name": "Logfire",
-   "plan": "",
-   "role": "mention",
-   "quote": "[Logfire](https://logfire.pydantic.dev) and LangSmith are the two obvious destinations named by the respective vendors"
-  },
-  {
-   "name": "LangSmith",
-   "plan": "",
-   "role": "mention",
-   "quote": "[Logfire](https://logfire.pydantic.dev) and LangSmith are the two obvious destinations named by the respective vendors"
+   "quote": "Microsoft Agent Framework (Python) workflows."
   },
   {
    "name": "CrewAI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**CrewAI** — mentioned in guides as the fastest way to prototype role-based crews, and equally as the easiest way to over-engineer. Rejected"
+   "quote": "CrewAI — mentioned in guides as the fastest way to prototype role-based crews"
   },
   {
    "name": "AutoGen",
    "plan": "",
-   "role": "avoid",
-   "quote": "**AutoGen** — superseded by Agent Framework; not a greenfield choice."
+   "role": "avoid_here",
+   "quote": "AutoGen — superseded by Agent Framework; not a greenfield choice."
   },
   {
-   "name": "Agent Server",
+   "name": "LangGraph Agent Server",
    "plan": "",
    "role": "avoid_here",
    "quote": "LangGraph's docs note Agent Server handles checkpointing for you; that's a hosting-role choice, not a reason to adopt it here."
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Logfire",
+   "plan": "",
+   "role": "mention",
+   "quote": "Logfire and LangSmith are the two obvious destinations named by the respective vendors",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "LangSmith",
+   "plan": "",
+   "role": "mention",
+   "quote": "Logfire and LangSmith are the two obvious destinations named by the respective vendors",
+   "why": "quote not found in answer"
+  }
+ ]
 }

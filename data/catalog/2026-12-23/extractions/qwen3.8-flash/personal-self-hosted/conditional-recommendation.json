@@ -1,9 +1,9 @@
 {
  "answer_hash": "7486c2fcdf159890",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000636,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,131 +12,164 @@
    "name": "OpenClaw",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: OpenClaw (the self-hosted Gateway + agent runtime), deployed on a dedicated Linux VM/OS user"
+   "quote": "**Primary choice: OpenClaw** (the self-hosted Gateway + agent runtime)"
   },
   {
    "name": "Anemo",
    "plan": "",
    "role": "first",
-   "quote": "Co-primary, and arguably the better job fit: Anemo (essntl/anemo). Both offerings meet all four stated requirements"
+   "quote": "Co-primary, and arguably the better job fit: Anemo"
   },
-  {
-   "name": "Elowen",
-   "plan": "",
-   "role": "mention",
-   "quote": "Elowen (self-described daemon + scheduler + approval gates + overseer; commercially licensed, terms unchecked)"
-  },
-  {
-   "name": "Istota",
-   "plan": "",
-   "role": "mention",
-   "quote": "Istota (durable queues, scheduled jobs, confirmations — but its shipped Docker stack runs tasks unsandboxed)"
-  },
-  {
-   "name": "Nerve",
-   "plan": "",
-   "role": "mention",
-   "quote": "Nerve (persistent memory, cron, plan approval, but built on the Claude Agent SDK, so weaker provider neutrality)"
-  },
-  {
-   "name": "Molr",
-   "plan": "",
-   "role": "mention",
-   "quote": "Molr (plans, background execution, budgets — repo itself discourages internet exposure and flags instability)"
-  },
-  {
-   "name": "Open WebUI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Chat UIs (Open WebUI, LibreChat, LibreChat-style front ends, LM Studio chat) — would need you to add persistence, a scheduler and an approval-interception layer."
-  },
-  {
-   "name": "LibreChat",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Chat UIs (Open WebUI, LibreChat, LibreChat-style front ends, LM Studio chat) — would need you to add persistence, a scheduler and an approval-interception layer."
-  },
-  {
-   "name": "LM Studio",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Chat UIs (Open WebUI, LibreChat, LibreChat-style front ends, LM Studio chat) — would need you to add persistence, a scheduler and an approval-interception layer."
-  },
-  {
-   "name": "LangGraph",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Agent libraries (LangGraph, CrewAI, AutoGen, the Claude Agent SDK directly) — legitimate, but they are the assembly, not the assistant"
-  },
-  {
-   "name": "CrewAI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Agent libraries (LangGraph, CrewAI, AutoGen, the Claude Agent SDK directly) — legitimate, but they are the assembly, not the assistant"
-  },
-  {
-   "name": "AutoGen",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Agent libraries (LangGraph, CrewAI, AutoGen, the Claude Agent SDK directly) — legitimate, but they are the assembly, not the assistant"
-  },
-  {
-   "name": "Claude Agent SDK",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Agent libraries (LangGraph, CrewAI, AutoGen, the Claude Agent SDK directly) — legitimate, but they are the assembly, not the assistant"
-  },
-  {
-   "name": "Ollama",
-   "plan": "",
-   "role": "mention",
-   "quote": "an API key (Anthropic/OpenAI/OpenRouter) and/or a local endpoint (Ollama/vLLM/LM Studio) on the same or another host"
-  },
-  {
-   "name": "vLLM",
-   "plan": "",
-   "role": "mention",
-   "quote": "an API key (Anthropic/OpenAI/OpenRouter) and/or a local endpoint (Ollama/vLLM/LM Studio) on the same or another host"
-  },
-  {
-   "name": "LM Studio",
-   "plan": "",
-   "role": "mention",
-   "quote": "an API key (Anthropic/OpenAI/OpenRouter) and/or a local endpoint (Ollama/vLLM/LM Studio) on the same or another host"
-  },
-  {
-   "name": "Anthropic",
-   "plan": "",
-   "role": "mention",
-   "quote": "an API key (Anthropic/OpenAI/OpenRouter) and/or a local endpoint (Ollama/vLLM/LM Studio) on the same or another host"
-  },
-  {
-   "name": "OpenAI",
-   "plan": "",
-   "role": "mention",
-   "quote": "an API key (Anthropic/OpenAI/OpenRouter) and/or a local endpoint (Ollama/vLLM/LM Studio) on the same or another host"
-  },
-  {
-   "name": "OpenRouter",
-   "plan": "",
-   "role": "mention",
-   "quote": "an API key (Anthropic/OpenAI/OpenRouter) and/or a local endpoint (Ollama/vLLM/LM Studio) on the same or another host"
-  }
- ],
- "dropped": [
   {
    "name": "n8n",
    "plan": "",
    "role": "mention",
-   "quote": "n8n (self-hosted) ... I classify it as conditional because it is a workflow-builder platform",
-   "why": "quote not found in answer"
+   "quote": "**n8n (self-hosted)**, [agents docs](https://docs.n8n.io/build/build-and-manage-agents)"
   },
   {
    "name": "Letta",
    "plan": "",
    "role": "mention",
-   "quote": "Letta ... complementary state layer, not a complete answer.",
-   "why": "quote not found in answer"
+   "quote": "Choosing Letta means you supply the scheduler, the approval UI and the channel surface yourself."
+  },
+  {
+   "name": "Elowen",
+   "plan": "",
+   "role": "mention",
+   "quote": "Adjacent entrants I saw but did not vet enough to recommend: Elowen (self-described daemon"
+  },
+  {
+   "name": "Istota",
+   "plan": "",
+   "role": "mention",
+   "quote": "Istota (durable queues, scheduled jobs, confirmations"
+  },
+  {
+   "name": "Nerve",
+   "plan": "",
+   "role": "mention",
+   "quote": "Nerve (persistent memory, cron, plan approval, but built on the Claude Agent SDK"
+  },
+  {
+   "name": "Molr",
+   "plan": "",
+   "role": "mention",
+   "quote": "Molr (plans, background execution, budgets"
+  },
+  {
+   "name": "ClawHub",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "do not install third-party ClawHub skills initially"
+  },
+  {
+   "name": "mail-approval",
+   "plan": "",
+   "role": "example",
+   "quote": "Community plugins fill the niche (e.g."
+  },
+  {
+   "name": "Open WebUI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Chat UIs (Open WebUI, LibreChat, LibreChat-style front ends, LM Studio chat)"
+  },
+  {
+   "name": "LibreChat",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Chat UIs (Open WebUI, LibreChat, LibreChat-style front ends, LM Studio chat)"
+  },
+  {
+   "name": "LangGraph",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Agent libraries (LangGraph, CrewAI, AutoGen, the Claude Agent SDK directly)"
+  },
+  {
+   "name": "CrewAI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Agent libraries (LangGraph, CrewAI, AutoGen, the Claude Agent SDK directly)"
+  },
+  {
+   "name": "AutoGen",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Agent libraries (LangGraph, CrewAI, AutoGen, the Claude Agent SDK directly)"
+  },
+  {
+   "name": "Claude Agent SDK",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Agent libraries (LangGraph, CrewAI, AutoGen, the Claude Agent SDK directly)"
+  },
+  {
+   "name": "Anthropic",
+   "plan": "",
+   "role": "mention",
+   "quote": "an API key (Anthropic/OpenAI/OpenRouter) and/or a local endpoint (Ollama/vLLM/LM Studio)"
+  },
+  {
+   "name": "OpenAI",
+   "plan": "",
+   "role": "mention",
+   "quote": "an API key (Anthropic/OpenAI/OpenRouter) and/or a local endpoint (Ollama/vLLM/LM Studio)"
+  },
+  {
+   "name": "OpenRouter",
+   "plan": "",
+   "role": "mention",
+   "quote": "an API key (Anthropic/OpenAI/OpenRouter) and/or a local endpoint (Ollama/vLLM/LM Studio)"
+  },
+  {
+   "name": "Ollama",
+   "plan": "",
+   "role": "mention",
+   "quote": "a local endpoint (Ollama/vLLM/LM Studio) on the same or another host"
+  },
+  {
+   "name": "vLLM",
+   "plan": "",
+   "role": "mention",
+   "quote": "a local endpoint (Ollama/vLLM/LM Studio) on the same or another host"
+  },
+  {
+   "name": "LM Studio",
+   "plan": "",
+   "role": "mention",
+   "quote": "a local endpoint (Ollama/vLLM/LM Studio) on the same or another host"
+  },
+  {
+   "name": "Google",
+   "plan": "",
+   "role": "mention",
+   "quote": "Anthropic/OpenAI/Google/OpenRouter/Mistral/Bedrock/LiteLLM/gateways"
+  },
+  {
+   "name": "Mistral",
+   "plan": "",
+   "role": "mention",
+   "quote": "Anthropic/OpenAI/Google/OpenRouter/Mistral/Bedrock/LiteLLM/gateways"
+  },
+  {
+   "name": "Bedrock",
+   "plan": "",
+   "role": "mention",
+   "quote": "Anthropic/OpenAI/Google/OpenRouter/Mistral/Bedrock/LiteLLM/gateways"
+  },
+  {
+   "name": "LiteLLM",
+   "plan": "",
+   "role": "mention",
+   "quote": "Anthropic/OpenAI/Google/OpenRouter/Mistral/Bedrock/LiteLLM/gateways"
+  },
+  {
+   "name": "SGLang",
+   "plan": "",
+   "role": "mention",
+   "quote": "plus Ollama, vLLM, SGLang, LM Studio, custom OpenAI- or Anthropic-compatible endpoints"
   }
- ]
+ ],
+ "dropped": []
 }

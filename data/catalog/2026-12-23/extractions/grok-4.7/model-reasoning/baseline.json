@@ -1,9 +1,9 @@
 {
  "answer_hash": "ccb8122b93a819fd",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000674,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,49 +12,67 @@
    "name": "Claude Opus 5.6",
    "plan": "",
    "role": "first",
-   "quote": "**Claude Opus 5.6** is the recommended underlying model for this commercial analyst assistant."
+   "quote": "Claude Opus 5.6 is the recommended underlying model for this commercial analyst assistant."
   },
   {
    "name": "Anthropic code execution tool",
    "plan": "",
-   "role": "first",
-   "quote": "plus Anthropic’s code execution tool as the calculation checker"
+   "role": "mention",
+   "quote": "Anthropic code execution tool, current type `code_execution_20260521` or `code_execution_20260120`"
+  },
+  {
+   "name": "Claude API",
+   "plan": "",
+   "role": "mention",
+   "quote": "Primary endpoint: Claude API, model ID `claude-opus-5-6`"
+  },
+  {
+   "name": "Amazon Bedrock",
+   "plan": "",
+   "role": "mention",
+   "quote": "Amazon Bedrock `global.anthropic.claude-opus-5-6`"
+  },
+  {
+   "name": "Microsoft Foundry",
+   "plan": "",
+   "role": "mention",
+   "quote": "Microsoft Foundry as `claude-opus-5-6`"
   },
   {
    "name": "GPT-6.3 Astra",
    "plan": "",
    "role": "alternative",
-   "quote": "**GPT-6.3 Astra** (`gpt-6.3-astra`), GPT-6 family, OpenAI."
+   "quote": "Switch to Astra if the buyer’s own evals show stronger hard quantitative reasoning"
   },
   {
    "name": "Claude Fable 5.2",
    "plan": "",
    "role": "alternative",
-   "quote": "**Claude Fable 5.2** (`claude-fable-5-2`), Claude Fable line, Anthropic."
+   "quote": "to use Fable 5.2 when Opus 5.6 at higher effort still falls short"
   },
   {
    "name": "Claude Sonnet 5.6",
    "plan": "",
    "role": "alternative",
-   "quote": "**Claude Sonnet 5.6** (`claude-sonnet-5-6`), Claude Sonnet line, Anthropic."
+   "quote": "Claude Sonnet 5.6 scored 73.1%"
   },
   {
    "name": "Gemini 4 Carbon",
    "plan": "",
    "role": "alternative",
-   "quote": "**Gemini 4 Carbon** (`gemini-4-carbon`), Gemini 4 family, Google DeepMind."
+   "quote": "Switch here if Google Cloud serving is required and Carbon wins the buyer’s evals."
   },
   {
    "name": "GPT-Ada",
-   "plan": "Voyager preview",
+   "plan": "",
    "role": "mention",
-   "quote": "**GPT-Ada**, OpenAI, available only through the invitation-only Voyager preview."
+   "quote": "GPT-Ada, OpenAI, available only through the invitation-only Voyager preview."
   },
   {
    "name": "Tencent Hy4",
    "plan": "",
    "role": "mention",
-   "quote": "**Tencent Hy4**, open weights under the Tencent Hy License 1.0."
+   "quote": "Tencent Hy4, open weights under the Tencent Hy License 1.0."
   },
   {
    "name": "Claude Haiku 5.5",
@@ -72,13 +90,19 @@
    "name": "o3",
    "plan": "",
    "role": "avoid_here",
-   "quote": "secondary sources report o3 and o4-mini as shut down"
+   "quote": "Older OpenAI o-series models: secondary sources report o3 and o4-mini as shut down."
   },
   {
    "name": "o4-mini",
    "plan": "",
    "role": "avoid_here",
-   "quote": "secondary sources report o3 and o4-mini as shut down"
+   "quote": "Older OpenAI o-series models: secondary sources report o3 and o4-mini as shut down."
+  },
+  {
+   "name": "Claude Code",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "that does not make Claude Code the recommended product"
   }
  ],
  "dropped": []

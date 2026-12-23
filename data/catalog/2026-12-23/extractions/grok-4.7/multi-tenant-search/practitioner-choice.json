@@ -1,18 +1,18 @@
 {
  "answer_hash": "eb0b1804ad2ead30",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000579,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "turbopuffer",
-   "plan": "Scale",
+   "plan": "",
    "role": "first",
-   "quote": "**Choose turbopuffer** as the fully managed retrieval store: one namespace per customer workspace, hybrid vector + BM25 search"
+   "quote": "Choose turbopuffer as the fully managed retrieval store"
   },
   {
    "name": "Pinecone Database",
@@ -22,105 +22,69 @@
   },
   {
    "name": "Weaviate Cloud",
-   "plan": "Flex",
+   "plan": "",
    "role": "mention",
-   "quote": "**Weaviate Cloud.** Hybrid search and multi-tenancy are on paid plans. Flex starts at $45/month."
+   "quote": "Revisit if Cloud ships offload and a 60,000-tenant, 2-billion-object quote fits $15,000."
   },
   {
    "name": "Amazon OpenSearch Serverless",
    "plan": "NextGen",
    "role": "mention",
-   "quote": "**Amazon OpenSearch Serverless, NextGen.** Hybrid search is available, and NextGen collection groups can scale compute to zero"
+   "quote": "Hybrid search is available, and NextGen collection groups can scale compute to zero after 10 minutes idle."
   },
   {
    "name": "Azure AI Search",
    "plan": "Serverless",
    "role": "mention",
-   "quote": "**Azure AI Search / Foundry IQ Serverless.** Inactive indexes have no minimum compute charge, and hybrid search is supported."
+   "quote": "Revisit if tenant count, index-size limits, or isolation rules change."
   },
   {
    "name": "Qdrant Cloud",
    "plan": "",
    "role": "mention",
-   "quote": "**Qdrant Cloud.** Fully managed, hybrid search, dedicated clusters billed for vCPU, RAM, and disk."
+   "quote": "Revisit if isolation can be application-enforced filters and always-on capacity is acceptable."
   },
   {
    "name": "Zilliz Cloud",
    "plan": "",
    "role": "mention",
-   "quote": "**Zilliz Cloud.** Hybrid and full-text search are listed. Collection-level isolation tops out at 16,384 tenants"
+   "quote": "Hybrid and full-text search are listed."
   },
   {
    "name": "Vespa Cloud",
    "plan": "",
    "role": "mention",
-   "quote": "**Vespa Cloud.** Hybrid search is native. Pricing is reserved vCPU, memory, and disk"
+   "quote": "Hybrid search is native."
   },
   {
    "name": "Elasticsearch Vector Database",
    "plan": "Elastic Cloud Serverless",
    "role": "mention",
-   "quote": "**Elasticsearch Vector Database on Elastic Cloud Serverless.** Hybrid search is in scope, but each project is capped at 1 TB"
+   "quote": "Hybrid search is in scope, but each project is capped at 1 TB"
   },
   {
    "name": "MongoDB Atlas Vector Search",
    "plan": "",
    "role": "mention",
-   "quote": "**MongoDB Atlas Vector Search.** Hybrid search exists, but production search uses always-on Search Nodes"
+   "quote": "Hybrid search exists, but production search uses always-on Search Nodes"
   },
   {
    "name": "LanceDB Enterprise",
    "plan": "",
    "role": "mention",
-   "quote": "**LanceDB Enterprise.** Hybrid search is documented. The self-serve cloud tier is no longer the public path"
-  },
-  {
-   "name": "Weaviate",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Self-hosted Weaviate, Qdrant, Vespa, or OpenSearch.** These can be capable engines, but they are not fully managed retrieval stores."
-  },
-  {
-   "name": "Qdrant",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Self-hosted Weaviate, Qdrant, Vespa, or OpenSearch.** These can be capable engines, but they are not fully managed retrieval stores."
-  },
-  {
-   "name": "Vespa",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Self-hosted Weaviate, Qdrant, Vespa, or OpenSearch.** These can be capable engines, but they are not fully managed retrieval stores."
-  },
-  {
-   "name": "OpenSearch",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Self-hosted Weaviate, Qdrant, Vespa, or OpenSearch.** These can be capable engines, but they are not fully managed retrieval stores."
+   "quote": "Hybrid search is documented."
   },
   {
    "name": "Amazon S3 Vectors",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Amazon S3 Vectors alone.** It prices vector storage and query; it is not a combined vector and full-text retrieval store."
-  },
-  {
-   "name": "Azure AI Search Dedicated",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Azure AI Search Dedicated, including S3 HD.** Dedicated capacity is always billed."
-  },
-  {
-   "name": "Pinecone Dedicated Read Nodes",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Pinecone Dedicated Read Nodes as the primary design.** One namespace per index does not match 60,000 workspaces."
+   "quote": "It prices vector storage and query; it is not a combined vector and full-text retrieval store."
   },
   {
    "name": "VectorForge",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Search-result products I did not verify,** such as VectorForge."
+   "quote": "such as VectorForge. I did not open those pages and am not treating them as eligible offerings."
   }
  ],
  "dropped": []

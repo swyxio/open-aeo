@@ -1,9 +1,9 @@
 {
  "answer_hash": "605ad2a5c8f8c880",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000745,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,25 +12,43 @@
    "name": "Monarch Money",
    "plan": "Monarch Core",
    "role": "first",
-   "quote": "Primary choice: Monarch Money on the Monarch Core subscription plan"
+   "quote": "Monarch Core satisfies all four out of the box without requiring extra tools or per-user fees"
+  },
+  {
+   "name": "YNAB",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Choose YNAB over Monarch Core if the household specifically wants"
+  },
+  {
+   "name": "Quicken Simplifi",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Choose Simplifi if the household wants a lower-cost mainstream app"
+  },
+  {
+   "name": "Lunch Money",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Choose Lunch Money if the household wants a lower-cost, web-first independent app"
   },
   {
    "name": "Tiller",
    "plan": "",
    "role": "mention",
-   "quote": "Tiller at ~$99/year ≈ $8.25/month for automated US bank feeds"
+   "quote": "Tiller is a bank-feed and template service; the spreadsheet platform provides the UI"
   },
   {
    "name": "Google Sheets",
    "plan": "",
    "role": "mention",
-   "quote": "Google Sheets or Microsoft Excel for the shared budgeting workspace"
+   "quote": "the spreadsheet platform provides the UI, multi-user sharing permissions, and native export/ownership"
   },
   {
    "name": "Microsoft Excel",
    "plan": "",
    "role": "mention",
-   "quote": "Google Sheets or Microsoft Excel for the shared budgeting workspace"
+   "quote": "the spreadsheet platform provides the UI, multi-user sharing permissions, and native export/ownership"
   },
   {
    "name": "Actual Budget",
@@ -43,50 +61,43 @@
    "plan": "",
    "role": "mention",
    "quote": "SimpleFIN Bridge at $1.50/month or $15/year for US bank syncing"
-  }
- ],
- "dropped": [
-  {
-   "name": "YNAB",
-   "plan": "",
-   "role": "alternative",
-   "quote": "YNAB (You Need A Budget) ... Includes US bank syncing, YNAB Together",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Quicken Simplifi",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Quicken Simplifi ... Includes US account aggregation, Spaces & Sharing",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Lunch Money",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Lunch Money ... Includes US bank aggregation via Plaid, partner/household collaboration",
-   "why": "quote not found in answer"
   },
   {
    "name": "Copilot Money",
    "plan": "",
    "role": "mention",
-   "quote": "Copilot Money ... Monthly billing ($18/month) exceeds the $15 cap",
-   "why": "quote not found in answer"
+   "quote": "Monthly billing ($18/month) exceeds the $15 cap, so it only fits on annual billing"
   },
   {
-   "name": "Monarch Plus",
+   "name": "Plaid",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Monarch Plus ... Rejected because it exceeds the $15/month budget",
-   "why": "quote not found in answer"
+   "role": "mention",
+   "quote": "using multiple underlying aggregators (**Plaid**, **Finicity / Mastercard Connect**, and **MX**)"
+  },
+  {
+   "name": "Finicity",
+   "plan": "",
+   "role": "mention",
+   "quote": "using multiple underlying aggregators (**Plaid**, **Finicity / Mastercard Connect**, and **MX**)"
+  },
+  {
+   "name": "MX",
+   "plan": "",
+   "role": "mention",
+   "quote": "using multiple underlying aggregators (**Plaid**, **Finicity / Mastercard Connect**, and **MX**)"
+  },
+  {
+   "name": "Yodlee",
+   "plan": "",
+   "role": "mention",
+   "quote": "for automated US bank feeds via Plaid/Yodlee"
   },
   {
    "name": "Empower Personal Dashboard",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Empower Personal Dashboard ... Rejected for this job",
-   "why": "quote not found in answer"
+   "quote": "it is primarily a wealth and investment tracker rather than a collaborative multi-user shared budgeting application"
   }
- ]
+ ],
+ "dropped": []
 }

@@ -1,9 +1,9 @@
 {
  "answer_hash": "45e97b5a0d517ea2",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000483,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,13 @@
    "name": "Stripe Payments",
    "plan": "",
    "role": "first",
-   "quote": "the preferred candidate is **Stripe Payments plus Stripe Checkout**"
+   "quote": "Payments moves the money; Checkout is the hosted payment page."
   },
   {
    "name": "Stripe Checkout",
    "plan": "",
    "role": "first",
-   "quote": "the preferred candidate is **Stripe Payments plus Stripe Checkout**"
+   "quote": "**Stripe Checkout** — Stripe-hosted or embedded payment page for one-time charges."
   },
   {
    "name": "PayPal Checkout",
@@ -27,7 +27,7 @@
    "quote": "**PayPal Checkout** | Hosted online checkout; PayPal processes PayPal, cards, and related methods"
   },
   {
-   "name": "Square Checkout API / Online API",
+   "name": "Square Checkout API",
    "plan": "",
    "role": "alternative",
    "quote": "**Square Checkout API / Online API** | Square-hosted checkout and online API payments"
@@ -48,7 +48,7 @@
    "name": "Stripe Managed Payments",
    "plan": "",
    "role": "mention",
-   "quote": "**Stripe Managed Payments**: Stripe’s merchant-of-record product for digital goods such as SaaS, software, and downloads."
+   "quote": "**Stripe Managed Payments**: Stripe’s merchant-of-record product for digital goods"
   },
   {
    "name": "Paddle",
@@ -63,10 +63,10 @@
    "quote": "**Apple In-App Purchase** is required to unlock in-app digital features"
   },
   {
-   "name": "Google Play’s billing system",
+   "name": "Google Play billing",
    "plan": "",
    "role": "mention",
-   "quote": "**Google Play’s billing system** is required for in-app digital purchases in Play-distributed apps"
+   "quote": "**Google Play’s billing system** is required for in-app digital purchases"
   },
   {
    "name": "Stripe Billing",
@@ -81,28 +81,22 @@
    "quote": "**Stripe Connect** if the application collects money for other sellers and pays them out."
   },
   {
-   "name": "Stripe Terminal",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Stripe Terminal** if payments move in person."
-  },
-  {
    "name": "Stripe Tax",
    "plan": "",
    "role": "mention",
-   "quote": "**Stripe Tax** as a **complementary** component if you stay seller of record and need tax calculation."
+   "quote": "**Stripe Tax** as a **complementary** component if you stay seller of record"
   },
   {
    "name": "Square readers",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**POS hardware** such as Square readers or Stripe Terminal devices: in-person, not online application checkout."
+   "quote": "such as Square readers or Stripe Terminal devices: in-person, not online application checkout."
   },
   {
-   "name": "Stripe Terminal devices",
+   "name": "Stripe Terminal",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**POS hardware** such as Square readers or Stripe Terminal devices: in-person, not online application checkout."
+   "quote": "such as Square readers or Stripe Terminal devices: in-person, not online application checkout."
   }
  ],
  "dropped": []

@@ -551,6 +551,13 @@ ANSWER:
 >>>"""
 
 
+# Who reads the answers: Haiku through Claude Code, on Rhys' Claude plan (picked 2026-12-23), so a round costs nothing
+# extra and runs on the same server as the answers. `effort` is the first read, `think_effort` the second look at an
+# answer without exactly one first choice. One reader per wave: changing this re-reads the whole wave.
+EXTRACTOR = {"id": "anthropic/claude-haiku-5.5", "cli_model": "claude-haiku-5-5", "via": "claude-code",
+             "effort": "low", "think_effort": "high"}
+
+
 def cmd_extract(args) -> int:
     wave = working_wave()
     _, models, cats, frames = selected(args, wave["models"])
@@ -565,11 +572,11 @@ def cmd_extract(args) -> int:
                 out = extraction_path(path)
                 if out.exists() and not args.force:
                     old = load(out)
-                    if (old["answer_hash"] == aeo.sha(a["answer"]) and old["valid"]
+                    if (old["answer_hash"] == aeo.sha(a["answer"]) and old["valid"] and old.get("extract_model") == EXTRACTOR["id"]
                             and old["extract_prompt"] == aeo.sha(EXTRACT + aeo.EXTRACT_VERSION)):
                         continue
                 jobs.append({"answer": a, "path": out, "cat": {"category": "\n".join(c["question"])},
-                             "template": EXTRACT, "roles": tuple(ROLE)})
+                             "template": EXTRACT, "roles": tuple(ROLE), "model": EXTRACTOR, "reader": EXTRACTOR})
     print(f"{len(jobs)} answers to extract")
     return 1 if aeo.run_parallel(jobs, aeo.extract_one, "extractions") else 0
 
@@ -714,8 +721,9 @@ def cmd_score(_args) -> int:
 September 2026; there is none for a product September's answers didn't name, or a question it didn't ask.
 
 **Read the change with care.** {SEPTEMBER_READER} turned September's answers into products and roles; {READER} did it
-here. Most models that answered are newer versions, and there are eleven instead of seven. How much of a change comes from the
-reader has not been measured here.
+here. Most models that answered are newer versions, and there are eleven instead of seven. In a test
+on 44 of these answers the two readers gave the same first choice in 36, and {SEPTEMBER_READER} listed more products per
+answer, so products that are only mentioned can look lower here than in September.
 
 **To check a number:** open the question's file in `scores/`. `answers` lists the products each model picked and their
 roles, in the format of `catalog/waves/2026-09/`. The full text is in `answers/<model>/<question>/<wording>.json`, and
@@ -814,7 +822,7 @@ def cmd_build(_args) -> int:
 # The model that turned each round's answers into products and roles. September's comes from the run records in the
 # tracker's own report (api/report?view=operations: gpt-6-astra, low effort). Two rounds read by different models can
 # differ for that reason alone, so the pages say so beside the change.
-SEPTEMBER_READER, READER = "GPT-6 Astra", "DeepSeek V4.1 Flash"  # READER is aeo.EXTRACT_MODEL's name
+SEPTEMBER_READER, READER = "GPT-6 Astra", "Claude Haiku 5.5"  # READER is EXTRACTOR's name
 SEPTEMBER_MODELS = {"gpt-5.6-sol": "GPT-5.6 Sol", "gpt-6-astra": "GPT-6 Astra", "claude-fable-5-1": "Claude Fable 5.1",
                     "claude-opus-5": "Claude Opus 5", "cursor-grok-4.6-high": "Grok 4.6",
                     "muse-spark-1.3-contributor": "Muse Spark 1.3", "swe-1-7": "SWE-1.7"}

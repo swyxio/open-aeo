@@ -1,22 +1,22 @@
 {
  "answer_hash": "c83d5b119da0f800",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000652,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "The Information",
-   "plan": "Annual individual plan",
+   "plan": "Annual individual",
    "role": "first",
-   "quote": "one subscription — The Information (theinformation.com), Annual individual plan, list price $399/year"
+   "quote": "This is a single directly-purchased offering from a single vendor (The Information, Inc.)"
   },
   {
    "name": "Bloomberg.com Digital",
-   "plan": "Annual plan",
+   "plan": "Annual",
    "role": "alternative",
    "quote": "Bloomberg.com Digital — Annual plan, $399/year list price"
   },
@@ -24,31 +24,19 @@
    "name": "Financial Times",
    "plan": "Standard Digital",
    "role": "mention",
-   "quote": "Financial Times, Standard Digital: $429/year annual-billed"
+   "quote": "Financial Times, Standard Digital: $429/year annual-billed, $45/month if billed monthly"
   },
   {
-   "name": "WSJ Digital",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Fails a recurring $500 cap at standard rates"
-  },
-  {
-   "name": "WSJ+ Premier",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "WSJ+ is a named bundle, but the bundle is over budget."
-  },
-  {
-   "name": "The Information",
-   "plan": "Young Professional",
+   "name": "WSJ",
+   "plan": "Digital",
    "role": "mention",
-   "quote": "The Information Young Professional (~$225/year promo, then ~$449)"
+   "quote": "WSJ Digital: $79 first year on promo, but standard $44.99 every four weeks"
   },
   {
-   "name": "The Information",
-   "plan": "Pro",
-   "role": "avoid_here",
-   "quote": "The Information Pro ($749 first year, $999 renewal) — over budget"
+   "name": "WSJ+",
+   "plan": "Premier",
+   "role": "mention",
+   "quote": "WSJ+ Premier (WSJ + Barron's + MarketWatch + IBD) ≈ $715/year."
   },
   {
    "name": "NYT All Access",
@@ -57,8 +45,8 @@
    "quote": "NYT All Access (~$30 every four weeks ≈ $390/year reported)"
   },
   {
-   "name": "Stratechery Plus",
-   "plan": "",
+   "name": "Stratechery",
+   "plan": "Plus",
    "role": "mention",
    "quote": "Stratechery Plus, $15/month or $150/year, is the best analysis complement"
   },
@@ -81,43 +69,47 @@
    "quote": "Apple News+ ($12.99/month) — cheap access to hundreds of publications, but it's an aggregator bundle"
   },
   {
-   "name": "CNBC Pro",
+   "name": "Semafor",
    "plan": "",
    "role": "avoid_here",
-   "quote": "CNBC Pro / \"CNBC Alpha\" — $299.99/year fits the budget but is oriented to stock picks"
+   "quote": "Semafor — free briefings and a no-paywall model; can't satisfy"
+  },
+  {
+   "name": "CNBC Alpha",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "$299.99/year fits the budget but is oriented to stock picks, screeners and livestream"
+  },
+  {
+   "name": "Techmeme",
+   "plan": "",
+   "role": "example",
+   "quote": "and free briefings like Semafor's or Techmeme."
   },
   {
    "name": "Fortune",
    "plan": "",
    "role": "example",
-   "quote": "Fortune, Business Insider, Axios Pro, Politico Pro — I did not verify current prices"
+   "quote": "Fortune, Business Insider, Axios Pro, Politico Pro — I did not verify current prices or availability"
   },
   {
    "name": "Business Insider",
    "plan": "",
    "role": "example",
-   "quote": "Fortune, Business Insider, Axios Pro, Politico Pro — I did not verify current prices"
+   "quote": "Fortune, Business Insider, Axios Pro, Politico Pro — I did not verify current prices or availability"
   },
   {
    "name": "Axios Pro",
    "plan": "",
    "role": "example",
-   "quote": "Fortune, Business Insider, Axios Pro, Politico Pro — I did not verify current prices"
+   "quote": "Fortune, Business Insider, Axios Pro, Politico Pro — I did not verify current prices or availability"
   },
   {
    "name": "Politico Pro",
    "plan": "",
    "role": "example",
-   "quote": "Fortune, Business Insider, Axios Pro, Politico Pro — I did not verify current prices"
+   "quote": "Fortune, Business Insider, Axios Pro, Politico Pro — I did not verify current prices or availability"
   }
  ],
- "dropped": [
-  {
-   "name": "Semafor",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Semafor — free briefings and a no-paywall model; can't satisfy \"paid subscription\"",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

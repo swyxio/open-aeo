@@ -1,16 +1,16 @@
 {
  "answer_hash": "59fb2e0036661275",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000604,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Rippling Platform",
-   "plan": "",
+   "plan": "Core or Pro",
    "role": "first",
    "quote": "the required Rippling Platform, plus Rippling HRIS, plus Rippling Benefits Administration"
   },
@@ -18,103 +18,25 @@
    "name": "Rippling HRIS",
    "plan": "",
    "role": "first",
-   "quote": "the required Rippling Platform, plus Rippling HRIS, plus Rippling Benefits Administration"
+   "quote": "Rippling’s HRIS page describes one employee record, onboarding from offer letter through device shipping"
   },
   {
    "name": "Rippling Benefits Administration",
    "plan": "",
    "role": "first",
-   "quote": "the required Rippling Platform, plus Rippling HRIS, plus Rippling Benefits Administration"
+   "quote": "Benefits Administration is described as covering new-hire enrollment, open enrollment, dependent verification"
   },
   {
    "name": "Rippling Payroll",
    "plan": "",
    "role": "mention",
-   "quote": "Add Rippling Payroll later if you want pay and deductions in the same system."
-  },
-  {
-   "name": "BambooHR",
-   "plan": "Core",
-   "role": "alternative",
-   "quote": "BambooHR Core or Pro + Benefits Administration add-on"
-  },
-  {
-   "name": "BambooHR",
-   "plan": "Pro",
-   "role": "alternative",
-   "quote": "BambooHR Core or Pro + Benefits Administration add-on"
-  },
-  {
-   "name": "BambooHR Benefits Administration",
-   "plan": "",
-   "role": "alternative",
-   "quote": "BambooHR Core or Pro + Benefits Administration add-on"
-  },
-  {
-   "name": "Gusto",
-   "plan": "Plus",
-   "role": "alternative",
-   "quote": "Gusto Plus or Premium, with Gusto benefits"
-  },
-  {
-   "name": "Gusto",
-   "plan": "Premium",
-   "role": "alternative",
-   "quote": "Gusto Plus or Premium, with Gusto benefits"
-  },
-  {
-   "name": "Gusto benefits",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Gusto Plus or Premium, with Gusto benefits"
-  },
-  {
-   "name": "Justworks PEO",
-   "plan": "Plus",
-   "role": "mention",
-   "quote": "Justworks PEO Plus — switch if the real need is co-employment"
-  },
-  {
-   "name": "Rippling PEO",
-   "plan": "",
-   "role": "mention",
-   "quote": "Rippling PEO — switch if you stay on Rippling software but want large-group health"
-  },
-  {
-   "name": "HiBob",
-   "plan": "",
-   "role": "mention",
-   "quote": "HiBob (Bob) — switch if you grow into a mid-market people platform"
-  },
-  {
-   "name": "ADP Workforce Now",
-   "plan": "Plus",
-   "role": "mention",
-   "quote": "ADP Workforce Now Plus or Premium — switch if you reach ADP’s midsize band"
-  },
-  {
-   "name": "ADP Workforce Now",
-   "plan": "Premium",
-   "role": "mention",
-   "quote": "ADP Workforce Now Plus or Premium — switch if you reach ADP’s midsize band"
-  },
-  {
-   "name": "Deel",
-   "plan": "",
-   "role": "mention",
-   "quote": "Deel or another EOR — switch only if hiring employees outside the US becomes a requirement."
+   "quote": "Add Rippling Payroll later if you want pay and deductions in the same system"
   },
   {
    "name": "Rippling IT",
    "plan": "",
    "role": "mention",
-   "quote": "Rippling IT (identity, access, devices) can automate software and laptop provisioning"
-  },
-  {
-   "name": "BambooHR Payroll",
-   "plan": "",
-   "role": "mention",
-   "quote": "Rippling Payroll, BambooHR Payroll, or Gusto payroll can be added when pay processing should live with HR."
+   "quote": "**Rippling IT** (identity, access, devices) can automate software and laptop provisioning"
   },
   {
    "name": "Rippling Time & Attendance",
@@ -123,28 +45,118 @@
    "quote": "Rippling Time & Attendance is a clock-in product tied to payroll, distinct from salaried PTO."
   },
   {
+   "name": "Rippling PEO",
+   "plan": "",
+   "role": "mention",
+   "quote": "Rippling’s startup page describes that PEO offer."
+  },
+  {
+   "name": "Workflow Studio",
+   "plan": "",
+   "role": "mention",
+   "quote": "Manager workflows are supported by role-based permissions and Workflow Studio."
+  },
+  {
+   "name": "Rippling Time Off",
+   "plan": "",
+   "role": "mention",
+   "quote": "the HCM catalog also lists Time Off separately."
+  },
+  {
+   "name": "Rippling Leave Management",
+   "plan": "",
+   "role": "mention",
+   "quote": "separate Benefits Administration, Time Off, and Leave Management products"
+  },
+  {
+   "name": "Rippling brokerage",
+   "plan": "",
+   "role": "mention",
+   "quote": "working with Rippling PEO, Rippling brokerage, or a third-party broker"
+  },
+  {
+   "name": "Slack",
+   "plan": "",
+   "role": "mention",
+   "quote": "onboarding that can assign training, meetings, and Slack"
+  },
+  {
+   "name": "BambooHR",
+   "plan": "Core or Pro",
+   "role": "alternative",
+   "quote": "**Switch to BambooHR if:** you want a simpler HRIS"
+  },
+  {
+   "name": "BambooHR Benefits Administration",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Benefits Administration is a US-only, quote-based add-on covering configuration"
+  },
+  {
+   "name": "BambooHR Payroll",
+   "plan": "",
+   "role": "mention",
+   "quote": "automatic deduction sync needs BambooHR Payroll."
+  },
+  {
    "name": "BambooHR Time & Attendance",
    "plan": "",
    "role": "mention",
    "quote": "BambooHR Time & Attendance is likewise an add-on beyond included time off."
   },
   {
-   "name": "BambooHR",
-   "plan": "Core",
-   "role": "avoid_here",
-   "quote": "BambooHR Core without Benefits Administration: records, onboarding, time off, and approvals, but only benefits tracking. Incomplete for this job."
-  },
-  {
    "name": "Gusto",
-   "plan": "Simple",
-   "role": "avoid_here",
-   "quote": "Gusto Simple: published as single-state payroll with basic PTO; custom offboarding and several time-off policy types need Plus or Premium. Too thin if the team is growing across states."
+   "plan": "Plus or Premium",
+   "role": "alternative",
+   "quote": "**Switch to Gusto if:** the team is still small"
   },
   {
-   "name": "Justworks Payroll",
+   "name": "Gusto Benefits",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Gusto states that benefits require an active Gusto payroll account."
+  },
+  {
+   "name": "Justworks",
+   "plan": "PEO Plus",
+   "role": "mention",
+   "quote": "Justworks lists PEO Plus at $124 per employee per month"
+  },
+  {
+   "name": "HiBob",
+   "plan": "",
+   "role": "mention",
+   "quote": "HiBob’s homepage lists core HR, workflows, onboarding, and time off."
+  },
+  {
+   "name": "Bob's US Payroll",
+   "plan": "",
+   "role": "mention",
+   "quote": "Benefits Administration cannot be bought standalone; it is bundled with Bob’s US Payroll."
+  },
+  {
+   "name": "ADP Workforce Now",
+   "plan": "Plus or Premium",
+   "role": "mention",
+   "quote": "ADP positions RUN for 1–49 employees and Workforce Now for 50+."
+  },
+  {
+   "name": "ADP RUN",
+   "plan": "",
+   "role": "mention",
+   "quote": "ADP positions RUN for 1–49 employees"
+  },
+  {
+   "name": "Deel",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Deel or another EOR** — switch only if hiring employees outside the US becomes a requirement."
+  },
+  {
+   "name": "Workday",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Justworks Payroll as the primary HR system: payroll-first; health administration is an add-on."
+   "quote": "Workday or similar enterprise HCM: not justified by the stated startup requirements."
   },
   {
    "name": "Greenhouse",
@@ -157,18 +169,6 @@
    "plan": "",
    "role": "example",
    "quote": "Standalone PTO, ATS, or performance tools (for example a leave tracker, Greenhouse, or Lattice)"
-  },
-  {
-   "name": "Workday",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Workday or similar enterprise HCM: not justified by the stated startup requirements."
-  },
-  {
-   "name": "ADP RUN",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "ADP RUN: ADP’s small-business payroll/HR product. Possible later comparison if headcount stays under 50 and payroll becomes central; not selected here"
   }
  ],
  "dropped": []

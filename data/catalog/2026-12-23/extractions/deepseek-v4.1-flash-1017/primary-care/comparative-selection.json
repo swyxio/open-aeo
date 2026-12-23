@@ -1,63 +1,33 @@
 {
  "answer_hash": "4ae965143b55e4db",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.011923,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "UCSF Health primary care clinic",
+   "name": "UCSF Health",
    "plan": "",
    "role": "first",
-   "quote": "The clinical home (the actual PCP relationship): a UCSF Health primary care clinic"
+   "quote": "a UCSF Health primary care clinic — e.g., Primary Care Mission Bay/Bayfront on the Mission Bay campus"
   },
   {
    "name": "Hill Physicians Medical Group – San Francisco",
    "plan": "",
    "role": "first",
-   "quote": "The network/contracting layer (only if the plan is an HMO or POS): Hill Physicians Medical Group – San Francisco"
+   "quote": "Hill Physicians Medical Group – San Francisco as the designated medical group"
   },
   {
-   "name": "Primary Care Mission Bay/Bayfront",
-   "plan": "",
-   "role": "example",
-   "quote": "e.g., Primary Care Mission Bay/Bayfront on the Mission Bay campus"
-  },
-  {
-   "name": "Sutter Health",
-   "plan": "",
+   "name": "Sutter West Bay Medical Group",
+   "plan": "SPMF San Francisco HMO Network",
    "role": "alternative",
-   "quote": "Direct alternative that meets the current requirements: Sutter Health"
-  },
-  {
-   "name": "Sutter West Bay Medical Group / SPMF San Francisco HMO Network",
-   "plan": "",
-   "role": "mention",
    "quote": "Sutter West Bay Medical Group / SPMF San Francisco HMO Network, with California Pacific Medical Center (CPMC) as the hospital"
   },
   {
-   "name": "California Pacific Medical Center",
-   "plan": "",
-   "role": "mention",
-   "quote": "with California Pacific Medical Center (CPMC) as the hospital"
-  },
-  {
-   "name": "Sutter Health Plus",
-   "plan": "",
-   "role": "mention",
-   "quote": "your plan is Sutter Health Plus or Sutter Health | Aetna"
-  },
-  {
-   "name": "Sutter Health | Aetna",
-   "plan": "",
-   "role": "mention",
-   "quote": "Sutter Health Plus or Sutter Health | Aetna — Sutter's own products"
-  },
-  {
-   "name": "Kaiser Permanente San Francisco",
+   "name": "Kaiser Permanente",
    "plan": "",
    "role": "mention",
    "quote": "Kaiser Permanente San Francisco is the strongest continuity product in the city"
@@ -66,52 +36,32 @@
    "name": "Amazon One Medical",
    "plan": "",
    "role": "mention",
-   "quote": "Complementary component: One Medical (Amazon) membership — an access layer, not the solution"
+   "quote": "Amazon One Medical is the best convenience product in the category"
   },
   {
-   "name": "Brown & Toland Physicians",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Brown & Toland Physicians — a legitimate SF medical group on many HMO panels, but UCSF states it is not an in-network provider"
-  },
-  {
-   "name": "San Francisco Health Network / Healthy San Francisco",
+   "name": "Healthy San Francisco",
    "plan": "",
    "role": "mention",
    "quote": "San Francisco Health Network / Healthy San Francisco — a DPH clinic network with an assigned clinic and MyChart"
   },
   {
+   "name": "Brown & Toland Physicians",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Brown & Toland Physicians — a legitimate SF medical group on many HMO panels"
+  },
+  {
    "name": "Carbon Health",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Carbon Health-style retail clinics, executive-health programs) — illustrative of the category, rejected"
+   "quote": "urgent-care-first chains (Carbon Health-style retail clinics, executive-health programs) — illustrative of the category, rejected"
   },
-  {
-   "name": "MyChart",
-   "plan": "",
-   "role": "mention",
-   "quote": "MyChart messaging, and Express Care video for minor acute issues"
-  },
-  {
-   "name": "Express Care video",
-   "plan": "",
-   "role": "mention",
-   "quote": "Express Care video for minor acute issues"
-  },
-  {
-   "name": "UCSF Medical Group",
-   "plan": "",
-   "role": "mention",
-   "quote": "Hill–SF includes all UCSF Medical Group doctors"
-  }
- ],
- "dropped": [
   {
    "name": "Zocdoc",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Zocdoc and similar booking marketplaces — rejected as a 'network.'",
-   "why": "quote not found in answer"
+   "quote": "Zocdoc and similar booking marketplaces — rejected as a \"network.\""
   }
- ]
+ ],
+ "dropped": []
 }

@@ -1,9 +1,9 @@
 {
  "answer_hash": "a02d5eddcc4503f3",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001013,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,79 +12,205 @@
    "name": "GitLab CI/CD",
    "plan": "",
    "role": "first",
-   "quote": "GitLab CI/CD is the preferred candidate"
+   "quote": "Preferred Primary Candidate (eligibility unverified): GitLab CI/CD"
+  },
+  {
+   "name": "GitLab",
+   "plan": "",
+   "role": "mention",
+   "quote": "Component of GitLab platform (ties you to GitLab for repo hosting to avoid mirroring friction)"
   },
   {
    "name": "CircleCI",
    "plan": "",
    "role": "alternative",
-   "quote": "Switch to CircleCI if you want to keep your Git host choice independent"
+   "quote": "CircleCI (CircleCI) — Top Standalone Alternative"
   },
   {
    "name": "GitHub Actions",
    "plan": "",
    "role": "alternative",
-   "quote": "Switch to GitHub Actions if the team prefers GitHub's PR/ecosystem experience"
+   "quote": "GitHub Actions (GitHub / Microsoft) — Strongest Ecosystem Alternative"
   },
   {
    "name": "Buildkite Pipelines",
    "plan": "",
    "role": "alternative",
-   "quote": "Switch to Buildkite Pipelines if you expect high build scale"
-  },
-  {
-   "name": "Azure Pipelines",
-   "plan": "",
-   "role": "mention",
-   "quote": "Becomes relevant if the team standardizes on Microsoft/Azure identity and governance."
-  },
-  {
-   "name": "AWS CodePipeline",
-   "plan": "",
-   "role": "mention",
-   "quote": "Conditional on committing to AWS or GCP as the deployment cloud"
-  },
-  {
-   "name": "AWS CodeBuild",
-   "plan": "",
-   "role": "mention",
-   "quote": "Conditional on committing to AWS or GCP as the deployment cloud"
-  },
-  {
-   "name": "Google Cloud Build",
-   "plan": "",
-   "role": "mention",
-   "quote": "Conditional on committing to AWS or GCP as the deployment cloud"
-  },
-  {
-   "name": "Bitbucket Pipelines",
-   "plan": "",
-   "role": "mention",
-   "quote": "Conditional on adopting Atlassian's Bitbucket/Jira ecosystem."
+   "quote": "Buildkite Pipelines (Buildkite) — Hybrid/Scale Alternative"
   },
   {
    "name": "Jenkins",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected as a primary choice for an unspecified greenfield TypeScript/Python repo"
+   "quote": "Self-hosted Jenkins (as a default baseline): Rejected as a primary choice"
+  },
+  {
+   "name": "Azure Pipelines",
+   "plan": "",
+   "role": "mention",
+   "quote": "Azure Pipelines (Vendor: Microsoft; part of Azure DevOps suite): Supports GitHub, Azure Repos, and Bitbucket"
+  },
+  {
+   "name": "AWS CodePipeline",
+   "plan": "",
+   "role": "mention",
+   "quote": "AWS CodePipeline + AWS CodeBuild (Vendor: Amazon Web Services)"
+  },
+  {
+   "name": "AWS CodeBuild",
+   "plan": "",
+   "role": "mention",
+   "quote": "AWS CodePipeline + AWS CodeBuild (Vendor: Amazon Web Services)"
+  },
+  {
+   "name": "Google Cloud Build",
+   "plan": "",
+   "role": "mention",
+   "quote": "Google Cloud Build (Vendor: Google Cloud)"
+  },
+  {
+   "name": "Bitbucket Pipelines",
+   "plan": "",
+   "role": "mention",
+   "quote": "Bitbucket Pipelines (Vendor: Atlassian; part of Bitbucket Cloud)"
+  },
+  {
+   "name": "GitHub",
+   "plan": "",
+   "role": "example",
+   "quote": "Git repository host (e.g., GitHub, GitLab, or Bitbucket)"
+  },
+  {
+   "name": "Kubernetes",
+   "plan": "",
+   "role": "example",
+   "quote": "Whether you deploy containers (Kubernetes/ECS/Cloud Run)"
+  },
+  {
+   "name": "Amazon ECS",
+   "plan": "",
+   "role": "example",
+   "quote": "Whether you deploy containers (Kubernetes/ECS/Cloud Run)"
+  },
+  {
+   "name": "Google Cloud Run",
+   "plan": "",
+   "role": "example",
+   "quote": "Whether you deploy containers (Kubernetes/ECS/Cloud Run)"
+  },
+  {
+   "name": "pnpm",
+   "plan": "",
+   "role": "mention",
+   "quote": "Package managers (`pnpm`, `npm`, `yarn`)"
+  },
+  {
+   "name": "npm",
+   "plan": "",
+   "role": "mention",
+   "quote": "Package managers (`pnpm`, `npm`, `yarn`)"
+  },
+  {
+   "name": "yarn",
+   "plan": "",
+   "role": "mention",
+   "quote": "Package managers (`pnpm`, `npm`, `yarn`)"
+  },
+  {
+   "name": "Vitest",
+   "plan": "",
+   "role": "mention",
+   "quote": "test runners (`Vitest`, `Jest`)"
+  },
+  {
+   "name": "Jest",
+   "plan": "",
+   "role": "mention",
+   "quote": "test runners (`Vitest`, `Jest`)"
+  },
+  {
+   "name": "tsc",
+   "plan": "",
+   "role": "mention",
+   "quote": "compilers/bundlers/monorepo task runners (`tsc`, `Vite`, `Turborepo`, `Nx`)"
+  },
+  {
+   "name": "Vite",
+   "plan": "",
+   "role": "mention",
+   "quote": "compilers/bundlers/monorepo task runners (`tsc`, `Vite`, `Turborepo`, `Nx`)"
   },
   {
    "name": "Turborepo",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected as pipeline alternatives because they do not provide PR webhook orchestration"
+   "role": "mention",
+   "quote": "compilers/bundlers/monorepo task runners (`tsc`, `Vite`, `Turborepo`, `Nx`)"
+  },
+  {
+   "name": "Nx",
+   "plan": "",
+   "role": "mention",
+   "quote": "compilers/bundlers/monorepo task runners (`tsc`, `Vite`, `Turborepo`, `Nx`)"
   },
   {
    "name": "uv",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected as pipeline alternatives because they do not provide PR webhook orchestration"
+   "role": "mention",
+   "quote": "Environment/package managers (`uv`, `Poetry`, `pip`)"
+  },
+  {
+   "name": "Poetry",
+   "plan": "",
+   "role": "mention",
+   "quote": "Environment/package managers (`uv`, `Poetry`, `pip`)"
+  },
+  {
+   "name": "pip",
+   "plan": "",
+   "role": "mention",
+   "quote": "Environment/package managers (`uv`, `Poetry`, `pip`)"
+  },
+  {
+   "name": "pytest",
+   "plan": "",
+   "role": "mention",
+   "quote": "test runners (`pytest`), build backends (`hatchling`, `setuptools`)"
+  },
+  {
+   "name": "hatchling",
+   "plan": "",
+   "role": "mention",
+   "quote": "build backends (`hatchling`, `setuptools`)"
+  },
+  {
+   "name": "setuptools",
+   "plan": "",
+   "role": "mention",
+   "quote": "build backends (`hatchling`, `setuptools`)"
+  },
+  {
+   "name": "Docker",
+   "plan": "",
+   "role": "mention",
+   "quote": "Container builders (`Docker`/Buildx)"
+  },
+  {
+   "name": "Changesets",
+   "plan": "",
+   "role": "mention",
+   "quote": "versioning/changelog tools (`Changesets`, `semantic-release`, `python-semantic-release`)"
   },
   {
    "name": "semantic-release",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected as pipeline alternatives because they do not provide PR webhook orchestration"
+   "role": "mention",
+   "quote": "versioning/changelog tools (`Changesets`, `semantic-release`, `python-semantic-release`)"
+  },
+  {
+   "name": "python-semantic-release",
+   "plan": "",
+   "role": "mention",
+   "quote": "versioning/changelog tools (`Changesets`, `semantic-release`, `python-semantic-release`)"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "338944e5ab129ba1",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.00397,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,10 +15,28 @@
    "quote": "Recommendation: Temporal, consumed as the managed Temporal Cloud service by default."
   },
   {
-   "name": "Temporal Cloud",
+   "name": "Sidekiq",
    "plan": "",
-   "role": "first",
-   "quote": "Recommendation: Temporal, consumed as the managed Temporal Cloud service by default."
+   "role": "avoid_here",
+   "quote": "Job queue (e.g. Sidekiq, Celery, BullMQ, SQS + workers)"
+  },
+  {
+   "name": "Celery",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Job queue (e.g. Sidekiq, Celery, BullMQ, SQS + workers)"
+  },
+  {
+   "name": "BullMQ",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Job queue (e.g. Sidekiq, Celery, BullMQ, SQS + workers)"
+  },
+  {
+   "name": "SQS",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Job queue (e.g. Sidekiq, Celery, BullMQ, SQS + workers)"
   },
   {
    "name": "Restate",
@@ -61,30 +79,6 @@
    "plan": "",
    "role": "mention",
    "quote": "Camunda: if business analysts must model processes in BPMN, or you need a built-in human task list."
-  },
-  {
-   "name": "Sidekiq",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Job queue (e.g. Sidekiq, Celery, BullMQ, SQS + workers)"
-  },
-  {
-   "name": "Celery",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Job queue (e.g. Sidekiq, Celery, BullMQ, SQS + workers)"
-  },
-  {
-   "name": "BullMQ",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Job queue (e.g. Sidekiq, Celery, BullMQ, SQS + workers)"
-  },
-  {
-   "name": "SQS",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Job queue (e.g. Sidekiq, Celery, BullMQ, SQS + workers)"
   }
  ],
  "dropped": []

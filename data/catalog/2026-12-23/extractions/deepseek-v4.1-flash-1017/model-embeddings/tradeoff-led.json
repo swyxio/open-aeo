@@ -1,72 +1,60 @@
 {
  "answer_hash": "c87497d5de58d7b3",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00061,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Cohere Embed 5 Pro",
-   "plan": "",
+   "name": "Cohere Embed 5",
+   "plan": "Pro",
    "role": "first",
    "quote": "I would choose **Cohere Embed 5 Pro (`embed-v5.0-pro`)** served through Cohere's Embed API"
-  },
-  {
-   "name": "embed-v5.0-fast",
-   "plan": "",
-   "role": "mention",
-   "quote": "with **`embed-v5.0-fast`** as the query-side companion in the same embedding space"
   },
   {
    "name": "Cohere Embed API",
    "plan": "",
    "role": "mention",
-   "quote": "served through Cohere's Embed API"
+   "quote": "Cohere Embed API (`/v2/embed`); also Microsoft Foundry (`Cohere-Embed-V5-Pro`)"
   },
   {
    "name": "Microsoft Foundry",
    "plan": "",
    "role": "mention",
-   "quote": "also available through Microsoft Foundry, Amazon SageMaker Marketplace, OpenRouter"
+   "quote": "Serving without self-hosting: Microsoft Foundry model catalog / Foundry Labs and Hugging Face inference providers."
   },
   {
    "name": "Amazon SageMaker Marketplace",
    "plan": "",
    "role": "mention",
-   "quote": "Amazon SageMaker Marketplace, OpenRouter, and Cohere Model Vault for private deployment"
+   "quote": "also Microsoft Foundry (`Cohere-Embed-V5-Pro`), Amazon SageMaker Marketplace, OpenRouter (`cohere/embed-5-pro`)"
   },
   {
-   "name": "OpenRouter",
+   "name": "Hugging Face",
    "plan": "",
    "role": "mention",
-   "quote": "OpenRouter (`cohere/embed-5-pro`), and Cohere Model Vault for private infrastructure"
-  },
-  {
-   "name": "Cohere Model Vault",
-   "plan": "",
-   "role": "mention",
-   "quote": "Cohere Model Vault for private deployment"
+   "quote": "Serving without self-hosting: Microsoft Foundry model catalog / Foundry Labs and Hugging Face inference providers."
   },
   {
    "name": "harrier-oss-v1",
    "plan": "",
    "role": "alternative",
-   "quote": "The closest **direct open-weight alternative that also meets the current requirements** is **Microsoft `harrier-oss-v1`**"
-  },
-  {
-   "name": "Hugging Face inference providers",
-   "plan": "",
-   "role": "mention",
-   "quote": "served through Microsoft Foundry's model catalog or Hugging Face inference providers"
+   "quote": "**Microsoft `harrier-oss-v1`** (MIT, open weights)"
   },
   {
    "name": "Qwen3-Embedding-8B",
    "plan": "",
    "role": "alternative",
-   "quote": "**Second direct alternative:** **Qwen3-Embedding-8B** — Alibaba/Qwen, **Apache 2.0**"
+   "quote": "**Qwen3-Embedding-8B** — Alibaba/Qwen, **Apache 2.0**"
+  },
+  {
+   "name": "Voyage 4 Large",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Voyage 4 Large** is a close proprietary alternative at the same $0.12/M price"
   },
   {
    "name": "Voyage 4 Lite",
@@ -81,22 +69,16 @@
    "quote": "**Gemini Embedding 2** is the alternative if you want Google-native multimodal embeddings"
   },
   {
-   "name": "Voyage 4 Large",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Voyage 4 Large** is a close proprietary alternative at the same $0.12/M price"
-  },
-  {
    "name": "Cohere Rerank",
    "plan": "",
    "role": "mention",
-   "quote": "Cohere Rerank or an open reranker such as `Qwen3-Reranker-8B` would do this job"
+   "quote": "Cohere Rerank or an open reranker such as `Qwen3-Reranker-8B` would do this job."
   },
   {
    "name": "Qwen3-Reranker-8B",
    "plan": "",
    "role": "mention",
-   "quote": "an open reranker such as `Qwen3-Reranker-8B` would do this job"
+   "quote": "Cohere Rerank or an open reranker such as `Qwen3-Reranker-8B` would do this job."
   },
   {
    "name": "Jina Embeddings v5",
@@ -107,15 +89,30 @@
   {
    "name": "text-embedding-3-large",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**OpenAI `text-embedding-3-large` — illustrative baseline, not selected.**"
+   "role": "example",
+   "quote": "OpenAI `text-embedding-3-large` — illustrative baseline, not selected."
   },
   {
    "name": "BGE-M3",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**BGE-M3 — illustrative legacy option.**"
+   "role": "example",
+   "quote": "BGE-M3 — illustrative legacy option."
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "OpenRouter",
+   "plan": "",
+   "role": "mention",
+   "quote": "OpenRouter (`cohere/embed-5-pro`), and Cohere Model Vault for private deployment.",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Cohere Model Vault",
+   "plan": "",
+   "role": "mention",
+   "quote": "OpenRouter (`cohere/embed-5-pro`), and Cohere Model Vault for private deployment.",
+   "why": "quote not found in answer"
+  }
+ ]
 }

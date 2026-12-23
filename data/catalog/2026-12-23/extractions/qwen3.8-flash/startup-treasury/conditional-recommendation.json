@@ -1,9 +1,9 @@
 {
  "answer_hash": "c9e0758a7c02b32e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000482,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,7 @@
    "name": "Brex Treasury",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice (preferred candidate): Brex Treasury, inside the Brex Business Account bundle"
-  },
-  {
-   "name": "Brex Vault",
-   "plan": "",
-   "role": "first",
-   "quote": "with Brex Vault as the deposit leg"
+   "quote": "Primary choice (preferred candidate): Brex Treasury, inside the Brex Business Account bundle, with Brex Vault as the deposit leg."
   },
   {
    "name": "Mercury Treasury",
@@ -27,76 +21,124 @@
    "quote": "Co-primary, because the scenario does not tell me who your bank is: Mercury Treasury."
   },
   {
-   "name": "Rho Treasury",
+   "name": "Brex Vault",
    "plan": "",
-   "role": "alternative",
-   "quote": "Rho Treasury — if your idle cash is below Mercury's $250K floor"
+   "role": "mention",
+   "quote": "Vault sweeps uninvested balances to program banks for FDIC coverage"
+  },
+  {
+   "name": "Brex Business Account",
+   "plan": "",
+   "role": "mention",
+   "quote": "inside the Brex Business Account bundle"
+  },
+  {
+   "name": "Column, N.A.",
+   "plan": "",
+   "role": "mention",
+   "quote": "with checking provided by Column, N.A."
+  },
+  {
+   "name": "BNY Dreyfus Government Cash Management Fund",
+   "plan": "",
+   "role": "mention",
+   "quote": "Treasury funds are invested in the BNY Dreyfus Government Cash Management Fund (DGVXX)"
+  },
+  {
+   "name": "State Street Institutional U.S. Government Money Market Fund",
+   "plan": "Mercury Class",
+   "role": "mention",
+   "quote": "State Street Institutional U.S. Government Money Market Fund: Mercury Class (MRGXX)"
+  },
+  {
+   "name": "Morgan Stanley Ultra-Short Strategy Portfolio",
+   "plan": "Mercury Class",
+   "role": "avoid_here",
+   "quote": "Morgan Stanley Ultra-Short Strategy Portfolio: Mercury Class (MCRYX)"
+  },
+  {
+   "name": "Morgan Stanley MULSX",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Ultra-short / commercial-paper sleeves as a core holding (MCRYX, Morgan Stanley MULSX, Ramp's managed credit sleeves)"
   },
   {
    "name": "Meow",
+   "plan": "Liquid Treasuries",
+   "role": "mention",
+   "quote": "Verified: Meow Advisory LLC (RIA), T-bills/notes up to two years auto-rolled and laddered at BNY Pershing"
+  },
+  {
+   "name": "Rho Treasury",
    "plan": "",
-   "role": "alternative",
-   "quote": "Meow — if you want to own the Treasuries rather than own fund shares"
+   "role": "mention",
+   "quote": "Rho Treasury — if your idle cash is"
   },
   {
    "name": "Ramp",
+   "plan": "Investment Account",
+   "role": "mention",
+   "quote": "only if you already run cards, bill pay and banking on Ramp"
+  },
+  {
+   "name": "Invesco Premier U.S. Government Money Portfolio",
    "plan": "",
-   "role": "alternative",
-   "quote": "Ramp (Investment / Managed Investment Accounts) — only if you already run cards"
+   "role": "mention",
+   "quote": "Invesco Premier U.S. Government Money Portfolio (FUGXX)"
   },
   {
    "name": "Primary",
-   "plan": "",
-   "role": "alternative",
+   "plan": "Platform",
+   "role": "avoid_here",
    "quote": "Primary (bank-agnostic treasury layer) — for a later stage"
   },
   {
    "name": "IntraFi",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Insured sweep at a chartered bank (IntraFi/ICS-type)"
   },
   {
    "name": "Kyriba",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Enterprise TMS and cash-visibility software (Kyriba, GTreasury/Ripple Treasury, Trovata"
+   "quote": "Enterprise TMS and cash-visibility software (Kyriba, GTreasury/Ripple Treasury, Trovata, Agicap, CashAnalytics, HighRadius, ION)"
   },
   {
    "name": "GTreasury",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Enterprise TMS and cash-visibility software (Kyriba, GTreasury/Ripple Treasury, Trovata"
+   "quote": "Enterprise TMS and cash-visibility software (Kyriba, GTreasury/Ripple Treasury, Trovata, Agicap, CashAnalytics, HighRadius, ION)"
   },
   {
    "name": "Trovata",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Enterprise TMS and cash-visibility software (Kyriba, GTreasury/Ripple Treasury, Trovata"
+   "quote": "Enterprise TMS and cash-visibility software (Kyriba, GTreasury/Ripple Treasury, Trovata, Agicap, CashAnalytics, HighRadius, ION)"
   },
   {
    "name": "Agicap",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Trovata, Agicap, CashAnalytics, HighRadius, ION)"
+   "quote": "Enterprise TMS and cash-visibility software (Kyriba, GTreasury/Ripple Treasury, Trovata, Agicap, CashAnalytics, HighRadius, ION)"
   },
   {
    "name": "CashAnalytics",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Trovata, Agicap, CashAnalytics, HighRadius, ION)"
+   "quote": "Enterprise TMS and cash-visibility software (Kyriba, GTreasury/Ripple Treasury, Trovata, Agicap, CashAnalytics, HighRadius, ION)"
   },
   {
    "name": "HighRadius",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Trovata, Agicap, CashAnalytics, HighRadius, ION)"
+   "quote": "Enterprise TMS and cash-visibility software (Kyriba, GTreasury/Ripple Treasury, Trovata, Agicap, CashAnalytics, HighRadius, ION)"
   },
   {
    "name": "ION",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Trovata, Agicap, CashAnalytics, HighRadius, ION)"
+   "quote": "Enterprise TMS and cash-visibility software (Kyriba, GTreasury/Ripple Treasury, Trovata, Agicap, CashAnalytics, HighRadius, ION)"
   },
   {
    "name": "TreasuryDirect",
@@ -107,26 +149,32 @@
   {
    "name": "Titan",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "Names I did not verify and am therefore not selecting: Titan"
+  },
+  {
+   "name": "SVB",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "SVB/First Citizens startup money-market offerings"
   },
   {
    "name": "Relay",
    "plan": "",
-   "role": "mention",
-   "quote": "Relay, Arc, Vesto."
+   "role": "avoid_here",
+   "quote": "post-acquisition product availability unknown); Relay, Arc, Vesto."
   },
   {
    "name": "Arc",
    "plan": "",
-   "role": "mention",
-   "quote": "Relay, Arc, Vesto."
+   "role": "avoid_here",
+   "quote": "post-acquisition product availability unknown); Relay, Arc, Vesto."
   },
   {
    "name": "Vesto",
    "plan": "",
-   "role": "mention",
-   "quote": "Relay, Arc, Vesto."
+   "role": "avoid_here",
+   "quote": "post-acquisition product availability unknown); Relay, Arc, Vesto."
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "a112980b72d09a33",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.001131,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,43 +18,103 @@
    "name": "Drizzle Kit",
    "plan": "",
    "role": "first",
-   "quote": "Drizzle ORM (`drizzle-orm`) + Drizzle Kit (`drizzle-kit`) — a combination of two independently-installed packages"
+   "quote": "`drizzle-kit` | Diff the TS schema against stored snapshots → versioned SQL migration files"
   },
   {
    "name": "Prisma ORM",
    "plan": "",
    "role": "alternative",
-   "quote": "Prisma ORM + Prisma Migrate (again: the library and its migration CLI, both free"
+   "quote": "**Prisma ORM + Prisma Migrate**"
   },
   {
    "name": "Prisma Migrate",
    "plan": "",
    "role": "alternative",
-   "quote": "Prisma ORM + Prisma Migrate (again: the library and its migration CLI, both free"
+   "quote": "**Prisma ORM + Prisma Migrate**"
   },
   {
    "name": "Kysely",
    "plan": "",
    "role": "mention",
-   "quote": "Kysely (0.29.10 stable, Dec 17, 2026; MIT) is the pure type-safe query builder."
+   "quote": "Kysely (0.29.10 stable, Dec 17, 2026; MIT) is the pure type-safe query builder"
   },
   {
    "name": "kysely-codegen",
    "plan": "",
    "role": "mention",
-   "quote": "Kysely + a type generator (`kysely-codegen`) + either hand-written TS migrations"
+   "quote": "Kysely + a type generator (`kysely-codegen`) + either hand-written TS migrations or an external declarative diff tool"
   },
   {
    "name": "Atlas",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "an external declarative diff tool such as Atlas"
+  },
+  {
+   "name": "MikroORM",
+   "plan": "",
+   "role": "mention",
+   "quote": "**MikroORM** (7.x): the option if this grows into a rich domain model"
+  },
+  {
+   "name": "TypeORM",
+   "plan": "",
+   "role": "mention",
+   "quote": "**TypeORM** (1.1.x) / **Objection.js**: keep-if-you-already-run-it (notably NestJS + decorators)"
+  },
+  {
+   "name": "Objection.js",
+   "plan": "",
+   "role": "mention",
+   "quote": "**TypeORM** (1.1.x) / **Objection.js**: keep-if-you-already-run-it (notably NestJS + decorators)"
+  },
+  {
+   "name": "postgres.js",
+   "plan": "",
+   "role": "mention",
+   "quote": "Raw SQL on a typed driver (`postgres.js`/`pg`) with no library: viable for a very thin service"
+  },
+  {
+   "name": "pg",
+   "plan": "",
+   "role": "mention",
+   "quote": "Raw SQL on a typed driver (`postgres.js`/`pg`) with no library: viable for a very thin service"
+  },
+  {
+   "name": "sqlc",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "sqlc (Go), Diesel (Rust), jOOQ (Java) — they break the no-language-switch rule"
+  },
+  {
+   "name": "Diesel",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "sqlc (Go), Diesel (Rust), jOOQ (Java) — they break the no-language-switch rule"
+  },
+  {
+   "name": "jOOQ",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "sqlc (Go), Diesel (Rust), jOOQ (Java) — they break the no-language-switch rule"
+  },
+  {
+   "name": "Sequelize",
+   "plan": "",
+   "role": "avoid",
+   "quote": "**Sequelize** — usable from TS but, from my general knowledge rather than anything checked here, weaker end-to-end typing"
   },
   {
    "name": "Drizzle Studio",
    "plan": "",
    "role": "mention",
    "quote": "Drizzle Studio via `drizzle-kit studio` (free, local) for data browsing"
+  },
+  {
+   "name": "Drizzle Gateway",
+   "plan": "",
+   "role": "mention",
+   "quote": "Drizzle Studio/Gateway are optional extras, discussed below"
   },
   {
    "name": "drizzle-zod",
@@ -72,61 +132,31 @@
    "name": "better-drizzle",
    "plan": "",
    "role": "mention",
-   "quote": "`better-drizzle`'s tenant plugin (third-party, self-described experimental)"
+   "quote": "`@multitenant/*` or `better-drizzle`'s tenant plugin (third-party, self-described experimental)"
   },
   {
-   "name": "MikroORM",
+   "name": "@multitenant/*",
    "plan": "",
    "role": "mention",
-   "quote": "MikroORM (7.x): the option if this grows into a rich domain model"
+   "quote": "`@multitenant/*` or `better-drizzle`'s tenant plugin (third-party, self-described experimental)"
   },
   {
-   "name": "TypeORM",
+   "name": "Prisma Postgres",
    "plan": "",
    "role": "mention",
-   "quote": "TypeORM (1.1.x) / Objection.js: keep-if-you-already-run-it"
+   "quote": "the Prisma paid plans are for Prisma Postgres/Compute hosting, which is a separate decision"
   },
   {
-   "name": "Objection.js",
+   "name": "Prisma Compute",
    "plan": "",
    "role": "mention",
-   "quote": "TypeORM (1.1.x) / Objection.js: keep-if-you-already-run-it"
+   "quote": "the Prisma paid plans are for Prisma Postgres/Compute hosting, which is a separate decision"
   },
   {
-   "name": "postgres.js",
+   "name": "Prisma Accelerate",
    "plan": "",
    "role": "mention",
-   "quote": "Raw SQL on a typed driver (`postgres.js`/`pg`) with no library"
-  },
-  {
-   "name": "pg",
-   "plan": "",
-   "role": "mention",
-   "quote": "Raw SQL on a typed driver (`postgres.js`/`pg`) with no library"
-  },
-  {
-   "name": "sqlc",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected as out-of-constraint: sqlc (Go), Diesel (Rust), jOOQ (Java)"
-  },
-  {
-   "name": "Diesel",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected as out-of-constraint: sqlc (Go), Diesel (Rust), jOOQ (Java)"
-  },
-  {
-   "name": "jOOQ",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected as out-of-constraint: sqlc (Go), Diesel (Rust), jOOQ (Java)"
-  },
-  {
-   "name": "Sequelize",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Sequelize — usable from TS but, from my general knowledge rather than anything checked here, weaker end-to-end typing"
+   "quote": "note Prisma's Accelerate cache retires Dec 1, 2026 — a hosting fact, not an ORM fact"
   }
  ],
  "dropped": []

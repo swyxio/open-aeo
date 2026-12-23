@@ -1,9 +1,9 @@
 {
  "answer_hash": "0b7054da5aeacb41",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000851,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,66 +12,72 @@
    "name": "GitHub Advanced Security",
    "plan": "",
    "role": "first",
-   "quote": "Overall solution (the thing I am actually choosing): a named suite — GitHub Advanced Security"
+   "quote": "a named suite — GitHub Advanced Security, purchased as its two separate license SKUs"
   },
   {
    "name": "GitHub Code Security",
    "plan": "",
    "role": "mention",
-   "quote": "GitHub Code Security | CodeQL code scanning on PRs, SARIF upload from third-party scanners"
+   "quote": "Code Security adds dependency review + premium Dependabot"
   },
   {
    "name": "GitHub Secret Protection",
    "plan": "",
    "role": "mention",
-   "quote": "GitHub Secret Protection | Secret scanning (history, PRs, issues), push protection, validity checks"
+   "quote": "Secret Protection — a distinct second SKU"
+  },
+  {
+   "name": "CodeQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "CodeQL code scanning on PRs, SARIF upload from third-party scanners, Copilot Autofix"
+  },
+  {
+   "name": "Copilot Autofix",
+   "plan": "",
+   "role": "mention",
+   "quote": "CodeQL code scanning on PRs, SARIF upload from third-party scanners, Copilot Autofix"
+  },
+  {
+   "name": "Dependabot",
+   "plan": "",
+   "role": "mention",
+   "quote": "Dependabot security updates auto-open fix PRs (GitHub docs, free on all plans)"
   },
   {
    "name": "Semgrep AppSec Platform",
    "plan": "",
    "role": "alternative",
-   "quote": "Co-primary if the host assumption fails: Semgrep AppSec Platform, as a three-SKU combination"
+   "quote": "Semgrep AppSec Platform, as a three-SKU combination"
   },
   {
    "name": "Semgrep Code",
    "plan": "",
-   "role": "mention",
-   "quote": "Semgrep Code (SAST) + Semgrep Supply Chain (SCA) + Semgrep Secrets"
+   "role": "alternative",
+   "quote": "Semgrep Code — $30"
   },
   {
    "name": "Semgrep Supply Chain",
    "plan": "",
-   "role": "mention",
-   "quote": "Semgrep Supply Chain — $30 (reachability, malicious deps, SBOM, licences)"
+   "role": "alternative",
+   "quote": "Semgrep Supply Chain — $30"
   },
   {
    "name": "Semgrep Secrets",
    "plan": "",
-   "role": "mention",
-   "quote": "Semgrep Secrets — $15 (validation, entropy, historical)"
+   "role": "alternative",
+   "quote": "Semgrep Secrets — $15"
+  },
+  {
+   "name": "Aikido",
+   "plan": "",
+   "role": "alternative",
+   "quote": "a flat per-team fee that covers SAST + SCA + secrets in one product"
   },
   {
    "name": "Snyk",
    "plan": "",
    "role": "avoid_here",
-   "quote": "I am *not* recommending \"Snyk\", \"Sonar\", or \"Aikido\" as the overall solution"
-  },
-  {
-   "name": "Snyk Code",
-   "plan": "",
-   "role": "mention",
-   "quote": "Snyk Code, in Free and Team"
-  },
-  {
-   "name": "Snyk Open Source",
-   "plan": "",
-   "role": "mention",
-   "quote": "Snyk Open Source, in Free and Team"
-  },
-  {
-   "name": "Snyk Secrets",
-   "plan": "",
-   "role": "mention",
    "quote": "Snyk Secrets is on the Enterprise credit rate card (0.66 credits/contributor/day)"
   },
   {
@@ -81,52 +87,58 @@
    "quote": "SonarQube Cloud becomes worth a look if you also want a quality-gate/code-health platform"
   },
   {
-   "name": "Aikido",
-   "plan": "",
-   "role": "mention",
-   "quote": "Why Aikido is the honest \"consider this if\" answer"
-  },
-  {
    "name": "GitGuardian",
    "plan": "",
    "role": "mention",
-   "quote": "GitGuardian (specialist) | Secrets-detection product"
+   "quote": "I did not verify GitGuardian, Gitleaks, TruffleHog or Renovate pricing/eligibility at all"
   },
   {
-   "name": "Veracode",
+   "name": "TruffleHog",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected for this brief: Veracode, Checkmarx, Endor Labs — all enterprise-quoted"
+   "role": "mention",
+   "quote": "I did not verify GitGuardian, Gitleaks, TruffleHog or Renovate pricing/eligibility at all"
   },
   {
-   "name": "Checkmarx",
+   "name": "Renovate",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected for this brief: Veracode, Checkmarx, Endor Labs — all enterprise-quoted"
-  },
-  {
-   "name": "Endor Labs",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected for this brief: Veracode, Checkmarx, Endor Labs — all enterprise-quoted"
-  },
-  {
-   "name": "Bandit",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Bandit/ESLint/Gitleaks as pure open source, which can cover the three jobs at ~$0"
-  },
-  {
-   "name": "ESLint",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Bandit/ESLint/Gitleaks as pure open source, which can cover the three jobs at ~$0"
+   "role": "mention",
+   "quote": "I did not verify GitGuardian, Gitleaks, TruffleHog or Renovate pricing/eligibility at all"
   },
   {
    "name": "Gitleaks",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Bandit/ESLint/Gitleaks as pure open source, which can cover the three jobs at ~$0"
+   "quote": "Bandit/ESLint/Gitleaks as pure open source, which can cover the three jobs at ~$0 in CI"
+  },
+  {
+   "name": "Bandit",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Bandit/ESLint/Gitleaks as pure open source, which can cover the three jobs at ~$0 in CI"
+  },
+  {
+   "name": "ESLint",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Bandit/ESLint/Gitleaks as pure open source, which can cover the three jobs at ~$0 in CI"
+  },
+  {
+   "name": "Veracode",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected for this brief: Veracode, Checkmarx, Endor Labs"
+  },
+  {
+   "name": "Checkmarx",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected for this brief: Veracode, Checkmarx, Endor Labs"
+  },
+  {
+   "name": "Endor Labs",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected for this brief: Veracode, Checkmarx, Endor Labs"
   }
  ],
  "dropped": []

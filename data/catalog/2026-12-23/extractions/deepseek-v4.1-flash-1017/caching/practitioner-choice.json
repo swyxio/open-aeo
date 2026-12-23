@@ -1,9 +1,9 @@
 {
  "answer_hash": "d17c94a3bec47f78",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001353,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Valkey",
    "plan": "",
    "role": "first",
-   "quote": "Valkey is my selection for the engine."
+   "quote": "**Valkey is my selection for the engine.**"
   },
   {
    "name": "ElastiCache for Valkey",
@@ -30,91 +30,73 @@
    "name": "Azure Managed Redis",
    "plan": "",
    "role": "mention",
-   "quote": "Azure Managed Redis (which is built on the Redis Enterprise stack, not Valkey — a compatible substitute rather than the same engine)"
+   "quote": "Azure Managed Redis (which is built on the Redis Enterprise stack, not Valkey"
   },
   {
    "name": "Memcached",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that meets the current requirements: Memcached."
+   "quote": "**Direct alternative that meets the current requirements: Memcached.**"
   },
   {
    "name": "Redis Open Source",
    "plan": "",
-   "role": "mention",
-   "quote": "A compatible substitute, not my pick: Redis Open Source (Redis Ltd.)"
+   "role": "alternative",
+   "quote": "Redis Open Source (Redis Ltd.) is now tri-licensed and includes AGPLv3"
   },
   {
    "name": "Caffeine",
    "plan": "",
    "role": "mention",
-   "quote": "In-process L1 cache with a short TTL (e.g., Caffeine, or your framework's local cache) in front of Valkey."
+   "quote": "(e.g., Caffeine, or your framework's local cache)"
+  },
+  {
+   "name": "IMemoryCache",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "(e.g., `IMemoryCache`, Spring's default `ConcurrentMapCacheManager`, Django's `LocMemCache`): **rejected.**"
+  },
+  {
+   "name": "ConcurrentMapCacheManager",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Spring's default `ConcurrentMapCacheManager`, Django's `LocMemCache`): **rejected.**"
+  },
+  {
+   "name": "LocMemCache",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Django's `LocMemCache`): **rejected.**"
+  },
+  {
+   "name": "Hazelcast",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Hazelcast / Apache Ignite / Apache Geode in-memory data grids**: **rejected as over-scoped**"
+  },
+  {
+   "name": "Apache Ignite",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Hazelcast / Apache Ignite / Apache Geode in-memory data grids**: **rejected as over-scoped**"
+  },
+  {
+   "name": "Apache Geode",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Hazelcast / Apache Ignite / Apache Geode in-memory data grids**: **rejected as over-scoped**"
   },
   {
    "name": "Redis Enterprise",
    "plan": "",
    "role": "mention",
-   "quote": "Then look at active-active replication: Azure Managed Redis (multi-region Active-Active, vendor-claimed 99.999%), or Redis Enterprise."
-  },
-  {
-   "name": "Azure Managed Redis",
-   "plan": "Flash Optimized",
-   "role": "mention",
-   "quote": "Flash-tiered caches (e.g., Azure Managed Redis Flash Optimized) become relevant"
+   "quote": "Azure Managed Redis (multi-region Active-Active, vendor-claimed 99.999%), or Redis Enterprise"
   },
   {
    "name": "Couchbase",
    "plan": "",
    "role": "mention",
    "quote": "document/data-grid stores such as Couchbase, or Hazelcast/Ignite"
-  },
-  {
-   "name": "Hazelcast",
-   "plan": "",
-   "role": "mention",
-   "quote": "document/data-grid stores such as Couchbase, or Hazelcast/Ignite"
-  },
-  {
-   "name": "Apache Ignite",
-   "plan": "",
-   "role": "mention",
-   "quote": "document/data-grid stores such as Couchbase, or Hazelcast/Ignite"
-  },
-  {
-   "name": "IMemoryCache",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Framework default in-process cache as the shared cache (e.g., IMemoryCache, Spring's default ConcurrentMapCacheManager, Django's LocMemCache): rejected."
-  },
-  {
-   "name": "ConcurrentMapCacheManager",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Framework default in-process cache as the shared cache (e.g., IMemoryCache, Spring's default ConcurrentMapCacheManager, Django's LocMemCache): rejected."
-  },
-  {
-   "name": "LocMemCache",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Framework default in-process cache as the shared cache (e.g., IMemoryCache, Spring's default ConcurrentMapCacheManager, Django's LocMemCache): rejected."
-  },
-  {
-   "name": "Hazelcast",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Hazelcast / Apache Ignite / Apache Geode in-memory data grids: rejected as over-scoped for a read-through TTL cache."
-  },
-  {
-   "name": "Apache Ignite",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Hazelcast / Apache Ignite / Apache Geode in-memory data grids: rejected as over-scoped for a read-through TTL cache."
-  },
-  {
-   "name": "Apache Geode",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Hazelcast / Apache Ignite / Apache Geode in-memory data grids: rejected as over-scoped for a read-through TTL cache."
   }
  ],
  "dropped": []

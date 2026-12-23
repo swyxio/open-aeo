@@ -1,138 +1,126 @@
 {
  "answer_hash": "32dada75ab5d05d5",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000851,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Vercel AI SDK",
+   "name": "Vercel AI SDK (ai, ToolLoopAgent)",
    "plan": "",
    "role": "first",
    "quote": "Primary: Vercel AI SDK (`ai`, `ToolLoopAgent`)"
   },
   {
-   "name": "ToolLoopAgent",
-   "plan": "",
-   "role": "first",
-   "quote": "`ToolLoopAgent` is \"a production-ready implementation that handles the complete tool execution loop"
-  },
-  {
    "name": "Mastra",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative I would take instead: Mastra"
+   "quote": "**Mastra** (`@mastra/core`, Apache-2.0 for the core, TypeScript-first) is the credible all-in-one replacement"
   },
   {
-   "name": "WorkflowAgent",
+   "name": "AI SDK provider packages (@ai-sdk/*)",
    "plan": "",
    "role": "mention",
-   "quote": "Durability for the AI SDK: `@ai-sdk/workflow` `WorkflowAgent` (Vercel Workflow / Workflow SDK)"
+   "quote": "**Provider packages** (`@ai-sdk/*`): make model switching a config change."
+  },
+  {
+   "name": "Mastra Platform",
+   "plan": "",
+   "role": "mention",
+   "quote": "Mastra Platform is a hosted control plane with paid tiers"
+  },
+  {
+   "name": "@ai-sdk/workflow (WorkflowAgent)",
+   "plan": "",
+   "role": "mention",
+   "quote": "`@ai-sdk/workflow` `WorkflowAgent` (Vercel Workflow / Workflow SDK)"
   },
   {
    "name": "eve",
    "plan": "",
    "role": "mention",
-   "quote": "`eve`** — Vercel's AI-SDK-based production agent framework"
+   "quote": "Vercel's AI-SDK-based production agent framework"
   },
   {
    "name": "LangGraph.js",
    "plan": "",
    "role": "mention",
-   "quote": "LangGraph.js (`@langchain/langgraph`, MIT, 1.7.x)** — pick it when the graph itself is the product"
+   "quote": "3. LangGraph.js (`@langchain/langgraph`, MIT, 1.7.x)"
   },
   {
-   "name": "Azure Durable Task",
+   "name": "Azure Durable Task (ai-sdk-azure-durable-task)",
    "plan": "",
    "role": "mention",
-   "quote": "**Azure Durable Task** (`ai-sdk-azure-durable-task`, public preview, needs a separate long-lived Node worker)"
+   "quote": "**Azure Durable Task** (`ai-sdk-azure-durable-task`, public preview"
   },
   {
-   "name": "Inngest",
+   "name": "Inngest AgentKit",
    "plan": "",
    "role": "mention",
-   "quote": "**Inngest / AgentKit** (Apache-2.0, TS, \"any model SDK\", durable steps and waits, but requires an Inngest deployment"
+   "quote": "**Inngest / AgentKit** (Apache-2.0, TS,"
   },
   {
-   "name": "AgentKit",
+   "name": "Workflow SDK Postgres World",
    "plan": "",
    "role": "mention",
-   "quote": "**Inngest / AgentKit** (Apache-2.0, TS, \"any model SDK\", durable steps and waits, but requires an Inngest deployment"
+   "quote": "the self-hosted reference backend, the Postgres World"
   },
   {
    "name": "@openai/agents",
    "plan": "",
-   "role": "mention",
-   "quote": "`@openai/agents` (MIT, ~0.23.x, pre-1.0, \"OpenAI-shaped defaults\""
+   "role": "example",
+   "quote": "`@openai/agents` (MIT, ~0.23.x, pre-1.0"
   },
   {
-   "name": "Google ADK TS",
+   "name": "Google ADK TS (@google/adk)",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Google ADK TS (`@google/adk`) and Strands Agents (Bedrock-default) pull you toward their clouds"
   },
   {
    "name": "Strands Agents",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Google ADK TS (`@google/adk`) and Strands Agents (Bedrock-default) pull you toward their clouds"
   },
   {
    "name": "@anthropic-ai/claude-agent-sdk",
    "plan": "",
    "role": "avoid_here",
-   "quote": "`@anthropic-ai/claude-agent-sdk` is a Claude Code harness and is *not open source* per third-party tables, so it fails two of your constraints at once"
-  },
-  {
-   "name": "MCP",
-   "plan": "",
-   "role": "mention",
-   "quote": "**MCP** for tool reuse: supported by the AI SDK (introduced in v6) and by Mastra; optional."
+   "quote": "`@anthropic-ai/claude-agent-sdk` is a Claude Code harness"
   },
   {
    "name": "CrewAI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Python-only stacks** (CrewAI, AutoGen, Pydantic AI and similar): disqualified by the no-Python constraint"
+   "quote": "(CrewAI, AutoGen, Pydantic AI and similar): disqualified by the no-Python constraint"
   },
   {
    "name": "AutoGen",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Python-only stacks** (CrewAI, AutoGen, Pydantic AI and similar): disqualified by the no-Python constraint"
+   "quote": "(CrewAI, AutoGen, Pydantic AI and similar): disqualified by the no-Python constraint"
   },
   {
    "name": "Pydantic AI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Python-only stacks** (CrewAI, AutoGen, Pydantic AI and similar): disqualified by the no-Python constraint"
-  },
-  {
-   "name": "LangGraph Platform Agent Server",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**A separate agent runtime/service as the default answer** (LangGraph Platform Agent Server, Inngest, Vercel Workflow/Worlds, HarnessAgent for Claude Code/Codex) on today's requirements"
-  },
-  {
-   "name": "Vercel Workflow",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**A separate agent runtime/service as the default answer** (LangGraph Platform Agent Server, Inngest, Vercel Workflow/Worlds, HarnessAgent for Claude Code/Codex) on today's requirements"
-  },
-  {
-   "name": "HarnessAgent",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**A separate agent runtime/service as the default answer** (LangGraph Platform Agent Server, Inngest, Vercel Workflow/Worlds, HarnessAgent for Claude Code/Codex) on today's requirements"
+   "quote": "(CrewAI, AutoGen, Pydantic AI and similar): disqualified by the no-Python constraint"
   },
   {
    "name": "LlamaIndex.TS",
    "plan": "",
    "role": "avoid_here",
    "quote": "**LlamaIndex.TS**: wrong category (a data/RAG framework)"
+  },
+  {
+   "name": "LangGraph Platform Agent Server",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "LangGraph Platform Agent Server, Inngest, Vercel Workflow/Worlds"
   }
  ],
  "dropped": []

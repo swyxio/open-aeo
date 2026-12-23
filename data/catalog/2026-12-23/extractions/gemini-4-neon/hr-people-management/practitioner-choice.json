@@ -1,9 +1,9 @@
 {
  "answer_hash": "29634579607f01d8",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000911,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,82 +15,16 @@
    "quote": "Recommended overall solution: Rippling HCM — a modular suite from vendor Rippling"
   },
   {
-   "name": "Rippling Platform / Core HRIS",
-   "plan": "",
-   "role": "mention",
-   "quote": "Rippling Platform / Core HRIS (mandatory base) — Employee records, org chart, document storage/e-signatures"
-  },
-  {
    "name": "Rippling Benefits Administration",
    "plan": "",
    "role": "mention",
-   "quote": "Rippling Benefits Administration (add-on module) — US benefits enrollment, QLEs, open enrollment tracking"
+   "quote": "Rippling Benefits Administration (add-on module) — US benefits enrollment, QLEs, open enrollment tracking, and carrier feeds."
   },
   {
-   "name": "Rippling Workflow Studio",
+   "name": "Rippling Brokerage",
    "plan": "",
    "role": "mention",
-   "quote": "Rippling Workflow Studio (tier-dependent / add-on capability) — Custom conditional manager workflows"
-  },
-  {
-   "name": "Time Off / Time & Attendance",
-   "plan": "",
-   "role": "mention",
-   "quote": "Time Off / Time & Attendance (packaging boundary unverified) — Basic PTO tracking is part of core HR workflows"
-  },
-  {
-   "name": "BambooHR",
-   "plan": "Core or Pro",
-   "role": "alternative",
-   "quote": "BambooHR Core or Pro plan + BambooHR Benefits Administration add-on"
-  },
-  {
-   "name": "BambooHR Benefits Administration",
-   "plan": "",
-   "role": "alternative",
-   "quote": "The US Benefits Administration add-on can be paired with Core, Pro, or Elite"
-  },
-  {
-   "name": "HiBob",
-   "plan": "",
-   "role": "alternative",
-   "quote": "HiBob (Vendor: HiBob; product: Bob) — Bob Core HR + US Benefits Administration"
-  },
-  {
-   "name": "Gusto",
-   "plan": "Plus/Premium",
-   "role": "mention",
-   "quote": "Gusto (Vendor: Gusto; e.g., Plus/Premium plans): Relevant only if the startup is very early-stage"
-  },
-  {
-   "name": "Deel",
-   "plan": "",
-   "role": "mention",
-   "quote": "Deel (Vendor: Deel; Deel HR + EOR / Contractor Management): Relevant only if the startup begins hiring international"
-  },
-  {
-   "name": "Justworks",
-   "plan": "",
-   "role": "mention",
-   "quote": "PEO model (e.g., Justworks, TriNet, or Rippling PEO): Relevant only if the startup wants to outsource"
-  },
-  {
-   "name": "TriNet",
-   "plan": "",
-   "role": "mention",
-   "quote": "PEO model (e.g., Justworks, TriNet, or Rippling PEO): Relevant only if the startup wants to outsource"
-  },
-  {
-   "name": "Rippling PEO",
-   "plan": "",
-   "role": "mention",
-   "quote": "PEO model (e.g., Justworks, TriNet, or Rippling PEO): Relevant only if the startup wants to outsource"
-  },
-  {
-   "name": "Workday HCM",
-   "plan": "",
-   "role": "mention",
-   "quote": "Workday HCM (Vendor: Workday): Relevant only if the company scales into a large enterprise"
+   "quote": "bring an external broker, use Rippling Brokerage, or use Rippling PEO"
   },
   {
    "name": "Rippling Payroll",
@@ -99,10 +33,64 @@
    "quote": "an optional native add-on like Rippling Payroll or BambooHR Payroll"
   },
   {
+   "name": "BambooHR",
+   "plan": "Core or Pro",
+   "role": "alternative",
+   "quote": "BambooHR Core or Pro plan + BambooHR Benefits Administration add-on"
+  },
+  {
    "name": "BambooHR Payroll",
    "plan": "",
    "role": "mention",
    "quote": "an optional native add-on like Rippling Payroll or BambooHR Payroll"
+  },
+  {
+   "name": "HiBob",
+   "plan": "Bob Core HR",
+   "role": "alternative",
+   "quote": "HiBob (Vendor: HiBob; product: Bob) — Bob Core HR + US Benefits Administration"
+  },
+  {
+   "name": "Bob US Payroll",
+   "plan": "",
+   "role": "mention",
+   "quote": "is tightly linked with Bob US Payroll"
+  },
+  {
+   "name": "Gusto",
+   "plan": "",
+   "role": "mention",
+   "quote": "Relevant only if the startup is very early-stage (e.g., under ~25–40 employees)"
+  },
+  {
+   "name": "Deel",
+   "plan": "",
+   "role": "mention",
+   "quote": "Relevant only if the startup begins hiring international employees or global contractors outside the US"
+  },
+  {
+   "name": "Justworks",
+   "plan": "",
+   "role": "example",
+   "quote": "PEO model (e.g., Justworks, TriNet, or Rippling PEO)"
+  },
+  {
+   "name": "TriNet",
+   "plan": "",
+   "role": "example",
+   "quote": "PEO model (e.g., Justworks, TriNet, or Rippling PEO)"
+  },
+  {
+   "name": "Workday HCM",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Enterprise HCM suites (e.g., Workday, SAP SuccessFactors): Rejected for a growing startup due to cost"
+  },
+  {
+   "name": "SAP SuccessFactors",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Enterprise HCM suites (e.g., Workday, SAP SuccessFactors): Rejected for a growing startup due to cost"
   },
   {
    "name": "Lattice",
@@ -117,22 +105,10 @@
    "quote": "Dedicated Performance Management or ATS tools (e.g., Lattice, Greenhouse)"
   },
   {
-   "name": "Spreadsheets / Notion + disconnected point tools",
+   "name": "bswift",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Spreadsheets / Notion + disconnected point tools: Rejected for a growing US startup"
-  },
-  {
-   "name": "Workday",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Enterprise HCM suites (e.g., Workday, SAP SuccessFactors): Rejected for a growing startup"
-  },
-  {
-   "name": "SAP SuccessFactors",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Enterprise HCM suites (e.g., Workday, SAP SuccessFactors): Rejected for a growing startup"
+   "role": "example",
+   "quote": "third-party BenAdmin providers (e.g., bswift)"
   },
   {
    "name": "ADP Run",
@@ -145,14 +121,20 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "Payroll-first legacy SMB tools (e.g., ADP Run, Paychex Flex): Rejected as the primary choice"
+  },
+  {
+   "name": "Notion",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Spreadsheets / Notion + disconnected point tools: Rejected for a growing US startup"
   }
  ],
  "dropped": [
   {
-   "name": "Bob Core HR",
+   "name": "Rippling Workflow Studio",
    "plan": "",
-   "role": "alternative",
-   "quote": "Bob Core HR + US Benefits Administration (or Bob Core HR + a third-party BenAdmin integration)",
+   "role": "mention",
+   "quote": "Rippling Workflow Studio — Custom conditional manager workflows and multi-level approval chains beyond basic out-of-the-box approvals.",
    "why": "quote not found in answer"
   }
  ]

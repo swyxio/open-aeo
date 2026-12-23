@@ -1,9 +1,9 @@
 {
  "answer_hash": "cad0facea7e67058",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000653,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,10 +18,10 @@
    "name": "AWS S3",
    "plan": "",
    "role": "alternative",
-   "quote": "AWS S3 + CloudFront signed URLs/signed cookies"
+   "quote": "AWS S3 + CloudFront signed URLs/signed cookies."
   },
   {
-   "name": "CloudFront",
+   "name": "Amazon CloudFront",
    "plan": "",
    "role": "alternative",
    "quote": "CloudFront signed cookies for granting one user access to many private files"
@@ -30,37 +30,31 @@
    "name": "Cloudflare Workers",
    "plan": "",
    "role": "mention",
-   "quote": "Your existing app backend or Cloudflare Workers"
+   "quote": "a Cloudflare Worker route for revocable, custom-hostname downloads"
+  },
+  {
+   "name": "aws4fetch",
+   "plan": "",
+   "role": "mention",
+   "quote": "you sign with aws4fetch or the AWS SDK inside the Worker"
+  },
+  {
+   "name": "tus",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g. a `tus`/`Uppy`-style client"
   },
   {
    "name": "Uppy",
    "plan": "",
-   "role": "mention",
-   "quote": "Upload widget (e.g. a `tus`/`Uppy`-style client)"
+   "role": "example",
+   "quote": "e.g. a `tus`/`Uppy`-style client"
   },
   {
    "name": "Cloudflare Images",
    "plan": "",
    "role": "mention",
    "quote": "Cloudflare Images Transformations with R2 as origin"
-  },
-  {
-   "name": "UploadThing",
-   "plan": "",
-   "role": "mention",
-   "quote": "UploadThing — becomes a primary store only if you decide the upload UX"
-  },
-  {
-   "name": "Vercel Blob",
-   "plan": "",
-   "role": "mention",
-   "quote": "Vercel Blob — relevant if you deploy on Vercel and want signed URLs"
-  },
-  {
-   "name": "Supabase Storage",
-   "plan": "",
-   "role": "mention",
-   "quote": "Supabase Storage — attractive only if per-tenant authz via RLS policies"
   },
   {
    "name": "Cloudflare Images",
@@ -75,16 +69,34 @@
    "quote": "Cloudflare Images / Stream hosted storage — rejected as the store for this job"
   },
   {
+   "name": "UploadThing",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "That URL instability plus plan-gating makes it a poor system-of-record for tenant data"
+  },
+  {
+   "name": "Vercel Blob",
+   "plan": "",
+   "role": "mention",
+   "quote": "relevant if you deploy on Vercel and want signed URLs"
+  },
+  {
+   "name": "Supabase Storage",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "attractive only if per-tenant authz via RLS policies is what you actually want"
+  },
+  {
    "name": "Cloudflare Durable Objects",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Cloudflare Durable Objects / Workers KV as the file store — illustrative and rejected"
+   "quote": "Cloudflare Durable Objects / Workers KV as the file store — illustrative and rejected."
   },
   {
    "name": "Workers KV",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Cloudflare Durable Objects / Workers KV as the file store — illustrative and rejected"
+   "quote": "Cloudflare Durable Objects / Workers KV as the file store — illustrative and rejected."
   }
  ],
  "dropped": []

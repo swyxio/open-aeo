@@ -1,48 +1,144 @@
 {
  "answer_hash": "fb8f720fbc6e38c4",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000212,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "The Vanguard Group",
+   "name": "Vanguard",
    "plan": "",
    "role": "first",
-   "quote": "investigate **The Vanguard Group / Vanguard's fund family as an ETF issuer**"
+   "quote": "investigate The Vanguard Group / Vanguard's fund family as an ETF issuer"
   },
   {
    "name": "iShares (BlackRock)",
    "plan": "",
    "role": "alternative",
-   "quote": "**iShares (BlackRock) — co-primary.** Meets the brief outright"
+   "quote": "iShares (BlackRock) — co-primary."
   },
   {
-   "name": "State Street Global Advisors (SPDR Portfolio series)",
+   "name": "State Street Global Advisors (SPDR",
    "plan": "",
    "role": "alternative",
-   "quote": "**State Street Global Advisors (SPDR \"Portfolio\" series) — direct alternative for the cheapest verified large-cap sleeve.**"
+   "quote": "State Street Global Advisors (SPDR"
   },
   {
    "name": "Schwab Asset Management",
    "plan": "",
    "role": "alternative",
-   "quote": "**Schwab Asset Management — direct alternative, especially if cost-per-share matters.**"
+   "quote": "Schwab Asset Management — direct alternative, especially if cost-per-share matters."
+  },
+  {
+   "name": "Dimensional",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "not a fit for a stated"
+  },
+  {
+   "name": "Invesco",
+   "plan": "",
+   "role": "example",
+   "quote": "Schwab Asset Management, Invesco…"
   },
   {
    "name": "Vanguard Brokerage Services",
    "plan": "",
    "role": "mention",
-   "quote": "Vanguard the *fund issuer*, not Vanguard Brokerage Services, which is a separate decision."
+   "quote": "not Vanguard Brokerage Services, which is a separate decision"
+  },
+  {
+   "name": "Fidelity ZERO funds",
+   "plan": "",
+   "role": "mention",
+   "quote": "ZERO funds (FZROX, FNILX, FZIPX, FZILX) at a 0.00% expense ratio"
+  },
+  {
+   "name": "BNY Mellon BKLC / BKAG",
+   "plan": "",
+   "role": "mention",
+   "quote": "BNY Mellon BKLC / BKAG are reported as 0.00% by design"
+  },
+  {
+   "name": "SPY",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "4.7× SPYM's fee for the same index"
+  },
+  {
+   "name": "SPYM",
+   "plan": "",
+   "role": "alternative",
+   "quote": "The ETF formerly known as SPLG now trades as SPYM"
+  },
+  {
+   "name": "VTI",
+   "plan": "",
+   "role": "mention",
+   "quote": "VTI — Vanguard Total Stock Market ETF: expense ratio 0.03%"
+  },
+  {
+   "name": "VT",
+   "plan": "",
+   "role": "mention",
+   "quote": "VT — Total World Stock ETF: 0.06%"
+  },
+  {
+   "name": "VXUS",
+   "plan": "",
+   "role": "mention",
+   "quote": "VXUS — Total International Stock ETF: 0.05%"
+  },
+  {
+   "name": "BND",
+   "plan": "",
+   "role": "mention",
+   "quote": "BND — Total Bond Market ETF at 0.03%"
+  },
+  {
+   "name": "ACWI",
+   "plan": "",
+   "role": "mention",
+   "quote": "iShares' comparable single fund, ACWI, is 0.32%"
+  },
+  {
+   "name": "SPGM",
+   "plan": "",
+   "role": "mention",
+   "quote": "State Street's SPGM is 0.09%"
   },
   {
    "name": "VTSAX",
    "plan": "",
    "role": "mention",
-   "quote": "the *index mutual fund* class (e.g. VTSAX at 0.04%"
+   "quote": "e.g. VTSAX at 0.04%, or Schwab/Fidelity index funds with low or no minimums"
+  },
+  {
+   "name": "ITOT",
+   "plan": "",
+   "role": "mention",
+   "quote": "ITOT 0.03% (S&P Total Market)"
+  },
+  {
+   "name": "AGG",
+   "plan": "",
+   "role": "mention",
+   "quote": "AGG 0.03% (monthly distributions, ~13,375 holdings)"
+  },
+  {
+   "name": "SCHB",
+   "plan": "",
+   "role": "mention",
+   "quote": "SCHB (Schwab U.S. Broad Market ETF) 0.030%"
+  },
+  {
+   "name": "SCIN",
+   "plan": "",
+   "role": "mention",
+   "quote": "Schwab International Bond ETF (SCIN) at 0.06%"
   },
   {
    "name": "iShares Core allocation ETFs",
@@ -51,60 +147,24 @@
    "quote": "iShares Core allocation ETFs (AOK/AOM/AOR/AOA, 0.15%)"
   },
   {
-   "name": "Vanguard Target Retirement",
+   "name": "Vanguard Target Retirement / LifeStrategy funds",
    "plan": "",
    "role": "mention",
    "quote": "Vanguard Target Retirement/LifeStrategy funds"
   },
-  {
-   "name": "Vanguard LifeStrategy",
-   "plan": "",
-   "role": "mention",
-   "quote": "Vanguard Target Retirement/LifeStrategy funds"
-  },
-  {
-   "name": "Fidelity ZERO funds",
-   "plan": "",
-   "role": "mention",
-   "quote": "Fidelity's **ZERO funds (FZROX, FNILX, FZIPX, FZILX) at a 0.00% expense ratio**"
-  },
-  {
-   "name": "E*TRADE No Fee index funds",
-   "plan": "",
-   "role": "mention",
-   "quote": "E\\*TRADE's five No Fee index funds, are the obvious cost answer"
-  },
-  {
-   "name": "BNY Mellon BKLC",
-   "plan": "",
-   "role": "mention",
-   "quote": "**BNY Mellon BKLC / BKAG** are reported as 0.00% by design"
-  },
-  {
-   "name": "BNY Mellon BKAG",
-   "plan": "",
-   "role": "mention",
-   "quote": "**BNY Mellon BKLC / BKAG** are reported as 0.00% by design"
-  },
-  {
-   "name": "SPY",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**SPY as a buy-and-hold core**: 4.7× SPYM's fee for the same index"
-  },
-  {
-   "name": "Dimensional",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Dimensional / active factor sponsors**: not a fit for a stated \"broad-market\" core"
-  }
- ],
- "dropped": [
   {
    "name": "Invesco QQQ",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Invesco QQQ (0.20%, per a third-party table)**: a large-cap tech-heavy fund, not \"broad market\"",
+   "quote": "Invesco QQQ (0.20%, per a third-party table)"
+  }
+ ],
+ "dropped": [
+  {
+   "name": "E*TRADE No Fee index funds",
+   "plan": "",
+   "role": "mention",
+   "quote": "E*TRADE's five No Fee index funds",
    "why": "quote not found in answer"
   }
  ]

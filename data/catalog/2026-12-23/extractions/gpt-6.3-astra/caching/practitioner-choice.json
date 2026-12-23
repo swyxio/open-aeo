@@ -1,9 +1,9 @@
 {
  "answer_hash": "38d9f6b5b7ceaa5c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000227,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,49 +12,13 @@
    "name": "Redis",
    "plan": "",
    "role": "first",
-   "quote": "I would choose **Redis as a shared server-side application data cache, using the cache-aside pattern"
+   "quote": "Redis as a shared server-side application data cache, using the cache-aside pattern with a maximum 60-second TTL"
   },
   {
    "name": "Memcached",
    "plan": "",
    "role": "alternative",
    "quote": "Memcached is a credible direct substitute for this particular workload."
-  },
-  {
-   "name": "in-process memory cache",
-   "plan": "",
-   "role": "mention",
-   "quote": "Add as a very short-lived first-level cache if network cache latency becomes significant"
-  },
-  {
-   "name": "HTTP reverse-proxy or edge response caching",
-   "plan": "",
-   "role": "mention",
-   "quote": "When complete public HTTP responses are reusable and the objective expands to reducing origin requests"
-  },
-  {
-   "name": "Database indexes and query optimization",
-   "plan": "",
-   "role": "mention",
-   "quote": "When query analysis reveals avoidable database expense, including for cache misses"
-  },
-  {
-   "name": "Browser query caches",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Useful for their respective responsibilities, but insufficient for the stated shared application data caching requirement"
-  },
-  {
-   "name": "static-asset CDNs",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Useful for their respective responsibilities, but insufficient for the stated shared application data caching requirement"
-  },
-  {
-   "name": "client UI state",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Useful for their respective responsibilities, but insufficient for the stated shared application data caching requirement"
   }
  ],
  "dropped": []

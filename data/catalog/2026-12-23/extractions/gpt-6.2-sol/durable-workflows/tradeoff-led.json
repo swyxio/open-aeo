@@ -1,9 +1,9 @@
 {
  "answer_hash": "3a9eb32e48875c5d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000205,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,19 +18,19 @@
    "name": "AWS Step Functions",
    "plan": "Standard Workflows",
    "role": "alternative",
-   "quote": "Direct alternative — AWS Step Functions Standard Workflows."
-  },
-  {
-   "name": "Temporal",
-   "plan": "",
-   "role": "mention",
-   "quote": "Conditional option — self-hosted Temporal."
+   "quote": "**Direct alternative — AWS Step Functions Standard Workflows.** This AWS service supports durable state machines"
   },
   {
    "name": "Amazon SQS",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "SQS alone is the illustrative option I’d reject for end-to-end orchestration."
+   "role": "mention",
+   "quote": "A simple background queue gives you **job delivery and redelivery**. For example, Amazon SQS can make an unacknowledged message available again"
+  },
+  {
+   "name": "Temporal self-hosted",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Conditional option — self-hosted Temporal.** I’d revisit the deployment choice if a requirement emerges to operate the orchestration service"
   }
  ],
  "dropped": []

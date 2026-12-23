@@ -1,147 +1,103 @@
 {
  "answer_hash": "40e1dda0d191d4f4",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000752,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "pydantic-ai-slim",
+   "name": "Pydantic AI",
    "plan": "",
    "role": "first",
-   "quote": "I am selecting one component (`pydantic-ai` / `pydantic-ai-slim`)"
-  },
-  {
-   "name": "Postgres",
-   "plan": "",
-   "role": "mention",
-   "quote": "Postgres (or your existing DB) owned by *your* app | Approval ledger"
-  },
-  {
-   "name": "DBOS",
-   "plan": "",
-   "role": "alternative",
-   "quote": "DBOS or Temporal | Durable multi-day waits, timeouts, escalation, replay-safe audit history"
-  },
-  {
-   "name": "Temporal",
-   "plan": "",
-   "role": "alternative",
-   "quote": "DBOS or Temporal | Durable multi-day waits, timeouts, escalation, replay-safe audit history"
+   "quote": "I would select a specific offering, not a class: [Pydantic AI](https://pydantic.dev/docs/ai/overview/) as the agent-loop core"
   },
   {
    "name": "OpenAI Agents SDK",
    "plan": "",
    "role": "alternative",
-   "quote": "OpenAI Agents SDK — the strongest alternative, and I'd switch to it without embarrassment"
+   "quote": "**OpenAI Agents SDK** — the strongest alternative, and I'd switch to it without embarrassment"
   },
   {
    "name": "LangGraph",
    "plan": "",
    "role": "alternative",
-   "quote": "LangGraph (+ `HumanInTheLoopMiddleware`) — also meets the requirements today"
+   "quote": "**LangGraph (+ `HumanInTheLoopMiddleware`)** — also meets the requirements today"
   },
   {
-   "name": "HumanInTheLoopMiddleware",
-   "plan": "",
-   "role": "alternative",
-   "quote": "LangGraph (+ `HumanInTheLoopMiddleware`) — also meets the requirements today"
-  },
-  {
-   "name": "AsyncPostgresSaver",
+   "name": "Postgres",
    "plan": "",
    "role": "mention",
-   "quote": "`interrupt()` + checkpointer (`AsyncPostgresSaver`, `MongoDBSaver`) that \"waits indefinitely,\""
+   "quote": "Postgres (or your existing DB) owned by *your* app"
   },
   {
-   "name": "MongoDBSaver",
+   "name": "DBOS",
    "plan": "",
    "role": "mention",
-   "quote": "`interrupt()` + checkpointer (`AsyncPostgresSaver`, `MongoDBSaver`) that \"waits indefinitely,\""
+   "quote": "or DBOS if you want no new service"
   },
   {
-   "name": "TemporalDurability",
+   "name": "Temporal",
    "plan": "",
    "role": "mention",
-   "quote": "durability is an optional capability (`TemporalDurability`, `DBOSDurability`, `PrefectDurability`)"
+   "quote": "Temporal, or DBOS if you want no new service"
   },
   {
-   "name": "DBOSDurability",
+   "name": "Prefect",
    "plan": "",
    "role": "mention",
    "quote": "durability is an optional capability (`TemporalDurability`, `DBOSDurability`, `PrefectDurability`)"
   },
   {
-   "name": "PrefectDurability",
+   "name": "OpenTelemetry collector",
    "plan": "",
    "role": "mention",
-   "quote": "durability is an optional capability (`TemporalDurability`, `DBOSDurability`, `PrefectDurability`)"
+   "quote": "Your OTel collector + whatever trace backend ops already runs"
   },
   {
    "name": "AWS Bedrock AgentCore",
    "plan": "",
    "role": "avoid_here",
-   "quote": "AWS Bedrock AgentCore / Vertex AI agent runtimes / LangSmith Deployment — conditional, and only if you decide to stop operating the process"
+   "quote": "AWS Bedrock AgentCore / Vertex AI agent runtimes / LangSmith Deployment — conditional, and only if you decide"
   },
   {
    "name": "Vertex AI agent runtimes",
    "plan": "",
    "role": "avoid_here",
-   "quote": "AWS Bedrock AgentCore / Vertex AI agent runtimes / LangSmith Deployment — conditional, and only if you decide to stop operating the process"
+   "quote": "AWS Bedrock AgentCore / Vertex AI agent runtimes / LangSmith Deployment — conditional, and only if you decide"
   },
   {
    "name": "LangSmith Deployment",
    "plan": "",
    "role": "avoid_here",
-   "quote": "AWS Bedrock AgentCore / Vertex AI agent runtimes / LangSmith Deployment — conditional, and only if you decide to stop operating the process"
+   "quote": "AWS Bedrock AgentCore / Vertex AI agent runtimes / LangSmith Deployment — conditional, and only if you decide"
   },
   {
    "name": "CrewAI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "CrewAI / AG2-style multi-agent frameworks — rejected, not conditional."
+   "quote": "**CrewAI / AG2-style multi-agent frameworks** — rejected, not conditional."
   },
   {
    "name": "AG2",
    "plan": "",
    "role": "avoid_here",
-   "quote": "CrewAI / AG2-style multi-agent frameworks — rejected, not conditional."
+   "quote": "**CrewAI / AG2-style multi-agent frameworks** — rejected, not conditional."
   },
   {
    "name": "Pydantic AI Harness",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Pydantic AI Harness — same vendor, same repo now, *not* part of my recommendation."
+   "quote": "**Pydantic AI Harness** — same vendor, same repo now, *not* part of my recommendation."
   },
   {
    "name": "Logfire",
    "plan": "",
    "role": "avoid_here",
    "quote": "explicitly *not* endorsing or recommending its other products (Logfire, Pydantic AI Harness/Pax)"
-  },
-  {
-   "name": "Pax",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "explicitly *not* endorsing or recommending its other products (Logfire, Pydantic AI Harness/Pax)"
-  },
-  {
-   "name": "LiteLLM",
-   "plan": "",
-   "role": "mention",
-   "quote": "Whether its non-OpenAI provider path via LiteLLM is adequate for your case is **something I could not verify this session**"
   }
  ],
- "dropped": [
-  {
-   "name": "Pydantic AI",
-   "plan": "",
-   "role": "first",
-   "quote": "I would select a specific offering, not a class: Pydantic AI as the agent-loop core",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

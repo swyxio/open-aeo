@@ -1,9 +1,9 @@
 {
  "answer_hash": "fa037ab653e4e5b3",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.008501,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,55 +12,49 @@
    "name": "LangGraph Store",
    "plan": "",
    "role": "first",
-   "quote": "I would choose explicit, keyed, per-user memory records, implemented on LangGraph's long-term memory Store with its Postgres backend (`PostgresStore`)."
-  },
-  {
-   "name": "Mem0",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Mem0** (Platform or open source) | Direct alternative and runner-up"
-  },
-  {
-   "name": "Letta memory blocks",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Letta memory blocks** | Direct alternative if you adopt its agent runtime"
+   "quote": "implemented on LangGraph's long-term memory Store with its Postgres backend (`PostgresStore`)"
   },
   {
    "name": "PostgreSQL",
    "plan": "",
    "role": "mention",
-   "quote": "**PostgreSQL** (any host) | Durable storage underneath; not a memory solution alone | Required, no host chosen"
-  },
-  {
-   "name": "Claude memory tool",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Claude memory tool** | Conditional | You are committed to Claude models and prefer file-style memory"
-  },
-  {
-   "name": "Zep",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Zep** | Conditional | You need changing relationships and history over time"
-  },
-  {
-   "name": "LangMem",
-   "plan": "",
-   "role": "mention",
-   "quote": "**LangMem** | Optional component | You want prebuilt memory tools on top of the Store"
-  },
-  {
-   "name": "SQLite",
-   "plan": "",
-   "role": "mention",
-   "quote": "a local SQLite table or small editable file could replace Postgres."
+   "quote": "**PostgreSQL** (any host) | Durable storage underneath; not a memory solution alone"
   },
   {
    "name": "LangGraph checkpointer",
    "plan": "",
    "role": "avoid_here",
-   "quote": "LangGraph's *checkpointer* is a separate feature that saves workflow state per thread. It is not what I'm recommending for this job."
+   "quote": "It is not what I'm recommending for this job."
+  },
+  {
+   "name": "Mem0",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Mem0** supports update and delete by ID."
+  },
+  {
+   "name": "Letta",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Letta** blocks stay in the agent's context and can be edited or deleted through the API."
+  },
+  {
+   "name": "Claude memory tool",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Claude's memory tool** supports view, edit and delete, but your application supplies the storage and security."
+  },
+  {
+   "name": "Zep",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Zep** is more than this job needs."
+  },
+  {
+   "name": "LangMem",
+   "plan": "",
+   "role": "mention",
+   "quote": "**LangMem** offers create, update and delete tools with per-user namespaces."
   }
  ],
  "dropped": []

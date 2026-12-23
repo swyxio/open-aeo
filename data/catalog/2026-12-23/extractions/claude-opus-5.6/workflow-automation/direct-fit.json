@@ -1,9 +1,9 @@
 {
  "answer_hash": "4d9154852796832e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000295,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,31 @@
    "name": "Zapier",
    "plan": "Team",
    "role": "first",
-   "quote": "Recommendation: Zapier, on the Team plan, building \"Classic Zaps\" with Human in the Loop approval steps."
+   "quote": "**Recommendation: Zapier, on the Team plan, building \"Classic Zaps\" with Human in the Loop approval steps.**"
   },
   {
    "name": "Microsoft Power Automate",
    "plan": "Premium",
    "role": "alternative",
-   "quote": "Microsoft Power Automate Premium (direct alternative): Choose this if you already use Microsoft 365 and Teams."
+   "quote": "**Microsoft Power Automate Premium (direct alternative):**"
   },
   {
    "name": "n8n",
    "plan": "Cloud Pro",
-   "role": "alternative",
-   "quote": "n8n Cloud Pro (conditional): Consider this if volume makes per-task pricing too expensive and a technical owner is available."
+   "role": "mention",
+   "quote": "**n8n Cloud Pro (conditional):** Consider this if volume makes per-task pricing too expensive"
+  },
+  {
+   "name": "Make",
+   "plan": "Teams",
+   "role": "avoid_here",
+   "quote": "**Make Teams:** It is cheap and has good monitoring"
+  },
+  {
+   "name": "Relay.app",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Relay.app:** It was known for approvals, but its site says it"
   },
   {
    "name": "Zapier Manager",
@@ -33,32 +45,29 @@
    "quote": "The Zapier Manager app can trigger an alert when a Zap errors"
   },
   {
-   "name": "Classic Zaps",
-   "plan": "",
-   "role": "mention",
-   "quote": "Zapier's newer \"Next Gen Zaps\" are reportedly still in beta, so I'd stay with Classic Zaps for now."
-  },
-  {
    "name": "Next Gen Zaps",
    "plan": "",
    "role": "avoid_here",
    "quote": "Zapier's newer \"Next Gen Zaps\" are reportedly still in beta, so I'd stay with Classic Zaps for now."
-  }
- ],
- "dropped": [
-  {
-   "name": "Make",
-   "plan": "Teams",
-   "role": "avoid_here",
-   "quote": "Make Teams: It is cheap and has good monitoring, but its own Human in the Loop app is Enterprise-only and in closed beta",
-   "why": "quote not found in answer"
   },
   {
-   "name": "Relay.app",
+   "name": "Slack",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Relay.app: It was known for approvals, but its site says it shut down in September 2026",
-   "why": "quote not found in answer"
+   "role": "mention",
+   "quote": "requests go by email or Slack"
+  },
+  {
+   "name": "Microsoft Teams",
+   "plan": "",
+   "role": "mention",
+   "quote": "approvers can respond in Outlook or Teams"
+  },
+  {
+   "name": "Outlook",
+   "plan": "",
+   "role": "mention",
+   "quote": "approvers can respond in Outlook or Teams"
   }
- ]
+ ],
+ "dropped": []
 }

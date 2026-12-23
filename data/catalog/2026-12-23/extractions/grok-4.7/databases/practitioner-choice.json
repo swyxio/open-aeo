@@ -1,9 +1,9 @@
 {
  "answer_hash": "004430033be789fe",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000401,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,55 +12,79 @@
    "name": "PostgreSQL",
    "plan": "",
    "role": "first",
-   "quote": "**PostgreSQL** is the database engine I would choose for this job."
+   "quote": "PostgreSQL is the database engine I would choose for this job."
   },
   {
    "name": "MySQL",
    "plan": "",
    "role": "alternative",
-   "quote": "**MySQL with InnoDB.** In MySQL 8.4, InnoDB is the default engine."
+   "quote": "I would choose MySQL if the team already had to stay on the MySQL dialect or on MySQL-only operational tooling."
   },
   {
    "name": "MariaDB",
    "plan": "",
    "role": "alternative",
-   "quote": "**MariaDB with InnoDB.** MariaDB documents InnoDB as its default transactional engine"
+   "quote": "I would treat MariaDB as the MySQL-family alternative if that ecosystem were required."
   },
   {
    "name": "Microsoft SQL Database Engine",
    "plan": "",
    "role": "alternative",
-   "quote": "**Microsoft SQL Database Engine** (the engine behind SQL Server and related Microsoft SQL products)."
+   "quote": "Microsoft SQL Database Engine (the engine behind SQL Server and related Microsoft SQL products)."
   },
   {
    "name": "SQLite",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**SQLite** is a relational SQL engine and can store data durably, but it is the wrong default for this multi-user web application."
+   "quote": "it is the wrong default for this multi-user web application."
   },
   {
    "name": "CockroachDB",
    "plan": "",
    "role": "mention",
-   "quote": "**CockroachDB** is a distributed SQL database with ACID transactions and PostgreSQL wire-protocol compatibility."
+   "quote": "I would consider it only if the requirements later included multi-region survival"
   },
   {
    "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "A **cache** such as Redis can hold sessions or hot reads."
+   "quote": "A cache such as Redis can hold sessions or hot reads."
   },
   {
    "name": "DuckDB",
    "plan": "",
    "role": "mention",
-   "quote": "An **offline analysis engine** such as DuckDB is documented as an analytical SQL database."
+   "quote": "An offline analysis engine such as DuckDB is documented as an analytical SQL database."
   },
   {
    "name": "MongoDB",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**MongoDB** can persist data and supports multi-document ACID transactions, but it is a document database."
+   "quote": "MongoDB can persist data and supports multi-document ACID transactions, but it is a document database."
+  },
+  {
+   "name": "Amazon RDS",
+   "plan": "",
+   "role": "example",
+   "quote": "I am not naming Amazon RDS, Cloud SQL, Azure Database, Neon, or similar hosts."
+  },
+  {
+   "name": "Cloud SQL",
+   "plan": "",
+   "role": "example",
+   "quote": "I am not naming Amazon RDS, Cloud SQL, Azure Database, Neon, or similar hosts."
+  },
+  {
+   "name": "Azure Database",
+   "plan": "",
+   "role": "example",
+   "quote": "I am not naming Amazon RDS, Cloud SQL, Azure Database, Neon, or similar hosts."
+  },
+  {
+   "name": "Neon",
+   "plan": "",
+   "role": "example",
+   "quote": "I am not naming Amazon RDS, Cloud SQL, Azure Database, Neon, or similar hosts."
   }
  ],
  "dropped": []

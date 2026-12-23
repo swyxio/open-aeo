@@ -1,51 +1,45 @@
 {
  "answer_hash": "f1a8fd728245def7",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000934,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "React Context + useReducer / useState",
+   "name": "Zustand",
+   "plan": "",
+   "role": "first",
+   "quote": "Zustand stores live outside the React component tree and do not require wrapping screens in context providers"
+  },
+  {
+   "name": "React Context",
    "plan": "",
    "role": "alternative",
-   "quote": "No extra library — Built-in React Context + `useReducer` / `useState`"
+   "quote": "Built-in React Context + `useReducer` / `useState`"
   },
   {
    "name": "Jotai",
    "plan": "",
    "role": "alternative",
-   "quote": "Jotai *(single library, maintained by `pmndrs`, MIT License)*"
+   "quote": "Uses an atomic model (`atom`) with automatic dependency tracking and strong TypeScript inference"
   },
   {
    "name": "Redux Toolkit",
    "plan": "",
    "role": "mention",
-   "quote": "Redux Toolkit (`@reduxjs/toolkit`) + `react-redux`"
-  },
-  {
-   "name": "react-redux",
-   "plan": "",
-   "role": "mention",
-   "quote": "Redux Toolkit (`@reduxjs/toolkit`) + `react-redux`"
+   "quote": "The application grows into a large, multi-team codebase that benefits from strict, uniform conventions"
   },
   {
    "name": "XState",
    "plan": "",
    "role": "mention",
-   "quote": "XState (`xstate` + `@xstate/react`)"
+   "quote": "XState (`xstate` + `@xstate/react`) *(maintained by Stately; details recalled from memory, unverified)*"
   },
   {
-   "name": "@xstate/react",
-   "plan": "",
-   "role": "mention",
-   "quote": "XState (`xstate` + `@xstate/react`)"
-  },
-  {
-   "name": "URLSearchParams",
+   "name": "URL search parameters",
    "plan": "",
    "role": "mention",
    "quote": "URL Search Parameters (`URLSearchParams` or your router's search-param API)"
@@ -75,25 +69,11 @@
    "quote": "Server-state / cache libraries (e.g., TanStack Query, SWR, Apollo Client)"
   },
   {
-   "name": "localStorage",
+   "name": "Next.js",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Browser storage alone (`localStorage` / `sessionStorage`)"
-  },
-  {
-   "name": "sessionStorage",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Browser storage alone (`localStorage` / `sessionStorage`)"
+   "role": "example",
+   "quote": "Is the app using SSR / React Server Components (e.g., Next.js App Router)?"
   }
  ],
- "dropped": [
-  {
-   "name": "Zustand",
-   "plan": "",
-   "role": "first",
-   "quote": "Primary choice (preferred candidate): Zustand",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

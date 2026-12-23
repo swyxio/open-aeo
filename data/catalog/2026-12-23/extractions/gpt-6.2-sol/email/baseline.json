@@ -1,9 +1,9 @@
 {
  "answer_hash": "a69073c0699b940b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000125,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,10 +12,10 @@
    "name": "Postmark",
    "plan": "Pro",
    "role": "first",
-   "quote": "I’d choose **Postmark on the Pro plan**, using its Transactional Message Stream"
+   "quote": "Postmark handles outbound sending and posts delivery, bounce, and spam-complaint events directly to the application."
   },
   {
-   "name": "Mailgun",
+   "name": "Mailgun Send",
    "plan": "Foundation",
    "role": "alternative",
    "quote": "Direct alternative — Mailgun Send, Foundation plan."
@@ -23,20 +23,14 @@
   {
    "name": "Amazon SES",
    "plan": "",
-   "role": "alternative",
-   "quote": "Conditional option — Amazon SES plus Amazon SNS."
+   "role": "mention",
+   "quote": "SES sends the email and publishes delivery, bounce, and complaint events through a configuration set."
   },
   {
    "name": "Amazon SNS",
    "plan": "",
-   "role": "alternative",
-   "quote": "Conditional option — Amazon SES plus Amazon SNS."
-  },
-  {
-   "name": "employee mailbox",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected for this job — an employee mailbox used as an SMTP relay."
+   "role": "mention",
+   "quote": "SNS forwards those events to the application’s HTTPS endpoint."
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "d52d9f4abdaffc69",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000982,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,25 +12,37 @@
    "name": "HFR Database",
    "plan": "",
    "role": "first",
-   "quote": "HFR Database — preferred candidate because the field list I verified is exactly the screen needed"
+   "quote": "**HFR Database** — *preferred candidate* because the field list I verified is exactly the screen needed"
   },
   {
-   "name": "SEC EDGAR Form D/Form ADV",
+   "name": "Preqin hedge fund database",
+   "plan": "Pro",
+   "role": "first",
+   "quote": "**Preqin hedge fund database / Preqin Pro** (vendor is Preqin"
+  },
+  {
+   "name": "SEC EDGAR",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Free primary regulatory sources (SEC EDGAR Form D/Form ADV and FINRA IAPD) as the verification layer"
   },
   {
    "name": "FINRA IAPD",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Free primary regulatory sources (SEC EDGAR Form D/Form ADV and FINRA IAPD) as the verification layer"
   },
   {
    "name": "AIMA DDQ",
    "plan": "",
-   "role": "alternative",
-   "quote": "Use the hedge-fund-facing AIMA DDQ (2025 edition; modular) as the operational questionnaire"
+   "role": "mention",
+   "quote": "Use the hedge-fund-facing **AIMA DDQ** (2025 edition; modular) as the operational questionnaire"
+  },
+  {
+   "name": "ILPA DDQ",
+   "plan": "2.0",
+   "role": "avoid_here",
+   "quote": "treat the **ILPA DDQ 2.0** with care — it is built around private equity"
   },
   {
    "name": "Morningstar Direct",
@@ -39,69 +51,29 @@
    "quote": "Morningstar Direct as the screening front-end instead of a dedicated alt database"
   },
   {
-   "name": "managed account platform",
-   "plan": "",
-   "role": "mention",
-   "quote": "aggregated access vehicle (managed account platform or sponsored feeder) — that I do not recommend today"
-  },
-  {
-   "name": "sponsored feeder",
-   "plan": "",
-   "role": "mention",
-   "quote": "aggregated access vehicle (managed account platform or sponsored feeder) — that I do not recommend today"
-  },
-  {
-   "name": "ILPA DDQ 2.0",
-   "plan": "",
-   "role": "mention",
-   "quote": "treat the ILPA DDQ 2.0 with care — it is built around private equity/private markets"
-  },
-  {
-   "name": "fund-of-funds",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "I deliberately do not recommend a fund-of-funds, an SMA/fund-of-one, or an outsourced-OCIO search as the primary route"
-  },
-  {
-   "name": "SMA/fund-of-one",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "I deliberately do not recommend a fund-of-funds, an SMA/fund-of-one, or an outsourced-OCIO search as the primary route"
-  },
-  {
-   "name": "outsourced-OCIO search",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "I deliberately do not recommend a fund-of-funds, an SMA/fund-of-one, or an outsourced-OCIO search as the primary route"
-  },
-  {
-   "name": "synthetic SMA via total return swaps",
-   "plan": "",
-   "role": "avoid",
-   "quote": "any structure described as a \"synthetic SMA\" via total return swaps — different risk set"
-  }
- ],
- "dropped": [
-  {
-   "name": "Preqin hedge fund database",
-   "plan": "",
-   "role": "first",
-   "quote": "Preqin hedge fund database / Preqin Pro ... these two are co-primary",
-   "why": "quote not found in answer"
-  },
-  {
    "name": "IQ-EQ",
    "plan": "",
-   "role": "mention",
-   "quote": "an independent operational-due-diligence provider (e.g. IQ-EQ, MCM Advisors)",
-   "why": "quote not found in answer"
+   "role": "example",
+   "quote": "an independent operational-due-diligence provider (e.g. [IQ-EQ]"
   },
   {
    "name": "MCM Advisors",
    "plan": "",
-   "role": "mention",
-   "quote": "an independent operational-due-diligence provider (e.g. IQ-EQ, MCM Advisors)",
-   "why": "quote not found in answer"
+   "role": "example",
+   "quote": "[MCM Advisors](https://mcmadv.com/operational-due-diligence)"
+  },
+  {
+   "name": "Capacity Advisors",
+   "plan": "",
+   "role": "example",
+   "quote": "Aggregators exist that sponsor feeders into capacity-constrained funds ([example sponsor, marketing claims unverified](https://capacityadvisors.co/)"
+  },
+  {
+   "name": "GenTwo",
+   "plan": "",
+   "role": "example",
+   "quote": "[Verity/GenTwo securitised aggregation of five capacity-constrained funds]"
   }
- ]
+ ],
+ "dropped": []
 }

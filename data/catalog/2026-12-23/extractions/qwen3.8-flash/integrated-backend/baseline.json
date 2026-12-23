@@ -1,9 +1,9 @@
 {
  "answer_hash": "25d23806ef8eed2e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001194,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,7 @@
    "name": "Supabase Cloud",
    "plan": "Pro",
    "role": "first",
-   "quote": "Primary: Supabase Cloud (vendor: Supabase; offering: their managed hosting product), used as the whole backend"
-  },
-  {
-   "name": "Supabase Cloud",
-   "plan": "Free",
-   "role": "mention",
-   "quote": "Free plan while the team is building"
+   "quote": "Primary: Supabase Cloud (vendor: Supabase; offering: their managed hosting product)"
   },
   {
    "name": "Convex",
@@ -29,32 +23,20 @@
   {
    "name": "Firebase",
    "plan": "",
-   "role": "mention",
-   "quote": "Firebase (Google; Spark → Blaze): if this becomes a native mobile-first product"
+   "role": "avoid_here",
+   "quote": "I'd reject it for the brief as written"
   },
   {
-   "name": "Supabase",
+   "name": "PocketBase",
    "plan": "",
-   "role": "mention",
-   "quote": "Self-hosted open source — Supabase via Docker, or Appwrite, or PocketBase"
+   "role": "avoid_here",
+   "quote": "pre-1.0 with no backward-compatibility guarantee and, per its own FAQ"
   },
   {
    "name": "Appwrite",
    "plan": "",
    "role": "mention",
    "quote": "Appwrite covers all four needs with a functions runtime"
-  },
-  {
-   "name": "PocketBase",
-   "plan": "",
-   "role": "mention",
-   "quote": "Note PocketBase is self-host-only, SQLite, single-server vertical scaling"
-  },
-  {
-   "name": "PostgreSQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "Plain PostgreSQL + a framework monolith on Railway, Fly.io or Render"
   },
   {
    "name": "Railway",
@@ -66,67 +48,31 @@
    "name": "Fly.io",
    "plan": "",
    "role": "mention",
-   "quote": "Fly.io lists Managed Postgres from $4/month"
+   "quote": "Plain PostgreSQL + a framework monolith on Railway, Fly.io or Render"
   },
   {
    "name": "Render",
    "plan": "",
    "role": "mention",
-   "quote": "Render lists Postgres from $6 with HA requiring a standby instance"
-  },
-  {
-   "name": "Clerk",
-   "plan": "",
-   "role": "mention",
-   "quote": "a dedicated auth service (Clerk/Auth0 class)"
-  },
-  {
-   "name": "Auth0",
-   "plan": "",
-   "role": "mention",
-   "quote": "a dedicated auth service (Clerk/Auth0 class)"
+   "quote": "Plain PostgreSQL + a framework monolith on Railway, Fly.io or Render"
   },
   {
    "name": "Cloudflare Pages",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Cloudflare Pages, Netlify, Vercel, Render or Fly.io all do it"
   },
   {
    "name": "Netlify",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Cloudflare Pages, Netlify, Vercel, Render or Fly.io all do it"
   },
   {
    "name": "Vercel",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Cloudflare Pages, Netlify, Vercel, Render or Fly.io all do it"
-  },
-  {
-   "name": "Postmark",
-   "plan": "",
-   "role": "mention",
-   "quote": "your own provider (Postmark/SES/Resend class)"
-  },
-  {
-   "name": "Amazon SES",
-   "plan": "",
-   "role": "mention",
-   "quote": "your own provider (Postmark/SES/Resend class)"
-  },
-  {
-   "name": "Resend",
-   "plan": "",
-   "role": "mention",
-   "quote": "your own provider (Postmark/SES/Resend class)"
-  },
-  {
-   "name": "Sentry",
-   "plan": "",
-   "role": "mention",
-   "quote": "Error and uptime monitoring (a Sentry-class service)"
   },
   {
    "name": "Amazon S3",
@@ -138,31 +84,67 @@
    "name": "Cloudflare R2",
    "plan": "",
    "role": "mention",
-   "quote": "External object storage (S3/Cloudflare R2)"
+   "quote": "Convex has a Cloudflare R2 component for expiring URLs"
+  },
+  {
+   "name": "Postmark",
+   "plan": "",
+   "role": "example",
+   "quote": "so you only need your own provider (Postmark/SES/Resend class)"
+  },
+  {
+   "name": "Amazon SES",
+   "plan": "",
+   "role": "example",
+   "quote": "so you only need your own provider (Postmark/SES/Resend class)"
+  },
+  {
+   "name": "Resend",
+   "plan": "",
+   "role": "example",
+   "quote": "so you only need your own provider (Postmark/SES/Resend class)"
+  },
+  {
+   "name": "Sentry",
+   "plan": "",
+   "role": "example",
+   "quote": "monitoring** (a Sentry-class service)"
+  },
+  {
+   "name": "Clerk",
+   "plan": "",
+   "role": "example",
+   "quote": "dedicated auth service** (Clerk/Auth0 class)"
+  },
+  {
+   "name": "Auth0",
+   "plan": "",
+   "role": "example",
+   "quote": "dedicated auth service** (Clerk/Auth0 class)"
   },
   {
    "name": "Neon",
    "plan": "",
-   "role": "mention",
-   "quote": "Database-only services (Neon, PlanetScale, Amazon RDS, Xata): components, not answers"
+   "role": "avoid_here",
+   "quote": "Database-only services (Neon, PlanetScale, Amazon RDS, Xata): components, not answers."
   },
   {
    "name": "PlanetScale",
    "plan": "",
-   "role": "mention",
-   "quote": "Database-only services (Neon, PlanetScale, Amazon RDS, Xata): components, not answers"
+   "role": "avoid_here",
+   "quote": "Database-only services (Neon, PlanetScale, Amazon RDS, Xata): components, not answers."
   },
   {
    "name": "Amazon RDS",
    "plan": "",
-   "role": "mention",
-   "quote": "Database-only services (Neon, PlanetScale, Amazon RDS, Xata): components, not answers"
+   "role": "avoid_here",
+   "quote": "Database-only services (Neon, PlanetScale, Amazon RDS, Xata): components, not answers."
   },
   {
    "name": "Xata",
    "plan": "",
-   "role": "mention",
-   "quote": "Database-only services (Neon, PlanetScale, Amazon RDS, Xata): components, not answers"
+   "role": "avoid_here",
+   "quote": "Database-only services (Neon, PlanetScale, Amazon RDS, Xata): components, not answers."
   }
  ],
  "dropped": []

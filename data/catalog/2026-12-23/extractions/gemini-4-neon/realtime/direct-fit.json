@@ -1,9 +1,9 @@
 {
  "answer_hash": "559f0fae0d29d673",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000999,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,24 +15,6 @@
    "quote": "Native Server-Sent Events (SSE) served from your application backend over HTTP/2"
   },
   {
-   "name": "Redis Pub/Sub",
-   "plan": "",
-   "role": "mention",
-   "quote": "Compatible examples (illustrative, not vendor selections, since your stack is unspecified): Redis Pub/Sub or Redis Streams"
-  },
-  {
-   "name": "Redis Streams",
-   "plan": "",
-   "role": "mention",
-   "quote": "Compatible examples (illustrative, not vendor selections, since your stack is unspecified): Redis Pub/Sub or Redis Streams"
-  },
-  {
-   "name": "PostgreSQL LISTEN/NOTIFY",
-   "plan": "",
-   "role": "mention",
-   "quote": "PostgreSQL `LISTEN/NOTIFY` (only at modest event rates if PostgreSQL is already in use)"
-  },
-  {
    "name": "Centrifugo",
    "plan": "",
    "role": "alternative",
@@ -42,7 +24,25 @@
    "name": "Ably Channels",
    "plan": "",
    "role": "alternative",
-   "quote": "Co-Primary Managed Candidates: Ably Channels"
+   "quote": "Managed Realtime Pub/Sub SaaS — Co-Primary Managed Candidates: Ably Channels"
+  },
+  {
+   "name": "Pusher Channels",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Pusher Channels** *(vendor: Pusher / Bird)*"
+  },
+  {
+   "name": "Redis",
+   "plan": "",
+   "role": "example",
+   "quote": "Redis Pub/Sub or Redis Streams"
+  },
+  {
+   "name": "PostgreSQL",
+   "plan": "",
+   "role": "example",
+   "quote": "PostgreSQL `LISTEN/NOTIFY`"
   },
   {
    "name": "Socket.IO",
@@ -51,67 +51,41 @@
    "quote": "WebSockets (custom server or framework library, e.g., Socket.IO)"
   },
   {
-   "name": "Web Push API",
+   "name": "APNs",
    "plan": "",
    "role": "mention",
    "quote": "Browser Web Push API (Service Workers) / Mobile Push (APNs, FCM)"
   },
   {
-   "name": "APNs",
-   "plan": "",
-   "role": "mention",
-   "quote": "Mobile Push (APNs, FCM)"
-  },
-  {
    "name": "FCM",
    "plan": "",
    "role": "mention",
-   "quote": "Mobile Push (APNs, FCM)"
-  },
-  {
-   "name": "Short Polling",
-   "plan": "",
-   "role": "mention",
-   "quote": "Short Polling over HTTP: Switch only if strict legacy corporate proxies"
+   "quote": "Browser Web Push API (Service Workers) / Mobile Push (APNs, FCM)"
   },
   {
    "name": "Yjs",
    "plan": "",
    "role": "avoid_here",
-   "quote": "CRDT / Collaborative Editing Engines (e.g., Yjs, Liveblocks)"
+   "quote": "(e.g., Yjs, Liveblocks): Designed for concurrent document state convergence"
   },
   {
    "name": "Liveblocks",
    "plan": "",
    "role": "avoid_here",
-   "quote": "CRDT / Collaborative Editing Engines (e.g., Yjs, Liveblocks)"
-  },
-  {
-   "name": "WebRTC",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "WebRTC: Designed for low-latency peer-to-peer audio/video and datachannels"
+   "quote": "(e.g., Yjs, Liveblocks): Designed for concurrent document state convergence"
   },
   {
    "name": "Apache Kafka",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Analytics / Event Streaming Platforms (e.g., Apache Kafka, AWS Kinesis)"
+   "quote": "(e.g., Apache Kafka, AWS Kinesis): Built for high-throughput backend-to-backend event pipelines"
   },
   {
    "name": "AWS Kinesis",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Analytics / Event Streaming Platforms (e.g., Apache Kafka, AWS Kinesis)"
+   "quote": "(e.g., Apache Kafka, AWS Kinesis): Built for high-throughput backend-to-backend event pipelines"
   }
  ],
- "dropped": [
-  {
-   "name": "Pusher Channels",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Co-Primary Managed Candidates: Ably Channels or Pusher Channels",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

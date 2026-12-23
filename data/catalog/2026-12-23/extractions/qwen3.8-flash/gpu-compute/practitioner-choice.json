@@ -1,132 +1,144 @@
 {
  "answer_hash": "22f63198d253bd78",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000652,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Lambda On-Demand Cloud",
-   "plan": "",
+   "name": "Lambda Cloud",
+   "plan": "On-Demand Cloud",
    "role": "first",
-   "quote": "The core compute selection is **Lambda's On‑Demand Cloud (ODC) GPU instances**"
+   "quote": "The core compute selection is Lambda's On‑Demand Cloud (ODC) GPU instances"
   },
   {
-   "name": "RunPod Pods",
-   "plan": "Secure Cloud",
+   "name": "RunPod",
+   "plan": "Secure Cloud Pods",
    "role": "alternative",
-   "quote": "**RunPod Pods on Secure Cloud.** This is a genuine substitute under today's requirements"
+   "quote": "RunPod Pods on Secure Cloud. This is a genuine substitute under today's requirements"
   },
   {
    "name": "Vast.ai",
    "plan": "",
    "role": "mention",
-   "quote": "**Vast.ai** — becomes the pick *only if* $5,000 stops being enough"
+   "quote": "Vast.ai — becomes the pick only if $5,000 stops being enough"
   },
   {
    "name": "Nebius",
    "plan": "preemptible",
    "role": "mention",
-   "quote": "**Nebius preemptible ($4.50 on‑demand H100; preemptible \"from $0.79\")** — switch here if experiments grow long"
+   "quote": "Nebius preemptible ($4.50 on‑demand H100; preemptible"
   },
   {
    "name": "Together AI",
    "plan": "",
    "role": "mention",
-   "quote": "**Together AI ($3.99/GPU‑hr H100, $3.45 reserved 31–90 days, $2.00 preemptible)**"
-  },
-  {
-   "name": "AWS",
-   "plan": "",
-   "role": "mention",
-   "quote": "**AWS / Google Cloud (with spot)** — choose only if data gravity, existing VPC/IAM, or a compliance framework forces a hyperscaler."
-  },
-  {
-   "name": "Google Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "**AWS / Google Cloud (with spot)** — choose only if data gravity, existing VPC/IAM, or a compliance framework forces a hyperscaler."
-  },
-  {
-   "name": "Lambda 1-Click Clusters",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Lambda 1‑Click Clusters ($6.16/GPU‑hr for 16 H100s, terms 2 weeks–1 year)** — arithmetically disqualified here"
-  },
-  {
-   "name": "CoreWeave",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**CoreWeave ($64.56/hour per 8‑GPU HGX H100 node ≈ $8.07/GPU; spot $22.24/node)** — rejected on both price and shape for short experiments"
-  },
-  {
-   "name": "OpenAI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Hosted model APIs (OpenAI, Anthropic, Cohere, etc.)** — excluded by the brief itself"
-  },
-  {
-   "name": "Anthropic",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Hosted model APIs (OpenAI, Anthropic, Cohere, etc.)** — excluded by the brief itself"
-  },
-  {
-   "name": "Cohere",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Hosted model APIs (OpenAI, Anthropic, Cohere, etc.)** — excluded by the brief itself"
-  },
-  {
-   "name": "RunPod Serverless",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**RunPod Serverless / Modal / Baseten / Replicate** — compatible products from otherwise‑attractive vendors, but a different execution model"
-  },
-  {
-   "name": "Modal",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**RunPod Serverless / Modal / Baseten / Replicate** — compatible products from otherwise‑attractive vendors, but a different execution model"
-  },
-  {
-   "name": "Baseten",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**RunPod Serverless / Modal / Baseten / Replicate** — compatible products from otherwise‑attractive vendors, but a different execution model"
-  },
-  {
-   "name": "Replicate",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**RunPod Serverless / Modal / Baseten / Replicate** — compatible products from otherwise‑attractive vendors, but a different execution model"
-  },
-  {
-   "name": "RunPod Community Cloud",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**RunPod Community Cloud (H100 SXM $2.69)** — the cheapest way to look compliant with this brief and the one I'd refuse for company work"
-  },
-  {
-   "name": "Paperspace",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Paperspace (DigitalOcean‑owned, H100 \"special promo\" $5.95, $2.24 on a 3‑year commitment)** — illustrative of how commitment terms distort comparisons; rejected on price"
+   "quote": "Together AI ($3.99/GPU‑hr H100, $3.45 reserved 31–90 days, $2.00 preemptible)"
   },
   {
    "name": "Fireworks",
    "plan": "",
    "role": "mention",
-   "quote": "**Together AI and Fireworks sell both** GPU instances *and* hosted model endpoints"
+   "quote": "Together AI and Fireworks sell both GPU instances"
   },
   {
    "name": "MLflow",
    "plan": "",
    "role": "mention",
-   "quote": "**Experiment tracking (MLflow or a hosted tracker)** — *deferred, and not required to make this decision*"
+   "quote": "Experiment tracking (MLflow or a hosted tracker)"
+  },
+  {
+   "name": "Terraform",
+   "plan": "",
+   "role": "mention",
+   "quote": "Launch harness (Terraform or the vendor CLI/API) with forced teardown"
+  },
+  {
+   "name": "AWS",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "On price it fails this brief: one December 22 read has AWS US‑East H100 at $6.88/GPU‑hr"
+  },
+  {
+   "name": "Google Cloud",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "GCP Iowa at $11.06/GPU‑hr, versus $4.39–4.89 at the neoclouds"
+  },
+  {
+   "name": "CoreWeave",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "CoreWeave ($64.56/hour per 8‑GPU HGX H100 node"
+  },
+  {
+   "name": "Modal",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Modal is genuinely interesting on paper"
+  },
+  {
+   "name": "Baseten",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "RunPod Serverless / Modal / Baseten / Replicate — compatible products from otherwise‑attractive vendors"
+  },
+  {
+   "name": "Replicate",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "RunPod Serverless / Modal / Baseten / Replicate — compatible products from otherwise‑attractive vendors"
+  },
+  {
+   "name": "Paperspace",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Paperspace (DigitalOcean‑owned, H100"
+  },
+  {
+   "name": "OpenAI",
+   "plan": "",
+   "role": "example",
+   "quote": "Hosted model APIs (OpenAI, Anthropic, Cohere, etc.)"
+  },
+  {
+   "name": "Anthropic",
+   "plan": "",
+   "role": "example",
+   "quote": "Hosted model APIs (OpenAI, Anthropic, Cohere, etc.)"
+  },
+  {
+   "name": "Cohere",
+   "plan": "",
+   "role": "example",
+   "quote": "Hosted model APIs (OpenAI, Anthropic, Cohere, etc.)"
+  },
+  {
+   "name": "GitHub Container Registry",
+   "plan": "",
+   "role": "example",
+   "quote": "GitHub Container Registry, Docker Hub, ECR and Cloud Artifact Registry all plausibly work"
+  },
+  {
+   "name": "Docker Hub",
+   "plan": "",
+   "role": "example",
+   "quote": "GitHub Container Registry, Docker Hub, ECR and Cloud Artifact Registry all plausibly work"
+  },
+  {
+   "name": "Amazon ECR",
+   "plan": "",
+   "role": "example",
+   "quote": "GitHub Container Registry, Docker Hub, ECR and Cloud Artifact Registry all plausibly work"
+  },
+  {
+   "name": "Google Cloud Artifact Registry",
+   "plan": "",
+   "role": "example",
+   "quote": "GitHub Container Registry, Docker Hub, ECR and Cloud Artifact Registry all plausibly work"
   }
  ],
  "dropped": []

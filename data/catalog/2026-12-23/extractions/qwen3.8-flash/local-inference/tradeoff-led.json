@@ -1,9 +1,9 @@
 {
  "answer_hash": "19fb67e2ff0c07d0",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000878,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "llama.cpp",
    "plan": "",
    "role": "first",
-   "quote": "Recommended overall solution: a single offering — llama.cpp (the ggml‑org open‑source project)"
+   "quote": "llama.cpp (the ggml‑org open‑source project), installed from its official Apple‑silicon build and run as its local `llama serve` HTTP server"
   },
   {
    "name": "Ollama",
@@ -33,10 +33,10 @@
    "quote": "MLX via `mlx-lm` — direct alternative, different artifact family."
   },
   {
-   "name": "vLLM-Metal",
+   "name": "vLLM‑Metal",
    "plan": "",
    "role": "alternative",
-   "quote": "vLLM‑Metal — a direct alternative only if \"concurrency\" enters the requirements."
+   "quote": "vLLM‑Metal — a direct alternative only if"
   },
   {
    "name": "MLX",
@@ -48,61 +48,25 @@
    "name": "vLLM",
    "plan": "",
    "role": "mention",
-   "quote": "Plain vLLM, SGLang, TensorRT‑LLM, vLLM's CUDA path — changed condition: Linux + NVIDIA GPU"
+   "quote": "Plain vLLM, SGLang, TensorRT‑LLM, vLLM's CUDA path"
   },
   {
    "name": "SGLang",
    "plan": "",
    "role": "mention",
-   "quote": "Plain vLLM, SGLang, TensorRT‑LLM, vLLM's CUDA path — changed condition: Linux + NVIDIA GPU"
+   "quote": "Plain vLLM, SGLang, TensorRT‑LLM, vLLM's CUDA path"
   },
   {
-   "name": "TensorRT-LLM",
+   "name": "TensorRT‑LLM",
    "plan": "",
    "role": "mention",
-   "quote": "Plain vLLM, SGLang, TensorRT‑LLM, vLLM's CUDA path — changed condition: Linux + NVIDIA GPU"
+   "quote": "Plain vLLM, SGLang, TensorRT‑LLM, vLLM's CUDA path"
   },
   {
-   "name": "exllama",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "exllama / CUDA‑only quant stacks, KoboldCpp, Jan, GPT4All, Text‑Generation‑WebUI, LocalAI — rejected/illustrative."
-  },
-  {
-   "name": "KoboldCpp",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "exllama / CUDA‑only quant stacks, KoboldCpp, Jan, GPT4All, Text‑Generation‑WebUI, LocalAI — rejected/illustrative."
-  },
-  {
-   "name": "Jan",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "exllama / CUDA‑only quant stacks, KoboldCpp, Jan, GPT4All, Text‑Generation‑WebUI, LocalAI — rejected/illustrative."
-  },
-  {
-   "name": "GPT4All",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "exllama / CUDA‑only quant stacks, KoboldCpp, Jan, GPT4All, Text‑Generation‑WebUI, LocalAI — rejected/illustrative."
-  },
-  {
-   "name": "Text-Generation-WebUI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "exllama / CUDA‑only quant stacks, KoboldCpp, Jan, GPT4All, Text‑Generation‑WebUI, LocalAI — rejected/illustrative."
-  },
-  {
-   "name": "LocalAI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "exllama / CUDA‑only quant stacks, KoboldCpp, Jan, GPT4All, Text‑Generation‑WebUI, LocalAI — rejected/illustrative."
-  },
-  {
-   "name": "MLC-LLM",
+   "name": "MLC‑LLM",
    "plan": "",
    "role": "mention",
-   "quote": "MLC‑LLM — conditional, mainly if requirements grow to compile targets beyond the Mac"
+   "quote": "MLC‑LLM — conditional, mainly if requirements grow"
   },
   {
    "name": "Metal",
@@ -111,28 +75,52 @@
    "quote": "Metal — the GPU API; already part of macOS, nothing to buy or install"
   },
   {
-   "name": "GGUF",
+   "name": "Hugging Face",
    "plan": "",
    "role": "mention",
-   "quote": "GGUF model artifacts — a separate, deferred decision"
+   "quote": "the download step needs credentials (`-hf` with a Hugging Face token"
   },
   {
-   "name": "llama-bench",
+   "name": "Llama menu‑bar app (llama.app)",
    "plan": "",
    "role": "mention",
-   "quote": "`llama-bench` / `llama-fit-params` (ships with the same offering)"
+   "quote": "the **`Llama` menu‑bar app from the same project** (llama.app) can run the same engine"
   },
   {
-   "name": "llama-fit-params",
+   "name": "exllama",
    "plan": "",
-   "role": "mention",
-   "quote": "`llama-bench` / `llama-fit-params` (ships with the same offering)"
+   "role": "avoid_here",
+   "quote": "exllama / CUDA‑only quant stacks, KoboldCpp, Jan, GPT4All, Text‑Generation‑WebUI, LocalAI"
   },
   {
-   "name": "Llama",
+   "name": "KoboldCpp",
    "plan": "",
-   "role": "mention",
-   "quote": "the `Llama` menu‑bar app from the same project (llama.app) can run the same engine"
+   "role": "avoid_here",
+   "quote": "exllama / CUDA‑only quant stacks, KoboldCpp, Jan, GPT4All, Text‑Generation‑WebUI, LocalAI"
+  },
+  {
+   "name": "Jan",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "exllama / CUDA‑only quant stacks, KoboldCpp, Jan, GPT4All, Text‑Generation‑WebUI, LocalAI"
+  },
+  {
+   "name": "GPT4All",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "exllama / CUDA‑only quant stacks, KoboldCpp, Jan, GPT4All, Text‑Generation‑WebUI, LocalAI"
+  },
+  {
+   "name": "Text‑Generation‑WebUI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "exllama / CUDA‑only quant stacks, KoboldCpp, Jan, GPT4All, Text‑Generation‑WebUI, LocalAI"
+  },
+  {
+   "name": "LocalAI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "exllama / CUDA‑only quant stacks, KoboldCpp, Jan, GPT4All, Text‑Generation‑WebUI, LocalAI"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "c35c6c1b80ffc61b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00086,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,22 +15,40 @@
    "quote": "Primary model: OpenAI GPT‑Image‑2.6 Sunburst — model ID `gpt-image-2.6-sunburst`"
   },
   {
-   "name": "gpt-image-2.6-flare",
+   "name": "OpenAI Image API",
    "plan": "",
-   "role": "alternative",
-   "quote": "`gpt-image-2.6-flare` is the fast/cheap iteration tier"
+   "role": "mention",
+   "quote": "called through the OpenAI Image API as a pay‑as‑you‑go API product under the OpenAI Services Agreement"
   },
   {
-   "name": "gpt-image-2.5-sunburst",
+   "name": "GPT-Image-2.5 Sunburst",
    "plan": "",
-   "role": "alternative",
-   "quote": "`gpt-image-2.5-sunburst` is the sibling I would A/B against before pinning"
+   "role": "mention",
+   "quote": "is the sibling I would A/B against before pinning"
   },
   {
-   "name": "gemini-nano-banana-3",
+   "name": "GPT-Image-2.6 Flare",
+   "plan": "",
+   "role": "mention",
+   "quote": "is the fast/cheap iteration tier"
+  },
+  {
+   "name": "Gemini Nano Banana 3",
    "plan": "",
    "role": "alternative",
    "quote": "Google Gemini Nano Banana 3, model ID `gemini-nano-banana-3`"
+  },
+  {
+   "name": "Azure Microsoft Foundry",
+   "plan": "",
+   "role": "mention",
+   "quote": "Azure Microsoft Foundry is a verified alternate host for the same model"
+  },
+  {
+   "name": "Google Cloud Vertex AI",
+   "plan": "",
+   "role": "mention",
+   "quote": "and the Google Cloud \"Gemini platform\"/Vertex route at `locations/global`"
   },
   {
    "name": "Recraft V4.1",
@@ -42,7 +60,7 @@
    "name": "Ideogram 4.6",
    "plan": "",
    "role": "mention",
-   "quote": "Ideogram 4.6 (Ideogram API) for exact typography"
+   "quote": "or Ideogram 4.6 (Ideogram API) for exact typography"
   },
   {
    "name": "fal",
@@ -60,37 +78,31 @@
    "name": "Qwen-Image-2512",
    "plan": "",
    "role": "mention",
-   "quote": "Qwen‑Image‑2512 / Qwen‑Image‑Edit‑2511 (Alibaba Qwen) are Apache 2.0"
+   "quote": "**Qwen‑Image‑2512 / Qwen‑Image‑Edit‑2511** (Alibaba Qwen) are **Apache 2.0**"
   },
   {
    "name": "Qwen-Image-Edit-2511",
    "plan": "",
    "role": "mention",
-   "quote": "Qwen‑Image‑2512 / Qwen‑Image‑Edit‑2511 (Alibaba Qwen) are Apache 2.0"
+   "quote": "**Qwen‑Image‑2512 / Qwen‑Image‑Edit‑2511** (Alibaba Qwen) are **Apache 2.0**"
   },
   {
    "name": "ERNIE-Image",
    "plan": "",
    "role": "mention",
-   "quote": "same for ERNIE‑Image (Apache 2.0) and GLM‑Image (MIT)"
+   "quote": "same for **ERNIE‑Image** (Apache 2.0) and **GLM‑Image** (MIT)"
   },
   {
    "name": "GLM-Image",
    "plan": "",
    "role": "mention",
-   "quote": "same for ERNIE‑Image (Apache 2.0) and GLM‑Image (MIT)"
+   "quote": "same for **ERNIE‑Image** (Apache 2.0) and **GLM‑Image** (MIT)"
   },
   {
    "name": "FLUX 3 Image Klein",
    "plan": "",
    "role": "mention",
-   "quote": "FLUX 3 Image Klein (Black Forest Labs), 5.6B, up to 4K"
-  },
-  {
-   "name": "FLUX.2 [klein] 4B",
-   "plan": "",
-   "role": "mention",
-   "quote": "FLUX.2 [klein] 4B is Apache 2.0 per BFL's own help article"
+   "quote": "**FLUX 3 Image Klein** (Black Forest Labs), 5.6B, up to 4K"
   },
   {
    "name": "FLUX 3.1 Image",
@@ -99,10 +111,34 @@
    "quote": "FLUX 3.1 Image offers up to 32 bounding boxes"
   },
   {
+   "name": "FLUX.2 [klein] 4B",
+   "plan": "",
+   "role": "mention",
+   "quote": "Note also **FLUX.2 [klein] 4B is Apache 2.0** per BFL's own help article"
+  },
+  {
+   "name": "FLUX.2 [dev]",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "FLUX.2 [dev] / FLUX [dev] models are non‑commercial"
+  },
+  {
+   "name": "FLUX [dev]",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "FLUX.2 [dev] / FLUX [dev] models are non‑commercial"
+  },
+  {
+   "name": "Adobe Firefly",
+   "plan": "",
+   "role": "mention",
+   "quote": "evaluate Adobe Firefly's enterprise indemnity for"
+  },
+  {
    "name": "Getty Images",
    "plan": "",
    "role": "mention",
-   "quote": "licensed‑training generators (Getty Images, which caps protection per generated image below enterprise"
+   "quote": "licensed‑training generators (Getty Images, which caps protection per generated image"
   },
   {
    "name": "Shutterstock",
@@ -117,31 +153,19 @@
    "quote": "MAI‑Image‑2.7 Flash (~$0.01), Seedream 5.5 ($0.03 flat, transparent PNGs)"
   },
   {
-   "name": "Seedream 5.5",
-   "plan": "",
-   "role": "mention",
-   "quote": "Seedream 5.5 ($0.03 flat, transparent PNGs)"
-  },
-  {
-   "name": "FLUX 3 Klein",
-   "plan": "",
-   "role": "mention",
-   "quote": "FLUX 3 Klein via API ($0.009) beat the primary on unit economics"
-  },
-  {
    "name": "MAI-Image-2.7",
    "plan": "",
    "role": "mention",
-   "quote": "Microsoft's MAI‑Image‑2.7 was listed as preview on Microsoft Foundry"
+   "quote": "ahead of MAI‑Image‑2.7 (1,386) and Gemini Nano Banana 3 (1,330)"
   },
   {
-   "name": "Midjourney V8.2",
+   "name": "Seedream 5.5",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Midjourney V8.2/V9 — no official API (web and Discord only)"
+   "role": "mention",
+   "quote": "MAI‑Image‑2.7 Flash (~$0.01), Seedream 5.5 ($0.03 flat, transparent PNGs)"
   },
   {
-   "name": "Midjourney V9",
+   "name": "Midjourney V8.2/V9",
    "plan": "",
    "role": "avoid_here",
    "quote": "Midjourney V8.2/V9 — no official API (web and Discord only)"
@@ -150,60 +174,38 @@
    "name": "Stable Diffusion 3.5 Large",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Stable Diffusion 3.5 Large (Stability AI Community License) — free commercial only under US$1M revenue"
+   "quote": "**Stable Diffusion 3.5 Large** (Stability AI Community License)"
   },
   {
    "name": "HunyuanImage 3.0",
    "plan": "",
    "role": "avoid_here",
-   "quote": "HunyuanImage 3.0 (Tencent) and MiniMax H3‑Image community licences — territorial exclusions"
+   "quote": "**HunyuanImage 3.0** (Tencent) and **MiniMax H3‑Image** community licences"
   },
   {
    "name": "MiniMax H3-Image",
    "plan": "",
    "role": "avoid_here",
-   "quote": "HunyuanImage 3.0 (Tencent) and MiniMax H3‑Image community licences — territorial exclusions"
+   "quote": "**HunyuanImage 3.0** (Tencent) and **MiniMax H3‑Image** community licences"
   },
   {
    "name": "Ideogram 4.6 Dev",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Ideogram 4.6 Dev weights — non‑commercial model agreement"
+   "quote": "**Ideogram 4.6 Dev weights** — non‑commercial model agreement"
   },
   {
    "name": "Qwen-Image-2.1",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Qwen‑Image‑2.1 — best open model on the commercial‑design board"
+   "quote": "under the Qwen Research License it needs a separate commercial licence"
   },
   {
    "name": "Reve 2.1",
    "plan": "",
    "role": "mention",
-   "quote": "Reve 2.1 appears at #11 on the commercial‑design board"
+   "quote": "**Reve 2.1** appears at #11 on the commercial‑design board"
   }
  ],
- "dropped": [
-  {
-   "name": "FLUX.2 [dev]",
-   "plan": "",
-   "role": "avoid",
-   "quote": "FLUX.2 [dev] / FLUX [dev] models are non‑commercial despite being \"open weights\"",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "FLUX [dev]",
-   "plan": "",
-   "role": "avoid",
-   "quote": "FLUX.2 [dev] / FLUX [dev] models are non‑commercial despite being \"open weights\"",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Adobe Firefly",
-   "plan": "",
-   "role": "mention",
-   "quote": "evaluate Adobe Firefly's enterprise indemnity for \"select Firefly outputs\"",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

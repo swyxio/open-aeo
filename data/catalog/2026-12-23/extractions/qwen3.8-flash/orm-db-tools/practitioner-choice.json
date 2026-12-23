@@ -1,9 +1,9 @@
 {
  "answer_hash": "002bae5167d901d8",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.013242,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,13 @@
    "name": "Drizzle ORM",
    "plan": "",
    "role": "first",
-   "quote": "I'd choose **Drizzle ORM together with Drizzle Kit, pinned to their current stable releases**"
+   "quote": "I'd choose Drizzle ORM together with Drizzle Kit, pinned to their current stable releases"
   },
   {
    "name": "Drizzle Kit",
    "plan": "",
    "role": "first",
-   "quote": "I'd choose **Drizzle ORM together with Drizzle Kit, pinned to their current stable releases**"
+   "quote": "`drizzle-kit generate` produces plain numbered SQL files under version control"
   },
   {
    "name": "Kysely",
@@ -27,16 +27,28 @@
    "quote": "Direct alternative that also meets the requirements: Kysely"
   },
   {
+   "name": "pg",
+   "plan": "",
+   "role": "mention",
+   "quote": "A driver (e.g. `pg` / `postgres.js` for Postgres)"
+  },
+  {
+   "name": "postgres.js",
+   "plan": "",
+   "role": "mention",
+   "quote": "(`pg` vs `postgres.js`, serverless vs TCP, pooler mode)"
+  },
+  {
    "name": "kysely-ctl",
    "plan": "",
    "role": "mention",
-   "quote": "plus an official MIT-licensed CLI, **kysely-ctl**"
+   "quote": "official MIT-licensed CLI, kysely-ctl"
   },
   {
    "name": "kysely-codegen",
    "plan": "",
    "role": "mention",
-   "quote": "You'd add **kysely-codegen** (introspection-based `Database` type generation)"
+   "quote": "You'd add kysely-codegen (introspection-based Database type generation)"
   },
   {
    "name": "Prisma ORM",
@@ -45,46 +57,28 @@
    "quote": "Conditional option — only if requirements change: Prisma ORM"
   },
   {
-   "name": "Prisma Studio",
+   "name": "MikroORM",
    "plan": "",
    "role": "mention",
-   "quote": "mature `prisma migrate`, Prisma Studio"
+   "quote": "MikroORM — not rejected, but aimed at a different requirement"
   },
   {
    "name": "TypeORM",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**TypeORM** — rejected for a new build"
-  },
-  {
-   "name": "MikroORM",
-   "plan": "",
-   "role": "mention",
-   "quote": "**MikroORM** — not rejected, but aimed at a different requirement"
-  },
-  {
-   "name": "Sequelize",
-   "plan": "",
-   "role": "example",
-   "quote": "**Sequelize** — illustrative only; JavaScript-first lineage"
+   "quote": "TypeORM — rejected for a new build: decorator/Active-Record style"
   },
   {
    "name": "Knex",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Knex** — a capable query builder, but not type-first"
+   "quote": "Knex — a capable query builder, but not type-first"
   },
   {
-   "name": "pg",
+   "name": "Sequelize",
    "plan": "",
-   "role": "mention",
-   "quote": "**Driver + pooling choice** (`pg` vs `postgres.js`, serverless vs TCP, pooler mode)"
-  },
-  {
-   "name": "postgres.js",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Driver + pooling choice** (`pg` vs `postgres.js`, serverless vs TCP, pooler mode)"
+   "role": "example",
+   "quote": "Sequelize — illustrative only; JavaScript-first lineage"
   }
  ],
  "dropped": []

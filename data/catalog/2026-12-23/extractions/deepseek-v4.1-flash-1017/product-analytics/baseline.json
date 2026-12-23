@@ -1,9 +1,9 @@
 {
  "answer_hash": "2b5d0a906ded80d4",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000316,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -24,37 +24,31 @@
    "name": "PostHog",
    "plan": "Pay-as-you-go",
    "role": "mention",
-   "quote": "Conditional option that becomes relevant only if requirements change: PostHog Pay-as-you-go"
-  },
-  {
-   "name": "Snowflake",
-   "plan": "",
-   "role": "mention",
-   "quote": "export raw product events to Snowflake/BigQuery and join them with billing or CRM data"
-  },
-  {
-   "name": "BigQuery",
-   "plan": "",
-   "role": "mention",
-   "quote": "export raw product events to Snowflake/BigQuery and join them with billing or CRM data"
-  },
-  {
-   "name": "Fullstory",
-   "plan": "",
-   "role": "mention",
-   "quote": "A dedicated session-replay tool such as Fullstory or LogRocket would be complementary only for deeper qualitative diagnosis"
-  },
-  {
-   "name": "LogRocket",
-   "plan": "",
-   "role": "mention",
-   "quote": "A dedicated session-replay tool such as Fullstory or LogRocket would be complementary only for deeper qualitative diagnosis"
+   "quote": "PostHog is not my primary recommendation because its billing shape is wrong for a signed-in SaaS at this budget."
   },
   {
    "name": "Heap",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Heap — rejected for this budget."
+   "quote": "Heap — rejected for this budget. Heap has funnels, journeys, and retention"
+  },
+  {
+   "name": "Google Analytics 4",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Google Analytics 4 — rejected as the primary tool."
+  },
+  {
+   "name": "Fullstory",
+   "plan": "",
+   "role": "mention",
+   "quote": "such as Fullstory or LogRocket would be complementary only for deeper qualitative diagnosis"
+  },
+  {
+   "name": "LogRocket",
+   "plan": "",
+   "role": "mention",
+   "quote": "such as Fullstory or LogRocket would be complementary only for deeper qualitative diagnosis"
   },
   {
    "name": "Pendo",
@@ -63,10 +57,16 @@
    "quote": "Pendo / Fullstory — illustrative adjacent tools, not selections."
   },
   {
-   "name": "Google Analytics 4",
+   "name": "Snowflake",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Google Analytics 4 — rejected as the primary tool."
+   "role": "example",
+   "quote": "export raw product events to Snowflake/BigQuery and join them with billing or CRM data"
+  },
+  {
+   "name": "BigQuery",
+   "plan": "",
+   "role": "example",
+   "quote": "export raw product events to Snowflake/BigQuery and join them with billing or CRM data"
   }
  ],
  "dropped": []

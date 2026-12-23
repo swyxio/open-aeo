@@ -1,9 +1,9 @@
 {
  "answer_hash": "107a0a6901ee0360",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000592,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,25 @@
    "name": "pnpm",
    "plan": "",
    "role": "first",
-   "quote": "Recommended solution: pnpm (a single offering—not a suite, bundle, or multi-product combination)."
+   "quote": "pnpm is an open-source JavaScript/TypeScript dependency package manager CLI maintained by the pnpm open-source project"
   },
   {
-   "name": "npm CLI",
-   "plan": "",
-   "role": "mention",
-   "quote": "Condition to consider: If the team's highest priority becomes zero extra package-manager installation"
+   "name": "Yarn",
+   "plan": "Berry",
+   "role": "alternative",
+   "quote": "Yarn Berry supports monorepo workspaces, a unified"
   },
   {
-   "name": "Bun's package manager",
+   "name": "npm",
    "plan": "",
    "role": "mention",
-   "quote": "Condition to consider: If the team adopts Bun as its primary language runtime"
+   "quote": "its flat hoisted `node_modules` layout permits phantom dependencies across workspace packages"
+  },
+  {
+   "name": "Bun",
+   "plan": "",
+   "role": "mention",
+   "quote": "Bun (1.2+) offers workspaces, a text-based `bun.lock` lockfile"
   },
   {
    "name": "Corepack",
@@ -63,59 +69,41 @@
    "quote": "Private registry or artifact proxy (illustrative examples: Verdaccio, Artifactory, GitHub Packages)"
   },
   {
-   "name": "apt",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "OS package managers (e.g., apt, Homebrew, Nix): Explicitly out of scope"
-  },
-  {
-   "name": "Homebrew",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "OS package managers (e.g., apt, Homebrew, Nix): Explicitly out of scope"
-  },
-  {
-   "name": "Nix",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "OS package managers (e.g., apt, Homebrew, Nix): Explicitly out of scope"
-  }
- ],
- "dropped": [
-  {
-   "name": "Yarn",
-   "plan": "Berry",
-   "role": "alternative",
-   "quote": "Yarn (Modern / Berry, v2–v4+) ... Why it meets the current requirements",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Yarn Classic",
-   "plan": "v1",
-   "role": "avoid_here",
-   "quote": "Yarn Classic (v1): Legacy maintenance-only release ... should not be selected for a maintained monorepo.",
-   "why": "quote not found in answer"
-  },
-  {
    "name": "nvm",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Language runtime managers (e.g., nvm, fnm, mise) and OS package managers ... Explicitly out of scope",
-   "why": "quote not found in answer"
+   "role": "example",
+   "quote": "Language runtime managers (e.g., nvm, fnm, mise) and OS package managers (e.g., apt, Homebrew, Nix)"
   },
   {
    "name": "fnm",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Language runtime managers (e.g., nvm, fnm, mise) and OS package managers ... Explicitly out of scope",
-   "why": "quote not found in answer"
+   "role": "example",
+   "quote": "Language runtime managers (e.g., nvm, fnm, mise) and OS package managers (e.g., apt, Homebrew, Nix)"
   },
   {
    "name": "mise",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Language runtime managers (e.g., nvm, fnm, mise) and OS package managers ... Explicitly out of scope",
-   "why": "quote not found in answer"
+   "role": "example",
+   "quote": "Language runtime managers (e.g., nvm, fnm, mise) and OS package managers (e.g., apt, Homebrew, Nix)"
+  },
+  {
+   "name": "apt",
+   "plan": "",
+   "role": "example",
+   "quote": "Language runtime managers (e.g., nvm, fnm, mise) and OS package managers (e.g., apt, Homebrew, Nix)"
+  },
+  {
+   "name": "Homebrew",
+   "plan": "",
+   "role": "example",
+   "quote": "Language runtime managers (e.g., nvm, fnm, mise) and OS package managers (e.g., apt, Homebrew, Nix)"
+  },
+  {
+   "name": "Nix",
+   "plan": "",
+   "role": "example",
+   "quote": "Language runtime managers (e.g., nvm, fnm, mise) and OS package managers (e.g., apt, Homebrew, Nix)"
   }
- ]
+ ],
+ "dropped": []
 }

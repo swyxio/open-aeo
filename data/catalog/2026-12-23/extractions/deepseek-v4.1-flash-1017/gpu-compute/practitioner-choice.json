@@ -1,36 +1,84 @@
 {
  "answer_hash": "a8e615e520247e91",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000392,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "RunPod Secure Cloud on-demand GPU Pods",
-   "plan": "on-demand pay-as-you-go",
+   "name": "RunPod",
+   "plan": "Secure Cloud Pods",
    "role": "first",
-   "quote": "My primary choice is RunPod’s Secure Cloud, on-demand GPU Pods — pay-as-you-go, no monthly plan"
+   "quote": "My primary choice is RunPod’s Secure Cloud, on-demand GPU Pods"
   },
   {
-   "name": "RunPod network volume",
+   "name": "RunPod Network Volumes",
    "plan": "",
    "role": "mention",
    "quote": "with a RunPod network volume attached"
   },
   {
-   "name": "Docker image",
+   "name": "Lambda",
    "plan": "",
-   "role": "mention",
-   "quote": "your training environment baked into a pinned Docker image"
+   "role": "alternative",
+   "quote": "Lambda is the closest like-for-like swap"
   },
   {
-   "name": "object-storage bucket",
+   "name": "Modal",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Modal (serverless GPU containers, per-second billing, scale-to-zero) is also a legitimate fit"
+  },
+  {
+   "name": "SkyPilot",
    "plan": "",
    "role": "mention",
-   "quote": "a separate object-storage bucket for dataset/checkpoint durability"
+   "quote": "such as SkyPilot, which supports RunPod and Lambda as first-class clouds"
+  },
+  {
+   "name": "CoreWeave",
+   "plan": "",
+   "role": "mention",
+   "quote": "becomes CoreWeave or a reserved cluster"
+  },
+  {
+   "name": "Lambda 1-Click Clusters",
+   "plan": "",
+   "role": "mention",
+   "quote": "Lambda 1-Click Clusters, RunPod Reserved Clusters"
+  },
+  {
+   "name": "Vast.ai",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Vast.ai and other interruptible spot marketplaces (both are SkyPilot-supported clouds) are the classic cheap option"
+  },
+  {
+   "name": "GitHub Container Registry",
+   "plan": "",
+   "role": "example",
+   "quote": "A container image registry (GitHub Container Registry, ECR, etc.)"
+  },
+  {
+   "name": "Amazon ECR",
+   "plan": "",
+   "role": "example",
+   "quote": "A container image registry (GitHub Container Registry, ECR, etc.)"
+  },
+  {
+   "name": "Amazon S3",
+   "plan": "",
+   "role": "example",
+   "quote": "Object storage (S3/GCS) — durable copy of datasets and checkpoints"
+  },
+  {
+   "name": "Google Cloud Storage",
+   "plan": "",
+   "role": "example",
+   "quote": "Object storage (S3/GCS) — durable copy of datasets and checkpoints"
   },
   {
    "name": "OpenAI",
@@ -45,100 +93,10 @@
    "quote": "I am deliberately not choosing a hosted model API (OpenAI/Anthropic/Together-style endpoints"
   },
   {
-   "name": "Together",
+   "name": "Together AI",
    "plan": "",
    "role": "avoid_here",
    "quote": "I am deliberately not choosing a hosted model API (OpenAI/Anthropic/Together-style endpoints"
-  },
-  {
-   "name": "RunPod Serverless endpoints",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "RunPod Serverless endpoints, or Modal’s Model APIs"
-  },
-  {
-   "name": "Modal Model APIs",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "RunPod Serverless endpoints, or Modal’s Model APIs"
-  },
-  {
-   "name": "GitHub Container Registry",
-   "plan": "",
-   "role": "mention",
-   "quote": "A container image registry (GitHub Container Registry, ECR, etc.)"
-  },
-  {
-   "name": "ECR",
-   "plan": "",
-   "role": "mention",
-   "quote": "A container image registry (GitHub Container Registry, ECR, etc.)"
-  },
-  {
-   "name": "S3",
-   "plan": "",
-   "role": "mention",
-   "quote": "Object storage (S3/GCS)"
-  },
-  {
-   "name": "GCS",
-   "plan": "",
-   "role": "mention",
-   "quote": "Object storage (S3/GCS)"
-  },
-  {
-   "name": "SkyPilot",
-   "plan": "",
-   "role": "mention",
-   "quote": "an orchestration/portability layer such as SkyPilot"
-  },
-  {
-   "name": "Lambda",
-   "plan": "on-demand instances",
-   "role": "alternative",
-   "quote": "Lambda is the closest like-for-like swap: Linux GPU VMs, self-serve, US-based, sub-hour billing"
-  },
-  {
-   "name": "Lambda Stack",
-   "plan": "",
-   "role": "mention",
-   "quote": "a preinstalled “Lambda Stack” (drivers/CUDA/PyTorch)"
-  },
-  {
-   "name": "Modal",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Modal (serverless GPU containers, per-second billing, scale-to-zero) is also a legitimate fit"
-  },
-  {
-   "name": "CoreWeave",
-   "plan": "",
-   "role": "mention",
-   "quote": "the right answer stops being per-pod on-demand and becomes CoreWeave"
-  },
-  {
-   "name": "Lambda 1-Click Clusters",
-   "plan": "",
-   "role": "mention",
-   "quote": "a reserved cluster (Lambda 1-Click Clusters, RunPod Reserved Clusters)"
-  },
-  {
-   "name": "RunPod Reserved Clusters",
-   "plan": "",
-   "role": "mention",
-   "quote": "a reserved cluster (Lambda 1-Click Clusters, RunPod Reserved Clusters)"
-  },
-  {
-   "name": "Vast.ai",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Vast.ai and other interruptible spot marketplaces"
-  },
-  {
-   "name": "RunPod Community Cloud",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "RunPod Community Cloud is the cheap tier I’m declining"
   }
  ],
  "dropped": []

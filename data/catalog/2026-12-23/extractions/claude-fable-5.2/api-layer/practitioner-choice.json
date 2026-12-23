@@ -1,15 +1,15 @@
 {
  "answer_hash": "99be42dc64244331",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.002894,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "OpenAPI 3.1",
+   "name": "OpenAPI",
    "plan": "",
    "role": "first",
    "quote": "I would choose a contract-first REST/JSON API, described by an OpenAPI 3.1 document generated from TypeScript schemas"
@@ -17,116 +17,98 @@
   {
    "name": "Zod",
    "plan": "",
-   "role": "first",
-   "quote": "Zod | Single source of truth for request and response schemas, giving runtime validation and static types"
+   "role": "mention",
+   "quote": "Single source of truth for request and response schemas, giving runtime validation and static types"
   },
   {
    "name": "Hono",
    "plan": "",
-   "role": "first",
-   "quote": "Hono with `@hono/zod-openapi` | Routing, with validation and the OpenAPI document derived from the same schemas"
+   "role": "mention",
+   "quote": "Routing, with validation and the OpenAPI document derived from the same schemas"
   },
   {
    "name": "@hono/zod-openapi",
    "plan": "",
    "role": "mention",
-   "quote": "Hono with `@hono/zod-openapi` | Routing, with validation and the OpenAPI document derived from the same schemas"
+   "quote": "Hono with `@hono/zod-openapi`"
   },
   {
    "name": "openapi-typescript",
    "plan": "",
-   "role": "first",
-   "quote": "`openapi-typescript` + `openapi-fetch` | Typed frontend client generated from the spec"
+   "role": "mention",
+   "quote": "Typed frontend client generated from the spec"
   },
   {
    "name": "openapi-fetch",
    "plan": "",
-   "role": "first",
-   "quote": "`openapi-typescript` + `openapi-fetch` | Typed frontend client generated from the spec"
+   "role": "mention",
+   "quote": "Typed frontend client generated from the spec"
   },
   {
    "name": "oasdiff",
    "plan": "",
    "role": "mention",
-   "quote": "`oasdiff` in CI | Fails builds on breaking changes to the contract"
-  },
-  {
-   "name": "Fastify",
-   "plan": "",
-   "role": "mention",
-   "quote": "If the app already runs on Fastify, NestJS or Next.js, use that framework's Zod-to-OpenAPI path instead."
-  },
-  {
-   "name": "NestJS",
-   "plan": "",
-   "role": "mention",
-   "quote": "If the app already runs on Fastify, NestJS or Next.js, use that framework's Zod-to-OpenAPI path instead."
-  },
-  {
-   "name": "Next.js",
-   "plan": "",
-   "role": "mention",
-   "quote": "If the app already runs on Fastify, NestJS or Next.js, use that framework's Zod-to-OpenAPI path instead."
+   "quote": "Fails builds on breaking changes to the contract"
   },
   {
    "name": "oRPC",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative: oRPC or ts-rest. Both are TypeScript contract libraries that also emit OpenAPI."
+   "quote": "Direct alternative: oRPC or ts-rest."
   },
   {
    "name": "ts-rest",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative: oRPC or ts-rest. Both are TypeScript contract libraries that also emit OpenAPI."
+   "quote": "Direct alternative: oRPC or ts-rest."
   },
   {
    "name": "tRPC",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected as primary: tRPC. It is excellent for a frontend-only TypeScript API, but the external integration needs a language-neutral contract"
+   "quote": "Rejected as primary: tRPC. It is excellent for a frontend-only TypeScript API"
   },
   {
    "name": "GraphQL",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional: GraphQL. Switch only if many heterogeneous consumers need flexible, client-shaped queries."
+   "quote": "Switch only if many heterogeneous consumers need flexible, client-shaped queries"
+  },
+  {
+   "name": "Fastify",
+   "plan": "",
+   "role": "mention",
+   "quote": "If the app already runs on Fastify, NestJS or Next.js, use that framework's Zod-to-OpenAPI path"
+  },
+  {
+   "name": "NestJS",
+   "plan": "",
+   "role": "mention",
+   "quote": "If the app already runs on Fastify, NestJS or Next.js, use that framework's Zod-to-OpenAPI path"
+  },
+  {
+   "name": "Next.js",
+   "plan": "",
+   "role": "mention",
+   "quote": "If the app already runs on Fastify, NestJS or Next.js, use that framework's Zod-to-OpenAPI path"
   },
   {
    "name": "CASL",
    "plan": "",
-   "role": "mention",
-   "quote": "Conditional: a policy engine such as CASL, OpenFGA or Cedar. Add one only if permissions become relationship-heavy or customer-configurable."
+   "role": "example",
+   "quote": "a policy engine such as CASL, OpenFGA or Cedar"
   },
   {
    "name": "OpenFGA",
    "plan": "",
-   "role": "mention",
-   "quote": "Conditional: a policy engine such as CASL, OpenFGA or Cedar. Add one only if permissions become relationship-heavy or customer-configurable."
+   "role": "example",
+   "quote": "a policy engine such as CASL, OpenFGA or Cedar"
   },
   {
    "name": "Cedar",
    "plan": "",
-   "role": "mention",
-   "quote": "Conditional: a policy engine such as CASL, OpenFGA or Cedar. Add one only if permissions become relationship-heavy or customer-configurable."
-  },
-  {
-   "name": "RFC 9457",
-   "plan": "",
-   "role": "mention",
-   "quote": "I'd use RFC 9457 problem details with stable machine-readable codes."
-  },
-  {
-   "name": "OAuth 2.0 client credentials",
-   "plan": "",
-   "role": "mention",
-   "quote": "OAuth 2.0 client credentials or scoped, hashed, revocable API keys for the integration."
-  },
-  {
-   "name": "OAuth authorization code flow",
-   "plan": "",
-   "role": "mention",
-   "quote": "if it acts on behalf of users rather than machine-to-machine, it needs the OAuth authorization code flow instead of client credentials."
+   "role": "example",
+   "quote": "a policy engine such as CASL, OpenFGA or Cedar"
   }
  ],
  "dropped": []

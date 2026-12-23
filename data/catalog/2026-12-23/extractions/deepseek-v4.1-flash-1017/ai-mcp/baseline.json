@@ -1,9 +1,9 @@
 {
  "answer_hash": "ea8d80d3ea07483e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.00239,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "FastMCP",
    "plan": "",
    "role": "first",
-   "quote": "a self‑hosted remote MCP server built on the FastMCP Python framework"
+   "quote": "**Recommended overall solution: a combination of two independently selected offerings — (1) a self‑hosted remote MCP server built on the FastMCP Python framework"
   },
   {
    "name": "Arcade.dev",
@@ -24,61 +24,37 @@
    "name": "IBM ContextForge",
    "plan": "",
    "role": "mention",
-   "quote": "IBM ContextForge is the concrete candidate"
+   "quote": "**IBM ContextForge** is the concrete candidate: Apache‑2.0, PyPI/container/Helm, federates MCP + A2A + REST/gRPC"
   },
   {
    "name": "Docker MCP Gateway",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Docker MCP Gateway is the laptop-scale option but documents only a single bearer token for inbound auth"
-  },
-  {
-   "name": "WorkOS AuthKit",
-   "plan": "",
    "role": "mention",
-   "quote": "FastMCP ships adapters for WorkOS AuthKit"
-  },
-  {
-   "name": "OpenFGA",
-   "plan": "",
-   "role": "mention",
-   "quote": "A fine-grained policy engine (OpenFGA, OPA/Rego, Cedar) only if scopes-plus-roles stops expressing your rules"
-  },
-  {
-   "name": "OPA/Rego",
-   "plan": "",
-   "role": "mention",
-   "quote": "A fine-grained policy engine (OpenFGA, OPA/Rego, Cedar) only if scopes-plus-roles stops expressing your rules"
-  },
-  {
-   "name": "Cedar",
-   "plan": "",
-   "role": "mention",
-   "quote": "A fine-grained policy engine (OpenFGA, OPA/Rego, Cedar) only if scopes-plus-roles stops expressing your rules"
+   "quote": "Docker MCP Gateway is the laptop-scale option but documents only a single bearer token for inbound auth, so it is not an access-control layer for multiple clients."
   },
   {
    "name": "Composio",
    "plan": "",
    "role": "avoid_here",
-   "quote": "it is the wrong answer to “expose eight curated business operations under one consistent policy.”"
+   "quote": "**Composio** — real product, real per-user OAuth, but its MCP surface (`connect.composio.dev/mcp`) exposes **seven meta-tools**"
   },
   {
    "name": "OpenAI Apps SDK",
    "plan": "",
    "role": "avoid_here",
-   "quote": "OpenAI Apps SDK / ChatGPT connectors as the integration layer — rejected outright"
+   "quote": "**OpenAI Apps SDK / ChatGPT connectors as the integration layer** — rejected outright: the reuse requirement is several clients."
   },
   {
-   "name": "ChatGPT connectors",
+   "name": "WorkOS AuthKit",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "OpenAI Apps SDK / ChatGPT connectors as the integration layer — rejected outright"
+   "role": "mention",
+   "quote": "FastMCP ships adapters for WorkOS AuthKit (DCR-style `RemoteAuthProvider`) and an `OAuthProxy` for IdPs without it"
   },
   {
-   "name": "LangChain",
+   "name": "OpenFGA",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "LangChain / framework tool decorators — a library, not a shared controlled surface"
+   "role": "mention",
+   "quote": "A fine-grained policy engine** (OpenFGA, OPA/Rego, Cedar) only if scopes-plus-roles stops expressing your rules"
   }
  ],
  "dropped": []

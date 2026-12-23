@@ -1,9 +1,9 @@
 {
  "answer_hash": "bf72bc4b0bcb092a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000164,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,55 +18,37 @@
    "name": "npm",
    "plan": "",
    "role": "alternative",
-   "quote": "npm with `npm ci` and a committed `package-lock.json`"
+   "quote": "npm with `npm ci` and a committed `package-lock.json`."
   },
   {
-   "name": "Yarn Berry",
-   "plan": "",
+   "name": "Yarn",
+   "plan": "Berry (4.x)",
    "role": "mention",
-   "quote": "Yarn Berry (4.x) with `yarn install --immutable`"
+   "quote": "Yarn Berry (4.x) with `yarn install --immutable`."
   },
   {
    "name": "Bun",
    "plan": "",
    "role": "mention",
-   "quote": "Bun as the package manager. `bun ci` / `bun install --frozen-lockfile`"
+   "quote": "Bun as the package manager."
   },
   {
    "name": "Rush",
    "plan": "",
    "role": "mention",
-   "quote": "Rush (or another monorepo manager that wraps a package manager)"
+   "quote": "Rush (or another monorepo manager that wraps a package manager)."
   },
   {
-   "name": "Yarn Classic",
-   "plan": "",
+   "name": "Yarn",
+   "plan": "Classic 1.x",
    "role": "avoid_here",
-   "quote": "Yarn Classic 1.x — legacy line"
-  },
-  {
-   "name": "npm-shrinkwrap.json",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "`npm-shrinkwrap.json` — meant for published packages; unnecessary for an application monorepo"
+   "quote": "Yarn Classic 1.x** — legacy line"
   },
   {
    "name": "Lerna",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Lerna as the dependency manager — task/publishing orchestration history, not a lockfile/reproducibility answer"
-  },
-  {
-   "name": "Renovate",
-   "plan": "",
-   "role": "mention",
-   "quote": "Automated lockfile updates (Renovate or Dependabot)"
-  },
-  {
-   "name": "Dependabot",
-   "plan": "",
-   "role": "mention",
-   "quote": "Automated lockfile updates (Renovate or Dependabot)"
+   "quote": "Lerna as the dependency manager** — task/publishing orchestration history"
   },
   {
    "name": "Turborepo",
@@ -79,6 +61,18 @@
    "plan": "",
    "role": "mention",
    "quote": "A task runner/cache (Turborepo or Nx) only if build time becomes the bottleneck"
+  },
+  {
+   "name": "Renovate",
+   "plan": "",
+   "role": "mention",
+   "quote": "(Renovate or Dependabot) so lockfile churn arrives as reviewable PRs"
+  },
+  {
+   "name": "Dependabot",
+   "plan": "",
+   "role": "mention",
+   "quote": "(Renovate or Dependabot) so lockfile churn arrives as reviewable PRs"
   },
   {
    "name": "Corepack",

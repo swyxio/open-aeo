@@ -1,9 +1,9 @@
 {
  "answer_hash": "dc88e28f44f3a118",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000481,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,121 +12,115 @@
    "name": "PostgreSQL",
    "plan": "",
    "role": "first",
-   "quote": "PostgreSQL (the community open-source engine, i.e. \"vanilla Postgres\" from postgresql.org) as the transactional system of record"
+   "quote": "PostgreSQL (the community open-source engine, i.e. \"vanilla Postgres\" from postgresql.org)"
   },
   {
-   "name": "Redgate Flyway",
+   "name": "Flyway",
    "plan": "Community Edition",
    "role": "first",
-   "quote": "specifically Redgate Flyway Community Edition, unless your framework already ships a first-class migrator"
+   "quote": "Redgate Flyway Community Edition, unless your framework already ships a first-class migrator"
   },
   {
    "name": "MySQL",
    "plan": "",
    "role": "alternative",
-   "quote": "MySQL with InnoDB (or MariaDB Server) as the relational OLTP store, with a framework-driven migration tool."
+   "quote": "MySQL with InnoDB (or MariaDB Server) as the relational OLTP store"
   },
   {
-   "name": "MariaDB Server",
+   "name": "MariaDB",
    "plan": "",
    "role": "alternative",
-   "quote": "MySQL with InnoDB (or MariaDB Server) as the relational OLTP store, with a framework-driven migration tool."
+   "quote": "MySQL with InnoDB (or MariaDB Server) as the relational OLTP store"
   },
   {
    "name": "SQL Server",
    "plan": "",
    "role": "alternative",
-   "quote": "SQL Server / Azure SQL is also a real direct alternative — it supports transactional DDL rollback too"
+   "quote": "SQL Server / Azure SQL is also a real direct alternative"
   },
   {
    "name": "Azure SQL",
    "plan": "",
    "role": "alternative",
-   "quote": "SQL Server / Azure SQL is also a real direct alternative — it supports transactional DDL rollback too"
+   "quote": "SQL Server / Azure SQL is also a real direct alternative"
   },
   {
    "name": "Liquibase",
    "plan": "Community",
    "role": "alternative",
-   "quote": "Liquibase Community is a direct alternative within component 2, not a competing overall solution"
+   "quote": "Liquibase Community is a direct alternative within component 2"
   },
   {
    "name": "CockroachDB",
    "plan": "",
    "role": "mention",
-   "quote": "CockroachDB, YugabyteDB, or a Postgres-compatible distributed/strongly-consistent service (including things like Aurora DSQL). Trigger: you need multi-region writes"
+   "quote": "CockroachDB, YugabyteDB, or a Postgres-compatible distributed/strongly-consistent service"
   },
   {
    "name": "YugabyteDB",
    "plan": "",
    "role": "mention",
-   "quote": "CockroachDB, YugabyteDB, or a Postgres-compatible distributed/strongly-consistent service (including things like Aurora DSQL). Trigger: you need multi-region writes"
+   "quote": "CockroachDB, YugabyteDB, or a Postgres-compatible distributed/strongly-consistent service"
   },
   {
    "name": "Aurora DSQL",
    "plan": "",
    "role": "mention",
-   "quote": "CockroachDB, YugabyteDB, or a Postgres-compatible distributed/strongly-consistent service (including things like Aurora DSQL). Trigger: you need multi-region writes"
-  },
-  {
-   "name": "Citus",
-   "plan": "",
-   "role": "mention",
-   "quote": "Postgres partitioning / Citus-style extensions / TimescaleDB. Trigger: one table (say tasks or task events) growing into hundreds of millions of rows"
-  },
-  {
-   "name": "TimescaleDB",
-   "plan": "",
-   "role": "mention",
-   "quote": "Postgres partitioning / Citus-style extensions / TimescaleDB. Trigger: one table (say tasks or task events) growing into hundreds of millions of rows"
-  },
-  {
-   "name": "SQLite",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "As a client/server multi-user web app store, it fails on the vendor's own concurrency and network-filesystem guidance."
+   "quote": "Flyway lists CockroachDB and YugabyteDB only at \"foundational\" levels and Aurora DSQL as merely \"compatible,\""
   },
   {
    "name": "Spanner",
    "plan": "",
    "role": "mention",
-   "quote": "Spanner, Oracle, Db2, TiDB/OceanBase. Trigger: regulated multi-region consistency, a mandated enterprise-vendor relationship, or HTAP scale."
-  },
-  {
-   "name": "Oracle",
-   "plan": "",
-   "role": "mention",
-   "quote": "Spanner, Oracle, Db2, TiDB/OceanBase. Trigger: regulated multi-region consistency, a mandated enterprise-vendor relationship, or HTAP scale."
+   "quote": "Spanner, Oracle, Db2, TiDB/OceanBase. Trigger: regulated multi-region consistency"
   },
   {
    "name": "Db2",
    "plan": "",
    "role": "mention",
-   "quote": "Spanner, Oracle, Db2, TiDB/OceanBase. Trigger: regulated multi-region consistency, a mandated enterprise-vendor relationship, or HTAP scale."
+   "quote": "Spanner, Oracle, Db2, TiDB/OceanBase. Trigger: regulated multi-region consistency"
   },
   {
    "name": "TiDB",
    "plan": "",
    "role": "mention",
-   "quote": "Spanner, Oracle, Db2, TiDB/OceanBase. Trigger: regulated multi-region consistency, a mandated enterprise-vendor relationship, or HTAP scale."
+   "quote": "Spanner, Oracle, Db2, TiDB/OceanBase. Trigger: regulated multi-region consistency"
   },
   {
    "name": "OceanBase",
    "plan": "",
    "role": "mention",
-   "quote": "Spanner, Oracle, Db2, TiDB/OceanBase. Trigger: regulated multi-region consistency, a mandated enterprise-vendor relationship, or HTAP scale."
+   "quote": "Spanner, Oracle, Db2, TiDB/OceanBase. Trigger: regulated multi-region consistency"
+  },
+  {
+   "name": "TimescaleDB",
+   "plan": "",
+   "role": "mention",
+   "quote": "Postgres partitioning / Citus-style extensions / TimescaleDB"
+  },
+  {
+   "name": "Citus",
+   "plan": "",
+   "role": "example",
+   "quote": "Postgres partitioning / Citus-style extensions / TimescaleDB"
+  },
+  {
+   "name": "SQLite",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "SQLite's own guidance is that it supports \"unlimited simultaneous readers, but only one writer at any instant,\""
   },
   {
    "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "Redis/Memcached or an in-process cache: complements for hot reads/sessions/rate limits."
+   "quote": "Redis/Memcached or an in-process cache: complements for hot reads/sessions/rate limits"
   },
   {
    "name": "Memcached",
    "plan": "",
    "role": "mention",
-   "quote": "Redis/Memcached or an in-process cache: complements for hot reads/sessions/rate limits."
+   "quote": "Redis/Memcached or an in-process cache: complements for hot reads/sessions/rate limits"
   },
   {
    "name": "pgvector",
@@ -139,6 +133,36 @@
    "plan": "",
    "role": "mention",
    "quote": "A pooler (PgBouncer-class), a backup/PITR and monitoring story: these arrive with the hosting decision"
+  },
+  {
+   "name": "Amazon RDS",
+   "plan": "",
+   "role": "example",
+   "quote": "managed hosting (RDS/Aurora, Cloud SQL, Azure Flexible Server, a Postgres-specialist provider, or self-hosted VMs)"
+  },
+  {
+   "name": "Amazon Aurora",
+   "plan": "",
+   "role": "example",
+   "quote": "managed hosting (RDS/Aurora, Cloud SQL, Azure Flexible Server, a Postgres-specialist provider, or self-hosted VMs)"
+  },
+  {
+   "name": "Cloud SQL",
+   "plan": "",
+   "role": "example",
+   "quote": "managed hosting (RDS/Aurora, Cloud SQL, Azure Flexible Server, a Postgres-specialist provider, or self-hosted VMs)"
+  },
+  {
+   "name": "Azure Database for PostgreSQL",
+   "plan": "Flexible Server",
+   "role": "example",
+   "quote": "managed hosting (RDS/Aurora, Cloud SQL, Azure Flexible Server, a Postgres-specialist provider, or self-hosted VMs)"
+  },
+  {
+   "name": "MaxScale",
+   "plan": "",
+   "role": "example",
+   "quote": "several surrounding projects are BSL 1.1 — e.g. MaxScale"
   },
   {
    "name": "Snowflake",
@@ -168,43 +192,43 @@
    "name": "DynamoDB",
    "plan": "",
    "role": "avoid_here",
-   "quote": "DynamoDB / Cosmos DB / MongoDB-style document stores: you can model orgs and tasks document-style, but the stated requirements are enforced cross-entity relational queries"
+   "quote": "DynamoDB / Cosmos DB / MongoDB-style document stores"
   },
   {
    "name": "Cosmos DB",
    "plan": "",
    "role": "avoid_here",
-   "quote": "DynamoDB / Cosmos DB / MongoDB-style document stores: you can model orgs and tasks document-style, but the stated requirements are enforced cross-entity relational queries"
+   "quote": "DynamoDB / Cosmos DB / MongoDB-style document stores"
   },
   {
    "name": "MongoDB",
    "plan": "",
    "role": "avoid_here",
-   "quote": "DynamoDB / Cosmos DB / MongoDB-style document stores: you can model orgs and tasks document-style, but the stated requirements are enforced cross-entity relational queries"
+   "quote": "DynamoDB / Cosmos DB / MongoDB-style document stores"
   },
   {
    "name": "Supabase",
    "plan": "",
    "role": "avoid_here",
-   "quote": "BaaS/bundled \"Postgres + auth + storage\" platforms (Supabase-class) or Firebase/Firestore: these are hosting-and-bundle decisions that would consume my deferred hosting decision"
+   "quote": "BaaS/bundled \"Postgres + auth + storage\" platforms (Supabase-class)"
   },
   {
    "name": "Firebase",
    "plan": "",
    "role": "avoid_here",
-   "quote": "BaaS/bundled \"Postgres + auth + storage\" platforms (Supabase-class) or Firebase/Firestore: these are hosting-and-bundle decisions that would consume my deferred hosting decision"
+   "quote": "Firebase/Firestore: these are hosting-and-bundle decisions"
   },
   {
    "name": "Firestore",
    "plan": "",
    "role": "avoid_here",
-   "quote": "BaaS/bundled \"Postgres + auth + storage\" platforms (Supabase-class) or Firebase/Firestore: these are hosting-and-bundle decisions that would consume my deferred hosting decision"
+   "quote": "Firestore-class document stores fail the relational requirement"
   },
   {
-   "name": "MySQL Enterprise",
+   "name": "Oracle",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Oracle/MySQL Enterprise paid editions: no requirement here justifies a per-socket subscription before the free tier is proven insufficient."
+   "quote": "Oracle/MySQL Enterprise paid editions: no requirement here justifies a per-socket subscription"
   }
  ],
  "dropped": []

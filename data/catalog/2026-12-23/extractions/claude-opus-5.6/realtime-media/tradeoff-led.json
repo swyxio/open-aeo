@@ -1,9 +1,9 @@
 {
  "answer_hash": "0d2c25147909d989",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000311,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,50 +18,40 @@
    "name": "Daily",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative: Daily's WebRTC infrastructure. This is the closest substitute"
-  },
-  {
-   "name": "LiveKit server",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Self-hosted LiveKit server: choose this if you need network control or data isolation"
-  },
-  {
-   "name": "Cloudflare Realtime SFU",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Cloudflare Realtime SFU: choose this if you want low-level control and can build more."
-  },
-  {
-   "name": "Pipecat SmallWebRTCTransport",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Pipecat SmallWebRTCTransport: choose this if you commit to Pipecat and want direct browser-to-agent connections."
-  },
-  {
-   "name": "WebSockets",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected as the default: raw WebSockets."
-  },
-  {
-   "name": "LiveKit Agents",
-   "plan": "",
-   "role": "mention",
-   "quote": "Not included in this choice: LiveKit Agents (the framework)"
-  },
-  {
-   "name": "LiveKit Inference",
-   "plan": "",
-   "role": "mention",
-   "quote": "Not included in this choice: LiveKit Agents (the framework), LiveKit's agent hosting, and LiveKit Inference."
+   "quote": "Direct alternative: Daily's WebRTC infrastructure."
   },
   {
    "name": "Pipecat",
    "plan": "",
    "role": "mention",
    "quote": "Pipecat supports LiveKit as a transport"
+  },
+  {
+   "name": "LiveKit server",
+   "plan": "self-hosted",
+   "role": "mention",
+   "quote": "Self-hosted LiveKit server: choose this if you need network control or data isolation"
+  },
+  {
+   "name": "Cloudflare Realtime SFU",
+   "plan": "",
+   "role": "mention",
+   "quote": "Cloudflare Realtime SFU: choose this if you want low-level control and can build more."
+  },
+  {
+   "name": "Pipecat SmallWebRTCTransport",
+   "plan": "",
+   "role": "mention",
+   "quote": "Pipecat SmallWebRTCTransport: choose this if you commit to Pipecat and want direct browser-to-agent connections."
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "LiveKit Agents",
+   "plan": "",
+   "role": "mention",
+   "quote": "In LiveKit's stack, the Agents framework does this, not the transport.",
+   "why": "quote not found in answer"
+  }
+ ]
 }

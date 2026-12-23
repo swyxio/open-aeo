@@ -1,9 +1,9 @@
 {
  "answer_hash": "e72d2d5c90f43c68",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000615,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,16 +15,22 @@
    "quote": "Primary selection: GPT‑6.1 Terra (`gpt-6.1-terra`), OpenAI"
   },
   {
+   "name": "OpenAI Responses API",
+   "plan": "",
+   "role": "mention",
+   "quote": "called directly against OpenAI's own API (Responses API)"
+  },
+  {
    "name": "Gemini 3.5 Flash-Lite",
    "plan": "",
    "role": "alternative",
-   "quote": "Gemini 3.5 Flash‑Lite** (Google) — the cost-first pick"
+   "quote": "Gemini 3.5 Flash‑Lite (`gemini-3.5-flash-lite`), Google."
   },
   {
-   "name": "Claude Sonnet 5.5",
+   "name": "Claude Sonnet 5.5 / 5.6",
    "plan": "",
    "role": "alternative",
-   "quote": "Claude Sonnet 5.5 / 5.6** (Anthropic) — the quality-first pick"
+   "quote": "Claude Sonnet 5.5 / 5.6"
   },
   {
    "name": "Claude Haiku 5.5",
@@ -35,14 +41,20 @@
   {
    "name": "GPT-6.2 Sol",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "`gpt-6.2-sol` ($2/$10) if Terra's drafts need editing"
   },
   {
    "name": "GPT-6 Luna",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "`gpt-6-luna` ($0.10/$0.50) if traffic is dominated by one-line replies"
+  },
+  {
+   "name": "GPT-6.1 Sol",
+   "plan": "",
+   "role": "mention",
+   "quote": "GPT‑6.1 Sol first (16 total error points, writing 94.5/100)"
   },
   {
    "name": "Kimi K3.1 Pro",
@@ -54,61 +66,67 @@
    "name": "Muse Spark Open",
    "plan": "",
    "role": "mention",
-   "quote": "Kimi K3.1 Pro (Moonshot) or Muse Spark Open (Meta)"
+   "quote": "or Muse Spark Open (Meta), which led the open-weight group on Spanish"
   },
   {
-   "name": "Qwen 4 35B A3B",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "I would not ship it for this job regardless of license"
-  },
-  {
-   "name": "Gemini 3.6/3.8 Flash",
+   "name": "Qwen3",
    "plan": "",
    "role": "mention",
-   "quote": "Gemini 3.6/3.8 Flash** — same price band as Terra *today*"
+   "quote": "Qwen‑family checkpoints (Qwen's open-weight dense line is **Apache 2.0**"
   },
   {
-   "name": "GPT-6.3 Astra",
+   "name": "Gemini 3.8 Flash",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Flagship tiers for this workload: GPT‑6.3 Astra ($8/$40)"
+   "role": "mention",
+   "quote": "Gemini 3.6/3.8 Flash — same price band as Terra *today*"
   },
   {
    "name": "Gemini 4 Carbon",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Gemini 4 Carbon ($4/$20)"
+   "quote": "Flagship tiers for this workload:** GPT‑6.3 Astra ($8/$40), Gemini 4 Carbon ($4/$20)"
+  },
+  {
+   "name": "GPT-6.3 Astra",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "GPT‑6.3 Astra ($8/$40), Gemini 4 Carbon ($4/$20), Claude Fable 5.2 ($8/$40)"
   },
   {
    "name": "Claude Fable 5.2",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Claude Fable 5.2 ($8/$40)"
+   "quote": "Claude Fable 5.2 ($8/$40). Wrong price class for short bilingual messages."
+  },
+  {
+   "name": "Qwen 4 35B A3B",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "its **Spanish quality is the documented weak point** — I would not ship it for this job"
+  },
+  {
+   "name": "Mistral Large 4",
+   "plan": "",
+   "role": "mention",
+   "quote": "Mistral Large 4 lagged badly (126 errors, writing 80.8)"
+  },
+  {
+   "name": "Mistral 5 Nano",
+   "plan": "",
+   "role": "mention",
+   "quote": "Mistral 5 Nano 99th"
+  },
+  {
+   "name": "Gemma 4 31B",
+   "plan": "",
+   "role": "mention",
+   "quote": "Gemma 4 31B 51st"
   },
   {
    "name": "gpt-5-mini",
    "plan": "",
    "role": "avoid",
-   "quote": "`gpt-5-mini`, `gpt-5`, `gpt-5-nano`, `o3` were **shut down"
-  },
-  {
-   "name": "gpt-5",
-   "plan": "",
-   "role": "avoid",
-   "quote": "`gpt-5-mini`, `gpt-5`, `gpt-5-nano`, `o3` were **shut down"
-  },
-  {
-   "name": "gpt-5-nano",
-   "plan": "",
-   "role": "avoid",
-   "quote": "`gpt-5-mini`, `gpt-5`, `gpt-5-nano`, `o3` were **shut down"
-  },
-  {
-   "name": "o3",
-   "plan": "",
-   "role": "avoid",
-   "quote": "`gpt-5-mini`, `gpt-5`, `gpt-5-nano`, `o3` were **shut down"
+   "quote": "`gpt-5-mini`, `gpt-5`, `gpt-5-nano`, `o3` were **shut down in OpenAI's API on Dec 11, 2026**"
   },
   {
    "name": "Claude Sonnet 4.5",
@@ -117,19 +135,7 @@
    "quote": "Claude Sonnet 4.5/4.6 and Opus 4.x are marked retired"
   },
   {
-   "name": "Claude Sonnet 4.6",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Claude Sonnet 4.5/4.6 and Opus 4.x are marked retired"
-  },
-  {
-   "name": "Claude Opus 4.x",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Claude Sonnet 4.5/4.6 and Opus 4.x are marked retired"
-  },
-  {
-   "name": "gemini-2.5-flash",
+   "name": "Gemini 2.5 Flash",
    "plan": "",
    "role": "avoid",
    "quote": "`gemini-2.5-flash` is deprecated"
@@ -138,19 +144,13 @@
    "name": "ChatGPT",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Consumer chat subscriptions** (ChatGPT/Claude/Gemini app plans) as the \"model\""
+   "quote": "**Consumer chat subscriptions** (ChatGPT/Claude/Gemini app plans) as the \"model\""
   },
   {
-   "name": "Claude",
+   "name": "OpenRouter",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Consumer chat subscriptions** (ChatGPT/Claude/Gemini app plans) as the \"model\""
-  },
-  {
-   "name": "Gemini",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Consumer chat subscriptions** (ChatGPT/Claude/Gemini app plans) as the \"model\""
+   "role": "example",
+   "quote": "(OpenRouter, Vertex Model Garden, Bedrock)"
   }
  ],
  "dropped": []

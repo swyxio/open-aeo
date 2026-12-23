@@ -1,9 +1,9 @@
 {
  "answer_hash": "2683e1697168016e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00034,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,10 +12,10 @@
    "name": "Amazon One Medical",
    "plan": "",
    "role": "first",
-   "quote": "Preferred candidate to investigate: Amazon One Medical — as the single network most likely to satisfy all three stated needs"
+   "quote": "Preferred candidate to investigate: Amazon One Medical"
   },
   {
-   "name": "UCSF Health primary care",
+   "name": "UCSF Health",
    "plan": "",
    "role": "alternative",
    "quote": "Direct alternative that meets the same requirements: UCSF Health primary care"
@@ -24,19 +24,13 @@
    "name": "Sutter Pacific Medical Foundation",
    "plan": "",
    "role": "alternative",
-   "quote": "Same-class alternate: Sutter Pacific Medical Foundation / Sutter Health"
-  },
-  {
-   "name": "Kaiser Permanente",
-   "plan": "",
-   "role": "mention",
-   "quote": "Conditional option, relevant only if your coverage is Kaiser: Kaiser Permanente."
+   "quote": "with Sutter Pacific Medical Foundation as a same-class alternate"
   },
   {
    "name": "Carbon Health",
    "plan": "",
    "role": "mention",
-   "quote": "an urgent-care or telehealth outlet such as Carbon Health"
+   "quote": "urgent-care or telehealth outlet such as Carbon Health"
   },
   {
    "name": "Castro Direct Primary Care",
@@ -51,11 +45,19 @@
    "quote": "Michel Accad, MD at $125/month plus a $375 initiation fee"
   },
   {
-   "name": "San Francisco Health Network / Richard H. Fine People's Clinic",
+   "name": "Richard H. Fine People's Clinic",
    "plan": "",
    "role": "mention",
-   "quote": "San Francisco Health Network / Richard H. Fine People's Clinic — a genuine option only if you are on Medi-Cal/SFHP"
+   "quote": "Richard H. Fine People's Clinic — a genuine option only if you are on Medi-Cal/SFHP"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Kaiser Permanente",
+   "plan": "",
+   "role": "mention",
+   "quote": "Conditional option, relevant only if requirements change: Kaiser Permanente",
+   "why": "quote not found in answer"
+  }
+ ]
 }

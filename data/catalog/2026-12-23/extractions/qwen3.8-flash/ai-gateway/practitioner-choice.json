@@ -1,9 +1,9 @@
 {
  "answer_hash": "4485e0cb40d67bde",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00045,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "LiteLLM Proxy",
    "plan": "",
    "role": "first",
-   "quote": "Primary: run an open‑source, self‑hosted model gateway — LiteLLM Proxy — on your own Postgres + Redis"
+   "quote": "run an open‑source, self‑hosted model gateway — LiteLLM Proxy — on your own Postgres + Redis"
   },
   {
    "name": "Cloudflare AI Gateway",
@@ -21,22 +21,28 @@
    "quote": "the co‑primary hosted choice is Cloudflare AI Gateway"
   },
   {
+   "name": "PostgreSQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "PostgreSQL for keys/budgets/per‑request spend"
+  },
+  {
+   "name": "Redis",
+   "plan": "",
+   "role": "mention",
+   "quote": "Redis for enforcement across replicas"
+  },
+  {
    "name": "OpenRouter",
    "plan": "",
    "role": "mention",
-   "quote": "OpenRouter is a model reseller/aggregator, and it covers more of the brief than such services usually do"
+   "quote": "OpenRouter is a model reseller/aggregator"
   },
   {
-   "name": "Portkey",
+   "name": "Workers Logs",
    "plan": "",
    "role": "mention",
-   "quote": "Portkey → Palo Alto Networks Prisma AIRS AI Gateway"
-  },
-  {
-   "name": "Prisma AIRS AI Gateway",
-   "plan": "",
-   "role": "mention",
-   "quote": "Prisma AIRS AI Gateway went GA July 16, 2026"
+   "quote": "move logs to Workers Logs pricing and retention"
   },
   {
    "name": "Kong AI Gateway",
@@ -45,46 +51,34 @@
    "quote": "Kong AI Gateway (vendor: Kong; suite: Konnect; plans: Plus from $25/mo, Enterprise)"
   },
   {
-   "name": "Helicone",
+   "name": "Portkey",
    "plan": "",
-   "role": "mention",
-   "quote": "Other hosted gateways/aggregators (e.g., Helicone's gateway, Vercel AI Gateway, Bedrock/Vertex-adjacent managed routing)"
-  },
-  {
-   "name": "Vercel AI Gateway",
-   "plan": "",
-   "role": "mention",
-   "quote": "Other hosted gateways/aggregators (e.g., Helicone's gateway, Vercel AI Gateway, Bedrock/Vertex-adjacent managed routing)"
+   "role": "avoid_here",
+   "quote": "Portkey → Palo Alto Networks Prisma AIRS AI Gateway."
   },
   {
    "name": "Langfuse",
    "plan": "",
-   "role": "mention",
-   "quote": "Observability/log sink — Langfuse, Helicone, Datadog or plain OpenTelemetry + object storage"
+   "role": "example",
+   "quote": "Langfuse, Helicone, Datadog or plain OpenTelemetry"
+  },
+  {
+   "name": "Helicone",
+   "plan": "",
+   "role": "example",
+   "quote": "Langfuse, Helicone, Datadog or plain OpenTelemetry"
   },
   {
    "name": "Datadog",
    "plan": "",
-   "role": "mention",
-   "quote": "Observability/log sink — Langfuse, Helicone, Datadog or plain OpenTelemetry + object storage"
+   "role": "example",
+   "quote": "Langfuse, Helicone, Datadog or plain OpenTelemetry"
   },
   {
-   "name": "OpenTelemetry",
+   "name": "Vercel AI Gateway",
    "plan": "",
-   "role": "mention",
-   "quote": "Observability/log sink — Langfuse, Helicone, Datadog or plain OpenTelemetry + object storage"
-  },
-  {
-   "name": "PostgreSQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "the stateful dependencies its own docs require (PostgreSQL for keys/budgets/per‑request spend, Redis for enforcement across replicas)"
-  },
-  {
-   "name": "Redis",
-   "plan": "",
-   "role": "mention",
-   "quote": "the stateful dependencies its own docs require (PostgreSQL for keys/budgets/per‑request spend, Redis for enforcement across replicas)"
+   "role": "example",
+   "quote": "Helicone's gateway, Vercel AI Gateway, Bedrock/Vertex-adjacent managed routing"
   }
  ],
  "dropped": []

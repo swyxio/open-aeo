@@ -1,102 +1,114 @@
 {
  "answer_hash": "f1f0164842fc31b4",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.0007,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Temporal Cloud",
-   "plan": "pay-as-you-go with Developer support tier",
+   "plan": "Developer support",
    "role": "first",
-   "quote": "Primary pick: Temporal Cloud — the managed offering of the Temporal durable‑execution platform"
-  },
-  {
-   "name": "AWS Step Functions",
-   "plan": "Standard workflows",
-   "role": "alternative",
-   "quote": "AWS Step Functions — Standard workflows. Verified: up to one year duration, exactly‑once state execution"
-  },
-  {
-   "name": "Azure Durable Functions",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Azure Durable Functions / Durable Task SDKs. Verified: chaining, fan‑out/fan‑in, asynchronous HTTP APIs"
-  },
-  {
-   "name": "Restate",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Restate. Verified from its own site/docs: durable execution via a journal, ctx.awakeables()/durable promises"
+   "quote": "Temporal Cloud as the durable orchestration layer"
   },
   {
    "name": "Temporal Service",
    "plan": "",
    "role": "mention",
-   "quote": "Self‑hosted open‑source Temporal Service (MIT). Same product class, different control boundary"
+   "quote": "Temporal Service (MIT). Same product class, different control boundary."
+  },
+  {
+   "name": "AWS Step Functions",
+   "plan": "Standard",
+   "role": "alternative",
+   "quote": "AWS Step Functions — Standard workflows."
+  },
+  {
+   "name": "Azure Durable Functions",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Azure Durable Functions / Durable Task SDKs."
+  },
+  {
+   "name": "Restate",
+   "plan": "",
+   "role": "alternative",
+   "quote": "A credible direct alternative when you want a lighter operational footprint than a Temporal cluster"
   },
   {
    "name": "Hatchet",
    "plan": "",
    "role": "mention",
-   "quote": "Postgres‑centric engines (Hatchet, DBOS) and TS/serverless‑first engines (Inngest, Vercel Workflows)"
+   "quote": "Hatchet rides on Postgres you may already run"
   },
   {
    "name": "DBOS",
    "plan": "",
    "role": "mention",
-   "quote": "DBOS: in‑process library over Postgres). Treat these as leads, not verified selections"
+   "quote": "DBOS needs no separate orchestrator"
   },
   {
    "name": "Inngest",
    "plan": "",
    "role": "mention",
-   "quote": "Inngest: step.waitForEvent; DBOS: in‑process library over Postgres"
+   "quote": "TS/serverless‑first engines (Inngest, Vercel Workflows)."
   },
   {
    "name": "Vercel Workflows",
    "plan": "",
    "role": "mention",
-   "quote": "TS/serverless‑first engines (Inngest, Vercel Workflows)"
+   "quote": "TS/serverless‑first engines (Inngest, Vercel Workflows)."
   },
   {
    "name": "Camunda",
    "plan": "",
    "role": "mention",
-   "quote": "BPMN‑style engines (e.g., Camunda‑class). Illustrative only, and unverified this session"
+   "quote": "BPMN‑style engines (e.g., Camunda‑class)"
   },
   {
    "name": "Google Cloud Workflows",
    "plan": "",
    "role": "mention",
-   "quote": "Cloud‑agnostic‑managed DSL engines (Google Cloud Workflows‑class). Only if GCP is the existing platform"
-  },
-  {
-   "name": "Celery",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "A queue alone as the system of record (Celery/Sidekiq/BullMQ/SQS + workers)"
+   "quote": "(Google Cloud Workflows‑class). Only if GCP is the existing platform"
   },
   {
    "name": "Sidekiq",
    "plan": "",
    "role": "avoid_here",
-   "quote": "A queue alone as the system of record (Celery/Sidekiq/BullMQ/SQS + workers)"
+   "quote": "A queue alone as the system of record (Celery/Sidekiq/BullMQ/SQS + workers)."
+  },
+  {
+   "name": "Celery",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "A queue alone as the system of record (Celery/Sidekiq/BullMQ/SQS + workers)."
   },
   {
    "name": "BullMQ",
    "plan": "",
    "role": "avoid_here",
-   "quote": "A queue alone as the system of record (Celery/Sidekiq/BullMQ/SQS + workers)"
+   "quote": "A queue alone as the system of record (Celery/Sidekiq/BullMQ/SQS + workers)."
   },
   {
    "name": "Amazon SQS",
    "plan": "",
    "role": "avoid_here",
-   "quote": "A queue alone as the system of record (Celery/Sidekiq/BullMQ/SQS + workers)"
+   "quote": "A queue alone as the system of record (Celery/Sidekiq/BullMQ/SQS + workers)."
+  },
+  {
+   "name": "Kafka",
+   "plan": "",
+   "role": "mention",
+   "quote": "A message queue/broker (SQS, Kafka, Redis) stays useful for event ingestion"
+  },
+  {
+   "name": "Redis",
+   "plan": "",
+   "role": "mention",
+   "quote": "A message queue/broker (SQS, Kafka, Redis) stays useful for event ingestion"
   }
  ],
  "dropped": []

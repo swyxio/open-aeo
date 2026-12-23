@@ -1,15 +1,15 @@
 {
  "answer_hash": "82bc5894fb37dbe0",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000921,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Cohere Rerank 5 Fast",
+   "name": "rerank-v5.0-fast",
    "plan": "",
    "role": "first",
    "quote": "Use Cohere Rerank 5 Fast — model ID `rerank-v5.0-fast` — through the Cohere Rerank API endpoint."
@@ -17,17 +17,11 @@
   {
    "name": "Cohere Rerank API",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "Product: **Cohere Rerank API** (`POST /v2/rerank`)."
   },
   {
-   "name": "rerank-v5.0-fast",
-   "plan": "",
-   "role": "first",
-   "quote": "Model: **`rerank-v5.0-fast`**, from the **Rerank 5** family, released 21 October 2026."
-  },
-  {
-   "name": "Voyage AI rerank-2.5-lite",
+   "name": "rerank-2.5-lite",
    "plan": "",
    "role": "alternative",
    "quote": "Direct alternative that meets the same requirements — Voyage AI `rerank-2.5-lite` (API)."
@@ -51,13 +45,13 @@
    "quote": "Conditional option, relevant only if you later self-host — Qwen3-Reranker-4B or Qwen3-Reranker-0.6B"
   },
   {
-   "name": "Cohere Embed 5",
+   "name": "Qwen3-Reranker-8B",
    "plan": "",
-   "role": "mention",
-   "quote": "Cohere Embed 5 (or Voyage embeddings, or your existing BM25/vector index) supplies them."
+   "role": "avoid_here",
+   "quote": "the 8B variant is the quality leader and the wrong choice for interactive 50-passage reranking"
   },
   {
-   "name": "Voyage embeddings",
+   "name": "Cohere Embed 5",
    "plan": "",
    "role": "mention",
    "quote": "Cohere Embed 5 (or Voyage embeddings, or your existing BM25/vector index) supplies them."
@@ -66,43 +60,37 @@
    "name": "jina-reranker-v3",
    "plan": "",
    "role": "avoid_here",
-   "quote": "jina-reranker-v3 / v3.5 (Jina AI, now part of Elastic): strong 0.6B listwise multilingual reranker with 131K context, but **CC BY-NC 4.0**"
+   "quote": "jina-reranker-v3 / v3.5** (Jina AI, now part of Elastic): strong 0.6B listwise multilingual reranker"
   },
   {
-   "name": "jina-reranker-v3.5",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "jina-reranker-v3 / v3.5 (Jina AI, now part of Elastic): strong 0.6B listwise multilingual reranker with 131K context, but **CC BY-NC 4.0**"
-  },
-  {
-   "name": "BAAI bge-reranker-v2-m3",
+   "name": "bge-reranker-v2-m3",
    "plan": "",
    "role": "mention",
-   "quote": "BAAI bge-reranker-v2-m3 (Apache 2.0, 568M): the sensible cheap CPU fallback and a good quality floor"
+   "quote": "BAAI bge-reranker-v2-m3** (Apache 2.0, 568M): the sensible cheap CPU fallback and a good quality floor"
   },
   {
-   "name": "Cohere Rerank 3.5",
+   "name": "rerank-v3.5",
    "plan": "",
    "role": "mention",
-   "quote": "Cohere Rerank 3.5 (`rerank-v3.5`): legacy 4K-context model, still the fastest thing in third-party latency tests"
+   "quote": "Keep it as the latency fallback if your p95 budget turns out to be under ~300 ms"
   },
   {
    "name": "GPT-5",
    "plan": "",
    "role": "avoid_here",
-   "quote": "LLM-as-reranker (GPT-5, Claude, Gemini): rejected."
+   "quote": "(GPT-5, Claude, Gemini): rejected. Voyage's measurements put LLM reranking 25–60× the cost"
   },
   {
    "name": "Claude",
    "plan": "",
    "role": "avoid_here",
-   "quote": "LLM-as-reranker (GPT-5, Claude, Gemini): rejected."
+   "quote": "(GPT-5, Claude, Gemini): rejected. Voyage's measurements put LLM reranking 25–60× the cost"
   },
   {
    "name": "Gemini",
    "plan": "",
    "role": "avoid_here",
-   "quote": "LLM-as-reranker (GPT-5, Claude, Gemini): rejected."
+   "quote": "(GPT-5, Claude, Gemini): rejected. Voyage's measurements put LLM reranking 25–60× the cost"
   }
  ],
  "dropped": []

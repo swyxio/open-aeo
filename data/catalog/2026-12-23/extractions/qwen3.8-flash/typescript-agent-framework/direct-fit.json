@@ -1,9 +1,9 @@
 {
  "answer_hash": "a2dbba6ab668d46f",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.0002,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,13 @@
    "name": "Vercel AI SDK",
    "plan": "",
    "role": "first",
-   "quote": "Primary pick: the Vercel AI SDK (`ai`, Apache‑2.0) as the agent + model-abstraction layer"
+   "quote": "Primary pick: the Vercel AI SDK"
   },
   {
    "name": "LangGraph.js",
    "plan": "",
    "role": "alternative",
-   "quote": "if any run must *outlive a single request* — pause for approval, survive a redeploy, or span hours — then **LangGraph.js (`@langchain/langgraph`, MIT)"
+   "quote": "LangGraph.js (`@langchain/langgraph`, MIT) plus a durable checkpointer in the team's own Postgres/Redis"
   },
   {
    "name": "Mastra",
@@ -27,64 +27,88 @@
    "quote": "Mastra as the alternative single framework — switch if you want memory, workflows, evals and a dev studio decided for you."
   },
   {
+   "name": "OpenAI Agents SDK for TypeScript",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "so it does not replace the provider-abstraction layer this team needs — it sits above it."
+  },
+  {
    "name": "Vercel Workflow SDK",
    "plan": "",
    "role": "mention",
-   "quote": "Consider Vercel's Workflow SDK / `WorkflowAgent` (`@ai-sdk/workflow`) instead of LangGraph if the team prefers durable *code* over graph DSL."
+   "quote": "Consider Vercel's Workflow SDK / `WorkflowAgent` (`@ai-sdk/workflow`) instead of LangGraph"
   },
   {
-   "name": "OpenAI Agents SDK for TypeScript",
+   "name": "@ai-sdk/langchain",
    "plan": "",
    "role": "mention",
-   "quote": "OpenAI Agents SDK for TypeScript (`@openai/agents`) — MIT (checked on the GitHub license page), lightweight primitives"
+   "quote": "Bridge it to the customer UI with the AI SDK's `@ai-sdk/langchain` adapter"
   },
   {
-   "name": "Google ADK",
+   "name": "AI Gateway",
    "plan": "",
    "role": "mention",
-   "quote": "Google ADK (TS) — conditional option only if the team commits to Google Cloud/Gemini"
-  },
-  {
-   "name": "LlamaIndex.TS",
-   "plan": "",
-   "role": "mention",
-   "quote": "LlamaIndex.TS — complementary/RAG-oriented; a retrieval layer is a component, not the agent runtime"
-  },
-  {
-   "name": "VoltAgent",
-   "plan": "",
-   "role": "mention",
-   "quote": "VoltAgent, TanStack AI, Agentium and similar — exist, are MIT, and cover parts of the job"
-  },
-  {
-   "name": "TanStack AI",
-   "plan": "",
-   "role": "mention",
-   "quote": "TanStack AI's repo was created 2025‑10 per its GitHub page; it's a \"watch this / valid if you specifically want to avoid Vercel-authored infrastructure\" note"
-  },
-  {
-   "name": "Agentium",
-   "plan": "",
-   "role": "mention",
-   "quote": "VoltAgent, TanStack AI, Agentium and similar — exist, are MIT, and cover parts of the job"
+   "quote": "imply choosing Vercel hosting, AI Gateway, Vercel Workflow, or eve"
   },
   {
    "name": "CrewAI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Python-only frameworks — CrewAI, Pydantic AI, AutoGen/Agent-Framework-style Python stacks: fail the hard \"no Python\" constraint outright."
+   "quote": "CrewAI, Pydantic AI, AutoGen/Agent-Framework-style Python stacks: fail the hard"
   },
   {
    "name": "Pydantic AI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Python-only frameworks — CrewAI, Pydantic AI, AutoGen/Agent-Framework-style Python stacks: fail the hard \"no Python\" constraint outright."
+   "quote": "CrewAI, Pydantic AI, AutoGen/Agent-Framework-style Python stacks: fail the hard"
   },
   {
    "name": "AutoGen",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Python-only frameworks — CrewAI, Pydantic AI, AutoGen/Agent-Framework-style Python stacks: fail the hard \"no Python\" constraint outright."
+   "quote": "CrewAI, Pydantic AI, AutoGen/Agent-Framework-style Python stacks: fail the hard"
+  },
+  {
+   "name": "Google ADK (TS)",
+   "plan": "",
+   "role": "mention",
+   "quote": "conditional option only if the team commits to Google Cloud/Gemini"
+  },
+  {
+   "name": "LlamaIndex.TS",
+   "plan": "",
+   "role": "mention",
+   "quote": "complementary/RAG-oriented; a retrieval layer is a component"
+  },
+  {
+   "name": "VoltAgent",
+   "plan": "",
+   "role": "mention",
+   "quote": "VoltAgent, TanStack AI, Agentium and similar"
+  },
+  {
+   "name": "TanStack AI",
+   "plan": "",
+   "role": "mention",
+   "quote": "VoltAgent, TanStack AI, Agentium and similar"
+  },
+  {
+   "name": "Agentium",
+   "plan": "",
+   "role": "mention",
+   "quote": "VoltAgent, TanStack AI, Agentium and similar"
+  },
+  {
+   "name": "OpenAI",
+   "plan": "",
+   "role": "example",
+   "quote": "Provider SDKs / model API (OpenAI, Anthropic, Google, etc.)"
+  },
+  {
+   "name": "Anthropic",
+   "plan": "",
+   "role": "example",
+   "quote": "Provider SDKs / model API (OpenAI, Anthropic, Google, etc.)"
   }
  ],
  "dropped": []

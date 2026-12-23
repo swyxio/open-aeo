@@ -1,9 +1,9 @@
 {
  "answer_hash": "ad63a9859d92e3c5",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000592,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,37 +12,25 @@
    "name": "Mem0",
    "plan": "",
    "role": "first",
-   "quote": "The preferred candidate for that job is **Mem0**, used as a memory product beside the personal assistant."
-  },
-  {
-   "name": "Mem0 Open Source",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Mem0 Open Source** (library or self-hosted server)"
-  },
-  {
-   "name": "Mem0 Platform",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Mem0 Platform** (managed)"
+   "quote": "Mem0 is a memory layer you call from an application"
   },
   {
    "name": "Google Gemini platform Memory Bank",
    "plan": "",
    "role": "alternative",
-   "quote": "**Google Gemini platform Memory Bank.** Official docs cover user-scoped memories"
+   "quote": "Google Gemini platform Memory Bank."
   },
   {
    "name": "Amazon Bedrock AgentCore Memory",
    "plan": "",
    "role": "alternative",
-   "quote": "**Amazon Bedrock AgentCore Memory.** Docs distinguish short-term conversation events from long-term records."
+   "quote": "Amazon Bedrock AgentCore Memory."
   },
   {
    "name": "LangGraph Store",
    "plan": "",
    "role": "alternative",
-   "quote": "**LangGraph Store plus LangMem tools.** This is a **combination**, not one product"
+   "quote": "Use this if the assistant is already a LangGraph app."
   },
   {
    "name": "LangMem",
@@ -54,55 +42,37 @@
    "name": "Letta",
    "plan": "",
    "role": "alternative",
-   "quote": "**Letta.** Letta is a stateful agent runtime whose MemFS memory is shared across that agent’s conversations."
+   "quote": "Letta is a stateful agent runtime whose MemFS memory"
   },
   {
    "name": "Zep",
    "plan": "",
    "role": "mention",
-   "quote": "**Zep / Graphiti** becomes relevant if requirements later include “what was true then?”"
-  },
-  {
-   "name": "Graphiti",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Zep / Graphiti** becomes relevant if requirements later include “what was true then?”"
-  },
-  {
-   "name": "OpenAI Agents API memory stores",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "I would not choose this now: the API is beta, and the guide says you cannot delete a memory store through the API."
+   "quote": "Zep stores facts with validity windows"
   },
   {
    "name": "ChatGPT Memory",
    "plan": "",
    "role": "mention",
-   "quote": "**ChatGPT Memory** is a consumer product with saved memories, correction, and deletion."
+   "quote": "Use it only if the need is a finished ChatGPT assistant."
   },
   {
-   "name": "LangGraph checkpointer",
+   "name": "OpenAI Agents API memory stores",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Rejected as the complete solution:** checkpoints alone, raw archives alone, a generic database alone, and a vector index alone."
+   "quote": "I would not choose this now: the API is beta"
   },
   {
-   "name": "raw conversation archive",
+   "name": "Postgres",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**Rejected as the complete solution:** checkpoints alone, raw archives alone, a generic database alone, and a vector index alone."
+   "role": "example",
+   "quote": "Production needs a persistent store such as Postgres"
   },
   {
-   "name": "generic database",
+   "name": "InMemoryStore",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Rejected as the complete solution:** checkpoints alone, raw archives alone, a generic database alone, and a vector index alone."
-  },
-  {
-   "name": "vector index",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Rejected as the complete solution:** checkpoints alone, raw archives alone, a generic database alone, and a vector index alone."
+   "quote": "`InMemoryStore` does not survive restarts."
   }
  ],
  "dropped": []

@@ -1,48 +1,54 @@
 {
  "answer_hash": "ea2655134f937d17",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00019,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "DatLab's Website to Markdown Crawler",
-   "plan": "Apify Scale",
+   "name": "DatLab Website to Markdown Crawler",
+   "plan": "",
    "role": "first",
    "quote": "I’d choose DatLab’s Website to Markdown Crawler (`datlab/site-to-markdown-crawler`) on Apify Scale"
   },
   {
+   "name": "Apify",
+   "plan": "Scale",
+   "role": "mention",
+   "quote": "Apify hosts the Actor, and Apify Schedules runs the configured crawl"
+  },
+  {
    "name": "Apify Schedules",
    "plan": "",
-   "role": "first",
-   "quote": "with Apify Schedules for recrawls"
+   "role": "mention",
+   "quote": "Apify Schedules runs the configured crawl on a recurring schedule"
   },
   {
-   "name": "Cloudflare Browser Run /crawl",
+   "name": "Cloudflare Browser Run",
    "plan": "",
    "role": "alternative",
-   "quote": "Closest direct alternative as a combination. Browser Run discovers pages from one URL"
+   "quote": "Browser Run discovers pages from one URL, renders JavaScript, returns Markdown, and respects `robots.txt`."
   },
   {
-   "name": "Workers Cron Triggers",
+   "name": "Cloudflare Workers Cron Triggers",
    "plan": "",
+   "role": "mention",
+   "quote": "A scheduled Worker starts recrawls and handles results."
+  },
+  {
+   "name": "Spider",
+   "plan": "Unlimited",
    "role": "alternative",
-   "quote": "A scheduled Worker starts recrawls and handles results"
+   "quote": "Spider’s crawl API supports one-URL discovery, Markdown, robots rules, and browser rendering."
   },
   {
-   "name": "Spider Unlimited",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Another direct alternative with unverified capacity. Spider’s crawl API supports one-URL discovery"
-  },
-  {
-   "name": "Firecrawl Scale",
-   "plan": "",
+   "name": "Firecrawl",
+   "plan": "Scale",
    "role": "avoid_here",
-   "quote": "Over budget at the stated volume. Firecrawl has built-in scheduled site crawls"
+   "quote": "Firecrawl has built-in scheduled site crawls and change detection."
   }
  ],
  "dropped": []

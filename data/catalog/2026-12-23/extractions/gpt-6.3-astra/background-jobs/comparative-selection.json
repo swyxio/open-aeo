@@ -1,9 +1,9 @@
 {
  "answer_hash": "3e0cb648b52063c1",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.002421,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,38 +12,41 @@
    "name": "BullMQ",
    "plan": "",
    "role": "first",
-   "quote": "BullMQ is my preferred task execution library for this TypeScript application."
-  },
-  {
-   "name": "pg-boss",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Strongest direct alternative — pg-boss"
+   "quote": "Choose BullMQ with Redis and separately deployed Node.js workers."
   },
   {
    "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "Queue transport and storage | **Redis** | Stores queued jobs, scheduling information and job state"
+   "quote": "Queue transport and storage | Redis"
   },
   {
    "name": "Node.js",
    "plan": "",
    "role": "mention",
-   "quote": "Worker runtime | **Node.js** | Executes TypeScript job handlers in separately deployed processes or containers"
+   "quote": "Worker runtime | Node.js"
   },
   {
    "name": "PostgreSQL",
    "plan": "",
    "role": "mention",
-   "quote": "Its architecture would use PostgreSQL as the queue transport and storage layer, with independently deployed Node.js workers."
+   "quote": "Its architecture would use PostgreSQL as the queue transport and storage layer"
+  }
+ ],
+ "dropped": [
+  {
+   "name": "pg-boss",
+   "plan": "",
+   "role": "alternative",
+   "quote": "pg-boss is a credible alternative that meets the current functional requirements.",
+   "why": "quote not found in answer"
   },
   {
    "name": "Temporal",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional future option — Temporal"
+   "quote": "Temporal provides durable workflow execution and recovery.",
+   "why": "quote not found in answer"
   }
- ],
- "dropped": []
+ ]
 }

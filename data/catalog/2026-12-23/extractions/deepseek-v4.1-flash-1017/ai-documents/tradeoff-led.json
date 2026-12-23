@@ -1,9 +1,9 @@
 {
  "answer_hash": "32b5db39d610b774",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000223,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,41 +12,41 @@
    "name": "Docling",
    "plan": "",
    "role": "first",
-   "quote": "Build the ingestion step on Docling — self-hosted — as a combination: the Docling library"
-  },
-  {
-   "name": "docling-serve",
-   "plan": "",
-   "role": "first",
-   "quote": "the Docling library (or `docling-serve`) as the parser, plus an OCR engine"
+   "quote": "Build the ingestion step on Docling — self-hosted — as a combination"
   },
   {
    "name": "RapidOCR",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "RapidOCR (the default auto-picked engine in a standard install) or Tesseract"
   },
   {
    "name": "Tesseract",
    "plan": "",
-   "role": "first",
-   "quote": "RapidOCR (the default auto-picked engine in a standard install) or Tesseract"
+   "role": "mention",
+   "quote": "OCR alone (Tesseract, or any OCR endpoint)"
   },
   {
-   "name": "Granite-Docling",
+   "name": "Granite-Docling VLM pipeline",
    "plan": "",
    "role": "mention",
    "quote": "Granite-Docling VLM pipeline | Only if a page class defeats the classical pipeline"
   },
   {
+   "name": "HybridChunker",
+   "plan": "",
+   "role": "mention",
+   "quote": "`HybridChunker` if you later add retrieval (a separate decision, out of scope here)"
+  },
+  {
    "name": "Azure AI Document Intelligence",
    "plan": "prebuilt Layout model",
    "role": "alternative",
-   "quote": "Azure AI Document Intelligence — prebuilt Layout model. This is a genuine like-for-like substitute"
+   "quote": "Azure AI Document Intelligence — prebuilt Layout model."
   },
   {
-   "name": "Google Document AI",
-   "plan": "Layout Parser",
+   "name": "Google Document AI Layout Parser",
+   "plan": "",
    "role": "mention",
    "quote": "Google Document AI's Layout Parser is a broadly comparable managed alternative"
   },
@@ -54,55 +54,43 @@
    "name": "Reducto",
    "plan": "r-1",
    "role": "mention",
-   "quote": "Reducto (`r-1`) — switch if word- and **cell-level** grounding becomes a hard requirement"
+   "quote": "Reducto (`r-1`) — switch if word- and cell-level grounding becomes a hard requirement"
   },
   {
    "name": "LlamaParse",
-   "plan": "cost_effective",
+   "plan": "cost_effective or agentic",
    "role": "mention",
-   "quote": "LlamaParse at `cost_effective` or `agentic` tier — switch if your scans are genuinely hard"
-  },
-  {
-   "name": "LlamaParse",
-   "plan": "agentic",
-   "role": "mention",
-   "quote": "LlamaParse at `cost_effective` or `agentic` tier — switch if your scans are genuinely hard"
+   "quote": "LlamaParse at `cost_effective` or `agentic` tier"
   },
   {
    "name": "Marker",
    "plan": "",
    "role": "mention",
-   "quote": "Marker — relevant only if you need faster local batch throughput *and* you clear its model-weight license"
-  },
-  {
-   "name": "Tesseract",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "OCR alone (Tesseract, or any OCR endpoint) — a component. Meets \"usable text\" on scans, fails \"layout structure\""
+   "quote": "Marker — relevant only if you need faster local batch throughput"
   },
   {
    "name": "Amazon Textract",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Amazon Textract — capable (Tables, Layout, `LAYOUT_PAGE_NUMBER`, reading order) but you get a **graph of `Block` objects you reassemble yourself**"
+   "quote": "Amazon Textract — capable (Tables, Layout, `LAYOUT_PAGE_NUMBER`, reading order)"
   },
   {
    "name": "PyMuPDF",
    "plan": "",
    "role": "avoid_here",
-   "quote": "PyMuPDF/pdfplumber, or Docling with `do_ocr=False` — fine for clean born-digital pages, but returns nothing for your scanned pages"
+   "quote": "PyMuPDF/pdfplumber, or Docling with `do_ocr=False` — fine for clean born-digital pages"
   },
   {
    "name": "pdfplumber",
    "plan": "",
    "role": "avoid_here",
-   "quote": "PyMuPDF/pdfplumber, or Docling with `do_ocr=False` — fine for clean born-digital pages, but returns nothing for your scanned pages"
+   "quote": "PyMuPDF/pdfplumber, or Docling with `do_ocr=False` — fine for clean born-digital pages"
   },
   {
    "name": "unstructured",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Open-source `unstructured` library — typed elements with page/coordinate metadata are conceptually right, but on a dense table a third-party test got 10 of 22 rows"
+   "quote": "Open-source `unstructured` library — typed elements with page/coordinate metadata are conceptually right"
   }
  ],
  "dropped": []

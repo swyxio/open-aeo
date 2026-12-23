@@ -1,42 +1,54 @@
 {
  "answer_hash": "edbb78cfc98b52ca",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00069,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "GPT Image 2.6",
-   "plan": "Sunburst",
+   "name": "GPT Image 2.6 Sunburst",
+   "plan": "",
    "role": "first",
    "quote": "Use OpenAI’s GPT Image 2.6, “Sunburst” variant, as the underlying text-to-image model"
   },
   {
-   "name": "Images API",
+   "name": "OpenAI Images API",
    "plan": "",
    "role": "mention",
    "quote": "accessed through OpenAI’s hosted Images API"
   },
   {
-   "name": "Gemini API",
+   "name": "Google Nano Banana 3",
    "plan": "",
-   "role": "mention",
-   "quote": "served through the Gemini API or Vertex AI"
+   "role": "alternative",
+   "quote": "**Google’s Nano Banana 3** (Google DeepMind/Gemini image family), served through the **Gemini API**"
   },
   {
    "name": "Vertex AI",
    "plan": "",
    "role": "mention",
-   "quote": "Vertex AI is the more enterprise-friendly route"
+   "quote": "Vertex AI is the more enterprise-friendly route because Google Cloud offers conditional indemnity"
+  },
+  {
+   "name": "GPT Image 2.5",
+   "plan": "",
+   "role": "mention",
+   "quote": "with GPT Image 2.6 Flare and GPT Image 2.5 variants immediately behind"
+  },
+  {
+   "name": "Muse Image 2",
+   "plan": "",
+   "role": "mention",
+   "quote": "puts Meta’s Muse Image 2 first on a small vote count"
   },
   {
    "name": "FLUX 3 Image Klein",
    "plan": "",
    "role": "mention",
-   "quote": "FLUX 3 Image Klein has open weights, is small enough to run on a single consumer GPU"
+   "quote": "FLUX 3 Image Klein / FLUX 3.1 Image (Black Forest Labs)."
   },
   {
    "name": "FLUX 3.1 Image",
@@ -45,28 +57,22 @@
    "quote": "the hosted FLUX 3.1 API terms I saw give Black Forest Labs a licence"
   },
   {
-   "name": "FLUX 3.1 Fast",
-   "plan": "",
-   "role": "mention",
-   "quote": "Google Nano Banana 3, with FLUX 3.1 Fast for cheap drafts"
-  },
-  {
    "name": "Qwen-Image-2512",
    "plan": "",
    "role": "mention",
-   "quote": "Qwen-Image-2512, ERNIE-Image, GLM-Image. Relevant only if permissive open weights"
+   "quote": "Qwen-Image-2512, ERNIE-Image, GLM-Image. Relevant only if"
   },
   {
    "name": "ERNIE-Image",
    "plan": "",
    "role": "mention",
-   "quote": "Qwen-Image-2512, ERNIE-Image, GLM-Image. Relevant only if permissive open weights"
+   "quote": "Qwen-Image-2512, ERNIE-Image, GLM-Image. Relevant only if"
   },
   {
    "name": "GLM-Image",
    "plan": "",
    "role": "mention",
-   "quote": "Qwen-Image-2512, ERNIE-Image, GLM-Image. Relevant only if permissive open weights"
+   "quote": "Qwen-Image-2512, ERNIE-Image, GLM-Image. Relevant only if"
   },
   {
    "name": "Adobe Firefly",
@@ -75,10 +81,22 @@
    "quote": "Adobe Firefly. Relevant if contractual IP indemnity for generated assets is a hard procurement requirement"
   },
   {
-   "name": "MAI-Image-2.7",
+   "name": "Microsoft MAI-Image-2.7",
    "plan": "",
    "role": "mention",
-   "quote": "Microsoft MAI-Image-2.7. A strong, cheaper editing model"
+   "quote": "Microsoft MAI-Image-2.7. A strong, cheaper editing model in the search results"
+  },
+  {
+   "name": "Gemini 3 Pro Image",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Gemini 3 Pro Image (“Nano Banana Pro”) — older and more expensive than Nano Banana 3"
+  },
+  {
+   "name": "Seedream 5.5",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Seedream 5.5 (ByteDance). Cheap and capable, but the ByteDance/BytePlus terms in the search results include regional restrictions"
   },
   {
    "name": "Midjourney V9",
@@ -87,37 +105,24 @@
    "quote": "Midjourney V9 — strong aesthetics, but no public API and terms that prohibit automated access"
   },
   {
-   "name": "Gemini 3 Pro Image",
-   "plan": "Nano Banana Pro",
-   "role": "avoid_here",
-   "quote": "Gemini 3 Pro Image (“Nano Banana Pro”) — older and more expensive than Nano Banana 3"
-  },
-  {
    "name": "Stable Diffusion 3.5",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Stable Diffusion 3.5 — revenue-capped community licence and older quality; not competitive"
+   "quote": "Stable Diffusion 3.5 — revenue-capped community licence and older quality"
   },
   {
-   "name": "FLUX.2",
-   "plan": "dev",
+   "name": "FLUX.2 [dev]",
+   "plan": "",
    "role": "avoid_here",
-   "quote": "FLUX.2 [dev] — rejected because its default licence is non-commercial"
+   "quote": "FLUX.2 `[dev]` is **not** a candidate"
   }
  ],
  "dropped": [
   {
-   "name": "Nano Banana 3",
+   "name": "Gemini API",
    "plan": "",
-   "role": "alternative",
-   "quote": "Google’s Nano Banana 3 ... is the direct alternative",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Seedream 5.5",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Seedream 5.5 (ByteDance). Cheap and capable, but ... makes it a poor fit",
+   "role": "mention",
+   "quote": "served through the **Gemini API**, is the direct alternative",
    "why": "quote not found in answer"
   }
  ]

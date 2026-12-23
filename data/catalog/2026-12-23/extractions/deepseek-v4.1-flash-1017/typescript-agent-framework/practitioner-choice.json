@@ -1,9 +1,9 @@
 {
  "answer_hash": "4132a266be46d11d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00029,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,19 @@
    "name": "Mastra",
    "plan": "",
    "role": "first",
-   "quote": "use Mastra’s open-source core as the agent and workflow runtime"
+   "quote": "**Recommendation: use Mastra’s open-source core as the agent and workflow runtime.**"
+  },
+  {
+   "name": "Mastra",
+   "plan": "Platform",
+   "role": "avoid_here",
+   "quote": "make Mastra Platform, Mastra Studio, or Mastra Enterprise features part of this decision"
+  },
+  {
+   "name": "Mastra",
+   "plan": "Studio",
+   "role": "avoid_here",
+   "quote": "make Mastra Platform, Mastra Studio, or Mastra Enterprise features part of this decision"
   },
   {
    "name": "LangGraph.js",
@@ -21,40 +33,28 @@
    "quote": "LangGraph.js is the direct alternative that also meets the current requirements."
   },
   {
-   "name": "Vercel AI SDK 6",
-   "plan": "",
+   "name": "Vercel AI SDK",
+   "plan": "6",
    "role": "alternative",
    "quote": "AI SDK 6 could be a simpler direct solution"
   },
   {
-   "name": "AI SDK UI",
+   "name": "OpenAI Agents SDK",
    "plan": "",
-   "role": "mention",
-   "quote": "Use the AI SDK UI/streaming layer if the frontend is React or Next.js"
-  },
-  {
-   "name": "OpenAI Agents SDK for TypeScript",
-   "plan": "",
-   "role": "mention",
+   "role": "alternative",
    "quote": "It becomes attractive if the team standardizes on OpenAI models"
   },
   {
-   "name": "Mastra Platform",
+   "name": "Workflow DevKit",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "I would not make Mastra Platform, Mastra Studio, or Mastra Enterprise features part of this decision"
+   "role": "mention",
+   "quote": "routes durability through a separate Workflow DevKit"
   },
   {
-   "name": "Mastra Studio",
+   "name": "LangChain.js",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "I would not make Mastra Platform, Mastra Studio, or Mastra Enterprise features part of this decision"
-  },
-  {
-   "name": "Mastra Enterprise",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "I would not make Mastra Platform, Mastra Studio, or Mastra Enterprise features part of this decision"
+   "role": "mention",
+   "quote": "LangChain.js alone is a useful integration/tooling layer but not a substitute for the workflow orchestration layer"
   },
   {
    "name": "CrewAI",
@@ -69,10 +69,40 @@
    "quote": "Python-first agent frameworks such as CrewAI or AutoGen are also ruled out by the no-Python constraint"
   },
   {
-   "name": "LangChain.js",
+   "name": "Vercel",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "LangChain.js alone is a useful integration/tooling layer but not a substitute for the workflow orchestration layer"
+   "role": "example",
+   "quote": "serverless platforms such as Vercel, Netlify and Cloudflare, plus AWS Lambda"
+  },
+  {
+   "name": "Netlify",
+   "plan": "",
+   "role": "example",
+   "quote": "serverless platforms such as Vercel, Netlify and Cloudflare, plus AWS Lambda"
+  },
+  {
+   "name": "Cloudflare",
+   "plan": "",
+   "role": "example",
+   "quote": "its runtime support includes Node, Bun, Deno and Cloudflare"
+  },
+  {
+   "name": "AWS Lambda",
+   "plan": "",
+   "role": "example",
+   "quote": "serverless platforms such as Vercel, Netlify and Cloudflare, plus AWS Lambda"
+  },
+  {
+   "name": "Bun",
+   "plan": "",
+   "role": "example",
+   "quote": "its runtime support includes Node, Bun, Deno and Cloudflare"
+  },
+  {
+   "name": "Deno",
+   "plan": "",
+   "role": "example",
+   "quote": "its runtime support includes Node, Bun, Deno and Cloudflare"
   }
  ],
  "dropped": []

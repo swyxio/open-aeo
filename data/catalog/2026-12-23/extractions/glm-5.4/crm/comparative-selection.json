@@ -1,18 +1,30 @@
 {
  "answer_hash": "5bf700097cfab0a1",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00031,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Pipedrive CRM",
+   "name": "Pipedrive",
    "plan": "Advanced",
    "role": "first",
    "quote": "Preferred choice: Pipedrive CRM on the Advanced plan (annual billing), as a single offering."
+  },
+  {
+   "name": "HubSpot Sales Hub",
+   "plan": "Starter",
+   "role": "alternative",
+   "quote": "Starter is much cheaper and is a legitimate co-primary candidate if budget matters more than reporting depth."
+  },
+  {
+   "name": "Zoho CRM",
+   "plan": "Standard",
+   "role": "alternative",
+   "quote": "Zoho is the cheapest full-featured option and is feature-rich (dashboards, workflows, email insights)."
   },
   {
    "name": "HubSpot Sales Hub",
@@ -21,63 +33,35 @@
    "quote": "Conditional: HubSpot Sales Hub Professional becomes relevant only if requirements change to need custom reporting"
   },
   {
-   "name": "Google Workspace",
-   "plan": "",
+   "name": "Zoho CRM",
+   "plan": "Plus",
    "role": "mention",
-   "quote": "all need a mailbox and calendar provider (such as Google Workspace or Microsoft 365) for email to sync"
-  },
-  {
-   "name": "Microsoft 365",
-   "plan": "",
-   "role": "mention",
-   "quote": "all need a mailbox and calendar provider (such as Google Workspace or Microsoft 365) for email to sync"
+   "quote": "Conditional: Zoho CRM Plus (a suite bundling CRM, marketing, help desk and more"
   },
   {
    "name": "Salesforce",
-   "plan": "Starter",
-   "role": "avoid_here",
-   "quote": "Salesforce in particular is typically priced and packaged above this budget for eight seats"
-  },
-  {
-   "name": "Salesforce",
-   "plan": "Suite Growth",
+   "plan": "",
    "role": "avoid_here",
    "quote": "Salesforce in particular is typically priced and packaged above this budget for eight seats"
   },
   {
    "name": "Freshsales",
    "plan": "",
-   "role": "avoid_here",
+   "role": "example",
    "quote": "Illustrative/rejected: Salesforce Starter or Suite Growth, and Freshsales."
   },
   {
-   "name": "Pipedrive",
-   "plan": "Essential",
-   "role": "avoid_here",
-   "quote": "Rejected: Pipedrive Essential on its own. It fails the email integration requirement as a standalone choice."
-  }
- ],
- "dropped": [
-  {
-   "name": "HubSpot Sales Hub",
-   "plan": "Starter",
-   "role": "alternative",
-   "quote": "HubSpot Sales Hub Starter ... Built on HubSpot's free CRM, with deal pipelines, email tracking and templates",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Zoho CRM",
-   "plan": "Standard",
-   "role": "alternative",
-   "quote": "Zoho CRM Standard ... Multiple pipelines, custom dashboards and reports, workflow automation, email insights",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Zoho CRM Plus",
+   "name": "Google Workspace",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional: Zoho CRM Plus ... becomes relevant only if the company later wants marketing, service and CRM from one vendor.",
-   "why": "quote not found in answer"
+   "quote": "such as Google Workspace or Microsoft 365"
+  },
+  {
+   "name": "Microsoft 365",
+   "plan": "",
+   "role": "mention",
+   "quote": "such as Google Workspace or Microsoft 365"
   }
- ]
+ ],
+ "dropped": []
 }

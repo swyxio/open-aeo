@@ -1,9 +1,9 @@
 {
  "answer_hash": "7fc9256b5728ecfa",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000774,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,146 +12,148 @@
    "name": "PostgreSQL",
    "plan": "",
    "role": "first",
-   "quote": "Choose PostgreSQL — the open-source relational database engine (currently major version 18, released 2025‑09‑25)"
+   "quote": "**Choose PostgreSQL — the open-source relational database engine (currently major version 18, released 2025‑09‑25)"
   },
   {
    "name": "MySQL",
-   "plan": "8.4",
+   "plan": "",
    "role": "alternative",
-   "quote": "MySQL 8.4 with InnoDB. It satisfies every stated requirement"
+   "quote": "**MySQL 8.4 with InnoDB.** It satisfies every stated requirement: ACID transactions, foreign keys, row-level locking, relational queries"
   },
   {
    "name": "CockroachDB",
    "plan": "",
    "role": "mention",
-   "quote": "Distributed SQL (CockroachDB; YugabyteDB is the comparable class). Relevant if and only if"
+   "quote": "**Distributed SQL (CockroachDB; YugabyteDB is the comparable class).** Relevant *if and only if* one of these becomes a hard requirement"
   },
   {
    "name": "YugabyteDB",
    "plan": "",
    "role": "mention",
-   "quote": "CockroachDB; YugabyteDB is the comparable class"
-  },
-  {
-   "name": "Citus",
-   "plan": "",
-   "role": "mention",
-   "quote": "beyond that you shard by hand, use Citus, or split into multiple databases"
-  },
-  {
-   "name": "PgBouncer",
-   "plan": "",
-   "role": "mention",
-   "quote": "Connection pooler — PgBouncer in transaction mode"
+   "quote": "**Distributed SQL (CockroachDB; YugabyteDB is the comparable class).** Relevant *if and only if* one of these becomes a hard requirement"
   },
   {
    "name": "Flyway",
    "plan": "",
    "role": "mention",
-   "quote": "Migration runner — Flyway, Liquibase, Alembic (Python), Knex/Prisma/Drizzle (Node), or dbmate"
+   "quote": "**Migration runner** — Flyway, Liquibase, Alembic (Python), Knex/Prisma/Drizzle (Node), or dbmate."
   },
   {
    "name": "Liquibase",
    "plan": "",
-   "role": "mention",
-   "quote": "Migration runner — Flyway, Liquibase, Alembic (Python), Knex/Prisma/Drizzle (Node), or dbmate"
+   "role": "example",
+   "quote": "**Migration runner** — Flyway, Liquibase, Alembic (Python), Knex/Prisma/Drizzle (Node), or dbmate."
   },
   {
    "name": "Alembic",
    "plan": "",
-   "role": "mention",
-   "quote": "Migration runner — Flyway, Liquibase, Alembic (Python), Knex/Prisma/Drizzle (Node), or dbmate"
-  },
-  {
-   "name": "Knex",
-   "plan": "",
-   "role": "mention",
-   "quote": "Knex/Prisma/Drizzle (Node), or dbmate"
+   "role": "example",
+   "quote": "**Migration runner** — Flyway, Liquibase, Alembic (Python), Knex/Prisma/Drizzle (Node), or dbmate."
   },
   {
    "name": "Prisma",
    "plan": "",
-   "role": "mention",
-   "quote": "Knex/Prisma/Drizzle (Node), or dbmate"
+   "role": "example",
+   "quote": "Knex/Prisma/Drizzle (Node), or dbmate."
   },
   {
    "name": "Drizzle",
    "plan": "",
-   "role": "mention",
-   "quote": "Knex/Prisma/Drizzle (Node), or dbmate"
+   "role": "example",
+   "quote": "Knex/Prisma/Drizzle (Node), or dbmate."
+  },
+  {
+   "name": "Knex",
+   "plan": "",
+   "role": "example",
+   "quote": "Knex/Prisma/Drizzle (Node), or dbmate."
   },
   {
    "name": "dbmate",
    "plan": "",
-   "role": "mention",
-   "quote": "Knex/Prisma/Drizzle (Node), or dbmate"
+   "role": "example",
+   "quote": "Knex/Prisma/Drizzle (Node), or dbmate."
   },
   {
    "name": "pgBackRest",
    "plan": "",
    "role": "mention",
-   "quote": "Backup/restore mechanism — pgBackRest or the hosting provider's automated backups plus PITR"
+   "quote": "**Backup/restore mechanism** — pgBackRest or the hosting provider's automated backups plus PITR."
   },
   {
    "name": "SQLite",
    "plan": "",
    "role": "avoid_here",
-   "quote": "SQLite — genuinely transactional, durable and relational, and excellent for local development and tests. Rejected as the production store"
+   "quote": "**SQLite** — genuinely transactional, durable and relational, and excellent for local development and tests. Rejected as the production store"
   },
   {
    "name": "MongoDB",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Document/key-value stores (MongoDB, DynamoDB) as the primary store — would force you to rebuild joins"
+   "quote": "**Document/key-value stores (MongoDB, DynamoDB) as the primary store** — would force you to rebuild joins"
   },
   {
    "name": "DynamoDB",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Document/key-value stores (MongoDB, DynamoDB) as the primary store — would force you to rebuild joins"
+   "quote": "**Document/key-value stores (MongoDB, DynamoDB) as the primary store** — would force you to rebuild joins"
   },
   {
    "name": "Snowflake",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Analytical warehouses (Snowflake, BigQuery, Redshift, DuckDB) — explicitly not substitutes"
+   "quote": "**Analytical warehouses (Snowflake, BigQuery, Redshift, DuckDB)** — explicitly not substitutes"
   },
   {
    "name": "BigQuery",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Analytical warehouses (Snowflake, BigQuery, Redshift, DuckDB) — explicitly not substitutes"
+   "quote": "**Analytical warehouses (Snowflake, BigQuery, Redshift, DuckDB)** — explicitly not substitutes"
   },
   {
    "name": "Redshift",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Analytical warehouses (Snowflake, BigQuery, Redshift, DuckDB) — explicitly not substitutes"
+   "quote": "**Analytical warehouses (Snowflake, BigQuery, Redshift, DuckDB)** — explicitly not substitutes"
   },
   {
    "name": "DuckDB",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Analytical warehouses (Snowflake, BigQuery, Redshift, DuckDB) — explicitly not substitutes"
+   "quote": "**Analytical warehouses (Snowflake, BigQuery, Redshift, DuckDB)** — explicitly not substitutes"
   },
   {
    "name": "Redis",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Caches (Redis, Memcached) — complementary at most, for sessions or hot reads. Never the system of record"
+   "quote": "**Caches (Redis, Memcached)** — complementary at most, for sessions or hot reads. Never the system of record"
   },
   {
    "name": "Memcached",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Caches (Redis, Memcached) — complementary at most, for sessions or hot reads. Never the system of record"
+   "quote": "**Caches (Redis, Memcached)** — complementary at most, for sessions or hot reads. Never the system of record"
   },
   {
    "name": "Supabase",
    "plan": "",
    "role": "example",
-   "quote": "One-to-one suite examples (e.g. Supabase bundling Postgres with auth and storage) — illustrative only"
+   "quote": "**One-to-one suite examples** (e.g. Supabase bundling Postgres with auth and storage) — illustrative only."
+  },
+  {
+   "name": "Citus",
+   "plan": "",
+   "role": "mention",
+   "quote": "beyond that you shard by hand, use Citus, or split into multiple databases."
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "PgBouncer",
+   "plan": "",
+   "role": "mention",
+   "quote": "a connection pooler — PgBouncer in transaction mode. Job: keep connection count survivable",
+   "why": "quote not found in answer"
+  }
+ ]
 }

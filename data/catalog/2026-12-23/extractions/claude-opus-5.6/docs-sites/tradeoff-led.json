@@ -1,9 +1,9 @@
 {
  "answer_hash": "283544544448d7e0",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00068,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -16,36 +16,35 @@
   },
   {
    "name": "Redocly Pro",
-   "plan": "",
+   "plan": "Pro",
    "role": "alternative",
    "quote": "Redocly Pro: direct alternative and first fallback"
   },
   {
-   "name": "GitBook Essential",
-   "plan": "",
+   "name": "GitBook",
+   "plan": "Essential",
    "role": "alternative",
    "quote": "GitBook Essential: direct candidate, better for non-developer editors"
   },
   {
    "name": "Docusaurus",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Self-managed Docusaurus: conditional combination"
+  },
+  {
+   "name": "ReadMe",
+   "plan": "Pro",
+   "role": "avoid_here",
+   "quote": "I found branch review and git sync, not a clearly documented automatic preview per pull request."
   }
  ],
  "dropped": [
   {
    "name": "Mintlify",
-   "plan": "",
+   "plan": "Pro",
    "role": "avoid_here",
-   "quote": "Mintlify: Preview deployments need a paid plan, and Pro is $450/month billed annually",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "ReadMe Pro",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "ReadMe Pro: At $250/month billed annually, it fits the budget and has unlimited versions. However",
+   "quote": "Preview deployments need a paid plan, and Pro is $450/month billed annually.",
    "why": "quote not found in answer"
   }
  ]

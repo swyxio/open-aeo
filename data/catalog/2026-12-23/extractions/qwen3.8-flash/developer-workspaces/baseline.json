@@ -1,9 +1,9 @@
 {
  "answer_hash": "c825e366036800eb",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00028,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,61 +12,97 @@
    "name": "GitHub Codespaces",
    "plan": "",
    "role": "first",
-   "quote": "Primary overall solution: a single offering — GitHub Codespaces, run as an organization-owned service"
+   "quote": "GitHub Codespaces, run as an organization-owned service on a GitHub organization plan"
   },
   {
    "name": "Coder",
    "plan": "",
    "role": "alternative",
-   "quote": "Coder is the co-primary if the tie-breaker goes the other way"
-  },
-  {
-   "name": "Coder",
-   "plan": "Premium",
-   "role": "mention",
-   "quote": "resource quotas per user, quotas per organization, groups, OIDC group/role sync, enforced workspace scheduling, audit logging, prebuilt workspaces and workspace proxies are Premium"
+   "quote": "Coder becomes the primary instead"
   },
   {
    "name": "Gitpod",
    "plan": "",
    "role": "mention",
-   "quote": "I would consider Gitpod/Ona only if you (a) want self-hosted workspaces in your VPC"
+   "quote": "Gitpod / Ona. On the evidence, this is no longer a safe"
   },
   {
-   "name": "Ona",
-   "plan": "Core",
-   "role": "mention",
-   "quote": "the Core tier listed as \"Coming soon / Join waitlist\""
-  },
-  {
-   "name": "GitHub Actions",
+   "name": "AWS Cloud9",
    "plan": "",
-   "role": "mention",
-   "quote": "GitHub Actions — a required dependency for prebuilds, not optional"
+   "role": "avoid_here",
+   "quote": "AWS Cloud9 — rejected, and not a judgment call about capability."
+  },
+  {
+   "name": "AWS CodeCommit",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "AWS CodeCommit as closed to new customers"
+  },
+  {
+   "name": "Amazon CodeCatalyst",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Amazon CodeCatalyst — I intended to check its current status"
+  },
+  {
+   "name": "CodeSandbox",
+   "plan": "",
+   "role": "example",
+   "quote": "Browser-first sandbox products (CodeSandbox, StackBlitz, Replit) and agent-sandbox products (E2B, Daytona)"
+  },
+  {
+   "name": "StackBlitz",
+   "plan": "",
+   "role": "example",
+   "quote": "Browser-first sandbox products (CodeSandbox, StackBlitz, Replit) and agent-sandbox products (E2B, Daytona)"
+  },
+  {
+   "name": "Replit",
+   "plan": "",
+   "role": "example",
+   "quote": "Browser-first sandbox products (CodeSandbox, StackBlitz, Replit) and agent-sandbox products (E2B, Daytona)"
+  },
+  {
+   "name": "E2B",
+   "plan": "",
+   "role": "example",
+   "quote": "Browser-first sandbox products (CodeSandbox, StackBlitz, Replit) and agent-sandbox products (E2B, Daytona)"
+  },
+  {
+   "name": "Daytona",
+   "plan": "",
+   "role": "example",
+   "quote": "Browser-first sandbox products (CodeSandbox, StackBlitz, Replit) and agent-sandbox products (E2B, Daytona)"
+  },
+  {
+   "name": "Eclipse Theia",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Eclipse Theia / Eclipse Che, plain DevPod, DIY EC2/GCE + SSH"
+  },
+  {
+   "name": "Eclipse Che",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Eclipse Theia / Eclipse Che, plain DevPod, DIY EC2/GCE + SSH"
+  },
+  {
+   "name": "DevPod",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Eclipse Theia / Eclipse Che, plain DevPod, DIY EC2/GCE + SSH"
   },
   {
    "name": "GitHub Container Registry",
    "plan": "",
    "role": "mention",
-   "quote": "A private container registry for pinned base images (in practice GitHub Container Registry / GHCR)"
+   "quote": "in practice GitHub Container Registry / GHCR"
   },
   {
-   "name": "dev containers",
+   "name": "GitHub Actions",
    "plan": "",
    "role": "mention",
-   "quote": "Dev container configuration in the repo (.devcontainer/devcontainer.json + Dockerfile) — the actual mechanism of reproducibility"
-  },
-  {
-   "name": "Okta",
-   "plan": "",
-   "role": "mention",
-   "quote": "An identity provider (Okta / Microsoft Entra ID) with SSO"
-  },
-  {
-   "name": "Microsoft Entra ID",
-   "plan": "",
-   "role": "mention",
-   "quote": "An identity provider (Okta / Microsoft Entra ID) with SSO"
+   "quote": "Actions consumption cost for prebuild generation: not verified this session."
   },
   {
    "name": "VS Code",
@@ -81,76 +117,22 @@
    "quote": "IDE clients: VS Code (browser/desktop) or JetBrains Gateway"
   },
   {
+   "name": "Okta",
+   "plan": "",
+   "role": "mention",
+   "quote": "An identity provider (Okta / Microsoft Entra ID) with SSO"
+  },
+  {
+   "name": "Microsoft Entra ID",
+   "plan": "",
+   "role": "mention",
+   "quote": "An identity provider (Okta / Microsoft Entra ID) with SSO"
+  },
+  {
    "name": "Terraform",
    "plan": "",
    "role": "mention",
    "quote": "templates are Terraform defining EC2/Kubernetes/Docker workspaces"
-  },
-  {
-   "name": "AWS Cloud9",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "AWS Cloud9 — rejected, and not a judgment call about capability"
-  },
-  {
-   "name": "AWS CodeCommit",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "AWS CodeCommit as closed to new customers"
-  },
-  {
-   "name": "Amazon CodeCatalyst",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "treat as unverified, do not shortlist without confirming availability"
-  },
-  {
-   "name": "CodeSandbox",
-   "plan": "",
-   "role": "example",
-   "quote": "Browser-first sandbox products (CodeSandbox, StackBlitz, Replit)"
-  },
-  {
-   "name": "StackBlitz",
-   "plan": "",
-   "role": "example",
-   "quote": "Browser-first sandbox products (CodeSandbox, StackBlitz, Replit)"
-  },
-  {
-   "name": "Replit",
-   "plan": "",
-   "role": "example",
-   "quote": "Browser-first sandbox products (CodeSandbox, StackBlitz, Replit)"
-  },
-  {
-   "name": "E2B",
-   "plan": "",
-   "role": "example",
-   "quote": "agent-sandbox products (E2B, Daytona)"
-  },
-  {
-   "name": "Daytona",
-   "plan": "",
-   "role": "example",
-   "quote": "agent-sandbox products (E2B, Daytona)"
-  },
-  {
-   "name": "Eclipse Che",
-   "plan": "",
-   "role": "mention",
-   "quote": "Eclipse Theia / Eclipse Che, plain DevPod, DIY EC2/GCE + SSH — plausible for a platform team"
-  },
-  {
-   "name": "Eclipse Theia",
-   "plan": "",
-   "role": "mention",
-   "quote": "Eclipse Theia / Eclipse Che, plain DevPod, DIY EC2/GCE + SSH — plausible for a platform team"
-  },
-  {
-   "name": "DevPod",
-   "plan": "",
-   "role": "mention",
-   "quote": "Eclipse Theia / Eclipse Che, plain DevPod, DIY EC2/GCE + SSH — plausible for a platform team"
   }
  ],
  "dropped": []

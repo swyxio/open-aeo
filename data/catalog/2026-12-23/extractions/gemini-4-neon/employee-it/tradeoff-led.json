@@ -1,9 +1,9 @@
 {
  "answer_hash": "a703d4ef309142a9",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000699,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,25 +12,25 @@
    "name": "JumpCloud",
    "plan": "",
    "role": "first",
-   "quote": "Recommended overall solution: JumpCloud (vendor: JumpCloud), configured as a single-vendor bundled platform"
+   "quote": "JumpCloud is an IT directory/MDM platform designed to ingest lifecycle events from an external HRIS"
   },
   {
    "name": "Okta Workforce Identity Cloud",
    "plan": "",
    "role": "alternative",
-   "quote": "Component 1 — Identity & App Lifecycle: Okta Workforce Identity Cloud"
+   "quote": "Direct Alternative A: Best-of-Breed Combination — Okta Workforce Identity Cloud + Dedicated MDM (Fleet or Iru)"
   },
   {
    "name": "Fleet",
    "plan": "",
    "role": "alternative",
-   "quote": "Fleet (vendor: Fleet Device Management; commercial/managed or self-hosted tier unverified)"
+   "quote": "Dedicated MDM (Fleet or Iru)"
   },
   {
    "name": "Iru",
    "plan": "",
    "role": "alternative",
-   "quote": "Iru (formerly Kandji) (vendor: Iru; exact plan unverified)"
+   "quote": "Dedicated MDM (Fleet or Iru)"
   },
   {
    "name": "Rippling IT",
@@ -39,44 +39,50 @@
    "quote": "Direct Alternative B: Standalone Modular Suite — Rippling IT (Without Rippling HRIS)"
   },
   {
-   "name": "Rippling Identity & Access Management",
-   "plan": "",
-   "role": "mention",
-   "quote": "Rippling Identity & Access Management (IAM) (job: SSO, MFA, app provisioning/deprovisioning)"
-  },
-  {
-   "name": "Rippling Device Management",
-   "plan": "",
-   "role": "mention",
-   "quote": "Rippling Device Management (MDM) (job: cross-OS macOS/Windows/Linux laptop provisioning, policies, lock/wipe)"
-  },
-  {
    "name": "Rippling Inventory Management",
    "plan": "",
    "role": "mention",
-   "quote": "optionally paired with Rippling Inventory Management (job: physical laptop shipping, warehousing, and retrieval)"
+   "quote": "optionally paired with Rippling Inventory Management"
+  },
+  {
+   "name": "Okta Workflows",
+   "plan": "",
+   "role": "mention",
+   "quote": "required modules: Single Sign-On, MFA, Lifecycle Management, and Okta Workflows"
   },
   {
    "name": "Firstbase",
    "plan": "",
    "role": "mention",
-   "quote": "Firstbase (vendor: Firstbase; pure-play physical device operations layer)"
+   "quote": "add Firstbase alongside JumpCloud or Okta + MDM"
   },
   {
    "name": "Deel IT",
    "plan": "",
    "role": "mention",
-   "quote": "Deel IT (vendor: Deel, formerly Hofy; physical logistics with optional bundled MDM/endpoint tools)"
+   "quote": "or consider Deel IT primarily if the startup already uses Deel for global payroll/EOR"
   },
   {
-   "name": "Microsoft 365 Business Premium",
+   "name": "Microsoft 365",
+   "plan": "Business Premium",
+   "role": "mention",
+   "quote": "Microsoft 365 Business Premium (vendor: Microsoft; named suite bundling Microsoft Entra ID"
+  },
+  {
+   "name": "Microsoft Entra ID",
    "plan": "",
    "role": "mention",
-   "quote": "Microsoft 365 Business Premium (vendor: Microsoft; named suite bundling Microsoft Entra ID for identity/SSO and Microsoft Intune for MDM"
+   "quote": "named suite bundling Microsoft Entra ID for identity/SSO and Microsoft Intune for MDM"
   },
   {
-   "name": "Jamf Pro",
+   "name": "Microsoft Intune",
    "plan": "",
+   "role": "mention",
+   "quote": "Microsoft Intune for MDM alongside productivity apps"
+  },
+  {
+   "name": "Jamf",
+   "plan": "Pro",
    "role": "mention",
    "quote": "Jamf Pro (vendor: Jamf; MDM component only, must be paired with an IdP such as Okta)"
   },
@@ -90,13 +96,13 @@
    "name": "Rippling HRIS",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Full HRIS-led suites (e.g., Rippling HRIS + IT, or Deel HR/EOR + IT): Rejected because the scenario specifies that HR records are a separate role."
+   "quote": "Full HRIS-led suites (e.g., Rippling HRIS + IT, or Deel HR/EOR + IT): Rejected because"
   },
   {
-   "name": "Deel HR",
+   "name": "Deel HR/EOR",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Full HRIS-led suites (e.g., Rippling HRIS + IT, or Deel HR/EOR + IT): Rejected because the scenario specifies that HR records are a separate role."
+   "quote": "Full HRIS-led suites (e.g., Rippling HRIS + IT, or Deel HR/EOR + IT): Rejected because"
   }
  ],
  "dropped": []

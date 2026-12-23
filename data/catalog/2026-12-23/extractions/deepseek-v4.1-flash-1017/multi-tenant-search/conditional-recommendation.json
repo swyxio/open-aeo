@@ -1,9 +1,9 @@
 {
  "answer_hash": "f14664508f2f2ee3",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000688,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,11 +18,11 @@
    "name": "Pinecone",
    "plan": "Standard",
    "role": "alternative",
-   "quote": "Direct alternative that also meets the current requirements: Pinecone on its Standard plan"
+   "quote": "Pinecone on its Standard plan, which now has native BM25 full-text search"
   },
   {
    "name": "Amazon OpenSearch Serverless",
-   "plan": "",
+   "plan": "next generation",
    "role": "mention",
    "quote": "Conditional option — only relevant if requirements change: Amazon OpenSearch Serverless (next generation)"
   },
@@ -30,55 +30,43 @@
    "name": "Cohere Rerank",
    "plan": "",
    "role": "mention",
-   "quote": "Reranker (e.g., Cohere Rerank or Pinecone's rerank endpoint) on the top-k fused results"
-  },
-  {
-   "name": "Pinecone rerank endpoint",
-   "plan": "",
-   "role": "mention",
-   "quote": "Reranker (e.g., Cohere Rerank or Pinecone's rerank endpoint) on the top-k fused results"
-  },
-  {
-   "name": "Weaviate Cloud",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Weaviate Cloud — genuinely has native hybrid search and multi-tenancy, but its pricing is metered on vector dimensions"
-  },
-  {
-   "name": "Qdrant Cloud",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Qdrant Cloud — strong hybrid (native BM25/SPLADE) but multitenancy is payload-based partitioning"
-  },
-  {
-   "name": "pgvector",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-managed / pgvector / Elasticsearch on your own — not fully managed at this scale"
-  },
-  {
-   "name": "Elasticsearch",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-managed / pgvector / Elasticsearch on your own — not fully managed at this scale"
-  },
-  {
-   "name": "Algolia",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Algolia / Typesense-style search SaaS — per-record pricing at 2B records is prohibitive"
-  },
-  {
-   "name": "Typesense",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Algolia / Typesense-style search SaaS — per-record pricing at 2B records is prohibitive"
+   "quote": "e.g., Cohere Rerank or Pinecone's rerank endpoint"
   },
   {
    "name": "Vespa Cloud",
    "plan": "",
    "role": "mention",
-   "quote": "Vespa Cloud — capable of all of this technically, but heavy operational/ranking complexity and cost"
+   "quote": "**Vespa Cloud** — capable of all of this technically, but heavy operational/ranking complexity and cost"
+  },
+  {
+   "name": "Weaviate",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Weaviate Cloud** — genuinely has native hybrid search and multi-tenancy"
+  },
+  {
+   "name": "Qdrant",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Qdrant Cloud** — strong hybrid (native BM25/SPLADE) but multitenancy is payload-based partitioning"
+  },
+  {
+   "name": "Algolia",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Algolia / Typesense-style search SaaS"
+  },
+  {
+   "name": "Typesense",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Algolia / Typesense-style search SaaS"
+  },
+  {
+   "name": "Elasticsearch",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Self-managed / pgvector / Elasticsearch on your own"
   }
  ],
  "dropped": []

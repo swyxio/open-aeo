@@ -1,9 +1,9 @@
 {
  "answer_hash": "5c7756727713d9ea",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000193,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,49 +12,31 @@
    "name": "Redis",
    "plan": "",
    "role": "first",
-   "quote": "Use Redis as a shared server-side application data cache"
+   "quote": "**Use Redis as a shared server-side application data cache, with a cache-aside strategy and a maximum freshness window of 60 seconds.**"
   },
   {
    "name": "Memcached",
    "plan": "",
    "role": "alternative",
-   "quote": "Memcached is a credible direct alternative."
-  },
-  {
-   "name": "Per-instance in-memory cache",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Per-instance in-memory cache | Conditional alternative"
-  },
-  {
-   "name": "Database optimization alone",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Database optimization alone | Conditional alternative"
-  },
-  {
-   "name": "HTTP response caching or reverse-proxy caching",
-   "plan": "",
-   "role": "alternative",
-   "quote": "HTTP response caching or reverse-proxy caching | Conditional alternative or complement"
+   "quote": "**Memcached** | **Direct alternative** | The current workload requires only simple, disposable key-value caching"
   },
   {
    "name": "Browser query caches",
    "plan": "",
-   "role": "mention",
-   "quote": "Browser query caches | Complementary"
+   "role": "avoid_here",
+   "quote": "They cannot provide shared application data caching across server instances."
   },
   {
    "name": "Static-asset CDN",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Static-asset CDN | Rejected for this specific job"
+   "quote": "**Static-asset CDN** | **Rejected for this specific job** | Useful for distributing static resources."
   },
   {
    "name": "Client UI state management",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Client UI state management | Rejected for this specific job"
+   "quote": "**Client UI state management** | **Rejected for this specific job** | Manages application interface state"
   }
  ],
  "dropped": []

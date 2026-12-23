@@ -1,9 +1,9 @@
 {
  "answer_hash": "ad6a48ff440ccdcc",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000756,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "LiveKit Cloud",
    "plan": "Ship",
    "role": "first",
-   "quote": "One transport product: LiveKit Cloud — specifically the media/session product on the `Ship` plan"
+   "quote": "LiveKit Cloud — specifically the media/session product on the `Ship` plan, used as browser‑to‑agent WebRTC transport only."
   },
   {
    "name": "Daily",
@@ -21,16 +21,16 @@
    "quote": "Daily is a genuine co‑primary alternative, not a distant runner‑up."
   },
   {
-   "name": "Pipecat Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "Pipecat Cloud (Daily's product) is a bundle of agent hosting + Daily WebRTC voice transport"
-  },
-  {
    "name": "LiveKit Agents",
    "plan": "",
    "role": "mention",
-   "quote": "An agent framework (e.g. LiveKit Agents or Pipecat) — carries turn detection, interruption policy"
+   "quote": "the framework (LiveKit Agents) and model gateway (LiveKit Inference) are distinct offerings from the same vendor"
+  },
+  {
+   "name": "LiveKit Inference",
+   "plan": "",
+   "role": "mention",
+   "quote": "the framework (LiveKit Agents) and model gateway (LiveKit Inference) are distinct offerings from the same vendor"
   },
   {
    "name": "Pipecat",
@@ -39,19 +39,19 @@
    "quote": "An agent framework (e.g. LiveKit Agents or Pipecat) — carries turn detection, interruption policy"
   },
   {
-   "name": "LiveKit Inference",
+   "name": "Pipecat Cloud",
    "plan": "",
    "role": "mention",
-   "quote": "If you use LiveKit Inference instead of direct provider keys, note the separate inference concurrency limit"
+   "quote": "Pipecat Cloud (Daily's product) is a bundle of agent hosting + Daily WebRTC voice transport"
   },
   {
-   "name": "Scale",
+   "name": "Krisp VIVA",
    "plan": "",
    "role": "mention",
-   "quote": "Scale plan (LiveKit) — becomes the right answer if LiveKit hosts the agents at ≥100 concurrency"
+   "quote": "Daily also bundles Krisp VIVA noise/background‑voice filtering free up to 10,000 active session minutes"
   },
   {
-   "name": "LiveKit OSS",
+   "name": "Self-hosted LiveKit OSS",
    "plan": "",
    "role": "mention",
    "quote": "Self‑hosted LiveKit OSS — consider past roughly low‑hundreds of concurrent sessions with tight cost targets"
@@ -65,26 +65,32 @@
   {
    "name": "100ms",
    "plan": "",
-   "role": "mention",
-   "quote": "100ms — a competent general real‑time RTC product with rooms/sessions APIs"
+   "role": "example",
+   "quote": "I'm classing it as illustrative rather than a candidate"
   },
   {
-   "name": "Twilio Media Streams",
+   "name": "Cloudflare Stream",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "WebSocket transports (Twilio Media Streams, SignalWire, generic WSS) — server‑to‑server audio; wrong primitive for browser clients"
-  },
-  {
-   "name": "SignalWire",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "WebSocket transports (Twilio Media Streams, SignalWire, generic WSS) — server‑to‑server audio; wrong primitive for browser clients"
+   "role": "example",
+   "quote": "other transport vendors (e.g. Cloudflare/Stream)"
   },
   {
    "name": "SmallWebRTC",
    "plan": "",
    "role": "avoid_here",
    "quote": "Serverless P2P WebRTC (SmallWebRTC) — free and great for local dev, but it is 1‑human‑to‑1‑agent by design"
+  },
+  {
+   "name": "Twilio Media Streams",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "WebSocket transports (Twilio Media Streams, SignalWire, generic WSS)"
+  },
+  {
+   "name": "SignalWire",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "WebSocket transports (Twilio Media Streams, SignalWire, generic WSS)"
   },
   {
    "name": "Vapi",

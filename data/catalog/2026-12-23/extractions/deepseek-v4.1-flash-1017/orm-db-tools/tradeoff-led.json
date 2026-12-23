@@ -1,9 +1,9 @@
 {
  "answer_hash": "6d3c4f551405bf38",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.001786,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,25 +12,31 @@
    "name": "Drizzle ORM",
    "plan": "",
    "role": "first",
-   "quote": "I would choose **Drizzle ORM for database access, with Drizzle Kit for migrations**."
+   "quote": "Drizzle ORM for database access, with Drizzle Kit for migrations"
   },
   {
    "name": "Drizzle Kit",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "Drizzle Kit owns generating and applying SQL migrations."
   },
   {
    "name": "Prisma ORM",
    "plan": "",
    "role": "alternative",
-   "quote": "**Prisma ORM** is the direct alternative I would evaluate."
+   "quote": "Prisma ORM is the direct alternative I would evaluate"
   },
   {
    "name": "Kysely",
    "plan": "",
+   "role": "avoid_here",
+   "quote": "I would not select Kysely alone here because migrations are less automatic."
+  },
+  {
+   "name": "PostgreSQL",
+   "plan": "",
    "role": "mention",
-   "quote": "use Kysely for specific complex read queries against the same database"
+   "quote": "Prisma 8 is currently a PostgreSQL-first release"
   }
  ],
  "dropped": []

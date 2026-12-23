@@ -1,108 +1,84 @@
 {
  "answer_hash": "9dc9be6675d54d0d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000885,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Azure Document Intelligence",
-   "plan": "prebuilt-layout",
+   "plan": "",
    "role": "first",
-   "quote": "Use Azure Document Intelligence’s layout model (`prebuilt-layout`, v4.0 / API `2024-11-30`) as a single managed offering."
+   "quote": "It is the preferred candidate for this job"
   },
   {
    "name": "Amazon Textract",
-   "plan": "",
+   "plan": "Core",
    "role": "alternative",
-   "quote": "Amazon Textract Core, `AnalyzeDocument` / `StartDocumentAnalysis` with `TABLES` and `LAYOUT`."
+   "quote": "One AWS offering with feature flags."
   },
   {
    "name": "Google Document AI Layout Parser",
    "plan": "",
    "role": "alternative",
-   "quote": "Google Document AI Layout Parser. Combines OCR with layout parsing and returns text, tables, headings, headers, and footers."
+   "quote": "Combines OCR with layout parsing and returns text, tables, headings, headers, and footers."
   },
   {
    "name": "Adobe PDF Extract API",
    "plan": "",
    "role": "alternative",
-   "quote": "Adobe PDF Extract API, included with PDF Services API. Handles native and scanned PDFs, OCR, tables with spans, JSON structure"
+   "quote": "Handles native and scanned PDFs, OCR, tables with spans, JSON structure"
   },
   {
    "name": "LlamaParse",
-   "plan": "cost_effective",
+   "plan": "",
    "role": "alternative",
-   "quote": "LlamaParse / LlamaIndex Parse, at `cost_effective` or higher, not `fast`."
+   "quote": "Official docs: OCR on pages with no text layer; native PDF text read directly"
   },
   {
    "name": "Unstructured",
-   "plan": "High Res",
+   "plan": "",
    "role": "alternative",
-   "quote": "Unstructured partitioning with High Res or Auto, plus table-structure inference."
+   "quote": "Fast is the wrong strategy here"
   },
   {
    "name": "Docling",
    "plan": "",
    "role": "mention",
-   "quote": "Docling, run locally, becomes relevant if documents cannot go to a cloud API, or if you must self-host."
-  },
-  {
-   "name": "Tesseract",
-   "plan": "",
-   "role": "mention",
-   "quote": "OCR engines (Tesseract, Azure Read, Textract `DetectDocumentText`, Google Enterprise Document OCR) supply text."
-  },
-  {
-   "name": "Azure Read",
-   "plan": "",
-   "role": "mention",
-   "quote": "OCR engines (Tesseract, Azure Read, Textract `DetectDocumentText`, Google Enterprise Document OCR) supply text."
-  },
-  {
-   "name": "Textract DetectDocumentText",
-   "plan": "",
-   "role": "mention",
-   "quote": "`DetectDocumentText` is OCR only and is not enough."
-  },
-  {
-   "name": "Google Enterprise Document OCR",
-   "plan": "",
-   "role": "mention",
-   "quote": "OCR engines (Tesseract, Azure Read, Textract `DetectDocumentText`, Google Enterprise Document OCR) supply text."
+   "quote": "becomes relevant if documents cannot go to a cloud API, or if you must self-host"
   },
   {
    "name": "pdfplumber",
    "plan": "",
    "role": "mention",
-   "quote": "Native PDF libraries such as pdfplumber can extract tables from machine-generated PDFs."
+   "quote": "such as pdfplumber can extract tables from machine-generated PDFs"
   },
   {
-   "name": "Unstructured",
-   "plan": "Fast",
-   "role": "avoid_here",
-   "quote": "Unstructured Fast and LlamaParse `fast` are the wrong modes for this corpus."
+   "name": "Tesseract",
+   "plan": "",
+   "role": "mention",
+   "quote": "an OCR backend such as Tesseract, EasyOCR, or RapidOCR"
   },
   {
-   "name": "LlamaParse",
-   "plan": "fast",
+   "name": "Textract Insights",
+   "plan": "",
    "role": "avoid_here",
-   "quote": "Unstructured Fast and LlamaParse `fast` are the wrong modes for this corpus."
+   "quote": "Textract Insights is a separate generative layer and is unnecessary for this job."
   },
   {
    "name": "Google Form Parser",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Google Form Parser is a weaker table path: its docs say spanning cells are not recognized."
+   "quote": "Google Form Parser is a weaker table path"
   },
   {
    "name": "Azure Content Understanding",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Azure Content Understanding is a generative option for more varied content; this job asks for deterministic text, layout, tables, and page references."
+   "quote": "Azure Content Understanding is a generative option for more varied content"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "6b5ac39075cbce0c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000872,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,55 +12,61 @@
    "name": "PostgreSQL",
    "plan": "",
    "role": "first",
-   "quote": "Choose PostgreSQL as the transactional database engine — specifically pinning major version 18 as the default"
-  },
-  {
-   "name": "PostgreSQL",
-   "plan": "19",
-   "role": "alternative",
-   "quote": "with 19 as an acceptable alternative"
+   "quote": "Choose PostgreSQL as the transactional database engine"
   },
   {
    "name": "Flyway",
    "plan": "Community",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Default (stack-neutral, SQL-first): Flyway Community edition."
   },
   {
    "name": "Alembic",
    "plan": "",
-   "role": "alternative",
-   "quote": "If Python/SQLAlchemy: Alembic, MIT-licensed"
+   "role": "mention",
+   "quote": "Alembic, MIT-licensed"
   },
   {
    "name": "Prisma Migrate",
    "plan": "",
-   "role": "alternative",
-   "quote": "If TypeScript with an ORM: Prisma Migrate or Drizzle Kit."
+   "role": "mention",
+   "quote": "Prisma Migrate or Drizzle Kit."
   },
   {
    "name": "Drizzle Kit",
    "plan": "",
-   "role": "alternative",
-   "quote": "If TypeScript with an ORM: Prisma Migrate or Drizzle Kit."
+   "role": "mention",
+   "quote": "Prisma Migrate or Drizzle Kit."
   },
   {
    "name": "Sqitch",
    "plan": "",
-   "role": "alternative",
-   "quote": "If you want explicit hand-written deploy/revert pairs: Sqitch, dbmate or golang-migrate"
+   "role": "mention",
+   "quote": "Sqitch, dbmate or golang-migrate"
   },
   {
    "name": "dbmate",
    "plan": "",
-   "role": "alternative",
-   "quote": "If you want explicit hand-written deploy/revert pairs: Sqitch, dbmate or golang-migrate"
+   "role": "mention",
+   "quote": "Sqitch, dbmate or golang-migrate"
   },
   {
    "name": "golang-migrate",
    "plan": "",
-   "role": "alternative",
-   "quote": "If you want explicit hand-written deploy/revert pairs: Sqitch, dbmate or golang-migrate"
+   "role": "mention",
+   "quote": "Sqitch, dbmate or golang-migrate"
+  },
+  {
+   "name": "pgroll",
+   "plan": "",
+   "role": "mention",
+   "quote": "the same comparison page lists Sqitch/dbmate/golang-migrate as MIT and pgroll as Apache 2.0"
+  },
+  {
+   "name": "Liquibase",
+   "plan": "Community 5.x",
+   "role": "mention",
+   "quote": "Liquibase Community 5.x is now under FSL-1.1-ALv2"
   },
   {
    "name": "MySQL",
@@ -75,28 +81,34 @@
    "quote": "MySQL 8.4 LTS, or MariaDB as its community fork."
   },
   {
+   "name": "Microsoft SQL Server",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Microsoft SQL Server — rejected as primary on licensing and ceilings."
+  },
+  {
    "name": "CockroachDB",
    "plan": "",
    "role": "mention",
-   "quote": "the natural move is a Postgres-wire-compatible distributed engine (CockroachDB, YugabyteDB)"
+   "quote": "a Postgres-wire-compatible distributed engine (CockroachDB, YugabyteDB)"
   },
   {
    "name": "YugabyteDB",
    "plan": "",
    "role": "mention",
-   "quote": "the natural move is a Postgres-wire-compatible distributed engine (CockroachDB, YugabyteDB)"
+   "quote": "a Postgres-wire-compatible distributed engine (CockroachDB, YugabyteDB)"
+  },
+  {
+   "name": "PgBouncer",
+   "plan": "",
+   "role": "mention",
+   "quote": "Connection pooler (PgBouncer or an equivalent)"
   },
   {
    "name": "SQLite",
    "plan": "",
    "role": "avoid_here",
    "quote": "SQLite — rejected for this scenario, not universally."
-  },
-  {
-   "name": "Microsoft SQL Server",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Microsoft SQL Server — rejected as primary on licensing and ceilings."
   },
   {
    "name": "MongoDB",
@@ -114,108 +126,96 @@
    "name": "Snowflake",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Analytical warehouses (Snowflake, BigQuery, Redshift, ClickHouse), caches (Redis, Valkey, Memcached) and offline analysis engines (DuckDB) — excluded by the scenario"
+   "quote": "Analytical warehouses (Snowflake, BigQuery, Redshift, ClickHouse)"
   },
   {
    "name": "BigQuery",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Analytical warehouses (Snowflake, BigQuery, Redshift, ClickHouse), caches (Redis, Valkey, Memcached) and offline analysis engines (DuckDB) — excluded by the scenario"
+   "quote": "Analytical warehouses (Snowflake, BigQuery, Redshift, ClickHouse)"
   },
   {
    "name": "Redshift",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Analytical warehouses (Snowflake, BigQuery, Redshift, ClickHouse), caches (Redis, Valkey, Memcached) and offline analysis engines (DuckDB) — excluded by the scenario"
+   "quote": "Analytical warehouses (Snowflake, BigQuery, Redshift, ClickHouse)"
   },
   {
    "name": "ClickHouse",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Analytical warehouses (Snowflake, BigQuery, Redshift, ClickHouse), caches (Redis, Valkey, Memcached) and offline analysis engines (DuckDB) — excluded by the scenario"
+   "quote": "Analytical warehouses (Snowflake, BigQuery, Redshift, ClickHouse)"
   },
   {
    "name": "Redis",
    "plan": "",
    "role": "avoid_here",
-   "quote": "caches (Redis, Valkey, Memcached) and offline analysis engines (DuckDB) — excluded by the scenario"
+   "quote": "caches (Redis, Valkey, Memcached)"
   },
   {
    "name": "Valkey",
    "plan": "",
    "role": "avoid_here",
-   "quote": "caches (Redis, Valkey, Memcached) and offline analysis engines (DuckDB) — excluded by the scenario"
+   "quote": "caches (Redis, Valkey, Memcached)"
   },
   {
    "name": "Memcached",
    "plan": "",
    "role": "avoid_here",
-   "quote": "caches (Redis, Valkey, Memcached) and offline analysis engines (DuckDB) — excluded by the scenario"
+   "quote": "caches (Redis, Valkey, Memcached)"
   },
   {
    "name": "DuckDB",
    "plan": "",
    "role": "avoid_here",
-   "quote": "offline analysis engines (DuckDB) — excluded by the scenario"
+   "quote": "offline analysis engines (DuckDB)"
   },
   {
    "name": "Elasticsearch",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "Elasticsearch/OpenSearch — complementary only, and not now."
   },
   {
    "name": "OpenSearch",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "Elasticsearch/OpenSearch — complementary only, and not now."
-  },
-  {
-   "name": "PgBouncer",
-   "plan": "",
-   "role": "mention",
-   "quote": "Connection pooler (PgBouncer or an equivalent) — conditional, complementary."
-  },
-  {
-   "name": "Liquibase",
-   "plan": "Community",
-   "role": "mention",
-   "quote": "that comparison page reports Liquibase Community 5.x is now under FSL-1.1-ALv2"
   },
   {
    "name": "Amazon RDS",
    "plan": "",
-   "role": "mention",
-   "quote": "Postgres-compatible managed options (Amazon RDS/Aurora PostgreSQL, Azure Database for PostgreSQL Flexible Server, Google Cloud SQL for PostgreSQL"
+   "role": "example",
+   "quote": "Amazon RDS/Aurora PostgreSQL, Azure Database for PostgreSQL Flexible Server"
   },
   {
-   "name": "Aurora PostgreSQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "Postgres-compatible managed options (Amazon RDS/Aurora PostgreSQL, Azure Database for PostgreSQL Flexible Server, Google Cloud SQL for PostgreSQL"
+   "name": "Amazon Aurora",
+   "plan": "PostgreSQL",
+   "role": "example",
+   "quote": "Amazon RDS/Aurora PostgreSQL, Azure Database for PostgreSQL Flexible Server"
   },
   {
-   "name": "Azure Database for PostgreSQL Flexible Server",
-   "plan": "",
-   "role": "mention",
-   "quote": "Azure Database for PostgreSQL Flexible Server, Google Cloud SQL for PostgreSQL, and Postgres-based platforms such as Neon or Supabase"
+   "name": "Azure Database for PostgreSQL",
+   "plan": "Flexible Server",
+   "role": "example",
+   "quote": "Azure Database for PostgreSQL Flexible Server"
   },
   {
-   "name": "Google Cloud SQL for PostgreSQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "Google Cloud SQL for PostgreSQL, and Postgres-based platforms such as Neon or Supabase"
+   "name": "Google Cloud SQL",
+   "plan": "for PostgreSQL",
+   "role": "example",
+   "quote": "Google Cloud SQL for PostgreSQL"
   },
   {
    "name": "Neon",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Postgres-based platforms such as Neon or Supabase"
   },
   {
    "name": "Supabase",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Postgres-based platforms such as Neon or Supabase"
   }
  ],

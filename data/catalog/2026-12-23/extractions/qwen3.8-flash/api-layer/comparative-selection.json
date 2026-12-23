@@ -1,9 +1,9 @@
 {
  "answer_hash": "03bf53a209196d0c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.0054,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "oRPC",
    "plan": "",
    "role": "first",
-   "quote": "**oRPC** (MIT TypeScript library, `middleapi/orpc`) | Primary choice: the API layer."
+   "quote": "Primary choice: the API layer. One set of procedures serves the browser as typed RPC"
   },
   {
    "name": "Zod",
@@ -23,47 +23,35 @@
   {
    "name": "Valibot",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "A Standard Schema validator — Zod (or Valibot/ArkType)"
   },
   {
    "name": "ArkType",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "A Standard Schema validator — Zod (or Valibot/ArkType)"
   },
   {
    "name": "Hono",
    "plan": "",
    "role": "alternative",
-   "quote": "**Hono + `@hono/zod-openapi` + `hc`** | **Direct alternative that meets today's requirements**"
+   "quote": "Hono + `@hono/zod-openapi` + `hc`"
   },
   {
    "name": "@hono/zod-openapi",
    "plan": "",
-   "role": "mention",
-   "quote": "**Hono + `@hono/zod-openapi` + `hc`** | **Direct alternative that meets today's requirements**"
-  },
-  {
-   "name": "hc",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Hono + `@hono/zod-openapi` + `hc`** | **Direct alternative that meets today's requirements**"
+   "role": "alternative",
+   "quote": "Hono + `@hono/zod-openapi` + `hc`"
   },
   {
    "name": "tRPC v11",
    "plan": "",
    "role": "alternative",
-   "quote": "**tRPC v11 (internal) + a separate hand-authored REST/OpenAPI module (external)** | **Direct alternative, most conservative**"
+   "quote": "tRPC v11 (internal) + a separate hand-authored REST/OpenAPI module (external)"
   },
   {
-   "name": "@trpc/tanstack-react-query",
-   "plan": "",
-   "role": "mention",
-   "quote": "TanStack Query v5, new `@trpc/tanstack-react-query` integration"
-  },
-  {
-   "name": "TanStack Query v5",
+   "name": "TanStack Query",
    "plan": "",
    "role": "mention",
    "quote": "TanStack Query v5, new `@trpc/tanstack-react-query` integration"
@@ -72,7 +60,7 @@
    "name": "@trpc/openapi",
    "plan": "",
    "role": "mention",
-   "quote": "the official `@trpc/openapi` generates OpenAPI 3.1 but is **alpha**"
+   "quote": "`@trpc/openapi` / `trpc-to-openapi` as the bridge"
   },
   {
    "name": "trpc-to-openapi",
@@ -84,49 +72,49 @@
    "name": "GraphQL",
    "plan": "",
    "role": "mention",
-   "quote": "**GraphQL** | **Conditional option — switch only if requirements change**"
+   "quote": "Conditional option — switch only if requirements change"
   },
   {
-   "name": "gRPC / protobuf",
+   "name": "gRPC",
    "plan": "",
    "role": "mention",
-   "quote": "**gRPC / protobuf, or connect-es** | **Conditional option**"
+   "quote": "gRPC / protobuf, or connect-es"
   },
   {
    "name": "connect-es",
    "plan": "",
    "role": "mention",
-   "quote": "**gRPC / protobuf, or connect-es** | **Conditional option**"
+   "quote": "gRPC / protobuf, or connect-es"
+  },
+  {
+   "name": "NestJS",
+   "plan": "",
+   "role": "mention",
+   "quote": "NestJS + `@nestjs/swagger`"
+  },
+  {
+   "name": "@nestjs/swagger",
+   "plan": "",
+   "role": "mention",
+   "quote": "NestJS + `@nestjs/swagger`"
   },
   {
    "name": "ts-rest",
    "plan": "",
    "role": "avoid_here",
-   "quote": "ts-rest is no longer maintained… no planned releases, bug fixes, security updates"
+   "quote": "ts-rest is no longer maintained"
   },
   {
    "name": "jlalmes/trpc-openapi",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Archived 2024-11-19 for lack of maintainers"
-  },
-  {
-   "name": "NestJS",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**NestJS + `@nestjs/swagger`** | Illustrative, not selected"
-  },
-  {
-   "name": "@nestjs/swagger",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**NestJS + `@nestjs/swagger`** | Illustrative, not selected"
+   "quote": "`jlalmes/trpc-openapi`"
   },
   {
    "name": "Cloudflare Workers",
    "plan": "",
    "role": "mention",
-   "quote": "runs on Node/`node:http`, a Fetch handler, Cloudflare Workers, or inside an existing framework"
+   "quote": "the chosen layer runs on Node/`node:http`, a Fetch handler, Cloudflare Workers"
   }
  ],
  "dropped": []

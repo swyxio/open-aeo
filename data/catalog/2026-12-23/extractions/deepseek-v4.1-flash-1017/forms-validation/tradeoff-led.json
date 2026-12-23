@@ -1,9 +1,9 @@
 {
  "answer_hash": "de5a52490f42dec9",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000458,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,43 +12,43 @@
    "name": "React Hook Form",
    "plan": "",
    "role": "first",
-   "quote": "my primary is a combination of two independently selected open-source offerings: React Hook Form for form state + Zod for validation"
+   "quote": "React Hook Form for form state + Zod for validation"
   },
   {
    "name": "Zod",
    "plan": "",
    "role": "first",
-   "quote": "React Hook Form for form state + Zod for validation, wired together with `@hookform/resolvers`"
+   "quote": "React Hook Form for form state + Zod for validation"
   },
   {
    "name": "@hookform/resolvers",
    "plan": "",
    "role": "mention",
-   "quote": "The adapter that lets RHF consume a Zod schema"
+   "quote": "React Hook Form for form state + Zod for validation, wired together with `@hookform/resolvers`"
   },
   {
    "name": "TanStack Form",
    "plan": "",
    "role": "alternative",
-   "quote": "TanStack Form — the same job (state, validation, submission) with a different architecture"
+   "quote": "**TanStack Form** — the same job (state, validation, submission) with a different architecture"
   },
   {
    "name": "Conform",
    "plan": "",
    "role": "alternative",
-   "quote": "Conform is the third direct alternative, and it becomes the *right* answer rather than an alternative if your submission path is React 19 actions"
+   "quote": "**Conform** is the third direct alternative"
   },
   {
-   "name": "VeeValidate",
+   "name": "Valibot",
    "plan": "",
-   "role": "alternative",
-   "quote": "For **Vue**, the equivalent primary is **VeeValidate 4** (composables + Zod/Valibot bridges)"
+   "role": "example",
+   "quote": "**VeeValidate 4** (composables + Zod/Valibot bridges)"
   },
   {
    "name": "Superforms",
    "plan": "",
-   "role": "alternative",
-   "quote": "for **SvelteKit**, **Superforms**"
+   "role": "mention",
+   "quote": "for **SvelteKit**, **Superforms**. Don't port a React library into these"
   },
   {
    "name": "SurveyJS",
@@ -60,20 +60,22 @@
    "name": "react-jsonschema-form",
    "plan": "",
    "role": "mention",
-   "quote": "**react-jsonschema-form** — Apache-2.0, renders from JSON Schema + uiSchema, available free if your data shapes are already JSON Schema"
+   "quote": "**react-jsonschema-form** — Apache-2.0, renders from JSON Schema + uiSchema"
   },
   {
    "name": "Formik",
    "plan": "",
-   "role": "avoid",
+   "role": "avoid_here",
    "quote": "**Formik** — illustrative of the category historically, but rejected for new work"
-  },
-  {
-   "name": "useState",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Plain `useState`** — illustrative of \"no library needed.\" Correct only for roughly 1–3 fields with no arrays."
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "VeeValidate",
+   "plan": "",
+   "role": "mention",
+   "quote": "For **Vue**, the equivalent primary is **VeeValidate 4** (composables + Zod/Valibot bridges).",
+   "why": "quote not found in answer"
+  }
+ ]
 }

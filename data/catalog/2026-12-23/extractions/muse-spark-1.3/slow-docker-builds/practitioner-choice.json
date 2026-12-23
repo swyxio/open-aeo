@@ -1,9 +1,9 @@
 {
  "answer_hash": "cf798c25c43ad908",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000295,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,43 +12,31 @@
    "name": "Depot Container Builds",
    "plan": "Startup",
    "role": "first",
-   "quote": "I recommend a single offering: **Depot Container Builds from vendor Depot, on its Startup subscription**"
+   "quote": "I recommend a single offering: **Depot Container Builds from vendor Depot, on its Startup subscription**, to run the four PR image builds."
   },
   {
    "name": "Docker Build Cloud",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative: Docker Build Cloud from Docker"
+   "quote": "### Direct alternative: Docker Build Cloud from Docker"
   },
   {
    "name": "Blacksmith",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option: faster GitHub Actions runners such as Blacksmith"
+   "quote": "### Conditional option: faster GitHub Actions runners such as Blacksmith"
   },
   {
-   "name": "type=registry",
+   "name": "GitHub Actions cache",
    "plan": "",
    "role": "mention",
-   "quote": "`type=registry` cache to GHCR or another registry"
+   "quote": "`type=gha` cache to the Actions cache, can complement remote builders or help small teams."
   },
   {
-   "name": "type=gha",
+   "name": "GHCR",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "That is why I do not recommend `type=gha` alone for four images."
-  },
-  {
-   "name": "QEMU",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Building both architectures with QEMU emulation on default GitHub runners illustrates the slow path"
-  },
-  {
-   "name": "self-hosted BuildKit",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "A self-hosted BuildKit cluster or persistent self-managed runners could provide native builds and cache, but it violates “nothing to host,” so I reject it here."
+   "role": "mention",
+   "quote": "`type=registry` cache to GHCR or another registry, and `type=gha` cache to the Actions cache, can complement remote builders"
   }
  ],
  "dropped": []

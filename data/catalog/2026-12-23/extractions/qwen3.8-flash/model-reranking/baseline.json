@@ -1,9 +1,9 @@
 {
  "answer_hash": "a0a9012cefd7d7b3",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001582,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,55 +12,103 @@
    "name": "rerank-v5.0-fast",
    "plan": "",
    "role": "first",
-   "quote": "Primary selection — a single managed model: `rerank-v5.0-fast` (Cohere \"Rerank 5 Fast\")."
+   "quote": "Primary selection — a single managed model: `rerank-v5.0-fast`"
   },
   {
    "name": "rerank-v5.0-pro",
    "plan": "",
-   "role": "alternative",
-   "quote": "if a canary on your own traffic shows Pro's p50 inside your interactive budget, switch to `rerank-v5.0-pro`"
+   "role": "mention",
+   "quote": "`rerank-v5.0-pro` (~2 B) is the same endpoint with one model ID swapped"
   },
   {
-   "name": "rerank-3-lite",
+   "name": "Voyage rerank-3-lite",
    "plan": "",
    "role": "alternative",
-   "quote": "**Voyage `rerank-3-lite`** — family: Voyage rerank 3 series; creator: **Voyage AI, now part of MongoDB**"
+   "quote": "**Voyage `rerank-3-lite`** — family: Voyage rerank 3 series"
   },
   {
-   "name": "Qwen3-Reranker-4B",
+   "name": "MongoDB Atlas Vector Search",
    "plan": "",
    "role": "mention",
-   "quote": "**Qwen3-Reranker-4B/8B** (creator: Alibaba Qwen team; **Apache 2.0**, weights on Hugging Face"
+   "quote": "**native reranking inside Atlas Vector Search**"
   },
   {
    "name": "Qwen3-Reranker-8B",
    "plan": "",
    "role": "mention",
-   "quote": "**Qwen3-Reranker-4B/8B** (creator: Alibaba Qwen team; **Apache 2.0**, weights on Hugging Face"
+   "quote": "**Qwen3-Reranker-4B/8B** (creator: Alibaba Qwen team"
   },
   {
    "name": "bge-reranker-v2-m3",
    "plan": "",
    "role": "mention",
-   "quote": "Similarly **BAAI `bge-reranker-v2-m3`** (Apache 2.0, small, ~140 ms p50 at 100 docs on a self-hosted L4"
+   "quote": "**BAAI `bge-reranker-v2-m3`** (Apache 2.0, small"
   },
   {
    "name": "mxbai-rerank-large-v2",
    "plan": "",
    "role": "mention",
-   "quote": "**Mixedbread `mxbai-rerank-large-v2`** (Apache 2.0) are open-weight fallbacks, not this quarter's choice."
+   "quote": "**Mixedbread `mxbai-rerank-large-v2`** (Apache 2.0)"
   },
   {
    "name": "zerank-2",
    "plan": "",
    "role": "mention",
-   "quote": "**ZeroEntropy `zerank-2`** — reported as cheap hosted API *plus* Apache 2.0 weights"
+   "quote": "**ZeroEntropy `zerank-2`** — reported as cheap hosted API"
   },
   {
-   "name": "Embed 5",
+   "name": "Microsoft Foundry",
    "plan": "",
    "role": "mention",
-   "quote": "an embedding model such as Cohere Embed 5, `voyage-*`, or BM25"
+   "quote": "Microsoft Foundry `Cohere-rerank-v5-fast`"
+  },
+  {
+   "name": "AWS SageMaker",
+   "plan": "",
+   "role": "mention",
+   "quote": "AWS via SageMaker/Marketplace listing"
+  },
+  {
+   "name": "OpenRouter",
+   "plan": "",
+   "role": "mention",
+   "quote": "OpenRouter `cohere/rerank-5-fast`"
+  },
+  {
+   "name": "Azure",
+   "plan": "",
+   "role": "mention",
+   "quote": "Azure exposes the same model at `v1/rerank`"
+  },
+  {
+   "name": "Cohere North",
+   "plan": "",
+   "role": "mention",
+   "quote": "I am not recommending Cohere's North, Embed 5, Parse, or Model Vault"
+  },
+  {
+   "name": "Cohere Parse",
+   "plan": "",
+   "role": "mention",
+   "quote": "I am not recommending Cohere's North, Embed 5, Parse, or Model Vault"
+  },
+  {
+   "name": "Cohere Model Vault",
+   "plan": "",
+   "role": "mention",
+   "quote": "I am not recommending Cohere's North, Embed 5, Parse, or Model Vault"
+  },
+  {
+   "name": "Cohere Embed 5",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g., an embedding model such as Cohere Embed 5"
+  },
+  {
+   "name": "Jina reranker-v3",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Jina `reranker-v3`/`v3.5`** — 0.6 B multilingual"
   },
   {
    "name": "rerank-v3.5",
@@ -69,34 +117,16 @@
    "quote": "**`rerank-v3.5`** (Cohere, 4 k context) — superseded"
   },
   {
-   "name": "reranker-v3",
+   "name": "ms-marco-MiniLM-L6/L-12",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Jina `reranker-v3`/`v3.5`** — 0.6 B multilingual *listwise* reranker"
-  },
-  {
-   "name": "reranker-v3.5",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Jina `reranker-v3`/`v3.5`** — 0.6 B multilingual *listwise* reranker"
-  },
-  {
-   "name": "ms-marco-MiniLM-L6",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Local CPU cross-encoders (`ms-marco-MiniLM-L6/L-12`, FlashRank)** — excellent latency/price but trained on English MS-MARCO"
-  },
-  {
-   "name": "ms-marco-MiniLM-L-12",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Local CPU cross-encoders (`ms-marco-MiniLM-L6/L-12`, FlashRank)** — excellent latency/price but trained on English MS-MARCO"
+   "quote": "Local CPU cross-encoders (`ms-marco-MiniLM-L6/L-12`, FlashRank)"
   },
   {
    "name": "FlashRank",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Local CPU cross-encoders (`ms-marco-MiniLM-L6/L-12`, FlashRank)** — excellent latency/price but trained on English MS-MARCO"
+   "quote": "Local CPU cross-encoders (`ms-marco-MiniLM-L6/L-12`, FlashRank)"
   }
  ],
  "dropped": []

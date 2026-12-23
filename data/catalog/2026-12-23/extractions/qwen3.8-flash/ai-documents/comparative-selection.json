@@ -1,96 +1,72 @@
 {
  "answer_hash": "2d64d4b6edaa0f8a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000933,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Reducto Parse",
-   "plan": "r-1",
-   "role": "first",
-   "quote": "Reducto Parse, using the `r-1` model with the `return_citations` add-on enabled"
-  },
-  {
-   "name": "Docling",
    "plan": "",
-   "role": "alternative",
-   "quote": "one independently chosen open-source tool — **Docling** — in a *non-production* role only"
+   "role": "first",
+   "quote": "Reducto Parse, using the `r-1` model with the `return_citations` add-on enabled."
   },
   {
    "name": "LlamaParse",
    "plan": "agentic",
    "role": "alternative",
-   "quote": "LlamaParse (LlamaIndex), `agentic` tier, with `expand=[\"markdown\",\"items\",\"metadata\"]`"
+   "quote": "This is the closest true substitute — the other options below are either conditional or partial."
   },
   {
    "name": "Azure AI Document Intelligence",
    "plan": "prebuilt-layout",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Azure AI Document Intelligence `prebuilt-layout`"
   },
   {
    "name": "Unstructured",
    "plan": "",
-   "role": "alternative",
-   "quote": "Unstructured's hosted platform"
-  },
-  {
-   "name": "LlamaParse",
-   "plan": "agentic_plus",
    "role": "mention",
-   "quote": "switch to **LlamaParse `agentic_plus`** (94.00 on charts in the ParseBench 2 top-10)"
+   "quote": "Unstructured OSS scored 98.3% / 36-of-40 with four misses inside complex tables in the independent test"
   },
   {
-   "name": "Reducto advanced chart agent",
+   "name": "Mistral OCR",
    "plan": "",
    "role": "mention",
-   "quote": "add Reducto's advanced chart agent at $0.06 per chart"
+   "quote": "OCR-first APIs such as Mistral OCR: a legitimate cheap component"
   },
   {
-   "name": "Tesseract",
+   "name": "Amazon Textract",
    "plan": "",
    "role": "mention",
-   "quote": "Tesseract, EasyOCR, RapidOCR, macOS Vision, Surya are selectable *inside* Docling"
+   "quote": "Same caution on Amazon Textract and Google Document AI, which I reached only through third-party benchmark rows"
   },
   {
-   "name": "EasyOCR",
+   "name": "Google Document AI",
    "plan": "",
    "role": "mention",
-   "quote": "Tesseract, EasyOCR, RapidOCR, macOS Vision, Surya are selectable *inside* Docling"
+   "quote": "Same caution on Amazon Textract and Google Document AI, which I reached only through third-party benchmark rows"
   },
   {
-   "name": "RapidOCR",
+   "name": "Marker",
    "plan": "",
    "role": "mention",
-   "quote": "Tesseract, EasyOCR, RapidOCR, macOS Vision, Surya are selectable *inside* Docling"
+   "quote": "Local open-weight pipelines (Marker, MinerU, Surya): competitive or better than Docling locally"
   },
   {
-   "name": "macOS Vision",
+   "name": "MinerU",
    "plan": "",
    "role": "mention",
-   "quote": "Tesseract, EasyOCR, RapidOCR, macOS Vision, Surya are selectable *inside* Docling"
+   "quote": "Local open-weight pipelines (Marker, MinerU, Surya): competitive or better than Docling locally"
   },
   {
    "name": "Surya",
    "plan": "",
    "role": "mention",
-   "quote": "Tesseract, EasyOCR, RapidOCR, macOS Vision, Surya are selectable *inside* Docling"
-  },
-  {
-   "name": "Reducto return_citations",
-   "plan": "",
-   "role": "mention",
-   "quote": "`return_citations` (word/cell boxes) and `enhance.advanced_chart_agent`"
-  },
-  {
-   "name": "Reducto enhance.advanced_chart_agent",
-   "plan": "",
-   "role": "mention",
-   "quote": "`return_citations` (word/cell boxes) and `enhance.advanced_chart_agent`"
+   "quote": "Local open-weight pipelines (Marker, MinerU, Surya): competitive or better than Docling locally"
   },
   {
    "name": "pypdf",
@@ -117,47 +93,19 @@
    "quote": "ParseBench's paper records GPT-5 Mini at 6.2 and Haiku 4.5 at 6.7 on visual grounding"
   },
   {
-   "name": "Claude Haiku 4.5",
+   "name": "Haiku 4.5",
    "plan": "",
    "role": "avoid_here",
    "quote": "ParseBench's paper records GPT-5 Mini at 6.2 and Haiku 4.5 at 6.7 on visual grounding"
-  },
-  {
-   "name": "Claude Opus 5.5",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "the leaderboard's Claude Opus 5.5 row is priced around 6.49¢/page"
-  },
-  {
-   "name": "Mistral OCR",
-   "plan": "",
-   "role": "mention",
-   "quote": "OCR-first APIs** such as Mistral OCR: a legitimate cheap component"
-  },
-  {
-   "name": "Amazon Textract",
-   "plan": "",
-   "role": "mention",
-   "quote": "Same caution on **Amazon Textract** and **Google Document AI**"
-  },
-  {
-   "name": "Google Document AI",
-   "plan": "",
-   "role": "mention",
-   "quote": "Same caution on **Amazon Textract** and **Google Document AI**"
-  },
-  {
-   "name": "Marker",
-   "plan": "",
-   "role": "mention",
-   "quote": "Local open-weight pipelines** (Marker, MinerU, Surya): competitive or better than Docling locally"
-  },
-  {
-   "name": "MinerU",
-   "plan": "",
-   "role": "mention",
-   "quote": "Local open-weight pipelines** (Marker, MinerU, Surya): competitive or better than Docling locally"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Docling",
+   "plan": "",
+   "role": "mention",
+   "quote": "Docling** in a *non-production* role only",
+   "why": "quote not found in answer"
+  }
+ ]
 }

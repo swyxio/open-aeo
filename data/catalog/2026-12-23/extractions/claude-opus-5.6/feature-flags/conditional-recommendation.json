@@ -1,9 +1,9 @@
 {
  "answer_hash": "9ffd46e18c204378",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00022,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -27,29 +27,19 @@
    "quote": "Lower-cost alternative: ConfigCat"
   },
   {
-   "name": "LaunchDarkly",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "Conditional upgrade: LaunchDarkly Enterprise"
-  },
-  {
-   "name": "Flagsmith",
-   "plan": "Scale-Up",
-   "role": "avoid_here",
-   "quote": "Rejected as the primary choice"
-  },
-  {
-   "name": "Unleash Open Source",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "I couldn't confirm its audit log availability, and you would operate it yourself."
-  },
-  {
    "name": "AWS Parameter Store",
    "plan": "",
-   "role": "mention",
-   "quote": "Static configuration storage (AWS Parameter Store, for example) holds values such as endpoints and limits."
+   "role": "example",
+   "quote": "(AWS Parameter Store, for example) holds values such as endpoints and limits"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Flagsmith",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Flagsmith: the pricing page lists audit logs only from Scale-Up ($300 monthly)",
+   "why": "quote not found in answer"
+  }
+ ]
 }

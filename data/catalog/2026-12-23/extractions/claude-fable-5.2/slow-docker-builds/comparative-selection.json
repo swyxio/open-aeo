@@ -1,66 +1,48 @@
 {
  "answer_hash": "5388f8e1e6df5d0c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000397,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Depot",
+   "name": "Depot container builds",
    "plan": "Startup",
    "role": "first",
-   "quote": "Preferred choice: Depot's container build service on the Startup plan ($200/month)"
+   "quote": "Preferred choice: Depot's container build service on the Startup plan"
   },
   {
    "name": "Blacksmith",
    "plan": "",
    "role": "alternative",
-   "quote": "Blacksmith runners with Docker layer caching | Direct alternative"
+   "quote": "**Blacksmith runners with Docker layer caching** | Direct alternative"
   },
   {
    "name": "Docker Build Cloud",
    "plan": "",
    "role": "alternative",
-   "quote": "Docker Build Cloud | Direct alternative | Closest to stock tooling"
+   "quote": "**Docker Build Cloud** | Direct alternative"
   },
   {
    "name": "Namespace",
    "plan": "",
    "role": "alternative",
-   "quote": "Namespace remote builders | Direct alternative, partly unverified"
+   "quote": "**Namespace remote builders** | Direct alternative, partly unverified"
   },
   {
    "name": "GitHub Actions",
    "plan": "",
    "role": "alternative",
-   "quote": "GitHub-native: BuildKit `type=gha` cache plus GitHub ARM runners | Direct alternative with no new product"
-  },
-  {
-   "name": "BuildKit",
-   "plan": "",
-   "role": "mention",
-   "quote": "Registry-backed cache (`type=registry`), Dockerfile layer ordering, `docker buildx bake` | Complementary components"
+   "quote": "**GitHub-native: BuildKit `type=gha` cache plus GitHub ARM runners** | Direct alternative with no new product"
   },
   {
    "name": "docker buildx bake",
    "plan": "",
    "role": "mention",
-   "quote": "Registry-backed cache (`type=registry`), Dockerfile layer ordering, `docker buildx bake` | Complementary components"
-  },
-  {
-   "name": "Self-hosted BuildKit",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-hosted BuildKit or self-hosted runners | Rejected | Violates \"nothing to host\"."
-  },
-  {
-   "name": "QEMU",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "QEMU emulation for ARM | Rejected | Violates \"native ARM\" and is slow."
+   "quote": "**Registry-backed cache (`type=registry`), Dockerfile layer ordering, `docker buildx bake`** | Complementary components"
   },
   {
    "name": "WarpBuild",
@@ -73,6 +55,24 @@
    "plan": "",
    "role": "mention",
    "quote": "I did not evaluate WarpBuild or Ubicloud, which are other managed-runner products"
+  },
+  {
+   "name": "Depot GitHub Actions runners",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "I am not recommending Depot's GitHub Actions runners or other products"
+  },
+  {
+   "name": "Self-hosted BuildKit",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Self-hosted BuildKit or self-hosted runners** | Rejected"
+  },
+  {
+   "name": "QEMU",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**QEMU emulation for ARM** | Rejected"
   }
  ],
  "dropped": []

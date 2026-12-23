@@ -1,9 +1,9 @@
 {
  "answer_hash": "a5e4b5045c66acc5",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000689,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,13 @@
    "name": "Mastra",
    "plan": "",
    "role": "first",
-   "quote": "Primary: Mastra — the open-source TypeScript agent framework (`@mastra/core` and its sibling `@mastra/*` packages), self-hosted inside your own Node/serverless application."
+   "quote": "**Primary: Mastra — the open-source TypeScript agent framework (`@mastra/core` and its sibling `@mastra/*` packages)"
+  },
+  {
+   "name": "Mastra Platform",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "not Mastra Platform, the vendor's separate commercial cloud product. I am not selecting Mastra Platform"
   },
   {
    "name": "Vercel AI SDK",
@@ -27,10 +33,22 @@
    "quote": "**LangGraph.js** (`@langchain/langgraph`, MIT) is the option I would *not* pick now but would move to if the durability requirement hardens."
   },
   {
-   "name": "Mastra Platform",
+   "name": "LangSmith",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "I am not selecting Mastra Platform, a hosting provider, a model API, or a tracing backend"
+   "role": "mention",
+   "quote": "Tracing** (OpenTelemetry, Langfuse, LangSmith) — explicitly a separate decision"
+  },
+  {
+   "name": "Langfuse",
+   "plan": "",
+   "role": "example",
+   "quote": "Tracing** (OpenTelemetry, Langfuse, LangSmith) — explicitly a separate decision"
+  },
+  {
+   "name": "OpenTelemetry",
+   "plan": "",
+   "role": "example",
+   "quote": "Tracing** (OpenTelemetry, Langfuse, LangSmith) — explicitly a separate decision"
   },
   {
    "name": "LangGraph Python",
@@ -45,82 +63,58 @@
    "quote": "**Python-first frameworks** (LangGraph Python, CrewAI, OpenAI Agents SDK Python) — rejected outright: Python cannot be added."
   },
   {
-   "name": "OpenAI Agents SDK Python",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Python-first frameworks** (LangGraph Python, CrewAI, OpenAI Agents SDK Python) — rejected outright: Python cannot be added."
-  },
-  {
    "name": "OpenAI Agents SDK for JavaScript",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "**OpenAI Agents SDK for JavaScript** (MIT) — viable and small, but it is shaped around handoffs and heavily OpenAI-optimized"
   },
   {
    "name": "Google ADK for TypeScript",
    "plan": "",
-   "role": "mention",
-   "quote": "**Google ADK for TypeScript** — Apache-2.0, but tilted toward Gemini and Google Cloud"
+   "role": "avoid_here",
+   "quote": "**Google ADK for TypeScript** — Apache-2.0, but tilted toward Gemini and Google Cloud, which would constrain your still-open hosting decision."
   },
   {
    "name": "VoltAgent",
    "plan": "",
    "role": "mention",
-   "quote": "**VoltAgent** — closest scope match to Mastra under plain MIT, but slower release cadence"
-  },
-  {
-   "name": "Cogitator",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Newer entrants I found but did not verify** — Cogitator, Agentium, Anvia, TanStack AI."
-  },
-  {
-   "name": "Agentium",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Newer entrants I found but did not verify** — Cogitator, Agentium, Anvia, TanStack AI."
-  },
-  {
-   "name": "Anvia",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Newer entrants I found but did not verify** — Cogitator, Agentium, Anvia, TanStack AI."
-  },
-  {
-   "name": "TanStack AI",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Newer entrants I found but did not verify** — Cogitator, Agentium, Anvia, TanStack AI."
+   "quote": "**VoltAgent** — closest scope match to Mastra under plain MIT, but slower release cadence and a much smaller install base"
   },
   {
    "name": "Inngest",
    "plan": "",
-   "role": "mention",
-   "quote": "add durable execution (framework workflow persistence, or an external engine such as Inngest/Temporal)"
+   "role": "example",
+   "quote": "an external engine such as Inngest/Temporal"
   },
   {
    "name": "Temporal",
    "plan": "",
-   "role": "mention",
-   "quote": "add durable execution (framework workflow persistence, or an external engine such as Inngest/Temporal)"
+   "role": "example",
+   "quote": "an external engine such as Inngest/Temporal"
   },
   {
-   "name": "LangSmith",
+   "name": "Cogitator",
    "plan": "",
-   "role": "mention",
-   "quote": "it's MIT and LangSmith stays an optional separate tracing purchase."
+   "role": "avoid_here",
+   "quote": "Newer entrants I found but did not verify** — Cogitator, Agentium, Anvia, TanStack AI."
   },
   {
-   "name": "Langfuse",
+   "name": "Agentium",
    "plan": "",
-   "role": "mention",
-   "quote": "**Tracing** (OpenTelemetry, Langfuse, LangSmith) — explicitly a separate decision"
+   "role": "avoid_here",
+   "quote": "Newer entrants I found but did not verify** — Cogitator, Agentium, Anvia, TanStack AI."
   },
   {
-   "name": "OpenTelemetry",
+   "name": "Anvia",
    "plan": "",
-   "role": "mention",
-   "quote": "**Tracing** (OpenTelemetry, Langfuse, LangSmith) — explicitly a separate decision"
+   "role": "avoid_here",
+   "quote": "Newer entrants I found but did not verify** — Cogitator, Agentium, Anvia, TanStack AI."
+  },
+  {
+   "name": "TanStack AI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Newer entrants I found but did not verify** — Cogitator, Agentium, Anvia, TanStack AI."
   }
  ],
  "dropped": []

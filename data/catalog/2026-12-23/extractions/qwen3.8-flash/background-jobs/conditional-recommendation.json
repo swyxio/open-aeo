@@ -1,9 +1,9 @@
 {
  "answer_hash": "004e0610fc7f68e0",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.005933,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,187 +12,151 @@
    "name": "BullMQ",
    "plan": "",
    "role": "first",
-   "quote": "BullMQ's producer/consumer split is exactly this: `Queue` in the web tier, `Worker` elsewhere"
+   "quote": "BullMQ (MIT‑licensed npm `bullmq`, v6 line) — the primary choice"
   },
   {
    "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "Redis transport gives better pickup latency/throughput headroom and ships an embedded OSS dashboard"
+   "quote": "Redis 6.2+ (or a compatible server: Valkey / Dragonfly) — the queue transport"
   },
   {
    "name": "Valkey",
    "plan": "",
    "role": "mention",
-   "quote": "or a compatible server: Valkey / Dragonfly"
+   "quote": "Redis 6.2+ (or a compatible server: Valkey / Dragonfly) — the queue transport"
   },
   {
    "name": "Dragonfly",
    "plan": "",
    "role": "mention",
-   "quote": "or a compatible server: Valkey / Dragonfly"
-  },
-  {
-   "name": "Bull Board",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Bull Board** (free, MIT) — complementary component"
-  },
-  {
-   "name": "Taskforce.sh",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Taskforce.sh** if you need alerting (failed jobs, missing workers, backlog)"
-  },
-  {
-   "name": "BullMQ Pro",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**BullMQ Pro**: group rate limits, groups, batching — beyond the stated needs, and commercial."
+   "quote": "Redis 6.2+ (or a compatible server: Valkey / Dragonfly) — the queue transport"
   },
   {
    "name": "ioredis",
    "plan": "",
    "role": "mention",
-   "quote": "default ioredis; adapters exist for node‑redis, Bun's client, Valkey GLIDE"
+   "quote": "`ioredis` is a needed install detail"
   },
   {
-   "name": "node-redis",
+   "name": "Bull Board",
    "plan": "",
    "role": "mention",
-   "quote": "adapters exist for node‑redis, Bun's client, Valkey GLIDE"
+   "quote": "Bull Board (free, MIT) — complementary component"
   },
   {
-   "name": "Valkey GLIDE",
+   "name": "Taskforce.sh",
    "plan": "",
    "role": "mention",
-   "quote": "adapters exist for node‑redis, Bun's client, Valkey GLIDE"
+   "quote": "Taskforce.sh (a separate hosted monitoring dashboard)"
   },
   {
    "name": "pg-boss",
    "plan": "",
    "role": "alternative",
-   "quote": "pg‑boss (Postgres as transport), or graphile‑worker."
+   "quote": "pg‑boss (Postgres as transport), or graphile‑worker"
   },
   {
-   "name": "graphile-worker",
+   "name": "Graphile Worker",
    "plan": "",
    "role": "alternative",
-   "quote": "pg‑boss (Postgres as transport), or graphile‑worker."
-  },
-  {
-   "name": "PostgreSQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "pg‑boss (Postgres as transport), or graphile‑worker."
+   "quote": "Graphile Worker is the same transport with different ergonomics"
   },
   {
    "name": "@pg-boss/dashboard",
    "plan": "",
    "role": "mention",
-   "quote": "`@pg-boss/dashboard` provides queue/schedule/job views, send/retry/cancel actions and dead‑letter lineage"
-  },
-  {
-   "name": "@pg-boss/dashboard",
-   "plan": "Pro Console",
-   "role": "mention",
-   "quote": "batch ops, roles, alerts and audit log are in the paid \"Pro Console\""
-  },
-  {
-   "name": "BullMQ PostgreSQL backend",
-   "plan": "",
-   "role": "mention",
-   "quote": "BullMQ v6 can run its identical API on PostgreSQL"
+   "quote": "`@pg-boss/dashboard` provides queue/schedule/job views"
   },
   {
    "name": "Trigger.dev",
    "plan": "",
    "role": "mention",
-   "quote": "**Trigger.dev** (Apache‑2.0; durable tasks on the vendor's or your own compute)"
+   "quote": "Trigger.dev (Apache‑2.0; durable tasks on the vendor's or your own compute)"
   },
   {
    "name": "Inngest",
    "plan": "",
    "role": "mention",
-   "quote": "**Inngest** (durable functions invoked over HTTP; steps retried, cron, sleeps up to a year)"
+   "quote": "Inngest (durable functions invoked over HTTP; steps retried, cron, sleeps up to a year)"
   },
   {
    "name": "Upstash QStash",
    "plan": "",
    "role": "mention",
-   "quote": "**Upstash QStash** — the option I'd pick **if \"separate workers\" turns out to be impossible**"
+   "quote": "Upstash QStash — the option I'd pick"
   },
   {
    "name": "AWS SQS",
    "plan": "",
    "role": "mention",
-   "quote": "**AWS SQS (with redrive) + EventBridge Scheduler, or Cloudflare Queues** — becomes primary only if you're already deeply committed to one cloud"
+   "quote": "AWS SQS (with redrive) + EventBridge Scheduler, or Cloudflare Queues"
   },
   {
    "name": "EventBridge Scheduler",
    "plan": "",
    "role": "mention",
-   "quote": "**AWS SQS (with redrive) + EventBridge Scheduler, or Cloudflare Queues** — becomes primary only if you're already deeply committed to one cloud"
+   "quote": "AWS SQS (with redrive) + EventBridge Scheduler, or Cloudflare Queues"
   },
   {
    "name": "Cloudflare Queues",
    "plan": "",
    "role": "mention",
-   "quote": "**AWS SQS (with redrive) + EventBridge Scheduler, or Cloudflare Queues** — becomes primary only if you're already deeply committed to one cloud"
-  },
-  {
-   "name": "Temporal",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Temporal / Cadence**: correct tool for cross‑service durable workflows, which the scenario explicitly excludes"
-  },
-  {
-   "name": "Cadence",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Temporal / Cadence**: correct tool for cross‑service durable workflows, which the scenario explicitly excludes"
-  },
-  {
-   "name": "Bee-Queue",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Bee‑Queue / Agenda / Bree / `setInterval` in the web process**: rejected."
-  },
-  {
-   "name": "Agenda",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Bee‑Queue / Agenda / Bree / `setInterval` in the web process**: rejected."
-  },
-  {
-   "name": "Bree",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Bee‑Queue / Agenda / Bree / `setInterval` in the web process**: rejected."
-  },
-  {
-   "name": "Upstash Workflow",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Upstash **Workflow** and similar \"steps with saved results\": explicitly the vendor's own \"use this instead when a job has several steps\" boundary — not needed now."
+   "quote": "AWS SQS (with redrive) + EventBridge Scheduler, or Cloudflare Queues"
   },
   {
    "name": "Prometheus",
    "plan": "",
    "role": "mention",
-   "quote": "**Prometheus + Grafana or OpenTelemetry** for queue depth/trail‑time metrics and paging"
+   "quote": "Prometheus + Grafana or OpenTelemetry"
   },
   {
    "name": "Grafana",
    "plan": "",
    "role": "mention",
-   "quote": "**Prometheus + Grafana or OpenTelemetry** for queue depth/trail‑time metrics and paging"
+   "quote": "Prometheus + Grafana or OpenTelemetry"
   },
   {
    "name": "OpenTelemetry",
    "plan": "",
    "role": "mention",
-   "quote": "**Prometheus + Grafana or OpenTelemetry** for queue depth/trail‑time metrics and paging"
+   "quote": "Prometheus + Grafana or OpenTelemetry"
+  },
+  {
+   "name": "Temporal",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Temporal / Cadence: correct tool for cross‑service durable workflows"
+  },
+  {
+   "name": "Cadence",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Temporal / Cadence: correct tool for cross‑service durable workflows"
+  },
+  {
+   "name": "Bee-Queue",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Bee‑Queue lacks the scheduler/flow features asked for"
+  },
+  {
+   "name": "Agenda",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Agenda is Mongo‑backed; Bree is in‑process scheduling"
+  },
+  {
+   "name": "Bree",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Bree is in‑process scheduling with no broker durability"
+  },
+  {
+   "name": "Upstash Workflow",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Upstash Workflow and similar \"steps with saved results\": explicitly the vendor's own"
   }
  ],
  "dropped": []

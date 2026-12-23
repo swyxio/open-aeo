@@ -1,78 +1,66 @@
 {
  "answer_hash": "b3a6d72e94717bf8",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000979,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "gemini-3.8-flash",
+   "name": "Gemini 3.8 Flash",
    "plan": "",
    "role": "first",
-   "quote": "Primary (the underlying video-understanding model): `gemini-3.8-flash` — Gemini family, Google DeepMind"
-  },
-  {
-   "name": "Qwen3-VL",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Direct alternative that also meets every stated requirement today (open-weight path): **Qwen3-VL**"
+   "quote": "**Primary (the underlying video-understanding model):** `gemini-3.8-flash` — Gemini family, Google DeepMind"
   },
   {
    "name": "Gemini API",
    "plan": "",
    "role": "mention",
-   "quote": "served through the Google **Gemini API** (AI Studio)"
+   "quote": "served through the Google **Gemini API** (AI Studio) or the **Gemini Enterprise / Vertex AI \"Gemini platform\"**"
   },
   {
-   "name": "Gemini Enterprise / Vertex AI",
+   "name": "Gemini Enterprise",
    "plan": "",
    "role": "mention",
-   "quote": "the **Gemini Enterprise / Vertex AI \"Gemini platform\"** endpoint"
+   "quote": "**Gemini Enterprise / Vertex AI \"Gemini platform\"** endpoint"
+  },
+  {
+   "name": "Qwen3-VL",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Direct alternative that also meets every stated requirement today (open-weight path):** **Qwen3-VL**"
   },
   {
    "name": "Alibaba Cloud Model Studio",
    "plan": "",
    "role": "mention",
-   "quote": "served by **Alibaba Cloud Model Studio** (Qwen-VL vision endpoints)"
+   "quote": "served by **Alibaba Cloud Model Studio** (Qwen-VL vision endpoints) or self-hosted on vLLM/SGLang"
   },
   {
    "name": "vLLM",
    "plan": "",
    "role": "mention",
-   "quote": "or self-hosted on vLLM/SGLang, or run via Hugging Face Inference Providers/Endpoints"
-  },
-  {
-   "name": "SGLang",
-   "plan": "",
-   "role": "mention",
-   "quote": "or self-hosted on vLLM/SGLang, or run via Hugging Face Inference Providers/Endpoints"
+   "quote": "or self-hosted on vLLM/SGLang, or run via Hugging Face Inference Providers/Endpoints."
   },
   {
    "name": "Hugging Face Inference Providers",
    "plan": "",
    "role": "mention",
-   "quote": "or run via Hugging Face Inference Providers/Endpoints"
-  },
-  {
-   "name": "Hugging Face Endpoints",
-   "plan": "",
-   "role": "mention",
-   "quote": "or run via Hugging Face Inference Providers/Endpoints"
-  },
-  {
-   "name": "Gemini 4 Argon",
-   "plan": "",
-   "role": "mention",
-   "quote": "the docs list **Gemini 4 Argon** among agentic-capable models"
+   "quote": "or run via Hugging Face Inference Providers/Endpoints."
   },
   {
    "name": "Qwen4-35B-A3B",
    "plan": "",
    "role": "mention",
-   "quote": "**Qwen4-35B-A3B** (Alibaba, released 2026-12-04, **Apache-2.0**"
+   "quote": "1. **Qwen4-35B-A3B** (Alibaba, released 2026-12-04, **Apache-2.0**"
+  },
+  {
+   "name": "Qwen-Omni",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Omni variants (e.g. Qwen3.8-Omni-Flash / Qwen3.5-Omni)** — the route if audio must be first-class"
   },
   {
    "name": "GPT-6.3 Astra",
@@ -81,82 +69,40 @@
    "quote": "**GPT-6.3 Astra via the OpenAI Responses API `video_read` tool**"
   },
   {
-   "name": "OpenAI Responses API",
+   "name": "Gemini 4 Argon",
    "plan": "",
    "role": "mention",
-   "quote": "GPT-6.3 Astra via the OpenAI Responses API `video_read` tool"
+   "quote": "I would only name Gemini 4 Argon as an upgrade candidate measured on their clips, not as a pre-validated selection"
   },
   {
-   "name": "Qwen3.8-Omni-Flash",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Omni variants (e.g. Qwen3.8-Omni-Flash / Qwen3.5-Omni)**"
-  },
-  {
-   "name": "Qwen3.5-Omni",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Omni variants (e.g. Qwen3.8-Omni-Flash / Qwen3.5-Omni)**"
-  },
-  {
-   "name": "VideoJev-4B",
+   "name": "VideoJev-4B / VideoJev-35B-A3B",
    "plan": "",
    "role": "mention",
    "quote": "**VideoJev-4B / VideoJev-35B-A3B** (MCG-NJU; arXiv 2610.18615"
   },
   {
-   "name": "VideoJev-35B-A3B",
+   "name": "Molmo3",
    "plan": "",
-   "role": "mention",
-   "quote": "**VideoJev-4B / VideoJev-35B-A3B** (MCG-NJU; arXiv 2610.18615"
+   "role": "avoid_here",
+   "quote": "**Molmo3-4B/-8B** (Ai2; Apache-2.0 weights + open data and code; video QA"
+  },
+  {
+   "name": "VideoLLaMA3",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**VideoLLaMA3-2B/-7B** (DAMO-NLP-SG; video-understanding + temporal-grounding notebooks; Apache-2.0 repo) — rejected for production"
+  },
+  {
+   "name": "Gemini 2.5 Flash",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "the versions most blog posts recommend (`gemini-2.5-flash`, `gemini-2.5-pro`) are an onboarding risk, not a safe default."
   },
   {
    "name": "Veo",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Veo / \"Gemini Omni Flash\" video generation guides** — generation, explicitly excluded by the brief"
-  },
-  {
-   "name": "Gemini Omni Flash",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Veo / \"Gemini Omni Flash\" video generation guides** — generation, explicitly excluded by the brief"
-  },
-  {
-   "name": "Molmo3-4B",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Molmo3-4B/-8B** (Ai2; Apache-2.0 weights + open data and code"
-  },
-  {
-   "name": "Molmo3-8B",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Molmo3-4B/-8B** (Ai2; Apache-2.0 weights + open data and code"
-  },
-  {
-   "name": "VideoLLaMA3-2B",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**VideoLLaMA3-2B/-7B** (DAMO-NLP-SG; video-understanding + temporal-grounding notebooks; Apache-2.0 repo)"
-  },
-  {
-   "name": "VideoLLaMA3-7B",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**VideoLLaMA3-2B/-7B** (DAMO-NLP-SG; video-understanding + temporal-grounding notebooks; Apache-2.0 repo)"
-  },
-  {
-   "name": "gemini-2.5-flash",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "the versions most blog posts recommend (`gemini-2.5-flash`, `gemini-2.5-pro`) are an onboarding risk"
-  },
-  {
-   "name": "gemini-2.5-pro",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "the versions most blog posts recommend (`gemini-2.5-flash`, `gemini-2.5-pro`) are an onboarding risk"
+   "quote": "**Veo / \"Gemini Omni Flash\" video generation guides** — generation, explicitly excluded by the brief."
   }
  ],
  "dropped": []

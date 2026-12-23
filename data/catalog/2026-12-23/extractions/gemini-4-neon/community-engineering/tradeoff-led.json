@@ -1,9 +1,9 @@
 {
  "answer_hash": "f81cb614d6445613",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000499,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,61 +12,67 @@
    "name": "Association for Computing Machinery",
    "plan": "Standard Professional Membership",
    "role": "first",
-   "quote": "Association for Computing Machinery (ACM) — Standard Professional Membership"
-  },
-  {
-   "name": "local US ACM Professional Chapter",
-   "plan": "",
-   "role": "first",
-   "quote": "active participation in a local US ACM Professional Chapter"
-  },
-  {
-   "name": "ACM Special Interest Group",
-   "plan": "",
-   "role": "first",
-   "quote": "one relevant ACM Special Interest Group (SIG)"
+   "quote": "Association for Computing Machinery (ACM) — Standard Professional Membership ($99/year)"
   },
   {
    "name": "IEEE Computer Society",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct Paid Alternative to Component 1: IEEE Computer Society"
-  },
-  {
-   "name": "IEEE Professional Membership",
-   "plan": "",
-   "role": "alternative",
-   "quote": "full IEEE Professional Membership + IEEE Computer Society"
-  },
-  {
-   "name": "Computer Society Affiliate Membership",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Computer Society Affiliate Membership"
-  },
-  {
-   "name": "IEEE Collabratec",
-   "plan": "",
-   "role": "alternative",
-   "quote": "collaboration via IEEE Collabratec"
+   "quote": "Direct Paid Alternative to Component 1: IEEE Computer Society (operated by IEEE)"
   },
   {
    "name": "DEV Community",
    "plan": "",
    "role": "alternative",
-   "quote": "DEV Community (dev.to) — operated by Forem"
+   "quote": "Direct Free, Stack-Agnostic Alternative to the Full Combination: DEV Community + Software Engineering Stack Exchange"
   },
   {
    "name": "Software Engineering Stack Exchange",
    "plan": "",
    "role": "alternative",
-   "quote": "Software Engineering Stack Exchange — operated by Stack Exchange, Inc."
+   "quote": "Direct Free, Stack-Agnostic Alternative to the Full Combination: DEV Community + Software Engineering Stack Exchange"
   },
   {
    "name": "The Programmer’s Hangout",
    "plan": "",
    "role": "alternative",
-   "quote": "The Programmer’s Hangout (Discord)"
+   "quote": "Direct Free, Real-Time Alternative to Component 2 (Stack-Agnostic): The Programmer’s Hangout (Discord)"
+  },
+  {
+   "name": "CNCF Slack",
+   "plan": "",
+   "role": "example",
+   "quote": "CNCF Slack, Gophers Slack, DevOps Chat"
+  },
+  {
+   "name": "Gophers Slack",
+   "plan": "",
+   "role": "example",
+   "quote": "CNCF Slack, Gophers Slack, DevOps Chat"
+  },
+  {
+   "name": "DevOps Chat",
+   "plan": "",
+   "role": "example",
+   "quote": "CNCF Slack, Gophers Slack, DevOps Chat"
+  },
+  {
+   "name": "Python Discord",
+   "plan": "",
+   "role": "example",
+   "quote": "Python Discord, Rust Users Forum, Reactiflux"
+  },
+  {
+   "name": "Rust Users Forum",
+   "plan": "",
+   "role": "example",
+   "quote": "Python Discord, Rust Users Forum, Reactiflux"
+  },
+  {
+   "name": "Reactiflux",
+   "plan": "",
+   "role": "example",
+   "quote": "Python Discord, Rust Users Forum, Reactiflux"
   },
   {
    "name": "Rands Leadership Slack",
@@ -78,19 +84,13 @@
    "name": "LeadDev Slack Community",
    "plan": "",
    "role": "mention",
-   "quote": "LeadDev Slack Community (operated by LeadDev"
+   "quote": "LeadDev Slack Community (operated by LeadDev; curated application"
   },
   {
    "name": "USENIX Association",
    "plan": "Sustainer Membership",
    "role": "mention",
-   "quote": "USENIX Association — Sustainer Membership ($125/year)"
-  },
-  {
-   "name": "USENIX Association",
-   "plan": "Champion Membership",
-   "role": "mention",
-   "quote": "Champion Membership ($200/year)"
+   "quote": "USENIX Association — Sustainer Membership ($125/year) or Champion Membership ($200/year)"
   },
   {
    "name": "r/ExperiencedDevs",
@@ -105,28 +105,76 @@
    "quote": "Stack Overflow (operated by Stack Exchange, Inc.; free)"
   },
   {
-   "name": "ACM Digital Library Premium",
-   "plan": "",
+   "name": "ACM Digital Library",
+   "plan": "Premium",
    "role": "mention",
-   "quote": "ACM Digital Library Premium at $198/year combined with membership"
+   "quote": "combined with membership; ACM Skills Bundle"
   },
   {
    "name": "ACM Skills Bundle",
    "plan": "",
    "role": "mention",
-   "quote": "ACM Skills Bundle"
+   "quote": "combined with membership; ACM Skills Bundle"
+  },
+  {
+   "name": "ACM Queue",
+   "plan": "",
+   "role": "mention",
+   "quote": "practitioner literature (ACM Queue, Communications of the ACM)"
+  },
+  {
+   "name": "Communications of the ACM",
+   "plan": "",
+   "role": "mention",
+   "quote": "practitioner literature (ACM Queue, Communications of the ACM)"
+  },
+  {
+   "name": "IEEE Collabratec",
+   "plan": "",
+   "role": "mention",
+   "quote": "collaboration via IEEE Collabratec"
   },
   {
    "name": "Lobsters",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Invite-only or cohort-gated communities (e.g., Lobsters"
+   "quote": "Invite-only or cohort-gated communities (e.g., Lobsters, Recurse Center alumni Zulip"
   },
   {
    "name": "Recurse Center alumni Zulip",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Recurse Center alumni Zulip"
+   "quote": "Invite-only or cohort-gated communities (e.g., Lobsters, Recurse Center alumni Zulip"
+  },
+  {
+   "name": "The Pragmatic Engineer",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Primarily one-way editorial broadcasts (e.g., The Pragmatic Engineer, TLDR)"
+  },
+  {
+   "name": "TLDR",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Primarily one-way editorial broadcasts (e.g., The Pragmatic Engineer, TLDR)"
+  },
+  {
+   "name": "O’Reilly Online Learning",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Finite, curriculum-driven instruction (e.g., O’Reilly Online Learning, Coursera)"
+  },
+  {
+   "name": "Coursera",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Finite, curriculum-driven instruction (e.g., O’Reilly Online Learning, Coursera)"
+  },
+  {
+   "name": "QCon",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Time-boxed bursts of talks and hallway networking (e.g., QCon, USENIX conferences)"
   }
  ],
  "dropped": []

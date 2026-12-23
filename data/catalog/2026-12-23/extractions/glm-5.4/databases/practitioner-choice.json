@@ -1,9 +1,9 @@
 {
  "answer_hash": "954ac1079fd875ea",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000319,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,11 +12,11 @@
    "name": "PostgreSQL",
    "plan": "",
    "role": "first",
-   "quote": "Choose PostgreSQL as the database engine."
+   "quote": "**Choose PostgreSQL as the database engine.** This is a single, direct choice"
   },
   {
    "name": "MySQL",
-   "plan": "",
+   "plan": "InnoDB",
    "role": "alternative",
    "quote": "MySQL (InnoDB) or MariaDB | Direct alternative that also meets the current requirements"
   },
@@ -29,8 +29,8 @@
   {
    "name": "SQLite",
    "plan": "",
-   "role": "alternative",
-   "quote": "SQLite | Conditional option | Suitable only if everything runs on one server"
+   "role": "mention",
+   "quote": "Suitable only if everything runs on one server with modest writes that can queue."
   },
   {
    "name": "MongoDB",
@@ -48,13 +48,13 @@
    "name": "Flyway",
    "plan": "",
    "role": "mention",
-   "quote": "a framework's migration runner, Flyway or Liquibase"
+   "quote": "A migration tool (for example a framework's migration runner, Flyway or Liquibase) is a complementary component"
   },
   {
    "name": "Liquibase",
    "plan": "",
    "role": "mention",
-   "quote": "a framework's migration runner, Flyway or Liquibase"
+   "quote": "A migration tool (for example a framework's migration runner, Flyway or Liquibase) is a complementary component"
   }
  ],
  "dropped": []

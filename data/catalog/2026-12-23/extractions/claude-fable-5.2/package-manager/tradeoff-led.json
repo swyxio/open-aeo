@@ -1,9 +1,9 @@
 {
  "answer_hash": "5f845ff79b63db6b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000214,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -16,57 +16,63 @@
   },
   {
    "name": "Yarn",
-   "plan": "v4+",
-   "role": "alternative",
-   "quote": "Yarn (modern, v4+) | Direct alternative | Meets the requirements"
-  },
-  {
-   "name": "npm workspaces",
    "plan": "",
    "role": "alternative",
-   "quote": "npm workspaces | Direct alternative | Meets the baseline with package-lock.json and npm ci."
+   "quote": "**Yarn (modern, v4+)** | Direct alternative | Meets the requirements"
   },
   {
-   "name": "Bun's installer",
+   "name": "npm",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**npm workspaces** | Direct alternative | Meets the baseline with"
+  },
+  {
+   "name": "Bun",
    "plan": "",
    "role": "mention",
-   "quote": "Bun's installer | Conditional | Only relevant if the team also adopts Bun"
+   "quote": "**Bun's installer** | Conditional | Only relevant if the team also adopts Bun as a runtime"
   },
   {
    "name": "Turborepo",
    "plan": "",
    "role": "mention",
-   "quote": "Turborepo or Nx | Complementary, not selected | Task orchestration and build caching"
+   "quote": "**Turborepo or Nx** | Complementary, not selected | Task orchestration and build caching"
   },
   {
    "name": "Nx",
    "plan": "",
    "role": "mention",
-   "quote": "Turborepo or Nx | Complementary, not selected | Task orchestration and build caching"
+   "quote": "**Turborepo or Nx** | Complementary, not selected | Task orchestration and build caching"
   },
   {
    "name": "Renovate",
    "plan": "",
    "role": "mention",
-   "quote": "Renovate or Dependabot | Complementary, not selected | Automated dependency and lockfile updates."
+   "quote": "**Renovate or Dependabot** | Complementary, not selected | Automated dependency and lockfile updates."
   },
   {
    "name": "Dependabot",
    "plan": "",
    "role": "mention",
-   "quote": "Renovate or Dependabot | Complementary, not selected | Automated dependency and lockfile updates."
+   "quote": "**Renovate or Dependabot** | Complementary, not selected | Automated dependency and lockfile updates."
+  },
+  {
+   "name": "Corepack",
+   "plan": "",
+   "role": "mention",
+   "quote": "Use pnpm's own version management or Corepack to enforce it"
   },
   {
    "name": "Yarn Classic",
-   "plan": "v1",
+   "plan": "",
    "role": "avoid_here",
-   "quote": "Yarn Classic (v1) | Rejected | It is in maintenance mode."
+   "quote": "**Yarn Classic (v1)** | Rejected | It is in maintenance mode."
   },
   {
    "name": "Lerna",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Lerna as the installer | Rejected | It is now a versioning and publishing layer, not a package manager."
+   "quote": "**Lerna as the installer** | Rejected | It is now a versioning and publishing layer"
   }
  ],
  "dropped": []

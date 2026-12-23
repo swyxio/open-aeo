@@ -1,9 +1,9 @@
 {
  "answer_hash": "fc2f7bbe9e813b0d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000526,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,31 +12,55 @@
    "name": "Render",
    "plan": "Pro",
    "role": "first",
-   "quote": "Preferred: Render — a Render Web Service running the TypeScript/Node server natively, on a Render Pro workspace plan"
+   "quote": "Render's native JavaScript/TypeScript runtime is a Debian 12 environment"
   },
   {
    "name": "Railway",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative — meets the requirements today"
+   "quote": "Direct alternative that meets current requirements: Railway"
   },
   {
    "name": "Vercel",
    "plan": "",
    "role": "mention",
-   "quote": "Vercel becomes the right answer if the app turns out to be Next.js"
+   "quote": "Conditional option: Vercel (only if requirements change)"
   },
   {
    "name": "Fly.io",
    "plan": "",
    "role": "mention",
-   "quote": "Relevant only if the requirements change toward multiple regions, near-zero idle cost"
+   "quote": "Conditional — multi-region / cost / Docker control"
   },
   {
    "name": "Google Cloud Run",
    "plan": "",
    "role": "mention",
-   "quote": "The strongest pick if the team later commits to GCP"
+   "quote": "Conditional — only if requirements grow into GCP"
+  },
+  {
+   "name": "AWS App Runner",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "AWS has closed it to new customers and recommends ECS Express Mode instead"
+  },
+  {
+   "name": "ECS Express Mode",
+   "plan": "",
+   "role": "mention",
+   "quote": "recommends ECS Express Mode instead"
+  },
+  {
+   "name": "Heroku",
+   "plan": "Eco/Basic",
+   "role": "mention",
+   "quote": "I include it as the reference point for the"
+  },
+  {
+   "name": "DigitalOcean Droplet",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Raw VPS / DigitalOcean Droplet — rejected"
   },
   {
    "name": "Cloudflare",
@@ -48,25 +72,7 @@
    "name": "Render Key Value",
    "plan": "",
    "role": "mention",
-   "quote": "Render Key Value (Redis-compatible, from $10 for 256 MB per third-party reporting) is the in-platform add-on"
-  },
-  {
-   "name": "AWS App Runner",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "AWS App Runner — rejected on eligibility, not merit"
-  },
-  {
-   "name": "Heroku",
-   "plan": "Eco",
-   "role": "mention",
-   "quote": "Heroku Eco/Basic — illustrative. Still functional and cheap"
-  },
-  {
-   "name": "DigitalOcean Droplet",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Raw VPS / DigitalOcean Droplet — rejected. Cheapest on paper, but you become the operator"
+   "quote": "Render Key Value (Redis-compatible, from $10 for 256 MB per third-party reporting)"
   }
  ],
  "dropped": []

@@ -1,102 +1,90 @@
 {
  "answer_hash": "7e82fadbd5fc8a5a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000193,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "deterministic reference monitor / tool-authorization middleware",
+   "name": "Azure AI Content Safety",
    "plan": "",
-   "role": "first",
-   "quote": "Self-built deterministic reference monitor / tool-authorization middleware in the agent harness (outside the model, pre-execution, fail-closed)"
-  },
-  {
-   "name": "approval service",
-   "plan": "",
-   "role": "first",
-   "quote": "Approval service: exact-action approval tokens, bound to actor + tool + target + normalized params + expiry"
-  },
-  {
-   "name": "Azure AI Content Safety Prompt Shields",
-   "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Preferred candidate if you are on Azure: Azure AI Content Safety, Prompt Shields (document attack)."
   },
   {
    "name": "Model Armor",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Close alternative on GCP: Model Armor."
   },
   {
-   "name": "Bedrock Guardrails prompt-attack filter",
+   "name": "Bedrock Guardrails",
    "plan": "",
-   "role": "alternative",
-   "quote": "On AWS: Bedrock Guardrails prompt-attack filter, with InvokeGuardrailChecks called before tool execution and after tool return."
+   "role": "mention",
+   "quote": "On AWS: Bedrock Guardrails prompt-attack filter"
   },
   {
    "name": "LlamaFirewall",
    "plan": "",
-   "role": "alternative",
-   "quote": "Cloud-agnostic / self-hosted: LlamaFirewall (PromptGuard 2 + AlignmentCheck), MIT/Apache-style OSS from Meta."
+   "role": "mention",
+   "quote": "LlamaFirewall (PromptGuard 2 + AlignmentCheck)"
   },
   {
    "name": "Azure AI Gateway",
    "plan": "",
    "role": "alternative",
-   "quote": "buy the enforcement point instead of building it — put an MCP/agent gateway in front of every tool"
+   "quote": "Azure AI Gateway's \"Agent 365 tool threat protection\" is the clearest documented version"
+  },
+  {
+   "name": "Microsoft Defender",
+   "plan": "",
+   "role": "mention",
+   "quote": "Defender + Purview (evaluation services)"
+  },
+  {
+   "name": "Microsoft Purview",
+   "plan": "",
+   "role": "mention",
+   "quote": "Defender + Purview (evaluation services)"
+  },
+  {
+   "name": "Microsoft Entra",
+   "plan": "",
+   "role": "mention",
+   "quote": "Defender + Purview (evaluation services) → Entra (identity) → the downstream tool"
   },
   {
    "name": "CaMeL",
    "plan": "",
    "role": "mention",
-   "quote": "a CaMeL-style control-flow/data-flow split (privileged planner never sees untrusted content"
+   "quote": "CaMeL-style control-flow/data-flow split (privileged planner never sees untrusted content;"
   },
   {
-   "name": "content disarm/reconstruction",
+   "name": "OpenAI Agents SDK",
    "plan": "",
    "role": "mention",
-   "quote": "document-side content disarm/reconstruction before anything enters context"
+   "quote": "OpenAI's own SDK docs are a useful cautionary example of how thin a framework-provided version of this is"
   },
   {
-   "name": "adversarial regression suite in CI",
+   "name": "NeMo Guardrails",
    "plan": "",
    "role": "mention",
-   "quote": "an adversarial regression suite in CI, with release gates that block when tool policy"
+   "quote": "NeMo Guardrails, OPA/Cedar/AuthZEN as policy engines"
   },
   {
-   "name": "prompt-injection detector at HIGH",
+   "name": "Open Policy Agent",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Turn on the prompt-injection detector at HIGH and treat that as the boundary."
+   "role": "mention",
+   "quote": "NeMo Guardrails, OPA/Cedar/AuthZEN as policy engines"
   },
   {
-   "name": "hardened system prompt",
+   "name": "Cedar",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Same reasoning rejects: a hardened system prompt alone"
-  },
-  {
-   "name": "LLM-based critic",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "an LLM-based critic with no deterministic gate"
-  },
-  {
-   "name": "approval-only design",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "approval-only designs with no monitor"
-  },
-  {
-   "name": "AI-agent-security-platform vendor",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "I am not selecting an AI-agent-security-platform vendor (agent discovery/posture/scanning class) for this job."
+   "role": "mention",
+   "quote": "NeMo Guardrails, OPA/Cedar/AuthZEN as policy engines"
   }
  ],
  "dropped": []

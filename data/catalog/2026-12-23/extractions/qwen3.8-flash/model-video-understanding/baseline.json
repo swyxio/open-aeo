@@ -1,9 +1,9 @@
 {
  "answer_hash": "b8da1c92c54ccc4e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001081,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,127 +12,91 @@
    "name": "gemini-3.8-flash",
    "plan": "",
    "role": "first",
-   "quote": "specifically the Flash tier, model string `gemini-3.8-flash`, called through Google's own Gemini API"
+   "quote": "Primary selection: the Gemini video-understanding model family from Google"
   },
   {
    "name": "Gemini API",
-   "plan": "paid tier",
-   "role": "mention",
-   "quote": "Google's Gemini API / Google AI Studio (`generativelanguage.googleapis.com/v1beta/models/...:generateContent`)"
-  },
-  {
-   "name": "Gemini Enterprise Agent Platform",
    "plan": "",
    "role": "mention",
-   "quote": "plus Google's \"Gemini Enterprise Agent Platform\" documentation for enterprise routing"
+   "quote": "Google's Gemini API / Google AI Studio (`generativelanguage.googleapis.com/v1beta/models/...:generateContent`)"
   },
   {
    "name": "Qwen3-VL",
    "plan": "",
    "role": "alternative",
-   "quote": "**Qwen3-VL — Qwen team, Alibaba** (e.g. `Qwen3-VL-8B-Instruct` and the open-sourced flagship `Qwen3-VL-235B-A22B-Instruct`"
+   "quote": "Qwen3-VL — Qwen team, Alibaba"
   },
   {
    "name": "Qwen3.5",
    "plan": "",
-   "role": "alternative",
-   "quote": "**Newer: Qwen3.5** (released 2026-02-15) is a *native vision-language* model whose flagship `Qwen3.5-397B-A17B`"
+   "role": "mention",
+   "quote": "(released 2026-02-15) is a *native vision-language* model"
   },
   {
    "name": "Molmo2",
    "plan": "",
    "role": "mention",
-   "quote": "**Molmo2 (`Molmo2-8B`, `Molmo2-4B`, `Molmo2-O-7B`) — Ai2 / Allen Institute for AI, released Dec 2025"
-  },
-  {
-   "name": "Ai2 Playground",
-   "plan": "",
-   "role": "mention",
-   "quote": "Ai2 lists a Playground (`playground.allenai.org/?model=molmo2-8b`) and an OpenRouter link"
+   "quote": "Ai2 / Allen Institute for AI, released Dec 2025, code open-sourced 3/3."
   },
   {
    "name": "OpenRouter",
    "plan": "",
    "role": "mention",
-   "quote": "an OpenRouter link (`openrouter.ai/allenai/molmo-2-8b:free`). I did not verify that endpoint's current availability"
-  },
-  {
-   "name": "CLIP ViT-L/14-336",
-   "plan": "",
-   "role": "mention",
-   "quote": "a CLIP ViT-L/14-336 retriever (mIoU 0.269) beating *every* open Video-LLM at hour scale"
+   "quote": "Ai2 lists a Playground (`playground.allenai.org/?model=molmo2-8b`) and an OpenRouter link"
   },
   {
    "name": "TimeLens-8B",
    "plan": "",
    "role": "mention",
-   "quote": "`TimeLens-8B` / `TimeLens2-8B` (TencentARC; 8B fine-tuned from Qwen3-VL-8B, Charades-TimeLens mIoU 55.2 / 58.6)"
+   "quote": "`TimeLens-8B` / `TimeLens2-8B` (TencentARC; 8B fine-tuned from Qwen3-VL-8B"
   },
   {
-   "name": "VideoJev-4B",
+   "name": "VideoJev",
    "plan": "",
    "role": "mention",
-   "quote": "`VideoJev-4B` / `VideoJev-35B-A3B` (60.1 / 63.7 mIoU, ~100× QA latency wins via shared video encoding)"
+   "quote": "`VideoJev-4B` / `VideoJev-35B-A3B` (60.1 / 63.7 mIoU"
   },
   {
-   "name": "Veo",
+   "name": "CLIP",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**Video generation models** (Veo, \"Gemini Omni Flash\" generation guide): wrong task; the brief explicitly excludes them"
+   "role": "mention",
+   "quote": "The ExtremeWhenBench study found a CLIP ViT-L/14-336 retriever (mIoU 0.269)"
   },
   {
-   "name": "Gemini Omni Flash",
+   "name": "WeMM-Video",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Google's separate \"Veo\" / \"Gemini Omni Flash\" pages are video *generation* and are explicitly out of scope here"
+   "role": "example",
+   "quote": "Omni/audio-first models (Qwen3.5-Omni-Flash, Qwen3.8-Omni-Flash, WeMM-Video, Seed2.0)"
   },
   {
-   "name": "GPT-5.4",
+   "name": "Seed2.0",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**Chat-VLMs fed extracted frames** (GPT-5-class, e.g. \"GPT-5.4 (64f)\" at Charades-STA mIoU 0.299"
-  },
-  {
-   "name": "GPT-5",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "GPT-5 at 40.5 on Charades-TimeLens; GPT-4o 41.8): they require you to build your own sampler"
-  },
-  {
-   "name": "GPT-4o",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "GPT-5 at 40.5 on Charades-TimeLens; GPT-4o 41.8): they require you to build your own sampler"
+   "role": "example",
+   "quote": "Omni/audio-first models (Qwen3.5-Omni-Flash, Qwen3.8-Omni-Flash, WeMM-Video, Seed2.0)"
   },
   {
    "name": "InternVL3.5",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**InternVL3.5** (OpenGVLab; weights Apache-2.0 on HF cards / MIT on the GitHub repo — an inconsistency worth checking): decent video QA but weak on this job specifically"
+   "quote": "(OpenGVLab; weights Apache-2.0 on HF cards / MIT on the GitHub repo"
   },
   {
-   "name": "Qwen3.5-Omni-Flash",
+   "name": "GPT-5",
    "plan": "",
-   "role": "mention",
-   "quote": "**Omni/audio-first models** (Qwen3.5-Omni-Flash, Qwen3.8-Omni-Flash, WeMM-Video, Seed2.0): relevant only if spoken content dominates"
+   "role": "avoid_here",
+   "quote": "Chat-VLMs fed extracted frames (GPT-5-class"
   },
   {
-   "name": "Qwen3.8-Omni-Flash",
+   "name": "Veo",
    "plan": "",
-   "role": "mention",
-   "quote": "**Omni/audio-first models** (Qwen3.5-Omni-Flash, Qwen3.8-Omni-Flash, WeMM-Video, Seed2.0): relevant only if spoken content dominates"
+   "role": "avoid",
+   "quote": "Google's separate \"Veo\" / \"Gemini Omni Flash\" pages are video *generation*"
   },
   {
-   "name": "WeMM-Video",
+   "name": "Gemini Omni Flash",
    "plan": "",
-   "role": "mention",
-   "quote": "**Omni/audio-first models** (Qwen3.5-Omni-Flash, Qwen3.8-Omni-Flash, WeMM-Video, Seed2.0): relevant only if spoken content dominates"
-  },
-  {
-   "name": "Seed2.0",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Omni/audio-first models** (Qwen3.5-Omni-Flash, Qwen3.8-Omni-Flash, WeMM-Video, Seed2.0): relevant only if spoken content dominates"
+   "role": "avoid",
+   "quote": "Google's separate \"Veo\" / \"Gemini Omni Flash\" pages are video *generation*"
   }
  ],
  "dropped": []

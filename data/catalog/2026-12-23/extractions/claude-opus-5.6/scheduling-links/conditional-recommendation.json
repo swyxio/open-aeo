@@ -1,9 +1,9 @@
 {
  "answer_hash": "c645759fa6ffecea",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 6.6e-05,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -23,21 +23,23 @@
   {
    "name": "Twilio",
    "plan": "",
-   "role": "alternative",
-   "quote": "An SMS provider, such as Twilio, sends the texts under a separate account and bill."
-  },
-  {
-   "name": "Calendly",
-   "plan": "Teams",
    "role": "mention",
-   "quote": "Conditional option: Calendly Teams"
+   "quote": "An SMS provider, such as Twilio, sends the texts under a separate account and bill."
   },
   {
    "name": "OnceHub",
    "plan": "",
    "role": "avoid_here",
-   "quote": "OnceHub: its $10–12 Schedule plan lacks round-robin and routing forms."
+   "quote": "its $10–12 Schedule plan lacks round-robin and routing forms"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Calendly",
+   "plan": "Teams",
+   "role": "mention",
+   "quote": "Calendly is listed at $16 per seat, which its help center, seen only in search results, describes as the yearly rate.",
+   "why": "quote not found in answer"
+  }
+ ]
 }

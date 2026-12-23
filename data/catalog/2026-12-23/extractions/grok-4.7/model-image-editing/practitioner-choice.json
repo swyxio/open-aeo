@@ -1,9 +1,9 @@
 {
  "answer_hash": "4c42bb03108ee127",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000718,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,55 +12,85 @@
    "name": "Adobe Firefly Generate Object Composite",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: Adobe Firefly Generate Object Composite, served by Adobe at POST https://firefly-api.adobe.io/v3/images/generate-object-composite-async"
+   "quote": "Adobe Firefly Generate Object Composite, served by Adobe at"
   },
   {
    "name": "Adobe Firefly Precise Composite",
    "plan": "",
    "role": "first",
-   "quote": "Precise Composite (POST https://firefly-api.adobe.io/v3/images/precise-composite) — use this when a background image already exists"
+   "quote": "Precise Composite (`POST https://firefly-api.adobe.io/v3/images/precise-composite`) — use this when a background image already exists"
   },
   {
    "name": "Adobe Firefly Adaptive Composite",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Do not use Adaptive Composite for this job. Adobe says it adapts and regenerates the subject"
+   "quote": "Do not use Adaptive Composite for this job."
+  },
+  {
+   "name": "Adobe Firefly Services",
+   "plan": "",
+   "role": "mention",
+   "quote": "Adobe Firefly Services, `https://firefly-api.adobe.io`"
   },
   {
    "name": "Google Gemini Nano Banana 3",
    "plan": "",
    "role": "alternative",
-   "quote": "Google Gemini Nano Banana 3 (gemini-nano-banana-3) Creator: Google. Family: Gemini / Nano Banana."
+   "quote": "Google Gemini Nano Banana 3 (`gemini-nano-banana-3`)"
   },
   {
-   "name": "OpenAI GPT-Image-2.6 Sunburst",
+   "name": "Gemini API",
    "plan": "",
-   "role": "alternative",
-   "quote": "OpenAI GPT-Image-2.6 Sunburst (gpt-image-2.6-sunburst) Creator: OpenAI. Family: GPT Image."
+   "role": "mention",
+   "quote": "Serving: Gemini API and Gemini on Google Cloud, model ID `gemini-nano-banana-3`"
   },
   {
-   "name": "Black Forest Labs FLUX.2 [max]",
+   "name": "GPT-Image-2.6 Sunburst",
    "plan": "",
    "role": "alternative",
-   "quote": "Black Forest Labs FLUX.2 [max] Creator: Black Forest Labs. Family: FLUX.2."
+   "quote": "OpenAI GPT-Image-2.6 Sunburst (`gpt-image-2.6-sunburst`)"
+  },
+  {
+   "name": "OpenAI API",
+   "plan": "",
+   "role": "mention",
+   "quote": "Serving: OpenAI API, `POST /v1/images/edits`"
+  },
+  {
+   "name": "FLUX.2 [max]",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Black Forest Labs FLUX.2 [max]"
+  },
+  {
+   "name": "BFL API",
+   "plan": "",
+   "role": "mention",
+   "quote": "Serving: BFL API, `POST https://api.bfl.ai/v1/flux-2-max`"
   },
   {
    "name": "Qwen-Image-Edit-2511",
    "plan": "",
    "role": "mention",
-   "quote": "Qwen-Image-Edit-2511 if the buyer later requires open weights and commercial self-hosting."
+   "quote": "Qwen-Image-Edit-2511 if the buyer later requires open weights and commercial self-hosting"
   },
   {
    "name": "FLUX.2 [klein] 4B",
    "plan": "",
    "role": "mention",
-   "quote": "FLUX.2 [klein] 4B if the buyer later requires Apache 2.0 local weights."
+   "quote": "FLUX.2 [klein] 4B if the buyer later requires Apache 2.0 local weights"
+  },
+  {
+   "name": "Gemini Nano Banana Pro",
+   "plan": "",
+   "role": "mention",
+   "quote": "Gemini Nano Banana Pro (`gemini-3-pro-image`) if the buyer later prioritizes"
   },
   {
    "name": "Photoshop Create Mask API",
    "plan": "",
    "role": "mention",
-   "quote": "Adobe's Fill tutorial mentions Photoshop Create Mask API; I did not open that API's docs"
+   "quote": "Adobe’s Fill tutorial mentions Photoshop Create Mask API"
   },
   {
    "name": "Firefly Image5",
@@ -83,47 +113,39 @@
   {
    "name": "FLUX.1 Kontext [pro]",
    "plan": "",
-   "role": "avoid",
-   "quote": "FLUX.1 Kontext [pro]: BFL now calls it a previous-generation editor and recommends FLUX.2."
+   "role": "avoid_here",
+   "quote": "FLUX.1 Kontext [pro]: BFL now calls it a previous-generation editor"
   },
   {
    "name": "gpt-image-1",
    "plan": "",
-   "role": "avoid",
-   "quote": "gpt-image-1: OpenAI's model page says it was shut down on October 23, 2026."
+   "role": "avoid_here",
+   "quote": "gpt-image-1: OpenAI’s model page says it was shut down on October 23, 2026."
   },
   {
    "name": "Gemini 2.5 Flash Image",
    "plan": "",
-   "role": "avoid",
-   "quote": "Gemini 2.5 Flash Image: Google's docs call it the legacy Nano Banana model."
+   "role": "avoid_here",
+   "quote": "Gemini 2.5 Flash Image: Google’s docs call it the legacy Nano Banana model."
   },
   {
    "name": "FLUX.1 Kontext [dev]",
    "plan": "",
-   "role": "avoid",
+   "role": "avoid_here",
    "quote": "FLUX.1 Kontext [dev], FLUX.2 [dev], and FLUX.2 [klein] 9B: non-commercial without a separate BFL license."
   },
   {
    "name": "FLUX.2 [dev]",
    "plan": "",
-   "role": "avoid",
+   "role": "avoid_here",
    "quote": "FLUX.1 Kontext [dev], FLUX.2 [dev], and FLUX.2 [klein] 9B: non-commercial without a separate BFL license."
   },
   {
    "name": "FLUX.2 [klein] 9B",
    "plan": "",
-   "role": "avoid",
+   "role": "avoid_here",
    "quote": "FLUX.1 Kontext [dev], FLUX.2 [dev], and FLUX.2 [klein] 9B: non-commercial without a separate BFL license."
   }
  ],
- "dropped": [
-  {
-   "name": "Gemini Nano Banana Pro",
-   "plan": "",
-   "role": "mention",
-   "quote": "Gemini Nano Banana Pro (gemini-3-pro-image) if the buyer later prioritizes Google's brand consistency positioning",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

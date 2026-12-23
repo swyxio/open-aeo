@@ -1,9 +1,9 @@
 {
  "answer_hash": "42035a4614c053b6",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000853,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,124 +15,52 @@
    "quote": "Azure API Management, Google Apigee, Kong Konnect API Management, and Tyk Enterprise are co-primary candidates"
   },
   {
-   "name": "Google Apigee",
+   "name": "Apigee",
    "plan": "",
    "role": "first",
    "quote": "Azure API Management, Google Apigee, Kong Konnect API Management, and Tyk Enterprise are co-primary candidates"
   },
   {
-   "name": "Kong Konnect API Management",
-   "plan": "",
+   "name": "Kong Konnect",
+   "plan": "API Management",
    "role": "first",
    "quote": "Azure API Management, Google Apigee, Kong Konnect API Management, and Tyk Enterprise are co-primary candidates"
   },
   {
-   "name": "Tyk Enterprise",
-   "plan": "",
+   "name": "Tyk",
+   "plan": "Enterprise",
    "role": "first",
    "quote": "Azure API Management, Google Apigee, Kong Konnect API Management, and Tyk Enterprise are co-primary candidates"
   },
   {
-   "name": "Amazon API Gateway REST APIs",
-   "plan": "",
+   "name": "Amazon API Gateway",
+   "plan": "REST APIs",
    "role": "alternative",
    "quote": "Amazon API Gateway REST APIs, optionally with API Gateway Portals, can meet the stated requirements on AWS"
   },
   {
    "name": "API Gateway Portals",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Amazon API Gateway REST APIs, optionally with API Gateway Portals, can meet the stated requirements on AWS"
   },
   {
-   "name": "Azure API Management",
-   "plan": "Consumption",
-   "role": "avoid_here",
-   "quote": "Azure API Management Consumption has no developer portal and no API analytics"
-  },
-  {
-   "name": "Azure API Management",
-   "plan": "Developer",
-   "role": "avoid_here",
-   "quote": "Developer is documented as non-production and has no SLA"
-  },
-  {
-   "name": "Apigee",
-   "plan": "pay-as-you-go Base",
-   "role": "avoid_here",
-   "quote": "Apigee pay-as-you-go Base environments deploy Standard proxies only"
-  },
-  {
-   "name": "Kong Konnect API Management",
-   "plan": "Plus",
-   "role": "mention",
-   "quote": "Kong’s public pricing page lists Konnect API Management Plus from $25/month plus usage"
-  },
-  {
-   "name": "Kong Konnect API Management",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "Enterprise as custom annual billing. SSO and audit logging are listed as Enterprise-only"
-  },
-  {
-   "name": "Tyk Gateway",
-   "plan": "Community Edition",
-   "role": "avoid_here",
-   "quote": "Kong Gateway open source, Tyk Gateway Community Edition, NGINX, Envoy: useful runtimes for routing and some auth or limits"
-  },
-  {
-   "name": "Kong Gateway",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Kong Gateway open source, Tyk Gateway Community Edition, NGINX, Envoy: useful runtimes for routing and some auth or limits"
-  },
-  {
-   "name": "NGINX",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Kong Gateway open source, Tyk Gateway Community Edition, NGINX, Envoy: useful runtimes for routing and some auth or limits"
-  },
-  {
-   "name": "Envoy",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Kong Gateway open source, Tyk Gateway Community Edition, NGINX, Envoy: useful runtimes for routing and some auth or limits"
-  },
-  {
-   "name": "Azure API Management self-hosted gateway",
+   "name": "Amazon Cognito",
    "plan": "",
    "role": "mention",
-   "quote": "Hard multi-cloud or on-prem data plane: Azure API Management self-hosted gateway, Apigee hybrid, Kong Konnect self-hosted or dedicated cloud gateways, or Tyk Hybrid"
+   "quote": "use IAM, a Lambda authorizer, or Amazon Cognito, and use keys for metering"
   },
   {
-   "name": "Apigee hybrid",
+   "name": "AWS IAM",
    "plan": "",
    "role": "mention",
-   "quote": "Hard multi-cloud or on-prem data plane: Azure API Management self-hosted gateway, Apigee hybrid, Kong Konnect self-hosted or dedicated cloud gateways, or Tyk Hybrid"
+   "quote": "use IAM, a Lambda authorizer, or Amazon Cognito, and use keys for metering"
   },
   {
-   "name": "Kong Konnect self-hosted or dedicated cloud gateways",
+   "name": "Amazon CloudWatch",
    "plan": "",
    "role": "mention",
-   "quote": "Hard multi-cloud or on-prem data plane: Azure API Management self-hosted gateway, Apigee hybrid, Kong Konnect self-hosted or dedicated cloud gateways, or Tyk Hybrid"
-  },
-  {
-   "name": "Tyk Hybrid",
-   "plan": "",
-   "role": "mention",
-   "quote": "Hard multi-cloud or on-prem data plane: Azure API Management self-hosted gateway, Apigee hybrid, Kong Konnect self-hosted or dedicated cloud gateways, or Tyk Hybrid"
-  },
-  {
-   "name": "Apigee monetization",
-   "plan": "",
-   "role": "mention",
-   "quote": "Paid API products / invoicing: Apigee monetization or Konnect Metering & Billing"
-  },
-  {
-   "name": "Konnect Metering & Billing",
-   "plan": "",
-   "role": "mention",
-   "quote": "Paid API products / invoicing: Apigee monetization or Konnect Metering & Billing"
+   "quote": "CloudWatch provides operational metrics; AWS also says utilization by third-party developers is available"
   },
   {
    "name": "Application Gateway",
@@ -150,24 +78,60 @@
    "name": "Azure Monitor",
    "plan": "",
    "role": "mention",
-   "quote": "Existing metrics and log stores (Azure Monitor, CloudWatch, and similar) as telemetry destinations"
+   "quote": "Azure Monitor / Log Analytics: usage reporting"
   },
   {
-   "name": "CloudWatch",
+   "name": "Grafana",
    "plan": "",
    "role": "mention",
-   "quote": "Existing metrics and log stores (Azure Monitor, CloudWatch, and similar) as telemetry destinations"
+   "quote": "Do not assemble “gateway + identity provider + Grafana” and call that the complete recommendation"
+  },
+  {
+   "name": "Kong AI Gateway",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Kong AI Gateway, Azure API Management AI gateway features, Apigee LLM token policies, and Tyk AI Studio are out of scope here"
+  },
+  {
+   "name": "Tyk AI Studio",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Kong AI Gateway, Azure API Management AI gateway features, Apigee LLM token policies, and Tyk AI Studio are out of scope here"
+  },
+  {
+   "name": "Kong Gateway",
+   "plan": "open source",
+   "role": "avoid_here",
+   "quote": "Kong Gateway open source, Tyk Gateway Community Edition, NGINX, Envoy: useful runtimes for routing and some auth or limits"
+  },
+  {
+   "name": "Tyk Gateway",
+   "plan": "Community Edition",
+   "role": "avoid_here",
+   "quote": "Kong Gateway open source, Tyk Gateway Community Edition, NGINX, Envoy: useful runtimes for routing and some auth or limits"
+  },
+  {
+   "name": "NGINX",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Kong Gateway open source, Tyk Gateway Community Edition, NGINX, Envoy: useful runtimes for routing and some auth or limits"
+  },
+  {
+   "name": "Envoy",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Kong Gateway open source, Tyk Gateway Community Edition, NGINX, Envoy: useful runtimes for routing and some auth or limits"
   },
   {
    "name": "MuleSoft Anypoint",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "MuleSoft Anypoint and IBM API Connect: I did not open their current product documentation for this evaluation"
   },
   {
    "name": "IBM API Connect",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "MuleSoft Anypoint and IBM API Connect: I did not open their current product documentation for this evaluation"
   }
  ],

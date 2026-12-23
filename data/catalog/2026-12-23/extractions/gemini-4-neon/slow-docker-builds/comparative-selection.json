@@ -1,42 +1,30 @@
 {
  "answer_hash": "95706b5eaa2c11ec",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000682,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Depot Remote Container Builds",
-   "plan": "Startup Plan",
+   "plan": "Startup",
    "role": "first",
-   "quote": "Primary Choice: Depot Remote Container Builds on the Depot Startup Plan ($200/month)"
-  },
-  {
-   "name": "Namespace Remote Builders",
-   "plan": "Team",
-   "role": "alternative",
-   "quote": "Namespace Remote Builders (Vendor: Namespace Labs; Plans: Team $100/mo or Business $250/mo)"
+   "quote": "Primary Choice:** **Depot Remote Container Builds** on the **Depot Startup Plan ($200/month)**"
   },
   {
    "name": "Namespace Remote Builders",
    "plan": "Business",
    "role": "alternative",
-   "quote": "you will likely need the $250/mo Business tier or pay modest build-count overages"
+   "quote": "Namespace Remote Builders (Vendor: Namespace Labs; Plans: Team $100/mo or Business $250/mo)"
   },
   {
    "name": "Docker Build Cloud",
-   "plan": "Docker Team",
+   "plan": "Team or Business",
    "role": "alternative",
    "quote": "Docker Build Cloud (Vendor: Docker, Inc.; Plans: Docker Team or Business + Add-on Minute Blocks)"
-  },
-  {
-   "name": "Docker Build Cloud",
-   "plan": "Docker Business",
-   "role": "alternative",
-   "quote": "Included minutes are small (500 min/mo on Team, 1,500 min/mo on Business)"
   },
   {
    "name": "Blacksmith",
@@ -54,67 +42,43 @@
    "name": "GitHub Actions Larger Runners",
    "plan": "",
    "role": "mention",
-   "quote": "GitHub Actions Larger Runners + `type=gha` Cache (Vendor: GitHub)"
-  },
-  {
-   "name": "docker buildx bake",
-   "plan": "",
-   "role": "mention",
-   "quote": "Using `docker buildx bake` or parallel GHA jobs to build the 4 images concurrently"
-  },
-  {
-   "name": "Container Registry",
-   "plan": "",
-   "role": "mention",
-   "quote": "Container Registry (`type=registry` caching): Required to store built images and usable as a fallback cache backend"
+   "quote": "GitHub Actions Larger Runners + `type=gha` Cache (Vendor: GitHub):"
   },
   {
    "name": "RunsOn",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Self-hosted runners or self-hosted BuildKit (e.g., RunsOn on AWS, AWS CodeBuild, Kubernetes BuildKit): Violates nothing to host"
+   "quote": "Self-hosted runners or self-hosted BuildKit (e.g., RunsOn on AWS, AWS CodeBuild, Kubernetes BuildKit)"
   },
   {
    "name": "AWS CodeBuild",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Self-hosted runners or self-hosted BuildKit (e.g., RunsOn on AWS, AWS CodeBuild, Kubernetes BuildKit): Violates nothing to host"
-  },
-  {
-   "name": "Kubernetes BuildKit",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-hosted runners or self-hosted BuildKit (e.g., RunsOn on AWS, AWS CodeBuild, Kubernetes BuildKit): Violates nothing to host"
+   "quote": "Self-hosted runners or self-hosted BuildKit (e.g., RunsOn on AWS, AWS CodeBuild, Kubernetes BuildKit)"
   },
   {
    "name": "Earthly",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Alternative build tools (e.g., Earthly, Dagger, Bazel, Nix, Kaniko): Violates the usual `docker build` commands"
+   "quote": "Alternative build tools (e.g., Earthly, Dagger, Bazel, Nix, Kaniko)"
   },
   {
    "name": "Dagger",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Alternative build tools (e.g., Earthly, Dagger, Bazel, Nix, Kaniko): Violates the usual `docker build` commands"
+   "quote": "Alternative build tools (e.g., Earthly, Dagger, Bazel, Nix, Kaniko)"
   },
   {
    "name": "Bazel",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Alternative build tools (e.g., Earthly, Dagger, Bazel, Nix, Kaniko): Violates the usual `docker build` commands"
-  },
-  {
-   "name": "Nix",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Alternative build tools (e.g., Earthly, Dagger, Bazel, Nix, Kaniko): Violates the usual `docker build` commands"
+   "quote": "Alternative build tools (e.g., Earthly, Dagger, Bazel, Nix, Kaniko)"
   },
   {
    "name": "Kaniko",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Alternative build tools (e.g., Earthly, Dagger, Bazel, Nix, Kaniko): Violates the usual `docker build` commands"
+   "quote": "Alternative build tools (e.g., Earthly, Dagger, Bazel, Nix, Kaniko)"
   }
  ],
  "dropped": []

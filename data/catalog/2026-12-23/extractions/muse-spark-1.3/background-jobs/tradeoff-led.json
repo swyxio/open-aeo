@@ -1,9 +1,9 @@
 {
  "answer_hash": "5ee9586adea91afb",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.004698,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,7 +18,7 @@
    "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "Redis itself is the transport, not the job solution by itself."
+   "quote": "Redis-compatible transport:** queue persistence and coordination. Redis itself is the transport, not the job solution by itself."
   },
   {
    "name": "Bull Board",
@@ -36,7 +36,7 @@
    "name": "PostgreSQL",
    "plan": "",
    "role": "mention",
-   "quote": "pg-boss with PostgreSQL as transport"
+   "quote": "pg-boss keeps operations simpler when Postgres is already the standard."
   },
   {
    "name": "Temporal",
@@ -47,14 +47,8 @@
   {
    "name": "SQS",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "plain SQS, or a hosting platform without a queue library provide transport or compute but no coherent retry"
-  },
-  {
-   "name": "Valkey",
-   "plan": "",
    "role": "mention",
-   "quote": "Redis/Valkey-compatible infrastructure is a separate operational dependency"
+   "quote": "Raw Redis lists/streams, plain SQS, or a hosting platform without a queue library provide transport or compute but no coherent retry, scheduling, and failure-visibility semantics by themselves."
   }
  ],
  "dropped": []

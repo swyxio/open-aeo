@@ -1,9 +1,9 @@
 {
  "answer_hash": "5e7841e2b12b94c4",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000291,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,18 +18,18 @@
    "name": "Jest",
    "plan": "",
    "role": "alternative",
-   "quote": "**Jest** | Direct alternative | You have a substantial working Jest suite"
+   "quote": "**Jest** is the strongest runner-up."
   },
   {
-   "name": "node:test",
+   "name": "Node.js built-in test runner (node:test)",
    "plan": "",
    "role": "alternative",
-   "quote": "**Node's built-in runner (`node:test`)** | Direct alternative with constraints"
+   "quote": "**Node's runner** is stable, but its coverage is still marked experimental"
   },
   {
    "name": "Bun's test runner",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "**Bun's test runner** | Conditional | Bun is your production runtime"
   },
   {
@@ -39,34 +39,22 @@
    "quote": "**Playwright** | Complementary | You need browser end-to-end tests"
   },
   {
-   "name": "tsc",
+   "name": "TypeScript compiler (tsc)",
    "plan": "",
    "role": "mention",
    "quote": "Run `tsc --noEmit` as a separate CI step."
   },
   {
-   "name": "Supertest",
+   "name": "Vite",
    "plan": "",
    "role": "mention",
-   "quote": "Supertest, MSW, Testcontainers, Testing Library | HTTP helper, network mocks, dependency containers, component rendering | Optional examples"
+   "quote": "**Vite dependency:** the current docs show v5.1.2, requiring Node ≥22.12 and Vite ≥6.4"
   },
   {
-   "name": "MSW",
+   "name": "Babel",
    "plan": "",
    "role": "mention",
-   "quote": "Supertest, MSW, Testcontainers, Testing Library | HTTP helper, network mocks, dependency containers, component rendering | Optional examples"
-  },
-  {
-   "name": "Testcontainers",
-   "plan": "",
-   "role": "mention",
-   "quote": "Supertest, MSW, Testcontainers, Testing Library | HTTP helper, network mocks, dependency containers, component rendering | Optional examples"
-  },
-  {
-   "name": "Testing Library",
-   "plan": "",
-   "role": "mention",
-   "quote": "Supertest, MSW, Testcontainers, Testing Library | HTTP helper, network mocks, dependency containers, component rendering | Optional examples"
+   "quote": "TypeScript needs Babel, which doesn't type-check, or `ts-jest`"
   },
   {
    "name": "ts-jest",
@@ -79,6 +67,30 @@
    "plan": "",
    "role": "mention",
    "quote": "A loader such as `tsx` can fill some of those gaps"
+  },
+  {
+   "name": "Supertest",
+   "plan": "",
+   "role": "example",
+   "quote": "Supertest, MSW, Testcontainers, Testing Library | HTTP helper"
+  },
+  {
+   "name": "MSW",
+   "plan": "",
+   "role": "example",
+   "quote": "Supertest, MSW, Testcontainers, Testing Library | HTTP helper"
+  },
+  {
+   "name": "Testcontainers",
+   "plan": "",
+   "role": "example",
+   "quote": "Supertest, MSW, Testcontainers, Testing Library | HTTP helper"
+  },
+  {
+   "name": "Testing Library",
+   "plan": "",
+   "role": "example",
+   "quote": "Supertest, MSW, Testcontainers, Testing Library | HTTP helper"
   }
  ],
  "dropped": []

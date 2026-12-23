@@ -1,30 +1,54 @@
 {
  "answer_hash": "84fde744a283e1d1",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00105,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Stripe Payments",
-   "plan": "",
+   "name": "Stripe",
+   "plan": "Payments (online)",
    "role": "first",
-   "quote": "Primary: Stripe Payments (online), taken as a single offering — cards + wallets + ACH"
+   "quote": "Primary: Stripe Payments (online), taken as a single offering"
+  },
+  {
+   "name": "Stripe Payment Links",
+   "plan": "",
+   "role": "mention",
+   "quote": "Stripe's Payment Links page describes building a payment page without a website and sharing/embedding it, which suits"
+  },
+  {
+   "name": "Stripe Billing",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "recommending Stripe Billing (subscriptions), Stripe Tax, or Stripe Terminal as part of this"
+  },
+  {
+   "name": "Stripe Tax",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "recommending Stripe Billing (subscriptions), Stripe Tax, or Stripe Terminal as part of this"
+  },
+  {
+   "name": "Stripe Terminal",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "recommending Stripe Billing (subscriptions), Stripe Tax, or Stripe Terminal as part of this"
   },
   {
    "name": "Authorize.net",
    "plan": "",
    "role": "alternative",
-   "quote": "Traditional gateway + your own merchant account (e.g. Authorize.net, Adyen, or your bank's acquiring stack)"
+   "quote": "Traditional gateway + your own merchant account (e.g. Authorize.net, Adyen, or your bank's acquiring stack)."
   },
   {
    "name": "Adyen",
    "plan": "",
    "role": "alternative",
-   "quote": "Traditional gateway + your own merchant account (e.g. Authorize.net, Adyen, or your bank's acquiring stack)"
+   "quote": "Traditional gateway + your own merchant account (e.g. Authorize.net, Adyen, or your bank's acquiring stack)."
   },
   {
    "name": "Square",
@@ -36,73 +60,55 @@
    "name": "Stripe Managed Payments",
    "plan": "",
    "role": "mention",
-   "quote": "Merchant of record (Stripe Managed Payments, or Paddle). This is a different commercial model"
+   "quote": "Merchant of record (Stripe Managed Payments, or Paddle)."
   },
   {
    "name": "Paddle",
    "plan": "",
    "role": "mention",
-   "quote": "Merchant of record (Stripe Managed Payments, or Paddle). This is a different commercial model"
+   "quote": "Merchant of record (Stripe Managed Payments, or Paddle)."
+  },
+  {
+   "name": "Lemon Squeezy",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Secondary sources also report that Lemon Squeezy is closed to new sign-ups and sunsetting on 31 March 2027"
   },
   {
    "name": "Flywire",
    "plan": "",
    "role": "mention",
-   "quote": "Flywire (international routing / collection layer). Switch to this, or add it, if a meaningful share of applicants pay from outside"
-  },
-  {
-   "name": "Lemon Squeezy",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Lemon Squeezy is closed to new sign-ups and sunsetting on 31 March 2027 — so do not treat it as a live candidate"
-  },
-  {
-   "name": "Stripe Billing",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "I am not recommending Stripe Billing (subscriptions), Stripe Tax, or Stripe Terminal as part of this"
-  },
-  {
-   "name": "Stripe Tax",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "I am not recommending Stripe Billing (subscriptions), Stripe Tax, or Stripe Terminal as part of this"
-  },
-  {
-   "name": "Stripe Terminal",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "I am not recommending Stripe Billing (subscriptions), Stripe Tax, or Stripe Terminal as part of this"
+   "quote": "Flywire (international routing / collection layer)."
   },
   {
    "name": "OpenApply",
    "plan": "",
    "role": "mention",
-   "quote": "OpenApply lists FariaPay, Stripe, Braintree, Cybersource and PayPal"
+   "quote": "Documented examples: OpenApply lists FariaPay, Stripe, Braintree, Cybersource and PayPal"
   },
   {
    "name": "FariaPay",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "OpenApply lists FariaPay, Stripe, Braintree, Cybersource and PayPal"
   },
   {
    "name": "Braintree",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "OpenApply lists FariaPay, Stripe, Braintree, Cybersource and PayPal"
   },
   {
    "name": "Cybersource",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "OpenApply lists FariaPay, Stripe, Braintree, Cybersource and PayPal"
   },
   {
    "name": "PayPal",
    "plan": "",
-   "role": "mention",
-   "quote": "Full Fabric requires Stripe, PayPal, Flywire or Adumo"
+   "role": "example",
+   "quote": "OpenApply lists FariaPay, Stripe, Braintree, Cybersource and PayPal"
   },
   {
    "name": "Full Fabric",
@@ -113,7 +119,7 @@
   {
    "name": "Adumo",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Full Fabric requires Stripe, PayPal, Flywire or Adumo"
   },
   {
@@ -123,25 +129,13 @@
    "quote": "TeachHero collects application fees through Stripe only"
   },
   {
-   "name": "Technolutions Slate",
-   "plan": "",
-   "role": "mention",
-   "quote": "Technolutions' Slate offers \"Slate Payments\" powered by the Stripe platform"
-  },
-  {
    "name": "Slate Payments",
    "plan": "",
    "role": "mention",
    "quote": "Technolutions' Slate offers \"Slate Payments\" powered by the Stripe platform"
   },
   {
-   "name": "Populi",
-   "plan": "",
-   "role": "mention",
-   "quote": "Populi's PayFactory is restricted to accredited US non-profits with low non-US-card volume"
-  },
-  {
-   "name": "PayFactory",
+   "name": "Populi PayFactory",
    "plan": "",
    "role": "mention",
    "quote": "Populi's PayFactory is restricted to accredited US non-profits with low non-US-card volume"

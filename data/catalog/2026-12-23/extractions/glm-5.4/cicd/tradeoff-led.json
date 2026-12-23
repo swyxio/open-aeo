@@ -1,9 +1,9 @@
 {
  "answer_hash": "5f59c109281487ce",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000443,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,73 +12,109 @@
    "name": "GitHub Actions",
    "plan": "",
    "role": "first",
-   "quote": "co-primary choices GitHub Actions (with GitHub as the repository host) and GitLab CI/CD"
+   "quote": "co-primary choices GitHub Actions (with GitHub as the repository host) and GitLab CI/CD (with GitLab.com as the repository host)"
   },
   {
    "name": "GitLab CI/CD",
    "plan": "",
    "role": "first",
-   "quote": "co-primary choices GitHub Actions (with GitHub as the repository host) and GitLab CI/CD"
+   "quote": "co-primary choices GitHub Actions (with GitHub as the repository host) and GitLab CI/CD (with GitLab.com as the repository host)"
+  },
+  {
+   "name": "GitHub",
+   "plan": "",
+   "role": "mention",
+   "quote": "GitHub Actions (with GitHub as the repository host)"
+  },
+  {
+   "name": "GitLab.com",
+   "plan": "",
+   "role": "mention",
+   "quote": "GitLab CI/CD (with GitLab.com as the repository host)"
   },
   {
    "name": "Jenkins",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that meets the current requirements"
+   "quote": "Jenkins (self-hosted). It runs PR tests, builds and gated deploys."
   },
   {
    "name": "Buildkite",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional options (only if requirements change)"
+   "quote": "Buildkite. A hosted control plane with runners you supply"
   },
   {
    "name": "AWS CodePipeline",
    "plan": "",
    "role": "mention",
-   "quote": "A cloud provider's native pipeline (for example AWS CodePipeline or Google Cloud Build)"
+   "quote": "for example AWS CodePipeline or Google Cloud Build"
   },
   {
    "name": "Google Cloud Build",
    "plan": "",
    "role": "mention",
-   "quote": "A cloud provider's native pipeline (for example AWS CodePipeline or Google Cloud Build)"
+   "quote": "for example AWS CodePipeline or Google Cloud Build"
   },
   {
    "name": "CircleCI",
    "plan": "",
    "role": "mention",
-   "quote": "A hosted third-party CI service such as CircleCI"
+   "quote": "A hosted third-party CI service such as CircleCI."
   },
   {
    "name": "semantic-release",
    "plan": "",
-   "role": "mention",
-   "quote": "semantic-release, npm, Poetry, pytest, uv and similar tools are not pipeline alternatives"
+   "role": "example",
+   "quote": "semantic-release, npm, Poetry, pytest, uv and similar tools are not pipeline alternatives."
+  },
+  {
+   "name": "Python-release",
+   "plan": "",
+   "role": "example",
+   "quote": "Release-versioning tool (e.g. semantic-release, Python-release or standard-version)"
+  },
+  {
+   "name": "standard-version",
+   "plan": "",
+   "role": "example",
+   "quote": "Release-versioning tool (e.g. semantic-release, Python-release or standard-version)"
   },
   {
    "name": "npm",
    "plan": "",
-   "role": "mention",
-   "quote": "semantic-release, npm, Poetry, pytest, uv and similar tools are not pipeline alternatives"
+   "role": "example",
+   "quote": "TypeScript toolchain (e.g. npm/pnpm, a test runner, a bundler)"
+  },
+  {
+   "name": "pnpm",
+   "plan": "",
+   "role": "example",
+   "quote": "TypeScript toolchain (e.g. npm/pnpm, a test runner, a bundler)"
+  },
+  {
+   "name": "pip",
+   "plan": "",
+   "role": "example",
+   "quote": "Python toolchain (e.g. pip, Poetry or uv, pytest)"
   },
   {
    "name": "Poetry",
    "plan": "",
-   "role": "mention",
-   "quote": "semantic-release, npm, Poetry, pytest, uv and similar tools are not pipeline alternatives"
-  },
-  {
-   "name": "pytest",
-   "plan": "",
-   "role": "mention",
-   "quote": "semantic-release, npm, Poetry, pytest, uv and similar tools are not pipeline alternatives"
+   "role": "example",
+   "quote": "semantic-release, npm, Poetry, pytest, uv and similar tools are not pipeline alternatives."
   },
   {
    "name": "uv",
    "plan": "",
-   "role": "mention",
-   "quote": "semantic-release, npm, Poetry, pytest, uv and similar tools are not pipeline alternatives"
+   "role": "example",
+   "quote": "semantic-release, npm, Poetry, pytest, uv and similar tools are not pipeline alternatives."
+  },
+  {
+   "name": "pytest",
+   "plan": "",
+   "role": "example",
+   "quote": "semantic-release, npm, Poetry, pytest, uv and similar tools are not pipeline alternatives."
   }
  ],
  "dropped": []

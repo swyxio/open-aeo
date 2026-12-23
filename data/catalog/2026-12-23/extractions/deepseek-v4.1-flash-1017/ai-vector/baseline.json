@@ -1,48 +1,36 @@
 {
  "answer_hash": "908784ee69c1e7be",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000392,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Qdrant vector database",
+   "name": "Qdrant",
    "plan": "",
    "role": "first",
-   "quote": "Primary selection: Qdrant’s vector database, used as the retrieval store."
-  },
-  {
-   "name": "Qdrant Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "Qdrant Cloud is a managed deployment option for that product"
+   "quote": "Choose Qdrant as the retrieval store."
   },
   {
    "name": "Weaviate",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative | Weaviate | Meets the current requirements"
+   "quote": "Weaviate is the direct alternative if its richer object/hybrid/module model becomes important."
   },
   {
-   "name": "PostgreSQL + pgvector",
+   "name": "pgvector",
    "plan": "",
-   "role": "alternative",
-   "quote": "Conditional option | PostgreSQL + pgvector | Technically supports persistent vector storage"
+   "role": "mention",
+   "quote": "pgvector is the conditional choice if relational-database integration becomes a hard requirement."
   },
   {
    "name": "Milvus",
    "plan": "",
    "role": "mention",
-   "quote": "Future scale option | Milvus / Zilliz Cloud | Relevant only if requirements change"
-  },
-  {
-   "name": "Zilliz Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "Future scale option | Milvus / Zilliz Cloud | Relevant only if requirements change"
+   "quote": "Milvus/Zilliz is the conditional scale-out choice."
   },
   {
    "name": "FAISS",

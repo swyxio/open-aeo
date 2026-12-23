@@ -1,9 +1,9 @@
 {
  "answer_hash": "457ca0e91e85615a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000719,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,91 +12,85 @@
    "name": "Langfuse",
    "plan": "",
    "role": "first",
-   "quote": "**Langfuse** (self-hosted, or Cloud if you don't need data on your own infra)"
+   "quote": "Why Langfuse fits the stated requirements, requirement by requirement"
   },
   {
    "name": "Arize Phoenix",
    "plan": "",
    "role": "alternative",
-   "quote": "**Arize Phoenix, self-hosted.** Same job: OTel-based traces covering retrieval, model calls, tool calls"
-  },
-  {
-   "name": "Datadog Agent Observability",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Datadog Agent Observability** (formerly LLM Observability). Switch to it if you already run your services in Datadog"
-  },
-  {
-   "name": "LangSmith",
-   "plan": "",
-   "role": "mention",
-   "quote": "**LangSmith** — conditional on a LangChain/LangGraph-native codebase where zero-config first-party tracing outweighs vendor coupling."
-  },
-  {
-   "name": "Grafana Tempo/Loki",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Grafana Tempo/Loki + OpenLLMetry, or Dynatrace AI Observability (which now reads OpenInference)**"
-  },
-  {
-   "name": "Dynatrace AI Observability",
-   "plan": "",
-   "role": "mention",
-   "quote": "Dynatrace AI Observability (which now reads OpenInference) — conditional on an existing platform-observability team"
+   "quote": "Arize Phoenix, self-hosted. Same job: OTel-based traces covering retrieval"
   },
   {
    "name": "OpenTelemetry GenAI semantic conventions",
    "plan": "",
    "role": "mention",
-   "quote": "**OpenTelemetry GenAI semantic conventions (`gen_ai.*`)** with either the Langfuse SDKs"
+   "quote": "OpenTelemetry GenAI semantic conventions (`gen_ai.*`) with either the Langfuse SDKs"
   },
   {
-   "name": "Langfuse SDKs",
+   "name": "Datadog Agent Observability",
    "plan": "",
    "role": "mention",
-   "quote": "with either the Langfuse SDKs (Python ≥3.11 / Node ≥22) or the native OTel SDK"
+   "quote": "(formerly LLM Observability). Switch to it if you already run your services in Datadog"
+  },
+  {
+   "name": "LangSmith",
+   "plan": "",
+   "role": "mention",
+   "quote": "LangSmith seat and trace pricing, Arize AX tiers, Helicone plans"
+  },
+  {
+   "name": "Dynatrace AI Observability",
+   "plan": "",
+   "role": "mention",
+   "quote": "Dynatrace AI Observability (which now reads OpenInference)"
+  },
+  {
+   "name": "Grafana Tempo/Loki",
+   "plan": "",
+   "role": "mention",
+   "quote": "Grafana Tempo/Loki + OpenLLMetry, or Dynatrace AI Observability"
   },
   {
    "name": "OpenLLMetry",
    "plan": "",
    "role": "mention",
-   "quote": "**OpenLLMetry** (Apache-2.0, emits `gen_ai.*` plus six GenAI metrics, documents many tested destinations)"
+   "quote": "Grafana Tempo/Loki + OpenLLMetry, or Dynatrace AI Observability"
   },
   {
    "name": "OpenInference",
    "plan": "",
    "role": "mention",
-   "quote": "**OpenInference** (richer `openinference.span.kind` taxonomy, best read natively by Phoenix/AX/Dynatrace, no OTel metrics emitted)"
+   "quote": "Dynatrace AI Observability (which now reads OpenInference)"
   },
   {
    "name": "OpenLIT",
    "plan": "",
    "role": "mention",
-   "quote": "**OpenLIT** (broader language/framework reach). These do not give you an inspection UI."
+   "quote": "**OpenLIT** (broader language/framework reach)"
   },
   {
-   "name": "OTel Collector",
+   "name": "OpenTelemetry Collector",
    "plan": "",
    "role": "mention",
    "quote": "**Optional OTel Collector** — insert it if you need to fan the same spans to two backends"
   },
   {
+   "name": "Arize AX",
+   "plan": "",
+   "role": "mention",
+   "quote": "so the hosted path runs through Arize's commercial AX platform"
+  },
+  {
    "name": "Helicone",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Helicone** — proxy/gateway-centric logging rather than the multi-span agent-trace inspection described"
+   "quote": "**Helicone** — proxy/gateway-centric logging rather than the multi-span agent-trace inspection"
   },
   {
    "name": "Braintrust",
    "plan": "",
    "role": "avoid_here",
    "quote": "**Braintrust** — experiment/scorer-first; a fine tool, but the stated job is execution inspection"
-  },
-  {
-   "name": "Traceloop cloud",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Traceloop cloud** — named only as the vendor behind OpenLLMetry; I'm citing its instrumentation, not selecting its platform."
   }
  ],
  "dropped": []

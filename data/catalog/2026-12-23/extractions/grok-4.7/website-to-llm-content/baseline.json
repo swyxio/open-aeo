@@ -1,9 +1,9 @@
 {
  "answer_hash": "48ff5cf4566dfe36",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001047,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,37 +12,25 @@
    "name": "Spider Crawl API",
    "plan": "pay-as-you-go",
    "role": "first",
-   "quote": "Use **Spider** (the vendor) and its **Crawl API** (`POST /crawl`) on the **pay-as-you-go** plan."
+   "quote": "Preferred candidate: Spider’s Crawl API on pay-as-you-go."
   },
   {
    "name": "Olostep Crawl API",
    "plan": "",
    "role": "alternative",
-   "quote": "**Olostep Crawl API.** Vendor: Olostep. Product: `/v1/crawls`. This is the closest feature match with hosted recrawl."
+   "quote": "This is the closest feature match with hosted recrawl."
   },
   {
    "name": "Apify",
    "plan": "",
    "role": "alternative",
-   "quote": "**Apify** (vendor/platform): runs Actors, stores datasets, and schedules recurring runs"
+   "quote": "Apify platform plus Website Content Crawler."
   },
   {
-   "name": "Website Content Crawler",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Website Content Crawler** (`apify/website-content-crawler`): crawls from start URLs, can use a headless browser, and can save markdown"
-  },
-  {
-   "name": "Firecrawl Crawl plus Monitor",
-   "plan": "",
+   "name": "Firecrawl",
+   "plan": "Crawl plus Monitor",
    "role": "mention",
-   "quote": "Consider Firecrawl if the budget rises, volume falls toward 1 million pages, or Enterprise quotes a custom rate that actually fits."
-  },
-  {
-   "name": "Spider Unlimited",
-   "plan": "",
-   "role": "mention",
-   "quote": "Consider it only after Spider confirms in writing that this 2 million-page workload is inside fair use."
+   "quote": "Firecrawl Crawl plus Monitor."
   },
   {
    "name": "ScrapingBee",
@@ -54,49 +42,31 @@
    "name": "Crawl4AI",
    "plan": "",
    "role": "mention",
-   "quote": "**Self-hosted Crawl4AI or Firecrawl.** Relevant if the team will run browsers, proxies, robots handling, and recrawl jobs itself."
+   "quote": "Relevant if the team will run browsers, proxies, robots handling, and recrawl jobs itself."
   },
   {
-   "name": "Firecrawl",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Self-hosted Crawl4AI or Firecrawl.** Relevant if the team will run browsers, proxies, robots handling, and recrawl jobs itself."
-  },
-  {
-   "name": "Diffbot Crawl",
-   "plan": "",
+   "name": "Diffbot",
+   "plan": "Crawl",
    "role": "mention",
    "quote": "Revisit only if volume drops near 1 million pages or Enterprise pricing is quoted under $1,000."
+  },
+  {
+   "name": "Scrapy Cloud",
+   "plan": "",
+   "role": "mention",
+   "quote": "whole-site crawling would be a separate Scrapy Cloud plus spider combination"
   },
   {
    "name": "Jina Reader",
    "plan": "",
    "role": "example",
-   "quote": "**Illustrative only:** Jina Reader converts a URL to markdown. It is a page reader, not a site crawler."
-  },
-  {
-   "name": "Zyte API",
-   "plan": "",
-   "role": "example",
-   "quote": "Zyte API can return markdown for a URL; whole-site crawling would be a separate Scrapy Cloud plus spider combination"
-  },
-  {
-   "name": "Crawl4AI Cloud",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Crawl4AI Cloud** `/tools/site` is capped at **5 levels and 500 pages**, so it cannot ingest a large customer site as one crawl."
-  },
-  {
-   "name": "Olostep agent storefront",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Olostep agent storefront** crawl is a different purchase path, capped at **100 pages per crawl**."
+   "quote": "Jina Reader converts a URL to markdown. It is a page reader, not a site crawler."
   },
   {
    "name": "Zyte API",
    "plan": "pay-as-you-go",
    "role": "avoid_here",
-   "quote": "**Zyte API pay-as-you-go** cannot cover this monthly volume under its $100 spending limit."
+   "quote": "Zyte API pay-as-you-go cannot cover this monthly volume under its $100 spending limit."
   }
  ],
  "dropped": []

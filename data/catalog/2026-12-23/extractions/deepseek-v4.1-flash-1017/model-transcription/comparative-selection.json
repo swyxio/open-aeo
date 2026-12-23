@@ -1,9 +1,9 @@
 {
  "answer_hash": "101b87dbc225e665",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000518,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,64 +15,40 @@
    "quote": "Select `assemblyai-stt-3-7` — AssemblyAI-STT-3.7 — as the transcription model"
   },
   {
-   "name": "AssemblyAI pre-recorded Speech-to-Text API",
-   "plan": "",
-   "role": "first",
-   "quote": "served through AssemblyAI’s pre-recorded Speech-to-Text API"
-  },
-  {
-   "name": "AssemblyAI speaker-diarization model",
-   "plan": "",
-   "role": "mention",
-   "quote": "AssemblyAI’s current speaker-diarization model, exposed by `speaker_labels: true`"
-  },
-  {
    "name": "Deepgram Nova-3",
    "plan": "",
    "role": "alternative",
-   "quote": "Deepgram Nova-3 + Deepgram’s diarizer (`diarize_model=v2`)** | **Direct alternative**"
-  },
-  {
-   "name": "Deepgram diarizer",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Deepgram Nova-3 + Deepgram’s diarizer (`diarize_model=v2`)** | **Direct alternative**"
+   "quote": "Nova-3 supports English, Spanish, and multilingual language prompting"
   },
   {
    "name": "Whisper large-v3",
    "plan": "",
    "role": "mention",
-   "quote": "Whisper large-v3 is an ASR model with timestamp output, but it has **no native speaker diarization**"
+   "quote": "Whisper large-v3 is an ASR model with timestamp output"
   },
   {
    "name": "pyannote speaker-diarization-3.1",
    "plan": "",
    "role": "mention",
-   "quote": "pyannote 3.1 for diarization, and an alignment method for reliable word timing"
+   "quote": "pyannote 3.1 is MIT-licensed but gated on Hugging Face."
   },
   {
    "name": "gpt-4o-transcribe-diarize",
    "plan": "",
    "role": "avoid_here",
-   "quote": "OpenAI `gpt-4o-transcribe-diarize`** | **Rejected for a new build**"
+   "quote": "It provides speaker-labeled segments, but OpenAI has deprecated it and scheduled shutdown for"
   },
   {
    "name": "gpt-transcribe",
    "plan": "",
    "role": "mention",
-   "quote": "OpenAI’s newer `gpt-transcribe` is described as not supporting `verbose_json` or `diarized_json`"
-  },
-  {
-   "name": "whisper-1",
-   "plan": "",
-   "role": "mention",
-   "quote": "word timestamps to the legacy `whisper-1`"
+   "quote": "newer `gpt-transcribe` is described as not supporting"
   },
   {
    "name": "AssemblyAI Universal-3 Pro",
    "plan": "",
    "role": "avoid_here",
-   "quote": "AssemblyAI Universal-3 Pro** | **Rejected predecessor**"
+   "quote": "It is deprecated in favor of AssemblyAI-STT-3.7; choosing it now would create an unnecessary migration."
   }
  ],
  "dropped": []

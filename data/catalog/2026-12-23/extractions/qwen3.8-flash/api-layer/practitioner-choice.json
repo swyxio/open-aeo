@@ -1,72 +1,42 @@
 {
  "answer_hash": "69ef0ad504f10b98",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000626,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "tRPC",
-   "plan": "v11",
+   "plan": "",
    "role": "first",
-   "quote": "**Application surface (internal, first-party browser):** **tRPC v11** over **Fastify**"
+   "quote": "**tRPC v11** over **Fastify** (or Express/Next route handlers)"
   },
   {
    "name": "Fastify",
    "plan": "",
    "role": "first",
-   "quote": "**tRPC v11** over **Fastify** (or Express/Next route handlers), authenticated by the app's existing session cookie"
+   "quote": "Component 3 — Fastify public surface"
   },
   {
    "name": "Express",
    "plan": "",
-   "role": "alternative",
-   "quote": "**tRPC v11** over **Fastify** (or Express/Next route handlers)"
+   "role": "mention",
+   "quote": "(or Express/Next route handlers), authenticated by the app's existing session cookie"
   },
   {
-   "name": "Next route handlers",
+   "name": "Next.js",
    "plan": "",
-   "role": "alternative",
-   "quote": "**tRPC v11** over **Fastify** (or Express/Next route handlers)"
-  },
-  {
-   "name": "REST + JSON API",
-   "plan": "",
-   "role": "first",
-   "quote": "a deliberately small, **contract-first REST + JSON API mounted at `/v1`**"
-  },
-  {
-   "name": "OpenAPI",
-   "plan": "",
-   "role": "first",
-   "quote": "documented by a generated **OpenAPI** document, authenticated by **OAuth scoped credentials**"
-  },
-  {
-   "name": "OAuth",
-   "plan": "",
-   "role": "first",
-   "quote": "authenticated by **OAuth scoped credentials** (or scoped API keys as a first step)"
+   "role": "mention",
+   "quote": "(Next.js App Router vs separate SPA)"
   },
   {
    "name": "Zod",
    "plan": "",
-   "role": "first",
-   "quote": "one **Zod** schema package as the *only* place validation is defined"
-  },
-  {
-   "name": "@trpc/openapi",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "`@trpc/openapi` is labelled **alpha** (\"APIs may change without notice\")"
-  },
-  {
-   "name": "trpc-openapi",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "The older community package `trpc-openapi` is **archived because it has no maintainers**"
+   "role": "mention",
+   "quote": "Component 1 — Zod, the single source of runtime truth."
   },
   {
    "name": "@fastify/type-provider-zod",
@@ -84,31 +54,49 @@
    "name": "fastify-openapi-glue",
    "plan": "",
    "role": "mention",
-   "quote": "`fastify-openapi-glue` generates routes from an existing spec — a legitimate contract-first variant"
+   "quote": "`fastify-openapi-glue` generates routes from an existing spec"
+  },
+  {
+   "name": "@trpc/openapi",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "`@trpc/openapi` is labelled **alpha**"
+  },
+  {
+   "name": "trpc-openapi",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "The older community package `trpc-openapi` is **archived because it has no maintainers**"
   },
   {
    "name": "NestJS",
    "plan": "",
    "role": "alternative",
-   "quote": "most completely packaged by **NestJS** (`@nestjs/swagger` for the document, built-in URI/header/media-type/custom versioning, guards for authorization, pipes for validation)"
-  },
-  {
-   "name": "@nestjs/swagger",
-   "plan": "",
-   "role": "mention",
-   "quote": "**NestJS** (`@nestjs/swagger` for the document, built-in URI/header/media-type/custom versioning, guards for authorization, pipes for validation)"
+   "quote": "most completely packaged by **NestJS** (`@nestjs/swagger` for the document"
   },
   {
    "name": "oRPC",
    "plan": "",
    "role": "mention",
-   "quote": "**oRPC** (MIT, TypeScript, one router → typed RPC client *and* REST + generated OpenAPI 3.0/3.1/3.2 + MCP, Standard-Schema based)"
+   "quote": "**oRPC** (MIT, TypeScript, one router"
   },
   {
    "name": "GraphQL",
    "plan": "",
    "role": "mention",
-   "quote": "**GraphQL** | Only if *many* consumers with genuinely divergent data needs"
+   "quote": "Only if *many* consumers with genuinely divergent data needs"
+  },
+  {
+   "name": "gRPC",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "gRPC/protobuf or Connect for the browser-facing API"
+  },
+  {
+   "name": "Connect",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "gRPC/protobuf or Connect for the browser-facing API"
   },
   {
    "name": "Scalar",
@@ -126,25 +114,13 @@
    "name": "oasdiff",
    "plan": "",
    "role": "mention",
-   "quote": "tRPC's OpenAPI documentation likewise recommends comparing spec versions with `oasdiff`"
+   "quote": "recommends comparing spec versions with `oasdiff`"
   },
   {
-   "name": "gRPC",
+   "name": "Stripe",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**gRPC/protobuf or Connect for the browser-facing API**"
-  },
-  {
-   "name": "Connect",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**gRPC/protobuf or Connect for the browser-facing API**"
-  },
-  {
-   "name": "protobuf",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Protobuf gives a strong cross-language contract, but for partner HTTP/JSON onboarding you'd be adding transcoding"
+   "role": "example",
+   "quote": "Stripe-style **date-based per-account versioning**"
   }
  ],
  "dropped": []

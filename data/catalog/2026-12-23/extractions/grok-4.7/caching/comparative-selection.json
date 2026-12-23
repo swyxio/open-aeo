@@ -1,9 +1,9 @@
 {
  "answer_hash": "cfa1b96aa34aed3a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000498,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -17,62 +17,62 @@
   {
    "name": "Redis Open Source",
    "plan": "",
-   "role": "alternative",
-   "quote": "Redis Open Source remains a compatible engine in the same class"
+   "role": "mention",
+   "quote": "Redis Open Source remains a compatible engine in the same class."
   },
   {
    "name": "Memcached",
    "plan": "",
    "role": "alternative",
-   "quote": "Memcached is a direct alternative that can also meet the current TTL-cache job"
+   "quote": "Memcached is a **direct alternative** that can also meet the current TTL-cache job."
   },
   {
-   "name": "Caffeine",
+   "name": "Dragonfly",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "In-process cache only (for example Caffeine in Java) | Rejected as the complete solution"
+   "role": "example",
+   "quote": "Dragonfly or other Redis-protocol servers"
   },
   {
    "name": "Hazelcast",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Distributed data grid (Hazelcast-style) | Illustrative / rejected for now"
+   "quote": "**Distributed data grid** (Hazelcast-style)"
   },
   {
-   "name": "Dragonfly",
+   "name": "Caffeine",
    "plan": "",
-   "role": "mention",
-   "quote": "Dragonfly or other Redis-protocol servers | Illustrative compatible engines"
+   "role": "avoid_here",
+   "quote": "**In-process cache only** (for example Caffeine in Java)"
   },
   {
    "name": "Amazon ElastiCache",
    "plan": "",
    "role": "mention",
-   "quote": "Amazon ElastiCache, which AWS documents as supporting Valkey, Redis OSS, and Memcached"
+   "quote": "**Amazon ElastiCache**, which AWS documents as supporting Valkey, Redis OSS, and Memcached"
   },
   {
    "name": "Google Cloud Memorystore for Valkey",
    "plan": "",
    "role": "mention",
-   "quote": "Google Cloud Memorystore for Valkey, documented as managed Valkey with optional replicas"
+   "quote": "**Google Cloud Memorystore for Valkey**, documented as managed Valkey with optional replicas."
+  },
+  {
+   "name": "Memorystore for Memcached",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "On Google Cloud, Memorystore for Memcached is a weaker managed path"
   },
   {
    "name": "Azure Managed Redis",
    "plan": "",
    "role": "mention",
-   "quote": "Azure Managed Redis, which Microsoft documents as its current managed Redis cache"
+   "quote": "**Azure Managed Redis**, which Microsoft documents as its current managed Redis cache"
   },
   {
    "name": "Azure Cache for Redis",
    "plan": "",
-   "role": "avoid",
-   "quote": "Azure Cache for Redis is on a retirement timeline"
-  },
-  {
-   "name": "Memorystore for Memcached",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Memorystore for Memcached is a weaker managed path"
+   "role": "avoid_here",
+   "quote": "Azure Cache for Redis is on a retirement timeline, with Microsoft recommending Azure Managed Redis."
   }
  ],
  "dropped": []

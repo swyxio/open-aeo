@@ -1,9 +1,9 @@
 {
  "answer_hash": "a32859d5fde3e784",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000675,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,115 +18,109 @@
    "name": "WebSockets",
    "plan": "",
    "role": "alternative",
-   "quote": "Self-hosted WebSockets. Examples are Socket.IO, or framework-native channels"
+   "quote": "Without a framework-native channel, WebSockets add reconnect and resume work for a capability you don't need."
   },
   {
    "name": "Socket.IO",
    "plan": "",
-   "role": "example",
+   "role": "alternative",
    "quote": "Examples are Socket.IO, or framework-native channels such as Phoenix Channels"
   },
   {
    "name": "Phoenix Channels",
    "plan": "",
-   "role": "example",
-   "quote": "framework-native channels such as Phoenix Channels, Rails Action Cable"
+   "role": "alternative",
+   "quote": "Phoenix Channels, Rails Action Cable, ASP.NET SignalR and Django Channels"
   },
   {
    "name": "Rails Action Cable",
    "plan": "",
-   "role": "example",
-   "quote": "Rails Action Cable, ASP.NET SignalR and Django Channels"
+   "role": "alternative",
+   "quote": "Phoenix Channels, Rails Action Cable, ASP.NET SignalR and Django Channels"
   },
   {
    "name": "ASP.NET SignalR",
    "plan": "",
-   "role": "example",
-   "quote": "ASP.NET SignalR and Django Channels. If your framework ships one of these"
+   "role": "alternative",
+   "quote": "Phoenix Channels, Rails Action Cable, ASP.NET SignalR and Django Channels"
   },
   {
    "name": "Django Channels",
    "plan": "",
-   "role": "example",
-   "quote": "Django Channels. If your framework ships one of these, using it is as good as SSE"
+   "role": "alternative",
+   "quote": "Phoenix Channels, Rails Action Cable, ASP.NET SignalR and Django Channels"
   },
   {
    "name": "Ably",
    "plan": "",
-   "role": "example",
-   "quote": "Examples are Ably, Pusher Channels, PubNub, Azure Web PubSub"
+   "role": "alternative",
+   "quote": "Examples are Ably, Pusher Channels, PubNub, Azure Web PubSub, AWS AppSync Events and Supabase Realtime"
   },
   {
-   "name": "Pusher Channels",
-   "plan": "",
-   "role": "example",
-   "quote": "Examples are Ably, Pusher Channels, PubNub, Azure Web PubSub"
+   "name": "Pusher",
+   "plan": "Channels",
+   "role": "alternative",
+   "quote": "Examples are Ably, Pusher Channels, PubNub, Azure Web PubSub, AWS AppSync Events and Supabase Realtime"
   },
   {
    "name": "PubNub",
    "plan": "",
-   "role": "example",
-   "quote": "Pusher Channels, PubNub, Azure Web PubSub, AWS AppSync Events"
+   "role": "alternative",
+   "quote": "Examples are Ably, Pusher Channels, PubNub, Azure Web PubSub, AWS AppSync Events and Supabase Realtime"
   },
   {
    "name": "Azure Web PubSub",
    "plan": "",
-   "role": "example",
-   "quote": "PubNub, Azure Web PubSub, AWS AppSync Events and Supabase Realtime"
+   "role": "alternative",
+   "quote": "Examples are Ably, Pusher Channels, PubNub, Azure Web PubSub, AWS AppSync Events and Supabase Realtime"
   },
   {
    "name": "AWS AppSync Events",
    "plan": "",
-   "role": "example",
-   "quote": "Azure Web PubSub, AWS AppSync Events and Supabase Realtime"
+   "role": "alternative",
+   "quote": "Examples are Ably, Pusher Channels, PubNub, Azure Web PubSub, AWS AppSync Events and Supabase Realtime"
   },
   {
    "name": "Supabase Realtime",
    "plan": "",
-   "role": "example",
-   "quote": "AWS AppSync Events and Supabase Realtime. Self-hosted brokers such as Centrifugo"
+   "role": "alternative",
+   "quote": "Examples are Ably, Pusher Channels, PubNub, Azure Web PubSub, AWS AppSync Events and Supabase Realtime"
   },
   {
    "name": "Centrifugo",
    "plan": "",
-   "role": "example",
-   "quote": "Self-hosted brokers such as Centrifugo or Mercure sit between this and doing it yourself"
+   "role": "mention",
+   "quote": "Self-hosted brokers such as Centrifugo or Mercure sit between this and doing it yourself."
   },
   {
    "name": "Mercure",
    "plan": "",
-   "role": "example",
-   "quote": "Self-hosted brokers such as Centrifugo or Mercure sit between this and doing it yourself"
-  },
-  {
-   "name": "Redis pub/sub",
-   "plan": "",
    "role": "mention",
-   "quote": "Redis pub/sub and Postgres `LISTEN/NOTIFY` are illustrative examples, not selections"
-  },
-  {
-   "name": "Postgres LISTEN/NOTIFY",
-   "plan": "",
-   "role": "mention",
-   "quote": "Redis pub/sub and Postgres `LISTEN/NOTIFY` are illustrative examples, not selections"
+   "quote": "Self-hosted brokers such as Centrifugo or Mercure sit between this and doing it yourself."
   },
   {
    "name": "Web Push",
    "plan": "",
    "role": "mention",
-   "quote": "Web Push (Push API with VAPID, or FCM). This reaches users with no tab open"
+   "quote": "Web Push (Push API with VAPID, or FCM)"
   },
   {
-   "name": "Push API",
+   "name": "Firebase Cloud Messaging",
    "plan": "",
    "role": "mention",
    "quote": "Web Push (Push API with VAPID, or FCM)"
   },
   {
-   "name": "FCM",
+   "name": "Redis pub/sub",
    "plan": "",
-   "role": "mention",
-   "quote": "Web Push (Push API with VAPID, or FCM)"
+   "role": "example",
+   "quote": "Redis pub/sub and Postgres `LISTEN/NOTIFY` are illustrative examples"
+  },
+  {
+   "name": "Postgres LISTEN/NOTIFY",
+   "plan": "",
+   "role": "example",
+   "quote": "Redis pub/sub and Postgres `LISTEN/NOTIFY` are illustrative examples"
   },
   {
    "name": "Kafka",
@@ -144,43 +138,43 @@
    "name": "Yjs",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Yjs, Liveblocks or other CRDT sync. These are for collaborative editing"
+   "quote": "Yjs, Liveblocks or other CRDT sync. These are for collaborative editing."
   },
   {
    "name": "Liveblocks",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Yjs, Liveblocks or other CRDT sync. These are for collaborative editing"
+   "quote": "Yjs, Liveblocks or other CRDT sync. These are for collaborative editing."
   },
   {
    "name": "WebRTC",
    "plan": "",
    "role": "avoid_here",
-   "quote": "WebRTC or LiveKit. These are for media transport"
+   "quote": "WebRTC or LiveKit. These are for media transport."
   },
   {
    "name": "LiveKit",
    "plan": "",
    "role": "avoid_here",
-   "quote": "WebRTC or LiveKit. These are for media transport"
+   "quote": "WebRTC or LiveKit. These are for media transport."
   },
   {
    "name": "Firestore",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Firestore or Firebase Realtime Database listeners. These couple you to a vendor's data store"
+   "quote": "Firestore or Firebase Realtime Database listeners."
   },
   {
    "name": "Firebase Realtime Database",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Firestore or Firebase Realtime Database listeners. These couple you to a vendor's data store"
+   "quote": "Firestore or Firebase Realtime Database listeners."
   },
   {
    "name": "GraphQL subscriptions",
    "plan": "",
    "role": "avoid_here",
-   "quote": "GraphQL subscriptions. These make sense only if the API is already GraphQL"
+   "quote": "GraphQL subscriptions. These make sense only if the API is already GraphQL."
   }
  ],
  "dropped": []

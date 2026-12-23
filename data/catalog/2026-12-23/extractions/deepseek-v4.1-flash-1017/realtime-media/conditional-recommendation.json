@@ -1,9 +1,9 @@
 {
  "answer_hash": "fd32626fe039e68c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000413,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,13 @@
    "name": "LiveKit Cloud",
    "plan": "Ship",
    "role": "first",
-   "quote": "Use LiveKit Cloud as the audio transport and session layer — the Ship plan at $50/month to start"
+   "quote": "Use LiveKit Cloud as the audio transport and session layer"
+  },
+  {
+   "name": "Daily",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Switch to Daily if (a) you want zero concurrency-plan negotiation at any scale"
   },
   {
    "name": "Pipecat Cloud",
@@ -21,13 +27,25 @@
    "quote": "if you deploy to Pipecat Cloud, Daily WebRTC voice transport for 1:1 sessions is included free"
   },
   {
-   "name": "Twilio Media Streams",
+   "name": "LiveKit Agents",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Twilio Media Streams — rejected for this scenario. It's a PSTN media bridge"
+   "role": "mention",
+   "quote": "Choose your agent framework (LiveKit Agents, Pipecat, or a roll-your-own pipeline) separately"
   },
   {
-   "name": "Agora",
+   "name": "Pipecat",
+   "plan": "",
+   "role": "mention",
+   "quote": "Choose your agent framework (LiveKit Agents, Pipecat, or a roll-your-own pipeline) separately"
+  },
+  {
+   "name": "LiveKit SIP",
+   "plan": "",
+   "role": "mention",
+   "quote": "LiveKit SIP is $0.004/min third-party SIP on Ship"
+  },
+  {
+   "name": "Agora RTC",
    "plan": "",
    "role": "mention",
    "quote": "Agora's raw RTC is a legitimate APAC-heavy/mobile transport with very dense edge coverage"
@@ -39,16 +57,10 @@
    "quote": "bundles the ASR/LLM/TTS and turn logic at $0.10/min flat even if you bring your own keys"
   },
   {
-   "name": "LiveKit OSS",
+   "name": "Twilio Media Streams",
    "plan": "",
-   "role": "mention",
-   "quote": "Self-hosted LiveKit OSS / mediasoup — conditional. Pick this over LiveKit Cloud only if data residency"
-  },
-  {
-   "name": "mediasoup",
-   "plan": "",
-   "role": "mention",
-   "quote": "Self-hosted LiveKit OSS / mediasoup — conditional. Pick this over LiveKit Cloud only if data residency"
+   "role": "avoid_here",
+   "quote": "Twilio Media Streams — rejected for this scenario"
   },
   {
    "name": "Pipecat SmallWebRTC",
@@ -57,43 +69,41 @@
    "quote": "Pipecat SmallWebRTC — dev/prototype only, not a 100-session production answer"
   },
   {
+   "name": "LiveKit OSS",
+   "plan": "self-hosted",
+   "role": "mention",
+   "quote": "Self-hosted LiveKit OSS / mediasoup — conditional"
+  },
+  {
+   "name": "mediasoup",
+   "plan": "",
+   "role": "mention",
+   "quote": "Self-hosted LiveKit OSS / mediasoup — conditional"
+  },
+  {
    "name": "Cloudflare Realtime SFU",
    "plan": "",
    "role": "mention",
-   "quote": "Cloudflare Realtime SFU — watch item, not now. Attractive economics (egress-based billing, 330+ cities)"
+   "quote": "Cloudflare Realtime SFU — watch item, not now"
   },
   {
    "name": "Vapi",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Vapi, Retell, SignalWire AI Agents — rejected. Complete agent/call-center products"
+   "quote": "Vapi, Retell, SignalWire AI Agents — rejected"
   },
   {
    "name": "Retell",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Vapi, Retell, SignalWire AI Agents — rejected. Complete agent/call-center products"
+   "quote": "Vapi, Retell, SignalWire AI Agents — rejected"
   },
   {
    "name": "SignalWire AI Agents",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Vapi, Retell, SignalWire AI Agents — rejected. Complete agent/call-center products"
-  },
-  {
-   "name": "LiveKit SIP",
-   "plan": "",
-   "role": "mention",
-   "quote": "add Twilio or LiveKit SIP as a second path (LiveKit SIP is $0.004/min third-party SIP on Ship)"
+   "quote": "Vapi, Retell, SignalWire AI Agents — rejected"
   }
  ],
- "dropped": [
-  {
-   "name": "Daily",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Daily (WebRTC infrastructure, pay-as-you-go... up to 100,000 simultaneous sessions with a card on file)",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

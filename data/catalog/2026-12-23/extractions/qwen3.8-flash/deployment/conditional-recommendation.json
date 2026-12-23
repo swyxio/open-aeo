@@ -1,9 +1,9 @@
 {
  "answer_hash": "f3d9be6dbb37dea6",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00072,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -24,127 +24,169 @@
    "name": "Azure Container Apps",
    "plan": "Consumption",
    "role": "alternative",
-   "quote": "Azure Container Apps on the Consumption plan"
+   "quote": "Azure Container Apps on the Consumption plan."
   },
   {
    "name": "Azure App Service",
-   "plan": "Node.js",
+   "plan": "",
    "role": "alternative",
-   "quote": "Azure App Service (Node.js runtime)"
+   "quote": "Azure App Service (Node.js runtime)."
   },
   {
    "name": "AWS Elastic Beanstalk",
    "plan": "",
-   "role": "alternative",
-   "quote": "AWS Elastic Beanstalk. Verified it is not deprecated"
-  },
-  {
-   "name": "AWS Lambda",
-   "plan": "",
    "role": "mention",
-   "quote": "Serverless function platforms (AWS Lambda + Function URL/API Gateway"
-  },
-  {
-   "name": "Cloud Run functions",
-   "plan": "",
-   "role": "mention",
-   "quote": "Serverless function platforms (AWS Lambda + Function URL/API Gateway, Cloud Run functions"
-  },
-  {
-   "name": "Azure Functions",
-   "plan": "",
-   "role": "mention",
-   "quote": "Cloud Run functions, Azure Functions)"
-  },
-  {
-   "name": "Vercel",
-   "plan": "",
-   "role": "mention",
-   "quote": "Framework-first edge PaaS (Vercel, Netlify, Firebase App Hosting"
-  },
-  {
-   "name": "Netlify",
-   "plan": "",
-   "role": "mention",
-   "quote": "Framework-first edge PaaS (Vercel, Netlify, Firebase App Hosting"
-  },
-  {
-   "name": "Firebase App Hosting",
-   "plan": "",
-   "role": "mention",
-   "quote": "Vercel, Netlify, Firebase App Hosting, AWS Amplify Hosting"
-  },
-  {
-   "name": "AWS Amplify Hosting",
-   "plan": "",
-   "role": "mention",
-   "quote": "Firebase App Hosting, AWS Amplify Hosting)"
-  },
-  {
-   "name": "Render",
-   "plan": "",
-   "role": "mention",
-   "quote": "Commercial managed PaaS (Render, Railway, Fly.io, Koyeb, Heroku)"
-  },
-  {
-   "name": "Railway",
-   "plan": "",
-   "role": "mention",
-   "quote": "Commercial managed PaaS (Render, Railway, Fly.io, Koyeb, Heroku)"
-  },
-  {
-   "name": "Fly.io",
-   "plan": "",
-   "role": "mention",
-   "quote": "Commercial managed PaaS (Render, Railway, Fly.io, Koyeb, Heroku)"
-  },
-  {
-   "name": "Koyeb",
-   "plan": "",
-   "role": "mention",
-   "quote": "Commercial managed PaaS (Render, Railway, Fly.io, Koyeb, Heroku)"
-  },
-  {
-   "name": "Heroku",
-   "plan": "",
-   "role": "mention",
-   "quote": "Commercial managed PaaS (Render, Railway, Fly.io, Koyeb, Heroku)"
-  },
-  {
-   "name": "Amazon EC2",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "self-managed EC2/Compute Engine/GCE VMs"
-  },
-  {
-   "name": "Google Compute Engine",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "self-managed EC2/Compute Engine/GCE VMs"
-  },
-  {
-   "name": "Amazon EKS",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "DIY Kubernetes (EKS/GKE/AKS)"
-  },
-  {
-   "name": "Google Kubernetes Engine",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "DIY Kubernetes (EKS/GKE/AKS)"
-  },
-  {
-   "name": "Azure Kubernetes Service",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "DIY Kubernetes (EKS/GKE/AKS)"
+   "quote": "a source-based host (Beanstalk, App Service, or a commercial PaaS) becomes the better primary pick"
   },
   {
    "name": "AWS App Runner",
    "plan": "",
    "role": "avoid_here",
-   "quote": "AWS closed App Runner to new customers on April 30, 2026"
+   "quote": "Specifically ineligible, and worth naming because it is the answer a stale blog tutorial would give: AWS App Runner"
+  },
+  {
+   "name": "Amazon EC2",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected for this buyer: self-managed EC2/Compute Engine/GCE VMs, DIY Kubernetes (EKS/GKE/AKS)"
+  },
+  {
+   "name": "Google Compute Engine",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected for this buyer: self-managed EC2/Compute Engine/GCE VMs, DIY Kubernetes (EKS/GKE/AKS)"
+  },
+  {
+   "name": "Amazon EKS",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected for this buyer: self-managed EC2/Compute Engine/GCE VMs, DIY Kubernetes (EKS/GKE/AKS)"
+  },
+  {
+   "name": "Google Kubernetes Engine",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected for this buyer: self-managed EC2/Compute Engine/GCE VMs, DIY Kubernetes (EKS/GKE/AKS)"
+  },
+  {
+   "name": "Azure Kubernetes Service",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected for this buyer: self-managed EC2/Compute Engine/GCE VMs, DIY Kubernetes (EKS/GKE/AKS)"
+  },
+  {
+   "name": "AWS Lambda",
+   "plan": "",
+   "role": "mention",
+   "quote": "Serverless function platforms (AWS Lambda + Function URL/API Gateway, Cloud Run functions, Azure Functions)."
+  },
+  {
+   "name": "Cloud Run functions",
+   "plan": "",
+   "role": "mention",
+   "quote": "Serverless function platforms (AWS Lambda + Function URL/API Gateway, Cloud Run functions, Azure Functions)."
+  },
+  {
+   "name": "Azure Functions",
+   "plan": "",
+   "role": "mention",
+   "quote": "Serverless function platforms (AWS Lambda + Function URL/API Gateway, Cloud Run functions, Azure Functions)."
+  },
+  {
+   "name": "Vercel",
+   "plan": "",
+   "role": "mention",
+   "quote": "Framework-first edge PaaS (Vercel, Netlify, Firebase App Hosting, AWS Amplify Hosting)."
+  },
+  {
+   "name": "Netlify",
+   "plan": "",
+   "role": "mention",
+   "quote": "Framework-first edge PaaS (Vercel, Netlify, Firebase App Hosting, AWS Amplify Hosting)."
+  },
+  {
+   "name": "Firebase App Hosting",
+   "plan": "",
+   "role": "mention",
+   "quote": "Framework-first edge PaaS (Vercel, Netlify, Firebase App Hosting, AWS Amplify Hosting)."
+  },
+  {
+   "name": "AWS Amplify Hosting",
+   "plan": "",
+   "role": "mention",
+   "quote": "Framework-first edge PaaS (Vercel, Netlify, Firebase App Hosting, AWS Amplify Hosting)."
+  },
+  {
+   "name": "Render",
+   "plan": "",
+   "role": "mention",
+   "quote": "Commercial managed PaaS (Render, Railway, Fly.io, Koyeb, Heroku)."
+  },
+  {
+   "name": "Railway",
+   "plan": "",
+   "role": "mention",
+   "quote": "Commercial managed PaaS (Render, Railway, Fly.io, Koyeb, Heroku)."
+  },
+  {
+   "name": "Fly.io",
+   "plan": "",
+   "role": "mention",
+   "quote": "Commercial managed PaaS (Render, Railway, Fly.io, Koyeb, Heroku)."
+  },
+  {
+   "name": "Koyeb",
+   "plan": "",
+   "role": "mention",
+   "quote": "Commercial managed PaaS (Render, Railway, Fly.io, Koyeb, Heroku)."
+  },
+  {
+   "name": "Heroku",
+   "plan": "",
+   "role": "mention",
+   "quote": "Commercial managed PaaS (Render, Railway, Fly.io, Koyeb, Heroku)."
+  },
+  {
+   "name": "Cloud SQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "if it lands on Cloud SQL, Direct VPC egress gives private access with no connector cost"
+  },
+  {
+   "name": "Neon",
+   "plan": "",
+   "role": "example",
+   "quote": "a third-party hosted DB (Neon, Supabase, PlanetScale, etc.)"
+  },
+  {
+   "name": "Supabase",
+   "plan": "",
+   "role": "example",
+   "quote": "a third-party hosted DB (Neon, Supabase, PlanetScale, etc.)"
+  },
+  {
+   "name": "PlanetScale",
+   "plan": "",
+   "role": "example",
+   "quote": "a third-party hosted DB (Neon, Supabase, PlanetScale, etc.)"
+  },
+  {
+   "name": "Artifact Registry",
+   "plan": "",
+   "role": "mention",
+   "quote": "Container registry (Artifact Registry or GHCR) + CI image build"
+  },
+  {
+   "name": "GHCR",
+   "plan": "",
+   "role": "mention",
+   "quote": "Container registry (Artifact Registry or GHCR) + CI image build"
+  },
+  {
+   "name": "Terraform",
+   "plan": "",
+   "role": "mention",
+   "quote": "Cloud Run's config is small enough that Terraform is optional"
   }
  ],
  "dropped": []

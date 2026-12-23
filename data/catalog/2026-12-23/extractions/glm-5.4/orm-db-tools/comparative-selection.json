@@ -1,9 +1,9 @@
 {
  "answer_hash": "5f62c74099239db0",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.001743,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,31 @@
    "name": "Drizzle ORM",
    "plan": "",
    "role": "first",
-   "quote": "Drizzle ORM as the primary choice"
+   "quote": "Recommendation: Drizzle ORM as the primary choice, with Kysely as a co-primary query-builder alternative"
+  },
+  {
+   "name": "drizzle-kit",
+   "plan": "",
+   "role": "mention",
+   "quote": "`drizzle-kit` generates migrations from the schema definitions"
   },
   {
    "name": "Kysely",
    "plan": "",
    "role": "first",
-   "quote": "with Kysely as a co-primary query-builder alternative"
+   "quote": "Kysely has the strongest type inference and gives full SQL control"
+  },
+  {
+   "name": "node-pg-migrate",
+   "plan": "",
+   "role": "example",
+   "quote": "a standalone migration runner such as node-pg-migrate"
   },
   {
    "name": "Prisma ORM",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that meets the requirements: Prisma ORM"
+   "quote": "Prisma meets both requirements: a schema file generates a typed client"
   },
   {
    "name": "MikroORM",
@@ -37,18 +49,6 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "TypeORM is included only to mark it as rejected"
-  },
-  {
-   "name": "node-pg-migrate",
-   "plan": "",
-   "role": "example",
-   "quote": "a standalone migration runner such as node-pg-migrate"
-  },
-  {
-   "name": "drizzle-kit",
-   "plan": "",
-   "role": "mention",
-   "quote": "`drizzle-kit` generates migrations from the schema definitions"
   }
  ],
  "dropped": []

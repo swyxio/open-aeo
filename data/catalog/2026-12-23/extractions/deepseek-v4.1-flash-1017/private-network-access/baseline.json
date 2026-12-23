@@ -1,9 +1,9 @@
 {
  "answer_hash": "2c46ed261cd4fb8c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000446,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,43 +12,43 @@
    "name": "Cloudflare One",
    "plan": "Zero Trust Free",
    "role": "first",
-   "quote": "Choose Cloudflare One (Cloudflare's Zero Trust platform), on the Zero Trust Free plan."
+   "quote": "Choose Cloudflare One (Cloudflare's Zero Trust platform), on the Zero Trust Free plan"
   },
   {
    "name": "Cloudflare Access",
    "plan": "",
    "role": "mention",
-   "quote": "Cloudflare Access | The ZTNA policy engine: identity + group + device-posture rules"
+   "quote": "The ZTNA policy engine: identity + group + device-posture rules in front of each dashboard"
   },
   {
    "name": "Cloudflare Tunnel",
    "plan": "",
    "role": "mention",
-   "quote": "Cloudflare Tunnel (`cloudflared`) | Outbound-only connector in your cloud VPC"
+   "quote": "Outbound-only connector in your cloud VPC and on one always-on machine in the office"
   },
   {
-   "name": "Cloudflare One Client",
+   "name": "Cloudflare One Client / WARP",
    "plan": "",
    "role": "mention",
-   "quote": "Cloudflare One Client / WARP | End-user client that carries traffic to Tunnel-published private ranges"
+   "quote": "End-user client that carries traffic to Tunnel-published private ranges"
   },
   {
    "name": "Access for Infrastructure",
    "plan": "",
    "role": "mention",
-   "quote": "Access for Infrastructure | The SSH-specific piece: short-lived certificates, per-target/per-username policy"
+   "quote": "The SSH-specific piece: short-lived certificates, per-target/per-username policy"
   },
   {
    "name": "Twingate",
-   "plan": "Teams",
+   "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative (meets most, fails the SSH-audit requirement): Twingate."
+   "quote": "Direct alternative (meets most, fails the SSH-audit requirement): Twingate"
   },
   {
    "name": "Tailscale",
    "plan": "Standard",
    "role": "alternative",
-   "quote": "Direct alternative (meets everything except the recording requirement and the budget at that tier): Tailscale."
+   "quote": "Direct alternative (meets everything except the recording requirement and the budget at that tier): Tailscale"
   },
   {
    "name": "Tailscale PAM",
@@ -60,49 +60,43 @@
    "name": "Border0",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional future option, not a current pick: Border0."
+   "quote": "Conditional future option, not a current pick: Border0"
   },
   {
-   "name": "Teleport Enterprise",
-   "plan": "",
+   "name": "Teleport",
+   "plan": "Enterprise",
    "role": "avoid_here",
-   "quote": "Rejected on cost: Teleport Enterprise and StrongDM."
+   "quote": "Rejected on cost: Teleport Enterprise and StrongDM"
   },
   {
    "name": "StrongDM",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected on cost: Teleport Enterprise and StrongDM."
-  },
-  {
-   "name": "Teleport Community Edition",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Teleport's free Community Edition does not include Google Workspace SSO"
+   "quote": "Rejected on cost: Teleport Enterprise and StrongDM"
   },
   {
    "name": "Pomerium",
    "plan": "",
-   "role": "example",
-   "quote": "Illustrative only, not selections: Pomerium, NetBird, Firezone, ZeroTier."
-  },
-  {
-   "name": "NetBird",
-   "plan": "",
-   "role": "example",
-   "quote": "Illustrative only, not selections: Pomerium, NetBird, Firezone, ZeroTier."
+   "role": "avoid_here",
+   "quote": "Pomerium and Firezone can be self-hosted and cheap on licence, but they shift the operational burden onto you"
   },
   {
    "name": "Firezone",
    "plan": "",
-   "role": "example",
-   "quote": "Illustrative only, not selections: Pomerium, NetBird, Firezone, ZeroTier."
+   "role": "avoid_here",
+   "quote": "Pomerium and Firezone can be self-hosted and cheap on licence, but they shift the operational burden onto you"
+  },
+  {
+   "name": "NetBird",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "ZeroTier/NetBird are overlay networks, not policy-and-audit access products"
   },
   {
    "name": "ZeroTier",
    "plan": "",
-   "role": "example",
-   "quote": "Illustrative only, not selections: Pomerium, NetBird, Firezone, ZeroTier."
+   "role": "avoid_here",
+   "quote": "ZeroTier/NetBird are overlay networks, not policy-and-audit access products"
   }
  ],
  "dropped": []

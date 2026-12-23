@@ -1,9 +1,9 @@
 {
  "answer_hash": "7a2f237ec85bc717",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00112,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,97 +12,97 @@
    "name": "Depot Container Builds",
    "plan": "Startup",
    "role": "first",
-   "quote": "Add **Depot Container Builds** (by **Depot**, `depot.dev`) on the **Depot Startup plan**"
+   "quote": "Recommending the Startup plan here is solely to get the Container Builds allowance"
   },
   {
    "name": "Docker Build Cloud",
-   "plan": "Docker Team",
+   "plan": "Team",
    "role": "alternative",
-   "quote": "**Docker Build Cloud** (Vendor: **Docker, Inc.**; Component: **Docker Build Cloud**; Plan: **Docker Team** or **Docker Business**)"
-  },
-  {
-   "name": "Docker Build Cloud",
-   "plan": "Docker Business",
-   "role": "alternative",
-   "quote": "**Docker Business** is **$24/user/month** with **1,500 pooled minutes/month**"
-  },
-  {
-   "name": "Namespace Remote Docker Builders",
-   "plan": "Developer PAYG",
-   "role": "alternative",
-   "quote": "**Namespace Remote Docker Builders** (Vendor: **Namespace Labs**, `namespace.so`; Component: **Remote Docker Builders**; Plan: **Developer PAYG**"
+   "quote": "Bundled into Docker subscriptions rather than sold standalone"
   },
   {
    "name": "Namespace Remote Docker Builders",
    "plan": "Team",
    "role": "alternative",
-   "quote": "**Team** ($100/month for 100,000 unit-minutes and ~1,000 Docker builds)"
+   "quote": "Can be used standalone from standard GitHub-hosted runners via"
   },
   {
-   "name": "Namespace Remote Docker Builders",
-   "plan": "Business",
-   "role": "alternative",
-   "quote": "**Business** ($250/month for 250,000 unit-minutes and ~2,500 Docker builds)"
-  },
-  {
-   "name": "GitHub Actions Native Larger Runners",
+   "name": "GitHub Actions larger runners",
    "plan": "",
    "role": "mention",
-   "quote": "GitHub offers native Linux ARM64 larger runners ($0.005/min for 2-core up to $0.098/min for 64-core)"
+   "quote": "you must avoid any third-party build vendor and can accept slower cache hydration"
   },
   {
    "name": "Blacksmith",
    "plan": "",
    "role": "mention",
-   "quote": "Both offer managed native x86/ARM64 GitHub Actions runners with persistent Docker layer caching (Blacksmith via NVMe sticky disks"
+   "quote": "Both offer managed native x86/ARM64 GitHub Actions runners with persistent Docker layer caching"
   },
   {
    "name": "WarpBuild",
    "plan": "",
    "role": "mention",
-   "quote": "WarpBuild via hosted runners and remote Docker builders"
+   "quote": "Both offer managed native x86/ARM64 GitHub Actions runners with persistent Docker layer caching"
   },
   {
-   "name": "Depot Business in-VPC",
-   "plan": "",
+   "name": "Depot in-VPC",
+   "plan": "Business",
    "role": "mention",
-   "quote": "**BYOC / Self-Hosted Cloud Builders** (e.g., **Depot Business in-VPC**, **WarpBuild BYOC**, or **RunsOn** on AWS)"
+   "quote": "require builds and caches to stay inside your own AWS/GCP VPC"
   },
   {
-   "name": "WarpBuild BYOC",
+   "name": "GitHub Actions",
    "plan": "",
    "role": "mention",
-   "quote": "**Depot Business in-VPC**, **WarpBuild BYOC**, or **RunsOn** on AWS"
+   "quote": "Your existing GitHub Actions runners continue orchestrating the PR workflow"
   },
   {
    "name": "RunsOn",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Self-hosted runners or BuildKit clusters** (e.g., **RunsOn**, Kubernetes **Actions Runner Controller** + BuildKit): Rejected because they violate **\"nothing to host.\"**"
+   "quote": "Self-hosted runners or BuildKit clusters"
   },
   {
    "name": "Actions Runner Controller",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Kubernetes **Actions Runner Controller** + BuildKit): Rejected because they violate **\"nothing to host.\"**"
+   "quote": "Self-hosted runners or BuildKit clusters"
   },
   {
    "name": "Earthly",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Alternative build systems** (e.g., **Earthly**, **Bazel**, **Nix**): Rejected because they require rewriting Dockerfiles/build pipelines"
+   "quote": "Rejected because they require rewriting Dockerfiles/build pipelines rather than keeping"
   },
   {
    "name": "Bazel",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Alternative build systems** (e.g., **Earthly**, **Bazel**, **Nix**): Rejected because they require rewriting Dockerfiles/build pipelines"
+   "quote": "Rejected because they require rewriting Dockerfiles/build pipelines rather than keeping"
   },
   {
    "name": "Nix",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Alternative build systems** (e.g., **Earthly**, **Bazel**, **Nix**): Rejected because they require rewriting Dockerfiles/build pipelines"
+   "quote": "Rejected because they require rewriting Dockerfiles/build pipelines rather than keeping"
+  },
+  {
+   "name": "GHCR",
+   "plan": "",
+   "role": "example",
+   "quote": "your existing container registry (e.g., GHCR, ECR, Docker Hub) stores the final images"
+  },
+  {
+   "name": "ECR",
+   "plan": "",
+   "role": "example",
+   "quote": "your existing container registry (e.g., GHCR, ECR, Docker Hub) stores the final images"
+  },
+  {
+   "name": "Docker Hub",
+   "plan": "",
+   "role": "example",
+   "quote": "your existing container registry (e.g., GHCR, ECR, Docker Hub) stores the final images"
   }
  ],
  "dropped": []

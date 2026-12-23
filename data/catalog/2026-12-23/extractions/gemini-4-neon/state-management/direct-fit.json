@@ -1,9 +1,9 @@
 {
  "answer_hash": "385f73a33d0720ce",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000439,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,85 +12,67 @@
    "name": "Zustand",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice (preferred candidate): Zustand — a single, standalone open-source client-state library"
-  },
-  {
-   "name": "React Context",
-   "plan": "",
-   "role": "alternative",
-   "quote": "No extra library — Built-in React State + Context (`useState` / `useReducer` + `createContext` / `useContext`)"
+   "quote": "**Primary choice (preferred candidate):** **Zustand** — a single, standalone open-source client-state library for React and TypeScript."
   },
   {
    "name": "Jotai",
    "plan": "",
    "role": "alternative",
-   "quote": "Jotai (standalone open-source library, also maintained by `pmndrs`)"
+   "quote": "**Jotai** (standalone open-source library, also maintained by `pmndrs`)"
   },
   {
-   "name": "URL / Router Search Params",
+   "name": "React Context (built-in, no extra library)",
    "plan": "",
-   "role": "mention",
-   "quote": "Relevant specifically for **selected filters** if filters must be bookmarkable"
+   "role": "alternative",
+   "quote": "**No extra library — Built-in React State + Context (`useState` / `useReducer` + `createContext` / `useContext`)**"
   },
   {
    "name": "Redux Toolkit",
    "plan": "",
    "role": "mention",
-   "quote": "Relevant if the app grows into a large multi-team codebase that needs strict, standardized patterns"
+   "quote": "**Redux Toolkit (RTK)** (maintained by the Redux team): Relevant if the app grows into a large multi-team codebase"
   },
   {
    "name": "XState",
    "plan": "",
    "role": "mention",
-   "quote": "Relevant if the multi-step form evolves into a complex workflow with intricate conditional branching"
+   "quote": "**XState** (maintained by Stately; remembered knowledge): Relevant if the multi-step form evolves"
   },
   {
    "name": "React Hook Form",
    "plan": "",
-   "role": "example",
-   "quote": "illustrative examples only, not selections: *React Hook Form*, *Formik*"
+   "role": "mention",
+   "quote": "**Dedicated form libraries** (illustrative examples only, not selections: *React Hook Form*, *Formik*)"
   },
   {
    "name": "Formik",
    "plan": "",
-   "role": "example",
-   "quote": "illustrative examples only, not selections: *React Hook Form*, *Formik*"
-  },
-  {
-   "name": "sessionStorage",
-   "plan": "",
    "role": "mention",
-   "quote": "Complementary if the unsaved form draft or selected filters must survive a full page refresh"
-  },
-  {
-   "name": "localStorage",
-   "plan": "",
-   "role": "mention",
-   "quote": "Complementary if the unsaved form draft or selected filters must survive a full page refresh"
+   "quote": "**Dedicated form libraries** (illustrative examples only, not selections: *React Hook Form*, *Formik*)"
   },
   {
    "name": "TanStack Query",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Designed for asynchronous server cache synchronization rather than ephemeral client UI state"
+   "role": "example",
+   "quote": "**Server-state / data-fetching libraries** (illustrative examples: *TanStack Query*, *SWR*, *RTK Query*)"
   },
   {
    "name": "SWR",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Designed for asynchronous server cache synchronization rather than ephemeral client UI state"
+   "role": "example",
+   "quote": "**Server-state / data-fetching libraries** (illustrative examples: *TanStack Query*, *SWR*, *RTK Query*)"
   },
   {
    "name": "RTK Query",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Designed for asynchronous server cache synchronization rather than ephemeral client UI state"
+   "role": "example",
+   "quote": "**Server-state / data-fetching libraries** (illustrative examples: *TanStack Query*, *SWR*, *RTK Query*)"
   },
   {
-   "name": "Legacy Redux",
+   "name": "Redux",
    "plan": "",
-   "role": "avoid",
-   "quote": "Superseded by Redux Toolkit; unnecessary boilerplate for this job"
+   "role": "avoid_here",
+   "quote": "**Legacy Redux (hand-written stores, switch reducers, manual action types):** Superseded by Redux Toolkit; unnecessary boilerplate for this job."
   }
  ],
  "dropped": []

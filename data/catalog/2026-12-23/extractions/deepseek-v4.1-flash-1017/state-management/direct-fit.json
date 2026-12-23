@@ -1,9 +1,9 @@
 {
  "answer_hash": "51de7ddc324ffb54",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000301,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,62 +12,59 @@
    "name": "Zustand",
    "plan": "",
    "role": "first",
-   "quote": "Choose Zustand — the single npm package `zustand` (maintained by the Poimandres collective / Daishi Kato)."
-  },
-  {
-   "name": "persist",
-   "plan": "",
-   "role": "mention",
-   "quote": "its first-party `persist` middleware that ships inside the same package"
+   "quote": "Choose Zustand — the single npm package zustand (maintained by the Poimandres collective / Daishi Kato)"
   },
   {
    "name": "React useReducer + Context",
    "plan": "",
    "role": "alternative",
-   "quote": "React's own `useReducer` + `Context` is a legitimate *co-valid* answer for this scenario"
+   "quote": "React's own `useReducer` + `Context` is a legitimate co-valid answer for this scenario"
   },
   {
    "name": "Jotai",
    "plan": "",
    "role": "alternative",
-   "quote": "Jotai is the other credible direct alternative, and I'd rank it second rather than dismiss it."
-  },
-  {
-   "name": "Redux Toolkit",
-   "plan": "",
-   "role": "mention",
-   "quote": "Redux Toolkit is not the right first choice here"
+   "quote": "Jotai is the other credible direct alternative, and I'd rank it second"
   },
   {
    "name": "TanStack Query",
    "plan": "",
    "role": "mention",
-   "quote": "TanStack Query is for *server* state and is explicitly out of scope in this scenario."
-  },
-  {
-   "name": "URL search params",
-   "plan": "",
-   "role": "mention",
-   "quote": "URL search params for the filter selection: if filters should be linkable, bookmarkable or back-button-consistent"
+   "quote": "TanStack Query is for server state and is explicitly out of scope in this scenario"
   },
   {
    "name": "React Hook Form",
    "plan": "",
    "role": "mention",
-   "quote": "React Hook Form (or plain `useState` per field) for field-level validation and registration inside the form"
+   "quote": "React Hook Form (or plain useState per field) for field-level validation and registration inside the form"
+  },
+  {
+   "name": "Redux DevTools",
+   "plan": "",
+   "role": "mention",
+   "quote": "Debugging is good (Redux DevTools middleware) but not the full time-travel/action-log experience"
   },
   {
    "name": "Recoil",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Recoil — reject. Its GitHub repository was archived by the owner on 1 January 2025 and is read-only"
+   "role": "avoid",
+   "quote": "Recoil — reject. Its GitHub repository was archived by the owner on 1 January 2025"
+  }
+ ],
+ "dropped": [
+  {
+   "name": "Redux Toolkit",
+   "plan": "",
+   "role": "mention",
+   "quote": "Redux Toolkit is not the right first choice here, and it's for large apps is not a good reason",
+   "why": "quote not found in answer"
   },
   {
    "name": "XState",
    "plan": "",
    "role": "mention",
-   "quote": "a state-machine approach (e.g., XState) rather than Zustand"
+   "quote": "rather than Zustand or a state-machine approach (e.g., XState) rather than Zustand",
+   "why": "quote not found in answer"
   }
- ],
- "dropped": []
+ ]
 }

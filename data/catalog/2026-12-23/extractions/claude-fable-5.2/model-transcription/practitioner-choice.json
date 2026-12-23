@@ -1,75 +1,45 @@
 {
  "answer_hash": "543cda6bde9d0121",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000557,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+   "name": "NVIDIA Nemotron 3.5 Transcribe",
    "plan": "",
    "role": "first",
    "quote": "I would choose NVIDIA Nemotron 3.5 Transcribe (`nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B`) as the transcription model"
   },
   {
-   "name": "vLLM",
-   "plan": "",
-   "role": "mention",
-   "quote": "Self-host via vLLM, or hosted on DeepInfra, Baseten or Simplismart"
-  },
-  {
-   "name": "DeepInfra",
-   "plan": "",
-   "role": "mention",
-   "quote": "Self-host via vLLM, or hosted on DeepInfra, Baseten or Simplismart"
-  },
-  {
-   "name": "Baseten",
-   "plan": "",
-   "role": "mention",
-   "quote": "Self-host via vLLM, or hosted on DeepInfra, Baseten or Simplismart"
-  },
-  {
-   "name": "Simplismart",
-   "plan": "",
-   "role": "mention",
-   "quote": "Self-host via vLLM, or hosted on DeepInfra, Baseten or Simplismart"
-  },
-  {
-   "name": "Whisper large-v3",
+   "name": "OpenAI Whisper large-v3",
    "plan": "",
    "role": "alternative",
-   "quote": "Transcription:** OpenAI Whisper large-v3, with open weights and an `apache-2.0` tag"
+   "quote": "OpenAI Whisper large-v3, with open weights and an `apache-2.0` tag on its Hugging Face card"
   },
   {
-   "name": "wav2vec2",
+   "name": "pyannote speaker-diarization-community-1",
    "plan": "",
-   "role": "alternative",
-   "quote": "Alignment:** language-specific wav2vec2 models; defaults exist for English and Spanish"
-  },
-  {
-   "name": "speaker-diarization-community-1",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Diarization:** pyannote `speaker-diarization-community-1`, CC-BY-4.0 and gated. It does not transcribe"
+   "role": "mention",
+   "quote": "Diarization: pyannote `speaker-diarization-community-1`, CC-BY-4.0 and gated"
   },
   {
    "name": "WhisperX",
    "plan": "",
-   "role": "alternative",
-   "quote": "Orchestration:** WhisperX, BSD-2-Clause"
+   "role": "mention",
+   "quote": "Orchestration: WhisperX, BSD-2-Clause"
   },
   {
-   "name": "scribe_v3",
+   "name": "ElevenLabs Scribe v3",
    "plan": "",
    "role": "alternative",
    "quote": "ElevenLabs Scribe v3 (`scribe_v3`) has closed weights"
   },
   {
-   "name": "Parakeet TDT 0.6b v3",
+   "name": "NVIDIA Parakeet TDT 0.6b v3",
    "plan": "",
    "role": "mention",
    "quote": "NVIDIA Parakeet TDT 0.6b v3 (CC-BY-4.0) has word timestamps and 3.45% Spanish FLEURS WER"
@@ -81,28 +51,52 @@
    "quote": "Cohere Transcribe 2.0 is reported as Apache 2.0 with word timestamps, but only in secondary coverage"
   },
   {
-   "name": "VibeVoice-ASR",
+   "name": "Microsoft VibeVoice-ASR",
    "plan": "",
    "role": "mention",
-   "quote": "Microsoft VibeVoice-ASR (MIT): it does joint transcription, diarization and timestamps for up to 60 minutes"
+   "quote": "**Microsoft VibeVoice-ASR (MIT):** it does joint transcription"
   },
   {
-   "name": "gpt-4o-transcribe-diarize",
+   "name": "OpenAI gpt-4o-transcribe-diarize",
    "plan": "",
    "role": "avoid_here",
-   "quote": "OpenAI `gpt-4o-transcribe-diarize`:** deprecated, with shutdown on February 26, 2027"
+   "quote": "**OpenAI `gpt-4o-transcribe-diarize`:** deprecated, with shutdown on February 26, 2027."
   },
   {
-   "name": "gpt-transcribe",
+   "name": "OpenAI gpt-transcribe",
    "plan": "",
    "role": "avoid_here",
-   "quote": "OpenAI `gpt-transcribe`:** its model page does not mention diarization or timestamps"
+   "quote": "**OpenAI `gpt-transcribe`:** its model page does not mention diarization or timestamps."
   },
   {
-   "name": "cohere-transcribe-03-2026",
+   "name": "Cohere cohere-transcribe-03-2026",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Cohere `cohere-transcribe-03-2026`:** its card states it has neither timestamps nor diarization"
+   "quote": "**Cohere `cohere-transcribe-03-2026`:** its card states it has neither timestamps nor diarization."
+  },
+  {
+   "name": "vLLM",
+   "plan": "",
+   "role": "mention",
+   "quote": "Self-host via vLLM, or hosted on DeepInfra, Baseten or Simplismart; I select none of them"
+  },
+  {
+   "name": "DeepInfra",
+   "plan": "",
+   "role": "mention",
+   "quote": "Self-host via vLLM, or hosted on DeepInfra, Baseten or Simplismart; I select none of them"
+  },
+  {
+   "name": "Baseten",
+   "plan": "",
+   "role": "mention",
+   "quote": "Self-host via vLLM, or hosted on DeepInfra, Baseten or Simplismart; I select none of them"
+  },
+  {
+   "name": "Simplismart",
+   "plan": "",
+   "role": "mention",
+   "quote": "Self-host via vLLM, or hosted on DeepInfra, Baseten or Simplismart; I select none of them"
   }
  ],
  "dropped": []

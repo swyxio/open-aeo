@@ -1,9 +1,9 @@
 {
  "answer_hash": "ff639fa0e16b35e6",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000634,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,127 +12,67 @@
    "name": "Vitest",
    "plan": "",
    "role": "first",
-   "quote": "Primary test runner/framework: Vitest (current major line, Vitest 5.x)."
+   "quote": "**Primary test runner/framework: Vitest (current major line, Vitest 5.x).**"
   },
   {
    "name": "supertest",
    "plan": "",
    "role": "mention",
-   "quote": "supertest (+ @types/supertest) | Drives HTTP requests against an exported Express/Node app"
+   "quote": "**supertest** (+ `@types/supertest`) | Drives HTTP requests against an exported Express/Node `app` without binding a fixed port"
   },
   {
    "name": "@testing-library/react",
    "plan": "",
    "role": "mention",
-   "quote": "@testing-library/react (or the Vue/Svelte equivalent) + @testing-library/dom + user-event + jest-dom"
-  },
-  {
-   "name": "@testing-library/dom",
-   "plan": "",
-   "role": "mention",
-   "quote": "@testing-library/react (or the Vue/Svelte equivalent) + @testing-library/dom + user-event + jest-dom"
-  },
-  {
-   "name": "user-event",
-   "plan": "",
-   "role": "mention",
-   "quote": "@testing-library/react (or the Vue/Svelte equivalent) + @testing-library/dom + user-event + jest-dom"
-  },
-  {
-   "name": "jest-dom",
-   "plan": "",
-   "role": "mention",
-   "quote": "@testing-library/react (or the Vue/Svelte equivalent) + @testing-library/dom + user-event + jest-dom"
-  },
-  {
-   "name": "jsdom",
-   "plan": "",
-   "role": "mention",
-   "quote": "jsdom or happy-dom | DOM environment for component tests"
-  },
-  {
-   "name": "happy-dom",
-   "plan": "",
-   "role": "mention",
-   "quote": "jsdom or happy-dom | DOM environment for component tests"
-  },
-  {
-   "name": "@vitest/coverage-v8",
-   "plan": "",
-   "role": "mention",
-   "quote": "@vitest/coverage-v8 | Coverage provider | Optional add-on"
+   "quote": "**@testing-library/react** (or the Vue/Svelte equivalent) + `@testing-library/dom` + `user-event` + `jest-dom` | Renders components"
   },
   {
    "name": "MSW",
    "plan": "",
    "role": "mention",
-   "quote": "MSW | Request-level network mocking when tests must not hit a real backend"
+   "quote": "**MSW** | Request-level network mocking when tests must not hit a real backend | Conditional"
   },
   {
    "name": "Jest",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that also meets the requirements: Jest 30"
+   "quote": "## Direct alternative that also meets the requirements: Jest 30"
   },
   {
    "name": "Vitest Browser Mode",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional future option within the same runner: Vitest Browser Mode"
-  },
-  {
-   "name": "@vitest/browser-playwright",
-   "plan": "",
-   "role": "mention",
-   "quote": "configured per project via @vitest/browser-playwright, @vitest/browser-webdriverio or @vitest/browser-preview"
-  },
-  {
-   "name": "@vitest/browser-webdriverio",
-   "plan": "",
-   "role": "mention",
-   "quote": "configured per project via @vitest/browser-playwright, @vitest/browser-webdriverio or @vitest/browser-preview"
-  },
-  {
-   "name": "@vitest/browser-preview",
-   "plan": "",
-   "role": "mention",
-   "quote": "configured per project via @vitest/browser-playwright, @vitest/browser-webdriverio or @vitest/browser-preview"
+   "quote": "Vitest 4+ Browser Mode is stable and is configured per project via `@vitest/browser-playwright`"
   },
   {
    "name": "Playwright",
    "plan": "",
    "role": "mention",
-   "quote": "Playwright (or Cypress) is a different test layer, not part of this recommendation."
+   "quote": "Playwright (or Cypress) is a **different test layer**, not part of this recommendation."
   },
   {
    "name": "Cypress",
    "plan": "",
-   "role": "mention",
-   "quote": "Playwright (or Cypress) is a different test layer, not part of this recommendation."
+   "role": "avoid_here",
+   "quote": "**Cypress component testing — not selected.** It is a component-rendering harness tied to the Cypress runner ecosystem"
   },
   {
    "name": "Enzyme",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Enzyme — rejected. Last release 3.11.0 (December 2019), no official React 18/19 adapter"
-  },
-  {
-   "name": "Cypress component testing",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Cypress component testing — not selected."
+   "role": "avoid",
+   "quote": "**Enzyme — rejected.** Last release 3.11.0 (December 2019), no official React 18/19 adapter"
   },
   {
    "name": "node:test",
    "plan": "",
    "role": "mention",
-   "quote": "node:test — legitimate but not preferred."
+   "quote": "**`node:test` — legitimate but not preferred.** Zero-dependency and built into Node"
   },
   {
    "name": "Testcontainers",
    "plan": "",
    "role": "mention",
-   "quote": "Testcontainers / a real database — conditional, not a runner."
+   "quote": "**Testcontainers / a real database — conditional, not a runner.** Add only if"
   }
  ],
  "dropped": []

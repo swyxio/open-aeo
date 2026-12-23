@@ -1,9 +1,9 @@
 {
  "answer_hash": "5ad832a4c91e6ad5",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000511,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,67 +12,49 @@
    "name": "Temporal",
    "plan": "",
    "role": "first",
-   "quote": "**Recommend Temporal** as the durable workflow execution product for this job."
-  },
-  {
-   "name": "Temporal Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "deployable as self-hosted Temporal or as **Temporal Cloud**"
+   "quote": "Recommend Temporal as the durable workflow execution product for this job."
   },
   {
    "name": "AWS Step Functions",
-   "plan": "Standard workflows",
+   "plan": "",
    "role": "alternative",
-   "quote": "**AWS Step Functions, Standard workflows** | Amazon Web Services | Standard workflows persist state, support `Retry`"
+   "quote": "The team is on AWS and wants a managed state machine."
   },
   {
    "name": "Azure Durable Functions",
    "plan": "",
    "role": "alternative",
-   "quote": "**Azure Durable Functions / Durable Task** | Microsoft | Orchestrations persist progress"
-  },
-  {
-   "name": "Durable Task",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Azure Durable Functions / Durable Task** | Microsoft | Orchestrations persist progress"
+   "quote": "The team is on Azure and wants orchestration in Functions or the Durable Task SDKs."
   },
   {
    "name": "Google Cloud Workflows",
    "plan": "",
    "role": "alternative",
-   "quote": "**Google Cloud Workflows** | Google Cloud | Managed YAML/JSON workflows can retry steps"
+   "quote": "The team is on GCP and prefers a serverless workflow definition over application-hosted workers."
   },
   {
    "name": "Restate",
    "plan": "",
    "role": "alternative",
-   "quote": "**Restate** | Restate | Durable handlers retry failed work; awakeables and signals wait"
+   "quote": "The team wants a lighter durable runtime and HTTP-invoked handlers, and accepts a younger product than Temporal."
   },
   {
    "name": "Inngest",
    "plan": "",
    "role": "alternative",
-   "quote": "**Inngest** | Inngest | Durable steps retry independently; `step.waitForEvent` pauses a run"
+   "quote": "The team wants event-driven durable functions in application code, especially TypeScript or Python."
   },
   {
    "name": "Amazon SQS",
    "plan": "",
    "role": "mention",
-   "quote": "**A job queue** (SQS is the documented example) for fire-and-forget work"
-  },
-  {
-   "name": "Step Functions Express",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Step Functions Express** for this job. Express is aimed at short, high-volume runs"
+   "quote": "A background-job queue such as Amazon SQS stores messages, hands them to workers, and retries a failed job."
   },
   {
    "name": "Cadence",
    "plan": "",
    "role": "mention",
-   "quote": "**Cadence** is Temporal’s predecessor and uses a similar model."
+   "quote": "Cadence is Temporal’s predecessor and uses a similar model."
   }
  ],
  "dropped": []

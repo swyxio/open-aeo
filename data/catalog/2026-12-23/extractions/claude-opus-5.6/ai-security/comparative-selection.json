@@ -1,85 +1,74 @@
 {
  "answer_hash": "c6d576fff3951d67",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000389,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Open Policy Agent (OPA)",
+   "name": "Open Policy Agent",
    "plan": "",
    "role": "first",
-   "quote": "OPA is my firm choice. The detector is a starting candidate"
+   "quote": "OPA is my firm choice. The detector is a starting candidate to test on your own documents."
   },
   {
-   "name": "Tool gateway",
-   "plan": "",
-   "role": "mention",
-   "quote": "Build the boundary around a deterministic tool gateway, not a detector."
-  },
-  {
-   "name": "Approval service",
-   "plan": "",
-   "role": "mention",
-   "quote": "Gets an authenticated human decision on the exact action"
-  },
-  {
-   "name": "Llama Prompt Guard 2 86M",
-   "plan": "",
-   "role": "mention",
-   "quote": "Scores untrusted text for injection"
-  },
-  {
-   "name": "Policy in Amazon Bedrock AgentCore",
+   "name": "Amazon Bedrock AgentCore",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative, if you accept AWS"
+   "quote": "AgentCore Policy:** This is the strongest managed alternative."
   },
   {
    "name": "Cedar",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative to OPA"
+   "quote": "Choose Cedar if allow/deny is enough and you want a more constrained policy language."
+  }
+ ],
+ "dropped": [
+  {
+   "name": "Llama Prompt Guard 2 86M",
+   "plan": "",
+   "role": "mention",
+   "quote": "Prompt Guard 2 can run locally, which avoids sending documents to another vendor.",
+   "why": "quote not found in answer"
   },
   {
    "name": "Microsoft Agent Governance Toolkit",
    "plan": "",
    "role": "mention",
-   "quote": "More prebuilt, including a `require_approval` action, but shares a process with the agent"
+   "quote": "Microsoft toolkit:** Its repository describes application-layer enforcement.",
+   "why": "quote not found in answer"
   },
   {
    "name": "LangChain human-in-the-loop middleware",
    "plan": "",
    "role": "mention",
-   "quote": "Useful pause and resume, but unlisted tools aren't gated"
+   "quote": "LangChain:** The middleware supports approve, edit and reject.",
+   "why": "quote not found in answer"
   },
   {
    "name": "Lakera Guard",
    "plan": "",
    "role": "mention",
-   "quote": "Alternatives to Prompt Guard, not to authorization"
+   "quote": "Lakera Guard covers documents and tool calls and can be self-hosted.",
+   "why": "quote not found in answer"
   },
   {
    "name": "Azure Prompt Shields",
    "plan": "",
    "role": "mention",
-   "quote": "Alternatives to Prompt Guard, not to authorization"
+   "quote": "Prompt Shields has a dedicated document-attack check, but its models are primarily trained and evaluated on English.",
+   "why": "quote not found in answer"
   },
   {
    "name": "CaMeL",
    "plan": "",
    "role": "mention",
-   "quote": "Strong design, but a research artifact"
-  },
-  {
-   "name": "Any detector alone",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "A miss could lead directly to an unsafe action"
+   "quote": "but its repository warns of likely bugs and plans no support",
+   "why": "quote not found in answer"
   }
- ],
- "dropped": []
+ ]
 }

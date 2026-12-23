@@ -1,9 +1,9 @@
 {
  "answer_hash": "9d6d4eab1aeb0bfc",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.005392,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,56 +12,46 @@
    "name": "Statista",
    "plan": "Professional Account",
    "role": "first",
-   "quote": "**Statista Professional Account** — paid annual research subscription, used for market sizing"
+   "quote": "Statista Professional Account — paid annual research subscription, used for market sizing and market-structure data."
   },
   {
    "name": "TrustRadius",
    "plan": "for Buyers",
    "role": "first",
-   "quote": "**TrustRadius for Buyers** — free buyer-research access, used for competitor product comparisons"
-  },
-  {
-   "name": "CB Insights Terminal",
-   "plan": "Research Unlimited; User License; Team Access",
-   "role": "alternative",
-   "quote": "Direct alternative for the competitor-research component: CB Insights"
+   "quote": "TrustRadius for Buyers — free buyer-research access, used for competitor product comparisons"
   },
   {
    "name": "Forrester Decisions",
    "plan": "Team",
    "role": "mention",
-   "quote": "Conditional option if budget rises modestly: Forrester Decisions Team"
+   "quote": "Forrester would be relevant only if the budget can stretch to roughly"
   },
   {
    "name": "Gartner",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option if budget rises substantially: Gartner"
+   "quote": "Gartner is the strongest option for analyst-grade vendor assessments and market forecasts, but it is not a verified sub-$20k fit."
   },
   {
    "name": "MarketAgent",
    "plan": "Business",
    "role": "mention",
-   "quote": "**MarketAgent Business** — published at **$999/month, $11,988/year**"
+   "quote": "MarketAgent Business — published at $999/month, $11,988/year, claiming sourced TAM/SAM/SOM reports"
   },
   {
-   "name": "G2 buyer research",
+   "name": "G2",
    "plan": "",
    "role": "mention",
-   "quote": "**G2 buyer research** — free and broad, with strong category grids and comparisons."
-  },
-  {
-   "name": "TrustRadius",
-   "plan": "vendor package",
-   "role": "avoid_here",
-   "quote": "**TrustRadius vendor package** — published at **$30,000 per product per year**."
-  },
-  {
-   "name": "Statista Enterprise Software report",
-   "plan": "",
-   "role": "mention",
-   "quote": "a lower-cost fallback is a **one-off Statista Enterprise Software report**"
+   "quote": "G2 buyer research — free and broad, with strong category grids and comparisons."
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "CB Insights Terminal",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Direct alternative for the competitor-research component: CB Insights.",
+   "why": "quote not found in answer"
+  }
+ ]
 }

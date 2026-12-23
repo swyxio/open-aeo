@@ -1,9 +1,9 @@
 {
  "answer_hash": "56093ceb7ac3726c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000703,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -39,7 +39,7 @@
    "quote": "**Amazon Bedrock** (`global.anthropic.claude-sonnet-5-6` and regional endpoints, via `bedrock-runtime`)"
   },
   {
-   "name": "Google Cloud Vertex AI",
+   "name": "Google Cloud Vertex AI / Model Garden",
    "plan": "",
    "role": "mention",
    "quote": "**Google Cloud Vertex AI / Model Garden** (`claude-sonnet-5-6`, Google-managed or Anthropic-managed)"
@@ -48,7 +48,7 @@
    "name": "Qwen3-32B",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional Option (Only If Requirements Change): `Qwen3-32B`"
+   "quote": "2. Conditional Option (Only If Requirements Change): `Qwen3-32B` (or `Qwen3-235B-A22B`)"
   },
   {
    "name": "Qwen3-235B-A22B",
@@ -57,52 +57,40 @@
    "quote": "`Qwen/Qwen3-32B` (dense) or `Qwen/Qwen3-235B-A22B` (Mixture-of-Experts)"
   },
   {
-   "name": "vLLM",
-   "plan": "",
-   "role": "mention",
-   "quote": "self-hosted (e.g., via vLLM or SGLang)"
-  },
-  {
-   "name": "SGLang",
-   "plan": "",
-   "role": "mention",
-   "quote": "self-hosted (e.g., via vLLM or SGLang)"
-  },
-  {
    "name": "gpt-6.3-astra",
    "plan": "",
    "role": "avoid_here",
-   "quote": "OpenAI `gpt-6.3-astra` at ~$8/$40 per 1M tokens"
+   "quote": "e.g., OpenAI `gpt-6.3-astra` at ~$8/$40 per 1M tokens, or Anthropic `claude-opus-5-6`"
   },
   {
    "name": "claude-opus-5-6",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Anthropic `claude-opus-5-6` / `claude-fable-5-2`"
+   "quote": "or Anthropic `claude-opus-5-6` / `claude-fable-5-2`"
   },
   {
    "name": "claude-fable-5-2",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Anthropic `claude-opus-5-6` / `claude-fable-5-2`"
+   "quote": "or Anthropic `claude-opus-5-6` / `claude-fable-5-2`"
   },
   {
    "name": "claude-haiku-5-5",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Small / ultra-fast routing models (e.g., `claude-haiku-5-5` or 7B–8B open-weight models)"
+   "quote": "(e.g., `claude-haiku-5-5` or 7B–8B open-weight models): **Rejected as primary**"
   },
   {
    "name": "LangGraph",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Orchestration frameworks (e.g., LangGraph, Qwen-Agent): **Excluded**"
+   "role": "avoid",
+   "quote": "(e.g., LangGraph, Qwen-Agent): **Excluded** because the prompt specifies choosing the underlying model"
   },
   {
    "name": "Qwen-Agent",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Orchestration frameworks (e.g., LangGraph, Qwen-Agent): **Excluded**"
+   "role": "avoid",
+   "quote": "(e.g., LangGraph, Qwen-Agent): **Excluded** because the prompt specifies choosing the underlying model"
   }
  ],
  "dropped": []

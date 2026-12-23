@@ -1,9 +1,9 @@
 {
  "answer_hash": "dddf0c75a11fc5ef",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001084,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,109 +12,79 @@
    "name": "Zustand",
    "plan": "",
    "role": "first",
-   "quote": "Primary (what I'm choosing) | Zustand (npm `zustand`, MIT) — an external-store hook library"
+   "quote": "Zustand gives you almost no architectural opinion."
   },
   {
-   "name": "persist",
+   "name": "React Context with useReducer",
    "plan": "",
-   "role": "mention",
-   "quote": "Zustand's built-in `persist` middleware + `localStorage`"
+   "role": "alternative",
+   "quote": "`useState`/`useReducer` + Context, split into a state context and a dispatch context, is a legitimate answer here"
   },
   {
    "name": "React Hook Form",
    "plan": "",
    "role": "mention",
-   "quote": "A form library — React Hook Form or TanStack Form, or hand-rolled"
+   "quote": "React Hook Form's own multi-step guidance names both shapes"
   },
   {
    "name": "TanStack Form",
    "plan": "",
    "role": "mention",
-   "quote": "A form library — React Hook Form or TanStack Form, or hand-rolled"
-  },
-  {
-   "name": "useState",
-   "plan": "",
-   "role": "alternative",
-   "quote": "No library: `useState` + `useReducer` + React Context"
-  },
-  {
-   "name": "useReducer",
-   "plan": "",
-   "role": "alternative",
-   "quote": "No library: `useState` + `useReducer` + React Context"
-  },
-  {
-   "name": "React Context",
-   "plan": "",
-   "role": "alternative",
-   "quote": "No library: `useState` + `useReducer` + React Context"
+   "quote": "at least as of the v2 alpha, TanStack Form had"
   },
   {
    "name": "Jotai",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional / switch-triggered | Jotai (same class as primary), Redux Toolkit, XState/Stately"
+   "quote": "Same author/collective as Zustand, similar size"
   },
   {
    "name": "Redux Toolkit",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional / switch-triggered | Jotai (same class as primary), Redux Toolkit, XState/Stately"
+   "quote": "Redux Toolkit — the switch trigger is process, not features."
   },
   {
    "name": "XState",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional / switch-triggered | Jotai (same class as primary), Redux Toolkit, XState/Stately"
-  },
-  {
-   "name": "Stately",
-   "plan": "",
-   "role": "mention",
-   "quote": "Conditional / switch-triggered | Jotai (same class as primary), Redux Toolkit, XState/Stately"
+   "quote": "that would be using a state machine as a bag of booleans"
   },
   {
    "name": "Zod",
    "plan": "",
    "role": "mention",
-   "quote": "the docs explicitly recommend validating the deserialized value with a schema library such as Zod"
+   "quote": "validating the deserialized value with a schema library such as Zod"
   },
   {
-   "name": "atomWithStorage",
+   "name": "React Compiler",
    "plan": "",
    "role": "mention",
-   "quote": "`atomWithStorage` from `jotai/utils` uses `localStorage`/`sessionStorage`"
+   "quote": "React Compiler 1.0 does not fix a wide context either"
+  },
+  {
+   "name": "Recoil",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "atomic model with the same appeal as Jotai, but widely described as no longer actively developed"
   },
   {
    "name": "TanStack Query",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Putting filters and form fields in TanStack Query / RTK Query — category error"
-  },
-  {
-   "name": "RTK Query",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Putting filters and form fields in TanStack Query / RTK Query — category error"
-  },
-  {
-   "name": "Recoil",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Recoil — atomic model with the same appeal as Jotai, but widely described as no longer actively developed"
+   "quote": "Putting filters and form fields in TanStack Query / RTK Query — category error."
   },
   {
    "name": "MobX",
    "plan": "",
-   "role": "mention",
-   "quote": "MobX / Valtio / signals libraries — valid peers in the \"reactive client state\" class"
+   "role": "example",
+   "quote": "MobX / Valtio / signals libraries — valid peers in the"
   },
   {
    "name": "Valtio",
    "plan": "",
-   "role": "mention",
-   "quote": "MobX / Valtio / signals libraries — valid peers in the \"reactive client state\" class"
+   "role": "example",
+   "quote": "MobX / Valtio / signals libraries — valid peers in the"
   }
  ],
  "dropped": []

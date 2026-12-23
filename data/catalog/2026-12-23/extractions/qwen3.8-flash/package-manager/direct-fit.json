@@ -1,9 +1,9 @@
 {
  "answer_hash": "d9e27aa1a23450b2",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00012,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -16,7 +16,7 @@
   },
   {
    "name": "Yarn",
-   "plan": "4",
+   "plan": "4 (Berry)",
    "role": "alternative",
    "quote": "Yarn 4 (Berry) is a true alternative, not a category placeholder"
   },
@@ -29,20 +29,26 @@
   {
    "name": "Bun",
    "plan": "",
-   "role": "mention",
-   "quote": "Adopting Bun as the runtime/toolchain → bun.lock + bun install --frozen-lockfile"
+   "role": "avoid_here",
+   "quote": "Not recommended as the dependency answer here"
+  },
+  {
+   "name": "Yarn",
+   "plan": "Classic 1.x",
+   "role": "avoid_here",
+   "quote": "Yarn Classic 1.x: rejected for a new decision"
   },
   {
    "name": "Turborepo",
    "plan": "",
    "role": "mention",
-   "quote": "Task runner / build cache: Turborepo or Nx"
+   "quote": "Task runner / build cache: Turborepo or Nx."
   },
   {
    "name": "Nx",
    "plan": "",
    "role": "mention",
-   "quote": "Task runner / build cache: Turborepo or Nx"
+   "quote": "Task runner / build cache: Turborepo or Nx."
   },
   {
    "name": "Renovate",
@@ -57,16 +63,46 @@
    "quote": "Update automation (Renovate/Dependabot) to keep the lockfile honest"
   },
   {
-   "name": "Yarn",
-   "plan": "Classic 1.x",
+   "name": "pnpm/action-setup",
+   "plan": "",
+   "role": "mention",
+   "quote": "`pnpm/action-setup` with `version` omitted"
+  },
+  {
+   "name": "Corepack",
+   "plan": "",
    "role": "avoid_here",
-   "quote": "Yarn Classic 1.x: rejected for a new decision"
+   "quote": "rather than depending on Corepack shims"
   },
   {
    "name": "Lerna",
    "plan": "",
    "role": "example",
    "quote": "Lerna as a historical monorepo reference point"
+  },
+  {
+   "name": "nvm",
+   "plan": "",
+   "role": "example",
+   "quote": "Node runtime managers (nvm/mise/Volta-style)"
+  },
+  {
+   "name": "mise",
+   "plan": "",
+   "role": "example",
+   "quote": "Node runtime managers (nvm/mise/Volta-style)"
+  },
+  {
+   "name": "Volta",
+   "plan": "",
+   "role": "example",
+   "quote": "Node runtime managers (nvm/mise/Volta-style)"
+  },
+  {
+   "name": "changesets",
+   "plan": "",
+   "role": "mention",
+   "quote": "or a changesets-style workflow"
   }
  ],
  "dropped": []

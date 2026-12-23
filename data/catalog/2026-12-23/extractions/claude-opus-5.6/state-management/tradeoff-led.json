@@ -1,15 +1,15 @@
 {
  "answer_hash": "9809de86c23e9ae9",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000297,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "React's built-in state (useReducer + Context)",
+   "name": "React",
    "plan": "",
    "role": "first",
    "quote": "Use React's built-in state, with no extra library: two small, separately scoped `useReducer` + Context providers."
@@ -24,31 +24,19 @@
    "name": "Redux Toolkit",
    "plan": "",
    "role": "mention",
-   "quote": "Consider it if shared client state becomes large, update logic becomes complex"
+   "quote": "**Conditional: Redux Toolkit**\n- Consider it if shared client state becomes large, update logic becomes complex"
   },
   {
    "name": "XState",
    "plan": "",
    "role": "mention",
-   "quote": "Consider it if the form becomes a real workflow, with branching, guards and parallel or resumable states."
-  },
-  {
-   "name": "URL search parameters",
-   "plan": "",
-   "role": "mention",
-   "quote": "if filters should be shareable, bookmarkable or work with the back button, make the URL their source of truth"
+   "quote": "**Conditional: XState**\n- Consider it if the form becomes a real workflow, with branching, guards and parallel or resumable states."
   },
   {
    "name": "React Hook Form",
    "plan": "",
    "role": "mention",
-   "quote": "useful for complex validation and field arrays, but it doesn't address shared filters."
-  },
-  {
-   "name": "one app-wide context",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Rejected: one app-wide context.** It couples unrelated updates and lifetimes."
+   "quote": "**React Hook Form or similar:** useful for complex validation and field arrays, but it doesn't address shared filters."
   }
  ],
  "dropped": []

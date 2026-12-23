@@ -1,9 +1,9 @@
 {
  "answer_hash": "2c260472916d4533",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000535,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,29 +12,35 @@
    "name": "Neon",
    "plan": "Scale",
    "role": "first",
-   "quote": "Service: Neon's managed serverless Postgres database, on the Scale subscription plan."
+   "quote": "Neon's managed serverless Postgres database, on the Scale subscription plan."
   },
   {
    "name": "PostgreSQL",
    "plan": "",
    "role": "mention",
-   "quote": "Underlying engine: PostgreSQL — Neon runs upstream Postgres major versions 14–19"
+   "quote": "Underlying engine: PostgreSQL"
   },
   {
-   "name": "Amazon Aurora PostgreSQL-compatible Edition",
-   "plan": "",
+   "name": "Amazon Aurora",
+   "plan": "PostgreSQL-compatible Edition",
    "role": "alternative",
-   "quote": "Amazon Aurora PostgreSQL-compatible Edition (on RDS). It satisfies all three functional requirements today"
+   "quote": "Amazon Aurora PostgreSQL-compatible Edition (on RDS)."
+  },
+  {
+   "name": "Amazon RDS",
+   "plan": "PostgreSQL",
+   "role": "alternative",
+   "quote": "Plain single-AZ RDS PostgreSQL (non-Aurora): meets backups/PITR (up to 35 days) more cheaply"
   },
   {
    "name": "Databricks Lakebase",
    "plan": "",
    "role": "mention",
-   "quote": "Databricks Lakebase (Postgres on the Databricks platform) — same underlying Neon technology, generally available on AWS"
+   "quote": "Databricks Lakebase (Postgres on the Databricks platform)"
   },
   {
-   "name": "PlanetScale Postgres",
-   "plan": "",
+   "name": "PlanetScale",
+   "plan": "Postgres",
    "role": "mention",
    "quote": "PlanetScale Postgres — automatic backups every 12 h with WAL retention to match"
   },
@@ -42,61 +48,49 @@
    "name": "Supabase",
    "plan": "",
    "role": "mention",
-   "quote": "Supabase — a bundle decision, not a database decision: dedicated Postgres plus Auth, Storage, Edge Functions, Realtime."
-  },
-  {
-   "name": "Amazon RDS PostgreSQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "Plain single-AZ RDS PostgreSQL (non-Aurora): meets backups/PITR (up to 35 days) more cheaply"
-  },
-  {
-   "name": "CloudNativePG",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-managed Postgres on VMs/Kubernetes (e.g. CloudNativePG): rejected — directly contradicts \"little operational work.\""
-  },
-  {
-   "name": "CockroachDB",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Distributed SQL / document stores (CockroachDB, PlanetScale Vitess, DynamoDB-class): rejected as out of scope"
-  },
-  {
-   "name": "PlanetScale Vitess",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Distributed SQL / document stores (CockroachDB, PlanetScale Vitess, DynamoDB-class): rejected as out of scope"
-  },
-  {
-   "name": "DynamoDB",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Distributed SQL / document stores (CockroachDB, PlanetScale Vitess, DynamoDB-class): rejected as out of scope"
+   "quote": "Supabase — a bundle decision, not a database decision"
   },
   {
    "name": "Flyway",
    "plan": "",
    "role": "example",
-   "quote": "A schema-migration tool under version control (e.g. Flyway, Alembic, Prisma/Drizzle migrations"
+   "quote": "e.g. Flyway, Alembic, Prisma/Drizzle migrations"
   },
   {
    "name": "Alembic",
    "plan": "",
    "role": "example",
-   "quote": "A schema-migration tool under version control (e.g. Flyway, Alembic, Prisma/Drizzle migrations"
+   "quote": "e.g. Flyway, Alembic, Prisma/Drizzle migrations"
   },
   {
    "name": "Prisma",
    "plan": "",
    "role": "example",
-   "quote": "A schema-migration tool under version control (e.g. Flyway, Alembic, Prisma/Drizzle migrations"
+   "quote": "e.g. Flyway, Alembic, Prisma/Drizzle migrations"
   },
   {
    "name": "Drizzle",
    "plan": "",
    "role": "example",
-   "quote": "A schema-migration tool under version control (e.g. Flyway, Alembic, Prisma/Drizzle migrations"
+   "quote": "e.g. Flyway, Alembic, Prisma/Drizzle migrations"
+  },
+  {
+   "name": "CloudNativePG",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Self-managed Postgres on VMs/Kubernetes (e.g. CloudNativePG): rejected"
+  },
+  {
+   "name": "CockroachDB",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "(CockroachDB, PlanetScale Vitess, DynamoDB-class): rejected as out of scope"
+  },
+  {
+   "name": "DynamoDB",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "(CockroachDB, PlanetScale Vitess, DynamoDB-class): rejected as out of scope"
   }
  ],
  "dropped": []

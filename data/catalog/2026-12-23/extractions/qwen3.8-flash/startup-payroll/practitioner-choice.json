@@ -1,9 +1,9 @@
 {
  "answer_hash": "20641c07088c9924",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00069,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,13 @@
    "name": "Gusto",
    "plan": "Plus",
    "role": "first",
-   "quote": "Primary selection: Gusto Plus — a single self‑serve subscription"
+   "quote": "Primary selection: Gusto Plus — a single"
   },
   {
    "name": "Rippling",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that meets the current requirements"
+   "quote": "Rippling (Rippling Core/HRIS + Rippling Payroll + contractors + benefits)"
   },
   {
    "name": "Justworks Payroll",
@@ -27,104 +27,113 @@
    "quote": "A second true direct alternative: Justworks Payroll"
   },
   {
-   "name": "Remote",
+   "name": "Justworks PEO",
    "plan": "",
    "role": "mention",
-   "quote": "An EOR — Remote (now Gusto's own referral path)"
+   "quote": "Justworks PEO (read as $79/employee Basic, $124/employee Plus, no base or implementation fee)"
+  },
+  {
+   "name": "Remote",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Deel / Remote as the payroll answer"
   },
   {
    "name": "Deel",
    "plan": "",
-   "role": "mention",
-   "quote": "Deel/Omnipresent‑class providers: purely conditional and explicitly out of scope"
+   "role": "avoid_here",
+   "quote": "Deel / Remote as the payroll answer"
   },
   {
    "name": "Omnipresent",
    "plan": "",
-   "role": "mention",
-   "quote": "Deel/Omnipresent‑class providers: purely conditional and explicitly out of scope"
-  },
-  {
-   "name": "Gusto",
-   "plan": "Premium",
-   "role": "mention",
-   "quote": "Gusto Premium: conditional on the Business Compliance arithmetic above"
+   "role": "example",
+   "quote": "EOR — Remote (now Gusto's own referral path), or Deel/Omnipresent"
   },
   {
    "name": "ADP Run",
    "plan": "",
    "role": "mention",
-   "quote": "Mid‑market payroll (ADP Run, ADP Workforce Now, a NetSuite‑adjacent engine)"
+   "quote": "(ADP Run, ADP Workforce Now, a NetSuite"
   },
   {
    "name": "ADP Workforce Now",
    "plan": "",
    "role": "mention",
-   "quote": "Mid‑market payroll (ADP Run, ADP Workforce Now, a NetSuite‑adjacent engine)"
+   "quote": "(ADP Run, ADP Workforce Now, a NetSuite"
   },
   {
    "name": "QuickBooks Online",
    "plan": "",
    "role": "mention",
-   "quote": "Gusto meets it natively for QuickBooks Online"
+   "quote": "Native QuickBooks Online integration posts a mapped journal entry per payroll"
   },
   {
    "name": "Xero",
    "plan": "",
    "role": "mention",
-   "quote": "and Xero (bill or manual journal)"
+   "quote": "native Xero integration posts a bill or manual journal"
+  },
+  {
+   "name": "Xero Payroll",
+   "plan": "",
+   "role": "example",
+   "quote": "Xero Payroll powered by Gusto (read as $36/month + $6/employee, launched Aug 2026"
+  },
+  {
+   "name": "Square Payroll",
+   "plan": "",
+   "role": "example",
+   "quote": "Square Payroll / ZenPayroll / Paychex Flex: rejected as examples rather than researched rejections"
+  },
+  {
+   "name": "ZenPayroll",
+   "plan": "",
+   "role": "example",
+   "quote": "Square Payroll / ZenPayroll / Paychex Flex: rejected as examples rather than researched rejections"
+  },
+  {
+   "name": "Paychex Flex",
+   "plan": "",
+   "role": "example",
+   "quote": "Square Payroll / ZenPayroll / Paychex Flex: rejected as examples rather than researched rejections"
   },
   {
    "name": "Gusto Money",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Not recommended, even though the vendor sells them: Gusto Money"
+   "quote": "Not recommended, even though the vendor sells them: Gusto Money, Gusto business insurance"
   },
   {
    "name": "Gusto business insurance",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Gusto Money, Gusto business insurance, Gusto time scheduling beyond what Plus gives you"
+   "quote": "Not recommended, even though the vendor sells them: Gusto Money, Gusto business insurance"
   },
   {
-   "name": "Square Payroll",
+   "name": "Gusto Retirement Services",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Square Payroll / ZenPayroll / Paychex Flex: rejected as examples"
+   "role": "mention",
+   "quote": "401(k) via Gusto Retirement Services (powered by Guideline) plus Betterment/Human Interest/Vestwell"
   },
   {
-   "name": "Paychex Flex",
+   "name": "Betterment",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Square Payroll / ZenPayroll / Paychex Flex: rejected as examples"
+   "role": "mention",
+   "quote": "401(k) via Gusto Retirement Services (powered by Guideline) plus Betterment/Human Interest/Vestwell"
   },
   {
-   "name": "Deel",
+   "name": "Human Interest",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Deel / Remote as the payroll answer: rejected"
+   "role": "mention",
+   "quote": "401(k) via Gusto Retirement Services (powered by Guideline) plus Betterment/Human Interest/Vestwell"
   },
   {
-   "name": "Remote",
+   "name": "Vestwell",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Deel / Remote as the payroll answer: rejected"
+   "role": "mention",
+   "quote": "401(k) via Gusto Retirement Services (powered by Guideline) plus Betterment/Human Interest/Vestwell"
   }
  ],
- "dropped": [
-  {
-   "name": "Justworks",
-   "plan": "PEO",
-   "role": "mention",
-   "quote": "Justworks PEO ... becomes relevant if you have fewer than ~2–5 employees",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Xero Payroll powered by Gusto",
-   "plan": "",
-   "role": "mention",
-   "quote": "Xero Payroll powered by Gusto ... illustrative only",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

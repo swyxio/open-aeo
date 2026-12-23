@@ -1,9 +1,9 @@
 {
  "answer_hash": "72d08259afdfc57a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000241,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,49 +12,37 @@
    "name": "Cloudflare Zero Trust",
    "plan": "Pay-as-you-go",
    "role": "first",
-   "quote": "Primary Recommendation: Cloudflare Zero Trust (part of the Cloudflare One platform) on the Pay-as-you-go plan"
-  },
-  {
-   "name": "Cloudflare One",
-   "plan": "",
-   "role": "mention",
-   "quote": "Cloudflare Zero Trust (part of the Cloudflare One platform)"
+   "quote": "Primary Recommendation:** **Cloudflare Zero Trust**"
   },
   {
    "name": "Cloudflare Tunnel",
    "plan": "",
    "role": "mention",
-   "quote": "Cloudflare Tunnel (cloudflared): Lightweight outbound-only connector deployed in the cloud VPC/subnet"
+   "quote": "Cloudflare Tunnel (`cloudflared`):"
   },
   {
    "name": "Cloudflare One Client",
    "plan": "",
    "role": "mention",
-   "quote": "Cloudflare One Client (WARP): Endpoint client installed on employee laptops/devices"
+   "quote": "Cloudflare One Client (WARP):"
   },
   {
    "name": "Cloudflare Access",
    "plan": "",
    "role": "mention",
-   "quote": "Cloudflare Access (including Access for Infrastructure): Enforces Google Workspace SSO"
+   "quote": "Cloudflare Access (including Access for Infrastructure)"
   },
   {
    "name": "Cloudflare Gateway",
    "plan": "",
    "role": "mention",
-   "quote": "Cloudflare Gateway (supporting L4 policy layer): Optional network-level policies within the same plan"
+   "quote": "Cloudflare Gateway (supporting L4 policy layer)"
   },
   {
    "name": "Twingate",
    "plan": "Business",
    "role": "alternative",
-   "quote": "Direct Alternative (Conditional on SSH Logging Definition): Twingate — Business Plan"
-  },
-  {
-   "name": "Twingate",
-   "plan": "Teams",
-   "role": "mention",
-   "quote": "Teams plan at $5/user/month annual covers basic device posture and Google Workspace SSO"
+   "quote": "**Twingate — Business Plan**"
   },
   {
    "name": "Tailscale",
@@ -63,68 +51,53 @@
    "quote": "Tailscale — Standard ($8/user/month) or Premium ($18/user/month)"
   },
   {
-   "name": "Tailscale",
-   "plan": "Premium",
-   "role": "mention",
-   "quote": "network flow logs and advanced SSH management require Premium ($18/user/month)"
-  },
-  {
-   "name": "NetBird Cloud",
+   "name": "NetBird",
    "plan": "Business",
    "role": "mention",
    "quote": "NetBird Cloud — Business (€12/user/month)"
   },
   {
-   "name": "Jamf",
+   "name": "Cloudflare Logpush",
    "plan": "",
-   "role": "example",
-   "quote": "MDM / EDR Platform (e.g., Jamf, Microsoft Intune, CrowdStrike)"
-  },
-  {
-   "name": "Microsoft Intune",
-   "plan": "",
-   "role": "example",
-   "quote": "MDM / EDR Platform (e.g., Jamf, Microsoft Intune, CrowdStrike)"
-  },
-  {
-   "name": "CrowdStrike",
-   "plan": "",
-   "role": "example",
-   "quote": "MDM / EDR Platform (e.g., Jamf, Microsoft Intune, CrowdStrike)"
+   "role": "mention",
+   "quote": "a higher Cloudflare tier with Logpush"
   },
   {
    "name": "tlog",
    "plan": "",
    "role": "mention",
-   "quote": "a separate host-side or subset-only SSH recording tool (e.g., open-source tlog/auditd"
+   "quote": "open-source `tlog`/auditd or a PAM tool"
   },
   {
-   "name": "OpenVPN",
+   "name": "Jamf",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Traditional Self-Hosted VPNs (e.g., OpenVPN, DIY WireGuard): Rejected because they typically require open inbound ports"
+   "role": "example",
+   "quote": "e.g., Jamf, Microsoft Intune, CrowdStrike"
   },
   {
-   "name": "WireGuard",
+   "name": "Microsoft Intune",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Traditional Self-Hosted VPNs (e.g., OpenVPN, DIY WireGuard): Rejected because they typically require open inbound ports"
-  }
- ],
- "dropped": [
+   "role": "example",
+   "quote": "e.g., Jamf, Microsoft Intune, CrowdStrike"
+  },
   {
-   "name": "Cloudflare Zero Trust",
-   "plan": "Free",
-   "role": "avoid_here",
-   "quote": "Cloudflare Zero Trust Free Plan ($0/month, up to 50 users): ... it is rejected for production use here",
-   "why": "quote not found in answer"
+   "name": "CrowdStrike",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g., Jamf, Microsoft Intune, CrowdStrike"
   },
   {
    "name": "Teleport",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Teleport (Team / Enterprise) ... rejected here because pricing scales across Monthly Active Users",
-   "why": "quote not found in answer"
+   "quote": "**Teleport (Team / Enterprise)**"
+  },
+  {
+   "name": "OpenVPN",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Traditional Self-Hosted VPNs (e.g., OpenVPN, DIY WireGuard)"
   }
- ]
+ ],
+ "dropped": []
 }

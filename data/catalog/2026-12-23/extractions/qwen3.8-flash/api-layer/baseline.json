@@ -1,36 +1,42 @@
 {
  "answer_hash": "5ddc32fa4cabc61d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000767,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "OpenAPI",
-   "plan": "",
-   "role": "first",
-   "quote": "One OpenAPI-described REST contract as the system's public surface for *both* consumers"
-  },
-  {
    "name": "Fastify",
    "plan": "",
    "role": "first",
-   "quote": "**Fastify** with a Zod type provider **or** **Hono** + `@hono/zod-openapi` (pick one)"
+   "quote": "I recommend Fastify + `fastify-type-provider-zod`/`@fastify/swagger` for the widest battle-tested path to a generated spec"
+  },
+  {
+   "name": "fastify-type-provider-zod",
+   "plan": "",
+   "role": "first",
+   "quote": "I recommend Fastify + `fastify-type-provider-zod`/`@fastify/swagger` for the widest battle-tested path to a generated spec"
+  },
+  {
+   "name": "@fastify/swagger",
+   "plan": "",
+   "role": "first",
+   "quote": "I recommend Fastify + `fastify-type-provider-zod`/`@fastify/swagger` for the widest battle-tested path to a generated spec"
   },
   {
    "name": "Hono",
    "plan": "",
-   "role": "first",
-   "quote": "**Fastify** with a Zod type provider **or** **Hono** + `@hono/zod-openapi` (pick one)"
+   "role": "alternative",
+   "quote": "**Hono** + `@hono/zod-openapi` with the `hc` RPC client is the more established single-codebase version of the same idea"
   },
   {
    "name": "Zod",
    "plan": "",
    "role": "first",
-   "quote": "**Zod** | One runtime validator per shape, reused by both surfaces"
+   "quote": "**Zod** | One runtime validator per shape, reused by both surfaces and by the browser's forms"
   },
   {
    "name": "Hey API",
@@ -41,7 +47,7 @@
   {
    "name": "openapi-typescript",
    "plan": "",
-   "role": "first",
+   "role": "alternative",
    "quote": "**Hey API** (or `openapi-typescript`) | Generate the browser's typed client"
   },
   {
@@ -51,10 +57,16 @@
    "quote": "**CASL** `@casl/ability` *or* a hand-written policy module"
   },
   {
-   "name": "OAuth 2.0 client-credentials grant",
+   "name": "OAuth 2.0",
    "plan": "",
    "role": "first",
-   "quote": "OAuth 2.0 **client-credentials** grant (self-issued tokens) | Authentication for the external machine caller"
+   "quote": "OAuth 2.0 **client-credentials** grant (self-issued tokens)"
+  },
+  {
+   "name": "OpenAPI",
+   "plan": "",
+   "role": "first",
+   "quote": "One OpenAPI-described REST contract as the system's public surface for *both* consumers"
   },
   {
    "name": "oasdiff",
@@ -63,76 +75,64 @@
    "quote": "**oasdiff** (open-source CLI) | Fail CI on an unintended breaking change"
   },
   {
-   "name": "tRPC",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Hybrid: typed RPC for the browser + a thin REST/OpenAPI surface for the external integrator"
-  },
-  {
    "name": "oRPC",
    "plan": "",
    "role": "alternative",
-   "quote": "Within the hybrid family, **oRPC is my preferred candidate**"
-  },
-  {
-   "name": "Hono",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Hono** + `@hono/zod-openapi` with the `hc` RPC client is the more established single-codebase version"
-  },
-  {
-   "name": "GraphQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "**GraphQL.** Relevant if you end up with many genuinely different clients"
-  },
-  {
-   "name": "Scalar",
-   "plan": "",
-   "role": "mention",
-   "quote": "**OpenAPI reference UI (Scalar/Swagger UI)** for the integrator"
-  },
-  {
-   "name": "Swagger UI",
-   "plan": "",
-   "role": "mention",
-   "quote": "**OpenAPI reference UI (Scalar/Swagger UI)** for the integrator"
+   "quote": "**oRPC is my preferred candidate** because one router emits both a no-codegen typed RPC client"
   },
   {
    "name": "NestJS",
    "plan": "",
-   "role": "mention",
-   "quote": "**NestJS + `@nestjs/swagger`.** Viable code-first OpenAPI implementation"
-  },
-  {
-   "name": "Server Actions",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Server Actions / framework-native RPC for the browser.** Compatible"
+   "role": "alternative",
+   "quote": "Viable code-first OpenAPI implementation and a legitimate alternative for teams already organized around its DI/module model"
   },
   {
    "name": "tRPC",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**tRPC as the single surface for both consumers — rejected for this job.**"
+   "quote": "tRPC as the single surface for both consumers — rejected for this job."
+  },
+  {
+   "name": "@trpc/openapi",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "The `@trpc/openapi` generator is alpha"
   },
   {
    "name": "ts-rest",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**`ts-rest` — do not adopt.**"
+   "quote": "`ts-rest` — do not adopt."
   },
   {
-   "name": "Media-type versioning",
+   "name": "Scalar",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**Media-type and query-parameter versioning.** Rejected for a new external surface"
+   "role": "mention",
+   "quote": "**OpenAPI reference UI (Scalar/Swagger UI)** for the integrator."
   },
   {
-   "name": "Query-parameter versioning",
+   "name": "Swagger UI",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**Media-type and query-parameter versioning.** Rejected for a new external surface"
+   "role": "mention",
+   "quote": "**OpenAPI reference UI (Scalar/Swagger UI)** for the integrator."
+  },
+  {
+   "name": "SuperJSON",
+   "plan": "",
+   "role": "mention",
+   "quote": "SuperJSON transformers third parties must replicate"
+  },
+  {
+   "name": "GitHub",
+   "plan": "",
+   "role": "example",
+   "quote": "(GitHub/Stripe-style): only at scale, with many clients"
+  },
+  {
+   "name": "Stripe",
+   "plan": "",
+   "role": "example",
+   "quote": "(GitHub/Stripe-style): only at scale, with many clients"
   }
  ],
  "dropped": []

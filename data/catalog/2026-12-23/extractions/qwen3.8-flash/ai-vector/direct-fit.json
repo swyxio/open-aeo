@@ -1,9 +1,9 @@
 {
  "answer_hash": "376189bfdc91bf3c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000451,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,76 +15,52 @@
    "quote": "Primary choice: Qdrant (the open-source Rust vector engine), run as your retrieval store"
   },
   {
-   "name": "PostgreSQL",
-   "plan": "",
-   "role": "alternative",
-   "quote": "The direct alternative that also meets every stated requirement: PostgreSQL + pgvector"
-  },
-  {
    "name": "pgvector",
    "plan": "",
    "role": "alternative",
    "quote": "The direct alternative that also meets every stated requirement: PostgreSQL + pgvector"
   },
   {
-   "name": "Qdrant Managed Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "Qdrant Managed Cloud running on AWS/GCP/Azure"
-  },
-  {
-   "name": "Qdrant Hybrid Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "Hybrid Cloud (their operator in your Kubernetes)"
-  },
-  {
-   "name": "Qdrant Private Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "Private Cloud (your operator, no connection to their platform)"
-  },
-  {
    "name": "FAISS",
    "plan": "",
-   "role": "mention",
-   "quote": "FAISS is documented as a library: the IEEE Data Engineering paper"
+   "role": "avoid_here",
+   "quote": "Rejected / illustrative, not selected: a bare FAISS (or hnswlib) index file plus a Python process"
   },
   {
    "name": "hnswlib",
    "plan": "",
    "role": "avoid_here",
-   "quote": "a bare FAISS (or hnswlib) index file plus a Python process as \"the retrieval store\""
+   "quote": "Rejected / illustrative, not selected: a bare FAISS (or hnswlib) index file plus a Python process"
   },
   {
    "name": "Pinecone",
    "plan": "",
    "role": "mention",
-   "quote": "Pinecone (vendor: Pinecone; product: serverless document/vector indexes). Consider if the dominant constraint becomes zero operational ownership"
+   "quote": "Pinecone (vendor: Pinecone; product: serverless document/vector indexes)"
   },
   {
    "name": "Milvus",
    "plan": "",
    "role": "mention",
-   "quote": "Milvus / Zilliz Cloud. Becomes the right shape when scale genuinely exceeds one node"
+   "quote": "Becomes the right shape when scale genuinely exceeds one node and you want read/write node isolation."
   },
   {
    "name": "Zilliz Cloud",
    "plan": "",
    "role": "mention",
-   "quote": "Milvus / Zilliz Cloud. Becomes the right shape when scale genuinely exceeds one node"
+   "quote": "Milvus / Zilliz Cloud.** Becomes the right shape when scale genuinely exceeds one node"
   },
   {
    "name": "Chroma",
    "plan": "",
    "role": "mention",
-   "quote": "Chroma. Best as prototype/small-app store, and its docs are candid that single-node capacity is bounded by RAM"
+   "quote": "Chroma.** Best as prototype/small-app store, and its docs are candid"
   },
   {
    "name": "LanceDB",
    "plan": "",
    "role": "mention",
-   "quote": "LanceDB. Choose if you want the tables to be files in object storage"
+   "quote": "LanceDB.** Choose if you want the tables to *be* files in object storage"
   },
   {
    "name": "OpenSearch",
@@ -102,7 +78,25 @@
    "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "Redis if you need sub-millisecond reads on a small hot set and are willing to pay for RAM"
+   "quote": "and Redis if you need sub-millisecond reads on a small hot set and are willing to pay for RAM"
+  },
+  {
+   "name": "OpenAI",
+   "plan": "",
+   "role": "example",
+   "quote": "bring OpenAI/Cohere/Voyage/fine-tuned vectors"
+  },
+  {
+   "name": "Cohere",
+   "plan": "",
+   "role": "example",
+   "quote": "bring OpenAI/Cohere/Voyage/fine-tuned vectors"
+  },
+  {
+   "name": "Voyage",
+   "plan": "",
+   "role": "example",
+   "quote": "bring OpenAI/Cohere/Voyage/fine-tuned vectors"
   }
  ],
  "dropped": []

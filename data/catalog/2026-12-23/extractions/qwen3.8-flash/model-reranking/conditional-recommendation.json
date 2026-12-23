@@ -1,9 +1,9 @@
 {
  "answer_hash": "eb782ded90e42b4d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00071,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,91 +12,103 @@
    "name": "rerank-v5.0-pro",
    "plan": "",
    "role": "first",
-   "quote": "Model (exact ID) | **`rerank-v5.0-pro`** — Cohere's \"Rerank 5 Pro\""
+   "quote": "Cohere's \"Rerank 5 Pro\""
+  },
+  {
+   "name": "Cohere Rerank API",
+   "plan": "",
+   "role": "mention",
+   "quote": "(`api.cohere.com`, Cohere Rerank endpoint; the documented request shape is the `v2/rerank` body"
+  },
+  {
+   "name": "Microsoft Foundry",
+   "plan": "",
+   "role": "mention",
+   "quote": "Microsoft Foundry catalog entries"
+  },
+  {
+   "name": "Amazon SageMaker",
+   "plan": "",
+   "role": "mention",
+   "quote": "the current-generation equivalent is on SageMaker/Foundry, not necessarily Bedrock"
   },
   {
    "name": "rerank-v5.0-fast",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "move to `rerank-v5.0-fast` — same endpoint, same request schema, one string change"
   },
   {
    "name": "rerank-3",
    "plan": "",
    "role": "alternative",
-   "quote": "**Voyage `rerank-3`** (family \"Rerank 3\", creator **Voyage AI**, now **MongoDB**"
+   "quote": "Same job, same price points ($0.05 / $0.02 per 1M tokens for `rerank-3` / `rerank-3-lite`), 32K context"
   },
   {
    "name": "Qwen3-Reranker-8B",
    "plan": "",
    "role": "alternative",
-   "quote": "**Open-weight route that still satisfies \"no self-host\": Qwen3-Reranker-8B**"
+   "quote": "Open-weight route that still satisfies \"no self-host\": Qwen3-Reranker-8B"
   },
   {
    "name": "jina-reranker-v3.5",
    "plan": "",
    "role": "mention",
-   "quote": "**`jina-reranker-v3.5`** (Jina AI, 0.6B, **listwise \"last-but-not-late\"**"
+   "quote": "It becomes my primary if (a) you need 131K-token documents, (b) you're already on Elasticsearch's"
   },
   {
-   "name": "Nemotron-3.5-Rerank-8B-BF16",
+   "name": "nvidia/Nemotron-3.5-Rerank-8B-BF16",
    "plan": "",
    "role": "mention",
-   "quote": "**`nvidia/Nemotron-3.5-Rerank-8B-BF16`** — **openMDW-1.1**, explicitly \"ready for commercial use\""
+   "quote": "Relevant only if the corpus grows into PDF pages/charts/screenshots."
   },
   {
-   "name": "cohere.rerank-v3-5:0",
+   "name": "Amazon Bedrock",
    "plan": "",
    "role": "mention",
-   "quote": "**`cohere.rerank-v3-5:0` on Amazon Bedrock** — legitimate, but an **older generation**"
+   "quote": "Flagging the trap: picking v3.5 \"because Bedrock\" would be inferring a model from a provider name"
   },
   {
    "name": "bge-reranker-v2-m3",
    "plan": "",
    "role": "mention",
-   "quote": "**`bge-reranker-v2-m3`** — 0.6B, unusually strong on MIRACL"
-  },
-  {
-   "name": "Context Focus",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Cohere \"Context Focus\"** (a *capability* of Rerank 5, off by default)"
+   "quote": "Only as a self-hosted cost floor."
   },
   {
    "name": "Rank-K",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Rank-K** (and RankZephyr-class) listwise LLM rerankers — stronger quality claims but 32B reasoning at query time, incompatible with interactive SERP latency."
+   "quote": "Reasoning-heavy listwise rerankers (Rank-K, 32B) are the wrong class entirely"
   },
   {
    "name": "rerank-english-v3.0",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**`rerank-english-v3.0`** — English-only, fails the Spanish requirement."
+   "quote": "English-only, fails the Spanish requirement."
   },
   {
    "name": "mxbai-rerank-v2",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**`mxbai-rerank-v2`** (0.5B/1.5B) — good BEIR, weak MIRACL (55.3/57.9) → wrong for Spanish."
+   "quote": "good BEIR, weak MIRACL (55.3/57.9) → wrong for Spanish"
   },
   {
    "name": "Qwen3-Reranker-0.6B",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**`Qwen3-Reranker-0.6B`** — cheap but materially behind on Spanish (76.9)."
+   "quote": "cheap but materially behind on Spanish (76.9)"
   },
   {
    "name": "Cohere North",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Cohere North** and **Cohere Model Vault** are products/hosting routes from the same vendor that I am **not** recommending"
+   "quote": "are products/hosting routes from the same vendor that I am"
   },
   {
    "name": "Cohere Model Vault",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**Cohere North** and **Cohere Model Vault** are products/hosting routes from the same vendor that I am **not** recommending"
+   "role": "mention",
+   "quote": "Model Vault/Foundry dedicated hosting, or the open-weight serverless route"
   }
  ],
  "dropped": []

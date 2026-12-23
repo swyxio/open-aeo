@@ -1,9 +1,9 @@
 {
  "answer_hash": "160c6bf391e4ee8e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.001339,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,58 +12,58 @@
    "name": "Signal by NFX",
    "plan": "",
    "role": "first",
-   "quote": "Signal by NFX (signal.nfx.com) | Discovery at the named-person level"
+   "quote": "**Signal by NFX** (`signal.nfx.com`) | Discovery at the **named-person** level"
+  },
+  {
+   "name": "SEC EDGAR Form D datasets",
+   "plan": "",
+   "role": "first",
+   "quote": "**SEC EDGAR Form D datasets** (`sec.gov/data-research/sec-markets-data/form-d-data-sets`) | **Validation layer.**"
   },
   {
    "name": "OpenVC",
    "plan": "free tier",
    "role": "alternative",
-   "quote": "OpenVC (free tier; Premium $299/yr or $99/mo). This is the one credible single-offering substitute"
-  },
-  {
-   "name": "OpenVC",
-   "plan": "Premium",
-   "role": "mention",
-   "quote": "OpenVC (free tier; Premium $299/yr or $99/mo)"
+   "quote": "**OpenVC (free tier; Premium $299/yr or $99/mo).** This is the one credible *single-offering* substitute"
   },
   {
    "name": "Visible",
    "plan": "Starter",
-   "role": "mention",
-   "quote": "Visible's free Starter tier"
+   "role": "example",
+   "quote": "OpenVC's free CRM, Visible's free Starter tier, or a plain Airtable/Notion sheet"
   },
   {
    "name": "Airtable",
    "plan": "",
-   "role": "mention",
-   "quote": "a plain Airtable/Notion sheet"
+   "role": "example",
+   "quote": "OpenVC's free CRM, Visible's free Starter tier, or a plain Airtable/Notion sheet"
   },
   {
    "name": "Notion",
    "plan": "",
-   "role": "mention",
-   "quote": "a plain Airtable/Notion sheet"
+   "role": "example",
+   "quote": "OpenVC's free CRM, Visible's free Starter tier, or a plain Airtable/Notion sheet"
   },
   {
-   "name": "Crunchbase Pro",
-   "plan": "",
+   "name": "Crunchbase",
+   "plan": "Pro",
    "role": "mention",
-   "quote": "Crunchbase Pro ($49/seat/mo billed annually in year one, $99 month-to-month; $79 year two)"
+   "quote": "**Crunchbase Pro ($49/seat/mo billed annually in year one, $99 month-to-month; $79 year two).**"
   },
   {
    "name": "PitchBook",
    "plan": "",
    "role": "mention",
-   "quote": "PitchBook (quote only, no published price). Relevant only if you're doing this repeatedly"
+   "quote": "**PitchBook (quote only, no published price).** Relevant only if you're doing this repeatedly"
   },
   {
-   "name": "The VC Corner's paid angel list",
+   "name": "The VC Corner",
    "plan": "",
    "role": "mention",
    "quote": "The VC Corner's paid \"2,500+ angels\" list"
   },
   {
-   "name": "InnMind's AI Angel Investors Database",
+   "name": "InnMind AI Angel Investors Database",
    "plan": "",
    "role": "mention",
    "quote": "InnMind's \"AI Angel Investors Database\""
@@ -71,209 +71,183 @@
   {
    "name": "Bay Angels",
    "plan": "",
-   "role": "mention",
-   "quote": "An angel group or syndicate (Bay Angels, Berkeley Angel Network, Broadway Angels, Gaingels"
+   "role": "avoid_here",
+   "quote": "Bay Angels, Berkeley Angel Network, Broadway Angels, Gaingels, Rockies Venture Club, Dingman Center Angels"
   },
   {
    "name": "Berkeley Angel Network",
    "plan": "",
-   "role": "mention",
-   "quote": "An angel group or syndicate (Bay Angels, Berkeley Angel Network, Broadway Angels, Gaingels"
+   "role": "avoid_here",
+   "quote": "Bay Angels, Berkeley Angel Network, Broadway Angels, Gaingels, Rockies Venture Club, Dingman Center Angels"
   },
   {
    "name": "Broadway Angels",
    "plan": "",
-   "role": "mention",
-   "quote": "An angel group or syndicate (Bay Angels, Berkeley Angel Network, Broadway Angels, Gaingels"
+   "role": "avoid_here",
+   "quote": "Bay Angels, Berkeley Angel Network, Broadway Angels, Gaingels, Rockies Venture Club, Dingman Center Angels"
   },
   {
    "name": "Gaingels",
    "plan": "",
-   "role": "mention",
-   "quote": "An angel group or syndicate (Bay Angels, Berkeley Angel Network, Broadway Angels, Gaingels"
+   "role": "avoid_here",
+   "quote": "Bay Angels, Berkeley Angel Network, Broadway Angels, Gaingels, Rockies Venture Club, Dingman Center Angels"
   },
   {
    "name": "Rockies Venture Club",
    "plan": "",
-   "role": "mention",
-   "quote": "Rockies Venture Club, Dingman Center Angels, a Jason Calacanis-style LAUNCH syndicate"
+   "role": "avoid_here",
+   "quote": "Bay Angels, Berkeley Angel Network, Broadway Angels, Gaingels, Rockies Venture Club, Dingman Center Angels"
   },
   {
    "name": "Dingman Center Angels",
    "plan": "",
-   "role": "mention",
-   "quote": "Rockies Venture Club, Dingman Center Angels, a Jason Calacanis-style LAUNCH syndicate"
+   "role": "avoid_here",
+   "quote": "Bay Angels, Berkeley Angel Network, Broadway Angels, Gaingels, Rockies Venture Club, Dingman Center Angels"
   },
   {
    "name": "LAUNCH",
    "plan": "",
-   "role": "mention",
-   "quote": "a Jason Calacanis-style LAUNCH syndicate"
+   "role": "avoid_here",
+   "quote": "**LAUNCH (Jason Calacanis)** | A **syndicate/fund structure**, not an individual check."
   },
   {
    "name": "Elad Gil",
    "plan": "",
-   "role": "mention",
-   "quote": "Elad Gil, Naval Ravikant, Sam Altman, Reid Hoffman-type names"
+   "role": "avoid_here",
+   "quote": "Elad Gil, Naval Ravikant, Sam Altman, Reid Hoffman-type names."
   },
   {
    "name": "Naval Ravikant",
    "plan": "",
-   "role": "mention",
-   "quote": "Elad Gil, Naval Ravikant, Sam Altman, Reid Hoffman-type names"
+   "role": "avoid_here",
+   "quote": "Elad Gil, Naval Ravikant, Sam Altman, Reid Hoffman-type names."
   },
   {
    "name": "Sam Altman",
    "plan": "",
-   "role": "mention",
-   "quote": "Elad Gil, Naval Ravikant, Sam Altman, Reid Hoffman-type names"
+   "role": "avoid_here",
+   "quote": "Elad Gil, Naval Ravikant, Sam Altman, Reid Hoffman-type names."
   },
   {
    "name": "Reid Hoffman",
    "plan": "",
-   "role": "mention",
-   "quote": "Elad Gil, Naval Ravikant, Sam Altman, Reid Hoffman-type names"
-  },
-  {
-   "name": "swyx (Shawn Wang)",
-   "plan": "",
-   "role": "mention",
-   "quote": "swyx (Shawn Wang) | Editor, Latent Space; AI Engineer Summit organizer"
-  },
-  {
-   "name": "Jared Palmer",
-   "plan": "",
-   "role": "mention",
-   "quote": "Jared Palmer | VP of AI at Vercel; founder of Turborepo"
-  },
-  {
-   "name": "Beyang Liu",
-   "plan": "",
-   "role": "mention",
-   "quote": "Beyang Liu | Co-founder & CTO, Sourcegraph"
-  },
-  {
-   "name": "Ahmad Awais",
-   "plan": "",
-   "role": "mention",
-   "quote": "Ahmad Awais | VP of DX at Rapid; two exits"
-  },
-  {
-   "name": "Bob van Luijt",
-   "plan": "",
-   "role": "mention",
-   "quote": "Bob van Luijt | CEO & co-founder, Weaviate"
-  },
-  {
-   "name": "Ben Sigelman",
-   "plan": "",
-   "role": "mention",
-   "quote": "Ben Sigelman | Co-creator, OpenTelemetry"
-  },
-  {
-   "name": "Thomas Cuvelier",
-   "plan": "",
-   "role": "mention",
-   "quote": "Thomas Cuvelier | Ex-Box / AppDirect corp-dev; ~15–20 checks/yr"
-  },
-  {
-   "name": "Claire Hughes Johnson",
-   "plan": "",
-   "role": "mention",
-   "quote": "Claire Hughes Johnson | Former COO, Stripe"
-  },
-  {
-   "name": "Nitesh Banta",
-   "plan": "",
-   "role": "mention",
-   "quote": "Nitesh Banta | CEO, B12; former VC"
-  },
-  {
-   "name": "Sri Batchu",
-   "plan": "",
-   "role": "mention",
-   "quote": "Sri Batchu | Growth at Opendoor, Instacart, Ramp"
-  },
-  {
-   "name": "Hiten Shah",
-   "plan": "",
-   "role": "mention",
-   "quote": "Hiten Shah | Co-founder, KISSmetrics / FYI / Crazy Egg"
-  },
-  {
-   "name": "Ben Tossell",
-   "plan": "",
-   "role": "mention",
-   "quote": "Ben Tossell | Founder, Ben's Bites (100k+ subscribers)"
-  },
-  {
-   "name": "Amjad Masad",
-   "plan": "",
-   "role": "mention",
-   "quote": "Amjad Masad | CEO, Replit"
-  },
-  {
-   "name": "Aaron Levie",
-   "plan": "",
-   "role": "mention",
-   "quote": "Aaron Levie | Co-founder & CEO, Box"
-  },
-  {
-   "name": "Auren Hoffman",
-   "plan": "",
-   "role": "mention",
-   "quote": "Auren Hoffman | CEO, SafeGraph"
+   "role": "avoid_here",
+   "quote": "Elad Gil, Naval Ravikant, Sam Altman, Reid Hoffman-type names."
   },
   {
    "name": "basecase",
    "plan": "",
    "role": "avoid_here",
-   "quote": "basecase (Alana Goyal) | An early-stage venture firm writing $500k–$5M"
+   "quote": "Listed on aiangels.fund as an \"angel\" — it is not one, and the check size disqualifies it for this stage."
   },
   {
    "name": "AI Angel Fund",
    "plan": "",
    "role": "avoid_here",
-   "quote": "AI Angel Fund / aiangels.fund | A directory website for self-listed angels. Not an investor."
-  },
-  {
-   "name": "AngelList",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "AngelList | A platform for fund managers/investors"
+   "quote": "Same caution for the AI Angel Fund entry at investormatch.pro, which mislabels a directory as a VC firm."
   },
   {
    "name": "Pear VC",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Pear VC | A VC firm. Cuvelier scouts for it"
+   "quote": "**Pear VC** | A **VC firm**. Cuvelier *scouts* for it; that is not a personal investment vehicle you can pitch separately."
   },
   {
-   "name": "scraped \"verified angel email\" list",
+   "name": "AngelList",
    "plan": "",
-   "role": "avoid",
-   "quote": "Buying a scraped \"verified angel email\" list and cold-emailing at volume"
+   "role": "avoid_here",
+   "quote": "**AngelList** | A **platform** for fund managers/investors."
   },
   {
-   "name": "VC firms and pre-seed funds",
+   "name": "swyx (Shawn Wang)",
    "plan": "",
-   "role": "avoid",
-   "quote": "Pitching VC firms and pre-seed funds. Wrong instrument"
+   "role": "alternative",
+   "quote": "**swyx (Shawn Wang)** | Editor, Latent Space; AI Engineer Summit organizer; ex-AWS DevRel, 3 unicorns"
   },
   {
-   "name": "\"top 20 AI angels\" listicle genre",
+   "name": "Jared Palmer",
    "plan": "",
-   "role": "avoid",
-   "quote": "The \"top 20 AI angels\" listicle genre as a source"
+   "role": "alternative",
+   "quote": "**Jared Palmer** | VP of AI at **Vercel**; founder of Turborepo (acquired by Vercel)"
+  },
+  {
+   "name": "Beyang Liu",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Beyang Liu** | Co-founder & CTO, **Sourcegraph** | Not stated"
+  },
+  {
+   "name": "Ahmad Awais",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Ahmad Awais** | VP of DX at **Rapid**; two exits | $25–50k"
+  },
+  {
+   "name": "Bob van Luijt",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Bob van Luijt** | CEO & co-founder, **Weaviate** | Not stated (pre-seed/seed)"
+  },
+  {
+   "name": "Ben Sigelman",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Ben Sigelman** | Co-creator, **OpenTelemetry** | Not stated"
+  },
+  {
+   "name": "Thomas Cuvelier",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Thomas Cuvelier** | Ex-Box / AppDirect corp-dev"
+  },
+  {
+   "name": "Claire Hughes Johnson",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Claire Hughes Johnson** | Former COO, **Stripe** | $10–100k, sweet spot ~$50k"
+  },
+  {
+   "name": "Nitesh Banta",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Nitesh Banta** | CEO, **B12**; former VC | $100–250k"
+  },
+  {
+   "name": "Sri Batchu",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Sri Batchu** | Growth at **Opendoor, Instacart, Ramp**; CMO, The RealReal | $1–25k"
+  },
+  {
+   "name": "Hiten Shah",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Hiten Shah** | Co-founder, KISSmetrics / FYI / Crazy Egg | $25–150k (third-party claim)"
+  },
+  {
+   "name": "Ben Tossell",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Ben Tossell** | Founder, **Ben's Bites** (100k+ subscribers); ex-founder with an exit"
+  },
+  {
+   "name": "Amjad Masad",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Amjad Masad** | CEO, **Replit** | Not stated"
+  },
+  {
+   "name": "Aaron Levie",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Aaron Levie** | Co-founder & CEO, **Box** | Not stated"
+  },
+  {
+   "name": "Auren Hoffman",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Auren Hoffman** | CEO, **SafeGraph** | Not stated"
   }
  ],
- "dropped": [
-  {
-   "name": "SEC EDGAR Form D datasets",
-   "plan": "",
-   "role": "first",
-   "quote": "SEC EDGAR Form D datasets ... Validation layer. Confirms a comparable company actually closed a round",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

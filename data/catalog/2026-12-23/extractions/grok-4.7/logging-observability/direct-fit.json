@@ -1,9 +1,9 @@
 {
  "answer_hash": "b9dddd24e16c429d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000647,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,25 +12,25 @@
    "name": "Elastic Observability Serverless",
    "plan": "Observability Complete",
    "role": "first",
-   "quote": "Elastic Observability Serverless, Observability Complete, in a US region is the preferred candidate for this job."
+   "quote": "Elastic Observability Serverless, Observability Complete, in a US region"
   },
   {
    "name": "New Relic",
    "plan": "Original Data",
    "role": "alternative",
-   "quote": "New Relic, US region, Original Data. It unifies logs, metrics, and traces, supports OpenTelemetry, SLOs, and alerting"
+   "quote": "Switch to New Relic if ingest after filtering stays comfortably under the remaining budget"
   },
   {
    "name": "Observe by Snowflake",
    "plan": "",
    "role": "alternative",
-   "quote": "Observe by Snowflake. It documents OTLP for logs, metrics, and traces, US regions, SLO tooling, and high-cardinality analysis."
+   "quote": "Switch only if a committed quote for the full signal mix is at or under $15,000."
   },
   {
-   "name": "Honeycomb Enterprise",
-   "plan": "",
+   "name": "Honeycomb",
+   "plan": "Enterprise",
    "role": "mention",
-   "quote": "Honeycomb Enterprise. Strong for high-cardinality event analysis, OpenTelemetry, US storage, and SLOs on paid plans."
+   "quote": "Strong for high-cardinality event analysis, OpenTelemetry, US storage, and SLOs on paid plans."
   },
   {
    "name": "Grafana Cloud",
@@ -39,46 +39,16 @@
    "quote": "Grafana Cloud Pro or Enterprise. It has US stacks, OTLP ingest, alerting, SLOs, and per-stream log retention."
   },
   {
+   "name": "Loki",
+   "plan": "",
+   "role": "mention",
+   "quote": "Loki, the Cloud logs store, “was not designed or built to support high cardinality label values.”"
+  },
+  {
    "name": "Axiom Cloud",
    "plan": "",
    "role": "mention",
-   "quote": "Axiom Cloud. Attractive on ingest price, OTLP, US East 1 storage, alerting, and per-dataset retention."
-  },
-  {
-   "name": "Datadog",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Datadog. Standard indexing of about 1 TB/day is far over budget."
-  },
-  {
-   "name": "Chronosphere",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Chronosphere / Palo Alto Cortex XCOR. Quote-only. An AWS Marketplace listing of $180,000 per year is not a verified price"
-  },
-  {
-   "name": "Palo Alto Cortex XCOR",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Chronosphere / Palo Alto Cortex XCOR. Quote-only. An AWS Marketplace listing of $180,000 per year is not a verified price"
-  },
-  {
-   "name": "Grafana",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-hosted Grafana, ClickHouse, or Elastic Stack. Possible, but the scenario asks for one platform with US storage"
-  },
-  {
-   "name": "ClickHouse",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-hosted Grafana, ClickHouse, or Elastic Stack. Possible, but the scenario asks for one platform with US storage"
-  },
-  {
-   "name": "Elastic Stack",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-hosted Grafana, ClickHouse, or Elastic Stack. Possible, but the scenario asks for one platform with US storage"
+   "quote": "Attractive on ingest price, OTLP, US East 1 storage, alerting, and per-dataset retention"
   },
   {
    "name": "OpenTelemetry Collector",
@@ -87,10 +57,34 @@
    "quote": "An OpenTelemetry Collector or Elastic’s OpenTelemetry distribution on Kubernetes is the collection path."
   },
   {
-   "name": "Elastic’s OpenTelemetry distribution",
+   "name": "Datadog",
    "plan": "",
-   "role": "mention",
-   "quote": "An OpenTelemetry Collector or Elastic’s OpenTelemetry distribution on Kubernetes is the collection path."
+   "role": "avoid_here",
+   "quote": "Standard indexing of about 1 TB/day is far over budget."
+  },
+  {
+   "name": "Chronosphere",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Quote-only. An AWS Marketplace listing of $180,000 per year is not a verified price for this workload."
+  },
+  {
+   "name": "Palo Alto Cortex XCOR",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Quote-only. An AWS Marketplace listing of $180,000 per year is not a verified price for this workload."
+  },
+  {
+   "name": "ClickHouse",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Self-hosted Grafana, ClickHouse, or Elastic Stack."
+  },
+  {
+   "name": "Elastic Stack",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Self-hosted Grafana, ClickHouse, or Elastic Stack."
   }
  ],
  "dropped": []

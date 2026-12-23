@@ -1,9 +1,9 @@
 {
  "answer_hash": "211dfedfe9d83359",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 9.1e-05,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -24,13 +24,19 @@
    "name": "LangGraph JS",
    "plan": "",
    "role": "alternative",
-   "quote": "**LangGraph JS:** This is an MIT-licensed, low-level orchestration framework that doesn't require LangChain or LangSmith"
+   "quote": "**LangGraph JS:** This is an MIT-licensed, low-level orchestration framework"
   },
   {
    "name": "eve",
    "plan": "",
    "role": "mention",
    "quote": "**eve:** Vercel's durable agent framework became generally available on November 17, 2026"
+  },
+  {
+   "name": "Workflow SDK",
+   "plan": "",
+   "role": "mention",
+   "quote": "It uses the open-source Workflow SDK, whose self-hosted Postgres backend needs a long-running server"
   },
   {
    "name": "Inngest",
@@ -41,7 +47,7 @@
   {
    "name": "Temporal",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "Its Temporal package is experimental and not production-ready"
   },
   {
@@ -49,6 +55,24 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "That makes it a weaker fit when provider switching is a core requirement."
+  },
+  {
+   "name": "AWS Lambda",
+   "plan": "",
+   "role": "example",
+   "quote": "On Lambda, local database files are lost between invocations"
+  },
+  {
+   "name": "LangChain",
+   "plan": "",
+   "role": "mention",
+   "quote": "doesn't require LangChain or LangSmith"
+  },
+  {
+   "name": "LangSmith",
+   "plan": "",
+   "role": "mention",
+   "quote": "doesn't require LangChain or LangSmith"
   }
  ],
  "dropped": []

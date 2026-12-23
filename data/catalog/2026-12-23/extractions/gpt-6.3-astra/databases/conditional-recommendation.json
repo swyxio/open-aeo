@@ -1,9 +1,9 @@
 {
  "answer_hash": "34f8e19ae3fb696e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000357,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,58 +15,58 @@
    "quote": "I would choose **PostgreSQL as the primary transactional database engine** for this application."
   },
   {
-   "name": "MySQL with InnoDB",
-   "plan": "",
+   "name": "MySQL",
+   "plan": "InnoDB storage engine",
    "role": "alternative",
    "quote": "MySQL with InnoDB can meet the current core requirements."
   },
   {
    "name": "SQLite",
    "plan": "",
-   "role": "alternative",
-   "quote": "If the application becomes an embedded, single-instance or low-write-concurrency system"
+   "role": "mention",
+   "quote": "If the application becomes an embedded, single-instance or low-write-concurrency system with simpler deployment requirements."
   },
   {
    "name": "CockroachDB",
    "plan": "",
-   "role": "alternative",
-   "quote": "If geographically distributed transactional writes and multi-region resilience become explicit requirements"
+   "role": "mention",
+   "quote": "Evaluate distributed SQL engines such as CockroachDB."
   },
   {
    "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "If measured performance or coordination requirements justify caching, rate limiting"
+   "quote": "Adding Redis or an analytical engine would create a combination of independently selected components."
   },
   {
    "name": "DuckDB",
    "plan": "",
-   "role": "mention",
-   "quote": "If offline or embedded analytical processing becomes necessary, it could serve that separate workload."
+   "role": "avoid_here",
+   "quote": "**DuckDB** | Illustrative rejected option for this role"
   },
   {
    "name": "Snowflake",
    "plan": "",
-   "role": "mention",
-   "quote": "If the business later needs a dedicated analytical warehouse, it could be evaluated separately."
+   "role": "avoid_here",
+   "quote": "**Snowflake** | Illustrative rejected option for this role"
   },
   {
    "name": "Alembic",
    "plan": "",
    "role": "example",
-   "quote": "Alembic, Prisma Migrate and Flyway are illustrative possibilities, not selected components."
+   "quote": "For example, Alembic, Prisma Migrate and Flyway are illustrative possibilities, not selected components."
   },
   {
    "name": "Prisma Migrate",
    "plan": "",
    "role": "example",
-   "quote": "Alembic, Prisma Migrate and Flyway are illustrative possibilities, not selected components."
+   "quote": "For example, Alembic, Prisma Migrate and Flyway are illustrative possibilities, not selected components."
   },
   {
    "name": "Flyway",
    "plan": "",
    "role": "example",
-   "quote": "Alembic, Prisma Migrate and Flyway are illustrative possibilities, not selected components."
+   "quote": "For example, Alembic, Prisma Migrate and Flyway are illustrative possibilities, not selected components."
   }
  ],
  "dropped": []

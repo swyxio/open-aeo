@@ -1,9 +1,9 @@
 {
  "answer_hash": "88b05b7ad945b31a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001699,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,25 +12,43 @@
    "name": "PostgreSQL",
    "plan": "",
    "role": "first",
-   "quote": "**PostgreSQL** (the engine) | System of record: durable ACID transactions, relational queries"
+   "quote": "Why PostgreSQL fits *this* job specifically"
   },
   {
    "name": "dbmate",
    "plan": "",
-   "role": "alternative",
-   "quote": "**Preferred candidate: [dbmate](https://github.com/amacneil/dbmate)** — MIT-licensed, single self-contained binary"
+   "role": "mention",
+   "quote": "Preferred candidate: [dbmate](https://github.com/amacneil/dbmate)"
   },
   {
    "name": "golang-migrate",
    "plan": "",
    "role": "alternative",
-   "quote": "**Equally valid alternatives, deferred to your stack:** `golang-migrate` (MIT) for Go"
+   "quote": "`golang-migrate` (MIT) for Go"
   },
   {
-   "name": "Flyway Community",
+   "name": "Flyway",
    "plan": "Community",
    "role": "alternative",
    "quote": "Flyway Community (Apache 2.0) for JVM/Spring"
+  },
+  {
+   "name": "Prisma Migrate",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Prisma Migrate, Drizzle Kit, Alembic"
+  },
+  {
+   "name": "Drizzle Kit",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Prisma Migrate, Drizzle Kit, Alembic"
+  },
+  {
+   "name": "Alembic",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Prisma Migrate, Drizzle Kit, Alembic"
   },
   {
    "name": "Django",
@@ -45,112 +63,106 @@
    "quote": "the framework's own tool (Django, Rails, Prisma Migrate, Drizzle Kit, Alembic)"
   },
   {
-   "name": "Prisma Migrate",
-   "plan": "",
-   "role": "alternative",
-   "quote": "the framework's own tool (Django, Rails, Prisma Migrate, Drizzle Kit, Alembic)"
-  },
-  {
-   "name": "Drizzle Kit",
-   "plan": "",
-   "role": "alternative",
-   "quote": "the framework's own tool (Django, Rails, Prisma Migrate, Drizzle Kit, Alembic)"
-  },
-  {
-   "name": "Alembic",
-   "plan": "",
-   "role": "alternative",
-   "quote": "the framework's own tool (Django, Rails, Prisma Migrate, Drizzle Kit, Alembic)"
-  },
-  {
    "name": "MySQL",
-   "plan": "",
+   "plan": "InnoDB",
    "role": "alternative",
-   "quote": "**MySQL (InnoDB), or MariaDB as its close relative.** These are not strawmen"
+   "quote": "A competent team ships this app on MySQL without catastrophe."
   },
   {
    "name": "MariaDB",
    "plan": "",
    "role": "alternative",
-   "quote": "**MySQL (InnoDB), or MariaDB as its close relative.** These are not strawmen"
+   "quote": "MariaDB as its close relative."
+  },
+  {
+   "name": "MySQL InnoDB Cluster",
+   "plan": "",
+   "role": "mention",
+   "quote": "MySQL InnoDB Cluster becomes the better primary"
+  },
+  {
+   "name": "Patroni",
+   "plan": "",
+   "role": "mention",
+   "quote": "Patroni/etcd-style tooling"
   },
   {
    "name": "CockroachDB",
    "plan": "",
    "role": "mention",
-   "quote": "**Horizontal-scale Postgres-compatible engines** (CockroachDB and similar) — only if you hit the ceiling"
+   "quote": "CockroachDB and similar) — only if you hit the ceiling"
   },
   {
    "name": "SQLite",
    "plan": "",
    "role": "mention",
-   "quote": "**SQLite as the primary store** — only for a prototype or a single-node deployment"
+   "quote": "SQLite as the primary store"
   },
   {
    "name": "Redis",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Redis** | Key-value/cache store; the scenario rules caches out as a transactional store."
+   "quote": "Key-value/cache store; the scenario rules caches out as a transactional store"
   },
   {
    "name": "DuckDB",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**DuckDB** | Embedded analytical engine for offline/local analysis; not a concurrent multi-user transactional store."
+   "quote": "Embedded analytical engine for offline/local analysis; not a concurrent multi-user transactional store."
   },
   {
    "name": "Snowflake",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Snowflake / BigQuery / Redshift / Athena** | Analytical warehouses. Excluded by the scenario"
+   "quote": "Snowflake / BigQuery / Redshift / Athena"
   },
   {
    "name": "BigQuery",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Snowflake / BigQuery / Redshift / Athena** | Analytical warehouses. Excluded by the scenario"
+   "quote": "Snowflake / BigQuery / Redshift / Athena"
   },
   {
    "name": "Redshift",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Snowflake / BigQuery / Redshift / Athena** | Analytical warehouses. Excluded by the scenario"
+   "quote": "Snowflake / BigQuery / Redshift / Athena"
   },
   {
    "name": "Athena",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Snowflake / BigQuery / Redshift / Athena** | Analytical warehouses. Excluded by the scenario"
+   "quote": "Snowflake / BigQuery / Redshift / Athena"
   },
   {
    "name": "MongoDB",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**MongoDB / document stores** | Loses the relational joins and cross-entity constraints"
+   "quote": "Loses the relational joins and cross-entity constraints that an org/membership/invitation/task schema needs."
   },
   {
-   "name": "Amazon RDS",
+   "name": "RDS",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**A specific managed service (RDS, Cloud SQL, Neon, Supabase, etc.)** | Out of scope: hosting is the separate decision."
+   "quote": "A specific managed service (RDS, Cloud SQL, Neon, Supabase, etc.)"
   },
   {
    "name": "Cloud SQL",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**A specific managed service (RDS, Cloud SQL, Neon, Supabase, etc.)** | Out of scope: hosting is the separate decision."
+   "quote": "A specific managed service (RDS, Cloud SQL, Neon, Supabase, etc.)"
   },
   {
    "name": "Neon",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**A specific managed service (RDS, Cloud SQL, Neon, Supabase, etc.)** | Out of scope: hosting is the separate decision."
+   "quote": "A specific managed service (RDS, Cloud SQL, Neon, Supabase, etc.)"
   },
   {
    "name": "Supabase",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**A specific managed service (RDS, Cloud SQL, Neon, Supabase, etc.)** | Out of scope: hosting is the separate decision."
+   "quote": "A specific managed service (RDS, Cloud SQL, Neon, Supabase, etc.)"
   }
  ],
  "dropped": []

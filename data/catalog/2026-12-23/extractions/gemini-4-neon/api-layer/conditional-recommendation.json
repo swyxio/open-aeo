@@ -1,9 +1,9 @@
 {
  "answer_hash": "c8d33f710c4dc16e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001077,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,85 +12,115 @@
    "name": "OpenAPI 3.1",
    "plan": "",
    "role": "first",
-   "quote": "Adopt a schema-driven HTTP/JSON (RESTful resource-plus-action) API backed by an OpenAPI 3.1 contract"
-  },
-  {
-   "name": "HTTP/JSON",
-   "plan": "",
-   "role": "first",
-   "quote": "Adopt a schema-driven HTTP/JSON (RESTful resource-plus-action) API backed by an OpenAPI 3.1 contract"
+   "quote": "backed by an OpenAPI 3.1 contract"
   },
   {
    "name": "Hono",
    "plan": "",
-   "role": "alternative",
-   "quote": "Preferred greenfield candidates: Hono (with @hono/zod-openapi) or Fastify"
+   "role": "mention",
+   "quote": "*Preferred greenfield candidates:* **Hono** (with `@hono/zod-openapi`) or **Fastify**"
   },
   {
    "name": "Fastify",
    "plan": "",
-   "role": "alternative",
-   "quote": "Preferred greenfield candidates: Hono (with @hono/zod-openapi) or Fastify"
+   "role": "mention",
+   "quote": "*Preferred greenfield candidates:* **Hono** (with `@hono/zod-openapi`) or **Fastify**"
+  },
+  {
+   "name": "Express",
+   "plan": "",
+   "role": "mention",
+   "quote": "(e.g., Express, NestJS, Next.js Route Handlers), stay on it and add OpenAPI/schema integration"
+  },
+  {
+   "name": "NestJS",
+   "plan": "",
+   "role": "mention",
+   "quote": "(e.g., Express, NestJS, Next.js Route Handlers), stay on it and add OpenAPI/schema integration"
+  },
+  {
+   "name": "Next.js",
+   "plan": "",
+   "role": "mention",
+   "quote": "(e.g., Express, NestJS, Next.js Route Handlers), stay on it and add OpenAPI/schema integration"
   },
   {
    "name": "Zod",
    "plan": "",
-   "role": "alternative",
-   "quote": "Preferred candidate | Zod (community OSS, MIT) — interchangeable peer"
+   "role": "mention",
+   "quote": "**Zod** (community OSS, MIT) — *interchangeable peer:* **TypeBox**"
   },
   {
    "name": "TypeBox",
    "plan": "",
    "role": "alternative",
-   "quote": "interchangeable peer: TypeBox (JSON Schema-native, MIT) or Valibot (MIT)"
+   "quote": "*interchangeable peer:* **TypeBox** (JSON Schema-native, MIT) or **Valibot** (MIT)"
   },
   {
    "name": "Valibot",
    "plan": "",
    "role": "alternative",
-   "quote": "interchangeable peer: TypeBox (JSON Schema-native, MIT) or Valibot (MIT)"
+   "quote": "*interchangeable peer:* **TypeBox** (JSON Schema-native, MIT) or **Valibot** (MIT)"
   },
   {
    "name": "openapi-typescript",
    "plan": "",
-   "role": "alternative",
-   "quote": "OpenAPI-to-TypeScript client generator (e.g., openapi-typescript + openapi-fetch, or Orval; MIT)"
+   "role": "mention",
+   "quote": "(e.g., `openapi-typescript` + `openapi-fetch`, or **Orval**; MIT)"
   },
   {
    "name": "openapi-fetch",
    "plan": "",
-   "role": "alternative",
-   "quote": "OpenAPI-to-TypeScript client generator (e.g., openapi-typescript + openapi-fetch, or Orval; MIT)"
+   "role": "mention",
+   "quote": "(e.g., `openapi-typescript` + `openapi-fetch`, or **Orval**; MIT)"
   },
   {
    "name": "Orval",
    "plan": "",
-   "role": "alternative",
-   "quote": "OpenAPI-to-TypeScript client generator (e.g., openapi-typescript + openapi-fetch, or Orval; MIT)"
+   "role": "mention",
+   "quote": "(e.g., `openapi-typescript` + `openapi-fetch`, or **Orval**; MIT)"
   },
   {
    "name": "RFC 9457 Problem Details",
    "plan": "",
-   "role": "first",
-   "quote": "Selected standard | RFC 9457 Problem Details (application/problem+json) (IETF standard)"
+   "role": "mention",
+   "quote": "Problem Details** (`application/problem+json`) (IETF standard)"
+  },
+  {
+   "name": "OAuth 2.0",
+   "plan": "",
+   "role": "mention",
+   "quote": "use **OAuth 2.0 Client Credentials** (short-lived scoped access tokens)"
+  },
+  {
+   "name": "tRPC",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**tRPC alone as the sole API:** Rejected because tRPC is designed for tightly coupled TypeScript-to-TypeScript monorepos"
+  },
+  {
+   "name": "GraphQL",
+   "plan": "",
+   "role": "alternative",
+   "quote": "GraphQL (Schema-first or Code-first, e.g., GraphQL Yoga / Apollo Server + GraphQL Code Generator)"
   },
   {
    "name": "GraphQL Yoga",
    "plan": "",
-   "role": "alternative",
+   "role": "example",
    "quote": "GraphQL (Schema-first or Code-first, e.g., GraphQL Yoga / Apollo Server + GraphQL Code Generator)"
   },
   {
    "name": "Apollo Server",
    "plan": "",
-   "role": "alternative",
+   "role": "example",
    "quote": "GraphQL (Schema-first or Code-first, e.g., GraphQL Yoga / Apollo Server + GraphQL Code Generator)"
   },
   {
    "name": "GraphQL Code Generator",
    "plan": "",
-   "role": "alternative",
-   "quote": "GraphQL Yoga / Apollo Server + GraphQL Code Generator"
+   "role": "example",
+   "quote": "GraphQL (Schema-first or Code-first, e.g., GraphQL Yoga / Apollo Server + GraphQL Code Generator)"
   },
   {
    "name": "ConnectRPC",
@@ -99,16 +129,10 @@
    "quote": "ConnectRPC / Protobuf with HTTP/JSON support (Buf / Connect)"
   },
   {
-   "name": "Buf",
-   "plan": "",
-   "role": "alternative",
-   "quote": "ConnectRPC / Protobuf with HTTP/JSON support (Buf / Connect)"
-  },
-  {
-   "name": "tRPC",
+   "name": "gRPC",
    "plan": "",
    "role": "avoid_here",
-   "quote": "tRPC alone as the sole API: Rejected because tRPC is designed for tightly coupled TypeScript-to-TypeScript monorepos"
+   "quote": "Raw gRPC (HTTP/2 only) without an HTTP/JSON or gRPC-Web layer"
   },
   {
    "name": "OpenFGA",
@@ -129,34 +153,34 @@
    "quote": "Dedicated Authorization Engine (e.g., OpenFGA, SpiceDB, or OPA)"
   },
   {
-   "name": "Scalar",
+   "name": "AsyncAPI",
    "plan": "",
    "role": "mention",
-   "quote": "Interactive API Docs Renderer (e.g., Scalar, Redoc, or Swagger UI)"
+   "quote": "OpenAPI 3.1 `webhooks` or AsyncAPI"
+  },
+  {
+   "name": "Scalar",
+   "plan": "",
+   "role": "example",
+   "quote": "(e.g., Scalar, Redoc, or Swagger UI) consuming the generated OpenAPI 3.1 spec"
   },
   {
    "name": "Redoc",
    "plan": "",
-   "role": "mention",
-   "quote": "Interactive API Docs Renderer (e.g., Scalar, Redoc, or Swagger UI)"
+   "role": "example",
+   "quote": "(e.g., Scalar, Redoc, or Swagger UI) consuming the generated OpenAPI 3.1 spec"
   },
   {
    "name": "Swagger UI",
    "plan": "",
-   "role": "mention",
-   "quote": "Interactive API Docs Renderer (e.g., Scalar, Redoc, or Swagger UI)"
+   "role": "example",
+   "quote": "(e.g., Scalar, Redoc, or Swagger UI) consuming the generated OpenAPI 3.1 spec"
   },
   {
    "name": "oasdiff",
    "plan": "",
    "role": "mention",
-   "quote": "CI Contract Diffing (e.g., oasdiff) to block accidental breaking changes to /v1"
-  },
-  {
-   "name": "AsyncAPI",
-   "plan": "",
-   "role": "mention",
-   "quote": "Event-Driven / Webhook Extension (OpenAPI 3.1 webhooks or AsyncAPI)"
+   "quote": "(e.g., `oasdiff`) to block accidental breaking changes to `/v1`"
   }
  ],
  "dropped": []

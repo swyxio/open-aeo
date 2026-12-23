@@ -1,9 +1,9 @@
 {
  "answer_hash": "32a27ee33bc64893",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000396,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,31 +12,19 @@
    "name": "Gemini 3.1 Pro",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: Gemini 3.1 Pro — exact API model string `gemini-3.1-pro-preview`"
-  },
-  {
-   "name": "Gemini API",
-   "plan": "",
-   "role": "mention",
-   "quote": "Serving endpoint: Gemini API in Google AI Studio, or Vertex AI/Gemini Enterprise Agent Platform"
-  },
-  {
-   "name": "Vertex AI",
-   "plan": "",
-   "role": "mention",
-   "quote": "Vertex AI/Gemini Enterprise Agent Platform for Google Cloud deployment"
+   "quote": "Primary choice: Gemini 3.1 Pro"
   },
   {
    "name": "GPT-6.3 Astra",
    "plan": "",
    "role": "alternative",
-   "quote": "GPT-6.3 Astra — OpenAI"
+   "quote": "1. GPT-6.3 Astra — OpenAI"
   },
   {
    "name": "Claude Opus 4.8",
    "plan": "",
    "role": "alternative",
-   "quote": "Claude Opus 4.8 — Anthropic"
+   "quote": "2. Claude Opus 4.8 — Anthropic"
   },
   {
    "name": "Qwen3-VL",
@@ -45,28 +33,46 @@
    "quote": "Open-weight Qwen3-VL family — Alibaba Qwen"
   },
   {
-   "name": "jina-vlm",
+   "name": "jina-vlm 2.4B",
    "plan": "",
-   "role": "mention",
-   "quote": "a small open-weight VLM such as jina-vlm 2.4B"
+   "role": "example",
+   "quote": "a small open-weight VLM such as jina-vlm 2.4B shows that small models can be competitive"
   },
   {
    "name": "GPT-5",
    "plan": "",
-   "role": "avoid",
-   "quote": "GPT-5: rejected because OpenAI’s docs now list it as shut down"
+   "role": "avoid_here",
+   "quote": "rejected because OpenAI’s docs now list it as shut down and recommend GPT-6.3 Astra for new projects"
   },
   {
    "name": "Claude Sonnet 4.5",
    "plan": "",
-   "role": "avoid",
-   "quote": "Claude Sonnet 4.5: rejected as a current choice because Anthropic lists it as retired"
+   "role": "avoid_here",
+   "quote": "rejected as a current choice because Anthropic lists it as retired on the Claude API"
   },
   {
-   "name": "Text-only LLM plus a separate OCR pass",
+   "name": "Vertex AI",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Text-only LLM plus a separate OCR pass: rejected as the primary architecture"
+   "role": "mention",
+   "quote": "Vertex AI/Gemini Enterprise Agent Platform for Google Cloud deployment"
+  },
+  {
+   "name": "Gemini API",
+   "plan": "",
+   "role": "mention",
+   "quote": "Gemini API in Google AI Studio, or Vertex AI"
+  },
+  {
+   "name": "Amazon Bedrock",
+   "plan": "",
+   "role": "mention",
+   "quote": "Claude API, Amazon Bedrock, Google Cloud, and Microsoft Foundry"
+  },
+  {
+   "name": "Microsoft Azure Foundry",
+   "plan": "",
+   "role": "mention",
+   "quote": "also available through Microsoft Azure Foundry"
   }
  ],
  "dropped": []

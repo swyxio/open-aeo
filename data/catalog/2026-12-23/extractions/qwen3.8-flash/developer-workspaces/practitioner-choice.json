@@ -1,48 +1,36 @@
 {
  "answer_hash": "02b29a6b4f504310",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000707,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "GitHub Codespaces",
-   "plan": "GitHub Team",
+   "plan": "GitHub Team or GitHub Enterprise Cloud",
    "role": "first",
-   "quote": "Primary recommendation: GitHub Codespaces, purchased as usage inside a GitHub organization on the GitHub Team or GitHub Enterprise Cloud plan"
+   "quote": "Primary recommendation: GitHub Codespaces, purchased as usage inside a GitHub organization"
   },
   {
    "name": "Coder",
-   "plan": "Community",
-   "role": "mention",
-   "quote": "Coder Community is not the solution to this brief; Coder Premium is"
+   "plan": "Premium",
+   "role": "alternative",
+   "quote": "Coder is the direct alternative that meets the same three requirements without assuming GitHub"
   },
   {
-   "name": "Dev Container spec",
+   "name": "Ona",
    "plan": "",
-   "role": "mention",
-   "quote": "devcontainer.json (the open Dev Container spec, used by Codespaces today and by Coder via integration"
-  },
-  {
-   "name": "GitHub Codespaces on GitHub Enterprise Server",
-   "plan": "",
-   "role": "mention",
-   "quote": "If your repos are on self-managed GHES, I believe GitHub has offered some Codespaces-on-GHES path"
-  },
-  {
-   "name": "Google Cloud Workstations",
-   "plan": "",
-   "role": "mention",
-   "quote": "Google Cloud Workstations / equivalent single-cloud IaaS-managed workstations. Relevant only if you are already deeply committed to one cloud"
+   "role": "avoid_here",
+   "quote": "Gitpod / Ona is the option to remove from your shortlist"
   },
   {
    "name": "AWS Cloud9",
    "plan": "",
    "role": "avoid_here",
-   "quote": "AWS Cloud9 — rejected, not merely unfavored. Closed to new customers since July 25, 2024"
+   "quote": "AWS Cloud9 — rejected, not merely unfavored"
   },
   {
    "name": "Amazon WorkSpaces",
@@ -60,48 +48,26 @@
    "name": "DevPod",
    "plan": "",
    "role": "avoid_here",
-   "quote": "DevPod and similar client-only tools — rejected for this brief. No server, so no centralized quotas"
-  },
-  {
-   "name": "Gitpod",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Gitpod / Ona is the option to remove from your shortlist"
-  },
-  {
-   "name": "Ona",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "new customer signup is closed and that it was winding down Ona Cloud"
+   "quote": "DevPod and similar client-only tools — rejected for this brief."
   },
   {
    "name": "OpenAI Codex Cloud",
    "plan": "",
    "role": "avoid_here",
    "quote": "Codex Cloud is agent-execution infrastructure, a different job from human dev environments"
-  }
- ],
- "dropped": [
-  {
-   "name": "GitHub Codespaces",
-   "plan": "GitHub Enterprise Cloud",
-   "role": "first",
-   "quote": "GitHub Enterprise Cloud (if you need SAML/SCIM, audit-log API, IP allow-listing, or multiple orgs under one enterprise)",
-   "why": "quote not found in answer"
   },
   {
-   "name": "Coder",
-   "plan": "Premium",
-   "role": "alternative",
-   "quote": "If the assumption below fails, the recommendation flips to Coder (Premium tier, self-hosted)",
-   "why": "quote not found in answer"
+   "name": "Google Cloud Workstations",
+   "plan": "",
+   "role": "mention",
+   "quote": "Google Cloud Workstations / equivalent single-cloud IaaS-managed workstations"
   },
   {
    "name": "GitHub Actions",
    "plan": "",
    "role": "mention",
-   "quote": "GitHub Actions minutes — Prebuilds are built with Actions, so Actions is a required, separately-metered cost line",
-   "why": "quote not found in answer"
+   "quote": "GitHub Actions (required for prebuilds)"
   }
- ]
+ ],
+ "dropped": []
 }

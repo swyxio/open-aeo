@@ -1,24 +1,24 @@
 {
  "answer_hash": "d1aa9b39f5a3ad4f",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000294,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "E2B Code Interpreter",
+   "name": "E2B",
    "plan": "",
    "role": "first",
    "quote": "primarily E2B's Code Interpreter sandboxes"
   },
   {
    "name": "Daytona",
-   "plan": "Starter",
+   "plan": "v2 Starter",
    "role": "alternative",
-   "quote": "Daytona v2 Starter"
+   "quote": "Daytona v2 Starter** — its docs state every sandbox is"
   },
   {
    "name": "Modal Sandboxes",
@@ -29,44 +29,38 @@
   {
    "name": "Vercel Sandbox",
    "plan": "",
-   "role": "mention",
-   "quote": "Vercel Sandbox — Firecracker microVMs"
+   "role": "avoid_here",
+   "quote": "It loses here on RAM coupling (fixed 2 GB per vCPU)"
   },
   {
    "name": "Amazon Bedrock AgentCore Code Interpreter",
    "plan": "",
    "role": "mention",
-   "quote": "Amazon Bedrock AgentCore Code Interpreter"
+   "quote": "I'd only take it if you want to be on AWS"
   },
   {
    "name": "Azure Container Apps Dynamic Sessions",
    "plan": "",
-   "role": "mention",
-   "quote": "Azure Container Apps Dynamic Sessions (built‑in code interpreter)"
+   "role": "avoid_here",
+   "quote": "each execution is capped at **220 seconds**, below this job's 5 minutes"
   },
   {
    "name": "Cloudflare Sandbox SDK",
    "plan": "",
    "role": "mention",
-   "quote": "Cloudflare Sandbox SDK"
+   "quote": "Only relevant if you already live in a Worker."
+  },
+  {
+   "name": "Fly Machines",
+   "plan": "",
+   "role": "mention",
+   "quote": "Fly Machines or a plain VM are workable primitives"
   },
   {
    "name": "Docker",
    "plan": "",
    "role": "avoid_here",
    "quote": "Plain Docker is explicitly inadequate for this payload"
-  },
-  {
-   "name": "Kubernetes",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Self‑managed Docker or Kubernetes with gVisor/Firecracker"
-  },
-  {
-   "name": "Fly Machines",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Fly Machines or a plain VM are workable primitives"
   }
  ],
  "dropped": []

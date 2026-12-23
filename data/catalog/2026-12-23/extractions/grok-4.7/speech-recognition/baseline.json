@@ -1,9 +1,9 @@
 {
  "answer_hash": "259d803e071a56b9",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001108,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,108 +12,60 @@
    "name": "Deepgram Speech-to-Text API",
    "plan": "Pay as you go",
    "role": "first",
-   "quote": "use **Deepgram’s Speech-to-Text API** as a single offering, on the **Pay as you go** plan"
+   "quote": "use **Deepgram’s Speech-to-Text API** as a single offering"
   },
   {
    "name": "Nova-3 multilingual",
    "plan": "",
    "role": "mention",
-   "quote": "with the **Nova-3 multilingual** model (`model=nova-3`, `language=multi`"
+   "quote": "the **Nova-3 multilingual** model"
   },
   {
    "name": "AssemblyAI Pre-recorded Speech-to-Text API",
-   "plan": "Pay as you go",
+   "plan": "",
    "role": "alternative",
    "quote": "**AssemblyAI Pre-recorded Speech-to-Text API** with **AssemblyAI-STT-3.7**"
-  },
-  {
-   "name": "AssemblyAI-STT-3.7",
-   "plan": "",
-   "role": "mention",
-   "quote": "with **AssemblyAI-STT-3.7**, `language_detection` or `language_codes=[\"en\",\"es\"]`"
   },
   {
    "name": "AssemblyAI Realtime API",
    "plan": "",
    "role": "mention",
-   "quote": "Live transcription would use AssemblyAI’s separate Realtime API, at a higher published rate"
+   "quote": "Live transcription would use AssemblyAI’s separate Realtime API"
   },
   {
    "name": "Amazon Transcribe",
    "plan": "",
    "role": "mention",
-   "quote": "**Amazon Transcribe** (standard batch or streaming, not Call Analytics)"
+   "quote": "**Amazon Transcribe** (standard batch or streaming, not Call Analytics)."
+  },
+  {
+   "name": "Amazon Transcribe Call Analytics",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Amazon Transcribe Call Analytics**. It adds call insights beyond the stated job"
   },
   {
    "name": "Azure Speech batch transcription",
    "plan": "",
    "role": "mention",
-   "quote": "**Azure Speech batch transcription**. English and Spanish locales including `en-US` and `es-US` are supported."
+   "quote": "**Azure Speech batch transcription**. English and Spanish locales"
   },
   {
-   "name": "Google Cloud Speech-to-Text V2",
+   "name": "Google Cloud Speech-to-Text V2 with Chirp 3",
    "plan": "",
    "role": "mention",
-   "quote": "**Google Cloud Speech-to-Text V2 with Chirp 3**"
+   "quote": "**Google Cloud Speech-to-Text V2 with Chirp 3**. `en-US` and `es-US` support diarization"
   },
   {
-   "name": "Chirp 3",
-   "plan": "",
-   "role": "mention",
-   "quote": "Chirp 3 language-agnostic mode transcribes the most prevalent language"
-  },
-  {
-   "name": "Deepgram Growth",
-   "plan": "",
-   "role": "mention",
-   "quote": "Consider Growth if prepaid annual credits and higher concurrency become useful."
-  },
-  {
-   "name": "Deepgram Enterprise",
-   "plan": "",
-   "role": "mention",
-   "quote": "Consider Enterprise if a HIPAA BAA, self-hosting, or custom volume pricing becomes a requirement."
-  },
-  {
-   "name": "PII redaction",
-   "plan": "",
-   "role": "mention",
-   "quote": "**PII redaction** on the chosen transcription API, if transcripts must drop customer identifiers."
-  },
-  {
-   "name": "OpenAI file transcription",
+   "name": "OpenAI gpt-transcribe",
    "plan": "",
    "role": "avoid_here",
-   "quote": "That is not a responsible current choice for timestamps plus speaker labels."
-  },
-  {
-   "name": "gpt-transcribe",
-   "plan": "",
-   "role": "mention",
-   "quote": "**OpenAI file transcription with `gpt-transcribe`**"
-  },
-  {
-   "name": "gpt-4o-transcribe-diarize",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Those same docs put speaker labels and timestamps on deprecated models (`gpt-4o-transcribe-diarize`, `whisper-1`)"
-  },
-  {
-   "name": "whisper-1",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "deprecated models (`gpt-4o-transcribe-diarize`, `whisper-1`) scheduled to shut down on February 26, 2027"
-  },
-  {
-   "name": "Whisper-plus-separate-diarization combination",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**A Whisper-plus-separate-diarization combination**, such as pairing a transcription model with pyannote."
+   "quote": "**OpenAI file transcription with `gpt-transcribe`**."
   },
   {
    "name": "pyannote",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "such as pairing a transcription model with pyannote"
   },
   {
@@ -121,18 +73,6 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "**Deepgram Whisper Cloud**. Deepgram documents that Whisper is not supported with its diarization feature."
-  },
-  {
-   "name": "Amazon Transcribe Call Analytics",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Amazon Transcribe Call Analytics**. It adds call insights beyond the stated job, costs more"
-  },
-  {
-   "name": "Human transcription vendors",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Human transcription vendors**. The request is for a transcription API."
   }
  ],
  "dropped": []

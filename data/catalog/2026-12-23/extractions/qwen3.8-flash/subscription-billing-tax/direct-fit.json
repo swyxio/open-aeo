@@ -1,9 +1,9 @@
 {
  "answer_hash": "9faf82ad228baa49",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000595,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,12 +12,12 @@
    "name": "Paddle",
    "plan": "Paddle Billing, pay-as-you-go",
    "role": "first",
-   "quote": "Primary selection: Paddle (Paddle Billing, pay-as-you-go) — the provider is the merchant of record"
+   "quote": "Primary selection: Paddle (Paddle Billing, pay-as-you-go)"
   },
   {
    "name": "Polar",
    "plan": "Pro",
-   "role": "first",
+   "role": "alternative",
    "quote": "Co-primary, and preferred if metered billing is core rather than peripheral: Polar (Pro plan)"
   },
   {
@@ -39,99 +39,93 @@
    "quote": "Stripe Billing + Stripe Tax + a US state and global VAT filing partner"
   },
   {
-   "name": "Stripe Metronome",
-   "plan": "",
-   "role": "mention",
-   "quote": "usage engines such as Stripe Metronome, Orb, Lago, Chargebee, Recurly"
-  },
-  {
-   "name": "Orb",
-   "plan": "",
-   "role": "mention",
-   "quote": "usage engines such as Stripe Metronome, Orb, Lago, Chargebee, Recurly"
-  },
-  {
-   "name": "Lago",
-   "plan": "",
-   "role": "mention",
-   "quote": "usage engines such as Stripe Metronome, Orb, Lago, Chargebee, Recurly"
-  },
-  {
    "name": "Chargebee",
    "plan": "",
    "role": "mention",
-   "quote": "usage engines such as Stripe Metronome, Orb, Lago, Chargebee, Recurly"
+   "quote": "Chargebee/Recurly + processor + tax engine"
   },
   {
    "name": "Recurly",
    "plan": "",
    "role": "mention",
-   "quote": "usage engines such as Stripe Metronome, Orb, Lago, Chargebee, Recurly"
-  },
-  {
-   "name": "Kelviq",
-   "plan": "",
-   "role": "mention",
-   "quote": "Chargebee, Recurly, Kelviq-style metering"
+   "quote": "Chargebee/Recurly + processor + tax engine"
   },
   {
    "name": "Lemon Squeezy",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected outright: Lemon Squeezy."
+   "role": "avoid",
+   "quote": "Rejected outright: Lemon Squeezy"
+  },
+  {
+   "name": "Stripe Metronome",
+   "plan": "",
+   "role": "example",
+   "quote": "usage engines such as Stripe Metronome, Orb, Lago, Chargebee, Recurly, Kelviq-style metering"
+  },
+  {
+   "name": "Orb",
+   "plan": "",
+   "role": "example",
+   "quote": "usage engines such as Stripe Metronome, Orb, Lago, Chargebee, Recurly, Kelviq-style metering"
+  },
+  {
+   "name": "Lago",
+   "plan": "",
+   "role": "example",
+   "quote": "usage engines such as Stripe Metronome, Orb, Lago, Chargebee, Recurly, Kelviq-style metering"
   },
   {
    "name": "FastSpring",
    "plan": "",
    "role": "example",
-   "quote": "Illustrative, not selected: FastSpring, Cleverbridge, PayPro Global, 2Checkout/Verifone"
+   "quote": "FastSpring, Cleverbridge, PayPro Global, 2Checkout/Verifone"
   },
   {
    "name": "Cleverbridge",
    "plan": "",
    "role": "example",
-   "quote": "Illustrative, not selected: FastSpring, Cleverbridge, PayPro Global, 2Checkout/Verifone"
+   "quote": "FastSpring, Cleverbridge, PayPro Global, 2Checkout/Verifone"
   },
   {
    "name": "PayPro Global",
    "plan": "",
    "role": "example",
-   "quote": "Illustrative, not selected: FastSpring, Cleverbridge, PayPro Global, 2Checkout/Verifone"
+   "quote": "FastSpring, Cleverbridge, PayPro Global, 2Checkout/Verifone"
   },
   {
-   "name": "2Checkout/Verifone",
+   "name": "2Checkout",
    "plan": "",
    "role": "example",
-   "quote": "Illustrative, not selected: FastSpring, Cleverbridge, PayPro Global, 2Checkout/Verifone"
+   "quote": "FastSpring, Cleverbridge, PayPro Global, 2Checkout/Verifone"
+  },
+  {
+   "name": "Commet",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "one (Commet) states on its own site that it is card-only and does not issue locally certified e-invoices"
   },
   {
    "name": "Creem",
    "plan": "",
-   "role": "example",
+   "role": "avoid_here",
    "quote": "Newer/smaller MoRs (Creem, Dodo Payments, Comecero, Commet, Nucleus)"
   },
   {
    "name": "Dodo Payments",
    "plan": "",
-   "role": "example",
+   "role": "avoid_here",
    "quote": "Newer/smaller MoRs (Creem, Dodo Payments, Comecero, Commet, Nucleus)"
   },
   {
    "name": "Comecero",
    "plan": "",
-   "role": "example",
-   "quote": "Newer/smaller MoRs (Creem, Dodo Payments, Comecero, Commet, Nucleus)"
-  },
-  {
-   "name": "Commet",
-   "plan": "",
-   "role": "example",
+   "role": "avoid_here",
    "quote": "Newer/smaller MoRs (Creem, Dodo Payments, Comecero, Commet, Nucleus)"
   },
   {
    "name": "Nucleus",
    "plan": "",
-   "role": "example",
+   "role": "avoid_here",
    "quote": "Newer/smaller MoRs (Creem, Dodo Payments, Comecero, Commet, Nucleus)"
   }
  ],

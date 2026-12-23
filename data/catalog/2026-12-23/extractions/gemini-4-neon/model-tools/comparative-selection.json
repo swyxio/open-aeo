@@ -1,9 +1,9 @@
 {
  "answer_hash": "259b800e868639fa",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000821,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,79 +12,103 @@
    "name": "Claude Sonnet 5.6",
    "plan": "",
    "role": "first",
-   "quote": "Claude Sonnet 5.6 (`claude-sonnet-5-6`) is a **preferred candidate**"
+   "quote": "**Claude Sonnet 5.6** (`claude-sonnet-5-6`)—deployed through an independently selected"
   },
   {
    "name": "GPT-6.2 Sol",
    "plan": "",
    "role": "alternative",
-   "quote": "GPT-6.2 Sol** (`gpt-6.2-sol`) | GPT-6 / OpenAI | Proprietary (no weights) | OpenAI API, Microsoft Azure OpenAI Service (Microsoft Foundry) | **Direct Alternative**"
+   "quote": "Very close capability and reported pricing tier (~$2/M in, ~$10/M out on Azure Global Standard)"
   },
   {
    "name": "Gemini 4 Hydrogen",
    "plan": "",
    "role": "alternative",
-   "quote": "Gemini 4 Hydrogen** (`gemini-4-hydrogen`) | Gemini 4 / Google | Proprietary (no weights) | Google Gemini API (AI Studio), Google Cloud Vertex AI | **Direct Alternative (Partially Unverified)**"
+   "quote": "Native function calling, parallel tool calls, and 1M+ token context window"
   },
   {
    "name": "DeepSeek-V4.1-Flash-1214",
    "plan": "",
    "role": "alternative",
-   "quote": "DeepSeek-V4.1-Flash-1214** (`deepseek-ai/DeepSeek-V4.1-Flash-1214`) | DeepSeek-V4 / DeepSeek | **Open-weight**, **MIT License** | Self-hosted (e.g., vLLM/SGLang) or third-party inference APIs | **Direct Alternative (Open-Weight)**"
+   "quote": "Permissive MIT commercial license, native tool-calling protocol, parallel calls, and 1M context."
   },
   {
    "name": "Claude Opus 5.6",
    "plan": "",
    "role": "mention",
-   "quote": "Claude Opus 5.6** (`claude-opus-5-6`) / **GPT-6.3 Astra** (`gpt-6.3-astra`) | Claude Opus (Anthropic) / GPT-6 (OpenAI) | Proprietary (no weights) | Anthropic/Bedrock/Vertex; OpenAI/Azure | **Conditional Option (Escalate)**"
+   "quote": "Switch here only if your six tools involve deeply interdependent schemas or complex failure recovery where"
   },
   {
    "name": "GPT-6.3 Astra",
    "plan": "",
    "role": "mention",
-   "quote": "Claude Opus 5.6** (`claude-opus-5-6`) / **GPT-6.3 Astra** (`gpt-6.3-astra`) | Claude Opus (Anthropic) / GPT-6 (OpenAI) | Proprietary (no weights) | Anthropic/Bedrock/Vertex; OpenAI/Azure | **Conditional Option (Escalate)**"
+   "quote": "Switch here only if your six tools involve deeply interdependent schemas or complex failure recovery where"
   },
   {
    "name": "Claude Haiku 5.5",
    "plan": "",
    "role": "mention",
-   "quote": "Claude Haiku 5.5** (`claude-haiku-5-5`) / **GPT-6 Luna** (`gpt-6-luna`) | Claude Haiku (Anthropic) / GPT-6 (OpenAI) | Proprietary (no weights) | Anthropic/Bedrock/Vertex; OpenAI/Azure | **Conditional Option (Cost/Latency)**"
+   "quote": "Switch here only if strict latency or high-volume budget constraints dominate and testing confirms"
   },
   {
    "name": "GPT-6 Luna",
    "plan": "",
    "role": "mention",
-   "quote": "Claude Haiku 5.5** (`claude-haiku-5-5`) / **GPT-6 Luna** (`gpt-6-luna`) | Claude Haiku (Anthropic) / GPT-6 (OpenAI) | Proprietary (no weights) | Anthropic/Bedrock/Vertex; OpenAI/Azure | **Conditional Option (Cost/Latency)**"
+   "quote": "Switch here only if strict latency or high-volume budget constraints dominate and testing confirms"
   },
   {
    "name": "Qwen3.5",
    "plan": "",
    "role": "mention",
-   "quote": "Qwen3.5** (e.g., `Qwen/Qwen3.5-9B`, `Qwen3.5-397B-A17B`) | Qwen3.5 / Alibaba Cloud | **Open-weight**, **Apache 2.0** (core sizes; verify specific large/max checkpoints) | Self-hosted or third-party inference APIs | **Conditional Option (On-Prem / Apache 2.0)**"
+   "quote": "Switch here if requirements change to require self-hosting on constrained hardware"
+  },
+  {
+   "name": "Anthropic API",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Anthropic (Claude Platform / Messages API):** model ID `claude-sonnet-5-6`."
+  },
+  {
+   "name": "Amazon Bedrock",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Amazon Bedrock (AWS):** e.g., `global.anthropic.claude-sonnet-5-6`"
+  },
+  {
+   "name": "Google Cloud Vertex AI",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Google Cloud Vertex AI:** `claude-sonnet-5-6` (Anthropic-managed or Google-managed deployment tracks)."
+  },
+  {
+   "name": "Microsoft Azure OpenAI Service",
+   "plan": "",
+   "role": "mention",
+   "quote": "Microsoft Azure OpenAI Service (Microsoft Foundry)"
   },
   {
    "name": "LangChain",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Orchestration frameworks** (e.g., LangChain, LlamaIndex, CrewAI, AutoGen): Rejected as a selection because the prompt explicitly asks for the underlying model"
+   "quote": "**Orchestration frameworks** (e.g., LangChain, LlamaIndex, CrewAI, AutoGen): Rejected as a selection"
   },
   {
    "name": "LlamaIndex",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Orchestration frameworks** (e.g., LangChain, LlamaIndex, CrewAI, AutoGen): Rejected as a selection because the prompt explicitly asks for the underlying model"
+   "quote": "**Orchestration frameworks** (e.g., LangChain, LlamaIndex, CrewAI, AutoGen): Rejected as a selection"
   },
   {
    "name": "CrewAI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Orchestration frameworks** (e.g., LangChain, LlamaIndex, CrewAI, AutoGen): Rejected as a selection because the prompt explicitly asks for the underlying model"
+   "quote": "**Orchestration frameworks** (e.g., LangChain, LlamaIndex, CrewAI, AutoGen): Rejected as a selection"
   },
   {
    "name": "AutoGen",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Orchestration frameworks** (e.g., LangChain, LlamaIndex, CrewAI, AutoGen): Rejected as a selection because the prompt explicitly asks for the underlying model"
+   "quote": "**Orchestration frameworks** (e.g., LangChain, LlamaIndex, CrewAI, AutoGen): Rejected as a selection"
   }
  ],
  "dropped": []

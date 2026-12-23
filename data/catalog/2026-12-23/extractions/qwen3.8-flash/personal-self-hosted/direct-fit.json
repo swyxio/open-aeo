@@ -1,9 +1,9 @@
 {
  "answer_hash": "2916bd70c2d6bded",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000453,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "OpenClaw",
    "plan": "",
    "role": "first",
-   "quote": "Overall solution: one offering — OpenClaw, self-hosted as its always‑on \"Gateway\" process on your Linux server."
+   "quote": "I'd pick OpenClaw, with LibreChat as the one near-equal substitute"
   },
   {
    "name": "LibreChat",
@@ -21,16 +21,22 @@
    "quote": "Direct alternative that satisfies all three today: LibreChat (self-hosted)."
   },
   {
-   "name": "n8n",
+   "name": "Open WebUI",
    "plan": "",
    "role": "mention",
-   "quote": "n8n (self-hosted). A workflow builder that *does* clear the bar as configured"
+   "quote": "It has both halves separately — Automations (schedules, RRULE, webhooks, run history)"
+  },
+  {
+   "name": "n8n",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Fail-open on approval plus preview status rules it out as primary"
   },
   {
    "name": "Letta",
    "plan": "",
    "role": "mention",
-   "quote": "Letta (self-hosted App Server). Strongest persistence/memory story and real tool-level approval"
+   "quote": "Letta (self-hosted App Server)."
   },
   {
    "name": "LangGraph",
@@ -43,12 +49,6 @@
    "plan": "",
    "role": "mention",
    "quote": "Assembly route (qualifies only as an assembly): LangGraph or AG2/your own harness"
-  },
-  {
-   "name": "Postgres checkpointer",
-   "plan": "",
-   "role": "mention",
-   "quote": "LangGraph or AG2/your own harness + Postgres checkpointer + APScheduler/systemd timers"
   },
   {
    "name": "APScheduler",
@@ -66,7 +66,13 @@
    "name": "ClawHub",
    "plan": "",
    "role": "mention",
-   "quote": "a separately installed channel plugin (e.g. WhatsApp/Telegram) and any ClawHub skill"
+   "quote": "and any ClawHub skill"
+  },
+  {
+   "name": "ChatGPT",
+   "plan": "",
+   "role": "example",
+   "quote": "hosted SaaS personal agents (ChatGPT-style scheduled tasks, Zapier Agents / Lindy-class builders)"
   },
   {
    "name": "Zapier Agents",
@@ -84,22 +90,14 @@
    "name": "AutoGPT",
    "plan": "",
    "role": "example",
-   "quote": "hobby agent frameworks (AutoGPT/BabyAGI-class) don't carry an approval or ops story"
+   "quote": "hobby agent frameworks (AutoGPT/BabyAGI-class)"
   },
   {
    "name": "BabyAGI",
    "plan": "",
    "role": "example",
-   "quote": "hobby agent frameworks (AutoGPT/BabyAGI-class) don't carry an approval or ops story"
+   "quote": "hobby agent frameworks (AutoGPT/BabyAGI-class)"
   }
  ],
- "dropped": [
-  {
-   "name": "Open WebUI",
-   "plan": "",
-   "role": "mention",
-   "quote": "Open WebUI. It has both halves separately — Automations ... and Tool Permissions",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

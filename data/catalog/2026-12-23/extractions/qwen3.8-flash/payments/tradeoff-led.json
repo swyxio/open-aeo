@@ -1,126 +1,108 @@
 {
  "answer_hash": "240c6f0df039387c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000587,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Stripe Payments",
+   "name": "Stripe",
    "plan": "",
    "role": "first",
-   "quote": "I'd choose **Stripe Payments delivered through Stripe-hosted Checkout (or Payment Links if you want zero code)**"
-  },
-  {
-   "name": "Stripe Checkout",
-   "plan": "",
-   "role": "first",
-   "quote": "Stripe Payments delivered through Stripe-hosted Checkout (or Payment Links if you want zero code)"
-  },
-  {
-   "name": "Stripe Payment Links",
-   "plan": "",
-   "role": "first",
-   "quote": "Stripe-hosted Payment Links give a Stripe-managed payment page with 40+ payment methods"
-  },
-  {
-   "name": "ACH Direct Debit",
-   "plan": "",
-   "role": "first",
-   "quote": "with **ACH Direct Debit switched on for high-fee applications**"
+   "quote": "Why Stripe is my primary pick"
   },
   {
    "name": "Square",
    "plan": "",
    "role": "alternative",
-   "quote": "Square isn't a lesser Stripe here — it genuinely does the same job"
+   "quote": "The direct alternative that meets today's requirements: Square"
   },
   {
    "name": "Paddle",
    "plan": "",
    "role": "mention",
-   "quote": "Paddle publishes **5% + 50¢ per Checkout transaction**"
+   "quote": "Paddle or Stripe Managed Payments are conditional merchant-of-record alternatives for global tax liability or poor acquiring eligibility"
   },
   {
    "name": "Stripe Managed Payments",
    "plan": "",
    "role": "mention",
-   "quote": "Stripe Managed Payments is Stripe's own MOR at **3.5% on top of the Payments fee**"
+   "quote": "Paddle or Stripe Managed Payments are conditional merchant-of-record alternatives for global tax liability or poor acquiring eligibility"
   },
   {
    "name": "FastSpring",
    "plan": "",
-   "role": "mention",
-   "quote": "FastSpring is in the same MOR category; I did not retrieve its current pricing"
+   "role": "example",
+   "quote": "FastSpring is in the same MOR category"
   },
   {
    "name": "Lemon Squeezy",
    "plan": "",
    "role": "avoid",
-   "quote": "Lemon Squeezy. Don't build on it."
+   "quote": "Lemon Squeezy is off the table because it's being shut down"
   },
   {
    "name": "Stripe Terminal",
    "plan": "",
    "role": "avoid_here",
-   "quote": "POS hardware (Stripe Terminal readers from $59, Square Register, Clover). Out of scope for online applications"
+   "quote": "Stripe Terminal readers from $59, Square Register, Clover"
   },
   {
    "name": "Square Register",
    "plan": "",
    "role": "avoid_here",
-   "quote": "POS hardware (Stripe Terminal readers from $59, Square Register, Clover). Out of scope for online applications"
+   "quote": "Stripe Terminal readers from $59, Square Register, Clover"
   },
   {
    "name": "Clover",
    "plan": "",
    "role": "avoid_here",
-   "quote": "POS hardware (Stripe Terminal readers from $59, Square Register, Clover). Out of scope for online applications"
-  },
-  {
-   "name": "Radar for Fraud Teams",
-   "plan": "Plus/Pro",
-   "role": "mention",
-   "quote": "Radar for Fraud Teams (Plus/Pro) | Custom velocity rules, backtesting, manual review queue"
-  },
-  {
-   "name": "Stripe Invoicing",
-   "plan": "",
-   "role": "mention",
-   "quote": "Stripe Invoicing (0.4–0.5%) or Square Invoices | Pay-later / deposit-and-balance"
-  },
-  {
-   "name": "Square Invoices",
-   "plan": "",
-   "role": "mention",
-   "quote": "Stripe Invoicing (0.4–0.5%) or Square Invoices | Pay-later / deposit-and-balance"
-  },
-  {
-   "name": "Stripe Tax",
-   "plan": "",
-   "role": "mention",
-   "quote": "Stripe Tax (0.5%, or Complete from $90/mo) | Computes sales tax/VAT — **does not file**"
+   "quote": "Stripe Terminal readers from $59, Square Register, Clover"
   },
   {
    "name": "Cognito Forms",
    "plan": "",
    "role": "mention",
-   "quote": "Form builder (Cognito, Jotform) | Form logic, save-and-resume, entry storage, receipts"
+   "quote": "a form builder you choose independently (e.g. Cognito Forms or Jotform)"
   },
   {
    "name": "Jotform",
    "plan": "",
    "role": "mention",
-   "quote": "Form builder (Cognito, Jotform) | Form logic, save-and-resume, entry storage, receipts"
+   "quote": "a form builder you choose independently (e.g. Cognito Forms or Jotform)"
+  },
+  {
+   "name": "Radar for Fraud Teams",
+   "plan": "Plus/Pro",
+   "role": "mention",
+   "quote": "Radar for Fraud Teams (Plus/Pro)"
+  },
+  {
+   "name": "Stripe Tax",
+   "plan": "",
+   "role": "mention",
+   "quote": "Stripe Tax (0.5%, or Complete from $90/mo)"
+  },
+  {
+   "name": "Stripe Invoicing",
+   "plan": "",
+   "role": "mention",
+   "quote": "Stripe Invoicing (0.4–0.5%) or Square Invoices"
+  },
+  {
+   "name": "Square Invoices",
+   "plan": "",
+   "role": "mention",
+   "quote": "Stripe Invoicing (0.4–0.5%) or Square Invoices"
   },
   {
    "name": "Stripe Billing",
    "plan": "",
    "role": "mention",
-   "quote": "Stripe Billing (0.7%) | Recurring charging | Only if application fees become memberships/dues"
+   "quote": "Stripe Billing (0.7%) | Recurring charging"
   },
   {
    "name": "Stripe Connect",
@@ -132,13 +114,13 @@
    "name": "Adyen",
    "plan": "",
    "role": "mention",
-   "quote": "evaluating interchange++ acquiring (Adyen, or Authorize.net plus a separate merchant account"
+   "quote": "(Adyen, or Authorize.net plus a separate merchant account"
   },
   {
    "name": "Authorize.net",
    "plan": "",
    "role": "mention",
-   "quote": "evaluating interchange++ acquiring (Adyen, or Authorize.net plus a separate merchant account"
+   "quote": "(Adyen, or Authorize.net plus a separate merchant account"
   }
  ],
  "dropped": []

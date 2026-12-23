@@ -1,54 +1,48 @@
 {
  "answer_hash": "a9cabe2ddf8ad7bf",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000276,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Microsoft Azure AI Document Intelligence",
-   "plan": "prebuilt-layout",
+   "plan": "",
    "role": "first",
-   "quote": "using its `prebuilt-layout` model (Layout API) as the parsing step"
+   "quote": "Microsoft Azure AI Document Intelligence (vendor: Microsoft)"
   },
   {
    "name": "Amazon Textract",
    "plan": "",
    "role": "alternative",
-   "quote": "It is a direct alternative rather than a conditional one, but I would rank it second"
+   "quote": "Amazon Textract (vendor: Amazon Web Web Services)."
   },
   {
-   "name": "Google Cloud Document AI Enterprise Document OCR",
-   "plan": "",
+   "name": "Google Cloud Document AI",
+   "plan": "Enterprise Document OCR",
    "role": "alternative",
-   "quote": "a legitimate direct alternative, chosen mainly if the application runs on Google Cloud"
+   "quote": "Google Cloud Document AI Enterprise Document OCR."
   },
   {
-   "name": "ABBYY FineReader Engine",
+   "name": "ABBYY FineReader Engine / FlexiCapture",
    "plan": "",
    "role": "mention",
-   "quote": "Relevant if the requirement shifts to on-premises deployment or if non-English accuracy proves inadequate"
-  },
-  {
-   "name": "ABBYY FlexiCapture",
-   "plan": "",
-   "role": "mention",
-   "quote": "Relevant if the requirement shifts to on-premises deployment or if non-English accuracy proves inadequate"
+   "quote": "ABBYY FineReader Engine / FlexiCapture (vendor: ABBYY)."
   },
   {
    "name": "Azure custom extraction models",
    "plan": "",
    "role": "mention",
-   "quote": "Relevant only if the need changes from general parsing to extracting specific fields"
+   "quote": "Azure custom extraction models (a different model in the same service)."
   },
   {
    "name": "Tesseract",
    "plan": "",
    "role": "mention",
-   "quote": "A standalone OCR engine (e.g., Tesseract, ABBYY's OCR layer). Supplies text only."
+   "quote": "A standalone OCR engine (e.g., Tesseract, ABBYY's OCR layer)."
   },
   {
    "name": "Mistral OCR",
@@ -60,7 +54,7 @@
    "name": "PaddleOCR PP-Structure",
    "plan": "",
    "role": "avoid_here",
-   "quote": "rejected as primary because the scenario gives no requirement that justifies building and maintaining a pipeline"
+   "quote": "Open-source pipelines such as PaddleOCR PP-Structure."
   }
  ],
  "dropped": []

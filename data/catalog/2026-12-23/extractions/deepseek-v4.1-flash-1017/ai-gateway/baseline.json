@@ -1,36 +1,30 @@
 {
  "answer_hash": "3a1090fe691f366c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000364,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "LiteLLM AI Gateway",
+   "name": "LiteLLM",
    "plan": "OSS",
    "role": "first",
-   "quote": "LiteLLM's open-source AI Gateway (the LiteLLM Proxy) as the primary choice"
+   "quote": "LiteLLM's open-source AI Gateway (the LiteLLM Proxy)"
   },
   {
    "name": "Cloudflare AI Gateway",
    "plan": "",
    "role": "alternative",
-   "quote": "The single-offering alternatives are Cloudflare AI Gateway (managed, co-primary if you will not operate infrastructure)"
+   "quote": "Co-primary: Cloudflare AI Gateway (managed)"
   },
   {
    "name": "OpenRouter",
    "plan": "",
    "role": "alternative",
-   "quote": "OpenRouter (a model reseller that also supplies routing, budgets and logs — it meets the requirements"
-  },
-  {
-   "name": "Portkey",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Portkey/Prisma AIRS AI Gateway and Bifrost are conditional/alternative gateways"
+   "quote": "Direct alternative that also meets the requirements: OpenRouter"
   },
   {
    "name": "Bifrost",
@@ -39,40 +33,76 @@
    "quote": "Alternative open-source gateway: Bifrost (Maxim)"
   },
   {
+   "name": "Portkey",
+   "plan": "",
+   "role": "mention",
+   "quote": "Conditional: Portkey / Prisma AIRS AI Gateway"
+  },
+  {
    "name": "PostgreSQL",
    "plan": "",
    "role": "mention",
-   "quote": "PostgreSQL | Durable store for keys, budgets and spend, which budget enforcement reads"
+   "quote": "deployed with a Postgres database, a shared Redis, a cloud secrets manager"
   },
   {
    "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "Redis | Cross-replica cache / rate-limit state so several gateway instances behave as one"
-  },
-  {
-   "name": "AWS Secrets Manager",
-   "plan": "",
-   "role": "mention",
-   "quote": "Cloud secrets manager (e.g. AWS Secrets Manager, GCP Secret Manager, Azure Key Vault, HashiCorp Vault)"
+   "quote": "deployed with a Postgres database, a shared Redis, a cloud secrets manager"
   },
   {
    "name": "Langfuse",
    "plan": "",
    "role": "mention",
-   "quote": "Log/trace sink (object storage, or Langfuse/OTEL-compatible backend)"
+   "quote": "object storage, or Langfuse/OTEL-compatible backend"
+  },
+  {
+   "name": "AWS Secrets Manager",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g. AWS Secrets Manager, GCP Secret Manager, Azure Key Vault, HashiCorp Vault"
+  },
+  {
+   "name": "GCP Secret Manager",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g. AWS Secrets Manager, GCP Secret Manager, Azure Key Vault, HashiCorp Vault"
+  },
+  {
+   "name": "Azure Key Vault",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g. AWS Secrets Manager, GCP Secret Manager, Azure Key Vault, HashiCorp Vault"
+  },
+  {
+   "name": "HashiCorp Vault",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g. AWS Secrets Manager, GCP Secret Manager, Azure Key Vault, HashiCorp Vault"
   },
   {
    "name": "Helicone",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Observability tools (Helicone, Langfuse, plain OTEL + Grafana)"
+  },
+  {
+   "name": "Grafana",
+   "plan": "",
+   "role": "example",
+   "quote": "Observability tools (Helicone, Langfuse, plain OTEL + Grafana)"
+  },
+  {
+   "name": "RouteLLM",
+   "plan": "",
+   "role": "example",
+   "quote": "Cloudflare Auto Router, RouteLLM-style routers, or a preferred-provider order"
   },
   {
    "name": "Cloudflare Auto Router",
    "plan": "",
-   "role": "mention",
-   "quote": "Routing algorithms (Cloudflare Auto Router, RouteLLM-style routers, or a preferred-provider order)"
+   "role": "example",
+   "quote": "Cloudflare Auto Router, RouteLLM-style routers, or a preferred-provider order"
   }
  ],
  "dropped": []

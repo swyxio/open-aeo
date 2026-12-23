@@ -1,9 +1,9 @@
 {
  "answer_hash": "71f5f516de435c17",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.00058,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,7 +18,7 @@
    "name": "Temporal Python SDK",
    "plan": "",
    "role": "first",
-   "quote": "the Temporal Python SDK (`temporalio`), whose Worker process you build and deploy"
+   "quote": "the Temporal Python SDK (`temporalio`), whose Worker process you build and deploy on ordinary compute of your choice"
   },
   {
    "name": "AWS Lambda durable functions",
@@ -30,19 +30,19 @@
    "name": "LangGraph",
    "plan": "",
    "role": "alternative",
-   "quote": "LangGraph + LangSmith Agent Server (Cloud) is the *agent‑framework* direct alternative"
+   "quote": "LangGraph + LangSmith Agent Server (Cloud) is the agent‑framework direct alternative"
   },
   {
    "name": "LangSmith Agent Server",
    "plan": "Cloud",
    "role": "alternative",
-   "quote": "LangGraph + LangSmith Agent Server (Cloud) is the *agent‑framework* direct alternative"
+   "quote": "hosted Agent Server needs a Plus plan, billed on requested vCPU/memory in LSUs"
   },
   {
    "name": "DBOS Transact",
    "plan": "",
    "role": "mention",
-   "quote": "DBOS Transact (Python, MIT) on your own Postgres — switch if you want no orchestration service at all"
+   "quote": "DBOS Transact (Python, MIT) on your own Postgres"
   },
   {
    "name": "AWS Step Functions",
@@ -63,12 +63,6 @@
    "quote": "Restate, Inngest, Cloudflare Workflows, Trigger.dev, Hatchet — legitimate engines in the same class"
   },
   {
-   "name": "Cloudflare Workflows",
-   "plan": "",
-   "role": "mention",
-   "quote": "Restate, Inngest, Cloudflare Workflows, Trigger.dev, Hatchet — legitimate engines in the same class"
-  },
-  {
    "name": "Trigger.dev",
    "plan": "",
    "role": "mention",
@@ -81,34 +75,40 @@
    "quote": "Restate, Inngest, Cloudflare Workflows, Trigger.dev, Hatchet — legitimate engines in the same class"
   },
   {
-   "name": "Temporal",
+   "name": "Cloudflare Workflows",
    "plan": "",
    "role": "mention",
-   "quote": "Self‑hosted Temporal instead of Temporal Cloud — switch on data residency"
-  },
-  {
-   "name": "OpenAI Agents SDK",
-   "plan": "",
-   "role": "mention",
-   "quote": "Temporal integrations for OpenAI Agents SDK, LangGraph, Pydantic AI, Google ADK and others"
-  },
-  {
-   "name": "Pydantic AI",
-   "plan": "",
-   "role": "mention",
-   "quote": "Temporal integrations for OpenAI Agents SDK, LangGraph, Pydantic AI, Google ADK and others"
-  },
-  {
-   "name": "Google ADK",
-   "plan": "",
-   "role": "mention",
-   "quote": "Temporal integrations for OpenAI Agents SDK, LangGraph, Pydantic AI, Google ADK and others"
+   "quote": "Already on Cloudflare Workers → Cloudflare Workflows"
   },
   {
    "name": "LangSmith",
    "plan": "",
    "role": "mention",
    "quote": "Tracing/eval (LangSmith, OTel, or Temporal's own UI plus exported history)"
+  },
+  {
+   "name": "OpenAI Agents SDK",
+   "plan": "",
+   "role": "example",
+   "quote": "Secondary sources report Temporal integrations for OpenAI Agents SDK, LangGraph, Pydantic AI, Google ADK and others"
+  },
+  {
+   "name": "Pydantic AI",
+   "plan": "",
+   "role": "example",
+   "quote": "Secondary sources report Temporal integrations for OpenAI Agents SDK, LangGraph, Pydantic AI, Google ADK and others"
+  },
+  {
+   "name": "Google ADK",
+   "plan": "",
+   "role": "example",
+   "quote": "Secondary sources report Temporal integrations for OpenAI Agents SDK, LangGraph, Pydantic AI, Google ADK and others"
+  },
+  {
+   "name": "E2B",
+   "plan": "",
+   "role": "example",
+   "quote": "Code sandboxes (E2B‑style)"
   },
   {
    "name": "Airflow",
@@ -133,12 +133,6 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "DIY: Celery/APScheduler + a Postgres status column + a webhook resume endpoint"
-  },
-  {
-   "name": "E2B",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Code sandboxes (E2B‑style) or a specific model provider — out of scope by your own framing"
   }
  ],
  "dropped": []

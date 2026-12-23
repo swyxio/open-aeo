@@ -1,102 +1,78 @@
 {
  "answer_hash": "3ae981f83592db30",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.007453,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "BullMQ",
-   "plan": "open-source edition",
+   "plan": "",
    "role": "first",
-   "quote": "Use BullMQ as the task execution library, with Redis as the queue transport"
+   "quote": "**Use BullMQ as the task execution library, with Redis as the queue transport"
   },
   {
    "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "with Redis as the queue transport"
+   "quote": "Redis 6.2+ (or a compatible server such as Valkey) | Self-hosted or any managed provider; none selected | Queue transport and job state store"
   },
   {
    "name": "Bull Board",
    "plan": "",
    "role": "mention",
-   "quote": "Bull Board as the failed-job dashboard"
+   "quote": "Bull Board (MIT) | Community project (felixmosh) | Visibility: web UI over the queues"
   },
   {
    "name": "pg-boss",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that meets current requirements: pg-boss on PostgreSQL."
+   "quote": "**Direct alternative that meets current requirements: pg-boss on PostgreSQL.**"
   },
   {
-   "name": "PostgreSQL",
+   "name": "Taskforce.sh hosted dashboard",
    "plan": "",
    "role": "mention",
-   "quote": "Choose it over BullMQ if the application already runs PostgreSQL 13+"
+   "quote": "**Complementary, optional: Taskforce.sh hosted dashboard.**"
   },
   {
-   "name": "Taskforce.sh",
-   "plan": "",
-   "role": "mention",
-   "quote": "Complementary, optional: Taskforce.sh hosted dashboard."
-  },
-  {
-   "name": "BullMQ",
+   "name": "BullMQ Pro",
    "plan": "Pro",
    "role": "mention",
-   "quote": "Conditional: BullMQ Pro. It is relevant only if you later need per-group rate limiting"
+   "quote": "**Conditional: BullMQ Pro.** It is relevant only if you later need per-group rate limiting"
   },
   {
    "name": "Trigger.dev",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional: managed job platforms (Trigger.dev, Inngest)."
+   "quote": "**Conditional: managed job platforms (Trigger.dev, Inngest).**"
   },
   {
    "name": "Inngest",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional: managed job platforms (Trigger.dev, Inngest)."
+   "quote": "**Conditional: managed job platforms (Trigger.dev, Inngest).**"
   },
   {
    "name": "Temporal",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected for this job: Temporal and similar durable-workflow engines."
+   "quote": "**Rejected for this job: Temporal and similar durable-workflow engines.**"
   },
   {
    "name": "SQS",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected as incomplete: a raw broker (SQS, RabbitMQ) with hand-written consumers."
+   "quote": "**Rejected as incomplete: a raw broker (SQS, RabbitMQ) with hand-written consumers.**"
   },
   {
    "name": "RabbitMQ",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected as incomplete: a raw broker (SQS, RabbitMQ) with hand-written consumers."
-  },
-  {
-   "name": "Valkey",
-   "plan": "",
-   "role": "example",
-   "quote": "or a compatible server such as Valkey"
-  },
-  {
-   "name": "Dragonfly",
-   "plan": "",
-   "role": "example",
-   "quote": "Redis 6.2+ requirement, Valkey and Dragonfly compatibility, MIT license."
-  },
-  {
-   "name": "Bun",
-   "plan": "",
-   "role": "mention",
-   "quote": "Node 22.12+ or Bun requirement"
+   "quote": "**Rejected as incomplete: a raw broker (SQS, RabbitMQ) with hand-written consumers.**"
   }
  ],
  "dropped": []

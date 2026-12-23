@@ -1,9 +1,9 @@
 {
  "answer_hash": "d18608aeb52ede32",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000335,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,31 +18,37 @@
    "name": "Cloudflare R2",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternatives that also meet the current requirements: Cloudflare R2 and Backblaze B2."
+   "quote": "Cloudflare R2 and Backblaze B2. Both are S3-compatible."
   },
   {
    "name": "Backblaze B2",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternatives that also meet the current requirements: Cloudflare R2 and Backblaze B2."
+   "quote": "I would switch to Backblaze B2 if a low and predictable storage price is the priority"
+  },
+  {
+   "name": "CloudFront",
+   "plan": "",
+   "role": "mention",
+   "quote": "CDN with signed delivery (such as CloudFront), for download scale."
   },
   {
    "name": "Azure Blob Storage",
    "plan": "",
    "role": "mention",
-   "quote": "Not checked this session: Azure Blob Storage, Google Cloud Storage and Wasabi."
+   "quote": "Azure Blob Storage, Google Cloud Storage and Wasabi."
   },
   {
    "name": "Google Cloud Storage",
    "plan": "",
    "role": "mention",
-   "quote": "Not checked this session: Azure Blob Storage, Google Cloud Storage and Wasabi."
+   "quote": "Azure Blob Storage, Google Cloud Storage and Wasabi."
   },
   {
    "name": "Wasabi",
    "plan": "",
    "role": "mention",
-   "quote": "Not checked this session: Azure Blob Storage, Google Cloud Storage and Wasabi."
+   "quote": "Azure Blob Storage, Google Cloud Storage and Wasabi."
   },
   {
    "name": "S3 Glacier",
@@ -55,24 +61,6 @@
    "plan": "",
    "role": "mention",
    "quote": "MinIO or another self-hosted object store, if you must run storage on your own infrastructure."
-  },
-  {
-   "name": "CloudFront",
-   "plan": "",
-   "role": "mention",
-   "quote": "CDN with signed delivery (such as CloudFront), for download scale."
-  },
-  {
-   "name": "Storing files as database blobs",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Storing files as database blobs is rejected because of size and cost."
-  },
-  {
-   "name": "Backend-proxied storage on app servers",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Backend-proxied storage on app servers is rejected because it does not scale and is not durable across instances."
   }
  ],
  "dropped": []

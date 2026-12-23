@@ -1,9 +1,9 @@
 {
  "answer_hash": "37961a4a5924ef24",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.000785,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,46 +15,10 @@
    "quote": "Choose fal as the single primary platform."
   },
   {
-   "name": "fal Model APIs",
-   "plan": "",
-   "role": "mention",
-   "quote": "**fal Model APIs** | Call catalog image and video models, billed per output."
-  },
-  {
-   "name": "fal Serverless",
-   "plan": "",
-   "role": "mention",
-   "quote": "**fal Serverless** | Host fine-tunes that need their own weights or code, on GPUs fal manages, billed per second."
-  },
-  {
-   "name": "Runware",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Runware** | Direct alternative, runner-up | Broad catalog, private model uploads and its own serverless GPUs"
-  },
-  {
    "name": "Replicate",
    "plan": "",
    "role": "alternative",
-   "quote": "**Replicate** | Direct alternative | Strong for community models and custom packaging"
-  },
-  {
-   "name": "WaveSpeedAI",
-   "plan": "",
-   "role": "mention",
-   "quote": "**WaveSpeedAI** | Conditional | Custom deployment is listed under its enterprise tier"
-  },
-  {
-   "name": "Cloudflare Workers AI",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Cloudflare Workers AI** | Conditional | Custom models go through a request form"
-  },
-  {
-   "name": "Self-managed GPU hosting",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Self-managed GPU hosting** | Rejected | You would operate the serving stack"
+   "quote": "Replicate meets the basic requirements."
   },
   {
    "name": "FLUX LoRA",
@@ -63,5 +27,41 @@
    "quote": "FLUX LoRA costs $0.035 per megapixel"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "fal Model APIs",
+   "plan": "",
+   "role": "mention",
+   "quote": "Model APIs are priced per output from prepaid credits",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "fal Serverless",
+   "plan": "",
+   "role": "mention",
+   "quote": "Serverless runs your code or container, scales from zero, and shares the Model APIs' queue",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Runware",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Runware is close. For: It lists 300+ priced models",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "WaveSpeedAI",
+   "plan": "",
+   "role": "mention",
+   "quote": "WaveSpeedAI's pricing page puts custom deployment and SLAs in its enterprise offering",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Cloudflare Workers AI",
+   "plan": "",
+   "role": "mention",
+   "quote": "Workers AI documents 720 text-to-image requests per minute by default",
+   "why": "quote not found in answer"
+  }
+ ]
 }

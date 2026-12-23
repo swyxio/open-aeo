@@ -1,16 +1,16 @@
 {
  "answer_hash": "6eb2c8bc35cc878a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000432,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Azure Document Intelligence Layout model",
-   "plan": "prebuilt-layout, API v4.0",
+   "name": "Azure Document Intelligence",
+   "plan": "Layout model (prebuilt-layout, API v4.0)",
    "role": "first",
    "quote": "use the Layout model (`prebuilt-layout`, API v4.0) in Azure Document Intelligence as a single managed parsing offering"
   },
@@ -22,39 +22,33 @@
   },
   {
    "name": "Amazon Textract",
-   "plan": "AnalyzeDocument",
+   "plan": "",
    "role": "alternative",
-   "quote": "**Amazon Textract** (`AnalyzeDocument` with tables and layout) | Direct alternative"
+   "quote": "**Amazon Textract** (`AnalyzeDocument` with tables and layout)"
   },
   {
    "name": "Google Document AI Layout Parser",
    "plan": "",
    "role": "mention",
-   "quote": "**Google Document AI Layout Parser** | Conditional"
+   "quote": "**Google Document AI Layout Parser** | Conditional | It handles merged cells"
   },
   {
-   "name": "Azure Layout container",
+   "name": "Azure Document Intelligence Layout container",
    "plan": "",
    "role": "mention",
-   "quote": "**Azure Layout container** | Conditional"
+   "quote": "**Azure Layout container** | Conditional | Layout is listed for v4.0 containers."
   },
   {
    "name": "pdfplumber",
    "plan": "",
    "role": "mention",
-   "quote": "**Embedded-text extractor** (such as pdfplumber) | Complementary"
+   "quote": "**Embedded-text extractor** (such as pdfplumber)"
   },
   {
    "name": "Tesseract",
    "plan": "",
    "role": "avoid_here",
    "quote": "**OCR only** (such as Tesseract) | Rejected as the full solution"
-  },
-  {
-   "name": "General vision-language model prompting",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**General vision-language model prompting** | Rejected as the primary parser"
   }
  ],
  "dropped": []

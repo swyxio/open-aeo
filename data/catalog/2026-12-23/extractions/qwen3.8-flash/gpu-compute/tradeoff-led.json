@@ -1,30 +1,24 @@
 {
  "answer_hash": "94ca977055407fa6",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001171,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "RunPod",
-   "plan": "Pods",
-   "role": "first",
-   "quote": "Choose RunPod Pods on the Secure Cloud tier, pay-as-you-go on prepaid credit"
-  },
-  {
-   "name": "RunPod",
+   "name": "RunPod Pods",
    "plan": "Secure Cloud",
    "role": "first",
-   "quote": "I take Secure Cloud because the brief implies real project code/data"
+   "quote": "Choose RunPod Pods on the Secure Cloud tier, pay-as-you-go on prepaid credit, launched from pinned container images"
   },
   {
-   "name": "RunPod network volume",
+   "name": "Lambda On-Demand Cloud",
    "plan": "",
-   "role": "mention",
-   "quote": "RunPod network volume (or an S3-compatible bucket outside the GPU provider)"
+   "role": "alternative",
+   "quote": "Lambda On-Demand Cloud is the direct alternative that satisfies the same requirements better if you need real VMs"
   },
   {
    "name": "SkyPilot",
@@ -33,10 +27,10 @@
    "quote": "optionally wrapped in open-source SkyPilot for job-as-code, auto-stop and provider failover"
   },
   {
-   "name": "Lambda On-Demand Cloud",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Lambda On-Demand Cloud is the direct alternative that satisfies the same requirements"
+   "name": "RunPod Serverless",
+   "plan": "Flex workers",
+   "role": "mention",
+   "quote": "RunPod Serverless (Flex workers) — a complementary component inside the same vendor"
   },
   {
    "name": "Vast.ai",
@@ -45,22 +39,16 @@
    "quote": "Vast.ai becomes primary the moment cost outranks comparability"
   },
   {
-   "name": "GCP",
-   "plan": "Spot VM",
+   "name": "Google Cloud",
+   "plan": "Spot VMs",
    "role": "mention",
-   "quote": "GCP / AWS spot — becomes primary if compliance, VPC integration, existing credits, or IaC maturity dominate"
+   "quote": "GCP/AWS spot becomes primary the moment compliance, credits or IaC integration outranks price-per-hour"
   },
   {
    "name": "AWS",
-   "plan": "spot",
+   "plan": "",
    "role": "mention",
-   "quote": "GCP / AWS spot — becomes primary if compliance, VPC integration, existing credits, or IaC maturity dominate"
-  },
-  {
-   "name": "RunPod",
-   "plan": "Serverless",
-   "role": "mention",
-   "quote": "RunPod Serverless (Flex workers) — a complementary component inside the same vendor"
+   "quote": "AWS L40S g6e.xlarge on-demand at $1.86/GPU-hr"
   },
   {
    "name": "CoreWeave",
@@ -75,22 +63,16 @@
    "quote": "Paperspace Gradient / DigitalOcean (rejected, and a caution about conflating vendor / platform / plan / machine)"
   },
   {
-   "name": "DigitalOcean",
+   "name": "DigitalOcean GPU Droplets",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Paperspace Gradient / DigitalOcean (rejected, and a caution about conflating vendor / platform / plan / machine)"
-  },
-  {
-   "name": "RunPod",
-   "plan": "Community Cloud",
-   "role": "avoid_here",
-   "quote": "RunPod Community Cloud (rejected as the default tier, kept as an option)"
+   "quote": "GPU Droplets (H100 ~$4.41/hr) as the successor"
   },
   {
    "name": "Clore.ai",
    "plan": "",
-   "role": "avoid",
-   "quote": "Clore.ai and similar ultra-low-cost marketplaces: I found price claims only in Clore's own blog"
+   "role": "avoid_here",
+   "quote": "Clore.ai and similar ultra-low-cost marketplaces"
   }
  ],
  "dropped": []

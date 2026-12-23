@@ -1,36 +1,36 @@
 {
  "answer_hash": "282c400d704890bb",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000305,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "CircleCI Cloud",
-   "plan": "",
+   "name": "CircleCI",
+   "plan": "Cloud",
    "role": "first",
-   "quote": "My preferred orchestration choice is **CircleCI Cloud, from vendor CircleCI**."
+   "quote": "My preferred orchestration choice is CircleCI Cloud, from vendor CircleCI."
   },
   {
    "name": "GitHub Actions",
    "plan": "",
    "role": "alternative",
-   "quote": "**GitHub Actions, from vendor GitHub**, meets the current requirements if the team hosts the repository on GitHub."
+   "quote": "GitHub Actions, from vendor GitHub, meets the current requirements if the team hosts the repository on GitHub."
   },
   {
    "name": "GitLab CI/CD",
-   "plan": "",
+   "plan": "SaaS",
    "role": "alternative",
-   "quote": "**GitLab CI/CD on GitLab SaaS, from vendor GitLab**, is another direct alternative under the same condition for GitLab."
+   "quote": "GitLab CI/CD on GitLab SaaS, from vendor GitLab, is another direct alternative"
   },
   {
    "name": "Jenkins",
    "plan": "",
    "role": "mention",
-   "quote": "**Jenkins, open-source automation server**, becomes relevant only if requirements change toward self-hosting"
+   "quote": "Jenkins, open-source automation server, becomes relevant only if requirements change toward self-hosting"
   },
   {
    "name": "Argo CD",
@@ -41,8 +41,20 @@
   {
    "name": "npm",
    "plan": "",
-   "role": "mention",
-   "quote": "Package managers: npm, pnpm, Yarn, pip, uv, Poetry"
+   "role": "avoid_here",
+   "quote": "Using npm, pip, or Docker Hub alone as the pipeline is a category error."
+  },
+  {
+   "name": "pip",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Using npm, pip, or Docker Hub alone as the pipeline is a category error."
+  },
+  {
+   "name": "Docker Hub",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Using npm, pip, or Docker Hub alone as the pipeline is a category error."
   },
   {
    "name": "pnpm",
@@ -52,12 +64,6 @@
   },
   {
    "name": "Yarn",
-   "plan": "",
-   "role": "mention",
-   "quote": "Package managers: npm, pnpm, Yarn, pip, uv, Poetry"
-  },
-  {
-   "name": "pip",
    "plan": "",
    "role": "mention",
    "quote": "Package managers: npm, pnpm, Yarn, pip, uv, Poetry"
@@ -127,12 +133,6 @@
    "plan": "",
    "role": "mention",
    "quote": "Release-version utilities: Changesets, semantic-release, python-semantic-release"
-  },
-  {
-   "name": "Docker Hub",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Using **npm, pip, or Docker Hub alone as the pipeline** is a category error."
   }
  ],
  "dropped": []

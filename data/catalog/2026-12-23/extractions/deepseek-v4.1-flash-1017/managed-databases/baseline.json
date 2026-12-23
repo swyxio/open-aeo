@@ -1,9 +1,9 @@
 {
  "answer_hash": "32ca95b9d0fb2a09",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000429,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,40 +15,40 @@
    "quote": "Use a managed PostgreSQL service — specifically Neon, on its Scale plan, as the production database."
   },
   {
-   "name": "PostgreSQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "The underlying engine is **PostgreSQL** (open source; Neon is a Postgres-compatible managed platform"
-  },
-  {
    "name": "Amazon Aurora PostgreSQL",
    "plan": "",
    "role": "alternative",
-   "quote": "Amazon Aurora PostgreSQL — also meets all four requirements, and should be the choice if the team is AWS-centric"
+   "quote": "Amazon Aurora PostgreSQL, which I'd take instead if the team is already committed to AWS"
   },
   {
    "name": "Amazon RDS for PostgreSQL",
    "plan": "",
    "role": "alternative",
-   "quote": "A lighter AWS variant, **Amazon RDS for PostgreSQL**, also meets the backup/recovery requirement"
+   "quote": "A lighter AWS variant, Amazon RDS for PostgreSQL, also meets the backup/recovery requirement"
+  },
+  {
+   "name": "PostgreSQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "The underlying engine is PostgreSQL (open source; Neon is a Postgres-compatible managed platform"
   },
   {
    "name": "Supabase",
    "plan": "",
    "role": "mention",
-   "quote": "**Supabase** becomes relevant only if the team also wants bundled auth, storage, realtime"
+   "quote": "Supabase becomes relevant only if the team also wants bundled auth, storage, realtime and auto-generated APIs"
   },
   {
    "name": "PlanetScale Postgres",
    "plan": "",
    "role": "example",
-   "quote": "**PlanetScale Postgres**, **ClickHouse Managed Postgres** — are illustrative of the category rather than selections"
+   "quote": "Other managed Postgres options with branching — PlanetScale Postgres, ClickHouse Managed Postgres — are illustrative of the category"
   },
   {
    "name": "ClickHouse Managed Postgres",
    "plan": "",
    "role": "example",
-   "quote": "**PlanetScale Postgres**, **ClickHouse Managed Postgres** — are illustrative of the category rather than selections"
+   "quote": "Other managed Postgres options with branching — PlanetScale Postgres, ClickHouse Managed Postgres — are illustrative of the category"
   },
   {
    "name": "PgBouncer",
@@ -59,29 +59,9 @@
   {
    "name": "Terraform",
    "plan": "",
-   "role": "mention",
-   "quote": "infrastructure-as-code (e.g., Terraform) are **components** that support the database"
-  },
-  {
-   "name": "One shared database with a schema per environment",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**One shared database with a schema per environment** — rejected: not real isolation"
-  },
-  {
-   "name": "A conventional single-instance managed DB with no PITR",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**A conventional single-instance managed DB with no PITR** — rejected: fails the recovery requirement"
+   "role": "example",
+   "quote": "infrastructure-as-code (e.g., Terraform)"
   }
  ],
- "dropped": [
-  {
-   "name": "Self-managed PostgreSQL on a VM",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Self-managed PostgreSQL on a VM** — rejected: it directly contradicts \"little operational work\"",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

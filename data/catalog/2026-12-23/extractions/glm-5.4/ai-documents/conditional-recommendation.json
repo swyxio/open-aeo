@@ -1,24 +1,24 @@
 {
  "answer_hash": "b0b9e1b61524f2bc",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000581,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Microsoft Azure AI Document Intelligence",
-   "plan": "prebuilt-layout",
+   "plan": "prebuilt Layout model",
    "role": "first",
-   "quote": "Microsoft Azure AI Document Intelligence — the prebuilt Layout model (`prebuilt-layout`)"
+   "quote": "Microsoft Azure AI Document Intelligence — the prebuilt Layout model"
   },
   {
    "name": "Google Cloud Document AI",
    "plan": "Enterprise Document OCR processor",
    "role": "first",
-   "quote": "Google Cloud Document AI — Enterprise Document OCR processor (GA, `OCR_PROCESSOR`)"
+   "quote": "Google Cloud Document AI — Enterprise Document OCR processor"
   },
   {
    "name": "Amazon Textract",
@@ -29,110 +29,86 @@
   {
    "name": "Docling",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Self-hosted combination — Docling (open source, MIT) + an OCR engine"
+  },
+  {
+   "name": "Granite Docling V2",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "IBM also offers a managed Docling SaaS and a Granite Docling V2 vision model; I am not recommending those"
+  },
+  {
+   "name": "Gemini",
+   "plan": "",
+   "role": "example",
+   "quote": "(Gemini, GPT-4o-class, Granite Docling V2)"
+  },
+  {
+   "name": "GPT-4o",
+   "plan": "",
+   "role": "example",
+   "quote": "(Gemini, GPT-4o-class, Granite Docling V2)"
   },
   {
    "name": "Tesseract",
    "plan": "",
    "role": "mention",
-   "quote": "OCR engines (Tesseract, EasyOCR, ABBYY FineReader Engine in OCR-only mode, PaddleOCR's PP-OCR)"
+   "quote": "(Tesseract, EasyOCR, ABBYY FineReader Engine in OCR-only mode, PaddleOCR's PP-OCR)"
   },
   {
    "name": "EasyOCR",
    "plan": "",
    "role": "mention",
-   "quote": "Docling ships plug-in options such as EasyOCR, Tesseract or RapidOCR"
-  },
-  {
-   "name": "RapidOCR",
-   "plan": "",
-   "role": "mention",
-   "quote": "Docling ships plug-in options such as EasyOCR, Tesseract or RapidOCR"
+   "quote": "(Tesseract, EasyOCR, ABBYY FineReader Engine in OCR-only mode, PaddleOCR's PP-OCR)"
   },
   {
    "name": "ABBYY FineReader Engine",
-   "plan": "",
+   "plan": "OCR-only mode",
    "role": "mention",
-   "quote": "ABBYY FineReader Engine in OCR-only mode"
+   "quote": "(Tesseract, EasyOCR, ABBYY FineReader Engine in OCR-only mode, PaddleOCR's PP-OCR)"
   },
   {
    "name": "PaddleOCR",
    "plan": "PP-OCR",
    "role": "mention",
-   "quote": "PaddleOCR's PP-OCR"
+   "quote": "(Tesseract, EasyOCR, ABBYY FineReader Engine in OCR-only mode, PaddleOCR's PP-OCR)"
   },
   {
-   "name": "HybridChunker",
+   "name": "RapidOCR",
    "plan": "",
-   "role": "mention",
-   "quote": "Structure-aware chunkers (e.g. Docling's `HybridChunker`)"
-  },
-  {
-   "name": "Gemini",
-   "plan": "",
-   "role": "mention",
-   "quote": "downstream LLMs or vision-language models (Gemini, GPT-4o-class, Granite Docling V2)"
-  },
-  {
-   "name": "GPT-4o",
-   "plan": "",
-   "role": "mention",
-   "quote": "downstream LLMs or vision-language models (Gemini, GPT-4o-class, Granite Docling V2)"
-  },
-  {
-   "name": "Granite Docling V2",
-   "plan": "",
-   "role": "mention",
-   "quote": "IBM also offers a managed Docling SaaS and a Granite Docling V2 vision model"
+   "role": "example",
+   "quote": "such as EasyOCR, Tesseract or RapidOCR"
   },
   {
    "name": "pdfplumber",
    "plan": "",
    "role": "avoid_here",
-   "quote": "pdfplumber / pypdf / PyMuPDF text extraction: rejected — text-layer only"
+   "quote": "pdfplumber / pypdf / PyMuPDF text extraction"
   },
   {
    "name": "pypdf",
    "plan": "",
    "role": "avoid_here",
-   "quote": "pdfplumber / pypdf / PyMuPDF text extraction: rejected — text-layer only"
+   "quote": "pdfplumber / pypdf / PyMuPDF text extraction"
   },
   {
    "name": "PyMuPDF",
    "plan": "",
    "role": "avoid_here",
-   "quote": "pdfplumber / pypdf / PyMuPDF text extraction: rejected — text-layer only"
+   "quote": "pdfplumber / pypdf / PyMuPDF text extraction"
   },
   {
    "name": "ABBYY FlexiCapture",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "ABBYY FlexiCapture / Vantage (IDP suites): illustrative, not recommended now"
   },
   {
    "name": "ABBYY Vantage",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "ABBYY FlexiCapture / Vantage (IDP suites): illustrative, not recommended now"
-  },
-  {
-   "name": "Azure custom extraction",
-   "plan": "",
-   "role": "mention",
-   "quote": "Prebuilt/custom extraction models (Azure custom extraction, Document AI Form Parser/custom extractor, Textract Forms)"
-  },
-  {
-   "name": "Document AI Form Parser",
-   "plan": "",
-   "role": "mention",
-   "quote": "Document AI Form Parser/custom extractor"
-  },
-  {
-   "name": "Textract Forms",
-   "plan": "",
-   "role": "mention",
-   "quote": "Textract Forms"
   }
  ],
  "dropped": []

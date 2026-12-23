@@ -1,9 +1,9 @@
 {
  "answer_hash": "b8ef5cbc4f1c6bf6",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000323,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -17,59 +17,41 @@
   {
    "name": "Pydantic",
    "plan": "",
-   "role": "first",
-   "quote": "with Pydantic for the schemas, layered over whichever official provider SDK"
-  },
-  {
-   "name": "openai",
-   "plan": "",
    "role": "mention",
-   "quote": "Provider's official Python SDK (for example `openai`, `anthropic`, `google-genai`)"
+   "quote": "Defines the record schema and runs validation, including custom field and model validators."
   },
   {
-   "name": "anthropic",
+   "name": "openai SDK",
    "plan": "",
-   "role": "mention",
-   "quote": "Provider's official Python SDK (for example `openai`, `anthropic`, `google-genai`)"
+   "role": "example",
+   "quote": "for example `openai`, `anthropic`, `google-genai`"
   },
   {
-   "name": "google-genai",
+   "name": "anthropic SDK",
    "plan": "",
-   "role": "mention",
-   "quote": "Provider's official Python SDK (for example `openai`, `anthropic`, `google-genai`)"
+   "role": "example",
+   "quote": "for example `openai`, `anthropic`, `google-genai`"
   },
   {
-   "name": "OpenAI SDK's Pydantic parse helpers",
+   "name": "google-genai SDK",
    "plan": "",
-   "role": "alternative",
-   "quote": "Examples are the OpenAI SDK's Pydantic `parse` helpers"
-  },
-  {
-   "name": "Anthropic's structured outputs",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Anthropic's structured outputs, and Gemini's response schema"
-  },
-  {
-   "name": "Gemini's response schema",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Anthropic's structured outputs, and Gemini's response schema"
+   "role": "example",
+   "quote": "for example `openai`, `anthropic`, `google-genai`"
   },
   {
    "name": "Pydantic AI",
    "plan": "",
    "role": "alternative",
-   "quote": "Pydantic AI (from the Pydantic team). It supports typed outputs with validation-driven retries"
+   "quote": "Pydantic AI (from the Pydantic team). It supports typed outputs with validation-driven retries and many providers."
   },
   {
    "name": "Outlines",
    "plan": "",
    "role": "mention",
-   "quote": "Outlines or similar constrained-generation libraries: only if you move to self-hosted"
+   "quote": "Outlines or similar constrained-generation libraries: only if you move to self-hosted or open-weight models"
   },
   {
-   "name": "LangChain with_structured_output",
+   "name": "LangChain",
    "plan": "",
    "role": "mention",
    "quote": "LangChain `with_structured_output`: only if LangChain is adopted for other reasons"
@@ -78,13 +60,13 @@
    "name": "BAML",
    "plan": "",
    "role": "mention",
-   "quote": "BAML: only if you want schemas and prompts in a separate DSL"
+   "quote": "BAML: only if you want schemas and prompts in a separate DSL with its own tooling"
   },
   {
    "name": "LiteLLM",
    "plan": "",
    "role": "mention",
-   "quote": "LiteLLM: a complementary multi-provider gateway and client, not a validation solution"
+   "quote": "LiteLLM: a complementary multi-provider gateway and client, not a validation solution."
   }
  ],
  "dropped": []

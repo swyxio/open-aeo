@@ -1,9 +1,9 @@
 {
  "answer_hash": "10faaa698195d335",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000436,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,37 +18,43 @@
    "name": "Zod",
    "plan": "",
    "role": "first",
-   "quote": "Fastify 5 and Zod schemas"
+   "quote": "Zod 4 + `fastify-type-provider-zod` | Request validation, response enforcement, inferred types"
   },
   {
    "name": "OpenAPI",
-   "plan": "3.1",
+   "plan": "",
    "role": "first",
-   "quote": "described by OpenAPI 3.1"
+   "quote": "Build one resource-oriented HTTP/JSON API, described by OpenAPI 3.1 and implemented code-first"
   },
   {
    "name": "fastify-type-provider-zod",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "Zod 4 + `fastify-type-provider-zod` | Request validation, response enforcement, inferred types"
   },
   {
    "name": "@fastify/swagger",
    "plan": "",
-   "role": "first",
-   "quote": "`@fastify/swagger` | Generates the OpenAPI document from routes"
+   "role": "mention",
+   "quote": "`@fastify/swagger` | Generates the OpenAPI document from routes | Selected"
   },
   {
    "name": "oasdiff",
    "plan": "",
-   "role": "first",
-   "quote": "oasdiff | Fails CI on breaking contract changes"
+   "role": "mention",
+   "quote": "commit the generated OpenAPI file and run oasdiff against the last release"
   },
   {
    "name": "@hey-api/openapi-ts",
    "plan": "",
-   "role": "first",
-   "quote": "`@hey-api/openapi-ts`, pinned | Generates the frontend's typed client"
+   "role": "mention",
+   "quote": "`@hey-api/openapi-ts`, pinned | Generates the frontend's typed client | Provisional and easily replaced"
+  },
+  {
+   "name": "openapi-typescript",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "`openapi-typescript` says it is in maintenance mode."
   },
   {
    "name": "Hono",
@@ -81,28 +87,10 @@
    "quote": "**tRPC** | Conditional | Excellent for a browser-only TypeScript API."
   },
   {
-   "name": "GraphQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "**GraphQL** | Conditional | Worth it when many clients need varied views of connected data."
-  },
-  {
    "name": "ts-rest",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**ts-rest** | Rejected | Its site says it is no longer maintained"
-  },
-  {
-   "name": "Webhooks",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Webhooks** | Complementary, future | Add if the integration must be notified of changes."
-  },
-  {
-   "name": "openapi-typescript",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "`openapi-typescript` says it is in maintenance mode."
+   "quote": "Its site says it is no longer maintained, with no planned security updates."
   }
  ],
  "dropped": []

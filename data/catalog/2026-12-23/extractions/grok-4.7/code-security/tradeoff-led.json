@@ -1,15 +1,15 @@
 {
  "answer_hash": "2f0eeb322b611b12",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000671,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Aikido platform",
+   "name": "Aikido Security",
    "plan": "Basic",
    "role": "first",
    "quote": "Aikido Security’s platform, on the Basic plan, is the overall recommendation."
@@ -18,19 +18,19 @@
    "name": "Aikido SAST",
    "plan": "",
    "role": "mention",
-   "quote": "First-party code analysis | Aikido SAST | Rules-based SAST for Python and TypeScript"
+   "quote": "First-party code analysis | Aikido SAST | Rules-based SAST for Python and TypeScript, with taint analysis across multiple files."
   },
   {
    "name": "Aikido SCA",
    "plan": "",
    "role": "mention",
-   "quote": "Dependency scanning | Aikido SCA | Python lockfiles/manifests including `requirements.txt`"
+   "quote": "Dependency scanning | Aikido SCA | Python lockfiles/manifests including requirements.txt, Poetry, Pipenv, uv, and PDM"
   },
   {
    "name": "Aikido secrets detection",
    "plan": "",
    "role": "mention",
-   "quote": "Secrets detection | Aikido secrets detection | Secrets in Git history, IDE, and CI"
+   "quote": "Secrets detection | Aikido secrets detection | Secrets in Git history, IDE, and CI; liveness checks; pre-commit blocking."
   },
   {
    "name": "Semgrep Code",
@@ -64,39 +64,39 @@
   },
   {
    "name": "Snyk Code",
-   "plan": "Enterprise Platform Subscription",
+   "plan": "Enterprise",
    "role": "alternative",
    "quote": "Snyk combination: Snyk Code + Snyk Open Source + Snyk Secrets, on an Enterprise Platform Subscription."
   },
   {
    "name": "Snyk Open Source",
-   "plan": "Enterprise Platform Subscription",
+   "plan": "Enterprise",
    "role": "alternative",
    "quote": "Snyk combination: Snyk Code + Snyk Open Source + Snyk Secrets, on an Enterprise Platform Subscription."
   },
   {
    "name": "Snyk Secrets",
-   "plan": "Enterprise Platform Subscription",
+   "plan": "Enterprise",
    "role": "alternative",
    "quote": "Snyk combination: Snyk Code + Snyk Open Source + Snyk Secrets, on an Enterprise Platform Subscription."
   },
   {
-   "name": "GitLab Ultimate",
+   "name": "CodeQL",
    "plan": "",
+   "role": "mention",
+   "quote": "Code Security covers code scanning, including CodeQL, plus premium Dependabot features and dependency review."
+  },
+  {
+   "name": "GitLab",
+   "plan": "Ultimate",
    "role": "mention",
    "quote": "GitLab Ultimate is a conditional host-native suite."
   },
   {
    "name": "SonarQube Cloud",
    "plan": "Team",
-   "role": "mention",
-   "quote": "SonarQube Cloud Team plus Advanced Security is not a verified complete solution."
-  },
-  {
-   "name": "Sonar Advanced Security",
-   "plan": "",
-   "role": "mention",
-   "quote": "SCA requires a separate Advanced Security subscription"
+   "role": "avoid_here",
+   "quote": "I would not select it until Advanced Security is quoted."
   },
   {
    "name": "Checkmarx One",
@@ -112,15 +112,9 @@
   },
   {
    "name": "GitGuardian",
-   "plan": "",
+   "plan": "Starter",
    "role": "mention",
    "quote": "GitGuardian is a complementary secrets specialist."
-  },
-  {
-   "name": "Aikido Developer",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Aikido Developer (free) is not enough for this company job: 2 users, 10 repositories"
   }
  ],
  "dropped": []

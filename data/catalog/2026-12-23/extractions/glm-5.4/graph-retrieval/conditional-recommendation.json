@@ -1,9 +1,9 @@
 {
  "answer_hash": "3e3f0c011322f3f8",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000331,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,61 +12,43 @@
    "name": "Neo4j",
    "plan": "",
    "role": "first",
-   "quote": "My preferred candidate is **Neo4j** (self-hosted or the managed AuraDB service)."
+   "quote": "Neo4j (self-hosted or the managed AuraDB service)"
   },
   {
    "name": "Amazon Neptune",
    "plan": "",
    "role": "alternative",
-   "quote": "**Amazon Neptune** with openCypher is a direct alternative that also meets the stated requirements."
+   "quote": "Amazon Neptune (property graph mode, openCypher or Gremlin)"
   },
   {
    "name": "ArangoDB",
    "plan": "",
    "role": "alternative",
-   "quote": "consider ArangoDB as a multi-model alternative, so the graph is not a second copy of the document data."
+   "quote": "consider ArangoDB as a multi-model alternative, so the graph is not a second copy"
+  },
+  {
+   "name": "AuraDB",
+   "plan": "",
+   "role": "mention",
+   "quote": "Neo4j (self-hosted or the managed AuraDB service)"
   },
   {
    "name": "Neptune Analytics",
    "plan": "",
    "role": "mention",
-   "quote": "A separate AWS analytics engine, needed only if you later want whole-graph algorithms or vector search over very large graphs."
+   "quote": "Neptune Analytics | A separate AWS analytics engine, needed only if you later"
   },
   {
    "name": "Neo4j Graph Data Science library",
    "plan": "",
    "role": "mention",
-   "quote": "Ships with Neo4j for graph algorithms. Not needed for the stated job unless you add analytics."
+   "quote": "Neo4j Graph Data Science library | Ships with Neo4j for graph algorithms"
   },
   {
-   "name": "RDF triple store with SPARQL",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "RDF/SPARQL as the default:** rejected for the stated job, because the requirements are explicit relationships and multi-hop queries"
-  },
-  {
-   "name": "relational database with recursive CTEs",
+   "name": "APOC",
    "plan": "",
    "role": "mention",
-   "quote": "a relational database with recursive queries may be sufficient."
-  },
-  {
-   "name": "document database with a graph API",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "compatible in principle, but ties the graph to one cloud and offers no advantage over Neptune for an AWS shop or over Neo4j elsewhere."
-  },
-  {
-   "name": "vector database",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "not the answer to this question. It addresses semantic search over embeddings, which you have placed out of scope."
-  },
-  {
-   "name": "GraphRAG",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "not the answer to this question. It addresses semantic search over embeddings, which you have placed out of scope."
+   "quote": "third-party comparisons note APOC and GDS functions are not available on Neptune"
   }
  ],
  "dropped": []

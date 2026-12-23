@@ -1,9 +1,9 @@
 {
  "answer_hash": "04b3c050099ca33d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00019,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -13,12 +13,6 @@
    "plan": "Business",
    "role": "first",
    "quote": "Choose Fireflies.ai on its Business plan, billed annually at $19 per user per month."
-  },
-  {
-   "name": "Fireflies.ai",
-   "plan": "Pro",
-   "role": "mention",
-   "quote": "Why not the cheaper Pro plan? Pro costs $10 annually or $18 monthly"
   },
   {
    "name": "Krisp",
@@ -33,17 +27,25 @@
    "quote": "Conditional: Granola Business, $14 per month"
   },
   {
-   "name": "Granola",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "The organization-wide opt-out is on Enterprise, from $35."
-  },
-  {
    "name": "Fathom",
    "plan": "Business",
    "role": "avoid_here",
    "quote": "Rejected at this budget: Fathom"
+  },
+  {
+   "name": "HubSpot",
+   "plan": "",
+   "role": "mention",
+   "quote": "creates HubSpot tasks from action items"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Salesforce",
+   "plan": "",
+   "role": "mention",
+   "quote": "Salesforce (search only), which needs an edition with API access",
+   "why": "quote not found in answer"
+  }
+ ]
 }

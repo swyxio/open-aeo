@@ -1,9 +1,9 @@
 {
  "answer_hash": "564798443aa3b370",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000418,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,31 +18,19 @@
    "name": "Daily",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative and runner-up"
+   "quote": "**Daily** (WebRTC platform) | Direct alternative and runner-up"
   },
   {
    "name": "Self-hosted LiveKit",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "You need infrastructure control or data residency and have WebRTC operations skills."
   },
   {
    "name": "Cloudflare Realtime SFU",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "You want lower-level media routing and will build session logic yourself."
-  },
-  {
-   "name": "Direct WebRTC to a speech model provider",
-   "plan": "",
-   "role": "alternative",
-   "quote": "You commit to one speech-to-speech model and want fewer parts."
-  },
-  {
-   "name": "Custom WebSocket audio",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "It suits prototypes, but TCP can stall audio under packet loss"
   },
   {
    "name": "Pipecat",
@@ -51,25 +39,29 @@
    "quote": "Pipecat, a separate agent framework, documents a LiveKit transport for both Cloud and self-hosted servers."
   },
   {
-   "name": "LiveKit Inference",
+   "name": "LiveKit Agents framework",
    "plan": "",
    "role": "mention",
-   "quote": "What I'm not selecting: the LiveKit Agents framework, LiveKit-hosted agents, LiveKit Inference or LiveKit telephony."
+   "quote": "the LiveKit Agents framework, LiveKit-hosted agents, LiveKit Inference or LiveKit telephony."
+  },
+  {
+   "name": "LiveKit Inference",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "the LiveKit Agents framework, LiveKit-hosted agents, LiveKit Inference or LiveKit telephony."
   },
   {
    "name": "LiveKit telephony",
    "plan": "",
-   "role": "mention",
-   "quote": "What I'm not selecting: the LiveKit Agents framework, LiveKit-hosted agents, LiveKit Inference or LiveKit telephony."
+   "role": "avoid_here",
+   "quote": "the LiveKit Agents framework, LiveKit-hosted agents, LiveKit Inference or LiveKit telephony."
+  },
+  {
+   "name": "Custom WebSocket audio",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "It suits prototypes, but TCP can stall audio under packet loss"
   }
  ],
- "dropped": [
-  {
-   "name": "LiveKit Agents",
-   "plan": "",
-   "role": "mention",
-   "quote": "LiveKit documents these behaviors under its Agents framework, not its transport.",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

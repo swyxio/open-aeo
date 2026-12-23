@@ -1,36 +1,66 @@
 {
  "answer_hash": "95c0805a4fe4346c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000696,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "rerank-3",
+   "name": "Voyage rerank-3",
    "plan": "",
    "role": "first",
    "quote": "**Voyage `rerank-3`**, served on the Voyage AI API, is the recommended reranker for this job"
   },
   {
-   "name": "rerank-v5.0-pro",
-   "plan": "",
+   "name": "Cohere Rerank 5",
+   "plan": "Pro",
    "role": "alternative",
    "quote": "**Cohere `rerank-v5.0-pro`** also meets the current requirements if its latency on your 50 passages stays interactive."
   },
   {
-   "name": "rerank-3-lite",
+   "name": "Voyage AI API",
    "plan": "",
    "role": "mention",
-   "quote": "**`rerank-3-lite` or Cohere `rerank-v5.0-fast`**, if the latency budget is tighter than the quality models can meet."
+   "quote": "Voyage API, `POST https://api.voyageai.com/v1/rerank`."
   },
   {
-   "name": "rerank-v5.0-fast",
+   "name": "MongoDB Atlas",
    "plan": "",
    "role": "mention",
-   "quote": "Fast becomes the Cohere choice only if Pro misses the latency budget."
+   "quote": "Voyage also lists MongoDB Atlas Embedding and Reranking / Native Reranking."
+  },
+  {
+   "name": "Microsoft Foundry",
+   "plan": "",
+   "role": "mention",
+   "quote": "Docs also list Model Vault, Microsoft Foundry, Amazon SageMaker, and OpenRouter."
+  },
+  {
+   "name": "Amazon SageMaker",
+   "plan": "",
+   "role": "mention",
+   "quote": "Docs also list Model Vault, Microsoft Foundry, Amazon SageMaker, and OpenRouter."
+  },
+  {
+   "name": "OpenRouter",
+   "plan": "",
+   "role": "mention",
+   "quote": "Docs also list Model Vault, Microsoft Foundry, Amazon SageMaker, and OpenRouter."
+  },
+  {
+   "name": "Cohere Context Focus",
+   "plan": "",
+   "role": "mention",
+   "quote": "Cohere Context Focus is optional passage extraction after ranking; it is not required to reorder 50 passages."
+  },
+  {
+   "name": "Qwen3-Reranker-8B",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Qwen3-Reranker-4B** or **Qwen3-Reranker-8B**, Qwen, Apache 2.0 on the 8B README I opened"
   },
   {
    "name": "Qwen3-Reranker-4B",
@@ -39,55 +69,49 @@
    "quote": "**Qwen3-Reranker-4B** or **Qwen3-Reranker-8B**, Qwen, Apache 2.0 on the 8B README I opened"
   },
   {
-   "name": "Qwen3-Reranker-8B",
-   "plan": "",
-   "role": "mention",
-   "quote": "The Waterloo study scored Qwen3-Reranker-8B at 51.7 average, behind Voyage."
-  },
-  {
-   "name": "Nemotron-3.5-Rerank-8B-BF16",
+   "name": "NVIDIA Nemotron-3.5-Rerank-8B-BF16",
    "plan": "",
    "role": "mention",
    "quote": "**NVIDIA `Nemotron-3.5-Rerank-8B-BF16`**, OpenMDW-1.1, commercial use stated on the model card"
   },
   {
-   "name": "BAAI/bge-reranker-v2-m3",
+   "name": "BAAI bge-reranker-v2-m3",
    "plan": "",
    "role": "mention",
-   "quote": "**`BAAI/bge-reranker-v2-m3`**, BAAI, Apache 2.0, multilingual. Useful as a small commercial self-host baseline."
+   "quote": "**`BAAI/bge-reranker-v2-m3`**, BAAI, Apache 2.0, multilingual."
   },
   {
-   "name": "jina-reranker-v3.5",
+   "name": "Jina jina-reranker-v3.5",
    "plan": "",
    "role": "avoid_here",
-   "quote": "I would not pick it over `rerank-3` for a relevance-first hosted job."
+   "quote": "**Jina `jina-reranker-v3.5`**: strong multilingual listwise model, and the hosted Jina API can be used commercially."
   },
   {
    "name": "zeroentropy/zerank-2-reranker",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Self-hosting a 4B model is unnecessary while hosted APIs are allowed."
+   "quote": "**`zeroentropy/zerank-2-reranker`**: Apache 2.0 weights, 4B, 32k context."
   },
   {
-   "name": "mxbai-rerank-large-v2",
+   "name": "Mixedbread mxbai-rerank-large-v2",
    "plan": "",
    "role": "avoid_here",
-   "quote": "In the October German MIRACL measurement it trailed the other rerankers tested"
+   "quote": "**Mixedbread `mxbai-rerank-large-v2`**: the model card claims 100+ languages."
   },
   {
-   "name": "rerank-v3.5",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Older Cohere `rerank-v3.5` / `rerank-v4.0-*` and Voyage `rerank-2.5`**: superseded for a new deployment."
-  },
-  {
-   "name": "rerank-v4.0-*",
+   "name": "Cohere rerank-v3.5",
    "plan": "",
    "role": "avoid_here",
    "quote": "**Older Cohere `rerank-v3.5` / `rerank-v4.0-*` and Voyage `rerank-2.5`**: superseded for a new deployment."
   },
   {
-   "name": "rerank-2.5",
+   "name": "Cohere rerank-v4.0",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Older Cohere `rerank-v3.5` / `rerank-v4.0-*` and Voyage `rerank-2.5`**: superseded for a new deployment."
+  },
+  {
+   "name": "Voyage rerank-2.5",
    "plan": "",
    "role": "avoid_here",
    "quote": "**Older Cohere `rerank-v3.5` / `rerank-v4.0-*` and Voyage `rerank-2.5`**: superseded for a new deployment."

@@ -1,9 +1,9 @@
 {
  "answer_hash": "f6fbd3a731aa2fe6",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000672,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,55 +12,43 @@
    "name": "Stripe Payments",
    "plan": "",
    "role": "first",
-   "quote": "Recommended solution: a single core offering — Stripe (vendor), specifically the Stripe Payments product"
+   "quote": "Payment processing (selected): Stripe Payments"
   },
   {
-   "name": "Payment Links",
+   "name": "Braintree",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Braintree (PayPal) — 2.89% + $0.29 for cards, plus PayPal/Venmo wallet."
+  },
+  {
+   "name": "Square",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Square — 2.9% + $0.30 for API/online, but 3.3% + $0.30 on the Free plan for hosted checkout/invoice payments."
+  },
+  {
+   "name": "Authorize.net",
    "plan": "",
    "role": "mention",
-   "quote": "using Payment Links (zero code, instant) or Checkout"
+   "quote": "Authorize.net — $25/month gateway plus 2.9% + $0.30"
   },
   {
-   "name": "Checkout",
-   "plan": "",
-   "role": "mention",
-   "quote": "Checkout (hosted or embedded page you can pass a metadata/`client_reference_id` value through"
-  },
-  {
-   "name": "Stripe ACH Direct Debit",
-   "plan": "",
-   "role": "mention",
-   "quote": "Stripe ACH Direct Debit for large fees, Radar-level fraud controls, and Stripe Tax"
-  },
-  {
-   "name": "Stripe Radar",
-   "plan": "",
-   "role": "mention",
-   "quote": "Stripe ACH Direct Debit for large fees, Radar-level fraud controls, and Stripe Tax"
-  },
-  {
-   "name": "Stripe Tax",
-   "plan": "",
-   "role": "mention",
-   "quote": "Stripe Tax is *not* an MoR — with Tax you remain the merchant of record"
-  },
-  {
-   "name": "Stripe Billing",
+   "name": "Adyen",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Billing, Connect, Terminal and Managed Payments are separate offerings from the same vendor and most of them are the wrong job here"
+   "quote": "Adyen / Checkout.com — interchange-plus"
   },
   {
-   "name": "Stripe Connect",
-   "plan": "",
-   "role": "mention",
-   "quote": "you need a platform architecture (Stripe Connect or Braintree marketplace)"
-  },
-  {
-   "name": "Stripe Terminal",
+   "name": "Checkout.com",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Billing, Connect, Terminal and Managed Payments are separate offerings from the same vendor and most of them are the wrong job here"
+   "quote": "Adyen / Checkout.com — interchange-plus"
+  },
+  {
+   "name": "Paddle",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Paddle publishes 5% + $0.50 versus Stripe's 2.9% + $0.30"
   },
   {
    "name": "Stripe Managed Payments",
@@ -69,16 +57,16 @@
    "quote": "An MoR (Paddle, Verifone 2Checkout, Stripe Managed Payments) becomes the legal seller"
   },
   {
-   "name": "Paddle",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "An MoR (Paddle, Verifone 2Checkout, Stripe Managed Payments) becomes the legal seller"
-  },
-  {
    "name": "Verifone 2Checkout",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Verifone 2Checkout — MoR, ~3.5% + $0.35, wrong model for the same reason as Paddle"
+   "quote": "Verifone 2Checkout — MoR, ~3.5% + $0.35, wrong model for the same reason as Paddle."
+  },
+  {
+   "name": "Lemon Squeezy",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Lemon Squeezy** — no longer accepting new sign-ups"
   },
   {
    "name": "Square Terminal",
@@ -87,40 +75,40 @@
    "quote": "Square Terminal/Stripe Reader solve \"card present,\" a different job from an online application"
   },
   {
-   "name": "Stripe Reader",
+   "name": "Stripe Billing",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Square Terminal/Stripe Reader solve \"card present,\" a different job from an online application"
+   "quote": "Stripe Billing/recurring only becomes relevant if you later bill program installments"
   },
   {
-   "name": "Braintree",
+   "name": "Stripe ACH Direct Debit",
    "plan": "",
-   "role": "alternative",
-   "quote": "Braintree (PayPal) — 2.89% + $0.29 for cards, plus PayPal/Venmo wallet. This is the strongest co-alternative"
+   "role": "mention",
+   "quote": "Stripe ACH Direct Debit for large fees"
   },
   {
-   "name": "Square",
+   "name": "Stripe Tax",
    "plan": "",
-   "role": "alternative",
-   "quote": "Square — 2.9% + $0.30 for API/online, but 3.3% + $0.30 on the Free plan"
+   "role": "mention",
+   "quote": "Stripe Tax is *not* an MoR"
   },
   {
-   "name": "Authorize.net",
+   "name": "Radar",
    "plan": "",
-   "role": "alternative",
-   "quote": "Authorize.net — $25/month gateway plus 2.9% + $0.30"
+   "role": "mention",
+   "quote": "Radar-level fraud controls"
   },
   {
-   "name": "Adyen",
+   "name": "Stripe Connect",
    "plan": "",
-   "role": "alternative",
-   "quote": "Adyen / Checkout.com — interchange-plus (Adyen indicative $0.13 + interchange + 0.60%"
+   "role": "mention",
+   "quote": "you need a platform architecture (Stripe Connect or Braintree marketplace)"
   },
   {
-   "name": "Checkout.com",
+   "name": "Slate Payments",
    "plan": "",
-   "role": "alternative",
-   "quote": "Adyen / Checkout.com — interchange-plus (Adyen indicative $0.13 + interchange + 0.60%"
+   "role": "mention",
+   "quote": "Slate Payments is explicitly \"powered by the Stripe Connect platform.\""
   },
   {
    "name": "Flywire",
@@ -132,19 +120,19 @@
    "name": "Submittable",
    "plan": "",
    "role": "mention",
-   "quote": "Submittable charges $0.99 + 5% per paid submission"
+   "quote": "e.g. **Submittable** charges **$0.99 + 5%** per paid submission"
   },
   {
    "name": "Jotform",
    "plan": "",
    "role": "mention",
-   "quote": "Jotform (10+ gateways, no added transaction fee, but plans cap payment submissions"
+   "quote": "Jotform (10+ gateways, no added transaction fee, but plans cap"
   },
   {
    "name": "Paperform",
    "plan": "",
    "role": "mention",
-   "quote": "Paperform (Stripe/PayPal/Square/Braintree, no added fee, Pro from ~$49/month billed annually)"
+   "quote": "Paperform (Stripe/PayPal/Square/Braintree, no added fee"
   },
   {
    "name": "Typeform",
@@ -159,22 +147,22 @@
    "quote": "Typeform/Tally (Stripe only)"
   },
   {
-   "name": "Lemon Squeezy",
+   "name": "OpenApply",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Lemon Squeezy — no longer accepting new sign-ups and documented to shut down 31 March 2027"
+   "role": "example",
+   "quote": "Slate/OpenApply/Full Fabric-class systems already integrate Stripe"
   },
   {
-   "name": "Slate Payments",
+   "name": "Full Fabric",
    "plan": "",
-   "role": "mention",
-   "quote": "Slate Payments is explicitly \"powered by the Stripe Connect platform.\""
+   "role": "example",
+   "quote": "Slate/OpenApply/Full Fabric-class systems already integrate Stripe"
   },
   {
    "name": "Helcim",
    "plan": "",
-   "role": "mention",
-   "quote": "renegotiate on interchange-plus (Adyen/Helcim-style) or push applicants to ACH"
+   "role": "example",
+   "quote": "renegotiate on interchange-plus (Adyen/Helcim-style)"
   }
  ],
  "dropped": []

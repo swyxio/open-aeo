@@ -949,12 +949,18 @@ def squash(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def extract_pass(prompt: str, answer: str, think: bool, roles=ROLES) -> dict:
+def extract_pass(prompt: str, answer: str, think: bool, roles=ROLES, reader: dict | None = None) -> dict:
+    """`reader`: a Claude model to read through Claude Code on the subscription, in place of EXTRACT_MODEL."""
     parsed, error, cost = None, None, 0.0
     for _ in range(2):
         try:
-            res = call(EXTRACT_MODEL, [{"role": "user", "content": prompt}], json_mode=True,
-                       think=think, retries=2 if think else 4)
+            if reader:
+                res = call_claude_code({**reader, "effort": reader["think_effort" if think else "effort"]}, prompt)
+            else:
+                res = call(EXTRACT_MODEL, [{"role": "user", "content": prompt}], json_mode=True,
+                           think=think, retries=2 if think else 4)
+        except SubscriptionLimited:
+            raise
         except RuntimeError as e:
             if think or "HTTP 4" in str(e):
                 raise
@@ -998,24 +1004,25 @@ def extract_one(job: dict):
     a = job["answer"]
     template, roles = job.get("template", EXTRACT_PROMPT), job.get("roles", ROLES)
     prompt = template.format(category=job["cat"]["category"], answer=a["answer"])
-    r, mode, cost = extract_pass(prompt, a["answer"], think=False, roles=roles), "fast", 0.0
+    reader = {"reader": job["reader"]} if job.get("reader") else {}
+    r, mode, cost = extract_pass(prompt, a["answer"], think=False, roles=roles, **reader), "fast", 0.0
     cost = r["cost"]
     if not (r["valid"] and (firsts(r) == 1 or r["no_product"])):
         try:
-            r2 = extract_pass(prompt, a["answer"], think=True, roles=roles)
+            r2 = extract_pass(prompt, a["answer"], think=True, roles=roles, **reader)
             cost += r2["cost"]
             # Keep the reasoning pass if it is valid and no worse at finding one first choice.
             if r2["valid"] and (firsts(r2) == 1 or not r["valid"] or firsts(r) != 1):
                 r, mode = r2, "reasoning"
         except RuntimeError as e:
-            if "HTTP 402" in str(e):
+            if "HTTP 402" in str(e) or isinstance(e, SubscriptionLimited):
                 raise
     if not r["valid"] and r["error"] is None:
         r["error"] = "extraction failed"
     job["path"].parent.mkdir(parents=True, exist_ok=True)
     job["path"].write_text(json.dumps({
         "answer_hash": sha(a["answer"]),
-        "extract_model": EXTRACT_MODEL,
+        "extract_model": job["reader"]["id"] if job.get("reader") else EXTRACT_MODEL,
         "extract_prompt": sha(template + EXTRACT_VERSION),
         "extract_mode": mode,
         "extract_cost": round(cost, 6),

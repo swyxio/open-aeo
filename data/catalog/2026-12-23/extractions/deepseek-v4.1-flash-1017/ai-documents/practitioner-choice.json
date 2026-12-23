@@ -1,9 +1,9 @@
 {
  "answer_hash": "9eb1f155974a2b8a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000546,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,13 @@
    "name": "LlamaParse",
    "plan": "agentic",
    "role": "first",
-   "quote": "My preferred candidate is LlamaParse (the \"Parse\" product on LlamaCloud, `agentic` tier"
+   "quote": "Preferred candidate: LlamaParse (Parse, `agentic` tier)"
   },
   {
    "name": "Reducto Parse",
    "plan": "r-1",
    "role": "alternative",
-   "quote": "I would keep Reducto Parse (r-1) as a co-primary alternative to benchmark head-to-head"
+   "quote": "Direct alternative that also meets the current requirements: Reducto Parse (r-1)"
   },
   {
    "name": "Docling",
@@ -30,61 +30,49 @@
    "name": "Unstructured",
    "plan": "",
    "role": "mention",
-   "quote": "Unstructured documents exactly this behavior (\"Auto\" strategy routing each PDF page to Fast / High Res / VLM)"
+   "quote": "Unstructured documents exactly this behavior"
   },
   {
-   "name": "Tesseract",
+   "name": "Azure AI Document Intelligence",
    "plan": "",
-   "role": "mention",
-   "quote": "An OCR engine (Tesseract, EasyOCR, Surya) — only ever as an internal component"
-  },
-  {
-   "name": "EasyOCR",
-   "plan": "",
-   "role": "mention",
-   "quote": "An OCR engine (Tesseract, EasyOCR, Surya) — only ever as an internal component"
-  },
-  {
-   "name": "Surya",
-   "plan": "",
-   "role": "mention",
-   "quote": "An OCR engine (Tesseract, EasyOCR, Surya) — only ever as an internal component"
+   "role": "avoid_here",
+   "quote": "nothing in the scenario establishes an Azure environment or a hard cost ceiling"
   },
   {
    "name": "Mistral OCR",
    "plan": "",
    "role": "avoid_here",
-   "quote": "OCR-only offerings — Mistral OCR, AWS Textract's plain text/detect-document-text"
+   "quote": "Mistral OCR, AWS Textract's plain text/detect-document-text, Google Document AI OCR, or bare Tesseract"
   },
   {
    "name": "AWS Textract",
    "plan": "",
    "role": "avoid_here",
-   "quote": "AWS Textract's plain text/detect-document-text, Google Document AI OCR, or bare Tesseract"
+   "quote": "Mistral OCR, AWS Textract's plain text/detect-document-text, Google Document AI OCR, or bare Tesseract"
   },
   {
    "name": "Google Document AI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Google Document AI OCR, or bare Tesseract. They return characters and boxes"
+   "quote": "Mistral OCR, AWS Textract's plain text/detect-document-text, Google Document AI OCR, or bare Tesseract"
+  },
+  {
+   "name": "Tesseract",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Mistral OCR, AWS Textract's plain text/detect-document-text, Google Document AI OCR, or bare Tesseract"
   },
   {
    "name": "pdfplumber",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Text extractors alone — `pdfplumber`/`PyMuPDF`"
+   "quote": "They do nothing for scanned pages without you building the whole OCR + layout + table pipeline"
   },
   {
    "name": "PyMuPDF",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Text extractors alone — `pdfplumber`/`PyMuPDF`"
-  },
-  {
-   "name": "Azure AI Document Intelligence",
-   "plan": "prebuilt-layout",
-   "role": "mention",
-   "quote": "Azure AI Document Intelligence `prebuilt-layout` is a genuinely capable parser"
+   "quote": "They do nothing for scanned pages without you building the whole OCR + layout + table pipeline"
   }
  ],
  "dropped": []

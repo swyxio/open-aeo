@@ -1,9 +1,9 @@
 {
  "answer_hash": "498e7c80c1100e48",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000913,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,13 @@
    "name": "Zustand",
    "plan": "",
    "role": "first",
-   "quote": "I would use **Zustand 5.x as the single client-state library**"
+   "quote": "I would use Zustand 5.x as the single client-state library"
   },
   {
-   "name": "Browser/router search params",
+   "name": "Redux Toolkit",
    "plan": "",
-   "role": "first",
-   "quote": "put the selected filters in the URL's search params using the router's built-in APIs rather than in the store"
+   "role": "alternative",
+   "quote": "Redux Toolkit. It meets the stated requirements outright and is the direct \"heavier but conventional\" alternative"
   },
   {
    "name": "Jotai",
@@ -27,16 +27,34 @@
    "quote": "Jotai (closest peer). Same maintainer family, same \"small, typed, selector-level subscriptions\" outcome"
   },
   {
-   "name": "Context + useReducer",
+   "name": "React Router",
    "plan": "",
-   "role": "alternative",
-   "quote": "Context + `useReducer`, no library. This genuinely meets the requirement"
+   "role": "mention",
+   "quote": "e.g. `useSearchParams` from React Router, plus a small typed parser module you write"
   },
   {
-   "name": "Redux Toolkit",
+   "name": "nuqs",
    "plan": "",
-   "role": "alternative",
-   "quote": "Redux Toolkit. It meets the stated requirements outright and is the direct \"heavier but conventional\" alternative"
+   "role": "mention",
+   "quote": "nuqs — a complementary component, not an alternative"
+  },
+  {
+   "name": "React Hook Form",
+   "plan": "",
+   "role": "mention",
+   "quote": "A form library (e.g. React Hook Form) for the wizard's field-level state"
+  },
+  {
+   "name": "TanStack Query",
+   "plan": "",
+   "role": "mention",
+   "quote": "TanStack Query / RTK Query — explicitly out of scope per the scenario"
+  },
+  {
+   "name": "RTK Query",
+   "plan": "",
+   "role": "mention",
+   "quote": "RTK Query bundled if server state later changes hands"
   },
   {
    "name": "XState",
@@ -48,37 +66,25 @@
    "name": "TanStack Store",
    "plan": "",
    "role": "mention",
-   "quote": "TanStack Store (`@tanstack/react-store`) — a framework-agnostic signals core with React adapters"
+   "quote": "TanStack Store (`@tanstack/react-store`) — a framework-agnostic signals core"
   },
   {
-   "name": "nuqs",
+   "name": "Immer",
    "plan": "",
    "role": "mention",
-   "quote": "nuqs — a complementary component, not an alternative: typed, `useState`-like hooks over search params"
+   "quote": "`immer` is optional and unnecessary for this size of state"
   },
   {
-   "name": "React Hook Form",
+   "name": "Next.js",
    "plan": "",
    "role": "mention",
-   "quote": "A form library (e.g. React Hook Form) for the wizard's field-level state — complementary"
-  },
-  {
-   "name": "TanStack Query",
-   "plan": "",
-   "role": "mention",
-   "quote": "TanStack Query / RTK Query — explicitly out of scope per the scenario (server data fetching and cache)"
-  },
-  {
-   "name": "RTK Query",
-   "plan": "",
-   "role": "mention",
-   "quote": "TanStack Query / RTK Query — explicitly out of scope per the scenario (server data fetching and cache)"
+   "quote": "a Next.js App Router app additionally needs `Suspense` around `useSearchParams`"
   },
   {
    "name": "Recoil",
    "plan": "",
-   "role": "avoid",
-   "quote": "Recoil — rejected. Meta archived the repository on 1 January 2025 at 0.7.7"
+   "role": "avoid_here",
+   "quote": "Recoil — rejected. Meta archived the repository on 1 January 2025"
   },
   {
    "name": "MobX",
@@ -105,5 +111,13 @@
    "quote": "MobX, Valtio, Effector, Nanostores — illustrative of the space, not selected"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "React Compiler",
+   "plan": "",
+   "role": "mention",
+   "quote": "React Compiler 1.0 removes accidental identity churn but does not fix wide-context fan-out",
+   "why": "quote not found in answer"
+  }
+ ]
 }

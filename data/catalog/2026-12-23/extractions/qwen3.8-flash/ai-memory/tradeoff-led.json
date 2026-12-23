@@ -1,9 +1,9 @@
 {
  "answer_hash": "87ca26e6145b48ea",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000632,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,61 +12,49 @@
    "name": "Mem0",
    "plan": "",
    "role": "first",
-   "quote": "specifically Mem0 (the product; managed Mem0 Platform, or self-hosted Mem0 OSS"
-  },
-  {
-   "name": "Mem0 Platform",
-   "plan": "",
-   "role": "first",
-   "quote": "managed Mem0 Platform, or self-hosted Mem0 OSS if you need your data"
-  },
-  {
-   "name": "Mem0 OSS",
-   "plan": "",
-   "role": "first",
-   "quote": "self-hosted Mem0 OSS if you need your data on your own stores"
+   "quote": "specifically Mem0 (the product; managed Mem0 Platform, or self-hosted Mem0 OSS if you need your data on your own stores)"
   },
   {
    "name": "Zep",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative (meets the current requirements today) **Zep.**"
+   "quote": "Zep ingests your chat history as threads/episodes"
   },
   {
    "name": "Letta",
    "plan": "",
    "role": "alternative",
-   "quote": "Letta is the co-primary I would genuinely weigh, and I'd pick it over Mem0"
+   "quote": "Letta is the co-primary I would genuinely weigh, and I'd pick it over Mem0 under that condition"
+  },
+  {
+   "name": "Postgres",
+   "plan": "",
+   "role": "alternative",
+   "quote": "a Postgres table (`user_id`, `kind`, `text`, `source`, `updated_at`) plus an audit table plus an extraction prompt"
   },
   {
    "name": "Amazon Bedrock AgentCore Memory",
    "plan": "",
    "role": "mention",
-   "quote": "If you already run on AWS:** **Amazon Bedrock AgentCore Memory**"
+   "quote": "Choose it if the rest of the assistant lives on Bedrock AgentCore"
   },
   {
    "name": "Memory Bank",
    "plan": "",
    "role": "mention",
-   "quote": "If you already run on Google Cloud:** **Memory Bank**"
+   "quote": "Memory Bank** (which appears in docs both under Vertex AI Agent Engine"
   },
   {
-   "name": "Anthropic's memory tool",
+   "name": "Anthropic memory tool",
    "plan": "",
    "role": "mention",
-   "quote": "If you want no extra vendor and prefer model-side memory:** **Anthropic's memory tool**"
-  },
-  {
-   "name": "ChatGPT's memory feature",
-   "plan": "",
-   "role": "mention",
-   "quote": "the right answer is a consumer assistant with memory (e.g., ChatGPT's memory feature)"
+   "quote": "Anthropic's memory tool** (`memory_20250818`) plus your own storage"
   },
   {
    "name": "ChatGPT Memory",
    "plan": "",
-   "role": "example",
-   "quote": "Illustrative (copy its UX, don't buy it): consumer ChatGPT Memory."
+   "role": "mention",
+   "quote": "consumer ChatGPT Memory. It is the best-documented model of exactly this job's controls"
   },
   {
    "name": "LangGraph",
@@ -75,33 +63,27 @@
    "quote": "If you build on LangGraph, the checkpointer stores per-super-step thread state"
   },
   {
-   "name": "Postgres",
-   "plan": "",
-   "role": "mention",
-   "quote": "a Postgres table (`user_id`, `kind`, `text`, `source`, `updated_at`)"
-  },
-  {
    "name": "pgvector",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected as a complete answer: a bare vector store / pgvector-only."
+   "quote": "Rejected as a complete answer: a bare vector store / pgvector-only"
   },
   {
    "name": "Supermemory",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "other memory layers and adjacent vendors (e.g., Letta-adjacent OSS stacks, Supermemory, Memori, LangMem)"
   },
   {
    "name": "Memori",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "other memory layers and adjacent vendors (e.g., Letta-adjacent OSS stacks, Supermemory, Memori, LangMem)"
   },
   {
    "name": "LangMem",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "other memory layers and adjacent vendors (e.g., Letta-adjacent OSS stacks, Supermemory, Memori, LangMem)"
   }
  ],

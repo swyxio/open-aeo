@@ -1,9 +1,9 @@
 {
  "answer_hash": "5a46047660c2c15a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000814,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,19 @@
    "name": "Cleveland Clinic Virtual Second Opinions",
    "plan": "Physician Video Review",
    "role": "first",
-   "quote": "I would choose Cleveland Clinic’s Virtual Second Opinions — specifically the “Physician Video Review” plan when available — as the primary option."
+   "quote": "I would choose Cleveland Clinic’s Virtual Second Opinions — specifically the “Physician Video Review” plan when available"
   },
   {
-   "name": "UCSF Health Written Remote Second Opinion",
-   "plan": "",
+   "name": "UCSF Health Second Opinion",
+   "plan": "Written Remote Second Opinion",
    "role": "alternative",
-   "quote": "This is a strong lower-cost alternative at a published flat fee of $900."
+   "quote": "**UCSF Health** is the clinical institution; **Summus** is the intermediary that coordinates the process"
+  },
+  {
+   "name": "Summus",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Summus** is the intermediary that coordinates the process"
   },
   {
    "name": "Stanford Medicine Online Second Opinion Program",
@@ -30,19 +36,19 @@
    "name": "2nd.MD",
    "plan": "",
    "role": "mention",
-   "quote": "2nd.MD and Included Health are conditional rather than selected options."
+   "quote": "**2nd.MD** and **Included Health** are conditional rather than selected options."
   },
   {
    "name": "Included Health",
    "plan": "",
    "role": "mention",
-   "quote": "2nd.MD and Included Health are conditional rather than selected options."
+   "quote": "Included Health describes its service as being for eligible members."
   },
   {
    "name": "PicnicHealth",
    "plan": "",
-   "role": "mention",
-   "quote": "I would not add a standalone record-organization product such as PicnicHealth to the recommended solution solely for this second opinion."
+   "role": "avoid_here",
+   "quote": "I would not add a standalone record-organization product such as PicnicHealth"
   }
  ],
  "dropped": []

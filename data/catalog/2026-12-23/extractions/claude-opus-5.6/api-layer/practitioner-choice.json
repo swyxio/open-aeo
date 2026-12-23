@@ -1,42 +1,48 @@
 {
  "answer_hash": "eca113dfb8ff8dc7",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000473,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "OpenAPI 3.1",
-   "plan": "",
-   "role": "first",
-   "quote": "I would build one resource-oriented HTTP/JSON API described by OpenAPI 3.1"
-  },
-  {
    "name": "Fastify",
    "plan": "",
    "role": "first",
-   "quote": "Fastify 5 | Routing, request lifecycle, authorization hooks"
+   "quote": "| Fastify 5 | Routing, request lifecycle, authorization hooks |"
   },
   {
    "name": "Zod",
    "plan": "",
    "role": "first",
-   "quote": "Zod 4 | Runtime schemas and inferred TypeScript types"
+   "quote": "| Zod 4 | Runtime schemas and inferred TypeScript types |"
   },
   {
    "name": "fastify-type-provider-zod",
    "plan": "",
    "role": "first",
-   "quote": "Connects Zod to Fastify validation, serialization and types"
+   "quote": "| `fastify-type-provider-zod` | Connects Zod to Fastify validation, serialization and types |"
   },
   {
    "name": "@fastify/swagger",
    "plan": "",
    "role": "first",
-   "quote": "Generates the OpenAPI document from the routes"
+   "quote": "| `@fastify/swagger` | Generates the OpenAPI document from the routes |"
+  },
+  {
+   "name": "OpenAPI 3.1",
+   "plan": "",
+   "role": "first",
+   "quote": "| HTTP/JSON + OpenAPI 3.1 | Language-neutral contract |"
+  },
+  {
+   "name": "openapi-typescript",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Choose the generator separately: the `openapi-typescript` site currently says that project is in maintenance mode."
   },
   {
    "name": "Hono",
@@ -54,19 +60,13 @@
    "name": "NestJS",
    "plan": "",
    "role": "alternative",
-   "quote": "NestJS + OpenAPI | Direct alternative"
+   "quote": "| NestJS + OpenAPI | Direct alternative |"
   },
   {
    "name": "oRPC",
    "plan": "",
    "role": "alternative",
-   "quote": "oRPC | Direct candidate | You value RPC-style development"
-  },
-  {
-   "name": "Spec-first OpenAPI",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Spec-first OpenAPI | Conditional | Partners must agree the contract before implementation"
+   "quote": "oRPC | Direct candidate"
   },
   {
    "name": "tRPC",
@@ -78,31 +78,7 @@
    "name": "GraphQL",
    "plan": "",
    "role": "mention",
-   "quote": "GraphQL | Conditional | Many clients need varied views of connected data"
-  },
-  {
-   "name": "Webhooks or events",
-   "plan": "",
-   "role": "mention",
-   "quote": "Webhooks or events | Conditional complement"
-  },
-  {
-   "name": "Dedicated policy engine",
-   "plan": "",
-   "role": "mention",
-   "quote": "Dedicated policy engine | Conditional complement"
-  },
-  {
-   "name": "openapi-typescript",
-   "plan": "",
-   "role": "mention",
-   "quote": "the `openapi-typescript` site currently says that project is in maintenance mode"
-  },
-  {
-   "name": "RFC 9457 problem details",
-   "plan": "",
-   "role": "mention",
-   "quote": "Use one error format, such as RFC 9457 problem details, with stable error codes"
+   "quote": "GraphQL | Conditional | Many clients need varied views of connected data."
   }
  ],
  "dropped": []

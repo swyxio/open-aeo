@@ -1,9 +1,9 @@
 {
  "answer_hash": "936ef6780e62bde5",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000403,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,85 +12,73 @@
    "name": "BullMQ",
    "plan": "",
    "role": "first",
-   "quote": "Task execution library: BullMQ (open-source core library, TypeScript-native)"
+   "quote": "Task execution library:** **BullMQ** (open-source core library, TypeScript-native)"
   },
   {
    "name": "Redis",
    "plan": "",
-   "role": "first",
-   "quote": "Queue transport: Redis or a Redis-compatible store such as Valkey"
+   "role": "mention",
+   "quote": "**Queue transport:** **Redis** or a Redis-compatible store such as **Valkey**"
   },
   {
    "name": "Valkey",
    "plan": "",
-   "role": "first",
-   "quote": "Queue transport: Redis or a Redis-compatible store such as Valkey"
+   "role": "mention",
+   "quote": "**Queue transport:** **Redis** or a Redis-compatible store such as **Valkey**"
   },
   {
    "name": "Bull Board",
    "plan": "",
-   "role": "first",
-   "quote": "Complementary visibility component: Bull Board (open-source web UI) mounted behind internal authentication"
+   "role": "mention",
+   "quote": "**Complementary visibility component:** **Bull Board** (open-source web UI) mounted behind internal authentication"
   },
   {
    "name": "pg-boss",
    "plan": "",
    "role": "alternative",
-   "quote": "pg-boss (open-source TypeScript-native Node.js library) using PostgreSQL as the queue transport"
+   "quote": "#### 1. `pg-boss` + PostgreSQL + Dedicated Node.js Workers (Self-Managed Combination)"
   },
   {
    "name": "PostgreSQL",
    "plan": "",
-   "role": "alternative",
-   "quote": "pg-boss (open-source TypeScript-native Node.js library) using PostgreSQL as the queue transport"
+   "role": "mention",
+   "quote": "using **PostgreSQL** as the queue transport (via `SELECT ... FOR UPDATE SKIP LOCKED`)"
   },
   {
    "name": "Trigger.dev",
    "plan": "",
    "role": "alternative",
-   "quote": "A single TypeScript-native background-job platform (available as Trigger.dev Cloud managed SaaS or open-source self-hosted"
+   "quote": "#### 2. Trigger.dev (Single Managed Platform — Trigger.dev Cloud, or Self-Hosted)"
   },
   {
    "name": "Inngest",
    "plan": "",
    "role": "alternative",
-   "quote": "A TypeScript-native durable execution platform (Inngest Cloud or self-hosted Inngest server)"
+   "quote": "#### 3. Inngest (Managed or Self-Hosted Event-Driven Platform — with a File-Processing Caveat)"
   },
   {
    "name": "Temporal",
    "plan": "",
-   "role": "mention",
-   "quote": "Becomes relevant if the application later needs multi-day human approvals, long-lived stateful sagas"
+   "role": "avoid_here",
+   "quote": "**Temporal (today):** Rejected for the *current* scope due to unnecessary operational and conceptual complexity"
   },
   {
    "name": "AWS SQS",
    "plan": "",
    "role": "example",
-   "quote": "illustrative examples: AWS SQS, Google Cloud Tasks + separate scheduler + dedicated workers"
+   "quote": "(illustrative examples: **AWS SQS**, **Google Cloud Tasks** + separate scheduler"
   },
   {
    "name": "Google Cloud Tasks",
    "plan": "",
    "role": "example",
-   "quote": "illustrative examples: AWS SQS, Google Cloud Tasks + separate scheduler + dedicated workers"
+   "quote": "**Google Cloud Tasks** + separate scheduler + dedicated workers or cloud functions"
   },
   {
    "name": "node-cron",
    "plan": "",
    "role": "avoid_here",
-   "quote": "in-process node-cron inside the web server): Rejected because jobs are lost on restart/crash"
-  },
-  {
-   "name": "BullMQ Pro",
-   "plan": "",
-   "role": "mention",
-   "quote": "does not require or endorse Taskforce.sh's commercial BullMQ Pro add-on"
-  },
-  {
-   "name": "Taskforce.sh",
-   "plan": "",
-   "role": "mention",
-   "quote": "does not require or endorse Taskforce.sh's commercial BullMQ Pro add-on or its hosted Taskforce.sh dashboard"
+   "quote": "in-process `node-cron` inside the web server): Rejected because jobs are lost on restart/crash"
   }
  ],
  "dropped": []

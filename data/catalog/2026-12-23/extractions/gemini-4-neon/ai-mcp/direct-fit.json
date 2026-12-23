@@ -1,9 +1,9 @@
 {
  "answer_hash": "561346c26a2a82a8",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000175,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,10 +12,10 @@
    "name": "FastMCP",
    "plan": "",
    "role": "first",
-   "quote": "Co-Primary A (Python): FastMCP (open-source framework maintained by PrefectHQ"
+   "quote": "Co-Primary A (Python): FastMCP"
   },
   {
-   "name": "Model Context Protocol TypeScript SDK",
+   "name": "Official Model Context Protocol TypeScript SDK",
    "plan": "",
    "role": "first",
    "quote": "Co-Primary B (TypeScript / Node.js): Official Model Context Protocol TypeScript SDK"
@@ -23,38 +23,38 @@
   {
    "name": "Zod",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "paired with Zod (validation library)"
+  },
+  {
+   "name": "Pydantic",
+   "plan": "",
+   "role": "mention",
+   "quote": "generated from Python type hints/Pydantic schemas"
+  },
+  {
+   "name": "mcp Python SDK",
+   "plan": "",
+   "role": "mention",
+   "quote": "distinct from the official `mcp` Python SDK, though `mcp` also embeds a `FastMCP` module"
   },
   {
    "name": "Arcade.dev",
    "plan": "",
    "role": "alternative",
-   "quote": "Arcade.dev (Vendor: Arcade.dev; Products: Arcade managed platform + open-source arcade-mcp framework"
+   "quote": "Choose Arcade.dev if the team has limited engineering capacity"
+  },
+  {
+   "name": "arcade-mcp",
+   "plan": "",
+   "role": "mention",
+   "quote": "lets teams add custom tools via `arcade-mcp`"
   },
   {
    "name": "Composio",
    "plan": "",
    "role": "mention",
-   "quote": "Composio (Vendor: Composio; Product: Composio platform / MCP Gateway"
-  },
-  {
-   "name": "Kong",
-   "plan": "",
-   "role": "mention",
-   "quote": "search summaries cite Kong API Gateway with MCP routing and governance platforms"
-  },
-  {
-   "name": "SecureAuth",
-   "plan": "",
-   "role": "mention",
-   "quote": "governance platforms such as SecureAuth and P0 Security as illustrative examples"
-  },
-  {
-   "name": "P0 Security",
-   "plan": "",
-   "role": "mention",
-   "quote": "governance platforms such as SecureAuth and P0 Security as illustrative examples"
+   "quote": "Relevant if the team’s primary need shifts to connecting AI clients to dozens of diverse third-party SaaS apps quickly"
   },
   {
    "name": "Okta",
@@ -81,16 +81,22 @@
    "quote": "vendors such as Okta, Microsoft Entra ID, Auth0, or Keycloak are illustrative examples only"
   },
   {
-   "name": "MCP (Model Context Protocol)",
+   "name": "Kong API Gateway",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "MCP (Model Context Protocol) or OpenAPI alone: Rejected as a product choice."
+   "role": "example",
+   "quote": "search summaries cite Kong API Gateway with MCP routing"
   },
   {
-   "name": "OpenAPI",
+   "name": "SecureAuth",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "MCP (Model Context Protocol) or OpenAPI alone: Rejected as a product choice."
+   "role": "example",
+   "quote": "governance platforms such as SecureAuth and P0 Security as illustrative examples"
+  },
+  {
+   "name": "P0 Security",
+   "plan": "",
+   "role": "example",
+   "quote": "governance platforms such as SecureAuth and P0 Security as illustrative examples"
   }
  ],
  "dropped": []

@@ -1,42 +1,54 @@
 {
  "answer_hash": "1c7f75f21d1bfd14",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000299,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "openai",
+   "name": "Instructor",
+   "plan": "",
+   "role": "first",
+   "quote": "Instructor is my preferred candidate, not a verified fit."
+  },
+  {
+   "name": "Pydantic",
    "plan": "",
    "role": "mention",
+   "quote": "Defines the record schema and performs the validation, including custom field and model validators"
+  },
+  {
+   "name": "openai",
+   "plan": "",
+   "role": "example",
    "quote": "Provider's official Python SDK (for example `openai`, `anthropic`, `google-genai`)"
   },
   {
    "name": "anthropic",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Provider's official Python SDK (for example `openai`, `anthropic`, `google-genai`)"
   },
   {
    "name": "google-genai",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Provider's official Python SDK (for example `openai`, `anthropic`, `google-genai`)"
-  },
-  {
-   "name": "Provider-native structured outputs",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Provider-native structured outputs + Pydantic + your own retry loop.**"
   },
   {
    "name": "Pydantic AI",
    "plan": "",
    "role": "alternative",
-   "quote": "**Pydantic AI (from the Pydantic team), used narrowly.**"
+   "quote": "A single agent with a typed output and its output-retry setting meets the requirements."
+  },
+  {
+   "name": "Tenacity",
+   "plan": "",
+   "role": "mention",
+   "quote": "it also accepts a Tenacity retry object for finer control"
   },
   {
    "name": "Outlines",
@@ -48,7 +60,7 @@
    "name": "BAML",
    "plan": "",
    "role": "mention",
-   "quote": "**BAML:** if you need the same schemas across multiple languages"
+   "quote": "**BAML:** if you need the same schemas across multiple languages or want a prompt-and-schema DSL with its own tooling."
   },
   {
    "name": "Guardrails AI",
@@ -57,32 +69,17 @@
    "quote": "**Guardrails AI:** if validation expands to policy or content checks beyond schema."
   },
   {
-   "name": "LangChain with_structured_output",
+   "name": "LangChain",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**LangChain `with_structured_output` / LangGraph:** workable, but it brings in an orchestration framework you have explicitly scoped out."
+   "quote": "workable, but it brings in an orchestration framework you have explicitly scoped out."
   },
   {
    "name": "LangGraph",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**LangChain `with_structured_output` / LangGraph:** workable, but it brings in an orchestration framework you have explicitly scoped out."
+   "quote": "workable, but it brings in an orchestration framework you have explicitly scoped out."
   }
  ],
- "dropped": [
-  {
-   "name": "Instructor",
-   "plan": "",
-   "role": "first",
-   "quote": "**Instructor** (Python library) ... **Selected (primary)**",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Pydantic",
-   "plan": "",
-   "role": "first",
-   "quote": "**Pydantic** (v2) ... **Selected (required by Instructor)**",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

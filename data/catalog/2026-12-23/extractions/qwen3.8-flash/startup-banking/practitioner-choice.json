@@ -1,18 +1,18 @@
 {
  "answer_hash": "9bcc057188d397d9",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000535,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Mercury",
-   "plan": "Mercury",
+   "plan": "$0 Mercury plan",
    "role": "first",
-   "quote": "Mercury (business banking on the $0 \"Mercury\" plan)"
+   "quote": "Mercury Technologies, Inc. — explicitly a fintech company"
   },
   {
    "name": "Mercury Payroll",
@@ -24,25 +24,61 @@
    "name": "Mercury Treasury",
    "plan": "",
    "role": "mention",
-   "quote": "Mercury Treasury deliberately deferred as an optional third piece"
+   "quote": "with Mercury Treasury deliberately deferred as an optional third piece once the balance justifies it"
   },
   {
-   "name": "First Citizens Innovation Banking (SVB)",
+   "name": "Choice Financial Group",
    "plan": "",
+   "role": "mention",
+   "quote": "Choice Financial Group and Column N.A., both Members FDIC"
+  },
+  {
+   "name": "Column N.A.",
+   "plan": "",
+   "role": "mention",
+   "quote": "Checking is provided by Column N.A."
+  },
+  {
+   "name": "Patriot Bank, N.A.",
+   "plan": "",
+   "role": "mention",
+   "quote": "the IO card is issued by Patriot Bank, N.A."
+  },
+  {
+   "name": "Check",
+   "plan": "",
+   "role": "mention",
+   "quote": "Mercury's own payroll terms name Check as the service provider"
+  },
+  {
+   "name": "CBIS",
+   "plan": "",
+   "role": "mention",
+   "quote": "as licensed insurance broker and 401(k) via Human Interest/Vestwell"
+  },
+  {
+   "name": "Human Interest",
+   "plan": "",
+   "role": "mention",
+   "quote": "as licensed insurance broker and 401(k) via Human Interest/Vestwell"
+  },
+  {
+   "name": "Vestwell",
+   "plan": "",
+   "role": "mention",
+   "quote": "as licensed insurance broker and 401(k) via Human Interest/Vestwell"
+  },
+  {
+   "name": "Evolve Bank & Trust",
+   "plan": "",
+   "role": "mention",
+   "quote": "Mercury has moved away from Evolve Bank & Trust"
+  },
+  {
+   "name": "First Citizens Innovation Banking",
+   "plan": "SVB Edge",
    "role": "alternative",
-   "quote": "First Citizens Innovation Banking (SVB) startup banking."
-  },
-  {
-   "name": "SVB Edge",
-   "plan": "",
-   "role": "mention",
-   "quote": "SVB Edge is positioned for pre-Series A companies with free checking"
-  },
-  {
-   "name": "Essentials Checking",
-   "plan": "",
-   "role": "mention",
-   "quote": "Essentials Checking has no monthly maintenance fee on qualifying balances"
+   "quote": "First Citizens Innovation Banking (SVB) startup banking"
   },
   {
    "name": "Starter Insured Cash Sweep",
@@ -51,28 +87,28 @@
    "quote": "cash protection is via Starter Insured Cash Sweep"
   },
   {
+   "name": "Essentials Checking",
+   "plan": "",
+   "role": "mention",
+   "quote": "Essentials Checking has no monthly maintenance fee on qualifying balances"
+  },
+  {
    "name": "Brex",
    "plan": "",
    "role": "mention",
-   "quote": "Brex. Brex is now owned by Capital One"
-  },
-  {
-   "name": "Brex Checking",
-   "plan": "",
-   "role": "mention",
-   "quote": "Brex Checking is provided by Column N.A."
+   "quote": "Brex is now owned by Capital One"
   },
   {
    "name": "Brex Treasury",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Mercury Treasury / Brex Treasury / Brex Vault / Relay's plan-tiered savings"
+   "quote": "Brex Treasury / Brex Vault / Relay's plan-tiered savings"
   },
   {
    "name": "Brex Vault",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Mercury Treasury / Brex Treasury / Brex Vault / Relay's plan-tiered savings"
+   "quote": "Brex Treasury / Brex Vault / Relay's plan-tiered savings"
   },
   {
    "name": "Relay",
@@ -81,16 +117,22 @@
    "quote": "Relay (fintech; banking services provided by Thread Bank"
   },
   {
-   "name": "Mercury Plus",
+   "name": "Thread Bank",
    "plan": "",
    "role": "mention",
-   "quote": "Mercury Plus at $35/mo ($29.90 annual)"
+   "quote": "banking services provided by Thread Bank, Member FDIC"
   },
   {
-   "name": "Mercury Pro",
+   "name": "IntraFi",
    "plan": "",
    "role": "mention",
-   "quote": "Mercury Pro at $350/mo ($299 annual)"
+   "quote": "IntraFi insured-cash-sweep for up to"
+  },
+  {
+   "name": "Truist",
+   "plan": "",
+   "role": "mention",
+   "quote": "amounts above that parked at Truist"
   },
   {
    "name": "Mercury Books",
@@ -101,26 +143,50 @@
   {
    "name": "Gusto",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "A standalone payroll vendor (e.g., Gusto or Rippling)"
   },
   {
    "name": "Rippling",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "A standalone payroll vendor (e.g., Gusto or Rippling)"
   },
   {
    "name": "Novo",
    "plan": "",
-   "role": "avoid",
+   "role": "avoid_here",
    "quote": "Novo and Bluevine — named only as illustrative examples"
   },
   {
    "name": "Bluevine",
    "plan": "",
-   "role": "avoid",
+   "role": "avoid_here",
    "quote": "Novo and Bluevine — named only as illustrative examples"
+  },
+  {
+   "name": "QuickBooks Online",
+   "plan": "",
+   "role": "mention",
+   "quote": "bank-feed import to QuickBooks Online/Xero/NetSuite"
+  },
+  {
+   "name": "Xero",
+   "plan": "",
+   "role": "mention",
+   "quote": "bank-feed import to QuickBooks Online/Xero/NetSuite"
+  },
+  {
+   "name": "NetSuite",
+   "plan": "",
+   "role": "mention",
+   "quote": "NetSuite enrichment and recurring invoices require the paid plan"
+  },
+  {
+   "name": "Expensify",
+   "plan": "",
+   "role": "mention",
+   "quote": "unlimited outgoing wires including FX, plus QuickBooks/Xero/Expensify connections"
   }
  ],
  "dropped": []

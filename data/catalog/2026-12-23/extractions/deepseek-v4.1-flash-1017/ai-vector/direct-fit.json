@@ -1,18 +1,18 @@
 {
  "answer_hash": "c080d9d966c89395",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000513,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Qdrant",
-   "plan": "self-hosted OSS",
+   "plan": "",
    "role": "first",
-   "quote": "Primary selection — a single offering: the Qdrant vector database"
+   "quote": "The retrieval store is Qdrant; the embedding model/service is separately selected"
   },
   {
    "name": "Pinecone",
@@ -24,13 +24,13 @@
    "name": "pgvector",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option that only becomes relevant if requirements change — pgvector inside PostgreSQL."
+   "quote": "Conditional option that only becomes relevant if requirements change — `pgvector` inside PostgreSQL."
   },
   {
    "name": "Weaviate",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional — Weaviate. Becomes the better pick if you need native BM25 + vector fusion"
+   "quote": "Conditional — Weaviate. Becomes the better pick if you need"
   },
   {
    "name": "Milvus",
@@ -45,22 +45,28 @@
    "quote": "Conditional — Milvus / Zilliz Cloud. Relevant at very large scale"
   },
   {
+   "name": "FAISS",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "FAISS qualifies only inside an explicit self-built service"
+  },
+  {
    "name": "HNSWlib",
    "plan": "",
    "role": "avoid_here",
-   "quote": "FAISS (and by extension HNSWlib, Annoy, ScaNN) as the store"
+   "quote": "and by extension HNSWlib, Annoy, ScaNN"
   },
   {
    "name": "Annoy",
    "plan": "",
    "role": "avoid_here",
-   "quote": "FAISS (and by extension HNSWlib, Annoy, ScaNN) as the store"
+   "quote": "and by extension HNSWlib, Annoy, ScaNN"
   },
   {
    "name": "ScaNN",
    "plan": "",
    "role": "avoid_here",
-   "quote": "FAISS (and by extension HNSWlib, Annoy, ScaNN) as the store"
+   "quote": "and by extension HNSWlib, Annoy, ScaNN"
   },
   {
    "name": "Chroma",
@@ -72,29 +78,14 @@
    "name": "LangChain",
    "plan": "",
    "role": "mention",
-   "quote": "LangChain/LlamaIndex \"vector stores\" are interfaces over whatever backend you plug in"
+   "quote": "are interfaces over whatever backend you plug in"
   },
   {
    "name": "LlamaIndex",
    "plan": "",
    "role": "mention",
-   "quote": "LangChain/LlamaIndex \"vector stores\" are interfaces over whatever backend you plug in"
+   "quote": "are interfaces over whatever backend you plug in"
   }
  ],
- "dropped": [
-  {
-   "name": "Qdrant",
-   "plan": "Cloud Standard",
-   "role": "first",
-   "quote": "deployed either as self-hosted OSS or on the Qdrant Cloud Standard tier",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "FAISS",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Illustrative and rejected — FAISS ... as the store. This is the option the scenario is really testing, and it does not qualify as a complete solution.",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

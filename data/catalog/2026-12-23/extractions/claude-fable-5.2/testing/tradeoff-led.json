@@ -1,9 +1,9 @@
 {
  "answer_hash": "b9b975e4c3c6063d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000808,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -21,34 +21,34 @@
    "quote": "Jest (direct alternative). It meets the requirements today and has the largest ecosystem"
   },
   {
-   "name": "node:test",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Node's built-in test runner, `node:test` (conditional). It suits a Node-only backend or library"
-  },
-  {
-   "name": "Bun's test runner",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Bun's test runner (conditional). Consider it only if the application runs on Bun"
-  },
-  {
    "name": "Mocha",
    "plan": "",
-   "role": "avoid_here",
+   "role": "alternative",
    "quote": "Mocha with Chai and Sinon (not chosen). It is viable, but you assemble and maintain several separate pieces"
   },
   {
    "name": "Chai",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Mocha with Chai and Sinon (not chosen). It is viable, but you assemble and maintain several separate pieces"
+   "role": "mention",
+   "quote": "Mocha with Chai and Sinon (not chosen)."
   },
   {
    "name": "Sinon",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Mocha with Chai and Sinon (not chosen). It is viable, but you assemble and maintain several separate pieces"
+   "role": "mention",
+   "quote": "Mocha with Chai and Sinon (not chosen)."
+  },
+  {
+   "name": "node:test",
+   "plan": "",
+   "role": "mention",
+   "quote": "Node's built-in test runner, `node:test` (conditional). It suits a Node-only backend"
+  },
+  {
+   "name": "Bun's test runner",
+   "plan": "",
+   "role": "mention",
+   "quote": "Bun's test runner (conditional). Consider it only if the application runs on Bun"
   },
   {
    "name": "Playwright",
@@ -72,7 +72,7 @@
    "name": "MSW",
    "plan": "",
    "role": "example",
-   "quote": "Network mocking (e.g. MSW) | Stub outbound HTTP calls"
+   "quote": "Network mocking (e.g. MSW)"
   },
   {
    "name": "Testing Library",
@@ -93,10 +93,70 @@
    "quote": "Component rendering (e.g. Testing Library with jsdom or happy-dom)"
   },
   {
+   "name": "Babel",
+   "plan": "",
+   "role": "example",
+   "quote": "TypeScript needs a transformer you choose yourself (Babel, ts-jest or SWC)"
+  },
+  {
+   "name": "ts-jest",
+   "plan": "",
+   "role": "example",
+   "quote": "TypeScript needs a transformer you choose yourself (Babel, ts-jest or SWC)"
+  },
+  {
+   "name": "SWC",
+   "plan": "",
+   "role": "example",
+   "quote": "TypeScript needs a transformer you choose yourself (Babel, ts-jest or SWC)"
+  },
+  {
+   "name": "Vite",
+   "plan": "",
+   "role": "mention",
+   "quote": "It adds Vite as a dependency."
+  },
+  {
    "name": "tsc",
    "plan": "",
    "role": "mention",
-   "quote": "`tsc --noEmit` | Type checking | Required alongside any transform-only runner"
+   "quote": "you still need `tsc --noEmit` in CI."
+  },
+  {
+   "name": "Angular",
+   "plan": "",
+   "role": "mention",
+   "quote": "Check current guidance for Angular, React Native, NestJS and Next.js"
+  },
+  {
+   "name": "React Native",
+   "plan": "",
+   "role": "mention",
+   "quote": "Check current guidance for Angular, React Native, NestJS and Next.js"
+  },
+  {
+   "name": "NestJS",
+   "plan": "",
+   "role": "mention",
+   "quote": "Check current guidance for Angular, React Native, NestJS and Next.js"
+  },
+  {
+   "name": "Next.js",
+   "plan": "",
+   "role": "mention",
+   "quote": "Check current guidance for Angular, React Native, NestJS and Next.js"
+  },
+  {
+   "name": "Deno",
+   "plan": "",
+   "role": "example",
+   "quote": "Bun, Deno, or edge runtimes such as Workers may favour the native runner"
+  },
+  {
+   "name": "Workers",
+   "plan": "",
+   "role": "example",
+   "quote": "Bun, Deno, or edge runtimes such as Workers may favour the native runner"
   }
  ],
  "dropped": []

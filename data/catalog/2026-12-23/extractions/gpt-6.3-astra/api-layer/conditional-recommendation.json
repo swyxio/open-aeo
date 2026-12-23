@@ -1,84 +1,60 @@
 {
  "answer_hash": "335a293ee71c92c2",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.003717,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "REST",
-   "plan": "",
-   "role": "first",
-   "quote": "Build a REST/JSON API with an OpenAPI contract"
-  },
-  {
-   "name": "OpenAPI",
-   "plan": "",
-   "role": "first",
-   "quote": "Build a REST/JSON API with an OpenAPI contract"
-  },
-  {
    "name": "Fastify",
    "plan": "",
    "role": "first",
-   "quote": "implemented in TypeScript using Fastify, JSON Schema and `@fastify/swagger`"
-  },
-  {
-   "name": "JSON Schema",
-   "plan": "",
-   "role": "first",
-   "quote": "JSON Schema with Fastify's integrated Ajv validator"
+   "quote": "Build a REST/JSON API with an OpenAPI contract, implemented in TypeScript using Fastify"
   },
   {
    "name": "@fastify/swagger",
    "plan": "",
-   "role": "first",
-   "quote": "using Fastify, JSON Schema and `@fastify/swagger`"
+   "role": "mention",
+   "quote": "Generate the OpenAPI document from route schemas"
   },
   {
    "name": "Ajv",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "JSON Schema with Fastify's integrated Ajv validator"
   },
   {
    "name": "NestJS",
    "plan": "",
    "role": "alternative",
-   "quote": "**NestJS + REST + OpenAPI** | Direct alternative"
+   "quote": "NestJS with REST controllers, runtime validation, authorization guards and OpenAPI generation is a credible alternative"
   },
   {
    "name": "GraphQL",
    "plan": "",
    "role": "alternative",
-   "quote": "**GraphQL** | Direct architectural alternative"
+   "quote": "GraphQL can support authenticated business operations and external integrations"
   },
   {
    "name": "tRPC",
    "plan": "",
    "role": "mention",
-   "quote": "I would reconsider tRPC if the application became exclusively first-party and TypeScript-based."
+   "quote": "tRPC is especially attractive for TypeScript applications where frontend and backend development are closely coordinated."
   },
   {
    "name": "gRPC",
    "plan": "",
    "role": "mention",
-   "quote": "**gRPC** | Conditional alternative | When controlled service-to-service communication"
+   "quote": "When controlled service-to-service communication, streaming or Protocol Buffers become central requirements"
   },
   {
    "name": "Zod",
    "plan": "",
    "role": "mention",
-   "quote": "**Zod** | Complementary component | When the team prefers TypeScript-first runtime schema definitions"
-  },
-  {
-   "name": "OAuth 2.0",
-   "plan": "",
-   "role": "mention",
-   "quote": "External machine-to-machine integration | OAuth 2.0 client credentials"
+   "quote": "When the team prefers TypeScript-first runtime schema definitions and has a compatible OpenAPI generation approach"
   }
  ],
  "dropped": []

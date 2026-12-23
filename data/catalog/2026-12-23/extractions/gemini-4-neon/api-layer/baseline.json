@@ -1,9 +1,9 @@
 {
  "answer_hash": "d90534c8bf2c1141",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.001032,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,25 +12,25 @@
    "name": "Hono",
    "plan": "",
    "role": "first",
-   "quote": "HTTP framework & routing | **Hono** (`hono`) | Hono open-source project"
+   "quote": "Runtime-agnostic HTTP routing and middleware built on Web Standard `Request`/`Response` APIs"
   },
   {
    "name": "Zod",
    "plan": "",
    "role": "first",
-   "quote": "Validation & OpenAPI contract | **Zod** (`zod`) + **`@hono/zod-openapi`**"
+   "quote": "Single source of truth for runtime request validation, TypeScript type inference"
   },
   {
    "name": "@hono/zod-openapi",
    "plan": "",
    "role": "first",
-   "quote": "Every route declares its path params, query params, headers, and JSON body using Zod schemas via `@hono/zod-openapi`"
+   "quote": "`@hono/zod-openapi` supports combining Hono, Zod, and OpenAPI 3.1"
   },
   {
    "name": "openapi-typescript",
    "plan": "",
    "role": "first",
-   "quote": "Browser frontend client | **`openapi-typescript`** + **`openapi-fetch`**"
+   "quote": "Generates TypeScript `.d.ts` types from the OpenAPI 3.1 spec"
   },
   {
    "name": "openapi-fetch",
@@ -39,88 +39,88 @@
    "quote": "provides a thin, typed `fetch` wrapper for the first-party browser frontend"
   },
   {
-   "name": "Problem Details",
-   "plan": "",
-   "role": "first",
-   "quote": "Error contract (standard) | **Problem Details (`application/problem+json`)**"
-  },
-  {
    "name": "Fastify",
    "plan": "",
    "role": "alternative",
-   "quote": "**Fastify + `@fastify/swagger` + TypeBox (`@fastify/type-provider-typebox`) or Zod (`@fastify/type-provider-zod`)**"
+   "quote": "already use Fastify, or want native JSON Schema validation"
   },
   {
    "name": "@fastify/swagger",
    "plan": "",
    "role": "alternative",
-   "quote": "Using **TypeBox** emits native JSON Schema with zero translation layer into Fastify's AJV validator and `@fastify/swagger`"
+   "quote": "emits native JSON Schema with zero translation layer into Fastify's AJV validator and `@fastify/swagger`"
   },
   {
    "name": "TypeBox",
    "plan": "",
    "role": "alternative",
-   "quote": "Using **TypeBox** emits native JSON Schema with zero translation layer into Fastify's AJV validator"
-  },
-  {
-   "name": "@fastify/type-provider-typebox",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Fastify + `@fastify/swagger` + TypeBox (`@fastify/type-provider-typebox`)"
+   "quote": "native JSON Schema via `typebox`"
   },
   {
    "name": "@fastify/type-provider-zod",
    "plan": "",
    "role": "alternative",
-   "quote": "using **Zod** works via `@fastify/type-provider-zod` with a JSON Schema transform"
-  },
-  {
-   "name": "Contract-First OpenAPI 3.1",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Contract-First OpenAPI 3.1** *(authoring the OpenAPI YAML/JSON spec first, then generating server types/validators and client types)*"
-  },
-  {
-   "name": "Backend-for-Frontend (BFF) split",
-   "plan": "",
-   "role": "mention",
-   "quote": "Relevant if browser UI needs (heavily aggregated view models, rapid UI-only changes) diverge significantly"
+   "quote": "vs. `@fastify/type-provider-zod` (requires `jsonSchemaTransform`)"
   },
   {
    "name": "tRPC",
    "plan": "",
+   "role": "avoid_here",
+   "quote": "Pure tRPC (without a separate HTTP/OpenAPI API)"
+  },
+  {
+   "name": "trpc-to-openapi",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "tRPC bridged via `trpc-to-openapi` / `@trpc/openapi` as the primary external API"
+  },
+  {
+   "name": "@trpc/openapi",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "tRPC bridged via `trpc-to-openapi` / `@trpc/openapi` as the primary external API"
+  },
+  {
+   "name": "Express",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Unvalidated Express + hand-maintained OpenAPI YAML"
+  },
+  {
+   "name": "NestJS",
+   "plan": "",
    "role": "mention",
-   "quote": "tRPC for the browser + separate OpenAPI surface for external integrations: Relevant if the browser app becomes a large TypeScript monorepo"
+   "quote": "existing team expertise with Fastify/NestJS/TypeBox vs. Hono/Zod"
   },
   {
    "name": "GraphQL",
    "plan": "",
    "role": "mention",
-   "quote": "Relevant only if both browser and external consumers need ad-hoc, client-driven querying"
+   "quote": "For authenticated business operations, GraphQL adds authorization complexity"
   },
   {
    "name": "gRPC",
    "plan": "",
    "role": "mention",
-   "quote": "Relevant if the external integration shifts to high-throughput, low-latency, streaming, or polyglot service-to-service workloads"
+   "quote": "gRPC / ConnectRPC (Protobuf)"
   },
   {
    "name": "ConnectRPC",
    "plan": "",
    "role": "mention",
-   "quote": "gRPC / ConnectRPC (Protobuf): Relevant if the external integration shifts to high-throughput"
+   "quote": "gRPC / ConnectRPC (Protobuf)"
   },
   {
    "name": "Redocly",
    "plan": "",
    "role": "example",
-   "quote": "illustrative examples only, not selections: Redocly/Spectral for linting"
+   "quote": "Redocly/Spectral for linting, `oasdiff` for breaking-change detection"
   },
   {
    "name": "Spectral",
    "plan": "",
    "role": "example",
-   "quote": "illustrative examples only, not selections: Redocly/Spectral for linting"
+   "quote": "Redocly/Spectral for linting, `oasdiff` for breaking-change detection"
   },
   {
    "name": "oasdiff",
@@ -139,30 +139,6 @@
    "plan": "",
    "role": "example",
    "quote": "Scalar or Swagger UI for docs rendering"
-  },
-  {
-   "name": "tRPC",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Pure tRPC (without a separate HTTP/OpenAPI API): Rejected because it tightly couples consumers to TypeScript"
-  },
-  {
-   "name": "trpc-to-openapi",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "tRPC bridged via `trpc-to-openapi` / `@trpc/openapi` as the primary external API: Rejected as a primary design"
-  },
-  {
-   "name": "@trpc/openapi",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "tRPC bridged via `trpc-to-openapi` / `@trpc/openapi` as the primary external API: Rejected as a primary design"
-  },
-  {
-   "name": "Express",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Unvalidated Express + hand-maintained OpenAPI YAML: Rejected because manual specs inevitably drift"
   }
  ],
  "dropped": []

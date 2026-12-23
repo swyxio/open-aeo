@@ -1,16 +1,16 @@
 {
  "answer_hash": "ea4dc0f4af7c60e8",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000126,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "GitHub Actions",
-   "plan": "",
+   "plan": "Team",
    "role": "first",
    "quote": "I'd choose GitHub Actions, on the assumption that the team is free to host the repository on GitHub."
   },
@@ -23,20 +23,44 @@
   {
    "name": "Buildkite Pipelines",
    "plan": "",
-   "role": "alternative",
-   "quote": "You need builds on your own infrastructure at scale, or CI independent of the repository host."
-  },
-  {
-   "name": "Jenkins",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "You need full self-hosted control and have people to maintain it. Nothing stated justifies that work."
+   "role": "mention",
+   "quote": "**Buildkite Pipelines** | Conditional"
   },
   {
    "name": "Argo CD",
    "plan": "",
    "role": "mention",
-   "quote": "You deploy to Kubernetes and want GitOps. It handles delivery, so you'd still need CI."
+   "quote": "**Argo CD** | Complementary, conditional"
+  },
+  {
+   "name": "Jenkins",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Jenkins** | Rejected by default"
+  },
+  {
+   "name": "AWS",
+   "plan": "",
+   "role": "example",
+   "quote": "GitHub names AWS, Azure, GCP and HashiCorp Vault as examples"
+  },
+  {
+   "name": "Azure",
+   "plan": "",
+   "role": "example",
+   "quote": "GitHub names AWS, Azure, GCP and HashiCorp Vault as examples"
+  },
+  {
+   "name": "GCP",
+   "plan": "",
+   "role": "example",
+   "quote": "GitHub names AWS, Azure, GCP and HashiCorp Vault as examples"
+  },
+  {
+   "name": "HashiCorp Vault",
+   "plan": "",
+   "role": "example",
+   "quote": "GitHub names AWS, Azure, GCP and HashiCorp Vault as examples"
   }
  ],
  "dropped": []

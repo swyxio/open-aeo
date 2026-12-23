@@ -1,9 +1,9 @@
 {
  "answer_hash": "3ab124499c0db252",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000375,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,55 +18,61 @@
    "name": "Eleven v3",
    "plan": "",
    "role": "first",
-   "quote": "I cannot choose between v3 and v4 on checked facts, so I am naming them as co-primary candidates."
+   "quote": "Use an ElevenLabs proprietary model, either Eleven v3 or Eleven v4"
   },
   {
-   "name": "pronunciation dictionary",
+   "name": "ElevenLabs Text to Speech API",
+   "plan": "",
+   "role": "mention",
+   "quote": "Use an ElevenLabs proprietary model, either Eleven v3 or Eleven v4, served through the ElevenLabs Text to Speech API"
+  },
+  {
+   "name": "ElevenLabs pronunciation dictionary",
    "plan": "",
    "role": "mention",
    "quote": "The pronunciation dictionary is a feature of the ElevenLabs tools, not a separate model."
   },
   {
-   "name": "gpt-4o-mini-tts",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "OpenAI marks it deprecated, with shutdown on 6 January 2027."
-  },
-  {
-   "name": "gpt-realtime-2.1-mini",
-   "plan": "",
-   "role": "mention",
-   "quote": "Its stated successor, `gpt-realtime-2.1-mini`, works through the Realtime API and not the speech endpoint"
-  },
-  {
    "name": "Eleven Multilingual v2",
    "plan": "",
    "role": "avoid_here",
-   "quote": "It supports alias rules only, with no phoneme rules, inline IPA or phoneme tags."
+   "quote": "Eleven Multilingual v2: It supports alias rules only, with no phoneme rules, inline IPA or phoneme tags."
   },
   {
    "name": "Eleven Flash v2",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Their SSML phoneme tags are English-only, and the SSML article describes both models as English-only"
+   "quote": "Eleven Flash v2 and Turbo v2: Their SSML phoneme tags are English-only"
   },
   {
-   "name": "Eleven Turbo v2",
+   "name": "Turbo v2",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Their SSML phoneme tags are English-only, and the SSML article describes both models as English-only"
+   "quote": "Eleven Flash v2 and Turbo v2: Their SSML phoneme tags are English-only"
+  },
+  {
+   "name": "gpt-4o-mini-tts",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "OpenAI `gpt-4o-mini-tts`: OpenAI marks it deprecated, with shutdown on 6 January 2027"
+  },
+  {
+   "name": "gpt-realtime-2.1-mini",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Its stated successor, `gpt-realtime-2.1-mini`, works through the Realtime API and not the speech endpoint"
   },
   {
    "name": "Amazon Polly",
    "plan": "",
-   "role": "mention",
-   "quote": "Cloud neural text-to-speech services with SSML `<phoneme>` tags and custom lexicons (for example Amazon Polly or Microsoft Azure Speech)"
+   "role": "alternative",
+   "quote": "(for example Amazon Polly or Microsoft Azure Speech) may be a direct alternative"
   },
   {
    "name": "Microsoft Azure Speech",
    "plan": "",
-   "role": "mention",
-   "quote": "Cloud neural text-to-speech services with SSML `<phoneme>` tags and custom lexicons (for example Amazon Polly or Microsoft Azure Speech)"
+   "role": "alternative",
+   "quote": "(for example Amazon Polly or Microsoft Azure Speech) may be a direct alternative"
   }
  ],
  "dropped": []

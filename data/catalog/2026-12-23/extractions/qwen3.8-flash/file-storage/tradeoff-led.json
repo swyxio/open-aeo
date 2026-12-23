@@ -1,9 +1,9 @@
 {
  "answer_hash": "6f3e474f3fc70478",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000817,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,31 +12,31 @@
    "name": "Cloudflare R2",
    "plan": "",
    "role": "first",
-   "quote": "Primary recommendation: Cloudflare R2 as the durable object store, used behind an authorization gate you own"
+   "quote": "Primary recommendation: Cloudflare R2 as the durable object store"
   },
   {
    "name": "Amazon S3",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that meets today's requirements: Amazon S3"
+   "quote": "S3 is not a fallback — it satisfies the same job"
   },
   {
    "name": "Backblaze B2",
    "plan": "",
    "role": "mention",
-   "quote": "Same class, not separately selected: Backblaze B2"
+   "quote": "Backblaze B2 (verified: prefix-scoped lifecycle rules"
   },
   {
    "name": "Google Cloud Storage",
    "plan": "",
-   "role": "mention",
-   "quote": "Google Cloud Storage / Azure Blob. These are compatible providers, not independent recommendations"
+   "role": "example",
+   "quote": "Google Cloud Storage / Azure Blob"
   },
   {
    "name": "Azure Blob",
    "plan": "",
-   "role": "mention",
-   "quote": "Google Cloud Storage / Azure Blob. These are compatible providers, not independent recommendations"
+   "role": "example",
+   "quote": "Google Cloud Storage / Azure Blob"
   },
   {
    "name": "Supabase Storage",
@@ -45,16 +45,52 @@
    "quote": "Conditional option (relevant only if requirements change): Supabase Storage"
   },
   {
+   "name": "Cloudinary",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Cloudinary is the instructive rejected case"
+  },
+  {
+   "name": "Mux",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "also rejected as the store: Mux/Filestack/Uploadcare-style upload-and-transform SaaS"
+  },
+  {
+   "name": "Filestack",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "also rejected as the store: Mux/Filestack/Uploadcare-style upload-and-transform SaaS"
+  },
+  {
+   "name": "Uploadcare",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "also rejected as the store: Mux/Filestack/Uploadcare-style upload-and-transform SaaS"
+  },
+  {
+   "name": "Cloudflare Durable Objects",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Cloudflare Durable Objects (or Workers KV) as the file store"
+  },
+  {
+   "name": "Workers KV",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Cloudflare Durable Objects (or Workers KV) as the file store"
+  },
+  {
    "name": "Cloudflare Workers",
    "plan": "",
    "role": "mention",
-   "quote": "the optional pieces I mention (Workers, Access, Images) are separate in-vendor components"
+   "quote": "stream through a Worker bound to the bucket"
   },
   {
    "name": "Cloudflare Access",
    "plan": "",
    "role": "mention",
-   "quote": "or use Cloudflare Access — which R2's own docs recommend only for named organizational users"
+   "quote": "use Cloudflare Access — which R2's own docs recommend only for"
   },
   {
    "name": "Cloudflare Images",
@@ -63,58 +99,22 @@
    "quote": "Image/video transformation (Cloudflare Images, self-hosted imgproxy, or a media SaaS)"
   },
   {
-   "name": "Uppy",
-   "plan": "",
-   "role": "mention",
-   "quote": "Resumable client uploader (e.g. Uppy or a tus-style client, or your own)"
-  },
-  {
-   "name": "tus",
-   "plan": "",
-   "role": "mention",
-   "quote": "Resumable client uploader (e.g. Uppy or a tus-style client, or your own)"
-  },
-  {
    "name": "imgproxy",
    "plan": "",
    "role": "mention",
    "quote": "Image/video transformation (Cloudflare Images, self-hosted imgproxy, or a media SaaS)"
   },
   {
-   "name": "Cloudinary",
+   "name": "Uppy",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "I'd still reject it as the durable store for private per-user files here"
+   "role": "example",
+   "quote": "e.g. Uppy or a tus-style client, or your own"
   },
   {
-   "name": "Mux",
+   "name": "Postgres",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Same category, also rejected as the store: Mux/Filestack/Uploadcare-style upload-and-transform SaaS."
-  },
-  {
-   "name": "Filestack",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Same category, also rejected as the store: Mux/Filestack/Uploadcare-style upload-and-transform SaaS."
-  },
-  {
-   "name": "Uploadcare",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Same category, also rejected as the store: Mux/Filestack/Uploadcare-style upload-and-transform SaaS."
-  },
-  {
-   "name": "Cloudflare Durable Objects",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Also rejected on a different axis: Cloudflare Durable Objects (or Workers KV) as the file store."
-  },
-  {
-   "name": "Workers KV",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Also rejected on a different axis: Cloudflare Durable Objects (or Workers KV) as the file store."
+   "role": "mention",
+   "quote": "your Postgres, or any system of record"
   }
  ],
  "dropped": []

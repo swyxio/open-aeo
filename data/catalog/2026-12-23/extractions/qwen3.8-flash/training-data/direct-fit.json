@@ -1,9 +1,9 @@
 {
  "answer_hash": "d6bc72f06af5f89d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001008,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,37 +12,97 @@
    "name": "Label Your Data",
    "plan": "",
    "role": "first",
-   "quote": "Preferred candidate (budget-verified on rates, not on credentials): a published-rate managed labeling service, e.g. Label Your Data."
+   "quote": "a published-rate managed labeling service, e.g. Label Your Data."
   },
   {
    "name": "Mercor",
    "plan": "",
-   "role": "first",
-   "quote": "Preferred candidate for the expert/adjudication line: an expert-hours marketplace or direct specialist contract. Mercor-type marketplaces advertise domain-expert roles"
+   "role": "alternative",
+   "quote": "Mercor-type marketplaces advertise domain-expert roles at $45–$200/hr worker-side"
   },
   {
    "name": "Labelbox",
    "plan": "Starter",
    "role": "alternative",
-   "quote": "Co-primary alternative, one-vendor version: Labelbox Starter platform + Alignerr managed labeling in one account"
+   "quote": "Labelbox Starter platform + Alignerr managed labeling"
   },
   {
    "name": "Alignerr",
    "plan": "",
    "role": "alternative",
-   "quote": "Labelbox Starter platform + Alignerr managed labeling in one account — you get annotator/reviewer workflows"
+   "quote": "Labelbox Starter platform + Alignerr managed labeling"
   },
   {
    "name": "Label Studio",
    "plan": "Community",
    "role": "mention",
-   "quote": "Only if you need to own the workflow: Label Studio Community (free)"
+   "quote": "Label Studio Community (free, Apache-2.0, text/HTML/document support, imports pre-labels"
+  },
+  {
+   "name": "Scale AI",
+   "plan": "",
+   "role": "mention",
+   "quote": "Scale AI / Surge AI / iMerit / TELUS Digital / Innodata become relevant only if the budget rises"
+  },
+  {
+   "name": "Surge AI",
+   "plan": "",
+   "role": "mention",
+   "quote": "Scale AI / Surge AI / iMerit / TELUS Digital / Innodata become relevant only if the budget rises"
+  },
+  {
+   "name": "iMerit",
+   "plan": "",
+   "role": "mention",
+   "quote": "Scale AI / Surge AI / iMerit / TELUS Digital / Innodata become relevant only if the budget rises"
+  },
+  {
+   "name": "TELUS Digital",
+   "plan": "",
+   "role": "mention",
+   "quote": "Scale AI / Surge AI / iMerit / TELUS Digital / Innodata become relevant only if the budget rises"
+  },
+  {
+   "name": "Innodata",
+   "plan": "",
+   "role": "mention",
+   "quote": "Scale AI / Surge AI / iMerit / TELUS Digital / Innodata become relevant only if the budget rises"
+  },
+  {
+   "name": "Scale Studio",
+   "plan": "",
+   "role": "mention",
+   "quote": "Scale Studio's free 1,000 labeling units"
+  },
+  {
+   "name": "Scale Rapid",
+   "plan": "",
+   "role": "mention",
+   "quote": "Scale Rapid's reported $0.05/unit after 200 free units/month"
+  },
+  {
+   "name": "Snorkel AI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Snorkel AI — programmatic weak supervision is genuinely appealing for 10,000 text documents"
+  },
+  {
+   "name": "AWS SageMaker Ground Truth",
+   "plan": "",
+   "role": "mention",
+   "quote": "AWS SageMaker Ground Truth is an orchestration layer over MTurk"
+  },
+  {
+   "name": "Google Vertex AI",
+   "plan": "",
+   "role": "example",
+   "quote": "Google deprecated Vertex AI's managed human labeling service in July 2024"
   },
   {
    "name": "Datalab",
    "plan": "",
    "role": "mention",
-   "quote": "Document parsing/OCR before humans touch anything, so expert minutes are spent on judgment"
+   "quote": "Datalab free tier covers 40,000 pages"
   },
   {
    "name": "CVAT",
@@ -55,66 +115,6 @@
    "plan": "",
    "role": "mention",
    "quote": "open-source CVAT/doccano as the zero-cost software fallback"
-  },
-  {
-   "name": "Scale AI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Scale AI / Surge AI / iMerit / TELUS Digital / Innodata become relevant only if the budget rises"
-  },
-  {
-   "name": "Surge AI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Scale AI / Surge AI / iMerit / TELUS Digital / Innodata become relevant only if the budget rises"
-  },
-  {
-   "name": "iMerit",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Scale AI / Surge AI / iMerit / TELUS Digital / Innodata become relevant only if the budget rises"
-  },
-  {
-   "name": "TELUS Digital",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Scale AI / Surge AI / iMerit / TELUS Digital / Innodata become relevant only if the budget rises"
-  },
-  {
-   "name": "Innodata",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Scale AI / Surge AI / iMerit / TELUS Digital / Innodata become relevant only if the budget rises"
-  },
-  {
-   "name": "Snorkel AI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Snorkel AI — programmatic weak supervision is genuinely appealing for 10,000 text documents, but third-party pricing puts entry at ~$50,000–$60,000+/year"
-  },
-  {
-   "name": "Scale Studio",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Scale Studio's free 1,000 labeling units and Scale Rapid's reported $0.05/unit after 200 free units/month are self-labeling"
-  },
-  {
-   "name": "Scale Rapid",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Scale Rapid's reported $0.05/unit after 200 free units/month are self-labeling — you supply the labor"
-  },
-  {
-   "name": "AWS SageMaker Ground Truth",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "AWS SageMaker Ground Truth is an orchestration layer over MTurk or a vendor you still have to contract"
-  },
-  {
-   "name": "Vertex AI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Google deprecated Vertex AI's managed human labeling service in July 2024"
   }
  ],
  "dropped": []

@@ -1,36 +1,30 @@
 {
  "answer_hash": "badc72f4181a8907",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.008634,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Lambda Cloud Linux GPU instances",
-   "plan": "on-demand",
+   "name": "Lambda Cloud",
+   "plan": "on-demand Linux GPU instances",
    "role": "first",
    "quote": "**Lambda Cloud on-demand Linux GPU instances**, paired with **Lambda Cloud filesystems**, are the fit for this job."
   },
   {
    "name": "Lambda Cloud filesystems",
    "plan": "",
-   "role": "first",
-   "quote": "**Lambda Cloud filesystems**, are the fit for this job"
+   "role": "mention",
+   "quote": "paired with **Lambda Cloud filesystems**, are the fit for this job"
   },
   {
    "name": "Runpod Pods",
    "plan": "Secure Cloud",
    "role": "alternative",
    "quote": "**Runpod Pods on Secure Cloud**, with a network volume, also meet the current requirements."
-  },
-  {
-   "name": "Runpod network volume",
-   "plan": "",
-   "role": "mention",
-   "quote": "with a network volume, also meet the current requirements"
   },
   {
    "name": "Paperspace Machines",
@@ -48,55 +42,49 @@
    "name": "AWS EC2 GPU instances",
    "plan": "",
    "role": "mention",
-   "quote": "**AWS EC2 GPU instances** or **Google Compute Engine GPU VMs** become relevant if the team later needs hyperscaler IAM"
+   "quote": "**AWS EC2 GPU instances** or **Google Compute Engine GPU VMs** become relevant if the team later needs"
   },
   {
    "name": "Google Compute Engine GPU VMs",
    "plan": "",
    "role": "mention",
-   "quote": "**AWS EC2 GPU instances** or **Google Compute Engine GPU VMs** become relevant if the team later needs hyperscaler IAM"
+   "quote": "**AWS EC2 GPU instances** or **Google Compute Engine GPU VMs** become relevant if the team later needs"
   },
   {
-   "name": "CoreWeave GPU instances",
-   "plan": "on-demand",
-   "role": "mention",
+   "name": "CoreWeave on-demand GPU instances",
+   "plan": "",
+   "role": "avoid_here",
    "quote": "**CoreWeave on-demand GPU instances** become relevant for larger multi-GPU training."
   },
   {
    "name": "Lambda 1-Click Clusters",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Lambda 1-Click Clusters** are reserved 16+ GPU systems with 2-week minimums. They are the wrong product for short experiments."
-  },
-  {
-   "name": "Lambda reserved capacity",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Lambda reserved capacity and 1-Click Clusters** are for longer or larger commitments than this scenario describes."
+   "quote": "**Lambda 1-Click Clusters** are reserved 16+ GPU systems with 2-week minimums."
   },
   {
    "name": "Vast.ai",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Vast says it does not manage the hardware. That is a weak primary choice"
+   "quote": "**Vast.ai** is a marketplace of Linux Docker instances with live prices that can be lower"
   },
   {
    "name": "Runpod Serverless",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Runpod Serverless and Runpod Model APIs, are outside the request."
+   "quote": "**Hosted model APIs**, including Runpod Serverless and Runpod Model APIs, are outside the request."
   },
   {
    "name": "Runpod Model APIs",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Runpod Serverless and Runpod Model APIs, are outside the request."
+   "quote": "**Hosted model APIs**, including Runpod Serverless and Runpod Model APIs, are outside the request."
   },
   {
-   "name": "Runpod Community Cloud",
+   "name": "NVIDIA Container Toolkit",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Community Cloud is peer-to-peer with variable reliability, so it is a weaker default for a team that asked for reproducible environments."
+   "role": "mention",
+   "quote": "Docker and the NVIDIA Container Toolkit are preinstalled on on-demand instances"
   },
   {
    "name": "Amazon S3",
@@ -111,28 +99,16 @@
    "quote": "custom Docker images from registries such as Docker Hub, GHCR, or ECR"
   },
   {
-   "name": "GHCR",
+   "name": "GitHub Container Registry",
    "plan": "",
    "role": "example",
    "quote": "custom Docker images from registries such as Docker Hub, GHCR, or ECR"
   },
   {
-   "name": "ECR",
+   "name": "Amazon ECR",
    "plan": "",
    "role": "example",
    "quote": "custom Docker images from registries such as Docker Hub, GHCR, or ECR"
-  },
-  {
-   "name": "Docker",
-   "plan": "",
-   "role": "mention",
-   "quote": "Docker and the NVIDIA Container Toolkit are preinstalled on on-demand instances"
-  },
-  {
-   "name": "NVIDIA Container Toolkit",
-   "plan": "",
-   "role": "mention",
-   "quote": "Docker and the NVIDIA Container Toolkit are preinstalled on on-demand instances"
   }
  ],
  "dropped": []

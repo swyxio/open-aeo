@@ -1,9 +1,9 @@
 {
  "answer_hash": "b1635f1e6bd6bb60",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000441,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,22 +12,28 @@
    "name": "Vitest",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice (preferred candidate): Vitest — a single, open-source test runner/framework"
+   "quote": "Vitest hits the best balance of out-of-the-box TypeScript/ESM compatibility, speed, and ecosystem ergonomics"
   },
   {
    "name": "Jest",
    "plan": "",
    "role": "alternative",
-   "quote": "Jest (Meta / OpenJS community) | Direct alternative | Legacy CommonJS codebases or existing Jest suites"
+   "quote": "Jest was architected around CommonJS. Running TypeScript requires configuring a transformer"
+  },
+  {
+   "name": "Node.js built-in test runner",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Ships directly with Node.js (zero third-party test-runner dependencies) and executes tests in the actual Node.js runtime"
   },
   {
    "name": "bun:test",
    "plan": "",
    "role": "mention",
-   "quote": "Switch to bun:test if the application's primary runtime is Bun."
+   "quote": "Switch to `bun:test` if the application's primary runtime is Bun."
   },
   {
-   "name": "deno test",
+   "name": "Deno test runner",
    "plan": "",
    "role": "mention",
    "quote": "Relevant only if the application runs on Deno."
@@ -36,64 +42,80 @@
    "name": "Mocha",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Mocha (typically combined with Chai and Sinon): Viable historically, but requires assembling and maintaining a multi-library combination"
+   "quote": "Requires assembling multiple libraries (runner + assertions + mocks + TS loader) for baseline parity"
   },
   {
    "name": "Playwright Test",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Playwright Test / Cypress: Belong to the browser end-to-end testing layer."
+   "quote": "While Playwright includes API request utilities and component testing, it is not a replacement for a fast unit/integration runner"
   },
   {
    "name": "Cypress",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Playwright Test / Cypress: Belong to the browser end-to-end testing layer."
+   "quote": "Belong to the browser end-to-end testing layer."
+  },
+  {
+   "name": "Fastify",
+   "plan": "",
+   "role": "example",
+   "quote": "Framework-native request injection (e.g., Fastify `app.inject()`, Hono `app.request()`)"
+  },
+  {
+   "name": "Hono",
+   "plan": "",
+   "role": "example",
+   "quote": "Framework-native request injection (e.g., Fastify `app.inject()`, Hono `app.request()`)"
   },
   {
    "name": "Supertest",
    "plan": "",
    "role": "mention",
-   "quote": "an HTTP assertion helper such as Supertest for Express/Node http servers"
+   "quote": "an HTTP assertion helper such as **Supertest** for Express/Node `http` servers."
   },
   {
-   "name": "MSW (Mock Service Worker)",
+   "name": "MSW",
    "plan": "",
    "role": "mention",
-   "quote": "MSW (Mock Service Worker) to intercept external HTTP/API dependencies cleanly"
+   "quote": "**MSW (Mock Service Worker)** to intercept external HTTP/API dependencies cleanly during unit and integration tests."
   },
   {
    "name": "Testing Library",
    "plan": "",
    "role": "mention",
-   "quote": "Component rendering (if unit-testing frontend components): Testing Library"
+   "quote": "**Testing Library** (e.g., `@testing-library/react`, `@testing-library/vue`) paired with a DOM environment"
   },
   {
    "name": "happy-dom",
    "plan": "",
    "role": "mention",
-   "quote": "paired with a DOM environment (happy-dom or jsdom)"
+   "quote": "paired with a DOM environment (`happy-dom` or `jsdom`)"
   },
   {
    "name": "jsdom",
    "plan": "",
    "role": "mention",
-   "quote": "paired with a DOM environment (happy-dom or jsdom)"
+   "quote": "paired with a DOM environment (`happy-dom` or `jsdom`)"
   },
   {
-   "name": "tsc",
+   "name": "TypeScript compiler",
    "plan": "",
    "role": "mention",
-   "quote": "The TypeScript compiler (tsc --noEmit) run separately alongside tests."
+   "quote": "The TypeScript compiler (`tsc --noEmit`) run separately alongside tests."
+  },
+  {
+   "name": "SWC",
+   "plan": "",
+   "role": "mention",
+   "quote": "require adding a compiler plugin such as SWC"
+  },
+  {
+   "name": "tsx",
+   "plan": "",
+   "role": "mention",
+   "quote": "paired with a loader such as `tsx`"
   }
  ],
- "dropped": [
-  {
-   "name": "node:test",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Node.js Built-in Test Runner (node:test) ... Why consider: Ships directly with Node.js",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

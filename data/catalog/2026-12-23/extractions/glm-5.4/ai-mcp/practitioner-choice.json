@@ -1,9 +1,9 @@
 {
  "answer_hash": "7380c1b6474cb957",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000904,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "FastMCP",
    "plan": "",
    "role": "first",
-   "quote": "I would build and run one team-owned MCP server, implemented with FastMCP (Python)"
+   "quote": "implemented with FastMCP (Python), that exposes the business-tool integrations as typed tools"
   },
   {
    "name": "MCP TypeScript SDK",
@@ -21,46 +21,52 @@
    "quote": "An MCP server built on the official TypeScript SDK is a direct alternative that meets the same requirements."
   },
   {
-   "name": "OAuthProvider",
+   "name": "MCP Python SDK",
    "plan": "",
    "role": "mention",
-   "quote": "FastMCP's `OAuthProvider` or a custom token verifier can handle sign-in and token issuing"
+   "quote": "I believe FastMCP is an open-source project separate from the official Python SDK"
   },
   {
-   "name": "TokenVerifier",
+   "name": "Azure",
    "plan": "",
-   "role": "mention",
-   "quote": "`TokenVerifier` and `JWTVerifier`, which only validate tokens."
+   "role": "example",
+   "quote": "Its docs list Azure, Auth0 and AWS Cognito as examples of providers without DCR support."
   },
   {
-   "name": "JWTVerifier",
+   "name": "Auth0",
    "plan": "",
-   "role": "mention",
-   "quote": "`TokenVerifier` and `JWTVerifier`, which only validate tokens."
+   "role": "example",
+   "quote": "Its docs list Azure, Auth0 and AWS Cognito as examples of providers without DCR support."
   },
   {
-   "name": "RemoteAuthProvider",
+   "name": "AWS Cognito",
    "plan": "",
-   "role": "mention",
-   "quote": "`RemoteAuthProvider`, for IdPs that support Dynamic Client Registration (DCR)"
+   "role": "example",
+   "quote": "Its docs list Azure, Auth0 and AWS Cognito as examples of providers without DCR support."
   },
   {
-   "name": "OAuthProxy",
+   "name": "Cloudflare Workers",
    "plan": "",
    "role": "mention",
-   "quote": "`OAuthProxy` and `OIDCProxy`, for IdPs that do not."
+   "quote": "the server must run on a web-standard host such as Cloudflare Workers, Deno or Bun"
   },
   {
-   "name": "OIDCProxy",
+   "name": "Deno",
    "plan": "",
    "role": "mention",
-   "quote": "`OAuthProxy` and `OIDCProxy`, for IdPs that do not."
+   "quote": "the server must run on a web-standard host such as Cloudflare Workers, Deno or Bun"
   },
   {
-   "name": "MCP",
+   "name": "Bun",
    "plan": "",
    "role": "mention",
-   "quote": "MCP (the protocol) | Lets AI clients discover and call the tools | The common interface, not a product"
+   "quote": "the server must run on a web-standard host such as Cloudflare Workers, Deno or Bun"
+  },
+  {
+   "name": "Zod",
+   "plan": "",
+   "role": "mention",
+   "quote": "for example Zod schemas in the TypeScript SDK"
   }
  ],
  "dropped": []

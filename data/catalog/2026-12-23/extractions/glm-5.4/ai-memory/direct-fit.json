@@ -1,16 +1,16 @@
 {
  "answer_hash": "04b73988161d317b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000184,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Mem0",
-   "plan": "",
+   "plan": "Platform",
    "role": "first",
    "quote": "Co-primary choices: Mem0 (managed Platform or open-source SDK) and Zep (Zep Cloud)."
   },
@@ -24,19 +24,25 @@
    "name": "Letta",
    "plan": "",
    "role": "mention",
-   "quote": "Consider it only if you are building the whole agent inside Letta"
+   "quote": "Consider it only if you are building the whole agent inside Letta and want the agent to self-edit its context."
   },
   {
-   "name": "LangMem SDK",
+   "name": "LangMem",
    "plan": "",
    "role": "mention",
-   "quote": "It becomes relevant if you want to write your own storage and memory logic"
+   "quote": "LangMem SDK (LangChain): a library of extraction and consolidation functions with no storage of its own."
   },
   {
-   "name": "LangGraph checkpointing",
+   "name": "LangGraph",
    "plan": "",
    "role": "avoid_here",
-   "quote": "save thread state within a conversation, not curated cross-session facts"
+   "quote": "Workflow checkpoints (for example LangGraph checkpointing): save thread state within a conversation, not curated cross-session facts."
+  },
+  {
+   "name": "Graphiti",
+   "plan": "",
+   "role": "mention",
+   "quote": "whether the open-source Zep/Graphiti path matches the managed feature set"
   }
  ],
  "dropped": []

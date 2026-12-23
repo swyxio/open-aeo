@@ -1,9 +1,9 @@
 {
  "answer_hash": "e889e3233beaf3ef",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000203,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,43 +18,31 @@
    "name": "Temporal Cloud",
    "plan": "",
    "role": "alternative",
-   "quote": "**Direct alternative that also meets today's requirements:** **Temporal Cloud with the Temporal Python SDK**"
+   "quote": "**Temporal Cloud with the Temporal Python SDK**, from vendor Temporal. Same job: workflows persist approval waits as signals"
   },
   {
    "name": "LangGraph Platform",
    "plan": "",
    "role": "mention",
-   "quote": "**Conditional option, only if requirements change:** **LangGraph Platform or self-hosted LangGraph with a durable checkpointer.**"
-  },
-  {
-   "name": "LangGraph",
-   "plan": "",
-   "role": "mention",
-   "quote": "self-hosted LangGraph with a durable checkpointer"
-  },
-  {
-   "name": "FastAPI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "plain FastAPI background tasks, Celery/RQ with Redis, cron polling"
+   "quote": "**LangGraph Platform or self-hosted LangGraph with a durable checkpointer.** It becomes relevant only if the work shifts"
   },
   {
    "name": "Celery",
    "plan": "",
    "role": "avoid_here",
-   "quote": "plain FastAPI background tasks, Celery/RQ with Redis, cron polling"
+   "quote": "plain FastAPI background tasks, Celery/RQ with Redis, cron polling, or raw LLM-agent polling loops"
   },
   {
    "name": "RQ",
    "plan": "",
    "role": "avoid_here",
-   "quote": "plain FastAPI background tasks, Celery/RQ with Redis, cron polling"
+   "quote": "plain FastAPI background tasks, Celery/RQ with Redis, cron polling, or raw LLM-agent polling loops"
   },
   {
-   "name": "Redis",
+   "name": "FastAPI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Celery/RQ with Redis, cron polling"
+   "quote": "plain FastAPI background tasks, Celery/RQ with Redis, cron polling, or raw LLM-agent polling loops"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "555f81db44bc265e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001455,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,13 @@
    "name": "Postmark",
    "plan": "Pro",
    "role": "first",
-   "quote": "Primary choice: Postmark — specifically the *Pro* plan positioned at its 10,000‑emails/month volume step"
+   "quote": "Primary choice: Postmark — specifically the Pro plan positioned at its 10,000‑emails/month volume step"
   },
   {
    "name": "Amazon SES",
    "plan": "Essentials",
    "role": "alternative",
-   "quote": "SES is a genuine direct alternative, not a future option — it meets every stated requirement and is roughly 9× cheaper."
+   "quote": "SES is a genuine direct alternative, not a future option"
   },
   {
    "name": "Twilio SendGrid",
@@ -30,43 +30,55 @@
    "name": "Resend",
    "plan": "Pro",
    "role": "alternative",
-   "quote": "Resend Pro — $20/month for 50,000, $0.90/1,000 overage"
+   "quote": "Resend Pro — $20/month for 50,000"
   },
   {
    "name": "Mailgun",
    "plan": "",
    "role": "alternative",
-   "quote": "Mailgun — Free 3,000/mo; Basic $15/10,000 (+$1.80/1,000); Foundation $35/50,000"
+   "quote": "Mailgun — Free 3,000/mo; Basic $15/10,000 (+$1.80/1,000)"
   },
   {
    "name": "MailerSend",
    "plan": "",
    "role": "alternative",
-   "quote": "MailerSend — Starter $35/mo for 50,000, Hobby $7/mo for 5,000"
+   "quote": "Starter $35/mo for 50,000, Hobby $7/mo for 5,000"
   },
   {
    "name": "Google Postmaster Tools",
    "plan": "",
    "role": "mention",
-   "quote": "Google Postmaster Tools (free, from Google, a separate component from your ESP) for domain reputation and spam rate"
+   "quote": "Google Postmaster Tools (free, from Google, a separate component from your ESP)"
   },
   {
    "name": "Postmark DMARC Digests",
    "plan": "",
    "role": "mention",
-   "quote": "Postmark DMARC Digests is $14/month/domain, or use any independent parser."
+   "quote": "DMARC Digests is a paid add-on from the same vendor, not part of the core pick"
+  },
+  {
+   "name": "Amazon SNS",
+   "plan": "",
+   "role": "mention",
+   "quote": "SES publishes Bounce, Complaint and Delivery notifications to SNS topics as JSON"
+  },
+  {
+   "name": "AWS Lambda",
+   "plan": "",
+   "role": "mention",
+   "quote": "bridge SNS → Lambda (or your queue) yourself"
   },
   {
    "name": "Google Workspace",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Consumer/business inbox SMTP (Google Workspace, Microsoft 365 user mailboxes): wrong tool"
+   "quote": "(Google Workspace, Microsoft 365 user mailboxes): wrong tool"
   },
   {
    "name": "Microsoft 365",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Consumer/business inbox SMTP (Google Workspace, Microsoft 365 user mailboxes): wrong tool"
+   "quote": "(Google Workspace, Microsoft 365 user mailboxes): wrong tool"
   },
   {
    "name": "Postfix",
@@ -84,7 +96,7 @@
    "name": "Mailchimp",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Marketing/CMP-first platforms as the transactional engine (Mailchimp-class tools, or the marketing side of a combined platform)"
+   "quote": "Mailchimp-class tools, or the marketing side of a combined platform"
   }
  ],
  "dropped": []

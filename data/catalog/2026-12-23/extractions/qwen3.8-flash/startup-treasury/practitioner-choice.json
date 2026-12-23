@@ -1,9 +1,9 @@
 {
  "answer_hash": "23b2b0246ec611a6",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000737,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,109 +12,97 @@
    "name": "Mercury Treasury",
    "plan": "",
    "role": "first",
-   "quote": "my primary choice would be **Mercury Treasury** — the treasury/cash-investing product offered by Mercury Advisory LLC"
+   "quote": "my primary choice would be Mercury Treasury — the treasury/cash-investing product offered by Mercury Advisory LLC inside a Mercury business account"
   },
   {
    "name": "Mercury business checking",
    "plan": "",
-   "role": "first",
-   "quote": "paired with Mercury's sweep-insured checking as the operating layer"
-  },
-  {
-   "name": "First Citizens Innovation Banking Startup Money Market Account",
-   "plan": "",
-   "role": "first",
-   "quote": "an FDIC-insured money-market deposit account at a real bank (my pick: **First Citizens Innovation Banking / formerly SVB, Startup Money Market Account + Insured Cash Sweep**)"
-  },
-  {
-   "name": "Insured Cash Sweep",
-   "plan": "",
-   "role": "first",
-   "quote": "Startup Money Market Account + Insured Cash Sweep"
+   "role": "mention",
+   "quote": "Operating layer — Mercury business checking + its partner-bank deposit sweep"
   },
   {
    "name": "State Street Institutional U.S. Government Money Market Fund",
    "plan": "Mercury Class MRGXX",
    "role": "mention",
-   "quote": "a **government money market fund (State Street Institutional U.S. Government Money Market Fund, Mercury Class MRGXX)**"
+   "quote": "government money market fund (State Street Institutional U.S. Government Money Market Fund, Mercury Class MRGXX)"
   },
   {
-   "name": "Morgan Stanley Ultra-Short Strategy Portfolio",
-   "plan": "Mercury Class MCRYX",
-   "role": "avoid_here",
-   "quote": "This excludes the variable-NAV ultra-short fund (Morgan Stanley Ultra-Short Strategy Portfolio, Mercury Class MCRYX)"
-  },
-  {
-   "name": "Brex Treasury",
+   "name": "Choice Financial Group",
    "plan": "",
-   "role": "alternative",
-   "quote": "**Brex — \"Treasury\" + \"Vault\"** (checking at Column N.A.; Brex Treasury LLC"
+   "role": "mention",
+   "quote": "banks: Choice Financial Group, Column N.A."
   },
   {
-   "name": "Brex Vault",
+   "name": "Apex Clearing Corp",
    "plan": "",
+   "role": "mention",
+   "quote": "Apex Clearing Corp), so they can be transferred to another broker"
+  },
+  {
+   "name": "First Citizens Innovation Banking",
+   "plan": "Startup Money Market Account",
    "role": "alternative",
-   "quote": "**Brex — \"Treasury\" + \"Vault\"** (checking at Column N.A.; Brex Treasury LLC"
+   "quote": "First Citizens Innovation Banking (the former SVB) as the *primary*, not the backup"
+  },
+  {
+   "name": "Insured Cash Sweep",
+   "plan": "",
+   "role": "mention",
+   "quote": "Insured Cash Sweep, a service mark of IntraFi Network LLC"
+  },
+  {
+   "name": "Brex",
+   "plan": "Treasury",
+   "role": "alternative",
+   "quote": "Brex Treasury LLC, a FINRA/SIPC broker-dealer, invests uninvested cash in a money market fund"
   },
   {
    "name": "Dreyfus Government Cash Management",
    "plan": "DGVXX",
    "role": "mention",
-   "quote": "the rates page names **Dreyfus Government Cash Management, DGVXX**"
-  },
-  {
-   "name": "First Citizens Innovation Banking",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**First Citizens Innovation Banking (the former SVB) as the *primary*, not the backup**"
-  },
-  {
-   "name": "SVB Cash Sweep",
-   "plan": "",
-   "role": "alternative",
-   "quote": "or its **Cash Sweep** into AAA-rated government MMFs from BlackRock/Morgan Stanley/Western Asset"
+   "quote": "Dreyfus Government Cash Management, DGVXX"
   },
   {
    "name": "Rho",
    "plan": "",
    "role": "alternative",
-   "quote": "**Rho** (treasury minimum reported at ~$50k, same 0.15–0.60% fee scale, government MMF IJTXX"
+   "quote": "Rho (treasury minimum reported at ~$50k, same 0.15–0.60% fee scale, government MMF IJTXX"
   },
   {
    "name": "Slash",
    "plan": "",
    "role": "alternative",
-   "quote": "**Slash** (Treasury with **no minimum** via **Atomic Invest**"
+   "quote": "Slash (Treasury with no minimum via Atomic Invest as asset manager into a BlackRock government MMF"
   },
   {
    "name": "Meow",
    "plan": "",
    "role": "alternative",
-   "quote": "**Meow** (direct **T-bills at BNY Pershing**, brokerage via Atomic Brokerage LLC"
+   "quote": "Meow (direct T-bills at BNY Pershing, brokerage via Atomic Brokerage LLC, MMF access from a $100k checking balance"
   },
   {
    "name": "Relay",
    "plan": "",
    "role": "alternative",
-   "quote": "**Relay** (interest-bearing savings at Thread Bank, lower yield, strong budget-tag controls)"
+   "quote": "Relay (interest-bearing savings at Thread Bank, lower yield, strong budget-tag controls)"
   },
   {
    "name": "Arc",
    "plan": "",
    "role": "alternative",
-   "quote": "**Arc**, **Column N.A.** itself as a chartered bank"
+   "quote": "Arc, Column N.A. itself as a chartered bank that many of these platforms use as a banking partner"
   },
   {
    "name": "Column N.A.",
    "plan": "",
    "role": "alternative",
-   "quote": "**Column N.A.** itself as a chartered bank that many of these platforms use as a banking partner"
+   "quote": "Column N.A. itself as a chartered bank that many of these platforms use as a banking partner"
   },
   {
    "name": "TreasuryDirect",
-   "plan": "",
+   "plan": "Entity account",
    "role": "alternative",
-   "quote": "a corporate brokerage account (Schwab/Fidelity) or a **TreasuryDirect entity account**"
+   "quote": "TreasuryDirect permits corporations/LLCs/partnerships, charges no fees for opening or buying"
   },
   {
    "name": "Schwab",
@@ -129,34 +117,40 @@
    "quote": "a corporate brokerage account (Schwab/Fidelity)"
   },
   {
-   "name": "SVB Asset Management",
-   "plan": "",
-   "role": "mention",
-   "quote": "**A separately managed liquidity account or bank \"liquidity advisory\"** (e.g., SVB Asset Management"
-  },
-  {
-   "name": "Meow Commercial Paper Account",
-   "plan": "",
+   "name": "Morgan Stanley Ultra-Short Strategy Portfolio",
+   "plan": "Mercury Class MCRYX",
    "role": "avoid_here",
-   "quote": "**Commercial paper / ultra-short / prime-MMF exposure** (MCRYX, Meow's Commercial Paper Account, JPM prime funds)"
-  },
-  {
-   "name": "BlackRock BUIDL",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Tokenized government MMFs / yield-bearing stablecoins** (e.g., BlackRock BUIDL, Circle USYC)"
-  },
-  {
-   "name": "Circle USYC",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Tokenized government MMFs / yield-bearing stablecoins** (e.g., BlackRock BUIDL, Circle USYC)"
+   "quote": "excludes the variable-NAV ultra-short fund (Morgan Stanley Ultra-Short Strategy Portfolio, Mercury Class MCRYX)"
   },
   {
    "name": "Bluevine Premier",
    "plan": "",
    "role": "example",
-   "quote": "the \"high-interest business checking\" plays (e.g., Bluevine Premier's advertised 3.3% on checking)"
+   "quote": "e.g., Bluevine Premier's advertised 3.3% on checking"
+  },
+  {
+   "name": "SVB Asset Management",
+   "plan": "",
+   "role": "mention",
+   "quote": "e.g., SVB Asset Management; Mercury directs >$50M to a contact path"
+  },
+  {
+   "name": "BlackRock BUIDL",
+   "plan": "",
+   "role": "mention",
+   "quote": "e.g., BlackRock BUIDL, Circle USYC"
+  },
+  {
+   "name": "Circle USYC",
+   "plan": "",
+   "role": "mention",
+   "quote": "e.g., BlackRock BUIDL, Circle USYC"
+  },
+  {
+   "name": "Mercury Bank, N.A.",
+   "plan": "",
+   "role": "mention",
+   "quote": "preliminary conditional OCC approval for \"Mercury Bank, N.A.\""
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "85bb4c783610f934",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000335,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,68 +12,40 @@
    "name": "Cedar",
    "plan": "",
    "role": "first",
-   "quote": "It uses **Cedar** (an open-source policy engine) for deterministic authorization"
+   "quote": "It uses Cedar (an open-source policy engine) for deterministic authorization, plus approvals tied to the exact action."
   },
   {
-   "name": "Tool gateway",
-   "plan": "",
-   "role": "first",
-   "quote": "The security boundary should be a tool gateway you own, outside the model."
-  },
-  {
-   "name": "Approval service",
-   "plan": "",
-   "role": "first",
-   "quote": "**Approval service** (you build it, or use an existing workflow tool)"
-  },
-  {
-   "name": "Microsoft Prompt Shields",
-   "plan": "",
-   "role": "first",
-   "quote": "my first candidate to test is **Microsoft's Prompt Shields**"
-  },
-  {
-   "name": "Azure AI Content Safety",
+   "name": "Prompt Shields",
    "plan": "",
    "role": "mention",
-   "quote": "part of Azure AI Content Safety, because it explicitly covers document attacks"
+   "quote": "my first candidate to test is Microsoft's Prompt Shields, part of Azure AI Content Safety, because it explicitly covers document attacks"
   },
   {
-   "name": "Amazon Bedrock AgentCore Gateway with Policy",
-   "plan": "",
+   "name": "Amazon Bedrock AgentCore Gateway",
+   "plan": "with Policy",
    "role": "alternative",
-   "quote": "**Amazon Bedrock AgentCore Gateway with Policy** | Closest managed alternative"
+   "quote": "Amazon Bedrock AgentCore Gateway with Policy | Closest managed alternative"
   },
   {
-   "name": "Open Policy Agent",
+   "name": "Open Policy Agent (OPA)",
    "plan": "",
    "role": "alternative",
-   "quote": "**Open Policy Agent (OPA)** | Direct substitute for Cedar only"
-  },
-  {
-   "name": "OpenAI Agents SDK",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Agent framework approvals**, such as OpenAI Agents SDK"
-  },
-  {
-   "name": "CaMeL",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**CaMeL-style design** | Conditional, stronger isolation"
+   "quote": "Open Policy Agent (OPA) | Direct substitute for Cedar only"
   },
   {
    "name": "Llama Prompt Guard 2",
    "plan": "",
    "role": "alternative",
-   "quote": "**Llama Prompt Guard 2** | Alternative detector"
-  },
-  {
-   "name": "Detector alone",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Detector alone** | Rejected"
+   "quote": "Llama Prompt Guard 2 | Alternative detector"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "OpenAI Agents SDK",
+   "plan": "",
+   "role": "mention",
+   "quote": "It can pause and resume tool calls, but keep authorization in the gateway.",
+   "why": "quote not found in answer"
+  }
+ ]
 }

@@ -1,15 +1,15 @@
 {
  "answer_hash": "16b0e9f7eeeb315c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.0089,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "RudderStack Cloud",
+   "name": "RudderStack",
    "plan": "Growth",
    "role": "first",
    "quote": "**RudderStack Cloud — Growth plan** (vendor: **RudderStack**)"
@@ -18,37 +18,25 @@
    "name": "Ketch",
    "plan": "Pro",
    "role": "first",
-   "quote": "**Ketch — Pro plan** (vendor: **Ketch**)"
+   "quote": "**Ketch** (vendor: Ketch; **Pro plan**)"
   },
   {
    "name": "dbt Core",
    "plan": "",
    "role": "first",
-   "quote": "**dbt Core** (open-source project by **dbt Labs**) for deterministic identity resolution"
+   "quote": "(open-source project by **dbt Labs**) for deterministic identity resolution"
   },
   {
    "name": "Usercentrics Web CMP",
    "plan": "Pro/Business",
    "role": "alternative",
-   "quote": "**Usercentrics Web CMP** (vendor: **Usercentrics**; **Pro/Business plan**)"
-  },
-  {
-   "name": "Google BigQuery",
-   "plan": "",
-   "role": "example",
-   "quote": "e.g., Google BigQuery or Snowflake"
-  },
-  {
-   "name": "Snowflake",
-   "plan": "",
-   "role": "example",
-   "quote": "e.g., Google BigQuery or Snowflake"
+   "quote": "**Usercentrics Web CMP** (vendor: Usercentrics; **Pro/Business plan**)"
   },
   {
    "name": "Amplitude",
    "plan": "Plus",
    "role": "alternative",
-   "quote": "**Amplitude** handles event collection (configured to gate/respect consent), native deterministic anonymous-to-known **identity resolution**, and **activation**"
+   "quote": "Combination: Amplitude (Plus plan) + a CMP (e.g., Usercentrics Web CMP or Ketch Pro)"
   },
   {
    "name": "Piwik PRO Analytics Suite",
@@ -58,33 +46,51 @@
   },
   {
    "name": "Twilio Segment",
-   "plan": "Business with Unify + Consent Management",
+   "plan": "Business",
    "role": "mention",
-   "quote": "**Twilio Segment (Business plan with Unify + Consent Management) + a CMP**"
-  },
-  {
-   "name": "Hightouch",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Hightouch (Composable CDP: Events + Identity Resolution + Activation) + Cloud Data Warehouse + a CMP**"
-  },
-  {
-   "name": "Customer.io",
-   "plan": "Premium",
-   "role": "mention",
-   "quote": "**Customer.io (Journeys + Data Pipelines, Premium plan) + a CMP**"
+   "quote": "**Twilio Segment (Business plan with Unify + Consent Management) + a CMP** (vendor: **Twilio**)"
   },
   {
    "name": "RudderStack Profiles",
    "plan": "Enterprise",
    "role": "mention",
-   "quote": "managed identity-resolution module (**RudderStack Profiles**) is **Enterprise-only**"
+   "quote": "(**RudderStack Profiles**) is **Enterprise-only** (not included in Growth)"
   },
   {
-   "name": "OneTrust",
+   "name": "Hightouch",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**OneTrust as the pilot CMP:** Rejected for this budget"
+   "role": "mention",
+   "quote": "**Hightouch (Composable CDP: Events + Identity Resolution + Activation) + Cloud Data Warehouse + a CMP** (vendor: **Hightouch**)"
+  },
+  {
+   "name": "Customer.io",
+   "plan": "Premium",
+   "role": "mention",
+   "quote": "**Customer.io (Journeys + Data Pipelines, Premium plan) + a CMP** (vendor: **Customer.io**)"
+  },
+  {
+   "name": "dbt Cloud",
+   "plan": "",
+   "role": "mention",
+   "quote": "nor does recommending dbt Core endorse paid dbt Cloud"
+  },
+  {
+   "name": "iubenda",
+   "plan": "",
+   "role": "example",
+   "quote": "built-in consent management integrations (OneTrust, Ketch, iubenda, and custom CMPs)"
+  },
+  {
+   "name": "Google BigQuery",
+   "plan": "",
+   "role": "example",
+   "quote": "Cloud Data Warehouse (pay-as-you-go, e.g., Google BigQuery or Snowflake)"
+  },
+  {
+   "name": "Snowflake",
+   "plan": "",
+   "role": "example",
+   "quote": "Cloud Data Warehouse (pay-as-you-go, e.g., Google BigQuery or Snowflake)"
   },
   {
    "name": "Tealium",
@@ -111,16 +117,10 @@
    "quote": "**Enterprise Packaged CDPs (Tealium, mParticle, Adobe Real-Time CDP, Amperity):** Rejected for this pilot"
   },
   {
-   "name": "dbt Labs",
+   "name": "OneTrust",
    "plan": "",
-   "role": "mention",
-   "quote": "open-source project by dbt Labs"
-  },
-  {
-   "name": "dbt Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "nor does recommending dbt Core endorse paid dbt Cloud"
+   "role": "avoid_here",
+   "quote": "**OneTrust as the pilot CMP:** Rejected for this budget"
   }
  ],
  "dropped": []

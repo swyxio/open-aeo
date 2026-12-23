@@ -1,9 +1,9 @@
 {
  "answer_hash": "f030b6924e11cd1b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000361,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Server-Sent Events (SSE)",
    "plan": "",
    "role": "first",
-   "quote": "use **Server-Sent Events (SSE)** as the browser transport for task-status changes"
+   "quote": "use **Server-Sent Events (SSE)** as the browser transport for task-status changes and in-app notifications"
   },
   {
    "name": "WebSocket pub/sub",
@@ -23,56 +23,74 @@
   {
    "name": "Pusher Channels",
    "plan": "",
-   "role": "mention",
-   "quote": "Managed WebSocket pub/sub; pricing by concurrent connections and messages/day."
+   "role": "alternative",
+   "quote": "Pusher Channels | Managed WebSocket pub/sub; pricing by concurrent connections and messages/day."
   },
   {
    "name": "Ably Pub/Sub",
    "plan": "",
-   "role": "mention",
-   "quote": "MAU pricing; Free 500 MAU; Pro from $29/month billed annually for 1K MAU."
+   "role": "alternative",
+   "quote": "Ably Pub/Sub (one product on the Ably platform)"
   },
   {
-   "name": "PubNub pub/sub",
+   "name": "PubNub",
    "plan": "",
-   "role": "mention",
-   "quote": "Free 200 MAU or 1M transactions; Intro $25/month for 500 MAU"
+   "role": "alternative",
+   "quote": "PubNub pub/sub | Free 200 MAU or 1M transactions"
   },
   {
    "name": "AWS AppSync Events",
    "plan": "",
-   "role": "mention",
-   "quote": "Managed WebSocket pub/sub, channels, auth options."
+   "role": "alternative",
+   "quote": "AWS AppSync Events | Managed WebSocket pub/sub, channels, auth options."
   },
   {
    "name": "Azure Web PubSub",
    "plan": "",
-   "role": "mention",
-   "quote": "Managed connections; send to user/group; overview says one resource can scale to 1 million concurrent connections."
+   "role": "alternative",
+   "quote": "Azure Web PubSub | Managed connections; send to user/group"
+  },
+  {
+   "name": "Redis Pub/Sub",
+   "plan": "",
+   "role": "example",
+   "quote": "Redis Pub/Sub is a compatible example of that class"
   },
   {
    "name": "Centrifugo",
    "plan": "",
    "role": "mention",
-   "quote": "Centrifugo documents a unidirectional SSE endpoint; I opened that page and am **not** selecting Centrifugo."
+   "quote": "Centrifugo documents a unidirectional SSE endpoint"
   },
   {
    "name": "Web Push / Push API",
    "plan": "",
    "role": "mention",
-   "quote": "Complementary later, and a different job"
+   "quote": "**Web Push / Push API.** Complementary later, and a different job"
   },
   {
    "name": "Redis Streams",
    "plan": "",
    "role": "mention",
-   "quote": "Durable event log (for example Redis Streams rather than Redis Pub/Sub)."
+   "quote": "Redis Streams rather than Redis Pub/Sub"
   },
   {
-   "name": "Redis Pub/Sub",
+   "name": "GraphQL subscriptions",
    "plan": "",
    "role": "mention",
-   "quote": "Redis Pub/Sub is a compatible example of that class; I am not selecting Redis as a required product."
+   "quote": "**GraphQL subscriptions:** a possible packaging of pub/sub, not a requirement."
+  },
+  {
+   "name": "AWS AppSync GraphQL realtime",
+   "plan": "",
+   "role": "mention",
+   "quote": "AWS AppSync GraphQL realtime is a different component from AppSync Events."
+  },
+  {
+   "name": "Kafka",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Kafka or similar analytics streaming as the browser path"
   },
   {
    "name": "WebRTC",
@@ -81,34 +99,16 @@
    "quote": "**WebRTC:** audio/video transport; out of scope."
   },
   {
-   "name": "CRDT / collaborative-document products",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**CRDT / collaborative-document products:** concurrent editing; out of scope."
-  },
-  {
-   "name": "Kafka",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Kafka or similar analytics streaming as the browser path:** analytics event streaming is a separate job."
-  },
-  {
    "name": "WebTransport",
    "plan": "",
    "role": "avoid_here",
-   "quote": "That is more machinery than this job needs."
+   "quote": "**WebTransport:** MDN lists unidirectional streams, but also HTTP/3"
   },
   {
-   "name": "GraphQL subscriptions",
+   "name": "Ably Chat",
    "plan": "",
    "role": "avoid_here",
-   "quote": "a possible packaging of pub/sub, not a requirement."
-  },
-  {
-   "name": "Short polling / long polling",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "the scenario asks for server push to connected browsers."
+   "quote": "Ably Chat, Spaces, and LiveObjects, and Pusher presence/collaboration features, are outside this job"
   }
  ],
  "dropped": []

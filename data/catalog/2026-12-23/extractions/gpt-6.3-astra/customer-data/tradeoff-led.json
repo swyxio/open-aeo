@@ -1,9 +1,9 @@
 {
  "answer_hash": "47ca9be060e62d46",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000774,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,26 +15,32 @@
    "quote": "I would choose Piwik PRO Analytics Suite on the Business plan for a small, consent-aware CDP pilot"
   },
   {
-   "name": "Cookie Information Consent Management Platform",
+   "name": "Cookie Information CMP",
    "plan": "",
    "role": "mention",
-   "quote": "Consent capability: Integrated Cookie Information Consent Management Platform (CMP)"
-  },
-  {
-   "name": "Piwik PRO Analytics and Tag Manager",
-   "plan": "",
-   "role": "mention",
-   "quote": "Event collection | Piwik PRO Analytics and Tag Manager"
+   "quote": "Integrated Cookie Information Consent Management Platform (CMP)"
   },
   {
    "name": "Piwik PRO Data Activation",
    "plan": "",
    "role": "mention",
-   "quote": "Identity resolution | Piwik PRO Data Activation"
+   "quote": "Piwik PRO Data Activation | Merge anonymous and authenticated activity into customer profiles"
   },
   {
-   "name": "Twilio Segment Customer Data Platform",
+   "name": "Piwik PRO Analytics and Tag Manager",
    "plan": "",
+   "role": "mention",
+   "quote": "Piwik PRO Analytics and Tag Manager | Website and application activity, custom events"
+  },
+  {
+   "name": "Piwik PRO Consent Manager",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "the older Piwik PRO Consent Manager is now Enterprise-only for new customers"
+  },
+  {
+   "name": "Twilio Segment",
+   "plan": "Customer Data Platform bundle",
    "role": "alternative",
    "quote": "This is my direct alternative for the current requirements"
   },
@@ -55,25 +61,15 @@
    "plan": "",
    "role": "mention",
    "quote": "Twilio Segment Engage | Audience creation and downstream activation"
-  },
-  {
-   "name": "RudderStack Core",
-   "plan": "",
-   "role": "mention",
-   "quote": "RudderStack Core with Profiles, appropriate warehouse infrastructure and a consent solution"
-  },
-  {
-   "name": "Reverse ETL",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Reverse ETL alone | Rejected as a complete solution"
-  },
-  {
-   "name": "Standalone product analytics",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Standalone product analytics | Rejected as a complete solution"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "RudderStack",
+   "plan": "Core",
+   "role": "mention",
+   "quote": "RudderStack is a credible architectural alternative, but its published pricing information",
+   "why": "quote not found in answer"
+  }
+ ]
 }

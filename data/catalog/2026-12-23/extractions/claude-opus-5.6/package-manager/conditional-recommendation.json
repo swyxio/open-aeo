@@ -1,9 +1,9 @@
 {
  "answer_hash": "6f0a8194438aa900",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000215,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,55 +12,37 @@
    "name": "pnpm",
    "plan": "",
    "role": "first",
-   "quote": "use pnpm, with its built-in workspaces, as the sole dependency package manager"
+   "quote": "Recommendation: use pnpm, with its built-in workspaces, as the sole dependency package manager."
   },
   {
-   "name": "pnpm",
-   "plan": "12",
-   "role": "first",
-   "quote": "I'd start with **an exact pnpm 12 release**"
-  },
-  {
-   "name": "pnpm",
-   "plan": "11",
-   "role": "alternative",
-   "quote": "Pin **pnpm 11** instead if your pilot finds a pnpm 12 regression"
-  },
-  {
-   "name": "npm workspaces",
+   "name": "npm",
    "plan": "",
    "role": "alternative",
-   "quote": "**npm workspaces with `npm ci`:** Switch if minimal tooling"
+   "quote": "Switch if minimal tooling or a platform that only supports npm matters more than strict isolation."
   },
   {
    "name": "Yarn",
    "plan": "",
    "role": "alternative",
-   "quote": "**Modern Yarn (not Yarn Classic):** Switch if you need installs"
+   "quote": "Switch if you need installs from a committed offline cache, want Plug'n'Play, or already run Yarn well."
   },
   {
-   "name": "Bun's package manager",
+   "name": "Bun",
    "plan": "",
    "role": "mention",
-   "quote": "**Bun's package manager:** Consider it if you standardize on Bun"
+   "quote": "Consider it if you standardize on Bun, or if measured install time becomes the bottleneck"
   },
   {
    "name": "Turborepo",
    "plan": "",
    "role": "mention",
-   "quote": "**Turborepo or Nx** handle task ordering and build caching"
+   "quote": "Turborepo or Nx** handle task ordering and build caching."
   },
   {
    "name": "Nx",
    "plan": "",
    "role": "mention",
-   "quote": "**Turborepo or Nx** handle task ordering and build caching"
-  },
-  {
-   "name": "Yarn Classic",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Modern Yarn (not Yarn Classic):**"
+   "quote": "Turborepo or Nx** handle task ordering and build caching."
   }
  ],
  "dropped": []

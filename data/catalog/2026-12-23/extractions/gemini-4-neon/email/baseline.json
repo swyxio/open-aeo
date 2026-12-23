@@ -1,9 +1,9 @@
 {
  "answer_hash": "4aa7b2fb9800ecbf",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00075,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,64 +12,86 @@
    "name": "Postmark",
    "plan": "Pro",
    "role": "first",
-   "quote": "my primary recommendation is Postmark (a single offering, not a suite)"
+   "quote": "Postmark enforces strict separation between transactional and broadcast message streams"
   },
   {
    "name": "Resend",
    "plan": "Pro",
    "role": "alternative",
-   "quote": "Resend Pro meets every stated requirement: custom domains (up to 10), delivery/bounce/complaint webhooks"
+   "quote": "Meets all stated requirements at a lower flat monthly cost with 2.5× headroom"
   },
   {
    "name": "Mailgun",
    "plan": "Foundation",
    "role": "alternative",
-   "quote": "Mailgun Foundation ($35/month for 50,000 emails) provides full webhooks and custom domains"
+   "quote": "Meets all requirements, but only 5 days of log retention (1 day on Basic), which is weak for small-team debugging."
   },
   {
    "name": "Amazon SES",
    "plan": "",
    "role": "mention",
-   "quote": "Switch to Amazon SES + Amazon SNS if: Monthly volume grows to a level where managed SaaS costs become material"
+   "quote": "Relevant only if unit cost dominates, volume scales sharply, or the team adopts AWS."
   },
   {
    "name": "Amazon SNS",
    "plan": "",
    "role": "mention",
-   "quote": "Amazon SES alone does not provide HTTP webhooks; meeting the webhook requirement requires a combination"
+   "quote": "to deliver JSON notifications to your HTTPS webhook endpoint, or SQS/Lambda"
+  },
+  {
+   "name": "ActiveCampaign",
+   "plan": "",
+   "role": "mention",
+   "quote": "endorse or require ActiveCampaign’s marketing suite"
+  },
+  {
+   "name": "Sinch",
+   "plan": "",
+   "role": "mention",
+   "quote": "Sinch | **Mailgun** (single offering)"
+  },
+  {
+   "name": "Amazon Web Services",
+   "plan": "",
+   "role": "mention",
+   "quote": "Amazon Web Services (AWS) | **Amazon SES + Amazon SNS**"
+  },
+  {
+   "name": "React Email",
+   "plan": "",
+   "role": "mention",
+   "quote": "React Email ecosystem if using TypeScript/React"
+  },
+  {
+   "name": "Google",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g., Google, Microsoft, Mailchimp"
+  },
+  {
+   "name": "Microsoft",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g., Google, Microsoft, Mailchimp"
+  },
+  {
+   "name": "Mailchimp",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "e.g., Google, Microsoft, Mailchimp"
   },
   {
    "name": "SendGrid",
    "plan": "",
-   "role": "example",
+   "role": "avoid_here",
    "quote": "e.g., Twilio (SendGrid), Brevo | Mixed marketing + transactional suites"
   },
   {
    "name": "Brevo",
    "plan": "",
-   "role": "example",
-   "quote": "e.g., Twilio (SendGrid), Brevo | Mixed marketing + transactional suites"
-  },
-  {
-   "name": "Google",
-   "plan": "",
    "role": "avoid_here",
-   "quote": "e.g., Google, Microsoft, Mailchimp | Employee inbox hosting; marketing/newsletter tools"
-  },
-  {
-   "name": "Microsoft",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "e.g., Google, Microsoft, Mailchimp | Employee inbox hosting; marketing/newsletter tools"
+   "quote": "Unnecessary marketing complexity for a pure transactional job"
   }
  ],
- "dropped": [
-  {
-   "name": "Mailchimp",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Employee inbox hosting; marketing/newsletter tools | Explicitly separate decisions in the scenario and unsuitable",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

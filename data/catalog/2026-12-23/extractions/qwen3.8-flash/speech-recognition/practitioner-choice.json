@@ -1,66 +1,42 @@
 {
  "answer_hash": "ca09db341f27b0ff",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000932,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "AssemblyAI Speech-to-Text API",
-   "plan": "assemblyai-stt-3-7",
+   "name": "AssemblyAI",
+   "plan": "pre-recorded assemblyai-stt-3-7",
    "role": "first",
-   "quote": "the AssemblyAI Speech‑to‑Text API, pre‑recorded model `assemblyai-stt-3-7` with `speaker_labels: true`"
+   "quote": "I am recommending AssemblyAI as the offering to deploy and pay for"
   },
   {
-   "name": "Soniox STT",
-   "plan": "",
+   "name": "Soniox",
+   "plan": "STT (async)",
    "role": "alternative",
-   "quote": "I am recommending AssemblyAI as the offering to deploy and pay for after a two‑week bake‑off against Soniox"
-  },
-  {
-   "name": "AssemblyAI Universal-2",
-   "plan": "",
-   "role": "alternative",
-   "quote": "AssemblyAI Universal-2 | $0.15 + $0.02 = $0.17"
-  },
-  {
-   "name": "Deepgram Nova-3 Multilingual",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Deepgram Nova-3 Multilingual, pre-recorded | $0.0052/min = $0.312"
-  },
-  {
-   "name": "Deepgram Nova-3 Monolingual",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Deepgram Nova-3 Monolingual, pre-recorded | $0.0043/min = $0.258"
-  },
-  {
-   "name": "Speechmatics Melia 1",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Speechmatics Melia 1 (multilingual) | vendor table lists $0.24/hr pre-recorded"
-  },
-  {
-   "name": "Amazon Transcribe Call Analytics",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Amazon Transcribe Call Analytics is the direct alternative, but only if your recordings are two-channel agent/customer"
-  },
-  {
-   "name": "assemblyai-stt-3-7-realtime",
-   "plan": "",
-   "role": "mention",
-   "quote": "Primary becomes `assemblyai-stt-3-7-realtime` at $0.30/hr of session time"
+   "quote": "if those three come back clean and it ties or beats AssemblyAI on your own 50–100 hand-transcribed calls, deploy Soniox instead"
   },
   {
    "name": "Deepgram",
-   "plan": "",
+   "plan": "Nova-3 Multilingual",
    "role": "mention",
-   "quote": "Deepgram's multilingual streaming add-on stack ($0.0058 + $0.0020/min) lands near $468/month"
+   "quote": "Deepgram's own published Spanish numbers are not that bad on some tests"
+  },
+  {
+   "name": "Speechmatics",
+   "plan": "Melia 1",
+   "role": "mention",
+   "quote": "Speechmatics becomes the leading candidate"
+  },
+  {
+   "name": "Amazon Transcribe",
+   "plan": "Call Analytics",
+   "role": "mention",
+   "quote": "Amazon Transcribe Call Analytics is the direct alternative, but only if your recordings are two-channel agent/customer"
   },
   {
    "name": "AssemblyAI LLM Gateway",
@@ -69,58 +45,64 @@
    "quote": "Either the same vendor's LLM layer (AssemblyAI LLM Gateway, token-priced)"
   },
   {
-   "name": "Gladia Solaria-3",
+   "name": "Google",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Gladia — attractive price, rejected for this audio."
-  },
-  {
-   "name": "OpenAI Audio API",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "OpenAI Audio API — rejected on a verified feature gap, not on quality."
+   "role": "mention",
+   "quote": "Soniox, Google and AWS are covered less deeply than the other options"
   },
   {
    "name": "ElevenLabs Scribe",
    "plan": "",
    "role": "example",
-   "quote": "ElevenLabs Scribe, Rev AI, AirCaps, KolWrite, DeepInfra-hosted Whisper"
+   "quote": "illustrative examples of the price floor, not selections"
   },
   {
    "name": "Rev AI",
    "plan": "",
    "role": "example",
-   "quote": "ElevenLabs Scribe, Rev AI, AirCaps, KolWrite, DeepInfra-hosted Whisper"
+   "quote": "illustrative examples of the price floor, not selections"
   },
   {
    "name": "AirCaps",
    "plan": "",
    "role": "example",
-   "quote": "ElevenLabs Scribe, Rev AI, AirCaps, KolWrite, DeepInfra-hosted Whisper"
+   "quote": "illustrative examples of the price floor, not selections"
   },
   {
    "name": "KolWrite",
    "plan": "",
    "role": "example",
-   "quote": "ElevenLabs Scribe, Rev AI, AirCaps, KolWrite, DeepInfra-hosted Whisper"
+   "quote": "illustrative examples of the price floor, not selections"
   },
   {
-   "name": "DeepInfra-hosted Whisper",
+   "name": "DeepInfra",
    "plan": "",
    "role": "example",
-   "quote": "ElevenLabs Scribe, Rev AI, AirCaps, KolWrite, DeepInfra-hosted Whisper"
+   "quote": "illustrative examples of the price floor, not selections"
+  },
+  {
+   "name": "Gladia",
+   "plan": "Solaria-3 async",
+   "role": "avoid_here",
+   "quote": "Gladia — attractive price, rejected for this audio"
+  },
+  {
+   "name": "OpenAI Audio API",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "OpenAI Audio API — rejected on a verified feature gap, not on quality"
   },
   {
    "name": "faster-whisper",
    "plan": "",
-   "role": "mention",
-   "quote": "Self-hosted Whisper + a separate diarizer (e.g. faster‑whisper + pyannote) — deferred, not rejected."
+   "role": "avoid_here",
+   "quote": "At 1,000 hrs/month the engineering cost dominates the ~$200/month it would replace"
   },
   {
    "name": "pyannote",
    "plan": "",
-   "role": "mention",
-   "quote": "Self-hosted Whisper + a separate diarizer (e.g. faster‑whisper + pyannote) — deferred, not rejected."
+   "role": "avoid_here",
+   "quote": "At 1,000 hrs/month the engineering cost dominates the ~$200/month it would replace"
   }
  ],
  "dropped": []

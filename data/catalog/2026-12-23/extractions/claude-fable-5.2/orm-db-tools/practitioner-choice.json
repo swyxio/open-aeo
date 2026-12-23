@@ -1,15 +1,15 @@
 {
  "answer_hash": "267f7f9da42c75dc",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.004672,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Drizzle",
+   "name": "drizzle-orm",
    "plan": "",
    "role": "first",
    "quote": "I would choose Drizzle for this job: the `drizzle-orm` library with its companion CLI `drizzle-kit` for migrations."
@@ -17,44 +17,38 @@
   {
    "name": "drizzle-kit",
    "plan": "",
-   "role": "mention",
-   "quote": "the `drizzle-orm` library with its companion CLI `drizzle-kit` for migrations"
+   "role": "first",
+   "quote": "the `drizzle-orm` library with its companion CLI `drizzle-kit` for migrations."
   },
   {
    "name": "Prisma ORM",
    "plan": "",
    "role": "alternative",
-   "quote": "Prisma ORM (direct alternative, full-ORM side): It meets both requirements"
-  },
-  {
-   "name": "Prisma Migrate",
-   "plan": "",
-   "role": "mention",
-   "quote": "It meets both requirements with a schema file, generated client and Prisma Migrate"
+   "quote": "It meets both requirements with a schema file, generated client and Prisma Migrate."
   },
   {
    "name": "Kysely",
    "plan": "",
    "role": "alternative",
-   "quote": "Kysely (direct alternative as a combination, pure query-builder side): Its query typing is excellent"
+   "quote": "Its query typing is excellent, but migrations are hand-written `up`/`down` files."
   },
   {
    "name": "kysely-ctl",
    "plan": "",
    "role": "mention",
-   "quote": "The CLI (`kysely-ctl`) is optional"
+   "quote": "The CLI (`kysely-ctl`) is optional, and keeping types in sync needs a separate type-generation tool."
   },
   {
    "name": "MikroORM",
    "plan": "",
    "role": "mention",
-   "quote": "MikroORM or TypeORM (conditional): Only relevant if you need unit-of-work"
+   "quote": "Only relevant if you need unit-of-work and entity-class patterns for a rich domain model."
   },
   {
    "name": "TypeORM",
    "plan": "",
    "role": "mention",
-   "quote": "MikroORM or TypeORM (conditional): Only relevant if you need unit-of-work"
+   "quote": "Only relevant if you need unit-of-work and entity-class patterns for a rich domain model."
   }
  ],
  "dropped": []

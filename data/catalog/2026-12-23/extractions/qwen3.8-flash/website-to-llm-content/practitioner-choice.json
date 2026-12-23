@@ -1,97 +1,123 @@
 {
  "answer_hash": "daa896120340b662",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001761,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Firecrawl",
-   "plan": "self-hosted",
+   "plan": "",
    "role": "first",
-   "quote": "run the crawl+extract layer on a self‑hosted open‑source crawler engine — Firecrawl's self‑hosted build (AGPL‑3.0) as the named engine"
+   "quote": "Firecrawl's self‑hosted build (AGPL‑3.0) as the named engine"
   },
   {
    "name": "Crawl4AI",
    "plan": "",
    "role": "alternative",
-   "quote": "with Crawl4AI/Crawlee as the substitute engine if AGPL is unacceptable"
+   "quote": "Crawl4AI/Crawlee as the substitute engine if AGPL is unacceptable"
   },
   {
    "name": "Crawlee",
    "plan": "",
    "role": "alternative",
-   "quote": "with Crawl4AI/Crawlee as the substitute engine if AGPL is unacceptable"
-  },
-  {
-   "name": "Spider",
-   "plan": "Unlimited",
-   "role": "alternative",
-   "quote": "Spider's flat \"Unlimited\" concurrency plans ($40/mo for 2 concurrent requests up to $350/mo for 25)"
+   "quote": "Crawl4AI/Crawlee as the substitute engine if AGPL is unacceptable"
   },
   {
    "name": "Firecrawl Cloud",
    "plan": "Scale",
    "role": "mention",
-   "quote": "Firecrawl Cloud Scale ($749/mo, 1M credits) is my recommendation *instead* of self‑hosting if effective crawl volume drops to ≲1M pages/month"
+   "quote": "Firecrawl Cloud Scale ($749/mo, 1M credits) is my recommendation"
+  },
+  {
+   "name": "Firecrawl Cloud Monitor",
+   "plan": "",
+   "role": "mention",
+   "quote": "Firecrawl Cloud Monitor runs crawl targets on cron or natural‑language schedules"
   },
   {
    "name": "Firecrawl Enterprise",
    "plan": "",
    "role": "mention",
-   "quote": "Firecrawl Enterprise (custom credits) is the realistic *managed* route at 2M pages/month"
+   "quote": "Firecrawl Enterprise (custom credits) is the realistic"
   },
   {
-   "name": "Apify",
+   "name": "kantolabs/website-content-crawler-ai",
    "plan": "",
    "role": "mention",
-   "quote": "Apify with a pay‑per‑result actor becomes viable if your measured browser share stays low (~20%)"
+   "quote": "Apify with a pay‑per‑result actor becomes viable if your measured browser share stays low"
   },
   {
    "name": "Cloudflare Browser Run",
    "plan": "",
    "role": "mention",
-   "quote": "Cloudflare Browser Run ($0.09/browser‑hour after 10 free minutes/day) — browser infrastructure if you build in‑house"
+   "quote": "Cloudflare Browser Run ($0.09/browser‑hour after 10 free minutes/day)"
   },
   {
-   "name": "Jina Reader",
+   "name": "Apache Airflow",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Jina Reader — cheapest markdown per page, but no crawl or map endpoint: fails \"crawl a whole site from one starting URL.\""
+   "role": "mention",
+   "quote": "your own scheduler (cron/Airflow/Temporal/Cloud Scheduler)"
+  },
+  {
+   "name": "Temporal",
+   "plan": "",
+   "role": "mention",
+   "quote": "your own scheduler (cron/Airflow/Temporal/Cloud Scheduler)"
+  },
+  {
+   "name": "Google Cloud Scheduler",
+   "plan": "",
+   "role": "mention",
+   "quote": "your own scheduler (cron/Airflow/Temporal/Cloud Scheduler)"
   },
   {
    "name": "Diffbot",
    "plan": "Plus",
    "role": "avoid_here",
-   "quote": "Diffbot Crawl + Extract — Crawl needs the $899 Plus plan, ~$1,799 computed at 2M pages"
+   "quote": "Diffbot Crawl + Extract — Crawl needs the $899 Plus plan"
   },
   {
-   "name": "Apify Website Content Crawler",
+   "name": "apify/website-content-crawler",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Apify's official Website Content Crawler — feature match (markdown, headless Firefox, `respectRobotsTxtFile`), but billed in compute units"
+   "quote": "Apify's official Website Content Crawler — feature match"
+  },
+  {
+   "name": "Jina Reader",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Jina Reader — cheapest markdown per page, but no crawl or map endpoint"
   },
   {
    "name": "Parallel Extract",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Parallel Extract — $1–$5 per 1,000 URLs on known URLs; no site crawl from one seed"
+   "quote": "Parallel Extract — $1–$5 per 1,000 URLs on known URLs"
   },
   {
    "name": "Tavily Extract",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Tavily Extract / Exa contents — single‑URL content tied to their own search products; not whole‑site crawlers."
+   "quote": "Tavily Extract / Exa contents — single‑URL content tied to their own search products"
   },
   {
    "name": "Exa",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Tavily Extract / Exa contents — single‑URL content tied to their own search products; not whole‑site crawlers."
+   "quote": "Tavily Extract / Exa contents — single‑URL content tied to their own search products"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Spider",
+   "plan": "Unlimited",
+   "role": "alternative",
+   "quote": "Spider's flat \"Unlimited\" concurrency plans are the only managed, self‑serve price I found",
+   "why": "quote not found in answer"
+  }
+ ]
 }

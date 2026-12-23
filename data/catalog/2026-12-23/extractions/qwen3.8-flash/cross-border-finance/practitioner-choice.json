@@ -1,9 +1,9 @@
 {
  "answer_hash": "4153baa2cfc276b6",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000579,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,22 +15,22 @@
    "quote": "Primary choice: Wise Business — why it wins on the stated job"
   },
   {
-   "name": "Mercury",
+   "name": "Airwallex",
    "plan": "",
    "role": "alternative",
-   "quote": "A US banking anchor — I name Mercury as the candidate I actually verified"
+   "quote": "Direct alternative that meets the same requirements: Airwallex"
+  },
+  {
+   "name": "Mercury",
+   "plan": "",
+   "role": "mention",
+   "quote": "I name Mercury as the candidate I actually verified"
   },
   {
    "name": "Brex",
    "plan": "",
-   "role": "mention",
-   "quote": "Brex or a charter bank are equivalent-class substitutes I did not verify to the same level"
-  },
-  {
-   "name": "Airwallex",
-   "plan": "Explore",
-   "role": "alternative",
-   "quote": "Direct alternative that meets the same requirements: Airwallex"
+   "role": "avoid_here",
+   "quote": "Mercury, Brex or any USD-only neobank"
   },
   {
    "name": "Revolut Business",
@@ -48,59 +48,56 @@
    "name": "Ebury",
    "plan": "",
    "role": "mention",
-   "quote": "Ebury advertises global accounts in 29+ currencies, local collection in 30+ countries"
+   "quote": "A hedging/FX-desk layer: OFX, Ebury, or a published-fee dealer such as Bound"
   },
   {
    "name": "Bound",
    "plan": "",
    "role": "mention",
-   "quote": "a published-fee dealer such as Bound"
+   "quote": "A hedging/FX-desk layer: OFX, Ebury, or a published-fee dealer such as Bound"
   },
   {
    "name": "Payoneer",
    "plan": "",
    "role": "mention",
-   "quote": "Payoneer / WorldFirst — only if receipts start arriving mainly from marketplaces/platform payouts"
+   "quote": "Payoneer / WorldFirst — only if receipts start arriving mainly from marketplaces"
   },
   {
    "name": "WorldFirst",
    "plan": "",
    "role": "mention",
-   "quote": "Payoneer / WorldFirst — only if receipts start arriving mainly from marketplaces/platform payouts"
+   "quote": "Payoneer / WorldFirst — only if receipts start arriving mainly from marketplaces"
   },
-  {
-   "name": "PayPal",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "PayPal-style or high-spread services as the FX route (reported ~3–4% and 1.25% spreads respectively)"
-  },
-  {
-   "name": "Airwallex Payments",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Airwallex Payments/Billing (merchant checkout) are not endorsed here"
-  },
-  {
-   "name": "Airwallex Billing",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Airwallex Payments/Billing (merchant checkout) are not endorsed here"
-  }
- ],
- "dropped": [
   {
    "name": "Convera",
    "plan": "",
    "role": "mention",
-   "quote": "quoted-margin providers (OFX, Ebury, Convera) do not offer without a sales cycle",
-   "why": "quote not found in answer"
+   "quote": "Convera) do not offer without a sales cycle"
   },
   {
-   "name": "Wise Interest",
+   "name": "PayPal",
+   "plan": "",
+   "role": "example",
+   "quote": "PayPal-style or high-spread services as the FX route"
+  },
+  {
+   "name": "Airwallex Payments/Billing",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Wise's other products (card acceptance, Wise Interest, stocks) ... are not endorsed here",
-   "why": "quote not found in answer"
+   "quote": "Airwallex Payments/Billing (merchant checkout) are not endorsed here"
+  },
+  {
+   "name": "JPMorgan",
+   "plan": "",
+   "role": "example",
+   "quote": "real bank (e.g. JPMorgan/Citi-type global accounts)"
+  },
+  {
+   "name": "Citi",
+   "plan": "",
+   "role": "example",
+   "quote": "real bank (e.g. JPMorgan/Citi-type global accounts)"
   }
- ]
+ ],
+ "dropped": []
 }

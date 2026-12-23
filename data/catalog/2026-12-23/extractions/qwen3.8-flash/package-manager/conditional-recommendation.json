@@ -1,9 +1,9 @@
 {
  "answer_hash": "b42f6c9af5c6986e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00047,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "pnpm",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: pnpm (the open-source CLI from the pnpm project) as the monorepo's dependency package manager"
+   "quote": "Primary choice: pnpm** (the open-source CLI from the pnpm project) as the monorepo's dependency package manager"
   },
   {
    "name": "Yarn",
@@ -35,47 +35,87 @@
   {
    "name": "Turborepo",
    "plan": "",
-   "role": "mention",
-   "quote": "classes: Turborepo-class and Nx-class tools, or pnpm --filter selectors alone"
+   "role": "example",
+   "quote": "classes: Turborepo-class and Nx-class tools, or pnpm `--filter` selectors alone"
   },
   {
    "name": "Nx",
    "plan": "",
-   "role": "mention",
-   "quote": "classes: Turborepo-class and Nx-class tools, or pnpm --filter selectors alone"
+   "role": "example",
+   "quote": "classes: Turborepo-class and Nx-class tools, or pnpm `--filter` selectors alone"
   },
   {
    "name": "Renovate",
    "plan": "",
-   "role": "mention",
-   "quote": "Dependency-update automation (Renovate-class or Dependabot-class bots)"
+   "role": "example",
+   "quote": "Dependency-update automation** (Renovate-class or Dependabot-class bots)"
   },
   {
    "name": "Dependabot",
    "plan": "",
-   "role": "mention",
-   "quote": "Dependency-update automation (Renovate-class or Dependabot-class bots)"
+   "role": "example",
+   "quote": "Dependency-update automation** (Renovate-class or Dependabot-class bots)"
   },
   {
    "name": "Lerna",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Lerna-as-installer — Lerna was a monorepo workflow tool, never the dependency resolver"
+   "quote": "Lerna was a monorepo workflow tool, never the dependency resolver."
   },
   {
-   "name": "pnpm Enterprise",
+   "name": "Corepack",
    "plan": "",
    "role": "avoid_here",
-   "quote": "pnpm Enterprise / any paid tier — not required for these needs"
-  }
- ],
- "dropped": [
+   "quote": "pnpm's built-in pin handling means you don't need it for a pnpm-only repo"
+  },
   {
    "name": "Yarn Classic",
    "plan": "",
+   "role": "avoid",
+   "quote": "Yarn Classic 1.22** (still what the `yarn` package resolves to per third-party reporting)"
+  },
+  {
+   "name": "Yarn 6",
+   "plan": "",
    "role": "avoid_here",
-   "quote": "Yarn Classic 1.22 ... legacy line, not what \"Yarn\" should mean for a new monorepo",
-   "why": "quote not found in answer"
+   "quote": "do not adopt Yarn 6 today"
+  },
+  {
+   "name": "fnm",
+   "plan": "",
+   "role": "example",
+   "quote": "Node runtime managers (fnm/nvm/asdf/Volta) and OS package managers are separate roles"
+  },
+  {
+   "name": "nvm",
+   "plan": "",
+   "role": "example",
+   "quote": "Node runtime managers (fnm/nvm/asdf/Volta) and OS package managers are separate roles"
+  },
+  {
+   "name": "asdf",
+   "plan": "",
+   "role": "example",
+   "quote": "Node runtime managers (fnm/nvm/asdf/Volta) and OS package managers are separate roles"
+  },
+  {
+   "name": "Volta",
+   "plan": "",
+   "role": "example",
+   "quote": "Node runtime managers (fnm/nvm/asdf/Volta) and OS package managers are separate roles"
+  },
+  {
+   "name": "pnpm/action-setup",
+   "plan": "",
+   "role": "mention",
+   "quote": "Treat the widely-copied `pnpm/action-setup` / `actions/setup-node` snippet as"
+  },
+  {
+   "name": "actions/setup-node",
+   "plan": "",
+   "role": "mention",
+   "quote": "Treat the widely-copied `pnpm/action-setup` / `actions/setup-node` snippet as"
   }
- ]
+ ],
+ "dropped": []
 }

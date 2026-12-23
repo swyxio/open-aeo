@@ -1,9 +1,9 @@
 {
  "answer_hash": "5a03edf75029ebb9",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000773,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,19 +18,13 @@
    "name": "Redis OSS",
    "plan": "",
    "role": "alternative",
-   "quote": "Valkey vs Redis OSS (same class, engine-level preference)"
+   "quote": "If you're only running an internal cache you can pick either legally"
   },
   {
    "name": "Memcached",
    "plan": "",
    "role": "alternative",
-   "quote": "Memcached-class cache (incl. ElastiCache Memcached engine) | **Direct alternative that meets today's requirements**"
-  },
-  {
-   "name": "ElastiCache Memcached",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Memcached-class cache (incl. ElastiCache Memcached engine)"
+   "quote": "**Direct alternative that meets today's requirements**"
   },
   {
    "name": "Caffeine",
@@ -51,52 +45,10 @@
    "quote": "In-process cache only (Caffeine/Guava/`IMemoryCache`/LRU map), no shared cache"
   },
   {
-   "name": "Redis/Valkey server-assisted client-side caching",
-   "plan": "",
-   "role": "mention",
-   "quote": "Complementary — conditional, add later"
-  },
-  {
-   "name": "Read replicas",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Read replicas / DB result caches / SQL-layer query caches | **Rejected / illustrative for this job**"
-  },
-  {
-   "name": "MySQL query cache",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "MySQL removed its query cache and Postgres has no built-in query-result cache"
-  },
-  {
-   "name": "OpenSearch",
-   "plan": "",
-   "role": "mention",
-   "quote": "Search/OLAP index as the serving layer (OpenSearch etc.) | **Conditional option — only if requirements change**"
-  },
-  {
    "name": "MemoryDB",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Durable Redis-compatible store (MemoryDB-class) | **Rejected — different job**"
-  },
-  {
-   "name": "ElastiCache Serverless for Valkey",
-   "plan": "",
-   "role": "mention",
-   "quote": "a serverless cache (ElastiCache Serverless for Valkey, Upstash-style) becomes the sensible vehicle"
-  },
-  {
-   "name": "Upstash",
-   "plan": "",
-   "role": "mention",
-   "quote": "a serverless cache (ElastiCache Serverless for Valkey, Upstash-style) becomes the sensible vehicle"
-  },
-  {
-   "name": "Azure Managed Redis",
-   "plan": "",
-   "role": "mention",
-   "quote": "Azure Managed Redis is the current vehicle because **Azure Cache for Redis is retiring**"
+   "quote": "Durable Redis-compatible store (MemoryDB-class)"
   },
   {
    "name": "Azure Cache for Redis",
@@ -105,10 +57,40 @@
    "quote": "Azure Cache for Redis is retiring"
   },
   {
+   "name": "ElastiCache",
+   "plan": "Serverless for Valkey",
+   "role": "mention",
+   "quote": "ElastiCache Serverless for Valkey, Upstash-style"
+  },
+  {
+   "name": "Upstash",
+   "plan": "",
+   "role": "mention",
+   "quote": "ElastiCache Serverless for Valkey, Upstash-style"
+  },
+  {
+   "name": "OpenSearch",
+   "plan": "",
+   "role": "mention",
+   "quote": "Search/OLAP index as the serving layer (OpenSearch etc.)"
+  },
+  {
+   "name": "Azure Managed Redis",
+   "plan": "",
+   "role": "mention",
+   "quote": "Azure Managed Redis is the current vehicle"
+  },
+  {
    "name": "go-redis",
    "plan": "",
    "role": "mention",
    "quote": "the go-redis implementation exposes `MaxStaleness`, coalescing, and refresh-on-invalidate"
+  },
+  {
+   "name": "memtier_benchmark",
+   "plan": "",
+   "role": "mention",
+   "quote": "the right way to settle them is `memtier_benchmark` against your own payload"
   }
  ],
  "dropped": []

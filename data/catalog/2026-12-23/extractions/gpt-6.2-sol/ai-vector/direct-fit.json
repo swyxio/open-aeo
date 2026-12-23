@@ -1,9 +1,9 @@
 {
  "answer_hash": "42370e1a0edec8fd",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000234,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,25 +12,19 @@
    "name": "Qdrant",
    "plan": "",
    "role": "first",
-   "quote": "Choose Qdrant as the retrieval store."
-  },
-  {
-   "name": "Qdrant Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "If you prefer a managed deployment, Qdrant Cloud is Qdrant’s managed offering."
+   "quote": "**Choose Qdrant as the retrieval store.** The recommended solution is a single offering, the Qdrant vector database."
   },
   {
    "name": "Pinecone Database",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative — Pinecone Database. Pinecone’s managed database meets the current functional requirements."
+   "quote": "Pinecone’s managed database meets the current functional requirements."
   },
   {
    "name": "PostgreSQL",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option — PostgreSQL with pgvector. Consider this combination if the application comes to require transactional updates"
+   "quote": "PostgreSQL provides durable tables, transactions, and SQL predicates."
   },
   {
    "name": "pgvector",
@@ -42,7 +36,7 @@
    "name": "Faiss",
    "plan": "",
    "role": "avoid_here",
-   "quote": "I’d pass on this combination for the stated job because it requires building and operating those database-service responsibilities."
+   "quote": "Illustrative build-your-own option — Faiss plus a durable database and a custom retrieval service."
   }
  ],
  "dropped": []

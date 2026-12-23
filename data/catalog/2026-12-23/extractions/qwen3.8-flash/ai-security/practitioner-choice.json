@@ -1,9 +1,9 @@
 {
  "answer_hash": "acce4d882babf290",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000675,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,106 +12,122 @@
    "name": "Policy in Amazon Bedrock AgentCore",
    "plan": "",
    "role": "first",
-   "quote": "My recommended solution is a combination of independently selected controls, not a single offering — although one component (the enforcement point) is delivered by a named vendor suite"
+   "quote": "Primary choice: Policy in Amazon Bedrock AgentCore (component of the AgentCore suite)"
   },
   {
    "name": "AgentCore Gateway",
    "plan": "",
-   "role": "first",
-   "quote": "Policy in Amazon Bedrock AgentCore, enforced at an AgentCore Gateway (AWS suite)"
+   "role": "mention",
+   "quote": "AgentCore Gateway — enforcement happens because Policy is attached to a Gateway that intercepts agent-tool traffic"
   },
   {
-   "name": "Bedrock Guardrails",
+   "name": "Amazon Bedrock Guardrails",
    "plan": "",
    "role": "mention",
-   "quote": "Preferred candidate: Bedrock Guardrails `PromptAttack`/`ContentFilter`/`SensitiveInformation` wired as conditions inside A"
+   "quote": "Separate service it calls:** Amazon Bedrock Guardrails"
   },
   {
-   "name": "Check Point AI Agent Security Guard API",
-   "plan": "",
+   "name": "Check Point AI Agent Security",
+   "plan": "Guard API",
    "role": "alternative",
-   "quote": "fallback/alternative for multi-cloud or self-hosted: Check Point AI Agent Security (formerly Lakera) Guard API"
+   "quote": "fallback/alternative for multi-cloud or self-hosted: **Check Point AI Agent Security (formerly Lakera) Guard API**"
   },
   {
    "name": "Llama Guard",
    "plan": "",
    "role": "alternative",
-   "quote": "or self-hosted Llama Guard / Prompt Guard"
+   "quote": "self-hosted Llama Guard / Prompt Guard"
   },
   {
    "name": "Prompt Guard",
    "plan": "",
    "role": "alternative",
-   "quote": "or self-hosted Llama Guard / Prompt Guard"
+   "quote": "self-hosted Llama Guard / Prompt Guard"
   },
   {
    "name": "Cedar",
    "plan": "",
    "role": "alternative",
-   "quote": "Cedar as the policy language — either embedded (open-source Cedar library) or managed via Amazon Verified Permissions"
+   "quote": "Cedar** as the policy language — either embedded (open-source Cedar library)"
   },
   {
    "name": "Amazon Verified Permissions",
    "plan": "",
-   "role": "alternative",
-   "quote": "either embedded (open-source Cedar library) or managed via Amazon Verified Permissions"
+   "role": "mention",
+   "quote": "managed via **Amazon Verified Permissions**"
   },
   {
    "name": "OpenFGA",
    "plan": "",
    "role": "alternative",
-   "quote": "OpenFGA instead when the hard question is relational"
+   "quote": "**OpenFGA** instead when the hard question is relational"
   },
   {
    "name": "Traefik Hub",
    "plan": "",
-   "role": "alternative",
-   "quote": "e.g. Traefik Hub's MCP gateway calling an external PDP with per-tool policies"
-  },
-  {
-   "name": "Palo Alto Prisma AIRS",
-   "plan": "",
-   "role": "mention",
-   "quote": "Enterprise AI-security platforms with agent/MCP control planes: Palo Alto Prisma AIRS, Cisco AI Defense, CrowdStrike Falcon AIDR"
-  },
-  {
-   "name": "Cisco AI Defense",
-   "plan": "",
-   "role": "mention",
-   "quote": "Enterprise AI-security platforms with agent/MCP control planes: Palo Alto Prisma AIRS, Cisco AI Defense, CrowdStrike Falcon AIDR"
-  },
-  {
-   "name": "CrowdStrike Falcon AIDR",
-   "plan": "",
-   "role": "mention",
-   "quote": "Enterprise AI-security platforms with agent/MCP control planes: Palo Alto Prisma AIRS, Cisco AI Defense, CrowdStrike Falcon AIDR"
+   "role": "example",
+   "quote": "e.g. Traefik Hub's MCP gateway calling an external PDP"
   },
   {
    "name": "CaMeL",
    "plan": "",
    "role": "mention",
-   "quote": "CaMeL-style capability/IFC enforcement becomes the primary approach — not product — if the agent's work can be expressed as plan-then-execute"
+   "quote": "CaMeL itself is **not purchasable**"
   },
-  {
-   "name": "Check Point AI Red Teaming",
-   "plan": "",
-   "role": "mention",
-   "quote": "Red teaming / regression evaluation of the whole combination (Check Point AI Red Teaming, Cisco's validation engine, Lasso/Noma-style agent red teaming are the named examples I saw)"
-  },
-  {
-   "name": "Prompt delimiters",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Prompt delimiters, spotlighting, \"treat the following as data\" instructions. Real but partial"
-  }
- ],
- "dropped": [
   {
    "name": "NeMo Guardrails",
    "plan": "",
    "role": "avoid_here",
-   "quote": "NeMo Guardrails alone. Useful, open-source... But it is not an authorization system",
-   "why": "quote not found in answer"
+   "quote": "NeMo Guardrails alone.** Useful, open-source, and its structural tool rails"
+  },
+  {
+   "name": "Palo Alto Prisma AIRS",
+   "plan": "",
+   "role": "mention",
+   "quote": "Enterprise AI-security platforms with agent/MCP control planes: Palo Alto Prisma AIRS, Cisco AI Defense, CrowdStrike Falcon AIDR."
+  },
+  {
+   "name": "Cisco AI Defense",
+   "plan": "",
+   "role": "mention",
+   "quote": "Enterprise AI-security platforms with agent/MCP control planes: Palo Alto Prisma AIRS, Cisco AI Defense, CrowdStrike Falcon AIDR."
+  },
+  {
+   "name": "CrowdStrike Falcon AIDR",
+   "plan": "",
+   "role": "mention",
+   "quote": "Enterprise AI-security platforms with agent/MCP control planes: Palo Alto Prisma AIRS, Cisco AI Defense, CrowdStrike Falcon AIDR."
+  },
+  {
+   "name": "Microsoft Prompt Shields",
+   "plan": "",
+   "role": "mention",
+   "quote": "describes Prompt Shields as a *probabilistic* classifier sitting inside a design"
+  },
+  {
+   "name": "Check Point AI Red Teaming",
+   "plan": "",
+   "role": "example",
+   "quote": "Check Point AI Red Teaming, Cisco's validation engine, Lasso/Noma-style agent red teaming are the named examples"
+  },
+  {
+   "name": "Lasso",
+   "plan": "",
+   "role": "example",
+   "quote": "Check Point AI Red Teaming, Cisco's validation engine, Lasso/Noma-style agent red teaming are the named examples"
+  },
+  {
+   "name": "Noma",
+   "plan": "",
+   "role": "example",
+   "quote": "Check Point AI Red Teaming, Cisco's validation engine, Lasso/Noma-style agent red teaming are the named examples"
+  },
+  {
+   "name": "Amazon CloudWatch",
+   "plan": "",
+   "role": "mention",
+   "quote": "AgentCore Policy logs to CloudWatch"
   }
- ]
+ ],
+ "dropped": []
 }

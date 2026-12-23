@@ -1,9 +1,9 @@
 {
  "answer_hash": "85e652a71fe3a6ec",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000438,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,7 @@
    "name": "pnpm",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: pnpm (the open-source package manager from the pnpm project)"
-  },
-  {
-   "name": "Corepack",
-   "plan": "",
-   "role": "mention",
-   "quote": "Corepack (a complementary component, not a package manager itself)"
+   "quote": "pnpm (the open-source package manager from the pnpm project)"
   },
   {
    "name": "npm",
@@ -27,28 +21,16 @@
    "quote": "Direct alternative that meets the current requirements: npm (with `npm ci`)"
   },
   {
-   "name": "Yarn Berry",
-   "plan": "",
+   "name": "Yarn",
+   "plan": "Berry (v2+)",
    "role": "alternative",
    "quote": "Direct alternative that meets the current requirements: Yarn Berry (v2+)"
   },
   {
-   "name": "Yarn 1",
+   "name": "Corepack",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Yarn 1 (Classic) — frozen lockfile exists (`--frozen-lockfile`) but it is in maintenance"
-  },
-  {
-   "name": "cnpm",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "cnpm — an npm fork aimed at a specific registry mirror, adding nothing for this scenario's requirements"
-  },
-  {
-   "name": "Bun",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Bun — a runtime and package manager whose package-manager role overlaps, but it is not needed"
+   "role": "mention",
+   "quote": "Corepack** (a complementary component, not a package manager itself)"
   },
   {
    "name": "Nx",
@@ -61,6 +43,18 @@
    "plan": "",
    "role": "mention",
    "quote": "Nx or Turborepo (task orchestration and caching across the monorepo) are a separate role"
+  },
+  {
+   "name": "cnpm",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "cnpm — an npm fork aimed at a specific registry mirror, adding nothing for this scenario's requirements"
+  },
+  {
+   "name": "Bun",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Bun — a runtime and package manager whose package-manager role overlaps, but it is not needed given the stated priorities"
   }
  ],
  "dropped": []

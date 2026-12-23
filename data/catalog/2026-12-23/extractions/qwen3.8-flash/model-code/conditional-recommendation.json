@@ -1,9 +1,9 @@
 {
  "answer_hash": "1b675349faabf442",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00112,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,37 @@
    "name": "Claude Sonnet 5.5",
    "plan": "",
    "role": "first",
-   "quote": "Recommended overall solution: a single offering — Claude Sonnet 5.5 (Anthropic), API model ID `claude-sonnet-5-5`"
+   "quote": "Recommended overall solution: a single offering — Claude Sonnet 5.5 (Anthropic)"
   },
   {
    "name": "Anthropic Claude API",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "consumed as a hosted model through the Anthropic Claude API (Messages API)"
+  },
+  {
+   "name": "Amazon Bedrock",
+   "plan": "",
+   "role": "mention",
+   "quote": "Also offered as `anthropic.claude-sonnet-5-5` on Amazon Bedrock"
+  },
+  {
+   "name": "Microsoft Foundry",
+   "plan": "",
+   "role": "mention",
+   "quote": "Microsoft Foundry (Global Standard only)"
   },
   {
    "name": "Claude Sonnet 5.6",
    "plan": "",
    "role": "alternative",
-   "quote": "Preferred candidate to pin for a new build, pending one verification: `claude-sonnet-5-6`"
+   "quote": "Preferred candidate to pin for a new build, pending one verification"
+  },
+  {
+   "name": "Claude Opus 5.5",
+   "plan": "",
+   "role": "mention",
+   "quote": "is the separately selected escalation tier for large unfamiliar monorepos"
   },
   {
    "name": "Kimi K3.1 Pro",
@@ -35,62 +53,44 @@
   {
    "name": "Moonshot Kimi API",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "`kimi-k3-1-pro` on the Moonshot Kimi API"
-  },
-  {
-   "name": "Amazon Bedrock",
-   "plan": "",
-   "role": "mention",
-   "quote": "Also offered as `anthropic.claude-sonnet-5-5` on Amazon Bedrock"
-  },
-  {
-   "name": "Google Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "`claude-sonnet-5-5` on Google Cloud (Google- and Anthropic-managed)"
-  },
-  {
-   "name": "Microsoft Foundry",
-   "plan": "",
-   "role": "mention",
-   "quote": "Microsoft Foundry (Global Standard only)"
-  },
-  {
-   "name": "Claude Platform on AWS",
-   "plan": "",
-   "role": "mention",
-   "quote": "Microsoft Foundry (Global Standard only), Claude Platform on AWS"
   },
   {
    "name": "Claude Haiku 5.5",
    "plan": "",
    "role": "mention",
-   "quote": "`claude-haiku-5-5` (from $0.10/$0.50) for the explanation/summary turn only"
+   "quote": "`claude-haiku-5-5` (from $0.10/$0.50) for the *explanation/summary* turn only"
   },
   {
    "name": "Claude Fable 5.2",
    "plan": "",
    "role": "mention",
-   "quote": "`claude-fable-5-2` ($8/$40), which the third-party leaderboards put at the very top"
+   "quote": "claude-fable-5-2 ($8/$40), which the third-party leaderboards put at the very top"
   },
   {
    "name": "Claude Mythos 5.2",
    "plan": "",
+   "role": "avoid_here",
+   "quote": "is marked \"limited availability\""
+  },
+  {
+   "name": "Gemini 4-class models",
+   "plan": "",
    "role": "mention",
-   "quote": "`claude-mythos-5-2` is marked \"limited availability\" — eligibility unverified, so I don't select it"
+   "quote": "Gemini 4-class and GPT-6.2-class models appeared at the top of the multilingual bash-only boards"
+  },
+  {
+   "name": "GPT-6.2-class models",
+   "plan": "",
+   "role": "mention",
+   "quote": "GPT-6.2-class models appeared at the top of the multilingual bash-only boards"
   },
   {
    "name": "GLM-5",
    "plan": "",
    "role": "mention",
-   "quote": "Candidates whose licenses I did not verify: GLM-5 / GLM-5.2 (reported MIT)"
-  },
-  {
-   "name": "GLM-5.2",
-   "plan": "",
-   "role": "mention",
-   "quote": "Candidates whose licenses I did not verify: GLM-5 / GLM-5.2 (reported MIT)"
+   "quote": "GLM-5 / GLM-5.2 (reported MIT)"
   },
   {
    "name": "Qwen3.8-27B",
@@ -111,64 +111,10 @@
    "quote": "DeepSeek V4.1-Flash-1214 (reported MIT, cheap API)"
   },
   {
-   "name": "GLM-5.3",
-   "plan": "",
-   "role": "mention",
-   "quote": "GLM-5.3 reportedly moved to a custom \"GLM-5.3 License\""
-  },
-  {
-   "name": "MiniMax M2",
-   "plan": "",
-   "role": "mention",
-   "quote": "MiniMax M2/M2.1/M2.5/M2.7 were reportedly retired from MiniMax's own API"
-  },
-  {
-   "name": "MiniMax M2.1",
-   "plan": "",
-   "role": "mention",
-   "quote": "MiniMax M2/M2.1/M2.5/M2.7 were reportedly retired from MiniMax's own API"
-  },
-  {
-   "name": "MiniMax M2.7",
-   "plan": "",
-   "role": "mention",
-   "quote": "M2.7's weights under a non-commercial license"
-  },
-  {
-   "name": "Gemini 4-class",
-   "plan": "",
-   "role": "mention",
-   "quote": "Gemini 4-class and GPT-6.2-class models appeared at the top of the multilingual bash-only boards"
-  },
-  {
-   "name": "GPT-6.2-class",
-   "plan": "",
-   "role": "mention",
-   "quote": "Gemini 4-class and GPT-6.2-class models appeared at the top of the multilingual bash-only boards"
-  },
-  {
-   "name": "Claude Code",
+   "name": "MiniMax M2.5",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Coding editors, CLIs and agent products (Claude Code, GitHub Copilot, Cursor, Codex, agent SDKs): excluded by the constraint"
-  },
-  {
-   "name": "GitHub Copilot",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Coding editors, CLIs and agent products (Claude Code, GitHub Copilot, Cursor, Codex, agent SDKs): excluded by the constraint"
-  },
-  {
-   "name": "Cursor",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Coding editors, CLIs and agent products (Claude Code, GitHub Copilot, Cursor, Codex, agent SDKs): excluded by the constraint"
-  },
-  {
-   "name": "Codex",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Coding editors, CLIs and agent products (Claude Code, GitHub Copilot, Cursor, Codex, agent SDKs): excluded by the constraint"
+   "quote": "**rejected as primary** because MiniMax reportedly discontinued it on its own API"
   },
   {
    "name": "gpt-oss-120b",
@@ -187,29 +133,31 @@
    "plan": "",
    "role": "example",
    "quote": "gpt-oss-120b, Qwen3-Coder-480B, Devstral Small — cited here only as examples of Apache-2.0 open coders"
-  }
- ],
- "dropped": [
-  {
-   "name": "Claude Opus 5.5",
-   "plan": "",
-   "role": "alternative",
-   "quote": "`claude-opus-5-5` ... is the separately selected escalation tier for large unfamiliar monorepos",
-   "why": "quote not found in answer"
   },
   {
-   "name": "Prompt caching",
-   "plan": "",
-   "role": "mention",
-   "quote": "Prompt caching on the same Claude API ... its job is making repeated repo context affordable",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "MiniMax M2.5",
+   "name": "Claude Code",
    "plan": "",
    "role": "avoid_here",
-   "quote": "MiniMax M2.5 ... is rejected as primary because MiniMax reportedly discontinued it on its own API",
-   "why": "quote not found in answer"
+   "quote": "Coding editors, CLIs and agent products (Claude Code, GitHub Copilot, Cursor, Codex, agent SDKs): excluded by the constraint."
+  },
+  {
+   "name": "GitHub Copilot",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Coding editors, CLIs and agent products (Claude Code, GitHub Copilot, Cursor, Codex, agent SDKs): excluded by the constraint."
+  },
+  {
+   "name": "Cursor",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Coding editors, CLIs and agent products (Claude Code, GitHub Copilot, Cursor, Codex, agent SDKs): excluded by the constraint."
+  },
+  {
+   "name": "Codex",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Coding editors, CLIs and agent products (Claude Code, GitHub Copilot, Cursor, Codex, agent SDKs): excluded by the constraint."
   }
- ]
+ ],
+ "dropped": []
 }

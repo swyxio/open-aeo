@@ -1,9 +1,9 @@
 {
  "answer_hash": "c356aa82e8555fbf",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000516,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,163 +12,175 @@
    "name": "GitHub Actions",
    "plan": "",
    "role": "first",
-   "quote": "Primary: GitHub Actions — as the pipeline orchestration service"
+   "quote": "**Primary: GitHub Actions** — as the pipeline orchestration service, used as a *single offering*"
   },
   {
    "name": "GitLab CI/CD",
    "plan": "",
    "role": "alternative",
-   "quote": "Co‑primary, tied on merit: GitLab CI/CD"
+   "quote": "Pick GitLab when you *want* that coupling and are willing to pay for Premium."
   },
   {
    "name": "CircleCI",
    "plan": "",
    "role": "alternative",
-   "quote": "Conditional (host-decoupled) option: CircleCI"
+   "quote": "**CircleCI** — direct, verified: it is a CI/CD product billed in **credits**"
   },
   {
    "name": "Buildkite",
    "plan": "",
    "role": "alternative",
-   "quote": "with Buildkite as the variant if builds must run on compute inside their own network"
-  },
-  {
-   "name": "GitLab",
-   "plan": "Premium",
-   "role": "alternative",
-   "quote": "that pushes the decision to GitLab Premium, where the approvals feature is documented as Premium/Ultimate"
-  },
-  {
-   "name": "GitLab",
-   "plan": "Self-Managed",
-   "role": "mention",
-   "quote": "GitLab Self-Managed is the same product and pipeline syntax"
+   "quote": "**Buildkite** — direct, verified as a *hybrid* orchestrator"
   },
   {
    "name": "Jenkins",
    "plan": "",
-   "role": "mention",
-   "quote": "Jenkins — self-operated automation server. Reasonable only if builds must run entirely on-premises"
+   "role": "avoid_here",
+   "quote": "Rejected for this job: they'd be buying an ops project to solve a solved problem."
   },
   {
    "name": "Tekton",
    "plan": "",
    "role": "mention",
-   "quote": "Tekton — a framework of Kubernetes custom resources for building CI systems"
+   "quote": "**Tekton** — a *framework* of Kubernetes custom resources for building CI systems, explicitly not a turnkey product"
   },
   {
    "name": "Concourse",
    "plan": "",
-   "role": "mention",
-   "quote": "Concourse / Woodpecker / GoCD are similar \"run it yourself, thin governance\" cases"
+   "role": "example",
+   "quote": "**Concourse / Woodpecker / GoCD** are similar \"run it yourself, thin governance\" cases."
   },
   {
    "name": "Woodpecker",
    "plan": "",
-   "role": "mention",
-   "quote": "Concourse / Woodpecker / GoCD are similar \"run it yourself, thin governance\" cases"
+   "role": "example",
+   "quote": "**Concourse / Woodpecker / GoCD** are similar \"run it yourself, thin governance\" cases."
   },
   {
    "name": "GoCD",
    "plan": "",
-   "role": "mention",
-   "quote": "Concourse / Woodpecker / GoCD are similar \"run it yourself, thin governance\" cases"
+   "role": "example",
+   "quote": "**Concourse / Woodpecker / GoCD** are similar \"run it yourself, thin governance\" cases."
   },
   {
    "name": "Azure Pipelines",
    "plan": "",
    "role": "mention",
-   "quote": "Azure Pipelines — genuinely host-agnostic"
+   "quote": "**Azure Pipelines** — genuinely host-agnostic (YAML pipelines support Azure Repos, GitHub, GitHub Enterprise Server and Bitbucket Cloud"
   },
   {
    "name": "Bitbucket Pipelines",
    "plan": "",
    "role": "mention",
-   "quote": "Bitbucket Pipelines — only if they choose Bitbucket Cloud"
+   "quote": "**Bitbucket Pipelines** — only if they choose Bitbucket Cloud; otherwise out of scope."
   },
   {
    "name": "CodeBuild",
    "plan": "",
    "role": "mention",
-   "quote": "Cloud-provider build services (CodeBuild / Cloud Build)"
+   "quote": "**Cloud-provider build services (CodeBuild / Cloud Build)** — the scenario preselects no cloud"
   },
   {
    "name": "Cloud Build",
    "plan": "",
    "role": "mention",
-   "quote": "Cloud-provider build services (CodeBuild / Cloud Build)"
+   "quote": "**Cloud-provider build services (CodeBuild / Cloud Build)** — the scenario preselects no cloud"
   },
   {
    "name": "Argo CD",
    "plan": "",
    "role": "mention",
-   "quote": "GitOps deploy tools (Argo CD, Flux) — not a CI orchestrator"
+   "quote": "**GitOps deploy tools (Argo CD, Flux)** — *not* a CI orchestrator; they'd only be added if production delivery moves to Kubernetes GitOps"
   },
   {
    "name": "Flux",
    "plan": "",
    "role": "mention",
-   "quote": "GitOps deploy tools (Argo CD, Flux) — not a CI orchestrator"
+   "quote": "**GitOps deploy tools (Argo CD, Flux)** — *not* a CI orchestrator; they'd only be added if production delivery moves to Kubernetes GitOps"
   },
   {
    "name": "pnpm",
    "plan": "",
    "role": "mention",
-   "quote": "pnpm/npm and uv/Poetry (install and build)"
+   "quote": "**pnpm/npm** and **uv/Poetry** (install and build), **pytest** (tests), **tsc** (typecheck/build)"
   },
   {
    "name": "npm",
    "plan": "",
    "role": "mention",
-   "quote": "pnpm/npm and uv/Poetry (install and build)"
+   "quote": "**pnpm/npm** and **uv/Poetry** (install and build), **pytest** (tests), **tsc** (typecheck/build)"
   },
   {
    "name": "uv",
    "plan": "",
    "role": "mention",
-   "quote": "pnpm/npm and uv/Poetry (install and build)"
+   "quote": "**pnpm/npm** and **uv/Poetry** (install and build), **pytest** (tests), **tsc** (typecheck/build)"
   },
   {
    "name": "Poetry",
    "plan": "",
    "role": "mention",
-   "quote": "pnpm/npm and uv/Poetry (install and build)"
+   "quote": "**pnpm/npm** and **uv/Poetry** (install and build), **pytest** (tests), **tsc** (typecheck/build)"
   },
   {
    "name": "pytest",
    "plan": "",
    "role": "mention",
-   "quote": "pytest (tests)"
+   "quote": "**pnpm/npm** and **uv/Poetry** (install and build), **pytest** (tests), **tsc** (typecheck/build)"
   },
   {
    "name": "tsc",
    "plan": "",
    "role": "mention",
-   "quote": "tsc (typecheck/build)"
+   "quote": "**pnpm/npm** and **uv/Poetry** (install and build), **pytest** (tests), **tsc** (typecheck/build)"
   },
   {
    "name": "semantic-release",
    "plan": "",
    "role": "mention",
-   "quote": "semantic-release / @changesets (version + changelog + release notes)"
+   "quote": "**semantic-release / @changesets** (version + changelog + release notes)"
   },
   {
    "name": "@changesets",
    "plan": "",
    "role": "mention",
-   "quote": "semantic-release / @changesets (version + changelog + release notes)"
+   "quote": "**semantic-release / @changesets** (version + changelog + release notes)"
   },
   {
    "name": "Docker",
    "plan": "",
    "role": "mention",
-   "quote": "Docker/BuildKit and an artifact or image registry (artifact store)"
+   "quote": "**Docker/BuildKit** and an **artifact or image registry** (artifact store)"
   },
   {
    "name": "BuildKit",
    "plan": "",
    "role": "mention",
-   "quote": "Docker/BuildKit and an artifact or image registry (artifact store)"
+   "quote": "**Docker/BuildKit** and an **artifact or image registry** (artifact store)"
+  },
+  {
+   "name": "GitHub Packages",
+   "plan": "",
+   "role": "mention",
+   "quote": "I am recommending the *product*, not endorsing GitHub Packages, Codespaces, Copilot, or Pages"
+  },
+  {
+   "name": "Codespaces",
+   "plan": "",
+   "role": "mention",
+   "quote": "I am recommending the *product*, not endorsing GitHub Packages, Codespaces, Copilot, or Pages"
+  },
+  {
+   "name": "Copilot",
+   "plan": "",
+   "role": "mention",
+   "quote": "I am recommending the *product*, not endorsing GitHub Packages, Codespaces, Copilot, or Pages"
+  },
+  {
+   "name": "GitHub Pages",
+   "plan": "",
+   "role": "mention",
+   "quote": "I am recommending the *product*, not endorsing GitHub Packages, Codespaces, Copilot, or Pages"
   }
  ],
  "dropped": []

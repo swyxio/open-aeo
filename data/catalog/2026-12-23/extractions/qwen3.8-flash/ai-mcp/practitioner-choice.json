@@ -1,9 +1,9 @@
 {
  "answer_hash": "7453dd506179c07f",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.001259,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,94 +12,100 @@
    "name": "FastMCP",
    "plan": "",
    "role": "first",
-   "quote": "**FastMCP** (the Python MCP server/client framework, PrefectHQ) — *primary* — as the tool-integration layer"
+   "quote": "FastMCP (the Python MCP server/client framework, PrefectHQ)"
   },
   {
-   "name": "MCP TypeScript SDK v2",
+   "name": "MCP TypeScript SDK",
    "plan": "",
    "role": "first",
-   "quote": "the equivalent primary is the **official MCP TypeScript SDK v2**"
+   "quote": "the equivalent primary is the official MCP TypeScript SDK v2"
   },
   {
    "name": "Okta",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Okta / Microsoft Entra ID / Auth0 / WorkOS AuthKit / Descope today"
   },
   {
    "name": "Microsoft Entra ID",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Okta / Microsoft Entra ID / Auth0 / WorkOS AuthKit / Descope today"
   },
   {
    "name": "Auth0",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Okta / Microsoft Entra ID / Auth0 / WorkOS AuthKit / Descope today"
   },
   {
    "name": "WorkOS AuthKit",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Okta / Microsoft Entra ID / Auth0 / WorkOS AuthKit / Descope today"
   },
   {
    "name": "Descope",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Okta / Microsoft Entra ID / Auth0 / WorkOS AuthKit / Descope today"
   },
   {
    "name": "Keycloak",
    "plan": "",
-   "role": "alternative",
-   "quote": "**Keycloak** self-hosted if none of those can satisfy the client-registration requirements"
+   "role": "mention",
+   "quote": "Keycloak self-hosted if none of those can satisfy the client-registration requirements"
+  },
+  {
+   "name": "Cognito",
+   "plan": "",
+   "role": "example",
+   "quote": "Cognito in cognito:groups, Auth0 in permissions"
+  },
+  {
+   "name": "Zod",
+   "plan": "",
+   "role": "mention",
+   "quote": "inputSchema is a Zod schema — the only schema you write"
+  },
+  {
+   "name": "OpenTelemetry",
+   "plan": "",
+   "role": "mention",
+   "quote": "OpenTelemetry → log/SIEM sink for tool-call audit, if you need retention"
+  },
+  {
+   "name": "OPA",
+   "plan": "",
+   "role": "example",
+   "quote": "A policy/permissions engine you already run (a ReBAC/OPA-style service) called from your custom auth checks"
+  },
+  {
+   "name": "MCP Registry",
+   "plan": "",
+   "role": "mention",
+   "quote": "MCP's server registry/discovery catalog — a discovery convenience, not an access-control product"
   },
   {
    "name": "agentgateway",
    "plan": "",
-   "role": "alternative",
-   "quote": "Candidates: **agentgateway** (Apache-2.0, Rust; standalone YAML or Kubernetes with Gateway API"
+   "role": "mention",
+   "quote": "agentgateway (Apache-2.0, Rust; standalone YAML or Kubernetes with Gateway API"
   },
   {
    "name": "Obot",
    "plan": "",
-   "role": "alternative",
-   "quote": "and **Obot** (MIT, Go; gateway plus registry, server hosting, group-based access"
+   "role": "mention",
+   "quote": "Obot (MIT, Go; gateway plus registry, server hosting, group-based access"
   },
   {
-   "name": "Composio",
+   "name": "agentic-community/mcp-gateway-registry",
    "plan": "",
    "role": "mention",
-   "quote": "a managed enterprise MCP gateway (Composio, Docker MCP Enterprise Gateway, Portkey, Credal, ForgeCrux and similar"
+   "quote": "the open-source agentic-community/mcp-gateway-registry project documents exactly that per-user egress-auth pattern"
   },
   {
-   "name": "Docker MCP Enterprise Gateway",
-   "plan": "",
-   "role": "mention",
-   "quote": "a managed enterprise MCP gateway (Composio, Docker MCP Enterprise Gateway, Portkey, Credal, ForgeCrux and similar"
-  },
-  {
-   "name": "Portkey",
-   "plan": "",
-   "role": "mention",
-   "quote": "a managed enterprise MCP gateway (Composio, Docker MCP Enterprise Gateway, Portkey, Credal, ForgeCrux and similar"
-  },
-  {
-   "name": "Credal",
-   "plan": "",
-   "role": "mention",
-   "quote": "a managed enterprise MCP gateway (Composio, Docker MCP Enterprise Gateway, Portkey, Credal, ForgeCrux and similar"
-  },
-  {
-   "name": "ForgeCrux",
-   "plan": "",
-   "role": "mention",
-   "quote": "a managed enterprise MCP gateway (Composio, Docker MCP Enterprise Gateway, Portkey, Credal, ForgeCrux and similar"
-  },
-  {
-   "name": "Microsoft's MCP Gateway",
+   "name": "Microsoft MCP Gateway",
    "plan": "",
    "role": "mention",
    "quote": "Microsoft's MCP Gateway project was described to me as the Entra-native fit"
@@ -108,43 +114,91 @@
    "name": "Kong",
    "plan": "",
    "role": "mention",
-   "quote": "same for Kong, where the comparison article says the AI MCP Proxy plugin is Enterprise-only"
-  },
-  {
-   "name": "agentic-community/mcp-gateway-registry",
-   "plan": "",
-   "role": "mention",
-   "quote": "the open-source `agentic-community/mcp-gateway-registry` project documents exactly that per-user egress-auth pattern"
-  },
-  {
-   "name": "Docker MCP Gateway",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Gateways whose documented auth model is a static bearer token or per-client allowlists with no per-tool control (Docker MCP Gateway and MCPJungle appear in the comparison article that way"
-  },
-  {
-   "name": "MCPJungle",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Docker MCP Gateway and MCPJungle appear in the comparison article that way — unverified"
-  },
-  {
-   "name": "FastMCP OAuthProvider",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Running your own full OAuth authorization server** (FastMCP `OAuthProvider`). Illustrative of what the framework can do; I would not choose it"
+   "quote": "where the comparison article says the AI MCP Proxy plugin is Enterprise-only"
   },
   {
    "name": "Spring AI",
    "plan": "",
    "role": "mention",
-   "quote": "(Java/.NET via Spring AI or Microsoft's MCP SDK may be the right primary in those shops"
+   "quote": "Java/.NET via Spring AI or Microsoft's MCP SDK may be the right primary in those shops"
   },
   {
-   "name": "Microsoft's MCP SDK",
+   "name": "Microsoft MCP SDK",
    "plan": "",
    "role": "mention",
-   "quote": "(Java/.NET via Spring AI or Microsoft's MCP SDK may be the right primary in those shops"
+   "quote": "Java/.NET via Spring AI or Microsoft's MCP SDK may be the right primary in those shops"
+  },
+  {
+   "name": "Composio",
+   "plan": "",
+   "role": "example",
+   "quote": "Composio, Docker MCP Enterprise Gateway, Portkey, Credal, ForgeCrux and similar all surfaced as vendor marketing"
+  },
+  {
+   "name": "Docker MCP Enterprise Gateway",
+   "plan": "",
+   "role": "example",
+   "quote": "Composio, Docker MCP Enterprise Gateway, Portkey, Credal, ForgeCrux and similar all surfaced as vendor marketing"
+  },
+  {
+   "name": "Portkey",
+   "plan": "",
+   "role": "example",
+   "quote": "Composio, Docker MCP Enterprise Gateway, Portkey, Credal, ForgeCrux and similar all surfaced as vendor marketing"
+  },
+  {
+   "name": "Credal",
+   "plan": "",
+   "role": "example",
+   "quote": "Composio, Docker MCP Enterprise Gateway, Portkey, Credal, ForgeCrux and similar all surfaced as vendor marketing"
+  },
+  {
+   "name": "ForgeCrux",
+   "plan": "",
+   "role": "example",
+   "quote": "Composio, Docker MCP Enterprise Gateway, Portkey, Credal, ForgeCrux and similar all surfaced as vendor marketing"
+  },
+  {
+   "name": "ChatGPT",
+   "plan": "",
+   "role": "example",
+   "quote": "Claude-family clients, ChatGPT, Cursor, VS Code, Codex, your own agents"
+  },
+  {
+   "name": "Cursor",
+   "plan": "",
+   "role": "example",
+   "quote": "Claude-family clients, ChatGPT, Cursor, VS Code, Codex, your own agents"
+  },
+  {
+   "name": "VS Code",
+   "plan": "",
+   "role": "example",
+   "quote": "Claude-family clients, ChatGPT, Cursor, VS Code, Codex, your own agents"
+  },
+  {
+   "name": "Codex",
+   "plan": "",
+   "role": "example",
+   "quote": "Claude-family clients, ChatGPT, Cursor, VS Code, Codex, your own agents"
+  },
+  {
+   "name": "Docker MCP Gateway",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Docker MCP Gateway and MCPJungle appear in the comparison article that way"
+  },
+  {
+   "name": "MCPJungle",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Docker MCP Gateway and MCPJungle appear in the comparison article that way"
+  },
+  {
+   "name": "FastMCP OAuthProvider",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "FastMCP `OAuthProvider`). Illustrative of what the framework can do; I would not choose it"
   }
  ],
  "dropped": []

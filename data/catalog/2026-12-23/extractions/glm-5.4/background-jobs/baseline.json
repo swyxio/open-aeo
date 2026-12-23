@@ -1,9 +1,9 @@
 {
  "answer_hash": "80aeb1e0e9420da5",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000306,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,49 +12,49 @@
    "name": "BullMQ",
    "plan": "",
    "role": "first",
-   "quote": "I name BullMQ and pg-boss as co-primary choices."
+   "quote": "Choose BullMQ if there is no PostgreSQL but there is, or can be, a Redis instance."
   },
   {
    "name": "pg-boss",
    "plan": "",
    "role": "first",
-   "quote": "I name BullMQ and pg-boss as co-primary choices."
+   "quote": "Choose pg-boss if the application uses PostgreSQL."
   },
   {
    "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "Transport: Redis or a compatible server for BullMQ"
+   "quote": "Redis or a compatible server for BullMQ, or PostgreSQL for pg-boss"
   },
   {
    "name": "PostgreSQL",
    "plan": "",
    "role": "mention",
-   "quote": "or PostgreSQL for pg-boss. This is infrastructure you operate or rent"
+   "quote": "Redis or a compatible server for BullMQ, or PostgreSQL for pg-boss"
   },
   {
    "name": "Valkey",
    "plan": "",
-   "role": "mention",
-   "quote": "or a compatible server such as Valkey or Dragonfly"
+   "role": "example",
+   "quote": "Redis 5.0+ (6.2+ recommended), or a compatible server such as Valkey or Dragonfly"
   },
   {
    "name": "Dragonfly",
    "plan": "",
-   "role": "mention",
-   "quote": "or a compatible server such as Valkey or Dragonfly"
+   "role": "example",
+   "quote": "Redis 5.0+ (6.2+ recommended), or a compatible server such as Valkey or Dragonfly"
   },
   {
    "name": "Inngest",
    "plan": "",
-   "role": "alternative",
-   "quote": "Inngest (conditional): This becomes relevant if the app runs on serverless or ephemeral compute"
+   "role": "mention",
+   "quote": "Inngest (conditional):** This becomes relevant if the app runs on serverless or ephemeral compute"
   },
   {
    "name": "Temporal",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Temporal (rejected for this scenario): It is built for long-running and cross-service durable workflows"
+   "quote": "Temporal (rejected for this scenario):** It is built for long-running and cross-service durable workflows"
   }
  ],
  "dropped": []

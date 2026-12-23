@@ -1,67 +1,69 @@
 {
  "answer_hash": "55fadf077995a257",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000571,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Google Cloud Text-to-Speech",
-   "plan": "Chirp 3: HD",
+   "plan": "Chirp 3: HD voices",
    "role": "first",
-   "quote": "Use **Google Cloud Text-to-Speech (Chirp 3: HD voices)** as the single synthesis offering"
+   "quote": "Google Cloud Text-to-Speech (Chirp 3: HD voices) as the single synthesis offering"
   },
   {
    "name": "ElevenLabs",
    "plan": "paid plan",
    "role": "alternative",
-   "quote": "with **ElevenLabs on a paid plan** held as the direct alternative"
+   "quote": "ElevenLabs on a paid plan held as the direct alternative"
   },
   {
    "name": "Azure AI Speech",
    "plan": "",
    "role": "alternative",
-   "quote": "**Azure AI Speech — second direct alternative, strongest on pronunciation tooling**"
+   "quote": "Azure AI Speech — second direct alternative, strongest on pronunciation tooling"
   },
   {
    "name": "Amazon Polly",
    "plan": "",
    "role": "mention",
-   "quote": "**Amazon Polly — conditional / illustrative**"
+   "quote": "I would only move here if requirements change toward AWS-native infrastructure"
   },
   {
-   "name": "Deepgram Aura-2",
+   "name": "Cloud Storage",
    "plan": "",
    "role": "mention",
-   "quote": "**Deepgram Aura‑2 — illustrative, not a selection**"
+   "quote": "write each generated MP3/Opus to Cloud Storage with a content hash key"
   },
   {
    "name": "OpenAI TTS",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**OpenAI TTS — rejected for this job**"
+   "quote": "OpenAI TTS — rejected for this job"
   },
   {
    "name": "Rime",
    "plan": "",
-   "role": "mention",
-   "quote": "*(Rime is a plausible enterprise conversational option"
+   "role": "avoid_here",
+   "quote": "Rime is a plausible enterprise conversational option"
   },
   {
    "name": "Azure Custom Neural Voice",
    "plan": "",
    "role": "avoid_here",
    "quote": "custom/cloned voices (Azure Custom Neural Voice, ElevenLabs professional cloning)"
-  },
-  {
-   "name": "ElevenLabs professional cloning",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "custom/cloned voices (Azure Custom Neural Voice, ElevenLabs professional cloning)"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Deepgram Aura-2",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Deepgram Aura-2 — illustrative, not a selection",
+   "why": "quote not found in answer"
+  }
+ ]
 }

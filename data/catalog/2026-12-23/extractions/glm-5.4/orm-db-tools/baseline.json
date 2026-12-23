@@ -1,9 +1,9 @@
 {
  "answer_hash": "33afd62b8bc77ac3",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000261,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,56 +12,52 @@
    "name": "Drizzle ORM",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: Drizzle ORM (with its companion CLI drizzle-kit)"
+   "quote": "**Primary choice: Drizzle ORM** (with its companion CLI `drizzle-kit`), as a **combination of two components from the same project**"
   },
   {
    "name": "drizzle-kit",
    "plan": "",
-   "role": "first",
-   "quote": "drizzle-kit for generating and applying migrations"
+   "role": "mention",
+   "quote": "drizzle-kit for generating and applying migrations."
   },
   {
    "name": "Prisma ORM 7",
    "plan": "",
-   "role": "first",
-   "quote": "Co-primary alternative: Prisma ORM 7 (Prisma Client + Prisma Migrate)"
-  },
-  {
-   "name": "Prisma Client",
-   "plan": "",
-   "role": "first",
-   "quote": "Prisma Client + Prisma Migrate"
+   "role": "alternative",
+   "quote": "**Co-primary alternative: Prisma ORM 7** (Prisma Client + Prisma Migrate)."
   },
   {
    "name": "Prisma Migrate",
    "plan": "",
-   "role": "first",
-   "quote": "Prisma Client + Prisma Migrate"
+   "role": "mention",
+   "quote": "a mature integrated migration tool (`prisma migrate`)"
   },
   {
    "name": "Kysely",
    "plan": "",
    "role": "alternative",
-   "quote": "Kysely is the query-builder alternative the question asks about"
-  },
-  {
-   "name": "MikroORM",
-   "plan": "",
-   "role": "mention",
-   "quote": "MikroORM / TypeORM — traditional data-mapper ORMs; relevant only if the domain grows"
+   "quote": "**Kysely** is the query-builder alternative the question asks about."
   },
   {
    "name": "TypeORM",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "TypeORM's type safety is weaker and it's poorly suited to edge runtimes"
   },
   {
    "name": "Prisma Next",
-   "plan": "Early Access",
+   "plan": "",
    "role": "mention",
-   "quote": "Prisma Next (Prisma's ground-up TypeScript rewrite) — in Early Access"
+   "quote": "**Prisma Next** (Prisma's ground-up TypeScript rewrite) — in **Early Access** per Prisma's docs"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "MikroORM",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**MikroORM / TypeORM** — traditional data-mapper ORMs; relevant only if the domain grows to need unit-of-work, change tracking, or NestJS-style DI patterns. Not recommended for this scenario.",
+   "why": "quote not found in answer"
+  }
+ ]
 }

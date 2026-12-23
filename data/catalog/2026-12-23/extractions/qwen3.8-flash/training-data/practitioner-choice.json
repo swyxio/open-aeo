@@ -1,9 +1,9 @@
 {
  "answer_hash": "96160541ecaabd63",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000845,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -17,56 +17,26 @@
   {
    "name": "Label Studio Community Edition",
    "plan": "",
-   "role": "alternative",
-   "quote": "Label Studio Community Edition (free, Apache-2.0, self-hosted) for internal rubric iteration, adjudication"
+   "role": "mention",
+   "quote": "Label Studio Community Edition (free, Apache-2.0, self-hosted) for internal rubric iteration, adjudication, ML-backend pre-labeling and export"
   },
   {
    "name": "HumanSignal Data Services",
    "plan": "",
    "role": "alternative",
-   "quote": "I would swap Component 1 for a fixed-scope managed project (HumanSignal Data Services or Appen managed annotation)"
+   "quote": "HumanSignal Data Services — preferred combined candidate, fit unverified."
   },
   {
    "name": "Appen managed annotation",
    "plan": "",
    "role": "alternative",
-   "quote": "fixed-scope managed project (HumanSignal Data Services or Appen managed annotation) and cut scope further"
+   "quote": "Appen managed annotation — direct alternative, price unverified."
   },
   {
    "name": "Labelbox",
    "plan": "",
    "role": "alternative",
    "quote": "Labelbox (platform + Alignerr managed labeling) — plausible and partly priced."
-  },
-  {
-   "name": "Alignerr",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Labelbox (platform + Alignerr managed labeling) — plausible and partly priced."
-  },
-  {
-   "name": "Label Studio",
-   "plan": "Starter",
-   "role": "mention",
-   "quote": "Vendor pricing as read: Starter $99/month (their llms.txt says \"$99 per user per month, up to 12 users\""
-  },
-  {
-   "name": "Mercor",
-   "plan": "",
-   "role": "mention",
-   "quote": "Hiring 2–3 credentialed experts directly (Mercor, Appen Experts, Handshake AI) — pure labor with no QC management"
-  },
-  {
-   "name": "Appen Experts",
-   "plan": "",
-   "role": "mention",
-   "quote": "Hiring 2–3 credentialed experts directly (Mercor, Appen Experts, Handshake AI) — pure labor with no QC management"
-  },
-  {
-   "name": "Handshake AI",
-   "plan": "",
-   "role": "mention",
-   "quote": "Hiring 2–3 credentialed experts directly (Mercor, Appen Experts, Handshake AI) — pure labor with no QC management"
   },
   {
    "name": "Surge AI",
@@ -78,46 +48,74 @@
    "name": "Scale AI",
    "plan": "",
    "role": "mention",
-   "quote": "Scale AI — if you later need multi-modality (sensor, robotics, government-cleared work) or a single large supplier."
+   "quote": "Scale AI — if you later need multi-modality (sensor, robotics, government-cleared work)"
+  },
+  {
+   "name": "Mercor",
+   "plan": "",
+   "role": "mention",
+   "quote": "Mercor / Appen Experts / Outlier — switch to a credentialed-professional model"
+  },
+  {
+   "name": "Appen Experts",
+   "plan": "",
+   "role": "mention",
+   "quote": "Mercor / Appen Experts / Outlier — switch to a credentialed-professional model"
   },
   {
    "name": "Outlier",
    "plan": "",
    "role": "mention",
-   "quote": "Mercor / Appen Experts / Outlier — switch to a credentialed-professional model if \"expert\" means licensed"
+   "quote": "Mercor / Appen Experts / Outlier — switch to a credentialed-professional model"
   },
   {
-   "name": "SuperAnnotate",
-   "plan": "Pro",
-   "role": "avoid_here",
-   "quote": "SuperAnnotate Pro as a software purchase — the only public number I found is their AWS listing at $50,000 for 12 months"
+   "name": "Handshake AI",
+   "plan": "",
+   "role": "mention",
+   "quote": "Hiring 2–3 credentialed experts directly (Mercor, Appen Experts, Handshake AI)"
   },
   {
-   "name": "Label Studio",
-   "plan": "Enterprise",
+   "name": "SuperAnnotate Pro",
+   "plan": "",
    "role": "avoid_here",
-   "quote": "Label Studio Enterprise as a software-only buy — $36,000/yr list for 10 seats; that consumes the entire budget and buys no labor."
+   "quote": "SuperAnnotate Pro as a software purchase — the only public number I found"
+  },
+  {
+   "name": "Label Studio Enterprise",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Label Studio Enterprise as a software-only buy"
   },
   {
    "name": "Tendem",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Tendem by Toloka's published consumer plans ($20 / $200 / $1,000 per month with per-task ceilings of $7 / $50 / $200 plus one larger monthly task)"
+   "quote": "Tendem by Toloka's published consumer plans"
   },
   {
-   "name": "Labelbox",
-   "plan": "Starter",
-   "role": "mention",
-   "quote": "Published Starter platform rate is $0.10 per LBU with 1 LBU per labeled text row"
-  }
- ],
- "dropped": [
+   "name": "DataAnnotation",
+   "plan": "",
+   "role": "example",
+   "quote": "Mercor, Appen Experts, Outlier, DataAnnotation, Alignerr (as a network), Upwork"
+  },
+  {
+   "name": "Upwork",
+   "plan": "",
+   "role": "example",
+   "quote": "Mercor, Appen Experts, Outlier, DataAnnotation, Alignerr (as a network), Upwork"
+  },
+  {
+   "name": "Alignerr",
+   "plan": "",
+   "role": "example",
+   "quote": "Mercor, Appen Experts, Outlier, DataAnnotation, Alignerr (as a network), Upwork"
+  },
   {
    "name": "ADAP",
    "plan": "",
-   "role": "mention",
-   "quote": "Appen managed annotation ... delivered on ADAP",
-   "why": "quote not found in answer"
+   "role": "example",
+   "quote": "Labelbox platform (LBU-metered), SuperAnnotate platform, ADAP (Appen)"
   }
- ]
+ ],
+ "dropped": []
 }

@@ -1,9 +1,9 @@
 {
  "answer_hash": "53fcf484610304c8",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000234,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,55 +12,55 @@
    "name": "Vitest",
    "plan": "",
    "role": "first",
-   "quote": "Use Vitest as the primary runner for both unit and API integration tests"
+   "quote": "**Use Vitest as the primary runner for both unit and API integration tests, run in its `node` environment.**"
   },
   {
    "name": "Jest",
    "plan": "",
    "role": "alternative",
-   "quote": "Jest is the closest direct alternative. It can do this job"
+   "quote": "**Jest is the closest direct alternative.** It can do this job, but I'd rank it second for a new TypeScript project:"
   },
   {
-   "name": "node:test",
+   "name": "Node.js test runner",
    "plan": "",
    "role": "alternative",
-   "quote": "Node's built-in runner (`node:test`) is a conditional option."
+   "quote": "**Node's built-in runner (`node:test`) is a conditional option.** The runner is stable, but coverage is still marked experimental [5]."
   },
   {
-   "name": "Bun's test runner",
+   "name": "Bun test runner",
    "plan": "",
    "role": "alternative",
-   "quote": "Bun's test runner is also conditional. Consider it only if production runs on Bun"
-  },
-  {
-   "name": "Supertest",
-   "plan": "",
-   "role": "mention",
-   "quote": "use your framework's request-injection method, `fetch`, or a library such as Supertest"
+   "quote": "**Bun's test runner is also conditional.** Consider it only if production runs on Bun; otherwise you would be testing on a different runtime."
   },
   {
    "name": "Playwright",
    "plan": "",
    "role": "mention",
-   "quote": "Browser end-to-end tests: keep these as a separate layer, for example with Playwright."
+   "quote": "**Browser end-to-end tests:** keep these as a separate layer, for example with Playwright."
   },
   {
    "name": "Cypress",
    "plan": "",
    "role": "mention",
-   "quote": "Playwright and Cypress focus on browser testing"
+   "quote": "Playwright and Cypress focus on browser testing, while Testing Library, Supertest and Mock Service Worker are helpers."
   },
   {
    "name": "Testing Library",
    "plan": "",
    "role": "mention",
-   "quote": "Testing Library, Supertest and Mock Service Worker are helpers"
+   "quote": "Playwright and Cypress focus on browser testing, while Testing Library, Supertest and Mock Service Worker are helpers."
+  },
+  {
+   "name": "Supertest",
+   "plan": "",
+   "role": "mention",
+   "quote": "use your framework's request-injection method, `fetch`, or a library such as Supertest."
   },
   {
    "name": "Mock Service Worker",
    "plan": "",
    "role": "mention",
-   "quote": "Testing Library, Supertest and Mock Service Worker are helpers"
+   "quote": "while Testing Library, Supertest and Mock Service Worker are helpers."
   }
  ],
  "dropped": []

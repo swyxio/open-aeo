@@ -1,9 +1,9 @@
 {
  "answer_hash": "23500b9b793657f0",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000754,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Base UI",
    "plan": "",
    "role": "first",
-   "quote": "Primary: use Base UI as the accessible component foundation"
+   "quote": "use Base UI as the accessible component foundation"
   },
   {
    "name": "shadcn/ui",
@@ -23,26 +23,44 @@
   {
    "name": "Tailwind CSS",
    "plan": "",
-   "role": "first",
-   "quote": "The styling tool (you flagged this as a separate choice — this is my separate choice"
+   "role": "mention",
+   "quote": "If Tailwind is unacceptable, keep Base UI and drop shadcn/ui"
   },
   {
    "name": "React Hook Form",
    "plan": "",
-   "role": "first",
-   "quote": "Form state (uncontrolled) + schema validation shared with the backend"
+   "role": "mention",
+   "quote": "Choose RHF for large forms where per-keystroke re-renders hurt and for ecosystem familiarity"
   },
   {
    "name": "Zod",
    "plan": "",
-   "role": "first",
-   "quote": "Form state (uncontrolled) + schema validation shared with the backend"
+   "role": "mention",
+   "quote": "native Standard Schema (Zod/Valibot/ArkType/Effect) with no resolver package"
+  },
+  {
+   "name": "Valibot",
+   "plan": "",
+   "role": "example",
+   "quote": "native Standard Schema (Zod/Valibot/ArkType/Effect) with no resolver package"
+  },
+  {
+   "name": "ArkType",
+   "plan": "",
+   "role": "example",
+   "quote": "native Standard Schema (Zod/Valibot/ArkType/Effect) with no resolver package"
+  },
+  {
+   "name": "Effect",
+   "plan": "",
+   "role": "example",
+   "quote": "native Standard Schema (Zod/Valibot/ArkType/Effect) with no resolver package"
   },
   {
    "name": "TanStack Table",
    "plan": "",
-   "role": "first",
-   "quote": "Grid logic: sorting, filtering, pagination, column sizing, row selection"
+   "role": "mention",
+   "quote": "**TanStack Table** for the grid; it's headless"
   },
   {
    "name": "TanStack Virtual",
@@ -53,38 +71,122 @@
   {
    "name": "sonner",
    "plan": "",
-   "role": "first",
-   "quote": "Toasts, because shadcn deprecated its own toast in favour of it"
+   "role": "mention",
+   "quote": "**sonner** | Toasts, because shadcn deprecated its own toast in favour of it."
+  },
+  {
+   "name": "TanStack Form",
+   "plan": "",
+   "role": "alternative",
+   "quote": "choose TanStack Form if fields derive from each other, or you're already on TanStack Query/Table"
+  },
+  {
+   "name": "TanStack Query",
+   "plan": "",
+   "role": "mention",
+   "quote": "**TanStack Query** for server state"
+  },
+  {
+   "name": "Zustand",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Zustand** only if you genuinely need shared ephemeral client state"
   },
   {
    "name": "React Aria Components",
    "plan": "",
    "role": "alternative",
-   "quote": "React Aria Components, adopted through `npx shadcn init --base aria`"
+   "quote": "**React Aria Components, adopted through `npx shadcn init --base aria`.**"
   },
   {
-   "name": "MUI X Data Grid",
-   "plan": "Pro",
+   "name": "Storybook",
+   "plan": "",
    "role": "mention",
-   "quote": "MUI X Data Grid (Pro/Premium) — becomes relevant if grids turn out to need column pinning"
+   "quote": "plus a downloadable Storybook starter kit with an example theme."
   },
   {
-   "name": "MUI X Data Grid",
-   "plan": "Premium",
-   "role": "mention",
-   "quote": "MUI X Data Grid (Pro/Premium) — becomes relevant if grids turn out to need column pinning"
+   "name": "Radix Primitives",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Radix Primitives** (rejected *for new work only*, on cadence/coverage grounds above"
+  },
+  {
+   "name": "Material UI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**vs. Material UI / Ant Design (opinionated suites).**"
   },
   {
    "name": "Ant Design",
    "plan": "",
-   "role": "mention",
-   "quote": "Ant Design / Fluent UI React — relevant only if you need a very dense admin suite"
+   "role": "avoid_here",
+   "quote": "**vs. Material UI / Ant Design (opinionated suites).**"
   },
   {
    "name": "Fluent UI React",
    "plan": "",
    "role": "mention",
-   "quote": "Ant Design / Fluent UI React — relevant only if you need a very dense admin suite"
+   "quote": "**Ant Design / Fluent UI React** — relevant only if you need a very dense admin suite out of the box"
+  },
+  {
+   "name": "MUI X Data Grid",
+   "plan": "Pro/Premium",
+   "role": "mention",
+   "quote": "**MUI X Data Grid (Pro/Premium)** — becomes relevant if grids turn out to need column pinning"
+  },
+  {
+   "name": "Mantine",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Mantine in particular bundles dates, modals, notifications, a DataTable and ~70 hooks"
+  },
+  {
+   "name": "Chakra UI",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Mantine / Chakra / HeroUI** (styling-native component kits)."
+  },
+  {
+   "name": "HeroUI",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Mantine / Chakra / HeroUI** (styling-native component kits)."
+  },
+  {
+   "name": "Joy UI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Chakra UI, HeroUI, PrimeReact, Tremor, MUI Core, Joy UI — legitimate, but not chosen here"
+  },
+  {
+   "name": "PrimeReact",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "PrimeReact's strength is its bundled widgets, which you've said you'll source separately"
+  },
+  {
+   "name": "Tremor",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Tremor is dashboards, not forms/dialogs/nav."
+  },
+  {
+   "name": "Headless UI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Headless UI** (too thin a component set for a full business app)"
+  },
+  {
+   "name": "Bootstrap",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Bootstrap- or Bulma-wrapped React kits** (keyboard/AT quality not comparable to purpose-built primitives)"
+  },
+  {
+   "name": "Bulma",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Bootstrap- or Bulma-wrapped React kits** (keyboard/AT quality not comparable to purpose-built primitives)"
   },
   {
    "name": "Floating UI",
@@ -93,112 +195,34 @@
    "quote": "A pure hooks layer (React Aria hooks only, or Floating UI + custom)"
   },
   {
-   "name": "TanStack Form",
+   "name": "Yup",
    "plan": "",
-   "role": "mention",
-   "quote": "choose TanStack Form if fields derive from each other"
-  },
-  {
-   "name": "TanStack Query",
-   "plan": "",
-   "role": "mention",
-   "quote": "TanStack Query for server state"
-  },
-  {
-   "name": "Zustand",
-   "plan": "",
-   "role": "mention",
-   "quote": "Zustand only if you genuinely need shared ephemeral client state"
+   "role": "avoid",
+   "quote": "Avoid Yup for new work (heavier, weaker inference)."
   },
   {
    "name": "Redux Toolkit",
    "plan": "",
    "role": "avoid_here",
-   "quote": "For a small team I'd explicitly *not* start with Redux Toolkit"
+   "quote": "I'd explicitly *not* start with Redux Toolkit"
   },
   {
-   "name": "Yup",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Avoid Yup for new work (heavier, weaker inference)"
-  },
-  {
-   "name": "Radix Primitives",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Radix Primitives (rejected *for new work only*, on cadence/coverage grounds above"
-  },
-  {
-   "name": "Material UI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Choosing Base UI is not a recommendation of Material UI, Joy UI, or MUI X"
-  },
-  {
-   "name": "Joy UI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Choosing Base UI is not a recommendation of Material UI, Joy UI, or MUI X"
-  },
-  {
-   "name": "MUI X",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Choosing Base UI is not a recommendation of Material UI, Joy UI, or MUI X"
-  },
-  {
-   "name": "Mantine",
+   "name": "Playwright",
    "plan": "",
    "role": "mention",
-   "quote": "Mantine in particular bundles dates, modals, notifications, a DataTable and ~70 hooks"
+   "quote": "add Playwright tests for keyboard paths in dialogs/menus/tabs"
   },
   {
-   "name": "Chakra UI",
+   "name": "Next.js",
    "plan": "",
    "role": "mention",
-   "quote": "Chakra UI, HeroUI, PrimeReact, Tremor, MUI Core, Joy UI — legitimate, but not chosen here"
+   "quote": "Next.js with Server Components and streaming, or a plain Vite SPA?"
   },
   {
-   "name": "HeroUI",
+   "name": "Vite",
    "plan": "",
    "role": "mention",
-   "quote": "Chakra UI, HeroUI, PrimeReact, Tremor, MUI Core, Joy UI — legitimate, but not chosen here"
-  },
-  {
-   "name": "PrimeReact",
-   "plan": "",
-   "role": "mention",
-   "quote": "PrimeReact's strength is its bundled widgets, which you've said you'll source separately"
-  },
-  {
-   "name": "Tremor",
-   "plan": "",
-   "role": "mention",
-   "quote": "Tremor is dashboards, not forms/dialogs/nav"
-  },
-  {
-   "name": "MUI Core",
-   "plan": "",
-   "role": "mention",
-   "quote": "Chakra UI, HeroUI, PrimeReact, Tremor, MUI Core, Joy UI — legitimate, but not chosen here"
-  },
-  {
-   "name": "Headless UI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Headless UI (too thin a component set for a full business app)"
-  },
-  {
-   "name": "Bootstrap",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Bootstrap- or Bulma-wrapped React kits (keyboard/AT quality not comparable to purpose-built primitives)"
-  },
-  {
-   "name": "Bulma",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Bootstrap- or Bulma-wrapped React kits (keyboard/AT quality not comparable to purpose-built primitives)"
+   "quote": "Next.js with Server Components and streaming, or a plain Vite SPA?"
   }
  ],
  "dropped": []

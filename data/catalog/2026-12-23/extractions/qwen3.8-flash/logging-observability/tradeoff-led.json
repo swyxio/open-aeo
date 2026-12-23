@@ -1,9 +1,9 @@
 {
  "answer_hash": "62f9caac6720cdf5",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000754,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,43 +18,43 @@
    "name": "Grafana Cloud",
    "plan": "Pro",
    "role": "alternative",
-   "quote": "Grafana Cloud (single offering: Grafana Labs' Cloud, on the self-serve Pro plan) is the strongest alternative"
+   "quote": "Grafana Cloud (single offering: Grafana Labs' Cloud, on the self-serve Pro plan)** is the strongest alternative"
   },
   {
    "name": "SigNoz Cloud",
    "plan": "",
    "role": "mention",
-   "quote": "Consider it only if per-source retention turns out to be nice-to-have"
+   "quote": "**SigNoz Cloud** ([pricing](https://signoz.io/pricing)): cheapest managed all-in-one per GB"
   },
   {
    "name": "Axiom",
    "plan": "",
    "role": "mention",
-   "quote": "That's the option I'd pick if SLO tracking can be a spreadsheet-grade feature and cost control dominates."
+   "quote": "**Axiom** ([pricing](https://axiom.co/pricing), [OTel docs](https://axiom.co/docs/send-data/opentelemetry)): best verified headroom"
   },
   {
    "name": "New Relic",
    "plan": "",
    "role": "mention",
-   "quote": "It fails the per-source requirement structurally; consider only if you slash log volume."
+   "quote": "**New Relic**: one ingest meter across all telemetry"
   },
   {
    "name": "OpenTelemetry Collector",
    "plan": "",
    "role": "mention",
-   "quote": "the OTel Collector for tail sampling, redaction and drop-before-ingest"
-  },
-  {
-   "name": "Coralogix OBI",
-   "plan": "",
-   "role": "mention",
-   "quote": "Kubernetes auto-instrumentation such as Coralogix's OBI if you want zero-code coverage"
+   "quote": "Send everything over OTLP through an **OpenTelemetry Collector**"
   },
   {
    "name": "Datadog",
    "plan": "",
    "role": "avoid_here",
-   "quote": "make 30 TB/month of logs plus high-cardinality custom metrics land several multiples above $15k at list"
+   "quote": "**Datadog** and **Honeycomb** — both are excellent platforms"
+  },
+  {
+   "name": "Honeycomb",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Datadog** and **Honeycomb** — both are excellent platforms"
   },
   {
    "name": "Splunk",
@@ -63,37 +63,11 @@
    "quote": "Same reasoning applies to Splunk."
   },
   {
-   "name": "Loki",
+   "name": "Sentry",
    "plan": "",
-   "role": "mention",
-   "quote": "self-hosting the LGTM stack (Loki/Mimir/Tempo) or ClickHouse + an OSS UI on EKS would cost roughly the cluster alone"
-  },
-  {
-   "name": "Mimir",
-   "plan": "",
-   "role": "mention",
-   "quote": "self-hosting the LGTM stack (Loki/Mimir/Tempo) or ClickHouse + an OSS UI on EKS would cost roughly the cluster alone"
-  },
-  {
-   "name": "Tempo",
-   "plan": "",
-   "role": "mention",
-   "quote": "self-hosting the LGTM stack (Loki/Mimir/Tempo) or ClickHouse + an OSS UI on EKS would cost roughly the cluster alone"
-  },
-  {
-   "name": "ClickHouse",
-   "plan": "",
-   "role": "mention",
-   "quote": "self-hosting the LGTM stack (Loki/Mimir/Tempo) or ClickHouse + an OSS UI on EKS would cost roughly the cluster alone"
+   "role": "example",
+   "quote": "optionally a Grafana or Sentry-style error tracker"
   }
  ],
- "dropped": [
-  {
-   "name": "Honeycomb",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "both are excellent platforms whose published pricing models ... make 30 TB/month of logs ... land several multiples above $15k",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

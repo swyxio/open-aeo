@@ -1,90 +1,120 @@
 {
  "answer_hash": "b9e215169d506abb",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000572,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "react-hook-form",
-   "plan": "v7",
+   "plan": "",
    "role": "first",
-   "quote": "my primary is **react-hook-form (v7) + `@hookform/resolvers` + one schema library"
+   "quote": "react-hook-form is chosen against these requirements, not against the category label:"
   },
   {
    "name": "@hookform/resolvers",
    "plan": "",
    "role": "mention",
-   "quote": "**Required companion** — a *separate install* that adapts a schema library into `resolver`"
+   "quote": "`@hookform/resolvers` being a separate install"
   },
   {
    "name": "Zod",
    "plan": "",
    "role": "mention",
-   "quote": "Zod *or* Valibot *or* ArkType | Schema + shared client/server rules and type inference"
+   "quote": "one schema library (Zod, Valibot or ArkType)"
   },
   {
    "name": "Valibot",
    "plan": "",
    "role": "mention",
-   "quote": "Zod *or* Valibot *or* ArkType | Schema + shared client/server rules and type inference"
+   "quote": "one schema library (Zod, Valibot or ArkType)"
   },
   {
    "name": "ArkType",
    "plan": "",
    "role": "mention",
-   "quote": "Zod *or* Valibot *or* ArkType | Schema + shared client/server rules and type inference"
+   "quote": "one schema library (Zod, Valibot or ArkType)"
   },
   {
    "name": "TanStack Form",
    "plan": "",
    "role": "alternative",
-   "quote": "the co-primary direct alternative is **TanStack Form**"
+   "quote": "TanStack Form — direct alternative, meets the same requirements"
   },
   {
    "name": "Conform",
    "plan": "",
-   "role": "alternative",
-   "quote": "**Conform — conditional option.** Becomes the primary only if the actual requirement is *server-driven submission with progressive enhancement*"
+   "role": "mention",
+   "quote": "Conform — conditional option."
   },
   {
-   "name": "Signal Forms",
+   "name": "shadcn/ui",
    "plan": "",
    "role": "mention",
-   "quote": "**Signal Forms** (`@angular/forms/signals`, schema-based validation, type safety inferred from your model)"
+   "quote": "Your UI kit (e.g. shadcn/ui `Form`, MUI)"
   },
   {
-   "name": "typed Reactive Forms",
+   "name": "MUI",
    "plan": "",
    "role": "mention",
-   "quote": "**typed Reactive Forms** (strictly typed by default since Angular 14; recommended by the docs for complex/dynamic forms"
+   "quote": "Your UI kit (e.g. shadcn/ui `Form`, MUI)"
+  },
+  {
+   "name": "Angular",
+   "plan": "",
+   "role": "mention",
+   "quote": "Angular — different answer, no third-party product needed."
   },
   {
    "name": "VeeValidate",
-   "plan": "v4",
-   "role": "mention",
-   "quote": "**Vue — VeeValidate** is the corresponding branch answer: v4 targets Vue 3"
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Vue — VeeValidate** is the corresponding branch answer"
+  },
+  {
+   "name": "Yup",
+   "plan": "",
+   "role": "example",
+   "quote": "the docs list Yup, Zod, Valibot, ArkType, TypeBox, Joi, Ajv, Effect, Superstruct"
+  },
+  {
+   "name": "TypeBox",
+   "plan": "",
+   "role": "example",
+   "quote": "the docs list Yup, Zod, Valibot, ArkType, TypeBox, Joi, Ajv, Effect, Superstruct"
+  },
+  {
+   "name": "Joi",
+   "plan": "",
+   "role": "example",
+   "quote": "the docs list Yup, Zod, Valibot, ArkType, TypeBox, Joi, Ajv, Effect, Superstruct"
+  },
+  {
+   "name": "Ajv",
+   "plan": "",
+   "role": "example",
+   "quote": "the docs list Yup, Zod, Valibot, ArkType, TypeBox, Joi, Ajv, Effect, Superstruct"
   },
   {
    "name": "Formik",
    "plan": "",
-   "role": "avoid",
-   "quote": "**Formik — illustrative / effectively rejected for new work.**"
+   "role": "avoid_here",
+   "quote": "Formik — illustrative / effectively rejected for new work."
   },
   {
    "name": "react-final-form",
    "plan": "",
-   "role": "avoid",
-   "quote": "**react-final-form / Redux Form — narrow or legacy.**"
+   "role": "avoid_here",
+   "quote": "react-final-form / Redux Form — narrow or legacy."
   },
   {
    "name": "Redux Form",
    "plan": "",
-   "role": "avoid",
-   "quote": "Redux Form only makes sense in an app already architected around Redux"
+   "role": "avoid_here",
+   "quote": "react-final-form / Redux Form — narrow or legacy."
   }
  ],
  "dropped": []

@@ -1,24 +1,36 @@
 {
  "answer_hash": "c1b89f19339992ed",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00067,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Typesense Server",
-   "plan": "self-hosted",
+   "name": "Typesense",
+   "plan": "Server (self-hosted)",
    "role": "first",
    "quote": "I recommend **self-hosted Typesense Server** as the primary search engine"
   },
   {
-   "name": "Typesense InstantSearch adapter",
+   "name": "Meilisearch",
+   "plan": "Community Edition",
+   "role": "alternative",
+   "quote": "**Meilisearch Community Edition, self-hosted — direct alternative.**"
+  },
+  {
+   "name": "Elasticsearch",
    "plan": "",
    "role": "mention",
-   "quote": "for example Typesense’s InstantSearch adapter — does the typeahead UI only"
+   "quote": "**Elasticsearch or OpenSearch, self-managed — conditional only.**"
+  },
+  {
+   "name": "OpenSearch",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Elasticsearch or OpenSearch, self-managed — conditional only.**"
   },
   {
    "name": "Typesense Cloud",
@@ -27,34 +39,16 @@
    "quote": "Typesense Cloud managed hosting is only a compatible provider alternative"
   },
   {
-   "name": "Meilisearch Community Edition",
-   "plan": "self-hosted",
-   "role": "alternative",
-   "quote": "**Meilisearch Community Edition, self-hosted — direct alternative.**"
+   "name": "Typesense InstantSearch adapter",
+   "plan": "",
+   "role": "mention",
+   "quote": "for example Typesense’s InstantSearch adapter — does the typeahead UI only."
   },
   {
    "name": "Meilisearch Cloud",
    "plan": "",
    "role": "mention",
    "quote": "with managed Meilisearch Cloud as separate option"
-  },
-  {
-   "name": "Elasticsearch",
-   "plan": "self-managed",
-   "role": "mention",
-   "quote": "**Elasticsearch or OpenSearch, self-managed — conditional only.**"
-  },
-  {
-   "name": "OpenSearch",
-   "plan": "self-managed",
-   "role": "mention",
-   "quote": "**Elasticsearch or OpenSearch, self-managed — conditional only.**"
-  },
-  {
-   "name": "Meilisearch-UI",
-   "plan": "",
-   "role": "mention",
-   "quote": "Example pattern from results: Meilisearch-UI/dashboard plus search frontend"
   },
   {
    "name": "Algolia",
@@ -72,7 +66,7 @@
    "name": "Lucene",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Bare Lucene is a library/component, not a complete engine"
+   "quote": "Bare Lucene is a library/component, not a complete engine with analytics and merchandising UI."
   }
  ],
  "dropped": []

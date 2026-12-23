@@ -1,9 +1,9 @@
 {
  "answer_hash": "6a902876b81e16b8",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000123,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,43 +18,49 @@
    "name": "BamSEC",
    "plan": "Pro",
    "role": "first",
-   "quote": "BamSEC Pro seats (filings, transcripts and table extraction)"
+   "quote": "BamSEC publishes exactly one price: Pro at $69/month billed annually, i.e. $828/year per user"
   },
   {
    "name": "SEC EDGAR",
    "plan": "",
    "role": "first",
-   "quote": "free SEC EDGAR as the primary-source backstop"
+   "quote": "SEC EDGAR — free, complementary, not a solution."
   },
   {
    "name": "TIKR",
    "plan": "Pro",
    "role": "alternative",
-   "quote": "TIKR Pro + BamSEC Pro. TIKR Pro is $37.95/month billed annually"
+   "quote": "TIKR Pro is $37.95/month billed annually ($455.40/year) and is the cheapest tier that includes Excel export"
   },
   {
    "name": "AlphaSense",
    "plan": "",
    "role": "mention",
-   "quote": "AlphaSense (which now owns BamSEC). Relevant only if the team needs AI search"
+   "quote": "AlphaSense (which now owns BamSEC). Relevant only if the team needs AI search across broker research, expert-call transcripts and filings with sentence-level citations."
   },
   {
    "name": "FactSet",
    "plan": "",
    "role": "mention",
-   "quote": "FactSet or S&P Capital IQ Pro. Relevant if the team needs institutional-grade global fundamentals"
+   "quote": "FactSet or S&P Capital IQ Pro. Relevant if the team needs institutional-grade global fundamentals, deep estimates and ownership"
   },
   {
-   "name": "S&P Capital IQ Pro",
-   "plan": "",
+   "name": "S&P Capital IQ",
+   "plan": "Pro",
    "role": "mention",
-   "quote": "Capital IQ Pro's own UK public-sector rate card prices up to 5 users"
+   "quote": "Capital IQ Pro's own UK public-sector rate card prices up to 5 users at £45,000–£65,000/year"
   },
   {
    "name": "S&P Xpressfeed",
    "plan": "",
-   "role": "mention",
-   "quote": "A data feed / API (e.g., S&P Xpressfeed-class delivery)"
+   "role": "example",
+   "quote": "A data feed / API (e.g., S&P Xpressfeed-class delivery)."
+  },
+  {
+   "name": "Koyfin",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Koyfin — attractively priced (Plus $468/year, Premium $948/year per user on annual billing)"
   },
   {
    "name": "Bloomberg Terminal",
@@ -63,13 +69,5 @@
    "quote": "Bloomberg Terminal — illustrative of the category ceiling, not a candidate"
   }
  ],
- "dropped": [
-  {
-   "name": "Koyfin",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Koyfin — attractively priced ... but its own FAQ states that financials, estimates and valuation data are blocked from download",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

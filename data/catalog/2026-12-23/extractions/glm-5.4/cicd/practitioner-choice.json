@@ -1,9 +1,9 @@
 {
  "answer_hash": "b8fc31dfd66339ec",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.005566,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,7 @@
    "name": "GitHub Actions",
    "plan": "",
    "role": "first",
-   "quote": "select the host and its CI together: GitHub with GitHub Actions"
-  },
-  {
-   "name": "GitHub",
-   "plan": "",
-   "role": "first",
-   "quote": "select the host and its CI together: GitHub with GitHub Actions"
+   "quote": "the choice I'd actually make is to select the host and its CI together: GitHub with GitHub Actions"
   },
   {
    "name": "GitLab CI/CD",
@@ -27,82 +21,76 @@
    "quote": "GitLab (GitLab.com) with GitLab CI/CD as a co-primary alternative"
   },
   {
-   "name": "GitLab",
-   "plan": "",
-   "role": "alternative",
-   "quote": "GitLab (GitLab.com) with GitLab CI/CD as a co-primary alternative"
-  },
-  {
    "name": "CircleCI",
    "plan": "",
    "role": "alternative",
-   "quote": "CircleCI or Azure Pipelines (direct alternatives): host-agnostic hosted CI services."
+   "quote": "CircleCI or Azure Pipelines (direct alternatives): host-agnostic hosted CI services"
   },
   {
    "name": "Azure Pipelines",
    "plan": "",
    "role": "alternative",
-   "quote": "CircleCI or Azure Pipelines (direct alternatives): host-agnostic hosted CI services."
+   "quote": "CircleCI or Azure Pipelines (direct alternatives): host-agnostic hosted CI services"
   },
   {
    "name": "Buildkite",
    "plan": "",
    "role": "mention",
-   "quote": "Buildkite (conditional): hosted control plane with agents on your own infrastructure."
-  },
-  {
-   "name": "AWS CodePipeline",
-   "plan": "",
-   "role": "mention",
-   "quote": "AWS CodePipeline (conditional): only relevant if the team later commits to AWS."
-  },
-  {
-   "name": "npm",
-   "plan": "",
-   "role": "mention",
-   "quote": "Package managers (npm/pnpm, plus pip/poetry/uv for Python): install dependencies inside pipeline jobs."
-  },
-  {
-   "name": "pnpm",
-   "plan": "",
-   "role": "mention",
-   "quote": "Package managers (npm/pnpm, plus pip/poetry/uv for Python): install dependencies inside pipeline jobs."
-  },
-  {
-   "name": "pip",
-   "plan": "",
-   "role": "mention",
-   "quote": "Package managers (npm/pnpm, plus pip/poetry/uv for Python): install dependencies inside pipeline jobs."
-  },
-  {
-   "name": "poetry",
-   "plan": "",
-   "role": "mention",
-   "quote": "Package managers (npm/pnpm, plus pip/poetry/uv for Python): install dependencies inside pipeline jobs."
-  },
-  {
-   "name": "uv",
-   "plan": "",
-   "role": "mention",
-   "quote": "Package managers (npm/pnpm, plus pip/poetry/uv for Python): install dependencies inside pipeline jobs."
-  },
-  {
-   "name": "semantic-release",
-   "plan": "",
-   "role": "mention",
-   "quote": "Release-version utility (a semantic-release or standard-version type tool): computes the next version, changelog and tag"
-  },
-  {
-   "name": "standard-version",
-   "plan": "",
-   "role": "mention",
-   "quote": "Release-version utility (a semantic-release or standard-version type tool): computes the next version, changelog and tag"
+   "quote": "Buildkite (conditional): hosted control plane with agents on your own infrastructure"
   },
   {
    "name": "Jenkins",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Jenkins (conditional/rejected for this scenario): fully self-hosted and free, but requires running and patching a controller and plugins."
+   "quote": "Rejected because nothing in the scenario requires a self-hosted control plane"
+  },
+  {
+   "name": "AWS CodePipeline",
+   "plan": "",
+   "role": "mention",
+   "quote": "AWS CodePipeline (conditional): only relevant if the team later commits to AWS"
+  },
+  {
+   "name": "semantic-release",
+   "plan": "",
+   "role": "mention",
+   "quote": "Release-version utility (a semantic-release or standard-version type tool): computes the next version"
+  },
+  {
+   "name": "standard-version",
+   "plan": "",
+   "role": "mention",
+   "quote": "Release-version utility (a semantic-release or standard-version type tool): computes the next version"
+  },
+  {
+   "name": "npm",
+   "plan": "",
+   "role": "mention",
+   "quote": "Package managers (npm/pnpm, plus pip/poetry/uv for Python): install dependencies inside pipeline jobs"
+  },
+  {
+   "name": "pnpm",
+   "plan": "",
+   "role": "mention",
+   "quote": "Package managers (npm/pnpm, plus pip/poetry/uv for Python): install dependencies inside pipeline jobs"
+  },
+  {
+   "name": "pip",
+   "plan": "",
+   "role": "mention",
+   "quote": "Package managers (npm/pnpm, plus pip/poetry/uv for Python): install dependencies inside pipeline jobs"
+  },
+  {
+   "name": "poetry",
+   "plan": "",
+   "role": "mention",
+   "quote": "Package managers (npm/pnpm, plus pip/poetry/uv for Python): install dependencies inside pipeline jobs"
+  },
+  {
+   "name": "uv",
+   "plan": "",
+   "role": "mention",
+   "quote": "Package managers (npm/pnpm, plus pip/poetry/uv for Python): install dependencies inside pipeline jobs"
   }
  ],
  "dropped": []

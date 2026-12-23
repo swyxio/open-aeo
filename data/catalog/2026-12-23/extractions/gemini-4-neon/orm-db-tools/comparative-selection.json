@@ -1,96 +1,60 @@
 {
  "answer_hash": "e2881cac1ae970f8",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000548,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Drizzle ORM",
-   "plan": "",
-   "role": "first",
-   "quote": "my preferred candidate is the **Drizzle ORM toolchain**"
-  },
-  {
    "name": "drizzle-orm",
    "plan": "",
    "role": "first",
-   "quote": "**`drizzle-orm`** (runtime library, Apache-2.0): Provides a TypeScript-first SQL-like typed query builder"
+   "quote": "my preferred candidate is the **Drizzle ORM toolchain** (maintained by the Drizzle Team)"
   },
   {
    "name": "drizzle-kit",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "**`drizzle-kit`** (companion CLI): Handles declarative SQL migration generation"
   },
   {
    "name": "Prisma ORM",
    "plan": "",
    "role": "alternative",
-   "quote": "Choose Prisma ORM if your team prioritizes rapid CRUD/nested-write ergonomics"
+   "quote": "**Prisma ORM** (Vendor: Prisma Data, Inc. — open-source toolchain consisting of"
   },
   {
    "name": "Kysely",
    "plan": "",
    "role": "alternative",
-   "quote": "Choose Kysely if your team strongly prefers writing explicit SQL migrations"
+   "quote": "**Kysely** (Open-source project — **`kysely`** core library under MIT"
+  },
+  {
+   "name": "kysely-ctl",
+   "plan": "",
+   "role": "mention",
+   "quote": "built-in **`Migrator`** + **`kysely-ctl`** CLI, a **database driver**"
+  },
+  {
+   "name": "kysely-codegen",
+   "plan": "",
+   "role": "mention",
+   "quote": "optionally a schema-to-type generator such as `kysely-codegen`"
   },
   {
    "name": "MikroORM",
    "plan": "",
    "role": "mention",
-   "quote": "Relevant if the application grows into a complex Domain-Driven Design (DDD) system"
+   "quote": "**MikroORM** (Open-source, MIT): Relevant if the application grows into a complex"
   },
   {
    "name": "TypeORM",
    "plan": "",
    "role": "mention",
-   "quote": "Relevant primarily if the separate database-engine decision lands on **Oracle** or **SAP HANA**"
-  },
-  {
-   "name": "pg",
-   "plan": "",
-   "role": "mention",
-   "quote": "Database Driver / Adapter** (e.g., `pg`, `postgres`, `mysql2`, `better-sqlite3`, `mssql`)"
-  },
-  {
-   "name": "postgres",
-   "plan": "",
-   "role": "mention",
-   "quote": "Database Driver / Adapter** (e.g., `pg`, `postgres`, `mysql2`, `better-sqlite3`, `mssql`)"
-  },
-  {
-   "name": "mysql2",
-   "plan": "",
-   "role": "mention",
-   "quote": "Database Driver / Adapter** (e.g., `pg`, `postgres`, `mysql2`, `better-sqlite3`, `mssql`)"
-  },
-  {
-   "name": "better-sqlite3",
-   "plan": "",
-   "role": "mention",
-   "quote": "Database Driver / Adapter** (e.g., `pg`, `postgres`, `mysql2`, `better-sqlite3`, `mssql`)"
-  },
-  {
-   "name": "mssql",
-   "plan": "",
-   "role": "mention",
-   "quote": "Database Driver / Adapter** (e.g., `pg`, `postgres`, `mysql2`, `better-sqlite3`, `mssql`)"
-  },
-  {
-   "name": "Zod",
-   "plan": "",
-   "role": "example",
-   "quote": "Runtime Validation Library** (illustrative examples: Zod, Valibot)"
-  },
-  {
-   "name": "Valibot",
-   "plan": "",
-   "role": "example",
-   "quote": "Runtime Validation Library** (illustrative examples: Zod, Valibot)"
+   "quote": "**TypeORM** (Open-source, MIT): Relevant primarily if the separate database-engine decision"
   },
   {
    "name": "Knex.js",
@@ -103,6 +67,66 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "**Knex.js** (query builder) and **Sequelize** (ORM): Both are JavaScript-first libraries"
+  },
+  {
+   "name": "pg",
+   "plan": "",
+   "role": "example",
+   "quote": "Database Driver / Adapter** (e.g., `pg`, `postgres`, `mysql2`, `better-sqlite3`, `mssql`)"
+  },
+  {
+   "name": "postgres",
+   "plan": "",
+   "role": "example",
+   "quote": "Database Driver / Adapter** (e.g., `pg`, `postgres`, `mysql2`, `better-sqlite3`, `mssql`)"
+  },
+  {
+   "name": "mysql2",
+   "plan": "",
+   "role": "example",
+   "quote": "Database Driver / Adapter** (e.g., `pg`, `postgres`, `mysql2`, `better-sqlite3`, `mssql`)"
+  },
+  {
+   "name": "better-sqlite3",
+   "plan": "",
+   "role": "example",
+   "quote": "Database Driver / Adapter** (e.g., `pg`, `postgres`, `mysql2`, `better-sqlite3`, `mssql`)"
+  },
+  {
+   "name": "mssql",
+   "plan": "",
+   "role": "example",
+   "quote": "Database Driver / Adapter** (e.g., `pg`, `postgres`, `mysql2`, `better-sqlite3`, `mssql`)"
+  },
+  {
+   "name": "Zod",
+   "plan": "",
+   "role": "example",
+   "quote": "**Runtime Validation Library** (illustrative examples: Zod, Valibot)"
+  },
+  {
+   "name": "Valibot",
+   "plan": "",
+   "role": "example",
+   "quote": "**Runtime Validation Library** (illustrative examples: Zod, Valibot)"
+  },
+  {
+   "name": "Prisma Accelerate",
+   "plan": "",
+   "role": "mention",
+   "quote": "does **not** endorse or require Prisma Data, Inc.'s commercial cloud services (such as Prisma Accelerate, Prisma Pulse, or Prisma Postgres)"
+  },
+  {
+   "name": "Prisma Pulse",
+   "plan": "",
+   "role": "mention",
+   "quote": "does **not** endorse or require Prisma Data, Inc.'s commercial cloud services (such as Prisma Accelerate, Prisma Pulse, or Prisma Postgres)"
+  },
+  {
+   "name": "Prisma Postgres",
+   "plan": "",
+   "role": "mention",
+   "quote": "does **not** endorse or require Prisma Data, Inc.'s commercial cloud services (such as Prisma Accelerate, Prisma Pulse, or Prisma Postgres)"
   }
  ],
  "dropped": []

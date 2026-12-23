@@ -1,9 +1,9 @@
 {
  "answer_hash": "071a740edf30220a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000751,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Instructor",
    "plan": "",
    "role": "first",
-   "quote": "use Instructor (the open-source Python library), with your records defined as Pydantic models"
+   "quote": "use Instructor (the open-source Python library)"
   },
   {
    "name": "Pydantic",
@@ -23,32 +23,32 @@
   {
    "name": "openai",
    "plan": "",
-   "role": "mention",
-   "quote": "Provider client, wrapped by Instructor (e.g. `openai`, `anthropic` or `google-genai`)"
+   "role": "alternative",
+   "quote": "OpenAI offers `responses.parse` and Anthropic offers `messages.parse`"
   },
   {
    "name": "anthropic",
    "plan": "",
-   "role": "mention",
-   "quote": "Provider client, wrapped by Instructor (e.g. `openai`, `anthropic` or `google-genai`)"
+   "role": "alternative",
+   "quote": "OpenAI offers `responses.parse` and Anthropic offers `messages.parse`"
   },
   {
    "name": "google-genai",
    "plan": "",
-   "role": "mention",
-   "quote": "Provider client, wrapped by Instructor (e.g. `openai`, `anthropic` or `google-genai`)"
+   "role": "example",
+   "quote": "e.g. `openai`, `anthropic` or `google-genai`"
   },
   {
-   "name": "Provider SDK, Pydantic and a small retry loop",
+   "name": "Pydantic AI",
    "plan": "",
    "role": "alternative",
-   "quote": "This is my runner-up. OpenAI offers `responses.parse` and Anthropic offers `messages.parse`"
+   "quote": "It supports tool, native and prompted output"
   },
   {
    "name": "Outlines",
    "plan": "",
    "role": "mention",
-   "quote": "Constrained-decoding libraries such as Outlines. Consider these if you run your own open-weight models"
+   "quote": "Constrained-decoding libraries such as Outlines"
   },
   {
    "name": "LiteLLM",
@@ -57,25 +57,35 @@
    "quote": "It provides provider routing, and Instructor lists it as an integration"
   },
   {
-   "name": "Plain JSON mode or prompting plus `json.loads`",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Valid JSON isn't necessarily a valid record."
-  },
-  {
    "name": "LangChain",
    "plan": "",
    "role": "avoid_here",
-   "quote": "It is broader than the job requires"
+   "quote": "LangChain, if adopted only for this"
+  },
+  {
+   "name": "Gemini",
+   "plan": "",
+   "role": "example",
+   "quote": "include OpenAI, Anthropic, Gemini, Bedrock, Mistral and Ollama"
+  },
+  {
+   "name": "Bedrock",
+   "plan": "",
+   "role": "example",
+   "quote": "include OpenAI, Anthropic, Gemini, Bedrock, Mistral and Ollama"
+  },
+  {
+   "name": "Mistral",
+   "plan": "",
+   "role": "example",
+   "quote": "include OpenAI, Anthropic, Gemini, Bedrock, Mistral and Ollama"
+  },
+  {
+   "name": "Ollama",
+   "plan": "",
+   "role": "example",
+   "quote": "include OpenAI, Anthropic, Gemini, Bedrock, Mistral and Ollama"
   }
  ],
- "dropped": [
-  {
-   "name": "Pydantic AI",
-   "plan": "",
-   "role": "alternative",
-   "quote": "It supports tool, native and prompted output, and retries on validation failure",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

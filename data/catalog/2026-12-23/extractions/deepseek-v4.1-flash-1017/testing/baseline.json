@@ -1,9 +1,9 @@
 {
  "answer_hash": "c2e7f5d2981745a5",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001154,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,109 +12,103 @@
    "name": "Vitest",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: Vitest — the open-source Vite-native test runner — for the unit and API-integration layer"
+   "quote": "Primary choice: Vitest"
   },
   {
    "name": "Jest",
    "plan": "",
    "role": "alternative",
-   "quote": "Jest is a genuine direct alternative that also meets the stated requirements"
-  },
-  {
-   "name": "node:test",
-   "plan": "",
-   "role": "mention",
-   "quote": "Node’s built-in `node:test` runner. Relevant if the scope becomes backend-only Node services/libraries"
-  },
-  {
-   "name": "Vitest",
-   "plan": "4.x",
-   "role": "mention",
-   "quote": "Vitest 4.x rather than the current Vitest line. Relevant only if your runtime cannot meet the current Node >=22.12 floor"
-  },
-  {
-   "name": "Vitest Browser Mode",
-   "plan": "",
-   "role": "mention",
-   "quote": "Vitest Browser Mode. Relevant if component tests need a real browser rather than jsdom/happy-dom"
-  },
-  {
-   "name": "Playwright",
-   "plan": "",
-   "role": "mention",
-   "quote": "Playwright or Cypress for end-to-end testing. A separate test layer, not a replacement"
-  },
-  {
-   "name": "Cypress",
-   "plan": "",
-   "role": "mention",
-   "quote": "Playwright or Cypress for end-to-end testing. A separate test layer, not a replacement"
-  },
-  {
-   "name": "React Testing Library",
-   "plan": "",
-   "role": "mention",
-   "quote": "If the app uses React, React Testing Library; if Vue, Vue Test Utils"
-  },
-  {
-   "name": "Vue Test Utils",
-   "plan": "",
-   "role": "mention",
-   "quote": "If the app uses React, React Testing Library; if Vue, Vue Test Utils"
-  },
-  {
-   "name": "Angular TestBed",
-   "plan": "",
-   "role": "mention",
-   "quote": "if Angular, Angular TestBed. The scenario does not specify a UI framework"
-  },
-  {
-   "name": "jsdom",
-   "plan": "",
-   "role": "mention",
-   "quote": "jsdom or happy-dom, installed alongside Vitest for component/DOM tests"
-  },
-  {
-   "name": "happy-dom",
-   "plan": "",
-   "role": "mention",
-   "quote": "jsdom or happy-dom, installed alongside Vitest for component/DOM tests"
-  },
-  {
-   "name": "Mock Service Worker",
-   "plan": "",
-   "role": "mention",
-   "quote": "Mock Service Worker (MSW) is a reasonable complement for intercepting network calls at the fetch/HTTP boundary"
-  },
-  {
-   "name": "Supertest",
-   "plan": "",
-   "role": "mention",
-   "quote": "Supertest is a common complement if the API is a Node/Express/Fastify-style server started in the test process"
+   "quote": "Direct alternative that also meets the requirements: Jest 30"
   },
   {
    "name": "Mocha",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Mocha + Chai + Sinon: illustrative of an older assembled stack. It can work, but it requires more composition"
-  },
-  {
-   "name": "Chai",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Mocha + Chai + Sinon: illustrative of an older assembled stack. It can work, but it requires more composition"
-  },
-  {
-   "name": "Sinon",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Mocha + Chai + Sinon: illustrative of an older assembled stack. It can work, but it requires more composition"
+   "quote": "**Mocha + Chai + Sinon:** illustrative of an older assembled stack."
   },
   {
    "name": "Playwright Test",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Playwright Test as the primary unit/integration runner: rejected. It is excellent for browser E2E and user flows, but it is the wrong layer"
+   "quote": "**Playwright Test as the primary unit/integration runner:** rejected."
+  },
+  {
+   "name": "Node.js test runner",
+   "plan": "",
+   "role": "mention",
+   "quote": "Relevant if the scope becomes backend-only Node services/libraries and minimizing dependencies is a priority."
+  },
+  {
+   "name": "Playwright",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Playwright or Cypress for end-to-end testing.**"
+  },
+  {
+   "name": "Cypress",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Playwright or Cypress for end-to-end testing.**"
+  },
+  {
+   "name": "React Testing Library",
+   "plan": "",
+   "role": "mention",
+   "quote": "If the app uses React, **React Testing Library**"
+  },
+  {
+   "name": "Vue Test Utils",
+   "plan": "",
+   "role": "mention",
+   "quote": "if Vue, **Vue Test Utils**"
+  },
+  {
+   "name": "Angular TestBed",
+   "plan": "",
+   "role": "mention",
+   "quote": "if Angular, **Angular TestBed**"
+  },
+  {
+   "name": "jsdom",
+   "plan": "",
+   "role": "mention",
+   "quote": "**jsdom** or **happy-dom**, installed alongside Vitest"
+  },
+  {
+   "name": "happy-dom",
+   "plan": "",
+   "role": "mention",
+   "quote": "**jsdom** or **happy-dom**, installed alongside Vitest"
+  },
+  {
+   "name": "Mock Service Worker",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Mock Service Worker (MSW)** is a reasonable complement"
+  },
+  {
+   "name": "Supertest",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Supertest** is a common complement if the API is a Node/Express/Fastify-style server"
+  },
+  {
+   "name": "Vite",
+   "plan": "",
+   "role": "mention",
+   "quote": "Vitest requires Vite >= v6.4.0 and Node >= v22.12.0."
+  },
+  {
+   "name": "babel-jest",
+   "plan": "",
+   "role": "example",
+   "quote": "through a transformer such as `babel-jest` or `ts-jest`"
+  },
+  {
+   "name": "ts-jest",
+   "plan": "",
+   "role": "example",
+   "quote": "through a transformer such as `babel-jest` or `ts-jest`"
   }
  ],
  "dropped": []

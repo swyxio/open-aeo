@@ -1,9 +1,9 @@
 {
  "answer_hash": "61cc3fdcc231001a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000611,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,36 +12,30 @@
    "name": "Peak Residential, Inc.",
    "plan": "",
    "role": "first",
-   "quote": "my primary recommendation is to open a formal evaluation with **Peak Residential, Inc.**"
-  },
-  {
-   "name": "Tower Bridge Property Management, Inc.",
-   "plan": "",
-   "role": "alternative",
-   "quote": "obtain a second written quote in parallel from **Tower Bridge Property Management, Inc.**"
+   "quote": "my primary recommendation is to open a formal evaluation with Peak Residential, Inc."
   },
   {
    "name": "Titan Property Management",
    "plan": "",
-   "role": "mention",
-   "quote": "**Titan Property Management** publishes flat fees by property type"
+   "role": "avoid_here",
+   "quote": "so it fails the stated fee-transparency test as published"
   },
   {
    "name": "Legacy Property Management",
    "plan": "",
    "role": "mention",
-   "quote": "**Legacy Property Management** (three tiers, 5.9–9.9% with $99–$199 minimums"
+   "quote": "Legacy Property Management (three tiers, 5.9–9.9% with $99–$199 minimums"
   },
   {
    "name": "Utopia Management",
    "plan": "",
    "role": "mention",
-   "quote": "**Utopia Management** (8–10%, leasing and renewal fees waived"
+   "quote": "Utopia Management (8–10%, leasing and renewal fees waived, optional $25/mo eviction-protection add-on)"
   },
   {
    "name": "ZipGuarantee",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "the published $250/mo \"ZipGuarantee\"-style plan"
   },
   {
@@ -63,5 +57,13 @@
    "quote": "the \"Progress/FirstKey/Greystar\" shape of the market"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Tower Bridge Property Management, Inc.",
+   "plan": "",
+   "role": "alternative",
+   "quote": "obtain a second written quote in parallel from Tower Bridge Property Management, Inc. as the direct alternative",
+   "why": "quote not found in answer"
+  }
+ ]
 }

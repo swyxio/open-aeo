@@ -1,9 +1,9 @@
 {
  "answer_hash": "b843e584931818b3",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000478,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,16 +15,16 @@
    "quote": "**Daily Video SDK** is the transport and session offering I would choose for this job."
   },
   {
-   "name": "LiveKit Cloud",
-   "plan": "",
+   "name": "LiveKit",
+   "plan": "Cloud",
    "role": "alternative",
-   "quote": "**LiveKit Cloud rooms / WebRTC transport.** LiveKit documents rooms as sessions, JWT grants"
+   "quote": "For 100 concurrent sessions this is viable on a paid plan"
   },
   {
    "name": "Agora RTC",
    "plan": "",
    "role": "alternative",
-   "quote": "**Agora RTC / Voice Calling.** Agora sells RTC channels, tokens, and browser/native SDKs as a transport product"
+   "quote": "Agora sells RTC channels, tokens, and browser/native SDKs as a transport product"
   },
   {
    "name": "Cloudflare RealtimeKit",
@@ -35,14 +35,14 @@
   {
    "name": "100ms",
    "plan": "",
-   "role": "alternative",
-   "quote": "**100ms.** Search results show audio rooms, conferencing minutes"
+   "role": "mention",
+   "quote": "It is a conferencing transport that could work, with less voice-assistant session evidence in the sources I opened."
   },
   {
-   "name": "LiveKit server",
+   "name": "Cloudflare Realtime SFU",
    "plan": "",
    "role": "mention",
-   "quote": "**Self-hosted LiveKit server.** Relevant if media must stay on infrastructure the team operates"
+   "quote": "**Cloudflare Realtime SFU.** Relevant if the team wants lower-level publish/subscribe control"
   },
   {
    "name": "Twilio Voice JavaScript SDK",
@@ -57,16 +57,22 @@
    "quote": "Twilio says Video remains a standalone product after reversing an earlier end-of-life plan."
   },
   {
-   "name": "Cloudflare Realtime SFU",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Cloudflare Realtime SFU.** Relevant if the team wants lower-level publish/subscribe control"
-  },
-  {
    "name": "Daily Pipecat Cloud",
    "plan": "",
    "role": "mention",
    "quote": "**Daily Pipecat Cloud.** Relevant only if the later agent-framework decision also wants Daily to host agents."
+  },
+  {
+   "name": "Pipecat",
+   "plan": "",
+   "role": "mention",
+   "quote": "Pipecat’s Daily transport documents VAD as necessary for interruptions; that belongs to the agent framework"
+  },
+  {
+   "name": "LiveKit Agents",
+   "plan": "",
+   "role": "mention",
+   "quote": "Rooms can be used without LiveKit Agents."
   },
   {
    "name": "Krisp",
@@ -77,14 +83,14 @@
   {
    "name": "Amazon Chime SDK",
    "plan": "",
-   "role": "mention",
-   "quote": "**Illustrative only:** Amazon Chime SDK still ships a browser meetings SDK."
+   "role": "avoid_here",
+   "quote": "I would not select it without a fresh bake-off."
   },
   {
    "name": "Azure Communication Services",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Azure Communication Services as a new standalone buy. Microsoft documentation states that beginning October 23, 2026"
+   "quote": "Azure Communication Services as a new standalone buy."
   },
   {
    "name": "mediasoup",
@@ -99,5 +105,13 @@
    "quote": "Building mediasoup, Janus, or a custom SFU for 100 sessions."
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Agora Conversational AI Engine",
+   "plan": "",
+   "role": "mention",
+   "quote": "sold separately from its Conversational AI Engine",
+   "why": "quote not found in answer"
+  }
+ ]
 }

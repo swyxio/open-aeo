@@ -1,42 +1,24 @@
 {
  "answer_hash": "b67d91557133de8a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.004713,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Stripe Payments",
+   "name": "Stripe",
    "plan": "",
    "role": "first",
-   "quote": "Stripe Payments (standard processing — not Managed Payments), implemented as Stripe Checkout / Payment Links"
+   "quote": "I'd take Stripe as the single primary choice if forced to pick one."
   },
   {
-   "name": "PayPal Checkout",
-   "plan": "",
+   "name": "PayPal",
+   "plan": "PayPal Checkout",
    "role": "alternative",
    "quote": "PayPal Checkout — add as a second button, co-primary in one case."
-  },
-  {
-   "name": "Braintree",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Braintree — the direct alternative if you're building the checkout in code."
-  },
-  {
-   "name": "Stripe Checkout",
-   "plan": "",
-   "role": "mention",
-   "quote": "Stripe Checkout/Payment Links gives a hosted page and handles card data"
-  },
-  {
-   "name": "Stripe Payment Links",
-   "plan": "",
-   "role": "mention",
-   "quote": "Stripe Checkout/Payment Links gives a hosted page and handles card data"
   },
   {
    "name": "Stripe Tax",
@@ -45,34 +27,10 @@
    "quote": "Stripe Tax is a complementary add-on to that same Stripe account"
   },
   {
-   "name": "Stripe ACH Direct Debit",
+   "name": "Braintree",
    "plan": "",
-   "role": "mention",
-   "quote": "Stripe ACH Direct Debit is 0.8% capped at $5"
-  },
-  {
-   "name": "Stripe Invoicing",
-   "plan": "",
-   "role": "mention",
-   "quote": "Payment Links (one shared link), a Checkout session created per application, or Invoicing"
-  },
-  {
-   "name": "Venmo",
-   "plan": "",
-   "role": "mention",
-   "quote": "it bundles PayPal/Venmo on the same integration"
-  },
-  {
-   "name": "Paddle",
-   "plan": "",
-   "role": "mention",
-   "quote": "Switch to Paddle or Stripe Managed Payments only if you'll sell application-adjacent digital goods"
-  },
-  {
-   "name": "Stripe Managed Payments",
-   "plan": "",
-   "role": "mention",
-   "quote": "Switch to Paddle or Stripe Managed Payments only if you'll sell application-adjacent digital goods"
+   "role": "alternative",
+   "quote": "Braintree — the direct alternative if you're building the checkout in code."
   },
   {
    "name": "Helcim",
@@ -87,28 +45,40 @@
    "quote": "Adyen interchange++ + 0.60% + $0.13 with a minimum invoice"
   },
   {
-   "name": "Stripe Billing",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Stripe Billing's 0.7% of volume is avoidable"
-  },
-  {
-   "name": "Stripe Connect",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Stripe Connect | That's marketplace/split payouts to third parties."
-  },
-  {
    "name": "Square",
    "plan": "",
    "role": "avoid_here",
    "quote": "Square becomes relevant only if you also take fees at a counter."
   },
   {
-   "name": "Lemon Squeezy",
+   "name": "Paddle",
    "plan": "",
    "role": "avoid_here",
+   "quote": "Paddle lists 5% + $0.50"
+  },
+  {
+   "name": "Stripe Managed Payments",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Stripe Managed Payments adds 3.5% on top of normal processing"
+  },
+  {
+   "name": "Lemon Squeezy",
+   "plan": "",
+   "role": "avoid",
    "quote": "Lemon Squeezy is no longer accepting new sign-ups and shuts down 31 March 2027"
+  },
+  {
+   "name": "Stripe Connect",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "That's marketplace/split payouts to third parties."
+  },
+  {
+   "name": "Stripe Billing",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Stripe Billing's 0.7% of volume is avoidable"
   },
   {
    "name": "Authorize.net",

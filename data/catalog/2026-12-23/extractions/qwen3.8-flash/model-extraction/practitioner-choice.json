@@ -1,9 +1,9 @@
 {
  "answer_hash": "6e4819251db7118f",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000822,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,7 @@
    "name": "GPT-6 Luna",
    "plan": "",
    "role": "first",
-   "quote": "Model | **GPT-6 Luna**, model ID `gpt-6-luna` (default snapshot)"
-  },
-  {
-   "name": "OpenAI Batch API",
-   "plan": "",
-   "role": "first",
-   "quote": "**OpenAI Batch API** (`/v1/batches`) | Endpoint/processing mode on the *same* model"
+   "quote": "**GPT-6 Luna** (`gpt-6-luna`) | Model from OpenAI"
   },
   {
    "name": "Claude Haiku 5.5",
@@ -27,19 +21,25 @@
    "quote": "**Claude Haiku 5.5** (`claude-haiku-5-5`), **Anthropic** — proprietary, closed weights"
   },
   {
+   "name": "OpenAI Batch API",
+   "plan": "",
+   "role": "mention",
+   "quote": "**OpenAI Batch API** (`/v1/batches`) | Endpoint/processing mode on the *same* model"
+  },
+  {
+   "name": "Amazon Bedrock",
+   "plan": "",
+   "role": "mention",
+   "quote": "Verified alternate endpoint for the **same** model: **Amazon Bedrock**"
+  },
+  {
    "name": "Gemini 3.8 Flash",
    "plan": "",
    "role": "mention",
    "quote": "**Gemini 3.8 Flash** (Google, closed) — the accuracy ceiling in the cheap tier"
   },
   {
-   "name": "Gemini 3.1 Flash-Lite",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Gemini 3.1 / 3.5 Flash-Lite** (Google) — if you must be on Google Cloud"
-  },
-  {
-   "name": "Gemini 3.5 Flash-Lite",
+   "name": "Gemini 3.1 / 3.5 Flash-Lite",
    "plan": "",
    "role": "mention",
    "quote": "**Gemini 3.1 / 3.5 Flash-Lite** (Google) — if you must be on Google Cloud"
@@ -51,64 +51,10 @@
    "quote": "**Ministral 3 14B** (`ministral-14b-2512`), **Mistral AI** — the strongest *open-weight* path"
   },
   {
-   "name": "DeepSeek V4.1 Flash",
+   "name": "DigitalOcean",
    "plan": "",
    "role": "mention",
-   "quote": "**DeepSeek V4.1 Flash** (open weights) — cheapest raw tokens"
-  },
-  {
-   "name": "Qwen3",
-   "plan": "",
-   "role": "mention",
-   "quote": "Qwen3 is Apache 2.0 across its open series and advertises 119 languages"
-  },
-  {
-   "name": "gpt-5-nano",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**`gpt-5-nano`** ($0.05/$0.40, cheapest on paper): deprecated with shutdown listed for **Dec 11, 2026**"
-  },
-  {
-   "name": "gemini-2.5-flash-lite",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Do not build on `gemini-2.5-flash-lite`"
-  },
-  {
-   "name": "gpt-6.2-astra",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Frontier tiers** (`gpt-6.2/6.3-astra`, `gpt-6-sol`, Claude Opus/Fable, Gemini 4 Argon): passed this task identically at up to **101× the cost**"
-  },
-  {
-   "name": "gpt-6.3-astra",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Frontier tiers** (`gpt-6.2/6.3-astra`, `gpt-6-sol`, Claude Opus/Fable, Gemini 4 Argon): passed this task identically at up to **101× the cost**"
-  },
-  {
-   "name": "gpt-6-sol",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Frontier tiers** (`gpt-6.2/6.3-astra`, `gpt-6-sol`, Claude Opus/Fable, Gemini 4 Argon): passed this task identically at up to **101× the cost**"
-  },
-  {
-   "name": "Claude Opus",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Frontier tiers** (`gpt-6.2/6.3-astra`, `gpt-6-sol`, Claude Opus/Fable, Gemini 4 Argon): passed this task identically at up to **101× the cost**"
-  },
-  {
-   "name": "Claude Fable",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Frontier tiers** (`gpt-6.2/6.3-astra`, `gpt-6-sol`, Claude Opus/Fable, Gemini 4 Argon): passed this task identically at up to **101× the cost**"
-  },
-  {
-   "name": "Gemini 4 Argon",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Frontier tiers** (`gpt-6.2/6.3-astra`, `gpt-6-sol`, Claude Opus/Fable, Gemini 4 Argon): passed this task identically at up to **101× the cost**"
+   "quote": "same price at AWS Bedrock and DigitalOcean"
   },
   {
    "name": "gpt-oss-120b",
@@ -117,34 +63,46 @@
    "quote": "**Groq-hosted `gpt-oss-120b` / Qwen 3.8 27B** — latency outliers (0.21–0.68 s)"
   },
   {
-   "name": "Qwen 3.8 27B",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Groq-hosted `gpt-oss-120b` / Qwen 3.8 27B** — latency outliers (0.21–0.68 s)"
-  },
-  {
-   "name": "Apache Airflow providers-common-ai",
-   "plan": "",
-   "role": "example",
-   "quote": "Orchestration products named in the searches (Apache Airflow's `providers-common-ai` LLM task, n8n, Kestra, API Gateway/SQS/Lambda patterns)"
-  },
-  {
-   "name": "n8n",
-   "plan": "",
-   "role": "example",
-   "quote": "Orchestration products named in the searches (Apache Airflow's `providers-common-ai` LLM task, n8n, Kestra, API Gateway/SQS/Lambda patterns)"
-  },
-  {
-   "name": "Kestra",
-   "plan": "",
-   "role": "example",
-   "quote": "Orchestration products named in the searches (Apache Airflow's `providers-common-ai` LLM task, n8n, Kestra, API Gateway/SQS/Lambda patterns)"
-  },
-  {
    "name": "OpenRouter",
    "plan": "",
    "role": "mention",
    "quote": "**An optional router (OpenRouter or similar) — as an availability hedge, not a quality lever.**"
+  },
+  {
+   "name": "DeepSeek V4.1 Flash",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**DeepSeek V4.1 Flash** (open weights) — cheapest raw tokens"
+  },
+  {
+   "name": "Qwen3",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Qwen open-weight route** — Qwen3 is Apache 2.0 across its open series"
+  },
+  {
+   "name": "gpt-5-nano",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**`gpt-5-nano`** ($0.05/$0.40, cheapest on paper): deprecated with shutdown listed"
+  },
+  {
+   "name": "gemini-2.5-flash-lite",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Do not build on `gemini-2.5-flash-lite`: Google now **restricts 2.5 models to accounts that have actively used them**"
+  },
+  {
+   "name": "Claude Fable 5.1",
+   "plan": "",
+   "role": "example",
+   "quote": "Claude Fable 5.1 $4.74 vs Haiku 5.5 $0.05 per 1,000 calls"
+  },
+  {
+   "name": "Apache Airflow",
+   "plan": "",
+   "role": "example",
+   "quote": "**Orchestration products named in the searches (Apache Airflow's `providers-common-ai` LLM task, n8n, Kestra"
   }
  ],
  "dropped": []

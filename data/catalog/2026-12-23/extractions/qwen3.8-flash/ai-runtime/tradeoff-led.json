@@ -1,9 +1,9 @@
 {
  "answer_hash": "1ba3973bc4fd1b3f",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.002698,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,118 +12,104 @@
    "name": "Temporal Cloud",
    "plan": "Developer",
    "role": "first",
-   "quote": "Primary choice: Temporal Cloud (vendor: Temporal; offering: Temporal Cloud"
+   "quote": "Temporal Cloud's Developer plan is $0/month base, billed on Actions ($50/M)"
   },
   {
    "name": "Temporal Python SDK",
    "plan": "",
    "role": "mention",
-   "quote": "driven from the Temporal Python SDK, with your agent code running in worker processes you host"
+   "quote": "driven from the Temporal Python SDK"
+  },
+  {
+   "name": "Cloudflare Workflows",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Cloudflare Workflows — I'd put this as the genuine co‑primary"
   },
   {
    "name": "AWS Step Functions",
    "plan": "Standard",
    "role": "alternative",
-   "quote": "AWS Step Functions (Standard) + Lambda** is the other direct alternative with the strongest semantics on paper"
+   "quote": "AWS Step Functions (Standard) + Lambda is the other direct alternative"
   },
   {
    "name": "Restate Cloud",
    "plan": "",
    "role": "alternative",
-   "quote": "Restate Cloud is fully managed, free to start with 100k durable actions/month, has a Python SDK"
+   "quote": "Restate Cloud and Inngest are the same category as Temporal"
   },
   {
    "name": "Inngest",
    "plan": "",
    "role": "alternative",
-   "quote": "Inngest's Python `ctx.step.wait_for_event(...)` suspends the run with no held worker"
-  },
-  {
-   "name": "AWS Durable Execution SDK",
-   "plan": "",
-   "role": "mention",
-   "quote": "AWS also now ships a **Durable Execution SDK / Lambda durable functions** with Python and documented HITL callbacks"
-  },
-  {
-   "name": "LangGraph",
-   "plan": "",
-   "role": "mention",
-   "quote": "LangGraph + LangSmith Agent Server / LangSmith Deployment** becomes the right pick if the requirements shift toward"
+   "quote": "Restate Cloud and Inngest are the same category as Temporal"
   },
   {
    "name": "LangSmith Agent Server",
    "plan": "",
    "role": "mention",
-   "quote": "LangSmith Agent Server / LangSmith Deployment** becomes the right pick if the requirements shift toward"
-  },
-  {
-   "name": "Temporal Serverless Workers",
-   "plan": "",
-   "role": "mention",
-   "quote": "the same platform supports workers on AWS Lambda, GCP Cloud Run, or Amazon Bedrock AgentCore Runtime as \"Serverless Workers\""
-  },
-  {
-   "name": "Amazon Bedrock AgentCore",
-   "plan": "",
-   "role": "mention",
-   "quote": "Amazon Bedrock AgentCore** as a suite answer (its differentiators — code interpreter, browser, gateway — are for needs you don't have"
+   "quote": "LangGraph + LangSmith Agent Server / LangSmith Deployment becomes the right pick"
   },
   {
    "name": "Azure Durable Functions",
    "plan": "",
    "role": "mention",
-   "quote": "Azure Durable Functions** (only if an Azure commitment appears"
+   "quote": "Azure Durable Functions (only if an Azure commitment appears"
   },
   {
-   "name": "Temporal (self-hosted)",
+   "name": "AWS Durable Execution SDK",
    "plan": "",
    "role": "mention",
-   "quote": "self-hosted Temporal or self-hosted Restate** (only if data residency forbids putting approval metadata in a vendor's cloud"
+   "quote": "ships a Durable Execution SDK / Lambda durable functions with Python and documented HITL callbacks"
   },
   {
-   "name": "Restate (self-hosted)",
+   "name": "Amazon Bedrock AgentCore",
    "plan": "",
    "role": "mention",
-   "quote": "self-hosted Temporal or self-hosted Restate** (only if data residency forbids putting approval metadata in a vendor's cloud"
+   "quote": "Amazon Bedrock AgentCore as a suite answer"
   },
   {
    "name": "Apache Airflow",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Apache Airflow / Prefect-class schedulers.** Illustrative mismatch: they are DAG/task schedulers"
+   "quote": "Apache Airflow / Prefect-class schedulers"
   },
   {
    "name": "Prefect",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Apache Airflow / Prefect-class schedulers.** Illustrative mismatch: they are DAG/task schedulers"
-  },
-  {
-   "name": "Bedrock AgentCore Code Interpreter",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Code-sandbox or model-provider products** (Bedrock AgentCore Code Interpreter, E2B, Modal-style sandboxes) — explicitly **not selected**"
+   "quote": "Apache Airflow / Prefect-class schedulers"
   },
   {
    "name": "E2B",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Code-sandbox or model-provider products** (Bedrock AgentCore Code Interpreter, E2B, Modal-style sandboxes) — explicitly **not selected**"
+   "role": "example",
+   "quote": "Bedrock AgentCore Code Interpreter, E2B, Modal-style sandboxes"
   },
   {
-   "name": "Modal",
+   "name": "AWS Lambda",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Code-sandbox or model-provider products** (Bedrock AgentCore Code Interpreter, E2B, Modal-style sandboxes) — explicitly **not selected**"
+   "role": "example",
+   "quote": "workers on AWS Lambda, GCP Cloud Run"
+  },
+  {
+   "name": "GCP Cloud Run",
+   "plan": "",
+   "role": "example",
+   "quote": "workers on AWS Lambda, GCP Cloud Run"
+  },
+  {
+   "name": "PostgreSQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "A Postgres (or your system of record) \"proposal\" + \"operation\" table"
+  },
+  {
+   "name": "OpenTelemetry",
+   "plan": "",
+   "role": "mention",
+   "quote": "Observability (OpenTelemetry / vendor UI)"
   }
  ],
- "dropped": [
-  {
-   "name": "Cloudflare Workflows",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Cloudflare Workflows** — I'd put this as the genuine co-primary if \"low operating effort\" is read as",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

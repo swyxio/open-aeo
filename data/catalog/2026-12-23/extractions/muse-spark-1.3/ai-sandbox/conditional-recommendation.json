@@ -1,9 +1,9 @@
 {
  "answer_hash": "021362d7c11342b6",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.002192,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,13 @@
    "name": "E2B Sandboxes",
    "plan": "",
    "role": "first",
-   "quote": "my **preferred candidate is:**\n\n- **Vendor:** E2B\n- **Offering:** E2B Sandboxes"
+   "quote": "E2B Sandboxes, used through its code-execution / code-interpreter template and SDK"
   },
   {
    "name": "Modal Sandboxes",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative: meets current requirements\n\n**Vendor:** Modal  \n**Offering:** Modal Sandboxes"
+   "quote": "Modal offers programmable sandboxes with custom images, timeouts, concurrent execution, and network/filesystem controls"
   },
   {
    "name": "Firecracker",
@@ -37,6 +37,18 @@
    "plan": "",
    "role": "mention",
    "quote": "self-managed Firecracker, gVisor, or Kata Containers in your own account/VPC"
+  },
+  {
+   "name": "Jupyter",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Executing model-generated code in a persistent shared Jupyter server, long-lived VM"
+  },
+  {
+   "name": "Docker",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "plain shared-host Docker container without per-run microVM/virtualization isolation"
   }
  ],
  "dropped": []

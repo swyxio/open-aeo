@@ -1,9 +1,9 @@
 {
  "answer_hash": "eaf95163fe62b80b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000641,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,61 +12,61 @@
    "name": "PostgreSQL",
    "plan": "",
    "role": "first",
-   "quote": "**Engine: PostgreSQL.** It is a single, complete choice for the stated job"
+   "quote": "Engine: PostgreSQL. It is a single, complete choice for the stated job"
   },
   {
    "name": "MySQL",
    "plan": "",
    "role": "alternative",
-   "quote": "**MySQL (direct alternative):** Also meets the current requirements."
+   "quote": "MySQL (direct alternative): Also meets the current requirements."
   },
   {
    "name": "SQLite",
    "plan": "",
    "role": "avoid_here",
-   "quote": "unsuitable as the primary store for a multi-user web app, though fine for tests"
+   "quote": "SQLite (conditional/future): Durable and transactional, but designed for single-writer use; unsuitable as the primary store"
   },
   {
    "name": "CockroachDB",
    "plan": "",
    "role": "mention",
-   "quote": "Become relevant only if you need multi-region write scalability or very high availability across regions."
+   "quote": "CockroachDB, TiDB, YugabyteDB (conditional): Become relevant only if you need multi-region write scalability"
   },
   {
    "name": "TiDB",
    "plan": "",
    "role": "mention",
-   "quote": "Become relevant only if you need multi-region write scalability or very high availability across regions."
+   "quote": "CockroachDB, TiDB, YugabyteDB (conditional): Become relevant only if you need multi-region write scalability"
   },
   {
    "name": "YugabyteDB",
    "plan": "",
    "role": "mention",
-   "quote": "Become relevant only if you need multi-region write scalability or very high availability across regions."
+   "quote": "CockroachDB, TiDB, YugabyteDB (conditional): Become relevant only if you need multi-region write scalability"
   },
   {
    "name": "MongoDB",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**MongoDB or other document stores (rejected for the stated job):**"
+   "quote": "MongoDB or other document stores (rejected for the stated job): They can store documents transactionally"
   },
   {
    "name": "Clickhouse",
    "plan": "",
-   "role": "mention",
-   "quote": "Analytics warehouses, caches and offline engines (e.g., Clickhouse, Redis, Spark): Complementary components only, not substitutes."
+   "role": "example",
+   "quote": "Analytics warehouses, caches and offline engines (e.g., Clickhouse, Redis, Spark): Complementary components only"
   },
   {
    "name": "Redis",
    "plan": "",
-   "role": "mention",
-   "quote": "Analytics warehouses, caches and offline engines (e.g., Clickhouse, Redis, Spark): Complementary components only, not substitutes."
+   "role": "example",
+   "quote": "Analytics warehouses, caches and offline engines (e.g., Clickhouse, Redis, Spark): Complementary components only"
   },
   {
    "name": "Spark",
    "plan": "",
-   "role": "mention",
-   "quote": "Analytics warehouses, caches and offline engines (e.g., Clickhouse, Redis, Spark): Complementary components only, not substitutes."
+   "role": "example",
+   "quote": "Analytics warehouses, caches and offline engines (e.g., Clickhouse, Redis, Spark): Complementary components only"
   },
   {
    "name": "Amazon RDS",
@@ -75,7 +75,7 @@
    "quote": "managed offerings (Amazon RDS/Aurora PostgreSQL, Google Cloud SQL, Azure Database for PostgreSQL, Neon, Supabase, Crunchy Bridge) are widely available"
   },
   {
-   "name": "Aurora PostgreSQL",
+   "name": "Amazon Aurora",
    "plan": "",
    "role": "example",
    "quote": "managed offerings (Amazon RDS/Aurora PostgreSQL, Google Cloud SQL, Azure Database for PostgreSQL, Neon, Supabase, Crunchy Bridge) are widely available"
@@ -113,13 +113,13 @@
   {
    "name": "Flyway",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "any standard tool (e.g., framework-native or Flyway/Liquibase-style) works with PostgreSQL"
   },
   {
    "name": "Liquibase",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "any standard tool (e.g., framework-native or Flyway/Liquibase-style) works with PostgreSQL"
   }
  ],

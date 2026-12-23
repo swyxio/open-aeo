@@ -1,9 +1,9 @@
 {
  "answer_hash": "104437b7fa7d27bc",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000221,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,22 +15,40 @@
    "quote": "Choose Hugging Face Inference Endpoints, the dedicated product, running your selected model"
   },
   {
-   "name": "vLLM",
-   "plan": "",
-   "role": "mention",
-   "quote": "vLLM is an engine option inside it"
-  },
-  {
    "name": "Hugging Face Inference Providers",
    "plan": "",
    "role": "avoid_here",
-   "quote": "This is not Hugging Face's separate Inference Providers, which sells API access"
+   "quote": "This is not Hugging Face's separate *Inference Providers*, which sells API access to models hosted by others."
+  },
+  {
+   "name": "vLLM",
+   "plan": "",
+   "role": "mention",
+   "quote": "running your selected model on its built-in vLLM engine"
+  },
+  {
+   "name": "SGLang",
+   "plan": "",
+   "role": "example",
+   "quote": "vLLM, SGLang and llama.cpp are"
+  },
+  {
+   "name": "llama.cpp",
+   "plan": "",
+   "role": "example",
+   "quote": "vLLM, SGLang and llama.cpp are"
+  },
+  {
+   "name": "Hugging Face Hub",
+   "plan": "",
+   "role": "mention",
+   "quote": "You deploy from a Hugging Face Hub repository"
   },
   {
    "name": "Baseten Dedicated Inference",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative: Baseten Dedicated Inference (provider: Baseten). This is my runner-up."
+   "quote": "Direct alternative: Baseten Dedicated Inference (provider: Baseten)."
   },
   {
    "name": "Modal",
@@ -43,19 +61,15 @@
    "plan": "",
    "role": "mention",
    "quote": "Conditional: Amazon Bedrock Custom Model Import (provider: AWS)."
-  },
-  {
-   "name": "Self-managed vLLM on cloud GPUs or Kubernetes",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-managed vLLM on cloud GPUs or Kubernetes: too much operating work."
-  },
-  {
-   "name": "Per-token model APIs",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Per-token model APIs: a different purchase, as explained above."
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "AWS PrivateLink",
+   "plan": "",
+   "role": "mention",
+   "quote": "Use AWS PrivateLink on this same product",
+   "why": "quote not found in answer"
+  }
+ ]
 }

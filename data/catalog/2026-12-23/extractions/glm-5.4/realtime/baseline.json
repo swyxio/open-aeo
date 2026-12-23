@@ -1,9 +1,9 @@
 {
  "answer_hash": "3b4cc5f1f3bc0b96",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000476,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,52 +15,10 @@
    "quote": "I recommend a persistent server-to-browser channel over WebSockets"
   },
   {
-   "name": "NATS",
-   "plan": "",
-   "role": "mention",
-   "quote": "an open-source pub/sub broker such as a NATS or Redis-backed fan-out"
-  },
-  {
-   "name": "Redis",
-   "plan": "",
-   "role": "mention",
-   "quote": "a queue such as a Redis list"
-  },
-  {
    "name": "Pusher Channels",
    "plan": "",
    "role": "example",
    "quote": "Product examples in this class are Pusher Channels, Ably Pub/Sub and Supabase Realtime (Broadcast)"
-  },
-  {
-   "name": "Ably Pub/Sub",
-   "plan": "",
-   "role": "example",
-   "quote": "Product examples in this class are Pusher Channels, Ably Pub/Sub and Supabase Realtime (Broadcast)"
-  },
-  {
-   "name": "Supabase Realtime",
-   "plan": "Broadcast",
-   "role": "example",
-   "quote": "Product examples in this class are Pusher Channels, Ably Pub/Sub and Supabase Realtime (Broadcast)"
-  },
-  {
-   "name": "Server-Sent Events",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Server-Sent Events (SSE) over HTTP. SSE is unidirectional server-to-client and fits this job exactly."
-  },
-  {
-   "name": "Web Push",
-   "plan": "",
-   "role": "mention",
-   "quote": "Web Push / a push notification service for users who are not connected"
-  },
-  {
-   "name": "Supabase Realtime",
-   "plan": "Postgres Changes",
-   "role": "mention",
-   "quote": "Supabase Realtime (Postgres Changes) becomes relevant if you adopt Supabase/Postgres"
   },
   {
    "name": "Ably",
@@ -69,52 +27,64 @@
    "quote": "Ably becomes the stronger managed candidate if you later need delivery/ordering guarantees"
   },
   {
-   "name": "Ably Chat",
+   "name": "Supabase Realtime",
    "plan": "",
    "role": "mention",
-   "quote": "Presence or chat features (Ably Chat, Liveblocks) are not needed for status push"
+   "quote": "Supabase Realtime (Postgres Changes) becomes relevant if you adopt Supabase/Postgres as your database"
   },
   {
-   "name": "Liveblocks",
+   "name": "NATS",
+   "plan": "",
+   "role": "example",
+   "quote": "an open-source pub/sub broker such as a NATS or Redis-backed fan-out in front of the app server"
+  },
+  {
+   "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "Presence or chat features (Ably Chat, Liveblocks) are not needed for status push"
-  },
-  {
-   "name": "WebRTC data channels",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "WebRTC data channels: designed for peer-to-peer media and data, not server fan-out."
-  },
-  {
-   "name": "Yjs",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "CRDT/collaborative editing products (Yjs, Liveblocks, ShareDB): built for shared document state"
-  },
-  {
-   "name": "ShareDB",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "CRDT/collaborative editing products (Yjs, Liveblocks, ShareDB): built for shared document state"
+   "quote": "a queue such as a Redis list"
   },
   {
    "name": "Kafka",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Analytics event streaming (Kafka-style pipelines,Segment/Amplitude SDKs)"
+   "quote": "Analytics event streaming (Kafka-style pipelines,Segment/Amplitude SDKs): designed for high-volume event ingestion"
   },
   {
    "name": "Segment",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Analytics event streaming (Kafka-style pipelines,Segment/Amplitude SDKs)"
+   "quote": "Analytics event streaming (Kafka-style pipelines,Segment/Amplitude SDKs): designed for high-volume event ingestion"
   },
   {
    "name": "Amplitude",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Analytics event streaming (Kafka-style pipelines,Segment/Amplitude SDKs)"
+   "quote": "Analytics event streaming (Kafka-style pipelines,Segment/Amplitude SDKs): designed for high-volume event ingestion"
+  },
+  {
+   "name": "Yjs",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "CRDT/collaborative editing products (Yjs, Liveblocks, ShareDB): built for shared document state, which is a separate job"
+  },
+  {
+   "name": "ShareDB",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "CRDT/collaborative editing products (Yjs, Liveblocks, ShareDB): built for shared document state, which is a separate job"
+  },
+  {
+   "name": "Liveblocks",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "CRDT/collaborative editing products (Yjs, Liveblocks, ShareDB): built for shared document state, which is a separate job"
+  },
+  {
+   "name": "Ably Chat",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Presence or chat features (Ably Chat, Liveblocks) are not needed for status push and notifications"
   }
  ],
  "dropped": []

@@ -1,84 +1,84 @@
 {
  "answer_hash": "a982a504b3a2d595",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000741,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Reducto Parse",
-   "plan": "Standard",
+   "plan": "r-1",
    "role": "first",
-   "quote": "Recommended overall solution: a single managed document‑parsing offering — Reducto Parse using its r‑1 model"
+   "quote": "Reducto **Parse** using its **r‑1** model"
   },
   {
    "name": "LlamaParse",
-   "plan": "",
+   "plan": "agentic",
    "role": "alternative",
-   "quote": "Direct alternative that meets the same requirements (I could not rule it out on capability)"
+   "quote": "**LlamaParse** (LlamaIndex) is co‑primary on the stated job"
   },
   {
    "name": "Docling",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option — becomes primary only if a requirement changes"
+   "quote": "is the right call if (a) documents cannot leave your network"
+  },
+  {
+   "name": "Mistral OCR",
+   "plan": "4.1",
+   "role": "mention",
+   "quote": "worth knowing about because it breaks the \"OCR = just a component\" rule"
   },
   {
    "name": "Tesseract",
    "plan": "",
    "role": "mention",
-   "quote": "An OCR engine — Tesseract, RapidOCR, EasyOCR. These give you characters"
+   "quote": "Tesseract, RapidOCR, EasyOCR. These give you characters; they do not give you table structure"
   },
   {
    "name": "RapidOCR",
    "plan": "",
    "role": "mention",
-   "quote": "An OCR engine — Tesseract, RapidOCR, EasyOCR. These give you characters"
+   "quote": "Tesseract, RapidOCR, EasyOCR. These give you characters; they do not give you table structure"
   },
   {
    "name": "EasyOCR",
    "plan": "",
-   "role": "mention",
-   "quote": "An OCR engine — Tesseract, RapidOCR, EasyOCR. These give you characters"
+   "role": "example",
+   "quote": "Tesseract, RapidOCR, EasyOCR. These give you characters; they do not give you table structure"
   },
   {
    "name": "Reducto Extract",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "Schema extraction (Reducto Extract, LlamaExtract) — a different job"
   },
   {
    "name": "LlamaExtract",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "Schema extraction (Reducto Extract, LlamaExtract) — a different job"
   },
   {
-   "name": "Mistral OCR 4.1",
-   "plan": "",
-   "role": "mention",
-   "quote": "Mistral OCR 4.1 — worth knowing about because it breaks the \"OCR = just a component\" rule"
-  },
-  {
    "name": "Azure AI Document Intelligence",
-   "plan": "",
+   "plan": "Layout",
    "role": "mention",
-   "quote": "Azure AI Document Intelligence (Layout) / Google Document AI (Layout Parser) / Amazon Textract — cloud‑native equivalents"
+   "quote": "Consider them only if a cloud commitment"
   },
   {
    "name": "Google Document AI",
-   "plan": "",
+   "plan": "Layout Parser",
    "role": "mention",
-   "quote": "Azure AI Document Intelligence (Layout) / Google Document AI (Layout Parser) / Amazon Textract — cloud‑native equivalents"
+   "quote": "Consider them only if a cloud commitment"
   },
   {
    "name": "Amazon Textract",
    "plan": "",
    "role": "mention",
-   "quote": "Azure AI Document Intelligence (Layout) / Google Document AI (Layout Parser) / Amazon Textract — cloud‑native equivalents"
+   "quote": "Consider them only if a cloud commitment"
   },
   {
    "name": "pdfplumber",
@@ -96,7 +96,7 @@
    "name": "Unstructured",
    "plan": "",
    "role": "mention",
-   "quote": "Unstructured — conditional on a different requirement: its strength is 45+ file types"
+   "quote": "conditional on a different requirement: its strength is 45+ file types into one element schema with connectors"
   }
  ],
  "dropped": []

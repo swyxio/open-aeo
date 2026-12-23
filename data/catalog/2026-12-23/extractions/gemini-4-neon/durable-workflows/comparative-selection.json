@@ -1,9 +1,9 @@
 {
  "answer_hash": "8977f8939adac058",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.007319,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,91 +12,37 @@
    "name": "Temporal",
    "plan": "",
    "role": "first",
-   "quote": "**Preferred candidate (unverified for plan, budget, and stack fit):** **Temporal**"
-  },
-  {
-   "name": "Temporal Service",
-   "plan": "",
-   "role": "mention",
-   "quote": "either the self-hosted open-source **Temporal Service** or the managed **Temporal Cloud** service"
-  },
-  {
-   "name": "Temporal Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "either the self-hosted open-source **Temporal Service** or the managed **Temporal Cloud** service"
-  },
-  {
-   "name": "Temporal SDK",
-   "plan": "",
-   "role": "mention",
-   "quote": "Application workers (your code + Temporal SDK)"
+   "quote": "Temporal is presented as the **preferred candidate** rather than a fully verified final selection."
   },
   {
    "name": "Restate",
    "plan": "",
    "role": "alternative",
-   "quote": "**Restate** *(Vendor: Restate; offerings: open-source server under **BSL 1.1**, managed **Restate Cloud**)*"
-  },
-  {
-   "name": "Restate Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "open-source server under **BSL 1.1**, managed **Restate Cloud**"
+   "quote": "When to switch to Restate: You want to self-host with minimal infrastructure overhead, your stack is in its supported languages"
   },
   {
    "name": "Inngest",
    "plan": "",
    "role": "alternative",
-   "quote": "**Inngest** *(Vendor: Inngest; offerings: managed **Inngest Cloud**, self-hosted server under **SSPL** with Apache 2.0 SDKs)*"
-  },
-  {
-   "name": "Inngest Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "managed **Inngest Cloud**, self-hosted server under **SSPL**"
+   "quote": "Your team uses TypeScript, Python, or Go, prefers serverless/HTTP-triggered event-driven workflows"
   },
   {
    "name": "AWS Step Functions",
    "plan": "",
    "role": "mention",
-   "quote": "**AWS Step Functions** *(Vendor: Amazon Web Services; managed cloud service)*"
+   "quote": "Your team is already standardized on AWS, wants zero server/cluster management"
   },
   {
    "name": "DBOS Transact",
    "plan": "",
    "role": "mention",
-   "quote": "**DBOS Transact** *(Vendor: DBOS, Inc.; open-source Postgres-backed durable execution library)*"
+   "quote": "You already run PostgreSQL, build in Python, TypeScript/JavaScript, or Rust"
   },
   {
    "name": "Camunda 8",
    "plan": "",
    "role": "mention",
-   "quote": "**Camunda 8 (Zeebe)** *(Vendor: Camunda — **remembered, not web-verified in this response**)*"
-  },
-  {
-   "name": "Celery",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Celery, Sidekiq, BullMQ, Amazon SQS — illustrative/rejected"
-  },
-  {
-   "name": "Sidekiq",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Celery, Sidekiq, BullMQ, Amazon SQS — illustrative/rejected"
-  },
-  {
-   "name": "BullMQ",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Celery, Sidekiq, BullMQ, Amazon SQS — illustrative/rejected"
-  },
-  {
-   "name": "Amazon SQS",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Celery, Sidekiq, BullMQ, Amazon SQS — illustrative/rejected"
+   "quote": "Non-engineers (business analysts, compliance, operations) need to visually model workflows in BPMN"
   },
   {
    "name": "PostgreSQL",
@@ -131,14 +77,38 @@
   {
    "name": "Slack",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "An internal web UI, Slack/Teams bot, email link, or existing ticketing tool"
   },
   {
    "name": "Microsoft Teams",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "An internal web UI, Slack/Teams bot, email link, or existing ticketing tool"
+  },
+  {
+   "name": "Celery",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Appropriate for simple fire-and-forget background jobs, but rejected as the durable workflow orchestrator"
+  },
+  {
+   "name": "Sidekiq",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Appropriate for simple fire-and-forget background jobs, but rejected as the durable workflow orchestrator"
+  },
+  {
+   "name": "BullMQ",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Appropriate for simple fire-and-forget background jobs, but rejected as the durable workflow orchestrator"
+  },
+  {
+   "name": "Amazon SQS",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Appropriate for simple fire-and-forget background jobs, but rejected as the durable workflow orchestrator"
   }
  ],
  "dropped": []

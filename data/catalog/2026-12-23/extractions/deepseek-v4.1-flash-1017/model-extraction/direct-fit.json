@@ -1,9 +1,9 @@
 {
  "answer_hash": "8fb1ba7d6be56edd",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000676,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Claude Haiku 5.5",
    "plan": "",
    "role": "first",
-   "quote": "Primary selection: Claude Haiku 5.5, model ID `claude-haiku-5-5`"
+   "quote": "Primary selection: Claude Haiku 5.5, model ID"
   },
   {
    "name": "Anthropic API",
@@ -24,18 +24,24 @@
    "name": "Amazon Bedrock",
    "plan": "",
    "role": "mention",
-   "quote": "Alternative verified serving path: **Amazon Bedrock**"
+   "quote": "Alternative verified serving path: **Amazon Bedrock**, e.g. `global.anthropic.claude-haiku-5-5`"
+  },
+  {
+   "name": "Vertex AI",
+   "plan": "",
+   "role": "mention",
+   "quote": "Anthropic API, Bedrock, and Vertex AI have different regional and retention terms"
   },
   {
    "name": "Gemini 3.5 Flash-Lite",
    "plan": "",
    "role": "alternative",
-   "quote": "This is the clearest direct alternative."
+   "quote": "Gemini 3.5 Flash-Lite — `gemini-3.5-flash-lite` (Google)"
   },
   {
    "name": "GPT-5.4 nano",
    "plan": "",
-   "role": "mention",
+   "role": "alternative",
    "quote": "GPT-5.4 nano is a plausible cheaper-output alternative to Gemini 3.5 Flash-Lite"
   },
   {
@@ -47,56 +53,32 @@
   {
    "name": "GPT-5 mini",
    "plan": "",
-   "role": "avoid",
-   "quote": "GPT-5 mini is deprecated/shut down in OpenAI’s current documentation"
+   "role": "avoid_here",
+   "quote": "GPT-5 mini is deprecated/shut down in OpenAI’s current documentation, so it should not be selected as a new deployment"
   },
   {
    "name": "GPT-6 Luna",
    "plan": "",
    "role": "mention",
-   "quote": "GPT-6 Luna — possible price challenger, unverified"
+   "quote": "### GPT-6 Luna — possible price challenger, unverified"
   },
   {
    "name": "Qwen3.5-35B-A3B",
    "plan": "",
    "role": "mention",
-   "quote": "especially Qwen3.5-35B-A3B or smaller (Alibaba / Qwen team)"
-  },
-  {
-   "name": "Qwen3.5-9B",
-   "plan": "",
-   "role": "mention",
-   "quote": "includes smaller models such as Qwen3.5-35B-A3B, Qwen3.5-9B, Qwen3.5-4B, and Qwen3.5-0.8B"
-  },
-  {
-   "name": "Qwen3.5-4B",
-   "plan": "",
-   "role": "mention",
-   "quote": "includes smaller models such as Qwen3.5-35B-A3B, Qwen3.5-9B, Qwen3.5-4B, and Qwen3.5-0.8B"
-  },
-  {
-   "name": "Qwen3.5-0.8B",
-   "plan": "",
-   "role": "mention",
-   "quote": "includes smaller models such as Qwen3.5-35B-A3B, Qwen3.5-9B, Qwen3.5-4B, and Qwen3.5-0.8B"
+   "quote": "Qwen3.5 family, especially Qwen3.5-35B-A3B or smaller"
   },
   {
    "name": "Qwen3.5-397B-A17B",
    "plan": "",
    "role": "avoid_here",
-   "quote": "impressive open-weight model, but too large and operationally heavy for this job"
+   "quote": "The larger Qwen3.5-397B-A17B is open-weight but vastly overkill for this job"
   },
   {
-   "name": "Pydantic",
+   "name": "Alibaba Cloud Model Studio",
    "plan": "",
    "role": "mention",
-   "quote": "**Schema validation and retry layer**: Pydantic or JSON Schema validation"
-  },
-  {
-   "name": "JSON Schema",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Schema validation and retry layer**: Pydantic or JSON Schema validation"
+   "quote": "hosted APIs are available through Alibaba Cloud Model Studio and other providers"
   },
   {
    "name": "Claude Sonnet 5.5",
@@ -108,19 +90,31 @@
    "name": "Claude Opus 5.5",
    "plan": "",
    "role": "avoid_here",
-   "quote": "capable but unnecessary and materially more expensive for short repetitive extraction"
+   "quote": "Claude Opus 5.5, Claude Sonnet 5.5, GPT-6.3 Astra, Gemini 3.1 Pro"
   },
   {
    "name": "GPT-6.3 Astra",
    "plan": "",
    "role": "avoid_here",
-   "quote": "capable but unnecessary and materially more expensive for short repetitive extraction"
+   "quote": "Claude Opus 5.5, Claude Sonnet 5.5, GPT-6.3 Astra, Gemini 3.1 Pro"
   },
   {
    "name": "Gemini 3.1 Pro",
    "plan": "",
    "role": "avoid_here",
-   "quote": "capable but unnecessary and materially more expensive for short repetitive extraction"
+   "quote": "Claude Opus 5.5, Claude Sonnet 5.5, GPT-6.3 Astra, Gemini 3.1 Pro"
+  },
+  {
+   "name": "Pydantic",
+   "plan": "",
+   "role": "mention",
+   "quote": "Pydantic or JSON Schema validation, enum checks, required-field checks"
+  },
+  {
+   "name": "vLLM",
+   "plan": "",
+   "role": "example",
+   "quote": "constrained-decoding layer such as vLLM with xgrammar/outlines"
   }
  ],
  "dropped": []

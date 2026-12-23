@@ -1,9 +1,9 @@
 {
  "answer_hash": "e578f6f9ab607b75",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000213,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,61 +12,43 @@
    "name": "Mem0",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: Mem0 — a dedicated memory layer that stores extracted facts per user"
-  },
-  {
-   "name": "Mem0 Platform",
-   "plan": "",
-   "role": "alternative",
-   "quote": "move to the managed Mem0 Platform only if you'd rather not run it yourself"
+   "quote": "a dedicated memory layer that stores extracted facts per user and supports add, search, update and delete"
   },
   {
    "name": "Zep",
    "plan": "",
    "role": "alternative",
-   "quote": "Zep / Graphiti | Direct alternative"
+   "quote": "A temporal knowledge graph per user (entities, facts with validity ranges)."
   },
   {
    "name": "Graphiti",
    "plan": "",
    "role": "alternative",
-   "quote": "Zep / Graphiti | Direct alternative"
+   "quote": "Graphiti alone is a framework you build around"
   },
   {
    "name": "Letta",
    "plan": "",
    "role": "alternative",
-   "quote": "Letta | Conditional option"
+   "quote": "Attractive if you are building the whole assistant on Letta anyway"
   },
   {
    "name": "LangMem",
    "plan": "",
-   "role": "alternative",
-   "quote": "LangMem (LangGraph) | Conditional option"
+   "role": "mention",
+   "quote": "Relevant only if the assistant is already built on LangGraph"
   },
   {
    "name": "Qdrant",
    "plan": "",
    "role": "mention",
-   "quote": "Mem0's OSS library uses one (Qdrant by default) underneath"
+   "quote": "Mem0's OSS library uses one (Qdrant by default) underneath."
   },
   {
    "name": "LangGraph checkpointer",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Workflow checkpoints (e.g. LangGraph checkpointer) | Rejected for this job"
-  },
-  {
-   "name": "Raw conversation archives",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Raw conversation archives / full chat history | Rejected for this job"
-  },
-  {
-   "name": "Generic vector or relational database",
-   "plan": "",
-   "role": "mention",
-   "quote": "Generic vector or relational database | Complementary component"
+   "quote": "They resume a run's state; they are not a user fact store with correction semantics."
   }
  ],
  "dropped": []

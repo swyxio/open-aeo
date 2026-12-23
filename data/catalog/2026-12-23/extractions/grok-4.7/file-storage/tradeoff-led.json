@@ -1,9 +1,9 @@
 {
  "answer_hash": "47982ce980873993",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000578,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,7 +18,7 @@
    "name": "Google Cloud Storage",
    "plan": "",
    "role": "alternative",
-   "quote": "**Google Cloud Storage** | Signed URLs for time-limited read/write; object delete APIs; lifecycle `Delete`"
+   "quote": "I would treat GCS, Azure Blob Storage, and R2 as co-primary functional alternatives."
   },
   {
    "name": "Azure Blob Storage",
@@ -41,8 +41,8 @@
   {
    "name": "Cloudinary",
    "plan": "",
-   "role": "mention",
-   "quote": "**Cloudinary** becomes relevant if the product later needs first-class image/video transforms"
+   "role": "avoid_here",
+   "quote": "I would not choose Cloudinary as the primary store for general private tenant files."
   },
   {
    "name": "Firebase Storage",
@@ -54,7 +54,7 @@
    "name": "MinIO",
    "plan": "",
    "role": "mention",
-   "quote": "**Self-hosted object storage** such as MinIO becomes relevant only if data must stay on infrastructure"
+   "quote": "such as MinIO becomes relevant only if data must stay on infrastructure the buyer operates"
   },
   {
    "name": "Uppy",
@@ -63,10 +63,10 @@
    "quote": "**Upload widgets** such as Uppy or the Filestack picker improve browser upload UX."
   },
   {
-   "name": "Filestack picker",
+   "name": "Filestack",
    "plan": "",
    "role": "mention",
-   "quote": "Uppy or the Filestack picker improve browser upload UX. Filestack can write into a buyer-owned bucket"
+   "quote": "Filestack can write into a buyer-owned bucket; the durable private store remains S3 or an equivalent."
   },
   {
    "name": "CloudFront",
@@ -78,19 +78,7 @@
    "name": "imgix",
    "plan": "",
    "role": "mention",
-   "quote": "**Media transformers** such as Cloudinary or imgix are useful if the app later needs resizing"
-  },
-  {
-   "name": "public bucket",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "A **public bucket** fails private download access."
-  },
-  {
-   "name": "application database",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Storing file bytes in the **application database** is a poor durable store for this job."
+   "quote": "**Media transformers** such as Cloudinary or imgix are useful if the app later needs resizing or format conversion."
   }
  ],
  "dropped": []

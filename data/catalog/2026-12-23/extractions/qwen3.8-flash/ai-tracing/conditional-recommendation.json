@@ -1,9 +1,9 @@
 {
  "answer_hash": "d0de70385e771cc0",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000761,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,31 @@
    "name": "Langfuse",
    "plan": "",
    "role": "first",
-   "quote": "Backend (the choice): Langfuse — vendor Langfuse, product Langfuse"
+   "quote": "Backend (the choice): Langfuse — vendor Langfuse, product Langfuse (open-source LLM/agent engineering platform)"
+  },
+  {
+   "name": "Arize Phoenix",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Arize Phoenix (vendor Arize; product Phoenix — OSS, Apache-2.0 clients/instrumentors"
   },
   {
    "name": "OpenTelemetry GenAI semantic conventions",
    "plan": "",
    "role": "mention",
-   "quote": "Instrumentation standard (complementary): OpenTelemetry GenAI semantic conventions"
+   "quote": "OpenTelemetry GenAI semantic conventions — the vocabulary"
   },
   {
    "name": "OpenLLMetry",
    "plan": "",
    "role": "mention",
-   "quote": "OTel GenAI instrumentations / OpenLLMetry-style instrumentation"
+   "quote": "otherwise OpenLLMetry instrumentations, whose model-call instrumentations migrated to GenAI attributes during 2026"
+  },
+  {
+   "name": "Pydantic AI Instrumentation",
+   "plan": "",
+   "role": "mention",
+   "quote": "Pydantic AI's `Instrumentation` capability emits exactly"
   },
   {
    "name": "OpenTelemetry Collector",
@@ -33,28 +45,16 @@
    "quote": "Optional, only if needed: an OpenTelemetry Collector for fan-out/buffering"
   },
   {
-   "name": "Arize AX",
-   "plan": "",
-   "role": "mention",
-   "quote": "managed tier is the separate product Arize AX"
-  },
-  {
-   "name": "LangSmith",
-   "plan": "",
-   "role": "alternative",
-   "quote": "switch to LangSmith if the app is already LangChain/LangGraph"
-  },
-  {
    "name": "Datadog Agent Observability",
    "plan": "",
-   "role": "alternative",
-   "quote": "consolidate into your existing APM backend instead (Datadog Agent Observability"
+   "role": "mention",
+   "quote": "consolidate into your existing APM backend instead (Datadog Agent Observability / Grafana Tempo)"
   },
   {
    "name": "Grafana Tempo",
    "plan": "",
-   "role": "alternative",
-   "quote": "consolidate into your existing APM backend instead (Datadog Agent Observability / Grafana Tempo)"
+   "role": "mention",
+   "quote": "Grafana Tempo / OTel Collector + own dashboards"
   },
   {
    "name": "Pydantic Logfire",
@@ -63,49 +63,35 @@
    "quote": "Pydantic Logfire — choose only if the scope grows beyond AI executions"
   },
   {
-   "name": "Helicone",
+   "name": "LangSmith",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Proxy- or log-based-only \"LLM logging\" (Helicone/ LiteLLM-style logging"
-  },
-  {
-   "name": "LiteLLM",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Proxy- or log-based-only \"LLM logging\" (Helicone/ LiteLLM-style logging"
+   "role": "mention",
+   "quote": "LangSmith — verified: OTLP endpoint per region/BYOC/self-hosted"
   },
   {
    "name": "Braintrust",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Evaluation-first platforms (Braintrust, W&B Weave"
+   "quote": "Evaluation-first platforms (Braintrust, W&B Weave, Langfuse Evals, LangSmith Engine)"
   },
   {
-   "name": "W&B Weave",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Evaluation-first platforms (Braintrust, W&B Weave"
-  },
-  {
-   "name": "Langfuse Evals",
+   "name": "Weights & Biases Weave",
    "plan": "",
    "role": "avoid_here",
    "quote": "Evaluation-first platforms (Braintrust, W&B Weave, Langfuse Evals, LangSmith Engine)"
   },
   {
-   "name": "LangSmith Engine",
+   "name": "Helicone",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Evaluation-first platforms (Braintrust, W&B Weave, Langfuse Evals, LangSmith Engine)"
+   "quote": "Helicone/ LiteLLM-style logging, provider request logs"
+  },
+  {
+   "name": "LiteLLM",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Helicone/ LiteLLM-style logging, provider request logs"
   }
  ],
- "dropped": [
-  {
-   "name": "Arize Phoenix",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Direct alternative that also meets the current requirements: Arize Phoenix",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

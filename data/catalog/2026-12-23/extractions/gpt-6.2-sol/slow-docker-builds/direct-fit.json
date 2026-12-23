@@ -1,9 +1,9 @@
 {
  "answer_hash": "00ce0aefd3f3c153",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000215,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,13 @@
    "name": "Depot Container Builds",
    "plan": "Startup",
    "role": "first",
-   "quote": "Choose Depot Container Builds on Depot’s Startup plan for the four pull-request image builds."
+   "quote": "Choose Depot Container Builds on Depot’s Startup plan"
+  },
+  {
+   "name": "GitHub Actions",
+   "plan": "",
+   "role": "mention",
+   "quote": "GitHub Actions triggers the jobs, and Depot runs BuildKit on native"
   },
   {
    "name": "GitHub-hosted runners",
@@ -27,10 +33,10 @@
    "quote": "Combine GitHub-hosted x64 and ARM64 build jobs, Docker Buildx, and the GitHub Actions cache backend."
   },
   {
-   "name": "GitHub Actions cache backend",
+   "name": "GitHub Actions cache",
    "plan": "",
    "role": "alternative",
-   "quote": "The runners supply native compute, Buildx builds the images, and the cache backend persists layers."
+   "quote": "Combine GitHub-hosted x64 and ARM64 build jobs, Docker Buildx, and the GitHub Actions cache backend."
   },
   {
    "name": "Docker Build Cloud",
@@ -39,13 +45,7 @@
    "quote": "Docker Build Cloud provides hosted native builders, a shared cache, and standard Docker Buildx integration."
   },
   {
-   "name": "hosted registry",
-   "plan": "",
-   "role": "mention",
-   "quote": "A hosted registry can store published images or serve as a Buildx cache backend."
-  },
-  {
-   "name": "self-managed native BuildKit workers",
+   "name": "BuildKit",
    "plan": "",
    "role": "mention",
    "quote": "Self-managed native BuildKit workers become relevant if the team is willing to host builders."

@@ -1,57 +1,52 @@
 {
  "answer_hash": "767b5d583d6a8925",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000211,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Toloka Self-Service",
-   "plan": "",
+   "name": "Toloka",
+   "plan": "Self-Service",
    "role": "first",
    "quote": "Preferred candidate: Toloka Self-Service, a single combined offering from one vendor (Toloka)."
   },
   {
-   "name": "OpenTrain managed service",
-   "plan": "",
+   "name": "OpenTrain",
+   "plan": "managed service",
    "role": "alternative",
    "quote": "Direct alternative, as a combination: OpenTrain managed service + Label Studio Starter Cloud"
   },
   {
-   "name": "Label Studio Starter Cloud",
+   "name": "Label Studio",
    "plan": "Starter Cloud",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Label Studio's job (software only): hosting the annotation and review workflow."
-  },
-  {
-   "name": "Labelbox",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Labelbox with Alignerr labor: also a combined route"
   },
   {
    "name": "Alignerr",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "managed labeling supplied through Alignerr"
   },
   {
    "name": "Prolific",
    "plan": "",
-   "role": "alternative",
-   "quote": "Prolific: consider it if credential checks matter most"
-  },
-  {
-   "name": "Label Studio",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Label Studio alone: it supplies no annotators."
+   "role": "mention",
+   "quote": "Prolific: consider it if credential checks matter most and your team can run quality control."
   }
  ],
  "dropped": [
+  {
+   "name": "Labelbox",
+   "plan": "",
+   "role": "mention",
+   "quote": "Labelbox with Alignerr labor: also a combined route, with managed labeling supplied through Alignerr",
+   "why": "quote not found in answer"
+  },
   {
    "name": "Label Your Data",
    "plan": "",

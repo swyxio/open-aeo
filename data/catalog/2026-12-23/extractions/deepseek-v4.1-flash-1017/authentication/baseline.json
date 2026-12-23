@@ -1,24 +1,30 @@
 {
  "answer_hash": "bb5f9ce9e3b0a1a5",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00053,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "WorkOS AuthKit",
-   "plan": "free pay-as-you-go tier",
+   "plan": "",
    "role": "first",
    "quote": "Use WorkOS AuthKit as the authentication and organization-identity service, on WorkOS's free pay-as-you-go tier"
+  },
+  {
+   "name": "WorkOS",
+   "plan": "",
+   "role": "mention",
+   "quote": "AuthKit is also not the whole WorkOS platform"
   },
   {
    "name": "WorkOS SSO",
    "plan": "",
    "role": "mention",
-   "quote": "WorkOS's SSO, Directory Sync, Audit Logs and FGA are separate products with their own pricing"
+   "quote": "SAML/OIDC SSO is the same vendor and same integration, turned on per organization later"
   },
   {
    "name": "WorkOS Directory Sync",
@@ -36,7 +42,7 @@
    "name": "WorkOS Fine-Grained Authorization",
    "plan": "",
    "role": "mention",
-   "quote": "If authorization later outgrows role claims, WorkOS Fine-Grained Authorization is a natural add-on"
+   "quote": "WorkOS Fine-Grained Authorization is a natural add-on"
   },
   {
    "name": "WorkOS Radar",
@@ -48,43 +54,25 @@
    "name": "Clerk",
    "plan": "Hobby",
    "role": "alternative",
-   "quote": "Direct alternative — Clerk (vendor: Clerk; product: Clerk's auth platform; plan: Hobby, or Pro + B2B Authentication add-on)"
-  },
-  {
-   "name": "Clerk",
-   "plan": "Pro",
-   "role": "alternative",
-   "quote": "typically stacked on Pro at $25/mo"
-  },
-  {
-   "name": "Clerk B2B Authentication add-on",
-   "plan": "",
-   "role": "alternative",
-   "quote": "unlimited members, custom roles/role sets and verified-domain auto-join require the $100/mo B2B Authentication add-on"
+   "quote": "Clerk genuinely meets the current requirements and is the strongest alternative"
   },
   {
    "name": "Auth0",
    "plan": "B2B Essentials",
-   "role": "alternative",
-   "quote": "Conditional option — Auth0 B2B (vendor: Okta; product: Auth0; plan: B2B Essentials)"
+   "role": "mention",
+   "quote": "I'd consider it only if you need a broad existing integration ecosystem"
   },
   {
    "name": "Better Auth",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Conditional option — Better Auth (open-source TypeScript library; optional Better Auth Infrastructure)"
-  },
-  {
-   "name": "Better Auth Infrastructure",
-   "plan": "",
+   "plan": "Better Auth Infrastructure",
    "role": "mention",
-   "quote": "Pro infrastructure is ~$20/mo with self-service SSO at 1 connection then ~$50/connection"
+   "quote": "only if you decide you want to own the user table"
   },
   {
    "name": "Auth.js",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Auth.js (NextAuth) — no native organization-membership and invitation model; you'd rebuild it"
+   "quote": "no native organization-membership and invitation model; you'd rebuild it"
   },
   {
    "name": "Supabase Auth",

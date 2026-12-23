@@ -1,9 +1,9 @@
 {
  "answer_hash": "17fa1db29388962e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000232,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -21,12 +21,6 @@
    "quote": "Pinecone Standard: the closest direct alternative"
   },
   {
-   "name": "Weaviate Cloud",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Weaviate Cloud: conditional"
-  },
-  {
    "name": "Amazon S3 Vectors",
    "plan": "",
    "role": "avoid_here",
@@ -35,8 +29,15 @@
  ],
  "dropped": [
   {
-   "name": "Zilliz Cloud Serverless",
+   "name": "Weaviate Cloud",
    "plan": "",
+   "role": "alternative",
+   "quote": "Weaviate Cloud: conditional. It offers hybrid search and native multi-tenancy",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Zilliz Cloud",
+   "plan": "Serverless",
    "role": "avoid_here",
    "quote": "Zilliz Cloud Serverless: 100 collections per cluster and 100 clusters per project make one collection per workspace impractical.",
    "why": "quote not found in answer"

@@ -1,9 +1,9 @@
 {
  "answer_hash": "f931452fea47e57b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000267,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,55 +12,43 @@
    "name": "BullMQ",
    "plan": "",
    "role": "first",
-   "quote": "I would choose BullMQ with Redis, running dedicated Node.js worker processes"
+   "quote": "I would choose BullMQ with Redis, running dedicated Node.js worker processes separately from the TypeScript web application."
   },
   {
    "name": "Redis",
    "plan": "",
-   "role": "first",
-   "quote": "Queue transport and storage | **Redis** | Shared queue state, pending jobs"
+   "role": "mention",
+   "quote": "| Queue transport and storage | **Redis** | Shared queue state, pending jobs and coordination between producers and workers |"
   },
   {
    "name": "Node.js",
    "plan": "",
-   "role": "first",
-   "quote": "Worker runtime | **Node.js** | Executes TypeScript job handlers in separately deployed processes"
+   "role": "mention",
+   "quote": "| Worker runtime | **Node.js** | Executes TypeScript job handlers in separately deployed processes or containers |"
   },
   {
    "name": "Bull Board",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "I would add Bull Board for operational visibility into failed jobs."
   },
   {
    "name": "pg-boss",
    "plan": "",
    "role": "alternative",
-   "quote": "**pg-boss + PostgreSQL** | Direct alternative | Meets the present requirements."
+   "quote": "| **pg-boss + PostgreSQL** | Direct alternative | Meets the present requirements. I would favor it if PostgreSQL were already available and avoiding another infrastructure dependency or transactionally enqueueing jobs were important. |"
   },
   {
    "name": "PostgreSQL",
    "plan": "",
-   "role": "alternative",
-   "quote": "**pg-boss + PostgreSQL** | Direct alternative | Meets the present requirements."
+   "role": "mention",
+   "quote": "I would favor it if PostgreSQL were already available and avoiding another infrastructure dependency or transactionally enqueueing jobs were important."
   },
   {
    "name": "Temporal",
    "plan": "",
    "role": "mention",
-   "quote": "Reconsider if requirements expand to long-running business processes, human approvals"
-  },
-  {
-   "name": "Redis",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Redis alone** | Insufficient standalone option | Supplies queue infrastructure but leaves the application responsible"
-  },
-  {
-   "name": "in-process timers or cron",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**In-process timers or cron alone** | Rejected approach | Insufficient for the requested combination"
+   "quote": "| **Temporal** | Conditional future option | Reconsider if requirements expand to long-running business processes, human approvals, durable coordination across services or complex recovery logic. |"
   }
  ],
  "dropped": []

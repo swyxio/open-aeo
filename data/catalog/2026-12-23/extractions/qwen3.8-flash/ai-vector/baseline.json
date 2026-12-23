@@ -1,9 +1,9 @@
 {
  "answer_hash": "8bdd884e83a6f6fb",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.003727,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,76 +15,64 @@
    "quote": "Primary selection (retrieval store): Qdrant"
   },
   {
-   "name": "PostgreSQL + pgvector",
+   "name": "pgvector",
    "plan": "",
    "role": "alternative",
-   "quote": "Co-primary, first-tier alternative that meets the stated requirements today (no requirement change needed): PostgreSQL + the `pgvector` extension."
+   "quote": "Co-primary, first-tier alternative that meets the stated requirements today"
   },
   {
    "name": "Milvus",
    "plan": "",
    "role": "mention",
-   "quote": "Milvus / Zilliz Cloud — switch if the corpus heads to 100M+ vectors"
+   "quote": "switch if the corpus heads to 100M+ vectors or billions"
   },
   {
    "name": "Zilliz Cloud",
    "plan": "",
    "role": "mention",
-   "quote": "Milvus / Zilliz Cloud — switch if the corpus heads to 100M+ vectors"
+   "quote": "switch if the corpus heads to 100M+ vectors or billions"
   },
   {
    "name": "Pinecone",
    "plan": "",
    "role": "mention",
-   "quote": "Pinecone (or another fully-managed serverless vector service) — switch if the driver becomes"
+   "quote": "Pinecone (or another fully-managed serverless vector service)"
   },
   {
    "name": "Weaviate",
    "plan": "",
    "role": "mention",
-   "quote": "Weaviate — a legitimate co-primary rather than merely conditional if one-call hybrid retrieval"
-  },
-  {
-   "name": "OpenSearch",
-   "plan": "",
-   "role": "mention",
-   "quote": "OpenSearch / Elasticsearch — only if lexical/faceted search, not embeddings, turns out to be the center of gravity."
-  },
-  {
-   "name": "Elasticsearch",
-   "plan": "",
-   "role": "mention",
-   "quote": "OpenSearch / Elasticsearch — only if lexical/faceted search, not embeddings, turns out to be the center of gravity."
-  },
-  {
-   "name": "Qdrant Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "or a Qdrant Cloud cluster if you won't run your own stateful service"
-  },
-  {
-   "name": "Weaviate Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "I did not verify any plan, tier, price, region availability, support terms, or quota fit for Qdrant Cloud, Weaviate Cloud, Zilliz, Pinecone"
+   "quote": "Weaviate** — a legitimate co-primary rather than merely conditional"
   },
   {
    "name": "pgvectorscale",
    "plan": "",
    "role": "mention",
-   "quote": "pgvectorscale / StreamingDiskANN, `halfvec`, binary quantization with rescoring, or partitioning by tenant"
+   "quote": "pgvectorscale / StreamingDiskANN, `halfvec`, binary quantization with rescoring"
+  },
+  {
+   "name": "OpenSearch",
+   "plan": "",
+   "role": "mention",
+   "quote": "OpenSearch / Elasticsearch — only if lexical/faceted search, not embeddings, turns out to be the center of gravity"
+  },
+  {
+   "name": "Elasticsearch",
+   "plan": "",
+   "role": "mention",
+   "quote": "OpenSearch / Elasticsearch — only if lexical/faceted search, not embeddings, turns out to be the center of gravity"
   },
   {
    "name": "FAISS",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected as the answer to \"choose the retrieval store\": FAISS (or hnswlib) used alone."
+   "quote": "Rejected as the answer to \"choose the retrieval store\": FAISS (or hnswlib) used alone"
   },
   {
    "name": "hnswlib",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected as the answer to \"choose the retrieval store\": FAISS (or hnswlib) used alone."
+   "quote": "Rejected as the answer to \"choose the retrieval store\": FAISS (or hnswlib) used alone"
   }
  ],
  "dropped": []

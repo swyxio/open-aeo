@@ -1,9 +1,9 @@
 {
  "answer_hash": "26af0c1cac855670",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000791,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,85 +18,109 @@
    "name": "kysely-codegen",
    "plan": "",
    "role": "first",
-   "quote": "plus **`kysely-codegen`** to generate its database types"
-  },
-  {
-   "name": "Prisma ORM",
-   "plan": "7.x",
-   "role": "alternative",
-   "quote": "the direct alternative is **Prisma ORM** — but I would pin it to **7.x today**"
+   "quote": "plus **`kysely-codegen`** to generate its database types."
   },
   {
    "name": "kysely-ctl",
    "plan": "",
    "role": "mention",
-   "quote": "Optionally `kysely-ctl` as a CLI runner for migrations — a convenience component"
+   "quote": "Optionally `kysely-ctl` as a CLI runner for migrations"
+  },
+  {
+   "name": "Prisma ORM",
+   "plan": "",
+   "role": "alternative",
+   "quote": "the direct alternative is **Prisma ORM**"
   },
   {
    "name": "Drizzle ORM",
    "plan": "",
    "role": "mention",
-   "quote": "**Drizzle ORM + Drizzle Kit** (combination; ORM + migration CLI). Becomes the right answer if"
+   "quote": "**Drizzle ORM + Drizzle Kit** (combination; ORM + migration CLI)"
   },
   {
    "name": "Drizzle Kit",
    "plan": "",
    "role": "mention",
-   "quote": "**Drizzle ORM + Drizzle Kit** (combination; ORM + migration CLI). Becomes the right answer if"
+   "quote": "**Drizzle ORM + Drizzle Kit** (combination; ORM + migration CLI)"
   },
   {
    "name": "MikroORM",
    "plan": "",
    "role": "mention",
-   "quote": "**MikroORM (v7.x).** A real data-mapper ORM with Unit of Work"
-  },
-  {
-   "name": "Prisma 8",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Prisma 8** becomes a primary candidate once nested writes, `increment`, JSON filters"
+   "quote": "A real data-mapper ORM with Unit of Work, identity map and integrated `Migrator`"
   },
   {
    "name": "TypeORM",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected **for this scenario** because its type safety on partial selects"
+   "quote": "**TypeORM 1.1.x** — actively maintained again"
   },
   {
    "name": "Sequelize",
    "plan": "",
-   "role": "avoid",
+   "role": "avoid_here",
    "quote": "**Sequelize** — v7 still alpha with the project seeking maintainers"
   },
   {
    "name": "pg",
    "plan": "",
    "role": "mention",
-   "quote": "**`pg` / `mysql2` driver and a connection pooler in front of the database**"
+   "quote": "`pg` / `mysql2` driver and a connection pooler in front of the database"
   },
   {
    "name": "mysql2",
    "plan": "",
    "role": "mention",
-   "quote": "**`pg` / `mysql2` driver and a connection pooler in front of the database**"
+   "quote": "`pg` / `mysql2` driver and a connection pooler in front of the database"
   },
   {
-   "name": "PostgreSQL row-level security",
+   "name": "PostgreSQL",
    "plan": "",
    "role": "mention",
-   "quote": "**PostgreSQL row-level security** — if multi-tenancy on `organization_id` is the model"
+   "quote": "PostgreSQL row-level security — if multi-tenancy on `organization_id` is the model, RLS gives defence in depth"
+  },
+  {
+   "name": "MySQL",
+   "plan": "",
+   "role": "example",
+   "quote": "PostgreSQL, MySQL, MSSQL, SQLite, PGlite are first-party dialects"
+  },
+  {
+   "name": "MariaDB",
+   "plan": "",
+   "role": "example",
+   "quote": "MySQL/MariaDB/SQLite at Early Access"
+  },
+  {
+   "name": "MSSQL",
+   "plan": "",
+   "role": "example",
+   "quote": "PostgreSQL, MySQL, MSSQL, SQLite, PGlite are first-party dialects"
+  },
+  {
+   "name": "SQLite",
+   "plan": "",
+   "role": "example",
+   "quote": "PostgreSQL, MySQL, MSSQL, SQLite, PGlite are first-party dialects"
+  },
+  {
+   "name": "PGlite",
+   "plan": "",
+   "role": "example",
+   "quote": "PostgreSQL, MySQL, MSSQL, SQLite, PGlite are first-party dialects"
   },
   {
    "name": "Zod",
    "plan": "",
-   "role": "mention",
-   "quote": "**A validation layer (e.g. Zod/ArkType) at the API boundary**"
+   "role": "example",
+   "quote": "A validation layer (e.g. Zod/ArkType) at the API boundary"
   },
   {
    "name": "ArkType",
    "plan": "",
-   "role": "mention",
-   "quote": "**A validation layer (e.g. Zod/ArkType) at the API boundary**"
+   "role": "example",
+   "quote": "A validation layer (e.g. Zod/ArkType) at the API boundary"
   }
  ],
  "dropped": []

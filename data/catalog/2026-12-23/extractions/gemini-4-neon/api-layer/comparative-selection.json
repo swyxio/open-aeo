@@ -1,66 +1,198 @@
 {
  "answer_hash": "8de94bbaa7035eb2",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000926,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "OpenAPI",
-   "plan": "3.1",
-   "role": "first",
-   "quote": "Use a contract-driven HTTP/JSON API specified with OpenAPI 3.1"
-  },
-  {
    "name": "Fastify",
    "plan": "",
    "role": "first",
-   "quote": "Fastify (Fastify / OpenJS Foundation maintainers; open-source library) — HTTP server, routing"
+   "quote": "Fastify** *(Fastify / OpenJS Foundation maintainers; open-source library)* — HTTP server, routing, hook/plugin lifecycle"
+  },
+  {
+   "name": "TypeBox",
+   "plan": "",
+   "role": "first",
+   "quote": "TypeBox** + **`@fastify/type-provider-typebox`** *(TypeBox & Fastify maintainers; open-source libraries)*"
+  },
+  {
+   "name": "@fastify/type-provider-typebox",
+   "plan": "",
+   "role": "first",
+   "quote": "TypeBox** + **`@fastify/type-provider-typebox`** *(TypeBox & Fastify maintainers; open-source libraries)*"
+  },
+  {
+   "name": "@fastify/swagger",
+   "plan": "",
+   "role": "first",
+   "quote": "`@fastify/swagger`** *(Fastify maintainers; open-source plugin)* — Generates the OpenAPI 3.1 specification directly from Fastify route schemas."
+  },
+  {
+   "name": "Hono",
+   "plan": "",
+   "role": "first",
+   "quote": "Hono** *(Hono maintainers; open-source library)* — Lightweight, Web-Standard HTTP router/framework portable across Node.js, Bun, Deno, and edge runtimes."
+  },
+  {
+   "name": "Zod",
+   "plan": "",
+   "role": "first",
+   "quote": "Zod** + **`@hono/zod-openapi`** *(Zod & Hono maintainers; open-source libraries)*"
+  },
+  {
+   "name": "@hono/zod-openapi",
+   "plan": "",
+   "role": "first",
+   "quote": "Zod** + **`@hono/zod-openapi`** *(Zod & Hono maintainers; open-source libraries)*"
+  },
+  {
+   "name": "openapi-typescript",
+   "plan": "",
+   "role": "first",
+   "quote": "`openapi-typescript` + `openapi-fetch`** *(OpenAPI-TS maintainers; open-source libraries)*"
+  },
+  {
+   "name": "openapi-fetch",
+   "plan": "",
+   "role": "first",
+   "quote": "`openapi-typescript` + `openapi-fetch`** *(OpenAPI-TS maintainers; open-source libraries)*"
+  },
+  {
+   "name": "NestJS",
+   "plan": "",
+   "role": "alternative",
+   "quote": "NestJS + `@nestjs/swagger` + `class-validator` (or `nestjs-zod`)"
+  },
+  {
+   "name": "@nestjs/swagger",
+   "plan": "",
+   "role": "alternative",
+   "quote": "NestJS + `@nestjs/swagger` + `class-validator` (or `nestjs-zod`)"
+  },
+  {
+   "name": "class-validator",
+   "plan": "",
+   "role": "alternative",
+   "quote": "NestJS + `@nestjs/swagger` + `class-validator` (or `nestjs-zod`)"
+  },
+  {
+   "name": "nestjs-zod",
+   "plan": "",
+   "role": "alternative",
+   "quote": "NestJS + `@nestjs/swagger` + `class-validator` (or `nestjs-zod`)"
+  },
+  {
+   "name": "ConnectRPC",
+   "plan": "",
+   "role": "alternative",
+   "quote": "ConnectRPC (Protobuf over HTTP/JSON + gRPC)"
+  },
+  {
+   "name": "tRPC",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Why HTTP/JSON + OpenAPI beats TypeScript-only RPC (e.g., tRPC)"
+  },
+  {
+   "name": "GraphQL",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Why HTTP/JSON + OpenAPI beats GraphQL for this job"
+  },
+  {
+   "name": "Express.js",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Untyped Express.js with ad-hoc TS interfaces"
+  },
+  {
+   "name": "gRPC",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Raw binary gRPC (HTTP/2 only)"
   },
   {
    "name": "GraphQL Yoga",
    "plan": "",
    "role": "example",
-   "quote": "GraphQL (e.g., GraphQL Yoga / Apollo Server + codegen)"
+   "quote": "(e.g., GraphQL Yoga / Apollo Server + codegen)"
   },
   {
    "name": "Apollo Server",
    "plan": "",
    "role": "example",
-   "quote": "GraphQL (e.g., GraphQL Yoga / Apollo Server + codegen)"
+   "quote": "(e.g., GraphQL Yoga / Apollo Server + codegen)"
+  },
+  {
+   "name": "Next.js",
+   "plan": "",
+   "role": "example",
+   "quote": "already embedded inside a full-stack framework (e.g., Next.js, Remix, NestJS)"
+  },
+  {
+   "name": "Remix",
+   "plan": "",
+   "role": "example",
+   "quote": "already embedded inside a full-stack framework (e.g., Next.js, Remix, NestJS)"
+  },
+  {
+   "name": "Node.js",
+   "plan": "",
+   "role": "example",
+   "quote": "portable across Node.js, Bun, Deno, and edge runtimes"
+  },
+  {
+   "name": "Bun",
+   "plan": "",
+   "role": "example",
+   "quote": "portable across Node.js, Bun, Deno, and edge runtimes"
+  },
+  {
+   "name": "Deno",
+   "plan": "",
+   "role": "example",
+   "quote": "portable across Node.js, Bun, Deno, and edge runtimes"
+  },
+  {
+   "name": "AJV",
+   "plan": "",
+   "role": "mention",
+   "quote": "and fast AJV-based validation/serialization"
   },
   {
    "name": "Scalar",
    "plan": "",
    "role": "mention",
-   "quote": "API Docs UI (Scalar / Swagger UI), OpenAPI Linting & Diffing"
+   "quote": "API Docs UI (Scalar / Swagger UI), OpenAPI Linting & Diffing (Spectral / `oasdiff`)"
   },
   {
    "name": "Swagger UI",
    "plan": "",
    "role": "mention",
-   "quote": "API Docs UI (Scalar / Swagger UI), OpenAPI Linting & Diffing"
+   "quote": "API Docs UI (Scalar / Swagger UI), OpenAPI Linting & Diffing (Spectral / `oasdiff`)"
   },
   {
    "name": "Spectral",
    "plan": "",
    "role": "mention",
-   "quote": "OpenAPI Linting & Diffing (Spectral / oasdiff)"
+   "quote": "API Docs UI (Scalar / Swagger UI), OpenAPI Linting & Diffing (Spectral / `oasdiff`)"
   },
   {
    "name": "oasdiff",
    "plan": "",
    "role": "mention",
-   "quote": "OpenAPI Linting & Diffing (Spectral / oasdiff)"
+   "quote": "API Docs UI (Scalar / Swagger UI), OpenAPI Linting & Diffing (Spectral / `oasdiff`)"
   },
   {
    "name": "jose",
    "plan": "",
    "role": "mention",
-   "quote": "Auth/IdP library (jose, OAuth2/OIDC provider)"
+   "quote": "Auth/IdP library (`jose`, OAuth2/OIDC provider)"
   },
   {
    "name": "CASL",
@@ -73,148 +205,25 @@
    "plan": "",
    "role": "mention",
    "quote": "Policy Engine (CASL / OPA)"
+  },
+  {
+   "name": "@scalar/hono-api-reference",
+   "plan": "",
+   "role": "mention",
+   "quote": "companion UI packages `@scalar/hono-api-reference` and `@hono/swagger-ui`"
+  },
+  {
+   "name": "@hono/swagger-ui",
+   "plan": "",
+   "role": "mention",
+   "quote": "companion UI packages `@scalar/hono-api-reference` and `@hono/swagger-ui`"
+  },
+  {
+   "name": "@fastify/swagger-ui",
+   "plan": "",
+   "role": "mention",
+   "quote": "`@fastify/swagger` + `@fastify/swagger-ui`"
   }
  ],
- "dropped": [
-  {
-   "name": "TypeBox",
-   "plan": "",
-   "role": "first",
-   "quote": "TypeBox + @fastify/type-provider-typebox — Defines JSON Schema–native runtime schemas",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "@fastify/type-provider-typebox",
-   "plan": "",
-   "role": "first",
-   "quote": "TypeBox + @fastify/type-provider-typebox — Defines JSON Schema–native runtime schemas",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "@fastify/swagger",
-   "plan": "",
-   "role": "first",
-   "quote": "@fastify/swagger — Generates the OpenAPI 3.1 specification directly from Fastify route schemas",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Hono",
-   "plan": "",
-   "role": "first",
-   "quote": "Hono — Lightweight, Web-Standard HTTP router/framework portable across Node.js, Bun, Deno, and edge runtimes",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Zod",
-   "plan": "",
-   "role": "first",
-   "quote": "Zod + @hono/zod-openapi — Defines runtime validation schemas with .openapi() metadata",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "@hono/zod-openapi",
-   "plan": "",
-   "role": "first",
-   "quote": "Zod + @hono/zod-openapi — Defines runtime validation schemas with .openapi() metadata",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "openapi-typescript",
-   "plan": "",
-   "role": "first",
-   "quote": "openapi-typescript + openapi-fetch — Generates compile-time TypeScript types from the emitted OpenAPI document",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "openapi-fetch",
-   "plan": "",
-   "role": "first",
-   "quote": "openapi-fetch — provides a thin, type-safe fetch client for the browser frontend",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Design-first (Schema-first) OpenAPI 3.1 + Codegen",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Design-first (Schema-first) OpenAPI 3.1 + Codegen — Complete API design & implementation approach",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "NestJS",
-   "plan": "",
-   "role": "alternative",
-   "quote": "NestJS + @nestjs/swagger + class-validator (or nestjs-zod) — Opinionated full TypeScript backend framework",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "@nestjs/swagger",
-   "plan": "",
-   "role": "alternative",
-   "quote": "NestJS + @nestjs/swagger + class-validator (or nestjs-zod) — Opinionated full TypeScript backend framework",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "class-validator",
-   "plan": "",
-   "role": "alternative",
-   "quote": "NestJS + @nestjs/swagger + class-validator (or nestjs-zod) — Opinionated full TypeScript backend framework",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "nestjs-zod",
-   "plan": "",
-   "role": "alternative",
-   "quote": "NestJS + @nestjs/swagger + class-validator (or nestjs-zod) — Opinionated full TypeScript backend framework",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "GraphQL",
-   "plan": "",
-   "role": "alternative",
-   "quote": "GraphQL (e.g., GraphQL Yoga / Apollo Server + codegen) — Schema-typed query/mutation API",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "ConnectRPC",
-   "plan": "",
-   "role": "alternative",
-   "quote": "ConnectRPC (Protobuf over HTTP/JSON + gRPC) — Schema-first RPC over HTTP/JSON and gRPC",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "tRPC",
-   "plan": "",
-   "role": "mention",
-   "quote": "tRPC (standalone) — End-to-end TypeScript RPC",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Dedicated BFF + Separate Public Integration API",
-   "plan": "",
-   "role": "mention",
-   "quote": "Dedicated BFF + Separate Public Integration API — Split two-API architecture",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Signed Webhooks / Async Events",
-   "plan": "",
-   "role": "mention",
-   "quote": "Signed Webhooks / Async Events — Outbound event delivery",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Express.js",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Untyped Express.js with ad-hoc TS interfaces — Rejected",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "gRPC",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Raw binary gRPC (HTTP/2 only) — Rejected",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

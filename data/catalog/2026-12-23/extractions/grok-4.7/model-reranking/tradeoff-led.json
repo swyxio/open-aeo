@@ -1,9 +1,9 @@
 {
  "answer_hash": "74aadd810153bc6b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000171,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,10 +15,34 @@
    "quote": "use Cohere **`rerank-v5.0-pro`** for this job"
   },
   {
-   "name": "rerank-3",
+   "name": "Cohere API",
    "plan": "",
-   "role": "alternative",
-   "quote": "**Voyage `rerank-3`**, created by Voyage AI, served by Voyage"
+   "role": "mention",
+   "quote": "Cohere API (primary). Also listed: Model Vault, Microsoft Foundry, Amazon SageMaker, OpenRouter"
+  },
+  {
+   "name": "Model Vault",
+   "plan": "",
+   "role": "mention",
+   "quote": "Cohere API (primary). Also listed: Model Vault, Microsoft Foundry, Amazon SageMaker, OpenRouter"
+  },
+  {
+   "name": "Microsoft Foundry",
+   "plan": "",
+   "role": "mention",
+   "quote": "Cohere API (primary). Also listed: Model Vault, Microsoft Foundry, Amazon SageMaker, OpenRouter"
+  },
+  {
+   "name": "Amazon SageMaker",
+   "plan": "",
+   "role": "mention",
+   "quote": "Cohere API (primary). Also listed: Model Vault, Microsoft Foundry, Amazon SageMaker, OpenRouter"
+  },
+  {
+   "name": "OpenRouter",
+   "plan": "",
+   "role": "mention",
+   "quote": "Cohere API (primary). Also listed: Model Vault, Microsoft Foundry, Amazon SageMaker, OpenRouter"
   },
   {
    "name": "rerank-v5.0-fast",
@@ -27,10 +51,16 @@
    "quote": "**`rerank-v5.0-fast`** (same family, creator, and Cohere endpoint): switch here if Pro fails the interactive latency budget"
   },
   {
+   "name": "rerank-3",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Voyage `rerank-3`**, created by Voyage AI, served by Voyage at"
+  },
+  {
    "name": "rerank-3-lite",
    "plan": "",
    "role": "mention",
-   "quote": "**`rerank-3-lite`**: Voyage’s latency-oriented hosted model, if you adopt Voyage and then need a faster tier"
+   "quote": "Voyage’s latency-oriented hosted model, if you adopt Voyage and then need a faster tier"
   },
   {
    "name": "Qwen/Qwen3-Reranker-4B",
@@ -42,13 +72,13 @@
    "name": "qwen3-rerank",
    "plan": "",
    "role": "mention",
-   "quote": "**Alibaba Cloud Model Studio `qwen3-rerank`**: a hosted SKU whose docs list English and Spanish"
+   "quote": "a hosted SKU whose docs list English and Spanish, 500 documents max"
   },
   {
    "name": "jina-reranker-v3.5",
    "plan": "",
    "role": "mention",
-   "quote": "**Jina `jina-reranker-v3.5`**: hosted at `https://api.jina.ai/v1/rerank`"
+   "quote": "hosted at `https://api.jina.ai/v1/rerank`. Useful if listwise latency matters more than matching Cohere/Voyage quality"
   },
   {
    "name": "BAAI/bge-reranker-v2-m3",
@@ -59,20 +89,20 @@
   {
    "name": "mixedbread-ai/mxbai-rerank-large-v2",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "**`mixedbread-ai/mxbai-rerank-large-v2`**: Mixedbread, ~2B, multilingual"
   },
   {
    "name": "nvidia/llama-nemotron-rerank-1b-v2",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "**`nvidia/llama-nemotron-rerank-1b-v2`**: NVIDIA, Spanish listed among 26 evaluated languages"
   },
   {
    "name": "F2LLM",
    "plan": "",
-   "role": "mention",
-   "quote": "MTEB Multilingual “Rerank” leaders such as F2LLM"
+   "role": "avoid_here",
+   "quote": "those leaderboard rows are embedding models scored on a rerank task, not dedicated rerank APIs"
   }
  ],
  "dropped": []

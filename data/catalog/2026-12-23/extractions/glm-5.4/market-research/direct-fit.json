@@ -1,9 +1,9 @@
 {
  "answer_hash": "05a441d293c5176e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000482,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,49 +12,31 @@
    "name": "CB Insights",
    "plan": "Insights Edge User License",
    "role": "first",
-   "quote": "CB Insights, Insights Edge User License (one named user)"
+   "quote": "Component 1: CB Insights Insights Edge (competitor research)."
   },
   {
    "name": "Statista",
    "plan": "Professional",
    "role": "first",
-   "quote": "Statista Professional plan (the only plan that includes Market Insights)"
+   "quote": "Component 2: Statista Professional (market sizing)."
   },
   {
    "name": "Tracxn",
-   "plan": "Premium",
+   "plan": "Premium, three‑user licence",
    "role": "alternative",
-   "quote": "Tracxn Premium, three‑user licence ($13,200 a year) instead of CB Insights"
+   "quote": "Tracxn Premium, three‑user licence ($13,200 a year) instead of CB Insights."
   },
   {
-   "name": "Crunchbase",
-   "plan": "Pro",
+   "name": "Gartner",
+   "plan": "IT Leaders Reference",
    "role": "mention",
-   "quote": "Crunchbase Pro or Business (about $588 to $948 a year for one seat on Pro"
-  },
-  {
-   "name": "Crunchbase",
-   "plan": "Business",
-   "role": "mention",
-   "quote": "from $199 a month for Business) can add cheap lookups and funding data"
-  },
-  {
-   "name": "Gartner for IT Leaders",
-   "plan": "Reference",
-   "role": "mention",
-   "quote": "Gartner for IT Leaders Reference or Advisor seat"
-  },
-  {
-   "name": "Gartner for IT Leaders",
-   "plan": "Advisor",
-   "role": "mention",
-   "quote": "Gartner's US federal list shows a single IT Leaders Reference seat at $33,346 and Advisor at $49,576"
+   "quote": "Gartner for IT Leaders Reference or Advisor seat, AlphaSense Market Intelligence, or a Klue/Crayon competitor‑monitoring platform."
   },
   {
    "name": "AlphaSense",
    "plan": "Market Intelligence",
    "role": "mention",
-   "quote": "AlphaSense Market Intelligence, or a Klue/Crayon competitor‑monitoring platform"
+   "quote": "Gartner for IT Leaders Reference or Advisor seat, AlphaSense Market Intelligence, or a Klue/Crayon competitor‑monitoring platform."
   },
   {
    "name": "Klue",
@@ -69,29 +51,19 @@
    "quote": "Klue and Crayon have buyer‑reported median contracts of about $30,000"
   },
   {
-   "name": "Statista",
-   "plan": "Starter",
-   "role": "avoid_here",
-   "quote": "Statista Starter ($199 a month, about $2,388 a year) or Personal ($649 a month)"
-  },
-  {
-   "name": "Statista",
-   "plan": "Personal",
-   "role": "avoid_here",
-   "quote": "Statista Starter ($199 a month, about $2,388 a year) or Personal ($649 a month)"
-  },
-  {
-   "name": "CB Insights",
-   "plan": "Research Unlimited",
-   "role": "avoid_here",
-   "quote": "CB Insights Research Unlimited ($2,400 a year). It is a report library without the company database"
-  },
-  {
-   "name": "Tracxn",
-   "plan": "Lite",
-   "role": "avoid_here",
-   "quote": "Crunchbase or Tracxn Lite as the whole solution. Neither sizes a market"
+   "name": "IDC",
+   "plan": "",
+   "role": "example",
+   "quote": "The vendors with the most defensible market numbers (Gartner, IDC‑type syndicated research) are out of budget"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Crunchbase",
+   "plan": "Pro or Business",
+   "role": "mention",
+   "quote": "Crunchbase can add cheap lookups and funding data for extra team members",
+   "why": "quote not found in answer"
+  }
+ ]
 }

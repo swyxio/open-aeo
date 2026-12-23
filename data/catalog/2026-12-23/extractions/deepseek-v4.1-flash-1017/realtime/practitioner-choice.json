@@ -1,9 +1,9 @@
 {
  "answer_hash": "a66ef874521f261e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000648,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,22 +12,16 @@
    "name": "Ably Pub/Sub",
    "plan": "",
    "role": "first",
-   "quote": "My preferred candidate is **Ably's pub/sub product (Ably Realtime/Pub-Sub)**"
+   "quote": "My preferred candidate is Ably's pub/sub product (Ably Realtime/Pub-Sub)"
   },
   {
    "name": "Pusher Channels",
    "plan": "",
    "role": "alternative",
-   "quote": "**Pusher Channels** is the direct alternative that meets the same requirements from a different vendor."
+   "quote": "Pusher Channels is the direct alternative that meets the same requirements from a different vendor"
   },
   {
-   "name": "Push API",
-   "plan": "",
-   "role": "mention",
-   "quote": "pair it with the browser **Push API / Web Push (VAPID)** — that is a complementary component"
-  },
-  {
-   "name": "Web Push",
+   "name": "Web Push (Push API + service worker)",
    "plan": "",
    "role": "mention",
    "quote": "Browser Push API + service worker, sent via a Web Push sender"
@@ -36,19 +30,19 @@
    "name": "Ably Push",
    "plan": "",
    "role": "mention",
-   "quote": "The sender can be **Ably Push** (same vendor, separate feature)"
+   "quote": "The sender can be Ably Push (same vendor, separate feature)"
   },
   {
    "name": "web-push",
    "plan": "",
    "role": "mention",
-   "quote": "a small self-run sender using the `web-push` library"
+   "quote": "or a small self-run sender using the web-push library"
   },
   {
    "name": "Centrifugo",
    "plan": "",
    "role": "mention",
-   "quote": "**Conditional option, relevant only if requirements change: self-hosted Centrifugo + Redis**"
+   "quote": "Conditional option, relevant only if requirements change: self-hosted Centrifugo + Redis"
   },
   {
    "name": "Redis",
@@ -60,37 +54,43 @@
    "name": "Firebase Cloud Messaging",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Firebase Cloud Messaging (or Web Push generally) as *the* realtime channel.** Rejected as primary."
+   "quote": "Firebase Cloud Messaging (or Web Push generally) as the realtime channel"
   },
   {
    "name": "Socket.IO",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Native WebSocket server + Socket.IO + Redis adapter, hand-rolled.**"
-  },
-  {
-   "name": "WebRTC data channels",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**WebRTC data channels.** Rejected: built for peer media transport"
+   "quote": "Native WebSocket server + Socket.IO + Redis adapter, hand-rolled"
   },
   {
    "name": "Kafka",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Kafka / analytics event streaming.** Rejected: log-oriented, wrong delivery semantics"
+   "quote": "Kafka / analytics event streaming. Rejected: log-oriented, wrong delivery semantics"
   },
   {
    "name": "Yjs",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**CRDT/collaborative-editing platforms (Yjs, Liveblocks, etc.).** Rejected"
+   "quote": "CRDT/collaborative-editing platforms (Yjs, Liveblocks, etc.)"
   },
   {
    "name": "Liveblocks",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**CRDT/collaborative-editing platforms (Yjs, Liveblocks, etc.).** Rejected"
+   "quote": "CRDT/collaborative-editing platforms (Yjs, Liveblocks, etc.)"
+  },
+  {
+   "name": "Ably Chat",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "I am not endorsing other Ably products (Chat, Spaces, etc.)"
+  },
+  {
+   "name": "Ably Spaces",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "I am not endorsing other Ably products (Chat, Spaces, etc.)"
   }
  ],
  "dropped": []

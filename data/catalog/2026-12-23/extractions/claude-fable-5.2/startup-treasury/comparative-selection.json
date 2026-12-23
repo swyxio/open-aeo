@@ -1,9 +1,9 @@
 {
  "answer_hash": "9f1b6e6ae7337c3b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.005318,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,64 +15,46 @@
    "quote": "Preferred candidate: Mercury Treasury, used together with a Mercury business account"
   },
   {
-   "name": "Mercury business account",
-   "plan": "",
-   "role": "first",
-   "quote": "Preferred candidate: Mercury Treasury, used together with a Mercury business account"
+   "name": "Mercury",
+   "plan": "business account",
+   "role": "mention",
+   "quote": "Operating cash and payments. Mercury Treasury requires it."
   },
   {
-   "name": "Brex business account",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Brex's business account is the closest direct alternative"
-  },
-  {
-   "name": "The Fidelity Account for Businesses",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Self-directed brokerage (illustrative: The Fidelity Account for Businesses): Search results indicate no annual account fee"
-  },
-  {
-   "name": "Rho Treasury",
+   "name": "Apex Clearing",
    "plan": "",
    "role": "mention",
-   "quote": "Rho Treasury: Search results show a 0.15%–0.60% tiered fee and a $50K minimum"
-  },
-  {
-   "name": "Meow",
-   "plan": "",
-   "role": "mention",
-   "quote": "Meow: Its T-bill-focused treasury is custodied via BNY Pershing"
+   "quote": "custody at Apex Clearing"
   },
   {
    "name": "MRGXX",
    "plan": "",
    "role": "mention",
-   "quote": "a government money market fund (MRGXX, State Street)"
+   "quote": "a government money market fund (MRGXX, State Street), an ultra-short bond fund (MCRYX, Morgan Stanley)"
   },
   {
    "name": "MCRYX",
    "plan": "",
    "role": "mention",
-   "quote": "an ultra-short bond fund (MCRYX, Morgan Stanley)"
+   "quote": "a government money market fund (MRGXX, State Street), an ultra-short bond fund (MCRYX, Morgan Stanley)"
   },
   {
-   "name": "US Treasury ladder",
-   "plan": "",
-   "role": "mention",
-   "quote": "a US Treasury ladder of up to 36 months"
+   "name": "Brex",
+   "plan": "business account (Treasury + Vault + Checking)",
+   "role": "alternative",
+   "quote": "Brex's business account is the closest direct alternative"
   },
   {
-   "name": "Dreyfus Government Cash Management Fund",
+   "name": "DGVXX",
    "plan": "",
    "role": "mention",
-   "quote": "Treasury invests in the Dreyfus Government Cash Management Fund (DGVXX)"
+   "quote": "Treasury invests in the Dreyfus Government Cash Management Fund (DGVXX), with no stated minimum"
   },
   {
-   "name": "Vault",
+   "name": "The Fidelity Account for Businesses",
    "plan": "",
-   "role": "mention",
-   "quote": "Vault spreads deposits across program banks for up to $6M of FDIC coverage."
+   "role": "alternative",
+   "quote": "Self-directed brokerage (illustrative: The Fidelity Account for Businesses)"
   },
   {
    "name": "Schwab",
@@ -87,13 +69,25 @@
    "quote": "Schwab and Vanguard are comparable examples, not selections."
   },
   {
+   "name": "Rho",
+   "plan": "Treasury",
+   "role": "mention",
+   "quote": "Relevant if you are below Mercury's minimum or prefer Rho's banking platform."
+  },
+  {
+   "name": "Meow",
+   "plan": "",
+   "role": "mention",
+   "quote": "Its T-bill-focused treasury is custodied via BNY Pershing and has a reported $100K checking minimum, which is waivable."
+  },
+  {
    "name": "JPMorgan",
    "plan": "",
    "role": "example",
    "quote": "Traditional bank sweep (for example JPMorgan, or SVB under First Citizens)"
   },
   {
-   "name": "SVB under First Citizens",
+   "name": "SVB",
    "plan": "",
    "role": "example",
    "quote": "Traditional bank sweep (for example JPMorgan, or SVB under First Citizens)"

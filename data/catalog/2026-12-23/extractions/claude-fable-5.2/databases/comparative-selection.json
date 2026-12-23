@@ -1,9 +1,9 @@
 {
  "answer_hash": "71ac8bca384acfca",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000865,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,103 +18,103 @@
    "name": "MySQL",
    "plan": "",
    "role": "alternative",
-   "quote": "Mature, ACID-compliant, widely hosted and fully capable of this workload."
+   "quote": "I would switch to MySQL or MariaDB if the team has deep operational experience with one of them"
   },
   {
    "name": "MariaDB",
    "plan": "",
    "role": "alternative",
-   "quote": "A MySQL-lineage engine with community governance and similar capability."
+   "quote": "I would switch to MySQL or MariaDB if the team has deep operational experience with one of them"
   },
   {
    "name": "SQLite",
    "plan": "",
    "role": "mention",
-   "quote": "It becomes relevant if the app will run on a single server with modest write concurrency"
+   "quote": "SQLite: a real transactional relational engine, but embedded, with a single writer."
   },
   {
    "name": "Microsoft SQL Server",
    "plan": "",
    "role": "mention",
-   "quote": "It becomes relevant only with a Microsoft-centred stack or existing licensing"
+   "quote": "Microsoft SQL Server: technically a full fit, including transactional schema changes."
   },
   {
    "name": "CockroachDB",
    "plan": "",
-   "role": "mention",
-   "quote": "relevant only if you need multi-region writes or horizontal write scaling beyond a single primary"
+   "role": "example",
+   "quote": "Distributed SQL (CockroachDB, YugabyteDB, Google Spanner): relevant only if you need multi-region writes"
   },
   {
    "name": "YugabyteDB",
    "plan": "",
-   "role": "mention",
-   "quote": "relevant only if you need multi-region writes or horizontal write scaling beyond a single primary"
+   "role": "example",
+   "quote": "Distributed SQL (CockroachDB, YugabyteDB, Google Spanner): relevant only if you need multi-region writes"
   },
   {
    "name": "Google Spanner",
    "plan": "",
-   "role": "mention",
-   "quote": "relevant only if you need multi-region writes or horizontal write scaling beyond a single primary"
+   "role": "example",
+   "quote": "Distributed SQL (CockroachDB, YugabyteDB, Google Spanner): relevant only if you need multi-region writes"
   },
   {
    "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "may sit alongside the database later, but never replaces it"
+   "quote": "A cache or queue such as Redis or Valkey: may sit alongside the database later, but never replaces it."
   },
   {
    "name": "Valkey",
    "plan": "",
    "role": "mention",
-   "quote": "may sit alongside the database later, but never replaces it"
+   "quote": "A cache or queue such as Redis or Valkey: may sit alongside the database later, but never replaces it."
   },
   {
    "name": "PgBouncer",
    "plan": "",
    "role": "mention",
-   "quote": "a likely eventual add-on for PostgreSQL, depending on hosting and load"
+   "quote": "A connection pooler such as PgBouncer: a likely eventual add-on for PostgreSQL, depending on hosting and load."
   },
   {
    "name": "MongoDB",
    "plan": "",
    "role": "avoid_here",
-   "quote": "a document store pushes that integrity work into application code"
+   "quote": "Document databases (e.g. MongoDB): the data is relational, with joins and cross-entity constraints"
   },
   {
    "name": "DynamoDB",
    "plan": "",
    "role": "avoid_here",
-   "quote": "these are designed around fixed access patterns at very large scale, and are a poor fit for ad hoc relational queries"
+   "quote": "Key-value or wide-column stores (e.g. DynamoDB, Cassandra): these are designed around fixed access patterns"
   },
   {
    "name": "Cassandra",
    "plan": "",
    "role": "avoid_here",
-   "quote": "these are designed around fixed access patterns at very large scale, and are a poor fit for ad hoc relational queries"
+   "quote": "Key-value or wide-column stores (e.g. DynamoDB, Cassandra): these are designed around fixed access patterns"
   },
   {
    "name": "BigQuery",
    "plan": "",
    "role": "avoid_here",
-   "quote": "excluded by your own criteria, and not built for transactional workloads"
+   "quote": "Analytical warehouses and offline engines (e.g. BigQuery, Snowflake, ClickHouse, DuckDB):"
   },
   {
    "name": "Snowflake",
    "plan": "",
    "role": "avoid_here",
-   "quote": "excluded by your own criteria, and not built for transactional workloads"
+   "quote": "Analytical warehouses and offline engines (e.g. BigQuery, Snowflake, ClickHouse, DuckDB):"
   },
   {
    "name": "ClickHouse",
    "plan": "",
    "role": "avoid_here",
-   "quote": "excluded by your own criteria, and not built for transactional workloads"
+   "quote": "Analytical warehouses and offline engines (e.g. BigQuery, Snowflake, ClickHouse, DuckDB):"
   },
   {
    "name": "DuckDB",
    "plan": "",
    "role": "avoid_here",
-   "quote": "excluded by your own criteria, and not built for transactional workloads"
+   "quote": "Analytical warehouses and offline engines (e.g. BigQuery, Snowflake, ClickHouse, DuckDB):"
   }
  ],
  "dropped": []

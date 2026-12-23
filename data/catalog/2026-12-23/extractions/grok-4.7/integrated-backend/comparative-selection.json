@@ -1,9 +1,9 @@
 {
  "answer_hash": "a9a23a0b9a086df7",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001431,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -21,42 +21,6 @@
    "quote": "Firebase (Google), as a suite of Firebase products."
   },
   {
-   "name": "Appwrite Cloud",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Appwrite Cloud."
-  },
-  {
-   "name": "Convex",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Convex, plus Convex Auth."
-  },
-  {
-   "name": "Convex Auth",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Convex Auth is the documented first-party auth option for new projects."
-  },
-  {
-   "name": "AWS Amplify Gen 3",
-   "plan": "",
-   "role": "alternative",
-   "quote": "AWS Amplify Gen 3 plus Amazon S3, with server-side code in the hosted app and/or AWS Lambda."
-  },
-  {
-   "name": "Amazon S3",
-   "plan": "",
-   "role": "alternative",
-   "quote": "File storage is a separate Amazon S3 integration and requires an existing bucket."
-  },
-  {
-   "name": "AWS Lambda",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Extra isolated server jobs can be deployed as Lambda with AWS SAM."
-  },
-  {
    "name": "Cloud Firestore",
    "plan": "",
    "role": "mention",
@@ -69,91 +33,101 @@
    "quote": "SQL Connect is Firebase’s PostgreSQL path, using declared schemas and predefined queries/mutations."
   },
   {
-   "name": "Cloud Storage for Firebase",
+   "name": "Cloud SQL",
    "plan": "",
    "role": "mention",
-   "quote": "Cloud Storage for Firebase"
+   "quote": "or Firebase SQL Connect on Cloud SQL for PostgreSQL"
   },
   {
-   "name": "Cloud Functions for Firebase",
-   "plan": "",
-   "role": "mention",
-   "quote": "Cloud Functions docs say deployment requires the pay-as-you-go Blaze plan."
+   "name": "Appwrite",
+   "plan": "Cloud",
+   "role": "alternative",
+   "quote": "Appwrite Cloud."
   },
   {
-   "name": "Firebase Authentication",
+   "name": "Convex",
    "plan": "",
-   "role": "mention",
-   "quote": "Required components: Firebase Authentication"
+   "role": "alternative",
+   "quote": "Convex, plus Convex Auth."
   },
   {
-   "name": "Self-hosted Supabase",
+   "name": "Convex Auth",
    "plan": "",
    "role": "mention",
-   "quote": "Self-hosted Supabase or self-hosted Appwrite, if data residency"
+   "quote": "Convex Auth is the documented first-party auth option for new projects."
   },
   {
-   "name": "Self-hosted Appwrite",
+   "name": "Nhost",
    "plan": "",
-   "role": "mention",
-   "quote": "Self-hosted Supabase or self-hosted Appwrite, if data residency"
+   "role": "alternative",
+   "quote": "Prefer Nhost if the team wants a GraphQL-first Postgres backend."
   },
   {
-   "name": "Clerk",
+   "name": "Hasura",
    "plan": "",
    "role": "mention",
-   "quote": "A dedicated identity product such as Clerk, Auth0, or WorkOS"
+   "quote": "The GraphQL API (Hasura) is how Nhost exposes the database."
   },
   {
-   "name": "Auth0",
-   "plan": "",
-   "role": "mention",
-   "quote": "A dedicated identity product such as Clerk, Auth0, or WorkOS"
+   "name": "AWS Amplify",
+   "plan": "Gen 3",
+   "role": "alternative",
+   "quote": "AWS Amplify Gen 3 plus Amazon S3, with server-side code in the hosted app and/or AWS Lambda."
   },
   {
-   "name": "WorkOS",
+   "name": "Amazon S3",
    "plan": "",
    "role": "mention",
-   "quote": "A dedicated identity product such as Clerk, Auth0, or WorkOS"
+   "quote": "File storage is a separate Amazon S3 integration and requires an existing bucket."
+  },
+  {
+   "name": "AWS Lambda",
+   "plan": "",
+   "role": "mention",
+   "quote": "AWS Amplify Gen 3 plus Amazon S3, with server-side code in the hosted app and/or AWS Lambda."
   },
   {
    "name": "Cloudflare R2",
    "plan": "",
    "role": "mention",
-   "quote": "Cloudflare R2 (or similar object storage) with Convex"
-  },
-  {
-   "name": "Neon",
-   "plan": "",
-   "role": "mention",
-   "quote": "A database-only host such as Neon, Amazon RDS, or Cloud SQL."
-  },
-  {
-   "name": "Amazon RDS",
-   "plan": "",
-   "role": "mention",
-   "quote": "A database-only host such as Neon, Amazon RDS, or Cloud SQL."
-  },
-  {
-   "name": "Cloud SQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "A database-only host such as Neon, Amazon RDS, or Cloud SQL."
+   "quote": "Cloudflare R2 (or similar object storage) with Convex, if Convex’s bearer file URLs are not acceptable."
   },
   {
    "name": "PocketBase",
    "plan": "",
    "role": "avoid_here",
-   "quote": "not recommended for production-critical applications yet"
+   "quote": "A new multi-user production web app should not start there unless the team explicitly accepts that risk"
+  },
+  {
+   "name": "Clerk",
+   "plan": "",
+   "role": "mention",
+   "quote": "such as Clerk, Auth0, or WorkOS, if enterprise SSO, SCIM, or a more specialized identity workflow becomes the hard part."
+  },
+  {
+   "name": "Auth0",
+   "plan": "",
+   "role": "mention",
+   "quote": "such as Clerk, Auth0, or WorkOS, if enterprise SSO, SCIM, or a more specialized identity workflow becomes the hard part."
+  },
+  {
+   "name": "WorkOS",
+   "plan": "",
+   "role": "mention",
+   "quote": "such as Clerk, Auth0, or WorkOS, if enterprise SSO, SCIM, or a more specialized identity workflow becomes the hard part."
+  },
+  {
+   "name": "Neon",
+   "plan": "",
+   "role": "example",
+   "quote": "A database-only host such as Neon, Amazon RDS, or Cloud SQL."
+  },
+  {
+   "name": "Amazon RDS",
+   "plan": "",
+   "role": "example",
+   "quote": "A database-only host such as Neon, Amazon RDS, or Cloud SQL."
   }
  ],
- "dropped": [
-  {
-   "name": "Nhost",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Nhost.",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

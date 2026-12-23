@@ -1,9 +1,9 @@
 {
  "answer_hash": "bf1f8b1c3d8b1947",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000231,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,10 +12,10 @@
    "name": "PydanticAI",
    "plan": "",
    "role": "first",
-   "quote": "Use PydanticAI as the agent framework for this job."
+   "quote": "Use PydanticAI as the agent framework for this job"
   },
   {
-   "name": "LangChain create_agent",
+   "name": "LangChain",
    "plan": "",
    "role": "alternative",
    "quote": "LangChain `create_agent` with `HumanInTheLoopMiddleware` and a LangGraph checkpointer"
@@ -24,37 +24,13 @@
    "name": "OpenAI Agents SDK",
    "plan": "",
    "role": "alternative",
-   "quote": "OpenAI Agents SDK (`needs_approval`)"
-  },
-  {
-   "name": "Hand-written loop on a provider SDK",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Hand-written loop on a provider SDK"
-  },
-  {
-   "name": "PydanticAI ApprovalReviewer",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "PydanticAI `ApprovalReviewer` | No: a model approves instead of a person"
-  },
-  {
-   "name": "LangGraph",
-   "plan": "",
-   "role": "mention",
-   "quote": "LangGraph/LangChain** becomes the preferred choice if you need built-in persisted pause and resume"
+   "quote": "OpenAI Agents SDK has a first-party Temporal integration"
   },
   {
    "name": "Temporal",
    "plan": "",
    "role": "mention",
-   "quote": "OpenAI Agents SDK** becomes attractive if you commit to Temporal for durable execution"
-  },
-  {
-   "name": "temporalio-openai-agents",
-   "plan": "",
-   "role": "mention",
-   "quote": "OpenAI Agents SDK has a first-party Temporal integration, `temporalio-openai-agents`"
+   "quote": "if you commit to Temporal for durable execution"
   }
  ],
  "dropped": []

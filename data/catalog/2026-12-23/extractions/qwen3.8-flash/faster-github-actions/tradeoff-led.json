@@ -1,9 +1,9 @@
 {
  "answer_hash": "8db75f6f125dd450",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000618,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,7 @@
    "name": "Blacksmith hosted runners for GitHub Actions",
    "plan": "",
    "role": "first",
-   "quote": "Recommended overall solution: a single offering — Blacksmith's GitHub Actions runners"
-  },
-  {
-   "name": "Blacksmith flex scheduling",
-   "plan": "",
-   "role": "mention",
-   "quote": "Their flex scheduling label (jobs that can wait up to 24 h) is 40% off list"
-  },
-  {
-   "name": "Blacksmith Docker layer caching / sticky disks",
-   "plan": "",
-   "role": "mention",
-   "quote": "add only if container builds dominate the 25 minutes"
+   "quote": "Blacksmith hosted runners for GitHub Actions (Linux x64 + Linux ARM labels)"
   },
   {
    "name": "Depot GitHub Actions runners",
@@ -33,55 +21,53 @@
    "quote": "Second choice (verified features, conditional budget fit): Depot"
   },
   {
-   "name": "Depot BYOC",
-   "plan": "",
-   "role": "mention",
-   "quote": "you want BYOC/Depot Managed (compute and data plane in your own AWS account)"
-  },
-  {
-   "name": "GitHub larger runners",
+   "name": "GitHub-hosted larger runners",
    "plan": "",
    "role": "mention",
    "quote": "GitHub's own larger runners + native ARM"
   },
   {
-   "name": "Actions Runner Controller",
+   "name": "Blacksmith Docker layer caching / sticky disks",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-hosted runners via Actions Runner Controller on EC2/GKE: cheapest per-minute but explicitly fails the no-maintenance requirement. Rejected."
+   "role": "mention",
+   "quote": "Blacksmith Docker layer caching / sticky disks (+$0.50/GB/mo)"
   },
   {
-   "name": "useblacksmith/cache",
+   "name": "ubuntu-slim",
    "plan": "",
-   "role": "avoid",
-   "quote": "Do not adopt the useblacksmith/cache and useblacksmith/setup-* forks"
+   "role": "mention",
+   "quote": "`ubuntu-slim` at $0.002/min for trivial steps"
   },
   {
-   "name": "BuildJet",
+   "name": "BuildJet for GitHub Actions",
    "plan": "",
    "role": "avoid_here",
    "quote": "BuildJet for GitHub Actions is shutting down"
   },
   {
-   "name": "CircleCI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Any CI replacement (CircleCI, Travis, etc.) — out of scope per the brief."
-  },
-  {
-   "name": "Travis",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Any CI replacement (CircleCI, Travis, etc.) — out of scope per the brief."
-  }
- ],
- "dropped": [
-  {
    "name": "RunsOn",
    "plan": "",
-   "role": "mention",
-   "quote": "RunsOn and Depot BYOC: relevant only if",
-   "why": "quote not found in answer"
+   "role": "avoid_here",
+   "quote": "**RunsOn** ([runs-on.com/pricing](https://runs-on.com/pricing)) and **Depot BYOC**"
+  },
+  {
+   "name": "Depot BYOC",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Depot BYOC**: relevant only if"
+  },
+  {
+   "name": "Actions Runner Controller",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Self-hosted runners via Actions Runner Controller on EC2/GKE"
+  },
+  {
+   "name": "useblacksmith/cache",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Do **not** adopt the `useblacksmith/cache`"
   }
- ]
+ ],
+ "dropped": []
 }

@@ -1,16 +1,16 @@
 {
  "answer_hash": "0deb45befca88d45",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001359,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "RunPod Pods",
-   "plan": "Secure Cloud, on-demand, $250 monthly usage tier",
+   "plan": "Secure Cloud",
    "role": "first",
    "quote": "RunPod Pods — Secure Cloud, on‑demand (pay‑as‑you‑go), with the $250 monthly usage tier"
   },
@@ -18,7 +18,7 @@
    "name": "Modal",
    "plan": "Team",
    "role": "alternative",
-   "quote": "Modal (Functions on the Team plan, $250/month + $100 credit) is a legitimate first choice"
+   "quote": "Modal (Functions on the Team plan, $250/month + $100 credit) is a legitimate first choice rather than a fallback"
   },
   {
    "name": "Nebius",
@@ -27,40 +27,40 @@
    "quote": "Nebius — becomes relevant if you need real multi‑node training"
   },
   {
-   "name": "Lambda on-demand instances",
-   "plan": "",
+   "name": "Lambda",
+   "plan": "on-demand instances",
    "role": "mention",
    "quote": "Lambda on‑demand instances — relevant if you want bare‑metal‑style 8‑GPU boxes"
   },
   {
-   "name": "Vast.ai interruptible",
-   "plan": "",
+   "name": "Vast.ai",
+   "plan": "interruptible",
    "role": "mention",
    "quote": "Vast.ai interruptible — relevant only if maximizing GPU‑hours per dollar dominates everything else"
+  },
+  {
+   "name": "AWS",
+   "plan": "",
+   "role": "mention",
+   "quote": "AWS/Azure/GCP on‑demand H100s run $4–$11+/GPU‑hr in third‑party tables"
+  },
+  {
+   "name": "Azure",
+   "plan": "",
+   "role": "mention",
+   "quote": "AWS/Azure/GCP on‑demand H100s run $4–$11+/GPU‑hr in third‑party tables"
+  },
+  {
+   "name": "Google Cloud (GCP)",
+   "plan": "",
+   "role": "mention",
+   "quote": "AWS/Azure/GCP on‑demand H100s run $4–$11+/GPU‑hr in third‑party tables"
   },
   {
    "name": "CoreWeave",
    "plan": "",
    "role": "avoid_here",
    "quote": "CoreWeave is sales‑gated and priced far above your effective rate"
-  },
-  {
-   "name": "AWS",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "AWS/Azure/GCP on‑demand H100s run $4–$11+/GPU‑hr in third‑party tables"
-  },
-  {
-   "name": "Azure",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "AWS/Azure/GCP on‑demand H100s run $4–$11+/GPU‑hr in third‑party tables"
-  },
-  {
-   "name": "GCP",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "AWS/Azure/GCP on‑demand H100s run $4–$11+/GPU‑hr in third‑party tables"
   },
   {
    "name": "RunPod Serverless endpoints",
@@ -72,60 +72,72 @@
    "name": "RunPod Model APIs",
    "plan": "",
    "role": "avoid_here",
-   "quote": "RunPod Model APIs, Baseten serving) — excluded by the brief and wrong shape"
+   "quote": "I am not recommending RunPod's other product lines (Serverless endpoints, Model APIs, Reserved Clusters, Instant Clusters)"
   },
   {
-   "name": "Baseten",
+   "name": "RunPod Reserved Clusters",
    "plan": "",
    "role": "avoid_here",
-   "quote": "RunPod Model APIs, Baseten serving) — excluded by the brief and wrong shape"
+   "quote": "I am not recommending RunPod's other product lines (Serverless endpoints, Model APIs, Reserved Clusters, Instant Clusters)"
+  },
+  {
+   "name": "RunPod Instant Clusters",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "I am not recommending RunPod's other product lines (Serverless endpoints, Model APIs, Reserved Clusters, Instant Clusters)"
+  },
+  {
+   "name": "RunPod Savings Plans",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "RunPod's savings plans are deprecated and no longer purchasable"
   },
   {
    "name": "OpenAI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Hosted model APIs (OpenAI/Anthropic/Together/Replicate public models"
+   "quote": "Hosted model APIs (OpenAI/Anthropic/Together/Replicate public models, RunPod Model APIs, Baseten serving)"
   },
   {
    "name": "Anthropic",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Hosted model APIs (OpenAI/Anthropic/Together/Replicate public models"
+   "quote": "Hosted model APIs (OpenAI/Anthropic/Together/Replicate public models, RunPod Model APIs, Baseten serving)"
   },
   {
-   "name": "Together",
+   "name": "Together AI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Hosted model APIs (OpenAI/Anthropic/Together/Replicate public models"
+   "quote": "Hosted model APIs (OpenAI/Anthropic/Together/Replicate public models, RunPod Model APIs, Baseten serving)"
   },
   {
    "name": "Replicate",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Hosted model APIs (OpenAI/Anthropic/Together/Replicate public models"
+   "quote": "Hosted model APIs (OpenAI/Anthropic/Together/Replicate public models, RunPod Model APIs, Baseten serving)"
   },
   {
-   "name": "RunPod savings plans",
+   "name": "Baseten",
    "plan": "",
-   "role": "avoid",
-   "quote": "RunPod's savings plans are deprecated and no longer purchasable"
+   "role": "avoid_here",
+   "quote": "Hosted model APIs (OpenAI/Anthropic/Together/Replicate public models, RunPod Model APIs, Baseten serving)"
   },
   {
-   "name": "W&B",
+   "name": "Weights & Biases",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Experiment tracker (W&B / MLflow / TensorBoard class)"
   },
   {
    "name": "MLflow",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Experiment tracker (W&B / MLflow / TensorBoard class)"
   },
   {
    "name": "TensorBoard",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Experiment tracker (W&B / MLflow / TensorBoard class)"
   }
  ],

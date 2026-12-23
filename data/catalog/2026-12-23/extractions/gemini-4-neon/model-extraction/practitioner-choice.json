@@ -1,9 +1,9 @@
 {
  "answer_hash": "bc41f9ad5f8c83af",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001166,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,31 +12,37 @@
    "name": "gpt-5-nano",
    "plan": "",
    "role": "first",
-   "quote": "Core inference component (Primary Model Recommendation): **`gpt-5-nano`** (exact snapshot: **`gpt-5-nano-2025-08-07`**)"
+   "quote": "`gpt-5-nano` (exact pinned snapshot: `gpt-5-nano-2025-08-07`"
   },
   {
    "name": "OpenAI API",
    "plan": "",
-   "role": "first",
-   "quote": "accessed via the **OpenAI API** (paid tier, using Structured Outputs with `strict: true`"
-  },
-  {
-   "name": "Pydantic",
-   "plan": "",
-   "role": "first",
-   "quote": "An **application-side schema and business-rule validator** (e.g., Pydantic, Zod, or any standard JSON Schema validator"
-  },
-  {
-   "name": "Zod",
-   "plan": "",
-   "role": "first",
-   "quote": "An **application-side schema and business-rule validator** (e.g., Pydantic, Zod, or any standard JSON Schema validator"
+   "role": "mention",
+   "quote": "**OpenAI API** (`/v1/chat/completions` for synchronous processing"
   },
   {
    "name": "OpenAI Batch API",
    "plan": "",
    "role": "mention",
    "quote": "or the **OpenAI Batch API** if asynchronous turnaround is acceptable"
+  },
+  {
+   "name": "gpt-5.4-nano",
+   "plan": "",
+   "role": "mention",
+   "quote": "search results also reference a newer `gpt-5.4-nano` iteration"
+  },
+  {
+   "name": "Pydantic",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g., Pydantic, Zod, or any standard JSON Schema validator"
+  },
+  {
+   "name": "Zod",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g., Pydantic, Zod, or any standard JSON Schema validator"
   },
   {
    "name": "claude-haiku-5-5",
@@ -47,7 +53,7 @@
   {
    "name": "Anthropic Claude API",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "served via the **Anthropic Claude API** (paid tier)"
   },
   {
@@ -59,14 +65,14 @@
   {
    "name": "DeepInfra",
    "plan": "",
-   "role": "alternative",
-   "quote": "Separate serving providers include **DeepInfra** (verified via search summaries at **~$0.12 / 1M input**"
+   "role": "mention",
+   "quote": "Separate serving providers include **DeepInfra** (verified via search summaries at"
   },
   {
    "name": "Fireworks AI",
    "plan": "",
-   "role": "alternative",
-   "quote": "and **Fireworks AI** (serverless endpoints with constrained decoding; exact current pricing not pinned)"
+   "role": "mention",
+   "quote": "**Fireworks AI** (serverless endpoints with constrained decoding"
   },
   {
    "name": "gemini-2.5-flash-lite",
@@ -77,14 +83,44 @@
   {
    "name": "Google Gemini Developer API",
    "plan": "",
-   "role": "alternative",
-   "quote": "served via the **Google Gemini Developer API** (`ai.google.dev`) or **Google Cloud Vertex AI**"
+   "role": "mention",
+   "quote": "served via the **Google Gemini Developer API** (`ai.google.dev`)"
   },
   {
    "name": "Google Cloud Vertex AI",
    "plan": "",
-   "role": "alternative",
-   "quote": "served via the **Google Gemini Developer API** (`ai.google.dev`) or **Google Cloud Vertex AI**"
+   "role": "mention",
+   "quote": "**Google Cloud Vertex AI** (paid tier; avoid preview tags"
+  },
+  {
+   "name": "gemini-3.5-flash-lite",
+   "plan": "",
+   "role": "mention",
+   "quote": "auto-routes to `gemini-3.5-flash-lite` at $0.30/$2.50"
+  },
+  {
+   "name": "gemini-2.5-flash",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "* **Google `gemini-2.5-flash`:** Rejected because official documentation"
+  },
+  {
+   "name": "claude-haiku-4-5",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "* **Anthropic `claude-haiku-4-5`:** Rejected as a superseded generation"
+  },
+  {
+   "name": "Claude Opus",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "e.g., GPT-5 flagship, Claude Opus, Gemini Pro tiers"
+  },
+  {
+   "name": "Gemini Pro",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "e.g., GPT-5 flagship, Claude Opus, Gemini Pro tiers"
   },
   {
    "name": "gpt-5-mini-2025-08-07",
@@ -96,61 +132,31 @@
    "name": "gpt-4.1-mini",
    "plan": "",
    "role": "mention",
-   "quote": "or `gpt-4.1-mini` at $0.40/$1.60 via OpenAI API)"
+   "quote": "or `gpt-4.1-mini` at $0.40/$1.60 via OpenAI API"
   },
   {
    "name": "Qwen3-14B",
    "plan": "",
    "role": "mention",
-   "quote": "**Self-Hosted Open-Weight Inference (`Qwen/Qwen3-30B-A3B`, `Qwen3-14B`, or `Qwen3-8B` on vLLM / SGLang with guided decoding)"
+   "quote": "(`Qwen/Qwen3-30B-A3B`, `Qwen3-14B`, or `Qwen3-8B` on vLLM / SGLang with guided decoding)"
   },
   {
    "name": "Qwen3-8B",
    "plan": "",
    "role": "mention",
-   "quote": "**Self-Hosted Open-Weight Inference (`Qwen/Qwen3-30B-A3B`, `Qwen3-14B`, or `Qwen3-8B` on vLLM / SGLang with guided decoding)"
+   "quote": "(`Qwen/Qwen3-30B-A3B`, `Qwen3-14B`, or `Qwen3-8B` on vLLM / SGLang with guided decoding)"
   },
   {
    "name": "vLLM",
    "plan": "",
    "role": "mention",
-   "quote": "`Qwen3-14B`, or `Qwen3-8B` on vLLM / SGLang with guided decoding)"
+   "quote": "`Qwen3-8B` on vLLM / SGLang with guided decoding"
   },
   {
    "name": "SGLang",
    "plan": "",
    "role": "mention",
-   "quote": "`Qwen3-14B`, or `Qwen3-8B` on vLLM / SGLang with guided decoding)"
-  },
-  {
-   "name": "GPT-5 flagship",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Frontier Flagship Models** (e.g., GPT-5 flagship, Claude Opus, Gemini Pro tiers): Rejected as over-provisioned"
-  },
-  {
-   "name": "Claude Opus",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Frontier Flagship Models** (e.g., GPT-5 flagship, Claude Opus, Gemini Pro tiers): Rejected as over-provisioned"
-  },
-  {
-   "name": "Gemini Pro",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Frontier Flagship Models** (e.g., GPT-5 flagship, Claude Opus, Gemini Pro tiers): Rejected as over-provisioned"
-  },
-  {
-   "name": "gemini-2.5-flash",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Google `gemini-2.5-flash`:** Rejected because official documentation summaries indicate it is deprecated"
-  },
-  {
-   "name": "claude-haiku-4-5",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Anthropic `claude-haiku-4-5`:** Rejected as a superseded generation priced at $1.00 input / $5.00 output"
+   "quote": "`Qwen3-8B` on vLLM / SGLang with guided decoding"
   }
  ],
  "dropped": []

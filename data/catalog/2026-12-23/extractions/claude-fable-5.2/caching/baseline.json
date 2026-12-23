@@ -1,9 +1,9 @@
 {
  "answer_hash": "56e5a639152d4461",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000299,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,58 +15,28 @@
    "quote": "Add a shared cache: **Valkey**, used cache-aside with a TTL of about 50 seconds"
   },
   {
-   "name": "In-process TTL cache per instance",
-   "plan": "",
-   "role": "alternative",
-   "quote": "In-process TTL cache per instance, no new product | Direct alternative; meets the 60-second requirement"
-  },
-  {
    "name": "Memcached",
    "plan": "",
    "role": "alternative",
-   "quote": "**Memcached** | Direct alternative | Fully adequate for plain get/set with TTL."
+   "quote": "**Memcached** | Direct alternative"
   },
   {
    "name": "Redis",
    "plan": "",
    "role": "alternative",
-   "quote": "**Redis** (from Redis Ltd.) | Direct alternative | Functionally equivalent here."
-  },
-  {
-   "name": "In-process tier in front of Valkey",
-   "plan": "",
-   "role": "mention",
-   "quote": "**In-process tier in front of Valkey** | Complementary | Cuts network hops and cushions cache outages."
-  },
-  {
-   "name": "Materialized views",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Materialized views or a read replica** | Conditional"
-  },
-  {
-   "name": "read replica",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Materialized views or a read replica** | Conditional"
-  },
-  {
-   "name": "Caching API responses at a reverse proxy or CDN",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Caching API responses at a reverse proxy or CDN** | Conditional; a different layer"
+   "quote": "**Redis** (from Redis Ltd.) | Direct alternative"
   },
   {
    "name": "AWS ElastiCache",
    "plan": "",
    "role": "example",
-   "quote": "**Managed services** (for example AWS ElastiCache, Google Memorystore) | Illustrative only, not selected"
+   "quote": "for example AWS ElastiCache, Google Memorystore"
   },
   {
    "name": "Google Memorystore",
    "plan": "",
    "role": "example",
-   "quote": "**Managed services** (for example AWS ElastiCache, Google Memorystore) | Illustrative only, not selected"
+   "quote": "for example AWS ElastiCache, Google Memorystore"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "3d630f56678b259c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000437,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -16,21 +16,21 @@
   },
   {
    "name": "Semgrep Code",
-   "plan": "",
+   "plan": "Teams",
    "role": "mention",
-   "quote": "First-party code vulnerabilities | Semgrep Code | SAST. Python and TypeScript are generally available"
+   "quote": "Semgrep Code | SAST. Python and TypeScript are generally available"
   },
   {
    "name": "Semgrep Supply Chain",
-   "plan": "",
+   "plan": "Teams",
    "role": "mention",
-   "quote": "Vulnerable dependencies | Semgrep Supply Chain | SCA. Python and TypeScript are generally available"
+   "quote": "Semgrep Supply Chain | SCA. Python and TypeScript are generally available"
   },
   {
    "name": "Semgrep Secrets",
-   "plan": "",
+   "plan": "Teams",
    "role": "mention",
-   "quote": "Leaked secrets | Semgrep Secrets | Language-agnostic secret scanning"
+   "quote": "Language-agnostic secret scanning with regex, semantic analysis, entropy analysis, and validation of whether a credential is live."
   },
   {
    "name": "GitHub Code Security",
@@ -42,7 +42,7 @@
    "name": "GitHub Secret Protection",
    "plan": "",
    "role": "alternative",
-   "quote": "GitHub Secret Protection includes secret scanning and push protection"
+   "quote": "Direct alternative if the code is on GitHub Team or Enterprise: GitHub Code Security + GitHub Secret Protection"
   },
   {
    "name": "Dependabot",
@@ -54,88 +54,86 @@
    "name": "Aikido Security",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative on capability, with unverified price: Aikido Security platform"
+   "quote": "Direct alternative on capability, with unverified price: Aikido Security platform."
   },
   {
-   "name": "Snyk Team",
-   "plan": "",
+   "name": "Snyk",
+   "plan": "Team",
    "role": "alternative",
-   "quote": "Direct alternative combination if Semgrep list price exceeds $500 and the team is small: Snyk Team + GitGuardian Starter"
+   "quote": "Direct alternative combination if Semgrep list price exceeds $500 and the team is small: Snyk Team + GitGuardian Starter."
   },
   {
    "name": "Snyk Code",
-   "plan": "",
+   "plan": "Team",
    "role": "mention",
-   "quote": "Team includes Snyk Code (SAST) and Snyk Open Source (SCA)"
+   "quote": "Team includes **Snyk Code** (SAST) and **Snyk Open Source** (SCA)"
   },
   {
    "name": "Snyk Open Source",
-   "plan": "",
+   "plan": "Team",
    "role": "mention",
-   "quote": "Team includes Snyk Code (SAST) and Snyk Open Source (SCA)"
+   "quote": "Team includes **Snyk Code** (SAST) and **Snyk Open Source** (SCA)"
   },
   {
-   "name": "GitLab Ultimate",
-   "plan": "",
+   "name": "GitGuardian",
+   "plan": "Starter",
+   "role": "alternative",
+   "quote": "Direct alternative combination if Semgrep list price exceeds $500 and the team is small: Snyk Team + GitGuardian Starter."
+  },
+  {
+   "name": "GitLab",
+   "plan": "Ultimate",
    "role": "mention",
-   "quote": "Conditional option: GitLab Ultimate, only if the repositories are on GitLab"
+   "quote": "Conditional option: GitLab Ultimate, only if the repositories are on GitLab."
   },
   {
    "name": "Socket",
-   "plan": "Team/Business",
+   "plan": "Team",
    "role": "mention",
-   "quote": "Socket Team/Business: dependency scanning. Socket Basics SAST and secrets are listed as Enterprise-only"
+   "quote": "Socket Team/Business: dependency scanning."
   },
   {
    "name": "SonarQube Cloud",
    "plan": "",
    "role": "mention",
-   "quote": "SonarQube Cloud: Python, TypeScript, and Secrets analysis are in the product"
+   "quote": "SonarQube Cloud: Python, TypeScript, and Secrets analysis are in the product."
   },
   {
    "name": "SonarQube Advanced Security",
    "plan": "",
    "role": "mention",
-   "quote": "SCA requires a separate SonarQube Advanced Security subscription"
+   "quote": "SCA requires a separate SonarQube Advanced Security subscription."
   },
   {
    "name": "Snyk Enterprise",
-   "plan": "",
+   "plan": "Enterprise",
    "role": "avoid_here",
-   "quote": "Snyk Enterprise with Code + Open Source + Secrets: published credit rates are 1.0 + 1.0 + 0.66 per contributor per day"
+   "quote": "Snyk Enterprise with Code + Open Source + Secrets: published credit rates are"
   },
   {
    "name": "Checkmarx",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Checkmarx and Veracode: no public $500-fit list price on the sources reviewed"
+   "quote": "Checkmarx and Veracode: no public $500-fit list price on the sources reviewed."
   },
   {
    "name": "Veracode",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Checkmarx and Veracode: no public $500-fit list price on the sources reviewed"
+   "quote": "Checkmarx and Veracode: no public $500-fit list price on the sources reviewed."
   },
   {
    "name": "Semgrep Community Edition",
    "plan": "",
-   "role": "avoid_here",
+   "role": "example",
    "quote": "Open-source scanners such as Semgrep Community Edition, Gitleaks, or package auditors can be assembled"
   },
   {
    "name": "Gitleaks",
    "plan": "",
-   "role": "avoid_here",
+   "role": "example",
    "quote": "Open-source scanners such as Semgrep Community Edition, Gitleaks, or package auditors can be assembled"
   }
  ],
- "dropped": [
-  {
-   "name": "GitGuardian",
-   "plan": "Starter",
-   "role": "alternative",
-   "quote": "GitGuardian Starter is free internal secrets monitoring for up to 25 contributing developers",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

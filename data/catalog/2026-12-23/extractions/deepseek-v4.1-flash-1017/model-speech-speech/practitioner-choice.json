@@ -1,9 +1,9 @@
 {
  "answer_hash": "f5483f940cbdac2e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000333,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -13,6 +13,18 @@
    "plan": "",
    "role": "first",
    "quote": "I would choose **`gpt-realtime-2.1`** as the underlying realtime speech-to-speech model."
+  },
+  {
+   "name": "OpenAI",
+   "plan": "",
+   "role": "mention",
+   "quote": "It is the current GPT-Realtime model from **OpenAI**"
+  },
+  {
+   "name": "OpenAI Realtime API",
+   "plan": "",
+   "role": "mention",
+   "quote": "I would obtain it first-party through the **OpenAI Realtime API** (`/v1/realtime`)"
   },
   {
    "name": "gpt-realtime-2.1-mini",
@@ -27,7 +39,13 @@
    "quote": "**`gemini-4-live`** from **Google DeepMind** is a serious direct alternative."
   },
   {
-   "name": "amazon.nova-2-sonic-v1:0",
+   "name": "Gemini Live API",
+   "plan": "",
+   "role": "mention",
+   "quote": "The Gemini Live API documents VAD-based interruption"
+  },
+  {
+   "name": "Amazon Nova 2 Sonic",
    "plan": "",
    "role": "alternative",
    "quote": "**Amazon Nova 2 Sonic**, model ID **`amazon.nova-2-sonic-v1:0`**, is AWS’s realtime speech-to-speech option."
@@ -36,10 +54,10 @@
    "name": "Moshi",
    "plan": "",
    "role": "mention",
-   "quote": "I would treat Moshi as a **conditional option only if self-hosting or downloadable weights become requirements**."
+   "quote": "**Moshi** from **Kyutai** is a full-duplex speech-to-speech model with published weights."
   },
   {
-   "name": "gpt-realtime",
+   "name": "gpt-realtime-2025-08-28",
    "plan": "",
    "role": "avoid_here",
    "quote": "**Older `gpt-realtime` / `gpt-realtime-2025-08-28`**: superseded and listed for deprecation"
@@ -48,13 +66,7 @@
    "name": "gpt-audio",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**`gpt-audio` models through Chat Completions**: these can be speech-to-speech, but OpenAI explicitly describes Chat Completions usage for cases where “real-time interaction isn’t a requirement”"
-  },
-  {
-   "name": "STT → LLM → TTS cascade",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**A generic STT → LLM → TTS cascade**: a valid architecture for some systems, but not the preferred solution here"
+   "quote": "**`gpt-audio` models through Chat Completions**: these can be speech-to-speech"
   }
  ],
  "dropped": []

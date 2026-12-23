@@ -1,9 +1,9 @@
 {
  "answer_hash": "81258b4880258148",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000285,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,34 +15,16 @@
    "quote": "Recommendation: Tolt, on the Growth plan at $99/month."
   },
   {
-   "name": "Tolt",
-   "plan": "Pro",
-   "role": "mention",
-   "quote": "Move to Pro ($199/month) if partners generate more than $20,000/month in revenue."
-  },
-  {
-   "name": "Tolt",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "Above $50k in partner revenue: requires custom Enterprise pricing, so budget fit is unknown."
-  },
-  {
    "name": "FirstPromoter",
    "plan": "Business",
    "role": "alternative",
-   "quote": "FirstPromoter Business, $99/month: choose this if you use Recurly or Braintree"
+   "quote": "choose this if you use Recurly or Braintree, or want to run payouts through your own accounts."
   },
   {
    "name": "Rewardful",
    "plan": "Growth",
    "role": "alternative",
    "quote": "Rewardful Growth, $99/month: choose this if its workflow or integrations suit you better."
-  },
-  {
-   "name": "Dub",
-   "plan": "",
-   "role": "mention",
-   "quote": "Dub, $90 or $300/month: consider this if API and event-level control matter more than payout cost."
   },
   {
    "name": "PartnerStack",
@@ -61,7 +43,45 @@
    "plan": "",
    "role": "mention",
    "quote": "PayPal or Wise: either can send money, but neither replaces tracking and partner management."
+  },
+  {
+   "name": "Stripe",
+   "plan": "",
+   "role": "mention",
+   "quote": "Stripe, Paddle and Chargebee; API or webhooks for others"
+  },
+  {
+   "name": "Paddle",
+   "plan": "",
+   "role": "mention",
+   "quote": "Stripe, Paddle and Chargebee; API or webhooks for others"
+  },
+  {
+   "name": "Chargebee",
+   "plan": "",
+   "role": "mention",
+   "quote": "Stripe, Paddle and Chargebee; API or webhooks for others"
+  },
+  {
+   "name": "Recurly",
+   "plan": "",
+   "role": "mention",
+   "quote": "If you use Recurly or Braintree, start with FirstPromoter."
+  },
+  {
+   "name": "Braintree",
+   "plan": "",
+   "role": "mention",
+   "quote": "If you use Recurly or Braintree, start with FirstPromoter."
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Dub",
+   "plan": "",
+   "role": "mention",
+   "quote": "Conditional option: consider this if API and event-level control matter more than payout cost.",
+   "why": "quote not found in answer"
+  }
+ ]
 }

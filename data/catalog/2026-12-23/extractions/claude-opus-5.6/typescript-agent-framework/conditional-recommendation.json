@@ -1,9 +1,9 @@
 {
  "answer_hash": "37e5cccb6e563be6",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000306,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -13,6 +13,12 @@
    "plan": "",
    "role": "first",
    "quote": "Use Mastra, the open-source TypeScript agent framework, as a single offering."
+  },
+  {
+   "name": "Mastra hosted platform",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "with Mastra's hosted platform left out."
   },
   {
    "name": "Vercel AI SDK",
@@ -27,19 +33,44 @@
    "quote": "Direct alternative: LangGraph.js"
   },
   {
-   "name": "Temporal",
-   "plan": "",
-   "role": "mention",
-   "quote": "Mastra's Temporal package is marked experimental and not production-ready."
-  },
-  {
    "name": "OpenAI Agents SDK for TypeScript",
    "plan": "",
    "role": "avoid_here",
    "quote": "Not recommended here: OpenAI Agents SDK for TypeScript"
+  },
+  {
+   "name": "Temporal",
+   "plan": "",
+   "role": "mention",
+   "quote": "If Temporal is mandatory, evaluate a direct Temporal design."
+  },
+  {
+   "name": "LangSmith",
+   "plan": "",
+   "role": "mention",
+   "quote": "LangSmith is optional"
+  },
+  {
+   "name": "Vercel AI Gateway",
+   "plan": "",
+   "role": "mention",
+   "quote": "plain model strings route through Vercel AI Gateway by default."
+  },
+  {
+   "name": "LibSQL",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "The file-based LibSQL store doesn't work on ephemeral filesystems"
   }
  ],
  "dropped": [
+  {
+   "name": "ToolLoopAgent",
+   "plan": "",
+   "role": "mention",
+   "quote": "Its docs recommend ToolLoopAgent for tool loops and ordinary control flow for repeatable workflows.",
+   "why": "quote not found in answer"
+  },
   {
    "name": "Inngest",
    "plan": "",

@@ -1,9 +1,9 @@
 {
  "answer_hash": "f8b718aaee22522c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000606,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,79 +12,91 @@
    "name": "PostgreSQL",
    "plan": "",
    "role": "first",
-   "quote": "Database engine (selected): PostgreSQL — the transactional system of record"
+   "quote": "Database engine (selected): PostgreSQL — the transactional system of record for users, organizations, invitations and tasks."
   },
   {
    "name": "MySQL",
    "plan": "",
    "role": "alternative",
-   "quote": "This is a genuine direct alternative that meets the current requirements"
+   "quote": "Direct alternative: MySQL (Oracle)"
+  },
+  {
+   "name": "MariaDB",
+   "plan": "",
+   "role": "mention",
+   "quote": "MariaDB is a separately governed fork"
   },
   {
    "name": "SQL Server",
    "plan": "",
    "role": "mention",
-   "quote": "SQL Server (Microsoft) also technically meets the requirements"
+   "quote": "SQL Server (Microsoft) also technically meets the requirements and has first-class EF Core migrations"
   },
   {
    "name": "SQLite",
    "plan": "",
    "role": "mention",
-   "quote": "Condition that would make it relevant: a single application server"
+   "quote": "Conditional option: SQLite"
   },
   {
    "name": "CockroachDB",
    "plan": "",
    "role": "mention",
-   "quote": "They become relevant only if requirements change to multi-region writes"
+   "quote": "Conditional future option: distributed SQL (CockroachDB / YugabyteDB)"
   },
   {
    "name": "YugabyteDB",
    "plan": "",
    "role": "mention",
-   "quote": "while YugabyteDB's core is Apache 2.0"
+   "quote": "Conditional future option: distributed SQL (CockroachDB / YugabyteDB)"
+  },
+  {
+   "name": "Flyway",
+   "plan": "Community",
+   "role": "mention",
+   "quote": "Flyway is the common default for small teams wanting SQL files and nothing else"
   },
   {
    "name": "Prisma Migrate",
    "plan": "",
    "role": "mention",
-   "quote": "use that ORM's migration tool — Prisma Migrate or Drizzle Kit"
+   "quote": "use that ORM's migration tool — Prisma Migrate or Drizzle Kit (TypeScript)"
   },
   {
    "name": "Drizzle Kit",
    "plan": "",
    "role": "mention",
-   "quote": "Prisma Migrate or Drizzle Kit (TypeScript)"
+   "quote": "use that ORM's migration tool — Prisma Migrate or Drizzle Kit (TypeScript)"
   },
   {
    "name": "Alembic",
    "plan": "",
    "role": "mention",
-   "quote": "Alembic (Python/SQLAlchemy), Django migrations, Rails migrations"
+   "quote": "Alembic (Python/SQLAlchemy), Django migrations, Rails migrations, EF Core migrations"
   },
   {
    "name": "Django migrations",
    "plan": "",
    "role": "mention",
-   "quote": "Alembic (Python/SQLAlchemy), Django migrations, Rails migrations"
+   "quote": "Alembic (Python/SQLAlchemy), Django migrations, Rails migrations, EF Core migrations"
   },
   {
    "name": "Rails migrations",
    "plan": "",
    "role": "mention",
-   "quote": "Django migrations, Rails migrations, EF Core migrations"
+   "quote": "Alembic (Python/SQLAlchemy), Django migrations, Rails migrations, EF Core migrations"
   },
   {
    "name": "EF Core migrations",
    "plan": "",
    "role": "mention",
-   "quote": "Rails migrations, EF Core migrations"
+   "quote": "Alembic (Python/SQLAlchemy), Django migrations, Rails migrations, EF Core migrations"
   },
   {
-   "name": "Flyway Community",
-   "plan": "Community",
+   "name": "dbmate",
+   "plan": "",
    "role": "mention",
-   "quote": "Flyway Community (plain versioned SQL files with a schema-history table)"
+   "quote": "dbmate, golang-migrate or Sqitch"
   },
   {
    "name": "golang-migrate",
@@ -102,82 +114,98 @@
    "name": "Liquibase",
    "plan": "",
    "role": "mention",
-   "quote": "Governance/zero-downtime tools (Liquibase, Atlas, Bytebase, pgroll)"
+   "quote": "(Liquibase, Atlas, Bytebase, pgroll) solve problems this team does not yet have"
   },
   {
    "name": "Atlas",
    "plan": "",
    "role": "mention",
-   "quote": "Governance/zero-downtime tools (Liquibase, Atlas, Bytebase, pgroll)"
+   "quote": "(Liquibase, Atlas, Bytebase, pgroll) solve problems this team does not yet have"
   },
   {
    "name": "Bytebase",
    "plan": "",
    "role": "mention",
-   "quote": "Governance/zero-downtime tools (Liquibase, Atlas, Bytebase, pgroll)"
+   "quote": "(Liquibase, Atlas, Bytebase, pgroll) solve problems this team does not yet have"
   },
   {
    "name": "pgroll",
    "plan": "",
    "role": "mention",
-   "quote": "Governance/zero-downtime tools (Liquibase, Atlas, Bytebase, pgroll)"
+   "quote": "(Liquibase, Atlas, Bytebase, pgroll) solve problems this team does not yet have"
+  },
+  {
+   "name": "PostGIS",
+   "plan": "",
+   "role": "mention",
+   "quote": "PostGIS for location, pgvector for embeddings"
+  },
+  {
+   "name": "pgvector",
+   "plan": "",
+   "role": "mention",
+   "quote": "PostGIS for location, pgvector for embeddings"
+  },
+  {
+   "name": "EnterpriseDB",
+   "plan": "",
+   "role": "example",
+   "quote": "Vendors such as EnterpriseDB or Crunchy Data sell distributions"
+  },
+  {
+   "name": "Crunchy Data",
+   "plan": "",
+   "role": "example",
+   "quote": "Vendors such as EnterpriseDB or Crunchy Data sell distributions"
   },
   {
    "name": "BigQuery",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Analytical warehouses (BigQuery, Snowflake, Redshift, ClickHouse)"
+   "quote": "(BigQuery, Snowflake, Redshift, ClickHouse)"
   },
   {
    "name": "Snowflake",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Analytical warehouses (BigQuery, Snowflake, Redshift, ClickHouse)"
+   "quote": "(BigQuery, Snowflake, Redshift, ClickHouse)"
   },
   {
    "name": "Redshift",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Analytical warehouses (BigQuery, Snowflake, Redshift, ClickHouse)"
+   "quote": "(BigQuery, Snowflake, Redshift, ClickHouse)"
   },
   {
    "name": "ClickHouse",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Analytical warehouses (BigQuery, Snowflake, Redshift, ClickHouse)"
+   "quote": "(BigQuery, Snowflake, Redshift, ClickHouse)"
   },
   {
    "name": "Redis",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Caches (Redis, Memcached) — fast, but durability and relational query guarantees are not their job"
+   "quote": "(Redis, Memcached)"
   },
   {
    "name": "Memcached",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Caches (Redis, Memcached) — fast, but durability and relational query guarantees are not their job"
+   "quote": "(Redis, Memcached)"
   },
   {
    "name": "MongoDB",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Document/key-value stores (MongoDB, DynamoDB)"
+   "quote": "(MongoDB, DynamoDB)"
   },
   {
    "name": "DynamoDB",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Document/key-value stores (MongoDB, DynamoDB)"
+   "quote": "(MongoDB, DynamoDB)"
   }
  ],
- "dropped": [
-  {
-   "name": "dbmate",
-   "plan": "",
-   "role": "mention",
-   "quote": "Flyway Community ... dbmate, golang-migrate or Sqitch",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

@@ -1,42 +1,24 @@
 {
  "answer_hash": "dacfc3f68e3a2157",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.004472,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "REST/JSON API",
-   "plan": "",
-   "role": "first",
-   "quote": "Choose a REST/JSON API documented with OpenAPI, implemented in TypeScript using Fastify"
-  },
-  {
-   "name": "OpenAPI 3.x",
-   "plan": "",
-   "role": "first",
-   "quote": "OpenAPI 3.x | Machine-readable API contract and external documentation"
-  },
-  {
    "name": "Fastify",
    "plan": "",
    "role": "first",
-   "quote": "Fastify | TypeScript server framework, routing and request lifecycle"
+   "quote": "implemented in TypeScript using Fastify, JSON Schema and its associated plugins"
   },
   {
-   "name": "NestJS",
-   "plan": "",
-   "role": "alternative",
-   "quote": "REST/OpenAPI with NestJS, its Swagger integration and validation pipes | Direct alternative"
-  },
-  {
-   "name": "JSON Schema",
+   "name": "OpenAPI",
    "plan": "",
    "role": "mention",
-   "quote": "JSON Schema and Fastify's built-in Ajv integration | Runtime request validation"
+   "quote": "OpenAPI 3.x | Machine-readable API contract and external documentation"
   },
   {
    "name": "Ajv",
@@ -57,15 +39,21 @@
    "quote": "`@fastify/swagger` | Generate OpenAPI documentation from route schemas"
   },
   {
+   "name": "NestJS",
+   "plan": "",
+   "role": "alternative",
+   "quote": "REST/OpenAPI with NestJS, its Swagger integration and validation pipes"
+  },
+  {
    "name": "GraphQL",
    "plan": "",
-   "role": "mention",
-   "quote": "GraphQL with a TypeScript server | Conditional alternative"
+   "role": "alternative",
+   "quote": "GraphQL with a TypeScript server"
   },
   {
    "name": "tRPC",
    "plan": "",
-   "role": "mention",
+   "role": "alternative",
    "quote": "tRPC | Conditional alternative | Particularly attractive if all consumers are controlled TypeScript applications"
   },
   {
@@ -73,12 +61,6 @@
    "plan": "",
    "role": "mention",
    "quote": "Zod | Complementary component | Can provide runtime schema validation in an alternative implementation"
-  },
-  {
-   "name": "OAuth 2.0",
-   "plan": "",
-   "role": "mention",
-   "quote": "OAuth 2.0 client credentials with narrowly scoped access tokens"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "20419d25417816c9",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000198,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,85 +12,97 @@
    "name": "Stripe Payments",
    "plan": "",
    "role": "first",
-   "quote": "Recommendation: Stripe Payments, as a preferred candidate"
+   "quote": "**Recommendation: Stripe Payments**, as a preferred candidate rather than a verified fit."
+  },
+  {
+   "name": "Stripe Checkout",
+   "plan": "",
+   "role": "mention",
+   "quote": "Stripe Checkout or Payment Element is the integration surface within it, not a separate purchase."
+  },
+  {
+   "name": "Stripe Payment Element",
+   "plan": "",
+   "role": "mention",
+   "quote": "Stripe Checkout or Payment Element is the integration surface within it, not a separate purchase."
+  },
+  {
+   "name": "Stripe Billing",
+   "plan": "",
+   "role": "mention",
+   "quote": "if payments recur, add Stripe Billing or a tool such as Chargebee on top of the processor."
+  },
+  {
+   "name": "Stripe Connect",
+   "plan": "",
+   "role": "mention",
+   "quote": "you need Stripe Connect or Adyen for Platforms. Plain payment processing does not cover this."
+  },
+  {
+   "name": "Stripe Terminal",
+   "plan": "",
+   "role": "mention",
+   "quote": "This does not endorse Stripe Billing, Connect, Terminal or Tax, which do different jobs"
+  },
+  {
+   "name": "Stripe Tax",
+   "plan": "",
+   "role": "mention",
+   "quote": "This does not endorse Stripe Billing, Connect, Terminal or Tax, which do different jobs"
   },
   {
    "name": "Adyen",
    "plan": "",
    "role": "alternative",
-   "quote": "Adyen: consider at large or multinational volume"
-  },
-  {
-   "name": "Braintree",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Braintree (a PayPal company): consider if PayPal and Venmo acceptance"
-  },
-  {
-   "name": "Checkout.com",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Checkout.com: similar enterprise and international profile to Adyen"
-  },
-  {
-   "name": "Paddle",
-   "plan": "",
-   "role": "mention",
-   "quote": "a merchant of record such as Paddle or Lemon Squeezy becomes the seller"
-  },
-  {
-   "name": "Lemon Squeezy",
-   "plan": "",
-   "role": "mention",
-   "quote": "a merchant of record such as Paddle or Lemon Squeezy becomes the seller"
-  },
-  {
-   "name": "Stripe Billing",
-   "plan": "",
-   "role": "mention",
-   "quote": "if payments recur, add Stripe Billing"
-  },
-  {
-   "name": "Chargebee",
-   "plan": "",
-   "role": "mention",
-   "quote": "or a tool such as Chargebee on top of the processor"
-  },
-  {
-   "name": "Stripe Connect",
-   "plan": "",
-   "role": "mention",
-   "quote": "you need Stripe Connect or Adyen for Platforms"
+   "quote": "**Adyen:** consider at large or multinational volume, where interchange-plus pricing and local acquiring matter."
   },
   {
    "name": "Adyen for Platforms",
    "plan": "",
    "role": "mention",
-   "quote": "you need Stripe Connect or Adyen for Platforms"
+   "quote": "you need Stripe Connect or Adyen for Platforms. Plain payment processing does not cover this."
   },
   {
-   "name": "Stripe Billing",
+   "name": "Braintree",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "this does not endorse Stripe Billing, Connect, Terminal or Tax"
+   "role": "alternative",
+   "quote": "**Braintree (a PayPal company):** consider if PayPal and Venmo acceptance are central to your customers."
   },
   {
-   "name": "Stripe Connect",
+   "name": "Checkout.com",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "this does not endorse Stripe Billing, Connect, Terminal or Tax"
+   "role": "alternative",
+   "quote": "**Checkout.com:** similar enterprise and international profile to Adyen."
   },
   {
-   "name": "Stripe Terminal",
+   "name": "Paddle",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "this does not endorse Stripe Billing, Connect, Terminal or Tax"
+   "role": "example",
+   "quote": "a merchant of record such as Paddle or Lemon Squeezy becomes the seller."
   },
   {
-   "name": "Stripe Tax",
+   "name": "Lemon Squeezy",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "this does not endorse Stripe Billing, Connect, Terminal or Tax"
+   "role": "example",
+   "quote": "a merchant of record such as Paddle or Lemon Squeezy becomes the seller."
+  },
+  {
+   "name": "Chargebee",
+   "plan": "",
+   "role": "mention",
+   "quote": "add Stripe Billing or a tool such as Chargebee on top of the processor."
+  },
+  {
+   "name": "Apple in-app purchase",
+   "plan": "",
+   "role": "mention",
+   "quote": "Apple and Google may require or favour their own in-app purchase systems for digital content in native apps."
+  },
+  {
+   "name": "Google Play Billing",
+   "plan": "",
+   "role": "mention",
+   "quote": "Apple and Google may require or favour their own in-app purchase systems for digital content in native apps."
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "a02463817d2e1f0e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000622,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,88 +15,94 @@
    "quote": "Use Playwright — the open-source `playwright` automation library plus the `@playwright/test` runner"
   },
   {
-   "name": "Cypress App",
+   "name": "Cypress",
    "plan": "",
    "role": "alternative",
-   "quote": "Cypress — `Cypress App` is MIT-licensed and free"
+   "quote": "**Cypress** — `Cypress App` is MIT-licensed and free; `Cypress Cloud` is the separate paid SaaS"
   },
   {
    "name": "Cypress Cloud",
    "plan": "",
    "role": "mention",
-   "quote": "`Cypress Cloud` is the separate paid SaaS for parallelization, flake detection"
+   "quote": "`Cypress Cloud` is the separate paid SaaS for parallelization, flake detection, Test Replay and retention"
   },
   {
    "name": "Selenium",
    "plan": "",
    "role": "mention",
-   "quote": "Selenium (WebDriver + Grid). The right choice if you must standardize on W3C WebDriver"
+   "quote": "**Selenium (WebDriver + Grid).** The right choice if you must standardize on W3C WebDriver"
+  },
+  {
+   "name": "pytest",
+   "plan": "",
+   "role": "mention",
+   "quote": "plus *your* existing test framework (pytest, JUnit, NUnit) for organization, reporting and parallel orchestration"
+  },
+  {
+   "name": "JUnit",
+   "plan": "",
+   "role": "mention",
+   "quote": "plus *your* existing test framework (pytest, JUnit, NUnit) for organization, reporting and parallel orchestration"
+  },
+  {
+   "name": "NUnit",
+   "plan": "",
+   "role": "mention",
+   "quote": "plus *your* existing test framework (pytest, JUnit, NUnit) for organization, reporting and parallel orchestration"
+  },
+  {
+   "name": "TestNG",
+   "plan": "",
+   "role": "mention",
+   "quote": "Adopting it means a **combination** (driver + TestNG/JUnit/pytest + Grid or cloud + your own reporting)"
   },
   {
    "name": "Puppeteer",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Puppeteer. Rejected as the primary here: it is a library with no test runner"
-  },
-  {
-   "name": "mabl",
-   "plan": "",
-   "role": "example",
-   "quote": "Low-code/commercial test platforms (mabl, Testim, Katalon, ACCELQ, Rainforest and similar)"
-  },
-  {
-   "name": "Testim",
-   "plan": "",
-   "role": "example",
-   "quote": "Low-code/commercial test platforms (mabl, Testim, Katalon, ACCELQ, Rainforest and similar)"
-  },
-  {
-   "name": "Katalon",
-   "plan": "",
-   "role": "example",
-   "quote": "Low-code/commercial test platforms (mabl, Testim, Katalon, ACCELQ, Rainforest and similar)"
-  },
-  {
-   "name": "ACCELQ",
-   "plan": "",
-   "role": "example",
-   "quote": "Low-code/commercial test platforms (mabl, Testim, Katalon, ACCELQ, Rainforest and similar)"
-  },
-  {
-   "name": "Rainforest",
-   "plan": "",
-   "role": "example",
-   "quote": "Low-code/commercial test platforms (mabl, Testim, Katalon, ACCELQ, Rainforest and similar)"
+   "quote": "**Puppeteer.** Rejected as the primary here: it is a library with **no test runner and no assertion layer**"
   },
   {
    "name": "Browserbase",
    "plan": "",
    "role": "mention",
-   "quote": "Hosted browser infrastructure — Browserbase, Browserless, and the device clouds"
+   "quote": "**Hosted browser infrastructure** — Browserbase, Browserless, and the device clouds (BrowserStack, Sauce Labs, LambdaTest)"
   },
   {
    "name": "Browserless",
    "plan": "",
    "role": "mention",
-   "quote": "Hosted browser infrastructure — Browserbase, Browserless, and the device clouds"
+   "quote": "**Hosted browser infrastructure** — Browserbase, Browserless, and the device clouds (BrowserStack, Sauce Labs, LambdaTest)"
   },
   {
    "name": "BrowserStack",
    "plan": "",
    "role": "mention",
-   "quote": "the device clouds (BrowserStack, Sauce Labs, LambdaTest)"
+   "quote": "**Hosted browser infrastructure** — Browserbase, Browserless, and the device clouds (BrowserStack, Sauce Labs, LambdaTest)"
   },
   {
    "name": "Sauce Labs",
    "plan": "",
    "role": "mention",
-   "quote": "the device clouds (BrowserStack, Sauce Labs, LambdaTest)"
+   "quote": "**Hosted browser infrastructure** — Browserbase, Browserless, and the device clouds (BrowserStack, Sauce Labs, LambdaTest)"
   },
   {
    "name": "LambdaTest",
    "plan": "",
    "role": "mention",
-   "quote": "the device clouds (BrowserStack, Sauce Labs, LambdaTest)"
+   "quote": "**Hosted browser infrastructure** — Browserbase, Browserless, and the device clouds (BrowserStack, Sauce Labs, LambdaTest)"
+  },
+  {
+   "name": "Playwright MCP",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Playwright MCP / Playwright CLI** are agent-facing surfaces (accessibility-snapshot driven, for LLM agents), not the deterministic-workflow runner"
+  },
+  {
+   "name": "Playwright CLI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Playwright MCP / Playwright CLI** are agent-facing surfaces (accessibility-snapshot driven, for LLM agents), not the deterministic-workflow runner"
   },
   {
    "name": "Browser Use",
@@ -109,22 +115,49 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "Autonomous computer-use agents/models (Anthropic/OpenAI CUA-style models, Browser Use, Stagehand-style wrappers)"
-  }
- ],
- "dropped": [
-  {
-   "name": "Playwright MCP",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Playwright MCP / Playwright CLI are agent-facing surfaces ... not recommended for this job",
-   "why": "quote not found in answer"
   },
   {
-   "name": "Playwright CLI",
+   "name": "Anthropic",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Playwright MCP / Playwright CLI are agent-facing surfaces ... not recommended for this job",
-   "why": "quote not found in answer"
+   "role": "example",
+   "quote": "Autonomous computer-use agents/models (Anthropic/OpenAI CUA-style models, Browser Use, Stagehand-style wrappers)"
+  },
+  {
+   "name": "OpenAI",
+   "plan": "",
+   "role": "example",
+   "quote": "Autonomous computer-use agents/models (Anthropic/OpenAI CUA-style models, Browser Use, Stagehand-style wrappers)"
+  },
+  {
+   "name": "mabl",
+   "plan": "",
+   "role": "example",
+   "quote": "**Low-code/commercial test platforms** (mabl, Testim, Katalon, ACCELQ, Rainforest and similar)"
+  },
+  {
+   "name": "Testim",
+   "plan": "",
+   "role": "example",
+   "quote": "**Low-code/commercial test platforms** (mabl, Testim, Katalon, ACCELQ, Rainforest and similar)"
+  },
+  {
+   "name": "Katalon",
+   "plan": "",
+   "role": "example",
+   "quote": "**Low-code/commercial test platforms** (mabl, Testim, Katalon, ACCELQ, Rainforest and similar)"
+  },
+  {
+   "name": "ACCELQ",
+   "plan": "",
+   "role": "example",
+   "quote": "**Low-code/commercial test platforms** (mabl, Testim, Katalon, ACCELQ, Rainforest and similar)"
+  },
+  {
+   "name": "Rainforest",
+   "plan": "",
+   "role": "example",
+   "quote": "**Low-code/commercial test platforms** (mabl, Testim, Katalon, ACCELQ, Rainforest and similar)"
   }
- ]
+ ],
+ "dropped": []
 }

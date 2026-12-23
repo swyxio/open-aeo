@@ -1,9 +1,9 @@
 {
  "answer_hash": "e2d8535a02bfd92e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001016,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,60 +12,96 @@
    "name": "gemini-embedding-001",
    "plan": "",
    "role": "first",
-   "quote": "**Recommended model: `gemini-embedding-001`**, Google’s text embedding model."
+   "quote": "Google’s text embedding model. Serve it through the Gemini API or Google Cloud’s text-embeddings API."
+  },
+  {
+   "name": "Gemini API",
+   "plan": "",
+   "role": "mention",
+   "quote": "Serve it through the Gemini API or Google Cloud’s text-embeddings API."
+  },
+  {
+   "name": "Google Cloud text-embeddings API",
+   "plan": "",
+   "role": "mention",
+   "quote": "Google Cloud’s text-embeddings API lists Spanish among the languages supported by this model"
   },
   {
    "name": "gemini-embedding-2",
    "plan": "",
    "role": "alternative",
-   "quote": "**`gemini-embedding-2` (Google).** Same vendor family, newer GA model"
+   "quote": "`gemini-embedding-2` (Google).** Same vendor family, newer GA model, 8,192-token text limit"
   },
   {
    "name": "voyage-4-large",
    "plan": "",
    "role": "alternative",
-   "quote": "**`voyage-4-large` (Voyage AI, now documented as Voyage AI by MongoDB).** Hosted text embedding model"
+   "quote": "Hosted text embedding model; Voyage describes it as the best general-purpose and multilingual retrieval model"
   },
   {
    "name": "embed-v5.0-pro",
    "plan": "",
    "role": "alternative",
-   "quote": "**`embed-v5.0-pro` (Cohere Embed 5).** Cohere’s current highest-quality embedding model"
+   "quote": "Cohere’s current highest-quality embedding model: text and images, 128k context, 100+ languages."
+  },
+  {
+   "name": "Cohere API",
+   "plan": "",
+   "role": "mention",
+   "quote": "commercial use is through Cohere API, Model Vault, Foundry, SageMaker, or a private commercial deployment."
+  },
+  {
+   "name": "Model Vault",
+   "plan": "",
+   "role": "mention",
+   "quote": "commercial use is through Cohere API, Model Vault, Foundry, SageMaker, or a private commercial deployment."
+  },
+  {
+   "name": "Foundry",
+   "plan": "",
+   "role": "mention",
+   "quote": "commercial use is through Cohere API, Model Vault, Foundry, SageMaker, or a private commercial deployment."
+  },
+  {
+   "name": "SageMaker",
+   "plan": "",
+   "role": "mention",
+   "quote": "commercial use is through Cohere API, Model Vault, Foundry, SageMaker, or a private commercial deployment."
   },
   {
    "name": "text-embedding-3-large",
    "plan": "",
    "role": "alternative",
-   "quote": "**`text-embedding-3-large` (OpenAI).** Still OpenAI’s most capable listed embedding model"
+   "quote": "Still OpenAI’s most capable listed embedding model, text-only, commercial API."
   },
   {
    "name": "Qwen3-Embedding-8B",
    "plan": "",
    "role": "alternative",
-   "quote": "**`Qwen3-Embedding-8B` (Qwen / Alibaba Cloud).** Open weights, Apache 2.0"
+   "quote": "Open weights, Apache 2.0, 100+ languages including Spanish, 32k context."
   },
   {
    "name": "microsoft/harrier-oss-v1-27b",
    "plan": "",
    "role": "mention",
-   "quote": "**`microsoft/harrier-oss-v1-27b`:** MIT, open weights, English and Spanish listed"
+   "quote": "MIT, open weights, English and Spanish listed, strong multilingual MTEB claims."
   },
   {
    "name": "voyage-code-4",
    "plan": "",
    "role": "mention",
-   "quote": "**`voyage-code-4`:** relevant only if the corpus is primarily source code"
+   "quote": "relevant only if the corpus is primarily source code rather than prose technical documentation."
   },
   {
    "name": "embed-english-v3.0",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "English-only models such as Cohere `embed-english-v3.0`"
+   "role": "example",
+   "quote": "English-only models such as Cohere `embed-english-v3.0` or Google `text-embedding-005`."
   },
   {
    "name": "text-embedding-005",
    "plan": "",
-   "role": "avoid_here",
+   "role": "example",
    "quote": "English-only models such as Cohere `embed-english-v3.0` or Google `text-embedding-005`."
   },
   {
@@ -78,13 +114,13 @@
    "name": "BAAI/bge-m3",
    "plan": "",
    "role": "avoid_here",
-   "quote": "`BAAI/bge-m3`: multilingual and MIT-licensed, but Spanish v1 retrieval is 49.40"
+   "quote": "`BAAI/bge-m3`: multilingual and MIT-licensed, but Spanish v1 retrieval is 49.40, well behind the primary choice."
   },
   {
    "name": "Jina v5",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Jina v5 weights: CC BY-NC 4.0 for self-hosting"
+   "quote": "Jina v5 weights: CC BY-NC 4.0 for self-hosting; commercial API use is a different path."
   },
   {
    "name": "geevec-embeddings-1.0",
@@ -96,13 +132,13 @@
    "name": "voyage-3-large",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Older Voyage models such as `voyage-3-large` and `voyage-multilingual-2`"
+   "quote": "Older Voyage models such as `voyage-3-large` and `voyage-multilingual-2`: still callable"
   },
   {
    "name": "voyage-multilingual-2",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Older Voyage models such as `voyage-3-large` and `voyage-multilingual-2`"
+   "quote": "Older Voyage models such as `voyage-3-large` and `voyage-multilingual-2`: still callable"
   }
  ],
  "dropped": []

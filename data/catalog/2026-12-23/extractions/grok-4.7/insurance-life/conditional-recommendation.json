@@ -1,9 +1,9 @@
 {
  "answer_hash": "525b31c6df3f60d2",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000383,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,10 +12,10 @@
    "name": "Policygenius",
    "plan": "",
    "role": "first",
-   "quote": "Investigate Policygenius as a brokerage."
+   "quote": "Policygenius is the preferred candidate to look into."
   },
   {
-   "name": "SelectQuote Insurance Services",
+   "name": "SelectQuote",
    "plan": "",
    "role": "alternative",
    "quote": "Switch to SelectQuote if you want another national comparison broker"
@@ -27,16 +27,22 @@
    "quote": "Switch here if anonymous quoting without name, phone, or email is a requirement"
   },
   {
-   "name": "Intramark Insurance Services, Inc.",
+   "name": "Banner Life Insurance Company",
    "plan": "",
-   "role": "alternative",
-   "quote": "LifeInsure.com / Intramark Insurance Services, Inc. Same role: California-based independent brokerage."
+   "role": "mention",
+   "quote": "Banner Life Insurance Company is an insurer, not a brokerage."
   },
   {
-   "name": "Banner Life Insurance Company",
-   "plan": "OPTerm 20",
+   "name": "Pacific Life",
+   "plan": "",
    "role": "mention",
-   "quote": "Investigate it directly only if the requirement changes from “compare the market”"
+   "quote": "I am not selecting Banner, Pacific Life, Protective, or any other insurer"
+  },
+  {
+   "name": "Protective",
+   "plan": "",
+   "role": "mention",
+   "quote": "I am not selecting Banner, Pacific Life, Protective, or any other insurer"
   },
   {
    "name": "Haven Life",
@@ -48,7 +54,19 @@
    "name": "Quotacy",
    "plan": "",
    "role": "avoid_here",
-   "quote": "I would not treat Quotacy as an operating comparison marketplace without a current licensed quoting site."
+   "quote": "Quotacy: not a current standalone brand to investigate."
+  },
+  {
+   "name": "A.M. Best",
+   "plan": "",
+   "role": "example",
+   "quote": "Insurer financial-strength ratings from agencies CDI names, such as A.M. Best."
+  },
+  {
+   "name": "Independent Insurance Agents & Brokers of California",
+   "plan": "",
+   "role": "example",
+   "quote": "CDI lists groups such as Independent Insurance Agents & Brokers of California for locating producers."
   }
  ],
  "dropped": []

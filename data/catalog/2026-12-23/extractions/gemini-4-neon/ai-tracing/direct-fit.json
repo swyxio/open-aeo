@@ -1,9 +1,9 @@
 {
  "answer_hash": "e63af59a066b3071",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.003111,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,37 +12,25 @@
    "name": "Langfuse",
    "plan": "",
    "role": "first",
-   "quote": "**Component 1 — Trace collection & inspection backend/UI (primary preferred candidate):** **Langfuse**"
+   "quote": "Langfuse natively models nested traces across LLM generations and tool/function spans"
   },
   {
-   "name": "OpenTelemetry (OTel) SDKs",
+   "name": "OpenTelemetry",
    "plan": "",
    "role": "mention",
-   "quote": "**Component 2 — Complementary instrumentation layer:** **OpenTelemetry (OTel) SDKs using the OpenTelemetry GenAI Semantic Conventions**"
-  },
-  {
-   "name": "OpenTelemetry GenAI Semantic Conventions",
-   "plan": "",
-   "role": "mention",
-   "quote": "**OpenTelemetry (OTel) SDKs, OTel Collector, and GenAI Semantic Conventions (`gen_ai.*`):** Standardize span structure"
-  },
-  {
-   "name": "OpenTelemetry Collector",
-   "plan": "",
-   "role": "mention",
-   "quote": "**OpenTelemetry (OTel) SDKs, OTel Collector, and GenAI Semantic Conventions (`gen_ai.*`):** Standardize span structure"
+   "quote": "Standardize span structure, context propagation, token attributes, and error recording across model and tool calls"
   },
   {
    "name": "OpenInference",
    "plan": "",
    "role": "mention",
-   "quote": "optionally paired with OTel-compatible auto-instrumentation libraries (such as **OpenInference** or **OpenLLMetry**)"
+   "quote": "OTel-compatible auto-instrumentation libraries for common LLM SDKs and agent frameworks"
   },
   {
    "name": "OpenLLMetry",
    "plan": "",
    "role": "mention",
-   "quote": "optionally paired with OTel-compatible auto-instrumentation libraries (such as **OpenInference** or **OpenLLMetry**)"
+   "quote": "**OpenLLMetry** (Traceloop): OTel-compatible auto-instrumentation libraries"
   },
   {
    "name": "Arize Phoenix",
@@ -54,13 +42,13 @@
    "name": "LangSmith",
    "plan": "",
    "role": "alternative",
-   "quote": "Choose LangSmith if the team wants a managed SaaS and runs deeply nested"
+   "quote": "Choose LangSmith if the team wants a managed SaaS and runs deeply nested, high-span-count tool loops"
   },
   {
    "name": "Datadog Agent Observability",
    "plan": "",
    "role": "mention",
-   "quote": "**Datadog Agent Observability (formerly LLM Observability)** — a component product within the **Datadog** observability suite"
+   "quote": "Relevant only if the team **already standardizes on Datadog** for APM/infrastructure monitoring"
   },
   {
    "name": "Grafana Tempo",
@@ -84,13 +72,7 @@
    "name": "Sentry",
    "plan": "",
    "role": "example",
-   "quote": "**General error-tracking tools** (illustrative example: *Sentry*)"
-  },
-  {
-   "name": "Arize AX",
-   "plan": "",
-   "role": "mention",
-   "quote": "distinct from Arize AI's separate commercial enterprise platform, **Arize AX**"
+   "quote": "General error-tracking tools** (illustrative example: *Sentry*)"
   }
  ],
  "dropped": []

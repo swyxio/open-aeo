@@ -1,9 +1,9 @@
 {
  "answer_hash": "3763deb51d009912",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000386,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,43 +12,31 @@
    "name": "pnpm",
    "plan": "",
    "role": "first",
-   "quote": "**pnpm** — specifically the pnpm CLI, pinned to one exact version in the repo"
+   "quote": "specifically the pnpm CLI, pinned to one exact version in the repo"
   },
   {
    "name": "Yarn",
-   "plan": "4 (Berry)",
+   "plan": "Yarn 4 (Berry)",
    "role": "alternative",
-   "quote": "**Yarn 4 (Berry), configured with the `node-modules` linker.** It genuinely satisfies the brief"
+   "quote": "Yarn 4 (Berry), configured with the `node-modules` linker."
   },
   {
    "name": "npm",
-   "plan": "12",
+   "plan": "",
    "role": "alternative",
-   "quote": "**npm 12 with workspaces** is the \"no new tool\" baseline"
+   "quote": "\"no new tool\" baseline: one root `package-lock.json` (lockfileVersion 3)"
   },
   {
    "name": "Renovate",
    "plan": "",
    "role": "mention",
-   "quote": "A lockfile-aware update bot — **Renovate or Dependabot**"
+   "quote": "Renovate `minimumReleaseAge`, Dependabot `cooldown.default-days`"
   },
   {
    "name": "Dependabot",
    "plan": "",
    "role": "mention",
-   "quote": "A lockfile-aware update bot — **Renovate or Dependabot**"
-  },
-  {
-   "name": "pnpm sbom",
-   "plan": "",
-   "role": "mention",
-   "quote": "`pnpm sbom` (CycloneDX 1.7 / SPDX 2.3) and `pnpm audit --fix=update` if compliance"
-  },
-  {
-   "name": "pnpm audit",
-   "plan": "",
-   "role": "mention",
-   "quote": "`pnpm sbom` (CycloneDX 1.7 / SPDX 2.3) and `pnpm audit --fix=update` if compliance"
+   "quote": "Renovate `minimumReleaseAge`, Dependabot `cooldown.default-days`"
   },
   {
    "name": "Turborepo",
@@ -63,34 +51,34 @@
    "quote": "A task runner (Turborepo/Nx) only if you need cached task outputs"
   },
   {
-   "name": "Yarn",
-   "plan": "with nodeLinker: pnp",
-   "role": "mention",
-   "quote": "**Yarn with `nodeLinker: pnp` (+ committed cache / \"zero-install\"):** becomes attractive if you need hermetic"
-  },
-  {
    "name": "Rush",
    "plan": "",
    "role": "mention",
-   "quote": "**Rush, or pnpm's hoisted/`injected` workarounds:** only for very large monorepos"
-  },
-  {
-   "name": "Yarn",
-   "plan": "1 Classic",
-   "role": "avoid",
-   "quote": "**Yarn 1 Classic:** last release 1.22.22 (2024-03) with only security fixes"
+   "quote": "only for very large monorepos needing gated publishing/selection policy"
   },
   {
    "name": "Bun",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Bun/Deno as the repo's dependency manager:** interesting supply-chain options per the comparison tables above, but unverified"
+   "quote": "Bun/Deno as the repo's dependency manager"
   },
   {
    "name": "Deno",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Bun/Deno as the repo's dependency manager:** interesting supply-chain options per the comparison tables above, but unverified"
+   "quote": "Bun/Deno as the repo's dependency manager"
+  },
+  {
+   "name": "Corepack",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "install the pinned CLI, don't rely on a Corepack that ships with the runtime"
+  },
+  {
+   "name": "Lerna",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Lerna-style publishing tools don't manage the install/reproducibility requirement"
   }
  ],
  "dropped": []

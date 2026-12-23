@@ -1,96 +1,84 @@
 {
  "answer_hash": "c66c79d10c249df8",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000372,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Inference Endpoints (dedicated)",
-   "plan": "self-serve pay-as-you-go",
+   "name": "Inference Endpoints",
+   "plan": "pay-as-you-go",
    "role": "first",
-   "quote": "deploy the chosen open-weight model on Inference Endpoints (dedicated)"
+   "quote": "Inference Endpoints (dedicated) — a single offering, not a named multi-product suite."
   },
   {
-   "name": "Private models / Custom LLMs deployments",
-   "plan": "",
+   "name": "DeepInfra",
+   "plan": "Private models / Custom LLMs",
    "role": "alternative",
    "quote": "DeepInfra — \"Private models / Custom LLMs\" deployments"
   },
   {
-   "name": "Dedicated Inference",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Baseten — Dedicated Inference and Modal — serverless GPU Functions are the other two I would genuinely consider"
+   "name": "Baseten",
+   "plan": "Dedicated Inference",
+   "role": "mention",
+   "quote": "Baseten or Together Dedicated Model Inference once you have a real latency SLO"
   },
   {
-   "name": "serverless GPU Functions",
+   "name": "Modal",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Modal gives per-second billing and default scale-to-zero with the cheapest small-GPU hours"
   },
   {
-   "name": "Dedicated Model Inference",
+   "name": "Together AI",
+   "plan": "Dedicated Model Inference",
+   "role": "mention",
+   "quote": "Together **Dedicated Model Inference** (per-minute replicas, H100 $5.49/hr,"
+  },
+  {
+   "name": "AWS PrivateLink",
    "plan": "",
    "role": "mention",
-   "quote": "Together Dedicated Model Inference once you have a real latency SLO or sustained load"
+   "quote": "Hugging Face's optional AWS PrivateLink path, or a hyperscaler/VPC-resident option, becomes primary."
   },
   {
-   "name": "On-demand/dedicated deployment",
-   "plan": "",
-   "role": "mention",
-   "quote": "Fireworks On-demand/dedicated deployment"
-  },
-  {
-   "name": "managed compute",
-   "plan": "",
-   "role": "mention",
-   "quote": "Azure Foundry managed compute as a default"
-  },
-  {
-   "name": "Reserved Throughput",
-   "plan": "",
-   "role": "mention",
-   "quote": "Fireworks Reserved Throughput / Together reserved capacity if the pilot converts to steady production"
-  },
-  {
-   "name": "private deployments",
+   "name": "Hugging Face Inference API",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Replicate private deployments for anything bigger than a T4"
+   "quote": "Examples: Hugging Face's serverless Inference API/Providers, DeepInfra's per-token catalog models"
   },
   {
-   "name": "Inference API/Providers",
-   "plan": "",
+   "name": "Together AI",
+   "plan": "serverless",
    "role": "avoid_here",
-   "quote": "Hugging Face's serverless Inference API/Providers"
+   "quote": "DeepInfra's per-token catalog models, **Together serverless**"
   },
   {
-   "name": "serverless",
-   "plan": "",
+   "name": "Fireworks AI",
+   "plan": "Serverless",
    "role": "avoid_here",
-   "quote": "Together serverless, Fireworks Serverless"
+   "quote": "Together **serverless**, **Fireworks Serverless** (multi-tenant per-token"
   },
   {
-   "name": "Serverless API",
-   "plan": "",
+   "name": "Azure AI Foundry",
+   "plan": "Serverless API",
    "role": "avoid_here",
-   "quote": "Azure Foundry Serverless API (Microsoft hosts, bills per token or PTU)"
+   "quote": "**Azure Foundry Serverless API** (Microsoft hosts, bills per token or PTU)"
   },
   {
-   "name": "Bedrock",
-   "plan": "",
+   "name": "Azure AI Foundry",
+   "plan": "managed compute",
    "role": "avoid_here",
-   "quote": "Bedrock model IDs"
+   "quote": "Azure Foundry **managed compute** as a *default* (I could not verify an accelerator-hour rate"
   },
   {
-   "name": "EC2 + DIY vLLM + Kubernetes/HPA",
-   "plan": "",
+   "name": "Replicate",
+   "plan": "private deployments",
    "role": "avoid_here",
-   "quote": "raw GPU rental or EC2 + DIY vLLM + Kubernetes/HPA"
+   "quote": "**Replicate private deployments** for anything bigger than a T4, because I verified"
   }
  ],
  "dropped": []

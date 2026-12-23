@@ -1,9 +1,9 @@
 {
  "answer_hash": "06ca88125328a38b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000376,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,61 +12,79 @@
    "name": "llama.cpp",
    "plan": "",
    "role": "first",
-   "quote": "**Use llama.cpp as the local inference runtime.**"
+   "quote": "Use llama.cpp as the local inference runtime."
   },
   {
    "name": "mlx-lm",
    "plan": "",
    "role": "alternative",
-   "quote": "**mlx-lm** is a real second runtime for this same laptop job"
+   "quote": "mlx-lm is a real second runtime for this same laptop job,"
   },
   {
    "name": "Ollama",
    "plan": "",
    "role": "mention",
-   "quote": "**Ollama** supplies a local runtime."
+   "quote": "Switch to Ollama if one-command local model management matters more than controlling the engine."
   },
   {
    "name": "LM Studio",
    "plan": "",
    "role": "mention",
-   "quote": "**LM Studio** is a desktop app that can operate offline after model files are present."
+   "quote": "LM Studio is a desktop app that can operate offline after model files are present."
   },
   {
    "name": "vLLM Metal",
    "plan": "",
    "role": "mention",
-   "quote": "**vLLM Metal** is a community plugin that runs vLLM on Apple Silicon with MLX as the compute backend."
+   "quote": "vLLM Metal is a community plugin that runs vLLM on Apple Silicon with MLX as the compute backend."
   },
   {
    "name": "MLX",
    "plan": "",
-   "role": "mention",
-   "quote": "**MLX** is the Apple array framework under mlx-lm."
+   "role": "avoid_here",
+   "quote": "MLX alone: acceleration framework, not the text runtime."
   },
   {
-   "name": "PyTorch with MPS",
+   "name": "Metal",
    "plan": "",
    "role": "avoid_here",
-   "quote": "it is a general ML stack rather than a purpose-built local LLM runtime"
+   "quote": "Metal / Accelerate alone: Apple frameworks, not a model runtime."
   },
   {
-   "name": "CUDA vLLM",
+   "name": "Accelerate",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Metal / Accelerate alone: Apple frameworks, not a model runtime."
+  },
+  {
+   "name": "ggml",
    "plan": "",
    "role": "mention",
-   "quote": "**changed condition: other hardware.** They become relevant only if the machine is no longer an Apple Silicon laptop."
+   "quote": "ggml | Tensor library under llama.cpp"
+  },
+  {
+   "name": "PyTorch",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "PyTorch with MPS: can run models on Apple GPUs, but it is a general ML stack rather than a purpose-built local LLM runtime."
+  },
+  {
+   "name": "vLLM",
+   "plan": "",
+   "role": "mention",
+   "quote": "CUDA vLLM, TensorRT-LLM, ExLlama, NVIDIA-only stacks"
   },
   {
    "name": "TensorRT-LLM",
    "plan": "",
    "role": "mention",
-   "quote": "**changed condition: other hardware.** They become relevant only if the machine is no longer an Apple Silicon laptop."
+   "quote": "CUDA vLLM, TensorRT-LLM, ExLlama, NVIDIA-only stacks"
   },
   {
    "name": "ExLlama",
    "plan": "",
    "role": "mention",
-   "quote": "**changed condition: other hardware.** They become relevant only if the machine is no longer an Apple Silicon laptop."
+   "quote": "CUDA vLLM, TensorRT-LLM, ExLlama, NVIDIA-only stacks"
   }
  ],
  "dropped": []

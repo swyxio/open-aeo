@@ -1,16 +1,16 @@
 {
  "answer_hash": "32b62fbad3b88e79",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.004732,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Fiscal.ai",
-   "plan": "team/Enterprise",
+   "plan": "Enterprise",
    "role": "first",
    "quote": "**Fiscal.ai team/Enterprise plan**, or **Koyfin Teams plan**, as co-primary candidates"
   },
@@ -18,24 +18,36 @@
    "name": "Koyfin",
    "plan": "Teams",
    "role": "first",
-   "quote": "**Koyfin Teams plan**, as co-primary candidates"
+   "quote": "**Fiscal.ai team/Enterprise plan**, or **Koyfin Teams plan**, as co-primary candidates"
   },
   {
    "name": "SEC EDGAR",
    "plan": "",
    "role": "mention",
-   "quote": "Primary filings | Reading the original 10-K, 10-Q and other filings | **SEC EDGAR**, no vendor"
+   "quote": "with SEC EDGAR for primary filings"
   },
   {
-   "name": "S&P Capital IQ",
+   "name": "TIKR",
+   "plan": "Pro",
+   "role": "alternative",
+   "quote": "**TIKR Pro:** it is the cheapest candidate with export, at about $2,277 for five"
+  },
+  {
+   "name": "YCharts",
+   "plan": "Analyst",
+   "role": "mention",
+   "quote": "**YCharts Analyst:** the published price is $3,000 for the first seat and $1,500 for each further seat"
+  },
+  {
+   "name": "S&P Capital IQ Pro",
    "plan": "Pro",
    "role": "avoid_here",
-   "quote": "**S&P Capital IQ Pro:** S&P's own UK public-sector price list is £65,000 a year for up to 5 users"
+   "quote": "**S&P Capital IQ Pro:** S&P's own UK public-sector price list is £65,000 a year for up to 5 users."
   },
   {
    "name": "FactSet",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "**FactSet:** quote-only. One third party reports an entry configuration near $4,000 per user"
   },
   {
@@ -51,30 +63,6 @@
    "quote": "**LSEG Workspace and ICE Connect:** not evaluated."
   },
   {
-   "name": "BamSEC",
-   "plan": "Pro",
-   "role": "mention",
-   "quote": "**BamSEC (complementary component only):** it is a better tool for reading filings and downloading tables"
-  },
-  {
-   "name": "AlphaSense",
-   "plan": "",
-   "role": "mention",
-   "quote": "The team plan is quote-only through AlphaSense."
-  },
-  {
-   "name": "TIKR",
-   "plan": "Pro",
-   "role": "alternative",
-   "quote": "**TIKR Pro:** it is the cheapest candidate with export, at about $2,277 for five"
-  },
-  {
-   "name": "YCharts",
-   "plan": "Analyst",
-   "role": "mention",
-   "quote": "**YCharts Analyst:** the published price is $3,000 for the first seat and $1,500 for each further seat, or $9,000 for five"
-  },
-  {
    "name": "Bloomberg Terminal",
    "plan": "",
    "role": "avoid_here",
@@ -85,6 +73,12 @@
    "plan": "Pro",
    "role": "avoid_here",
    "quote": "**Wisesheets Pro (rejected):** at $60 a year, its licence is for individual use only"
+  },
+  {
+   "name": "BamSEC",
+   "plan": "Pro",
+   "role": "mention",
+   "quote": "**BamSEC (complementary component only):** it is a better tool for reading filings and downloading tables"
   }
  ],
  "dropped": []

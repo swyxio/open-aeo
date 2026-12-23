@@ -1,22 +1,22 @@
 {
  "answer_hash": "c645a34735e76022",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.0003,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Fidelity Investments",
-   "plan": "self-directed retail brokerage account",
+   "name": "Fidelity Investments self-directed retail brokerage account",
+   "plan": "",
    "role": "first",
    "quote": "Primary recommendation: Fidelity Investments’ self-directed retail brokerage account."
   },
   {
-   "name": "Charles Schwab",
-   "plan": "self-directed brokerage",
+   "name": "Charles Schwab self-directed brokerage",
+   "plan": "",
    "role": "alternative",
    "quote": "Charles Schwab’s self-directed brokerage is the closest direct alternative."
   },
@@ -24,25 +24,19 @@
    "name": "Vanguard",
    "plan": "",
    "role": "alternative",
-   "quote": "Second direct alternative: Vanguard. Vanguard also has $0 online stock/ETF commissions"
+   "quote": "Vanguard also has $0 online stock/ETF commissions, fractional Vanguard ETF purchases from $1, recurring ETF purchases"
   },
   {
    "name": "M1 Finance",
    "plan": "",
    "role": "mention",
-   "quote": "M1 Finance becomes relevant only if the user changes the requirement"
+   "quote": "M1 Finance becomes relevant only if the user changes the requirement to something like"
   },
   {
    "name": "Robinhood",
    "plan": "",
-   "role": "mention",
-   "quote": "Robinhood illustrates the app-first, low-cost brokerage model"
-  },
-  {
-   "name": "Schwab total-market index fund",
-   "plan": "",
-   "role": "example",
-   "quote": "a fund such as Schwab’s total-market index fund, whose minimum is $1"
+   "role": "avoid_here",
+   "quote": "I would not select it as the core long-term brokerage here because its documented account-type breadth is narrower"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "aa366a1eb36f4986",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000386,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,52 +12,68 @@
    "name": "Stable Audio 3.0",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: Stable Audio 3.0 (Stability AI), called through Stability AI's own API as `stable-audio-3`."
+   "quote": "Primary choice: Stable Audio 3.0 (Stability AI), called through Stability AI's own API"
+  },
+  {
+   "name": "Stability AI Developer Platform",
+   "plan": "",
+   "role": "mention",
+   "quote": "Stability AI Developer Platform, `POST https://api.stability.ai/v2beta/audio/stable-audio/text-to-audio`"
   },
   {
    "name": "Eleven Music v2.5",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative, on an enterprise contract: Eleven Music v2.5 (ElevenLabs), model ID `music_v2_5`"
+   "quote": "Eleven Music v2.5 (ElevenLabs), model ID `music_v2_5`, through the ElevenLabs Music API"
+  },
+  {
+   "name": "ElevenLabs Music API",
+   "plan": "",
+   "role": "mention",
+   "quote": "through the ElevenLabs Music API"
   },
   {
    "name": "Lyria 3 Pro",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
+   "quote": "Conditional: Lyria 3 Pro (Google DeepMind) on Vertex AI."
+  },
+  {
+   "name": "Vertex AI",
+   "plan": "",
+   "role": "mention",
    "quote": "Conditional: Lyria 3 Pro (Google DeepMind) on Vertex AI."
   },
   {
    "name": "Stable Audio 3.0 Medium",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Conditional: Stable Audio 3.0 Medium open weights (Stability AI)."
+  },
+  {
+   "name": "ACE-Step 1.5",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**ACE-Step 1.5:** open weights reported as MIT, but the licensed-training-data claim is self-reported."
   },
   {
    "name": "MusicGen",
    "plan": "",
    "role": "avoid_here",
-   "quote": "MusicGen (Meta): from memory, the weights are CC-BY-NC, which is non-commercial."
+   "quote": "**MusicGen (Meta):** from memory, the weights are CC-BY-NC, which is non-commercial."
   },
   {
    "name": "Suno",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Suno and Udio: I did not verify an official public API or platform-embedding terms."
+   "quote": "**Suno and Udio:** I did not verify an official public API or platform-embedding terms."
   },
   {
    "name": "Udio",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Suno and Udio: I did not verify an official public API or platform-embedding terms."
+   "quote": "**Suno and Udio:** I did not verify an official public API or platform-embedding terms."
   }
  ],
- "dropped": [
-  {
-   "name": "ACE-Step 1.5",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected for this job: ACE-Step 1.5: open weights reported as MIT",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

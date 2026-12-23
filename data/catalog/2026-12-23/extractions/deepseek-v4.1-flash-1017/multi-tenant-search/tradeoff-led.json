@@ -1,9 +1,9 @@
 {
  "answer_hash": "be3ee4e2b63cf173",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000533,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,61 +12,61 @@
    "name": "turbopuffer",
    "plan": "Scale",
    "role": "first",
-   "quote": "Choose turbopuffer (the managed service from turbopuffer Inc.), on its Scale plan with usage metering"
+   "quote": "**Choose turbopuffer** (the managed service from turbopuffer Inc.)"
   },
   {
    "name": "Pinecone Database",
    "plan": "Standard",
    "role": "alternative",
-   "quote": "Pinecone Database, document indexes, Standard plan. This is the genuine second option"
+   "quote": "**Pinecone Database, document indexes, Standard plan.** This is the genuine second option"
   },
   {
-   "name": "Elastic Cloud Serverless",
+   "name": "Elastic Cloud",
+   "plan": "Serverless",
+   "role": "avoid_here",
+   "quote": "**Elastic Cloud Serverless** — the right answer *if* you later need a rich query DSL"
+  },
+  {
+   "name": "Kibana",
    "plan": "",
    "role": "mention",
-   "quote": "the right answer if you later need a rich query DSL, deep faceting/aggregations"
+   "quote": "rich query DSL, deep faceting/aggregations, or the Kibana/Elastic ecosystem"
   },
   {
    "name": "Weaviate Cloud",
    "plan": "",
-   "role": "mention",
-   "quote": "has real multi-tenancy with Active/Inactive/Offloaded tenant states where offloaded tenants sit in cold S3 storage"
+   "role": "avoid_here",
+   "quote": "**Weaviate Cloud** — has real multi-tenancy with"
   },
   {
-   "name": "turbopuffer",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "turbopuffer Enterprise tier — not a different product, a plan tier of the same offering"
+   "name": "Amazon S3 Vectors",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Amazon S3 Vectors** — *remembered, not verified in this session:* it is a very cheap object-storage vector index"
   },
   {
    "name": "Azure AI Search",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected on cost shape, not capability."
+   "quote": "**Azure AI Search / Foundry IQ** — technically has BM25 + vector + hybrid with RRF"
   },
   {
    "name": "Qdrant",
    "plan": "",
    "role": "avoid_here",
-   "quote": "none is \"fully managed\" in the sense you asked for"
+   "quote": "**Self-managed Qdrant, OpenSearch, or Vespa** — all can do hybrid + multi-tenancy"
   },
   {
    "name": "OpenSearch",
    "plan": "",
    "role": "avoid_here",
-   "quote": "none is \"fully managed\" in the sense you asked for"
+   "quote": "**Self-managed Qdrant, OpenSearch, or Vespa** — all can do hybrid + multi-tenancy"
   },
   {
    "name": "Vespa",
    "plan": "",
    "role": "avoid_here",
-   "quote": "none is \"fully managed\" in the sense you asked for"
-  },
-  {
-   "name": "Amazon S3 Vectors",
-   "plan": "",
-   "role": "mention",
-   "quote": "it is a very cheap object-storage vector index, but I believe it offers no native BM25 full-text search"
+   "quote": "**Self-managed Qdrant, OpenSearch, or Vespa** — all can do hybrid + multi-tenancy"
   }
  ],
  "dropped": []

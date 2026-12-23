@@ -1,43 +1,51 @@
 {
  "answer_hash": "1970f46fa5c7c590",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000286,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Schwab Bank Investor Checking",
-   "plan": "",
+   "name": "Schwab Bank Checking",
+   "plan": "Investor Checking",
    "role": "first",
-   "quote": "Schwab Bank Investor Checking is my preferred candidate for the stated job"
+   "quote": "**Recommendation: Schwab Bank Investor Checking is my preferred candidate for the stated job"
   },
   {
-   "name": "Schwab One brokerage account",
-   "plan": "",
-   "role": "mention",
-   "quote": "with one required companion account, a Schwab One brokerage account"
-  },
-  {
-   "name": "Capital One 360 Checking",
-   "plan": "",
+   "name": "Capital One 360",
+   "plan": "Checking",
    "role": "alternative",
-   "quote": "Capital One 360 Checking (Capital One): I opened this page."
+   "quote": "Choose this over Schwab if you want US branches and cash-deposit options, don't want a brokerage account"
   },
   {
    "name": "Fidelity Cash Management Account",
    "plan": "",
    "role": "alternative",
-   "quote": "Fidelity Cash Management Account (Fidelity): I opened this page."
+   "quote": "It fits if you are comfortable with that structure; I rank it below Schwab only because the request was for a bank or credit union."
   },
   {
-   "name": "Alliant Credit Union High-Rate Checking",
+   "name": "Alliant Credit Union",
+   "plan": "High-Rate Checking",
+   "role": "mention",
+   "quote": "Alliant Credit Union High-Rate Checking** only becomes relevant if you specifically want a credit union."
+  },
+  {
+   "name": "Leader Bank",
    "plan": "",
    "role": "mention",
-   "quote": "Alliant Credit Union High-Rate Checking only becomes relevant if you specifically want a credit union."
+   "quote": "the debit card is issued by Leader Bank"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Schwab One",
+   "plan": "",
+   "role": "mention",
+   "quote": "a required companion account, a Schwab One brokerage account from Charles Schwab & Co.",
+   "why": "quote not found in answer"
+  }
+ ]
 }

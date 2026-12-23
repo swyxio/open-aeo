@@ -1,9 +1,9 @@
 {
  "answer_hash": "d60b9efc6030aa14",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.005366,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,13 @@
    "name": "BullMQ",
    "plan": "",
    "role": "first",
-   "quote": "BullMQ is my primary task execution library."
+   "quote": "I would choose BullMQ with Redis, separate Node.js worker processes, and Bull Board for operational visibility."
   },
   {
    "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "Queue transport and storage | **Redis** | Stores queued jobs, execution state and scheduling information"
-  },
-  {
-   "name": "Node.js",
-   "plan": "",
-   "role": "mention",
-   "quote": "Worker runtime | **Separate Node.js processes or containers**"
+   "quote": "I would choose BullMQ with Redis, separate Node.js worker processes, and Bull Board for operational visibility."
   },
   {
    "name": "Bull Board",
@@ -33,32 +27,23 @@
    "quote": "Bull Board is part of my recommended implementation because failed-job visibility is explicitly required."
   },
   {
-   "name": "PostgreSQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "Queue transport and storage:** PostgreSQL"
-  },
-  {
-   "name": "BullMQ",
-   "plan": "Pro",
-   "role": "avoid_here",
-   "quote": "I see no stated requirement that specifically justifies selecting a paid BullMQ Pro subscription."
-  }
- ],
- "dropped": [
-  {
    "name": "pg-boss",
    "plan": "",
    "role": "alternative",
-   "quote": "pg-boss is a credible alternative that meets the current requirements.",
-   "why": "quote not found in answer"
+   "quote": "Direct alternative — pg-boss"
+  },
+  {
+   "name": "PostgreSQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Queue transport and storage:** PostgreSQL"
   },
   {
    "name": "Temporal",
    "plan": "",
    "role": "mention",
-   "quote": "Temporal would become more compelling if the application acquired requirements such as",
-   "why": "quote not found in answer"
+   "quote": "Conditional future option — Temporal"
   }
- ]
+ ],
+ "dropped": []
 }

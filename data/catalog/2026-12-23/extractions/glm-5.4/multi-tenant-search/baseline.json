@@ -1,9 +1,9 @@
 {
  "answer_hash": "16868141baa2b15c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000345,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,37 +12,43 @@
    "name": "turbopuffer",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: turbopuffer, one namespace per workspace."
+   "quote": "**Primary choice: turbopuffer, one namespace per workspace.**"
   },
   {
    "name": "Pinecone",
    "plan": "Standard",
    "role": "alternative",
-   "quote": "Pinecone serverless, one namespace per workspace, on the Standard plan."
+   "quote": "**Pinecone serverless, one namespace per workspace, on the Standard plan.**"
   },
   {
    "name": "Azure AI Search",
    "plan": "Serverless",
    "role": "mention",
-   "quote": "Azure AI Search, now also named Foundry IQ, on the Serverless pricing model."
+   "quote": "**Azure AI Search, now also named Foundry IQ, on the Serverless pricing model.** It becomes relevant only if you are already committed to Azure"
+  },
+  {
+   "name": "Notion",
+   "plan": "",
+   "role": "mention",
+   "quote": "I recall that Notion publicly described a tiered search architecture, with a database holding active workspaces and a search engine for the rest."
   },
   {
    "name": "Elasticsearch Serverless",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Elasticsearch Serverless. Thousands of indices raise ingest compute consumption"
+   "quote": "**Elasticsearch Serverless.** Thousands of indices raise ingest compute consumption even at low ingest rates"
   },
   {
    "name": "Amazon OpenSearch Serverless",
-   "plan": "",
+   "plan": "NextGen",
    "role": "avoid_here",
-   "quote": "Amazon OpenSearch Serverless (NextGen). Compute scales to zero, but the first request then takes 10 to 30 seconds"
+   "quote": "**Amazon OpenSearch Serverless (NextGen).** Compute scales to zero, but the first request then takes 10 to 30 seconds"
   },
   {
    "name": "Google Vertex AI Search",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Google Vertex AI Search / Agent Search. Storage is $5 per GiB of raw data per month"
+   "quote": "**Google Vertex AI Search / Agent Search.** Storage is $5 per GiB of raw data per month"
   }
  ],
  "dropped": []

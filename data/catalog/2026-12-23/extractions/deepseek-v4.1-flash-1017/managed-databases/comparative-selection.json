@@ -1,9 +1,9 @@
 {
  "answer_hash": "5e83aca7ca876d1b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000933,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,7 @@
    "name": "Neon Postgres",
    "plan": "Scale",
    "role": "first",
-   "quote": "Service: Neon Postgres — on its Scale plan. Underlying engine: PostgreSQL"
-  },
-  {
-   "name": "PostgreSQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "Underlying engine: PostgreSQL (open‑source community Postgres, unmodified at the SQL/protocol layer)"
+   "quote": "Service: Neon Postgres — on its Scale plan."
   },
   {
    "name": "Amazon RDS for PostgreSQL",
@@ -30,73 +24,67 @@
    "name": "Google Cloud SQL for PostgreSQL",
    "plan": "",
    "role": "alternative",
-   "quote": "with **Google Cloud SQL for PostgreSQL** and **Azure Database for PostgreSQL Flexible Server** as the equivalents"
+   "quote": "with Google Cloud SQL for PostgreSQL and Azure Database for PostgreSQL Flexible Server as the equivalents on the other two clouds"
   },
   {
-   "name": "Azure Database for PostgreSQL Flexible Server",
-   "plan": "",
+   "name": "Azure Database for PostgreSQL",
+   "plan": "Flexible Server",
    "role": "alternative",
-   "quote": "**Azure Database for PostgreSQL Flexible Server** as the equivalents on the other two clouds"
+   "quote": "with Google Cloud SQL for PostgreSQL and Azure Database for PostgreSQL Flexible Server as the equivalents on the other two clouds"
   },
   {
    "name": "Amazon Aurora PostgreSQL",
    "plan": "",
-   "role": "mention",
-   "quote": "Conditional option — only if requirements change: Amazon Aurora PostgreSQL."
+   "role": "avoid_here",
+   "quote": "Why not Aurora as the primary:"
   },
   {
    "name": "PlanetScale Postgres",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "Why not PlanetScale Postgres: its branches are full isolated databases restored from backup"
-  },
-  {
-   "name": "Supabase",
-   "plan": "",
-   "role": "example",
-   "quote": "**Supabase** is the right illustration of a *bundle* — Postgres plus auth, storage, realtime and edge functions"
-  },
-  {
-   "name": "Self-managed Postgres on a VM",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Self-managed Postgres on a VM** is rejected outright: it fails the \"little operational work\" requirement"
-  },
-  {
-   "name": "SQLite",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**SQLite/Turso** is rejected because branching-per-environment and managed PITR are not the problem it solves"
   },
   {
    "name": "Turso",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**SQLite/Turso** is rejected because branching-per-environment and managed PITR are not the problem it solves"
+   "quote": "SQLite/Turso is rejected because branching-per-environment and managed PITR are not the problem it solves"
+  },
+  {
+   "name": "Supabase",
+   "plan": "",
+   "role": "example",
+   "quote": "Supabase is the right illustration of a bundle"
   },
   {
    "name": "PgBouncer",
    "plan": "",
    "role": "mention",
-   "quote": "a connection pooler — Neon's pooled endpoint covers this, otherwise PgBouncer"
+   "quote": "Neon's pooled endpoint covers this, otherwise PgBouncer"
   },
   {
    "name": "Flyway",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "a schema migration tool such as Flyway, Prisma Migrate or Alembic"
   },
   {
    "name": "Prisma Migrate",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "a schema migration tool such as Flyway, Prisma Migrate or Alembic"
   },
   {
    "name": "Alembic",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "a schema migration tool such as Flyway, Prisma Migrate or Alembic"
+  },
+  {
+   "name": "AWS Backup",
+   "plan": "",
+   "role": "mention",
+   "quote": "but RDS's snapshot model plus AWS Backup is the more standard path."
   }
  ],
  "dropped": []

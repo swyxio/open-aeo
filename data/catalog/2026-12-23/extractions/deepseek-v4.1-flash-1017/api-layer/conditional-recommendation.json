@@ -1,9 +1,9 @@
 {
  "answer_hash": "e29a64c3809938fd",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000722,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,37 +12,37 @@
    "name": "oRPC",
    "plan": "",
    "role": "first",
-   "quote": "Preferred: oRPC in contract‑first mode (`@orpc/contract`), served over Fastify/Hono/Node adapters"
+   "quote": "I take **oRPC contract‑first** as the preferred candidate"
   },
   {
    "name": "NestJS",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that meets the same requirements: spec‑first OpenAPI + NestJS."
+   "quote": "**Direct alternative that meets the same requirements: spec‑first OpenAPI + NestJS.**"
   },
   {
    "name": "Fastify",
    "plan": "",
    "role": "alternative",
-   "quote": "Third option, also meeting requirements but heavier: Fastify + TypeBox (or Zod) + `@fastify/swagger`."
+   "quote": "Third option, also meeting requirements but heavier: Fastify + TypeBox"
   },
   {
-   "name": "TypeBox",
+   "name": "GraphQL",
    "plan": "",
    "role": "alternative",
-   "quote": "Third option, also meeting requirements but heavier: Fastify + TypeBox (or Zod) + `@fastify/swagger`."
+   "quote": "GraphQL. It meets the language‑neutrality requirement and versions by deprecation rather than by path"
   },
   {
-   "name": "Zod",
+   "name": "tRPC",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "tRPC. It is a genuinely good tool, and if the external integration disappeared tomorrow"
+  },
+  {
+   "name": "oasdiff",
    "plan": "",
    "role": "mention",
-   "quote": "Fastify validates with Ajv and accepts TypeBox or Zod type providers"
-  },
-  {
-   "name": "@fastify/swagger",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Third option, also meeting requirements but heavier: Fastify + TypeBox (or Zod) + `@fastify/swagger`."
+   "quote": "(`oasdiff breaking --fail-on ERR` and `--fail-on MISSING-VERSION-BUMP`)"
   },
   {
    "name": "@nestjs/swagger",
@@ -51,70 +51,58 @@
    "quote": "use `@nestjs/swagger` only if you accept a generated document"
   },
   {
-   "name": "OpenAPI",
-   "plan": "",
-   "role": "first",
-   "quote": "a resource‑oriented HTTP/JSON (REST) API whose normative contract is an **OpenAPI document**"
-  },
-  {
-   "name": "tRPC",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Not chosen as the solution: tRPC."
-  },
-  {
-   "name": "@trpc/openapi",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "`@trpc/openapi` is **alpha**, its APIs may change without notice"
-  },
-  {
-   "name": "GraphQL",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Not chosen, but a legitimate direct alternative: GraphQL."
-  },
-  {
-   "name": "gRPC",
+   "name": "TypeBox",
    "plan": "",
    "role": "mention",
-   "quote": "protobuf/gRPC if the integration turns out to be high‑volume service‑to‑service"
+   "quote": "Fastify + TypeBox (or Zod)"
   },
   {
-   "name": "AsyncAPI",
+   "name": "Zod",
    "plan": "",
    "role": "mention",
-   "quote": "AsyncAPI‑described events or signed webhooks if the integrator needs to *react*"
+   "quote": "natively with Zod/Valibot/ArkType via Standard Schema"
   },
   {
-   "name": "oasdiff",
+   "name": "Valibot",
    "plan": "",
-   "role": "mention",
-   "quote": "Diff the last *released* spec against the candidate spec and fail the build on breaking changes (`oasdiff breaking --fail-on ERR`"
+   "role": "example",
+   "quote": "natively with Zod/Valibot/ArkType via Standard Schema"
   },
   {
-   "name": "Problem Details",
+   "name": "ArkType",
+   "plan": "",
+   "role": "example",
+   "quote": "natively with Zod/Valibot/ArkType via Standard Schema"
+  },
+  {
+   "name": "Ajv",
    "plan": "",
    "role": "mention",
-   "quote": "Problem Details (RFC 9457, `application/problem+json`) is the conventional choice"
+   "quote": "Fastify validates with Ajv and accepts TypeBox or Zod type providers"
+  },
+  {
+   "name": "Hono",
+   "plan": "",
+   "role": "example",
+   "quote": "served over Fastify/Hono/Node adapters"
   },
   {
    "name": "OPA",
    "plan": "",
    "role": "mention",
-   "quote": "a policy engine (OPA/Cedar‑style external decision service) earns its complexity"
+   "quote": "OPA/Cedar‑style external decision service"
   },
   {
    "name": "Cedar",
    "plan": "",
    "role": "mention",
-   "quote": "a policy engine (OPA/Cedar‑style external decision service) earns its complexity"
+   "quote": "OPA/Cedar‑style external decision service"
   },
   {
-   "name": "API management gateway",
+   "name": "SuperJSON",
    "plan": "",
    "role": "mention",
-   "quote": "an **API management gateway**. It does not provide validation, authorization, or versioning *design*"
+   "quote": "transformers (e.g. SuperJSON) must be replicated by external clients"
   }
  ],
  "dropped": []

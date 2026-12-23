@@ -1,9 +1,9 @@
 {
  "answer_hash": "5d76def8da2a1b0e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.001193,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,16 +12,46 @@
    "name": "Cloudflare Browser Rendering",
    "plan": "Workers Paid",
    "role": "first",
-   "quote": "Cloudflare Browser Rendering (also branded Browser Run) — `/crawl` REST API for whole-site crawling"
+   "quote": "Cloudflare Browser Rendering (also branded Browser Run) — `/crawl` REST API"
   },
   {
-   "name": "Cloudflare Workers",
+   "name": "Cloudflare Workers Cron Triggers",
    "plan": "Workers Paid",
    "role": "first",
-   "quote": "Cloudflare Workers with Cron Triggers (included in the same plan) to schedule recurring re-crawls"
+   "quote": "Cloudflare Workers with Cron Triggers"
   },
   {
-   "name": "Readability",
+   "name": "Spider Cloud",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Spider (`spider.cloud`) + External Scheduler"
+  },
+  {
+   "name": "Apify Platform",
+   "plan": "Business",
+   "role": "alternative",
+   "quote": "Apify Platform (Business Plan) + Website Content Crawler"
+  },
+  {
+   "name": "Website Content Crawler",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Website Content Crawler (`apify/website-content-crawler`)"
+  },
+  {
+   "name": "Crawlee",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Crawlee (Apache 2.0; native `robots.txt`, sitemap support, adaptive HTTP/Playwright switching)"
+  },
+  {
+   "name": "Crawl4AI",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Crawl4AI (Apache 2.0; Playwright + built-in Markdown and noise filtering"
+  },
+  {
+   "name": "Mozilla Readability",
    "plan": "",
    "role": "mention",
    "quote": "add a lightweight main-content extractor (e.g., Readability or Trafilatura)"
@@ -33,52 +63,46 @@
    "quote": "add a lightweight main-content extractor (e.g., Readability or Trafilatura)"
   },
   {
-   "name": "Spider Cloud",
+   "name": "Turndown",
    "plan": "",
-   "role": "alternative",
-   "quote": "Spider Cloud (`/crawl` API, vendor: Spider) handles whole-site crawling"
+   "role": "mention",
+   "quote": "(e.g., Mozilla Readability + Turndown, or Trafilatura)"
+  },
+  {
+   "name": "Cloudflare AI Crawl Control",
+   "plan": "",
+   "role": "mention",
+   "quote": "Respects `robots.txt` and AI Crawl Control by default."
   },
   {
    "name": "Temporal",
    "plan": "",
-   "role": "mention",
-   "quote": "you must pair it with an external scheduler (e.g., your own cron job, Temporal, or cloud scheduler)"
+   "role": "example",
+   "quote": "your own cron job, Temporal, or cloud scheduler"
   },
   {
-   "name": "Website Content Crawler",
+   "name": "BullMQ",
    "plan": "",
-   "role": "alternative",
-   "quote": "running Apify’s official `apify/website-content-crawler` Actor and Apify’s built-in Schedules"
+   "role": "example",
+   "quote": "cloud cron, Temporal, BullMQ"
   },
   {
-   "name": "Crawlee",
+   "name": "Celery Beat",
    "plan": "",
-   "role": "alternative",
-   "quote": "Crawlee (Apache 2.0; native `robots.txt`, sitemap support, adaptive HTTP/Playwright switching)"
-  },
-  {
-   "name": "Turndown",
-   "plan": "",
-   "role": "mention",
-   "quote": "a main-content extractor + Markdown converter (e.g., Mozilla Readability + Turndown, or Trafilatura)"
-  },
-  {
-   "name": "Crawl4AI",
-   "plan": "",
-   "role": "alternative",
-   "quote": "or Crawl4AI (Apache 2.0; Playwright + built-in Markdown and noise filtering"
+   "role": "example",
+   "quote": "Cron / Kubernetes CronJobs / Temporal / Celery Beat"
   },
   {
    "name": "Firecrawl",
-   "plan": "Scale",
+   "plan": "",
    "role": "avoid_here",
    "quote": "Firecrawl (Managed SaaS) — Rejected on current budget"
   },
   {
    "name": "Olostep",
-   "plan": "Scale",
+   "plan": "",
    "role": "mention",
-   "quote": "Olostep (Managed API): Publicly lists a Scale plan at $399/month for 1M requests"
+   "quote": "Olostep (Managed API)"
   },
   {
    "name": "Tavily Crawl",
@@ -93,13 +117,5 @@
    "quote": "Jina Reader (`r.jina.ai`) — Rejected as a complete solution (component only)"
   }
  ],
- "dropped": [
-  {
-   "name": "Apify",
-   "plan": "Business",
-   "role": "alternative",
-   "quote": "Apify platform on the Business plan ... running Apify’s official `apify/website-content-crawler` Actor",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

@@ -1,72 +1,72 @@
 {
  "answer_hash": "b62b83a3e6bc296f",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000298,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "BullMQ",
-   "plan": "open-source edition",
+   "plan": "",
    "role": "first",
    "quote": "Primary choice: BullMQ (open-source, MIT) on a self-managed or managed Redis-compatible store"
   },
   {
    "name": "Redis",
    "plan": "",
-   "role": "first",
-   "quote": "Queue transport and job state store"
+   "role": "mention",
+   "quote": "| Redis 6.2+ or a compatible server | Not selected (any provider) | Queue transport and job state store | Product class only; no vendor chosen |"
   },
   {
    "name": "Bull Board",
    "plan": "",
-   "role": "first",
-   "quote": "plus Bull Board for failed-job visibility"
+   "role": "mention",
+   "quote": "Bull Board | Community project (felixmosh) | Dashboard to inspect queues and failed jobs | Selected as a complementary component |"
   },
   {
    "name": "pg-boss",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that meets the current requirements"
+   "quote": "**pg-boss (MIT) on PostgreSQL 13+, with workers as a separate Node process.**"
   },
   {
    "name": "Graphile Worker",
    "plan": "",
-   "role": "mention",
-   "quote": "Graphile Worker is a similar Postgres-backed library."
+   "role": "example",
+   "quote": "Graphile Worker is a similar Postgres-backed library. I did not check it this session and mention it only as an illustration."
   },
   {
    "name": "Trigger.dev",
    "plan": "",
    "role": "mention",
-   "quote": "Managed job platforms (Trigger.dev, Inngest): relevant if you deploy to serverless"
+   "quote": "**Managed job platforms (Trigger.dev, Inngest):** relevant if you deploy to serverless with no always-on worker host"
   },
   {
    "name": "Inngest",
    "plan": "",
    "role": "mention",
-   "quote": "Managed job platforms (Trigger.dev, Inngest): relevant if you deploy to serverless"
+   "quote": "**Managed job platforms (Trigger.dev, Inngest):** relevant if you deploy to serverless with no always-on worker host"
   },
   {
    "name": "Temporal",
    "plan": "",
-   "role": "mention",
-   "quote": "Temporal (or similar durable-execution engines): relevant only if the excluded requirements come back"
+   "role": "avoid_here",
+   "quote": "**Temporal (or similar durable-execution engines):** relevant only if the excluded requirements come back"
   },
   {
    "name": "AWS SQS",
    "plan": "",
    "role": "mention",
-   "quote": "Cloud queue primitives (e.g. AWS SQS with Lambda or container consumers)"
+   "quote": "**Cloud queue primitives (e.g. AWS SQS with Lambda or container consumers):** relevant if you are committed to one cloud"
   },
   {
    "name": "BullMQ Pro",
    "plan": "",
    "role": "mention",
-   "quote": "BullMQ Pro: relevant if you need per-group rate limiting or batches"
+   "quote": "**BullMQ Pro:** relevant if you need per-group rate limiting or batches (for example, per-tenant fairness)"
   }
  ],
  "dropped": []

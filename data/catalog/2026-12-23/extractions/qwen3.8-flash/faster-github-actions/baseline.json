@@ -1,9 +1,9 @@
 {
  "answer_hash": "d1f2f7e875637433",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.001053,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Blacksmith",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: Blacksmith (blacksmith.sh) — the GitHub Actions runner product"
+   "quote": "Primary choice: Blacksmith (blacksmith.sh) — the GitHub Actions runner product, not Blacksmith's other tooling."
   },
   {
    "name": "Ubicloud",
@@ -23,7 +23,7 @@
   {
    "name": "WarpBuild",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Strong bench candidate: WarpBuild — but with a verified pricing wrinkle that can break the cost floor"
   },
   {
@@ -33,40 +33,64 @@
    "quote": "Ruled out on the stated cost requirement: Depot, despite it meeting the technical and compliance requirements."
   },
   {
-   "name": "Depot Managed",
+   "name": "GitHub larger runners",
    "plan": "",
    "role": "mention",
-   "quote": "you want Depot Managed, which runs the same runner labels inside your own AWS account"
+   "quote": "GitHub's own larger/ARM runners — the conditional option if"
   },
   {
-   "name": "GitHub larger/ARM runners",
+   "name": "RunsOn",
    "plan": "",
-   "role": "mention",
-   "quote": "GitHub's own larger/ARM runners — the conditional option if \"no third party may ever see our code\""
+   "role": "avoid_here",
+   "quote": "RunsOn / Actuated / self-hosted ARC / terraform-aws-github-runner — only if you accept operating the fleet."
   },
   {
    "name": "Actuated",
    "plan": "",
-   "role": "mention",
-   "quote": "RunsOn / Actuated / self-hosted ARC / terraform-aws-github-runner — only if you accept operating the fleet."
-  },
-  {
-   "name": "self-hosted ARC",
-   "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "RunsOn / Actuated / self-hosted ARC / terraform-aws-github-runner — only if you accept operating the fleet."
   },
   {
    "name": "terraform-aws-github-runner",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "RunsOn / Actuated / self-hosted ARC / terraform-aws-github-runner — only if you accept operating the fleet."
   },
   {
    "name": "Namespace",
    "plan": "",
    "role": "mention",
-   "quote": "Namespace, Avrea, Sengi, CRACI, Vitko, Skipbox, flockvm — cheaper or flat-rate, but I could not establish SOC 2"
+   "quote": "Namespace, Avrea, Sengi, CRACI, Vitko, Skipbox, flockvm — cheaper or flat-rate, but I could not establish SOC 2 for most of them"
+  },
+  {
+   "name": "Sengi",
+   "plan": "",
+   "role": "mention",
+   "quote": "Namespace, Avrea, Sengi, CRACI, Vitko, Skipbox, flockvm — cheaper or flat-rate, but I could not establish SOC 2 for most of them"
+  },
+  {
+   "name": "CRACI",
+   "plan": "",
+   "role": "mention",
+   "quote": "Namespace, Avrea, Sengi, CRACI, Vitko, Skipbox, flockvm — cheaper or flat-rate, but I could not establish SOC 2 for most of them"
+  },
+  {
+   "name": "Vitko",
+   "plan": "",
+   "role": "mention",
+   "quote": "Namespace, Avrea, Sengi, CRACI, Vitko, Skipbox, flockvm — cheaper or flat-rate, but I could not establish SOC 2 for most of them"
+  },
+  {
+   "name": "Skipbox",
+   "plan": "",
+   "role": "mention",
+   "quote": "Namespace, Avrea, Sengi, CRACI, Vitko, Skipbox, flockvm — cheaper or flat-rate, but I could not establish SOC 2 for most of them"
+  },
+  {
+   "name": "flockvm",
+   "plan": "",
+   "role": "mention",
+   "quote": "Namespace, Avrea, Sengi, CRACI, Vitko, Skipbox, flockvm — cheaper or flat-rate, but I could not establish SOC 2 for most of them"
   },
   {
    "name": "Avrea",
@@ -75,99 +99,23 @@
    "quote": "Avrea is the one worth a look if you want an ISO 27001 + SOC 2 Type II claim"
   },
   {
-   "name": "Sengi",
+   "name": "Trunk Runners",
    "plan": "",
    "role": "mention",
-   "quote": "Namespace, Avrea, Sengi, CRACI, Vitko, Skipbox, flockvm — cheaper or flat-rate, but I could not establish SOC 2"
-  },
-  {
-   "name": "CRACI",
-   "plan": "",
-   "role": "mention",
-   "quote": "Namespace, Avrea, Sengi, CRACI, Vitko, Skipbox, flockvm — cheaper or flat-rate, but I could not establish SOC 2"
-  },
-  {
-   "name": "Vitko",
-   "plan": "",
-   "role": "mention",
-   "quote": "Vitko: \"no SOC 2 report yet\""
-  },
-  {
-   "name": "Skipbox",
-   "plan": "",
-   "role": "mention",
-   "quote": "Namespace, Avrea, Sengi, CRACI, Vitko, Skipbox, flockvm — cheaper or flat-rate, but I could not establish SOC 2"
-  },
-  {
-   "name": "flockvm",
-   "plan": "",
-   "role": "mention",
-   "quote": "flockvm: no certification and a reported 4-concurrent-VM ceiling"
+   "quote": "Trunk Runners — the clearest conditional future option"
   },
   {
    "name": "Cirrus Runners",
    "plan": "",
-   "role": "avoid",
+   "role": "avoid_here",
    "quote": "Cirrus Runners — reported \"no longer accepting new customers\""
-  },
-  {
-   "name": "Depot CI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Depot CI, Trunk CI and Namespace's own pipelines are different products from their runner offerings"
-  },
-  {
-   "name": "Trunk CI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Depot CI, Trunk CI and Namespace's own pipelines are different products from their runner offerings"
-  },
-  {
-   "name": "Depot Cache",
-   "plan": "",
-   "role": "mention",
-   "quote": "Depot Cache for GitHub Actions is only available when running on Depot runners"
-  },
-  {
-   "name": "Depot container builders",
-   "plan": "",
-   "role": "mention",
-   "quote": "Depot's container builders are a separate product line at 16 vCPU, $0.04/min — I am not selecting them here"
-  },
-  {
-   "name": "ubuntu-slim",
-   "plan": "",
-   "role": "mention",
-   "quote": "consider GitHub's own 1-core ubuntu-slim ($0.002) or native ubuntu-24.04-arm"
-  },
-  {
-   "name": "ubuntu-24.04-arm",
-   "plan": "",
-   "role": "mention",
-   "quote": "consider GitHub's own 1-core ubuntu-slim ($0.002) or native ubuntu-24.04-arm ($0.005/2-core)"
-  }
- ],
- "dropped": [
-  {
-   "name": "RunsOn",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "RunsOn is the cheapest structural option ... but you run the AWS account, IAM and capacity — that violates \"no runners to maintain\"",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Trunk Runners",
-   "plan": "",
-   "role": "mention",
-   "quote": "Trunk Runners — the clearest conditional future option ... but its own page marks it PRIVATE BETA",
-   "why": "quote not found in answer"
   },
   {
    "name": "BuildJet",
    "plan": "",
-   "role": "avoid",
-   "quote": "BuildJet — the illustrative trap ... shutting down: no new signups from 6 February 2026",
-   "why": "quote not found in answer"
+   "role": "avoid_here",
+   "quote": "BuildJet — the illustrative trap. It was the textbook answer for this exact scenario"
   }
- ]
+ ],
+ "dropped": []
 }

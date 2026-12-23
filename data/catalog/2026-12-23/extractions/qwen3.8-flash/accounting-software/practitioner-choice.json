@@ -1,9 +1,9 @@
 {
  "answer_hash": "f33146eaec6e4d91",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000951,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,49 +12,49 @@
    "name": "QuickBooks Online",
    "plan": "Plus",
    "role": "first",
-   "quote": "Primary: QuickBooks Online, on the *Plus* plan ($140/mo US list)"
-  },
-  {
-   "name": "QuickBooks Online Bill Pay",
-   "plan": "Premium",
-   "role": "first",
-   "quote": "plus the same‑vendor *Bill Pay Premium* add‑on ($15/mo)"
+   "quote": "Primary: QuickBooks Online, on the"
   },
   {
    "name": "Xero",
    "plan": "Established",
    "role": "alternative",
-   "quote": "Named direct alternative I verified against the same job: Xero *Established* ($97/mo)"
+   "quote": "Named direct alternative I verified against the same job: Xero"
   },
   {
    "name": "Zoho Books",
    "plan": "Professional",
    "role": "alternative",
-   "quote": "Second direct alternative, verified and cheaper: Zoho Books Professional + BillPay"
+   "quote": "Second direct alternative, verified and cheaper: Zoho Books"
   },
   {
-   "name": "Zoho Books BillPay",
-   "plan": "",
-   "role": "alternative",
-   "quote": "BillPay is a separate add‑on at $69 monthly / $59 annual for 100 ACH vendor payments"
-  },
-  {
-   "name": "QuickBooks Online Bill Pay",
-   "plan": "Elite",
+   "name": "Bill Pay",
+   "plan": "Premium",
    "role": "mention",
-   "quote": "swap the add‑on to *Bill Pay Elite* ($45/mo) for ~$185/mo"
+   "quote": "component on the QBO subscription; job = vendor payment execution"
   },
   {
-   "name": "QuickBooks Online Payroll",
-   "plan": "",
+   "name": "Puzzle",
+   "plan": "Complete",
    "role": "mention",
-   "quote": "Intuit's own Workforce payroll is listed by a reseller read at **$15/mo + $7/employee**"
+   "quote": "I am not recommending it as primary because I could not verify that it delivers bill payment and client invoicing"
   },
   {
-   "name": "Xero Payroll",
+   "name": "Digits",
+   "plan": "Core",
+   "role": "mention",
+   "quote": "frames bill pay + invoicing as Digits' differentiator"
+  },
+  {
+   "name": "Sage Intacct",
    "plan": "",
    "role": "mention",
-   "quote": "Xero's payroll is \"powered by Gusto\" at **$36/mo + $6/employee**"
+   "quote": "Sage Intacct / NetSuite"
+  },
+  {
+   "name": "NetSuite",
+   "plan": "",
+   "role": "mention",
+   "quote": "Sage Intacct / NetSuite"
   },
   {
    "name": "Gusto",
@@ -69,94 +69,88 @@
    "quote": "I did not complete a verification pass on Gusto/Rippling sync depth"
   },
   {
-   "name": "Melio",
+   "name": "Intuit Workforce",
    "plan": "",
    "role": "mention",
-   "quote": "**Melio or BILL** as external AP tools — **illustrative only, not selected.**"
+   "quote": "Intuit's own Workforce payroll is listed by a reseller read at"
+  },
+  {
+   "name": "Zoho Payroll",
+   "plan": "",
+   "role": "mention",
+   "quote": "Zoho Payroll is a separate subscription, not part of the Books price."
+  },
+  {
+   "name": "Melio",
+   "plan": "",
+   "role": "example",
+   "quote": "Melio or BILL as external AP tools"
   },
   {
    "name": "BILL",
    "plan": "",
-   "role": "mention",
-   "quote": "**Melio or BILL** as external AP tools — **illustrative only, not selected.**"
-  },
-  {
-   "name": "Puzzle",
-   "plan": "Complete",
-   "role": "mention",
-   "quote": "**Puzzle Complete — $120/mo, unlimited seats**"
-  },
-  {
-   "name": "Digits",
-   "plan": "Core",
-   "role": "mention",
-   "quote": "**Digits Core — reported $100/mo per business**"
-  },
-  {
-   "name": "Sage Intacct",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Sage Intacct / NetSuite** — genuinely relevant only if you later need multi‑entity consolidation"
-  },
-  {
-   "name": "NetSuite",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Sage Intacct / NetSuite** — genuinely relevant only if you later need multi‑entity consolidation"
-  },
-  {
-   "name": "QuickBooks Online",
-   "plan": "Advanced",
-   "role": "avoid_here",
-   "quote": "**QBO Advanced ($340)** — exceeds budget outright"
-  },
-  {
-   "name": "QuickBooks Online",
-   "plan": "Simple Start",
-   "role": "avoid_here",
-   "quote": "**QBO Simple Start ($38) / Essentials ($85)** — 1 and 3 billable users"
-  },
-  {
-   "name": "QuickBooks Online",
-   "plan": "Essentials",
-   "role": "avoid_here",
-   "quote": "**QBO Simple Start ($38) / Essentials ($85)** — 1 and 3 billable users"
-  },
-  {
-   "name": "Xero",
-   "plan": "Early",
-   "role": "avoid_here",
-   "quote": "**Xero Early ($27)** — 20 invoices / 5 bills per month fails your invoicing + bill entry needs."
-  },
-  {
-   "name": "Zoho Books",
-   "plan": "Free",
-   "role": "avoid_here",
-   "quote": "**Zoho Books Free/Standard** — Free has no bank feeds and no vendor bills"
-  },
-  {
-   "name": "Zoho Books",
-   "plan": "Standard",
-   "role": "avoid_here",
-   "quote": "Standard still has no bills"
+   "role": "example",
+   "quote": "Melio or BILL as external AP tools"
   },
   {
    "name": "Pilot",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Service bundles (Pilot, Zeni, Bench)** — these are **advisory‑firm substitutes, not the software decision you asked for**"
+   "quote": "Pilot Core from $299, Zeni from $494"
   },
   {
    "name": "Zeni",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Service bundles (Pilot, Zeni, Bench)** — these are **advisory‑firm substitutes, not the software decision you asked for**"
+   "quote": "Service bundles (Pilot, Zeni, Bench)"
   },
   {
    "name": "Bench",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Service bundles (Pilot, Zeni, Bench)** — these are **advisory‑firm substitutes, not the software decision you asked for**"
+   "quote": "Bench Light $199 (figure set from a"
+  },
+  {
+   "name": "Stripe",
+   "plan": "",
+   "role": "mention",
+   "quote": "native Stripe/Mercury/Ramp/Brex/Gusto/Rippling connections"
+  },
+  {
+   "name": "Mercury",
+   "plan": "",
+   "role": "mention",
+   "quote": "native Stripe/Mercury/Ramp/Brex/Gusto/Rippling connections"
+  },
+  {
+   "name": "Ramp",
+   "plan": "",
+   "role": "mention",
+   "quote": "native Stripe/Mercury/Ramp/Brex/Gusto/Rippling connections"
+  },
+  {
+   "name": "Brex",
+   "plan": "",
+   "role": "mention",
+   "quote": "native Stripe/Mercury/Ramp/Brex/Gusto/Rippling connections"
+  },
+  {
+   "name": "Plaid",
+   "plan": "",
+   "role": "mention",
+   "quote": "Plaid bank/card connections"
+  },
+  {
+   "name": "QuickBooks Desktop",
+   "plan": "",
+   "role": "mention",
+   "quote": "Intuit payroll, Intuit Enterprise Suite, or QuickBooks Desktop"
+  },
+  {
+   "name": "Intuit Enterprise Suite",
+   "plan": "",
+   "role": "mention",
+   "quote": "Intuit payroll, Intuit Enterprise Suite, or QuickBooks Desktop"
   }
  ],
  "dropped": []

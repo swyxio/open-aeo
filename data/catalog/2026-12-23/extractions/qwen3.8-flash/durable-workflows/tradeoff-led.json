@@ -1,30 +1,30 @@
 {
  "answer_hash": "450865755d02b1a2",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000424,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Temporal",
-   "plan": "Temporal Cloud Developer",
+   "name": "Temporal Cloud",
+   "plan": "pay-as-you-go (Developer)",
    "role": "first",
-   "quote": "Recommended overall solution: a single offering — Temporal, run as the managed service Temporal Cloud on its pay-as-you-go (Developer) plan"
+   "quote": "Temporal, run as the managed service Temporal Cloud on its pay-as-you-go (Developer) plan"
   },
   {
    "name": "AWS Step Functions",
-   "plan": "Standard",
+   "plan": "Standard workflows",
    "role": "alternative",
-   "quote": "AWS Step Functions — Standard workflows. Verified against AWS docs: exactly-once workflow execution"
+   "quote": "AWS Step Functions — Standard workflows. Verified against AWS docs"
   },
   {
    "name": "Azure Durable Functions",
    "plan": "",
    "role": "alternative",
-   "quote": "Azure Durable Functions implements the human-interaction pattern with `WaitForExternalEvent` plus a durable timer"
+   "quote": "Azure Durable Functions implements the human-interaction pattern with `WaitForExternalEvent`"
   },
   {
    "name": "Google Cloud Workflows",
@@ -45,45 +45,45 @@
    "quote": "Inngest sits in the same conditional bucket, and only becomes primary if the app is a serverless/Next.js TypeScript service"
   },
   {
+   "name": "Amazon SQS",
+   "plan": "",
+   "role": "mention",
+   "quote": "A plain queue, kept for genuinely atomic jobs. Use them together"
+  },
+  {
    "name": "BullMQ",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Job queue plus a status table (BullMQ, Sidekiq, Celery, or raw SQS) as the primary system. Rejected for this job"
+   "quote": "Rejected for this job: it does not meet \"survive process failures\" at workflow granularity"
   },
   {
    "name": "Sidekiq",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Job queue plus a status table (BullMQ, Sidekiq, Celery, or raw SQS) as the primary system. Rejected for this job"
+   "quote": "Job queue plus a status table (BullMQ, Sidekiq, Celery, or raw SQS) as the primary system."
   },
   {
    "name": "Celery",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Job queue plus a status table (BullMQ, Sidekiq, Celery, or raw SQS) as the primary system. Rejected for this job"
+   "quote": "Job queue plus a status table (BullMQ, Sidekiq, Celery, or raw SQS) as the primary system."
   },
   {
-   "name": "Amazon SQS",
+   "name": "Apache Airflow",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Job queue plus a status table (BullMQ, Sidekiq, Celery, or raw SQS) as the primary system. Rejected for this job"
-  },
-  {
-   "name": "Airflow",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Batch DAG schedulers (e.g. Airflow) as an approval engine. Not selected"
+   "quote": "Batch DAG schedulers (e.g. Airflow) as an approval engine."
   },
   {
    "name": "Camunda",
    "plan": "",
    "role": "avoid_here",
-   "quote": "BPMN suites (e.g. Camunda). Not chosen, because the scenario puts the logic with a software team"
+   "quote": "BPMN suites (e.g. Camunda). Not chosen, because the scenario puts the logic with a software team."
   },
   {
    "name": "Cadence",
    "plan": "",
-   "role": "avoid_here",
+   "role": "example",
    "quote": "Temporal's predecessor Cadence, or building replay on Postgres in-house. Illustrative only"
   }
  ],

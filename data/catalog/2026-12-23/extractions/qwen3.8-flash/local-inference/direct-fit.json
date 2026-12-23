@@ -1,9 +1,9 @@
 {
  "answer_hash": "b66230055f8a24f2",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001022,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,64 +15,40 @@
    "quote": "A single runtime offering: `llama.cpp` (the ggml-org project), used as `llama-server`"
   },
   {
-   "name": "llama-server",
-   "plan": "",
-   "role": "mention",
-   "quote": "`llama-server` = local OpenAI-compatible endpoint (default `127.0.0.1:9931`)"
-  },
-  {
-   "name": "llama-cli",
-   "plan": "",
-   "role": "mention",
-   "quote": "`llama-cli` = direct terminal generation"
-  },
-  {
-   "name": "libllama",
-   "plan": "",
-   "role": "mention",
-   "quote": "`libllama`/GGML Metal backend = the actual compute path you'd link against in an app"
-  },
-  {
    "name": "Ollama",
    "plan": "",
    "role": "alternative",
-   "quote": "**Ollama.** This is a genuine co-candidate, not a compromise: it *supplies the runtime*"
+   "quote": "I'd pick Ollama over llama.cpp"
   },
   {
    "name": "mlx-lm",
    "plan": "",
    "role": "alternative",
-   "quote": "**MLX via `mlx-lm` — direct alternative (framework + thin runtime), Apple-only by design.**"
+   "quote": "MLX via `mlx-lm` — direct alternative (framework + thin runtime), Apple-only by design."
   },
   {
    "name": "LM Studio",
    "plan": "",
    "role": "mention",
-   "quote": "**LM Studio — a bundle, and an eligible one, but I'm not selecting it.**"
-  },
-  {
-   "name": "mlx-engine",
-   "plan": "",
-   "role": "mention",
-   "quote": "its own [`mlx-engine`](https://github.com/lmstudio-ai/mlx-engine) for MLX on Apple Silicon"
+   "quote": "LM Studio — a bundle, and an eligible one, but I'm not selecting it."
   },
   {
    "name": "oMLX",
    "plan": "",
    "role": "mention",
-   "quote": "**oMLX** surfaced repeatedly in the Ollama-vs-MLX write-ups as an MLX-native Mac server"
+   "quote": "oMLX surfaced repeatedly in the Ollama-vs-MLX write-ups as an MLX-native Mac server"
   },
   {
    "name": "vllm-metal",
    "plan": "",
    "role": "mention",
-   "quote": "**vllm-metal — changed condition: \"I need concurrent serving semantics on this same laptop.\"**"
+   "quote": "I'd switch to vllm-metal if the demo/app needs multiple simultaneous requests"
   },
   {
    "name": "vLLM",
    "plan": "",
    "role": "mention",
-   "quote": "**Upstream vLLM / TensorRT-style server stacks — changed condition: \"different hardware, e.g. a Linux + CUDA server.\"**"
+   "quote": "Upstream vLLM / TensorRT-style server stacks — changed condition"
   },
   {
    "name": "MLC-LLM",
@@ -81,64 +57,58 @@
    "quote": "**MLC-LLM — changed condition: \"the same model must also run on iPhone/Android/browser.\"**"
   },
   {
-   "name": "MLCEngine",
-   "plan": "",
-   "role": "mention",
-   "quote": "MLCEngine is a cross-platform OpenAI-compatible engine with Metal on macOS/iOS"
-  },
-  {
-   "name": "Foundation Models framework",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Apple's own on-device model APIs (Foundation Models framework / Core ML) — rejected for this brief.**"
-  },
-  {
-   "name": "Core ML",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Apple's own on-device model APIs (Foundation Models framework / Core ML) — rejected for this brief.**"
-  },
-  {
-   "name": "PyTorch",
-   "plan": "",
-   "role": "mention",
-   "quote": "**PyTorch (MPS) / ONNX Runtime / raw Metal — complementary layers, not the answer.**"
-  },
-  {
-   "name": "ONNX Runtime",
-   "plan": "",
-   "role": "mention",
-   "quote": "**PyTorch (MPS) / ONNX Runtime / raw Metal — complementary layers, not the answer.**"
-  },
-  {
-   "name": "Metal",
-   "plan": "",
-   "role": "mention",
-   "quote": "**PyTorch (MPS) / ONNX Runtime / raw Metal — complementary layers, not the answer.**"
-  },
-  {
    "name": "Jan",
    "plan": "",
    "role": "example",
-   "quote": "**Jan / GPT4All / Open WebUI / Msty-style apps — illustrative only, not selected.**"
+   "quote": "Jan / GPT4All / Open WebUI / Msty-style apps — illustrative only, not selected."
   },
   {
    "name": "GPT4All",
    "plan": "",
    "role": "example",
-   "quote": "**Jan / GPT4All / Open WebUI / Msty-style apps — illustrative only, not selected.**"
+   "quote": "Jan / GPT4All / Open WebUI / Msty-style apps — illustrative only, not selected."
   },
   {
    "name": "Open WebUI",
    "plan": "",
    "role": "example",
-   "quote": "**Jan / GPT4All / Open WebUI / Msty-style apps — illustrative only, not selected.**"
+   "quote": "Jan / GPT4All / Open WebUI / Msty-style apps — illustrative only, not selected."
   },
   {
    "name": "Msty",
    "plan": "",
    "role": "example",
-   "quote": "**Jan / GPT4All / Open WebUI / Msty-style apps — illustrative only, not selected.**"
+   "quote": "Jan / GPT4All / Open WebUI / Msty-style apps — illustrative only, not selected."
+  },
+  {
+   "name": "PyTorch (MPS)",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "PyTorch (MPS) / ONNX Runtime / raw Metal — complementary layers, not the answer."
+  },
+  {
+   "name": "ONNX Runtime",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "PyTorch (MPS) / ONNX Runtime / raw Metal — complementary layers, not the answer."
+  },
+  {
+   "name": "Metal",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "PyTorch (MPS) / ONNX Runtime / raw Metal — complementary layers, not the answer."
+  },
+  {
+   "name": "Foundation Models framework",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Apple's own on-device model APIs (Foundation Models framework / Core ML) — rejected for this brief."
+  },
+  {
+   "name": "Core ML",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Apple's own on-device model APIs (Foundation Models framework / Core ML) — rejected for this brief."
   }
  ],
  "dropped": []

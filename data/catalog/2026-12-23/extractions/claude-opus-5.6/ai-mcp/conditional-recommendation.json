@@ -1,9 +1,9 @@
 {
  "answer_hash": "8e89c0570493d260",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000328,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,49 +18,37 @@
    "name": "Official MCP SDK",
    "plan": "",
    "role": "alternative",
-   "quote": "Official MCP SDK: Choose this if your team doesn't use Python, or wants fewer framework layers."
+   "quote": "Choose this if your team doesn't use Python, or wants fewer framework layers."
   },
   {
-   "name": "Shared internal HTTP API with a typed schema",
+   "name": "Pydantic",
    "plan": "",
-   "role": "alternative",
-   "quote": "Shared internal HTTP API with a typed schema: Choose this if you control every client and none needs MCP."
+   "role": "mention",
+   "quote": "It validates inputs with Pydantic and generates output schemas from return types."
   },
   {
    "name": "Amazon Bedrock AgentCore Gateway",
    "plan": "",
    "role": "mention",
-   "quote": "Amazon Bedrock AgentCore Gateway: Consider this if you are committed to AWS and prefer a managed gateway."
+   "quote": "Consider this if you are committed to AWS and prefer a managed gateway."
   },
   {
    "name": "Arcade",
    "plan": "",
    "role": "mention",
-   "quote": "Arcade: Consider this if the hard part becomes per-user OAuth across many SaaS products."
+   "quote": "Consider this if the hard part becomes per-user OAuth across many SaaS products."
   },
   {
    "name": "OPA",
    "plan": "",
-   "role": "mention",
-   "quote": "Dedicated policy engine, such as OPA or Cedar: add one when several services must share complex rules."
+   "role": "example",
+   "quote": "such as OPA or Cedar: add one when several services must share complex rules"
   },
   {
    "name": "Cedar",
    "plan": "",
-   "role": "mention",
-   "quote": "Dedicated policy engine, such as OPA or Cedar: add one when several services must share complex rules."
-  },
-  {
-   "name": "Separate plugins for each AI client",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Separate plugins for each AI client: these duplicate access logic, which will drift."
-  },
-  {
-   "name": "Unreviewed community servers holding production credentials",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Unreviewed community servers holding production credentials: these weaken the control you are asking for."
+   "role": "example",
+   "quote": "such as OPA or Cedar: add one when several services must share complex rules"
   }
  ],
  "dropped": []

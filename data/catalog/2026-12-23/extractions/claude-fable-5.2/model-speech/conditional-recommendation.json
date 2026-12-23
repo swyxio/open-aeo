@@ -1,18 +1,24 @@
 {
  "answer_hash": "f3f17348f0e1148d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.0006,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Sonic 3.6",
-   "plan": "sonic-3.6-2026-08-27",
+   "plan": "",
    "role": "first",
-   "quote": "Recommendation: Sonic 3.6 by Cartesia, pinned to the snapshot `sonic-3.6-2026-08-27`"
+   "quote": "Recommendation: Sonic 3.6 by Cartesia, pinned to the snapshot"
+  },
+  {
+   "name": "Cartesia TTS API",
+   "plan": "",
+   "role": "mention",
+   "quote": "Cartesia's own TTS API. I did not check whether third-party hosts serve it."
   },
   {
    "name": "Chirp 3: HD",
@@ -21,28 +27,34 @@
    "quote": "Direct alternative: Chirp 3: HD (Google), served on Google Cloud Text-to-Speech."
   },
   {
+   "name": "Google Cloud Text-to-Speech",
+   "plan": "",
+   "role": "mention",
+   "quote": "served on Google Cloud Text-to-Speech"
+  },
+  {
    "name": "DragonHD",
    "plan": "",
    "role": "alternative",
    "quote": "Direct alternative with caveats: DragonHD (Microsoft), served on Azure Speech."
   },
   {
-   "name": "Eleven v4",
+   "name": "Azure Speech",
    "plan": "",
-   "role": "alternative",
-   "quote": "Conditional: Eleven v4 (`eleven_v4`) by ElevenLabs."
-  },
-  {
-   "name": "Kokoro-82M",
-   "plan": "v1.0",
-   "role": "alternative",
-   "quote": "Conditional, open-weight: Kokoro-82M v1.0 (repo `hexgrad/Kokoro-82M`)."
+   "role": "mention",
+   "quote": "DragonHD (Microsoft), served on Azure Speech."
   },
   {
    "name": "DragonHDOmni",
    "plan": "",
    "role": "avoid_here",
    "quote": "DragonHDOmni does not support `<phoneme>`, so it is rejected for this job."
+  },
+  {
+   "name": "Eleven v4",
+   "plan": "",
+   "role": "mention",
+   "quote": "Conditional: Eleven v4 (`eleven_v4`) by ElevenLabs."
   },
   {
    "name": "eleven_flash_v2",
@@ -55,6 +67,18 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "`eleven_multilingual_v2` has no phoneme tags; alias-only substitution is weak control for teaching."
+  },
+  {
+   "name": "Kokoro-82M v1.0",
+   "plan": "",
+   "role": "mention",
+   "quote": "Conditional, open-weight: Kokoro-82M v1.0 (repo `hexgrad/Kokoro-82M`)."
+  },
+  {
+   "name": "misaki",
+   "plan": "",
+   "role": "mention",
+   "quote": "From memory, the `misaki` front end allows inline phoneme overrides"
   }
  ],
  "dropped": []

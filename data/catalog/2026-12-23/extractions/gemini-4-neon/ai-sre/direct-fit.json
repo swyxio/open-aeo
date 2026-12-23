@@ -1,18 +1,18 @@
 {
  "answer_hash": "7fd8397335703795",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000928,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Cleric",
-   "plan": "Team",
+   "plan": "",
    "role": "first",
-   "quote": "the preferred primary candidate is Cleric"
+   "quote": "Cleric is the **only new product** recommended in the primary approach"
   },
   {
    "name": "HolmesGPT",
@@ -30,13 +30,13 @@
    "name": "Datadog Bits AI SRE",
    "plan": "",
    "role": "mention",
-   "quote": "Relevant only if the company's metrics, logs, and traces are already consolidated on that specific vendor"
+   "quote": "Observability-Native Agents (e.g., Datadog Bits AI SRE, Grafana Assistant, Dynatrace Intelligence)"
   },
   {
    "name": "Grafana Assistant",
    "plan": "",
    "role": "mention",
-   "quote": "Grafana Assistant (vendor: Grafana Labs; Grafana Cloud paid tiers include a baseline pool"
+   "quote": "Observability-Native Agents (e.g., Datadog Bits AI SRE, Grafana Assistant, Dynatrace Intelligence)"
   },
   {
    "name": "Dynatrace Intelligence",
@@ -48,67 +48,61 @@
    "name": "Microsoft Azure SRE Agent",
    "plan": "",
    "role": "mention",
-   "quote": "Relevant only if workloads and telemetry are primarily on Microsoft Azure"
+   "quote": "Cloud-Native Hyperscaler Agents (e.g., Microsoft Azure SRE Agent)"
   },
   {
    "name": "Resolve AI",
    "plan": "",
    "role": "mention",
-   "quote": "Resolve AI (vendor: Resolve AI) and NeuBird"
+   "quote": "**Resolve AI** (vendor: Resolve AI) and **NeuBird**"
   },
   {
    "name": "NeuBird",
    "plan": "",
    "role": "mention",
-   "quote": "NeuBird (vendor: NeuBird; product: Agentic Reliability Center, formerly Hawkeye)"
+   "quote": "**Resolve AI** (vendor: Resolve AI) and **NeuBird**"
   },
   {
    "name": "Rootly AI SRE",
    "plan": "",
    "role": "mention",
-   "quote": "Rootly AI SRE (vendor: Rootly; add-on requiring Rootly Incident Response"
+   "quote": "**Rootly AI SRE** (vendor: Rootly; add-on requiring Rootly Incident Response at ~$20/user/month)"
   },
   {
    "name": "PagerDuty Advance",
    "plan": "",
    "role": "mention",
-   "quote": "PagerDuty Advance / PagerDuty AI (vendor: PagerDuty)"
+   "quote": "**PagerDuty Advance / PagerDuty AI** (vendor: PagerDuty)"
   },
   {
-   "name": "Robusta AI",
+   "name": "Robusta",
    "plan": "",
    "role": "mention",
-   "quote": "Robusta / Robusta AI—but its pricing is quote-only and unverified"
+   "quote": "offers a commercial managed platform—**Robusta / Robusta AI**—but its pricing is quote-only"
   },
   {
    "name": "Anthropic",
    "plan": "",
-   "role": "mention",
-   "quote": "Separate LLM API Provider & Model (e.g., Anthropic, OpenAI, AWS Bedrock, or Google Vertex AI via LiteLLM)"
+   "role": "example",
+   "quote": "e.g., Anthropic, OpenAI, AWS Bedrock, or Google Vertex AI via LiteLLM"
   },
   {
    "name": "OpenAI",
    "plan": "",
-   "role": "mention",
-   "quote": "Standalone LLM APIs (OpenAI, Anthropic, Bedrock, Vertex AI): Only a reasoning component"
+   "role": "example",
+   "quote": "e.g., Anthropic, OpenAI, AWS Bedrock, or Google Vertex AI via LiteLLM"
   },
   {
    "name": "AWS Bedrock",
    "plan": "",
-   "role": "mention",
-   "quote": "Separate LLM API Provider & Model (e.g., Anthropic, OpenAI, AWS Bedrock, or Google Vertex AI via LiteLLM)"
+   "role": "example",
+   "quote": "e.g., Anthropic, OpenAI, AWS Bedrock, or Google Vertex AI via LiteLLM"
   },
   {
    "name": "Google Vertex AI",
    "plan": "",
-   "role": "mention",
-   "quote": "Separate LLM API Provider & Model (e.g., Anthropic, OpenAI, AWS Bedrock, or Google Vertex AI via LiteLLM)"
-  },
-  {
-   "name": "LiteLLM",
-   "plan": "",
-   "role": "mention",
-   "quote": "Google Vertex AI via LiteLLM"
+   "role": "example",
+   "quote": "e.g., Anthropic, OpenAI, AWS Bedrock, or Google Vertex AI via LiteLLM"
   },
   {
    "name": "GitHub",
@@ -141,22 +135,58 @@
    "quote": "Existing paging / ChatOps layer (e.g., Slack, Microsoft Teams, PagerDuty)"
   },
   {
+   "name": "Opsgenie",
+   "plan": "",
+   "role": "mention",
+   "quote": "adopting it introduces workflow change if the team already standardizes on PagerDuty, Opsgenie, or Jira"
+  },
+  {
    "name": "Jira",
    "plan": "",
    "role": "mention",
-   "quote": "ChatOps / Ticketing / Paging (e.g., Slack, Teams, PagerDuty, Jira)"
+   "quote": "adopting it introduces workflow change if the team already standardizes on PagerDuty, Opsgenie, or Jira"
   },
   {
-   "name": "Unattended Auto-Remediation",
+   "name": "New Relic",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected because the job explicitly requires proposing remediation for human approval"
+   "role": "mention",
+   "quote": "connects across common observability stacks (e.g., Datadog, Grafana, Prometheus, New Relic, Splunk, Elasticsearch, Honeycomb, Jaeger, Sentry)"
   },
   {
-   "name": "Traditional AIOps Alert-Correlation Tools",
+   "name": "Prometheus",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected because grouping/deduplicating noisy alerts does not fulfill deep multi-signal"
+   "role": "mention",
+   "quote": "connects across common observability stacks (e.g., Datadog, Grafana, Prometheus, New Relic, Splunk, Elasticsearch, Honeycomb, Jaeger, Sentry)"
+  },
+  {
+   "name": "Splunk",
+   "plan": "",
+   "role": "mention",
+   "quote": "connects across common observability stacks (e.g., Datadog, Grafana, Prometheus, New Relic, Splunk, Elasticsearch, Honeycomb, Jaeger, Sentry)"
+  },
+  {
+   "name": "Elasticsearch",
+   "plan": "",
+   "role": "mention",
+   "quote": "connects across common observability stacks (e.g., Datadog, Grafana, Prometheus, New Relic, Splunk, Elasticsearch, Honeycomb, Jaeger, Sentry)"
+  },
+  {
+   "name": "Honeycomb",
+   "plan": "",
+   "role": "mention",
+   "quote": "connects across common observability stacks (e.g., Datadog, Grafana, Prometheus, New Relic, Splunk, Elasticsearch, Honeycomb, Jaeger, Sentry)"
+  },
+  {
+   "name": "Jaeger",
+   "plan": "",
+   "role": "mention",
+   "quote": "connects across common observability stacks (e.g., Datadog, Grafana, Prometheus, New Relic, Splunk, Elasticsearch, Honeycomb, Jaeger, Sentry)"
+  },
+  {
+   "name": "Sentry",
+   "plan": "",
+   "role": "mention",
+   "quote": "connects across common observability stacks (e.g., Datadog, Grafana, Prometheus, New Relic, Splunk, Elasticsearch, Honeycomb, Jaeger, Sentry)"
   }
  ],
  "dropped": []

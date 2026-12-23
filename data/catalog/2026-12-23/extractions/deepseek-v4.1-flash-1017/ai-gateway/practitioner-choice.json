@@ -1,9 +1,9 @@
 {
  "answer_hash": "5a90312c238a3e42",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000558,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,29 +12,11 @@
    "name": "LiteLLM AI Gateway",
    "plan": "open-source",
    "role": "first",
-   "quote": "Choose a self-hosted model API gateway that holds your own provider credentials — specifically the LiteLLM AI Gateway"
-  },
-  {
-   "name": "LiteLLM Enterprise",
-   "plan": "",
-   "role": "mention",
-   "quote": "Add the LiteLLM Enterprise licence only if you turn out to need SSO, audit logs and fine-grained RBAC."
-  },
-  {
-   "name": "Postgres",
-   "plan": "",
-   "role": "mention",
-   "quote": "with Postgres, Redis, a secret manager and a log sink as supporting components"
-  },
-  {
-   "name": "Redis",
-   "plan": "",
-   "role": "mention",
-   "quote": "Redis 7+ once you run more than one instance or worker"
+   "quote": "specifically the LiteLLM AI Gateway (the LiteLLM proxy server, from BerriAI)"
   },
   {
    "name": "OpenRouter",
-   "plan": "Standard",
+   "plan": "",
    "role": "alternative",
    "quote": "Direct alternative that also meets all four requirements: OpenRouter (a model reseller)"
   },
@@ -45,7 +27,7 @@
    "quote": "Cloudflare AI Gateway — a real contender, not just illustrative."
   },
   {
-   "name": "Portkey",
+   "name": "Portkey / Prisma AIRS AI Gateway",
    "plan": "",
    "role": "mention",
    "quote": "Portkey / Prisma AIRS AI Gateway — conditional."
@@ -57,46 +39,58 @@
    "quote": "Kong AI Gateway — conditional on an existing Kong estate."
   },
   {
-   "name": "RouteLLM",
+   "name": "LiteLLM Python SDK",
    "plan": "",
-   "role": "mention",
-   "quote": "Routing algorithms (e.g. RouteLLM-style cost/quality routers"
+   "role": "avoid_here",
+   "quote": "The LiteLLM Python SDK: fallbacks inside one process, but no shared budgets"
   },
   {
-   "name": "openrouter/auto",
+   "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "OpenRouter's `openrouter/auto`): supply request-level model choice only."
+   "quote": "Redis 7+ once you run more than one instance or worker"
   },
   {
-   "name": "Helicone",
+   "name": "Postgres",
    "plan": "",
    "role": "mention",
-   "quote": "Observability-only products (Helicone, Langfuse, LangSmith, Arize Phoenix)"
+   "quote": "That means a Postgres database in all cases"
   },
   {
    "name": "Langfuse",
    "plan": "",
    "role": "mention",
+   "quote": "callbacks/export to Langfuse, Datadog, OpenTelemetry, Prometheus, S3/GCS/Azure Blob"
+  },
+  {
+   "name": "Datadog",
+   "plan": "",
+   "role": "mention",
+   "quote": "callbacks/export to Langfuse, Datadog, OpenTelemetry, Prometheus, S3/GCS/Azure Blob"
+  },
+  {
+   "name": "Helicone",
+   "plan": "",
+   "role": "example",
    "quote": "Observability-only products (Helicone, Langfuse, LangSmith, Arize Phoenix)"
   },
   {
    "name": "LangSmith",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Observability-only products (Helicone, Langfuse, LangSmith, Arize Phoenix)"
   },
   {
    "name": "Arize Phoenix",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Observability-only products (Helicone, Langfuse, LangSmith, Arize Phoenix)"
   },
   {
-   "name": "LiteLLM Python SDK",
+   "name": "RouteLLM",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "The LiteLLM Python SDK: fallbacks inside one process, but no shared budgets, no central audit log"
+   "role": "example",
+   "quote": "e.g. RouteLLM-style cost/quality routers, OpenRouter's `openrouter/auto`"
   }
  ],
  "dropped": []

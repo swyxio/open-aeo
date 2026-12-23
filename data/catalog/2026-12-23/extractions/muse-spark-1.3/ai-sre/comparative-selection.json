@@ -1,9 +1,9 @@
 {
  "answer_hash": "6b24f46ecc42d241",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 7.4e-05,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,37 +12,91 @@
    "name": "PagerDuty Advance",
    "plan": "",
    "role": "first",
-   "quote": "I recommend PagerDuty Advance with Paige SRE Agent, on a PagerDuty incident-management base"
+   "quote": "Required add-on / suite: PagerDuty Advance"
   },
   {
    "name": "Paige SRE Agent",
    "plan": "",
    "role": "first",
-   "quote": "Paige does the agentic job in scope here: triage, diagnosis, and remediation proposal with human approval"
+   "quote": "Job-doing component in that add-on: Paige SRE Agent"
   },
   {
    "name": "PagerDuty incident management",
-   "plan": "",
-   "role": "first",
+   "plan": "Professional or Business",
+   "role": "mention",
    "quote": "Required base: PagerDuty incident management subscription"
+  },
+  {
+   "name": "PD Reliability Platform",
+   "plan": "",
+   "role": "mention",
+   "quote": "e.g. Professional or Business, or PD Reliability Platform"
+  },
+  {
+   "name": "AIOps",
+   "plan": "",
+   "role": "mention",
+   "quote": "with AIOps separate, but I did not verify this"
   },
   {
    "name": "incident.io Investigations",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that also meets current requirements: incident.io Investigations"
+   "quote": "incident.io Investigations, from vendor incident.io"
+  },
+  {
+   "name": "incident.io",
+   "plan": "Pro or Enterprise",
+   "role": "mention",
+   "quote": "Requires incident.io Pro or Enterprise plus on-call"
   },
   {
    "name": "Datadog Bits AI",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option, only if requirements change: Datadog Bits AI"
+   "quote": "Datadog Bits AI, from vendor Datadog, Inc."
   },
   {
-   "name": "BigPanda Enterprise AI SRE",
+   "name": "Datadog",
+   "plan": "",
+   "role": "example",
+   "quote": "sample data sources including AWS, Datadog, Grafana and GitHub"
+  },
+  {
+   "name": "AWS",
+   "plan": "",
+   "role": "example",
+   "quote": "sample data sources including AWS, Datadog, Grafana and GitHub"
+  },
+  {
+   "name": "Grafana",
+   "plan": "",
+   "role": "example",
+   "quote": "sample data sources including AWS, Datadog, Grafana and GitHub"
+  },
+  {
+   "name": "GitHub",
+   "plan": "",
+   "role": "example",
+   "quote": "sample data sources including AWS, Datadog, Grafana and GitHub"
+  },
+  {
+   "name": "BigPanda AI SRE",
+   "plan": "Enterprise",
+   "role": "avoid_here",
+   "quote": "BigPanda Enterprise AI SRE with Swarm Investigation and AI Incident Assistant Biggy"
+  },
+  {
+   "name": "Swarm Investigation",
    "plan": "",
    "role": "avoid_here",
-   "quote": "I reject it for the $2,000 pilot"
+   "quote": "BigPanda Enterprise AI SRE with Swarm Investigation and AI Incident Assistant Biggy"
+  },
+  {
+   "name": "AI Incident Assistant Biggy",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "BigPanda Enterprise AI SRE with Swarm Investigation and AI Incident Assistant Biggy"
   }
  ],
  "dropped": []

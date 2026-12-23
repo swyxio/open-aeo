@@ -1,9 +1,9 @@
 {
  "answer_hash": "15592f84dabdfb5e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000376,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,53 +15,115 @@
    "quote": "My preferred candidate is Unblocked, on its Enterprise plan, evaluated through its free 21-day trial."
   },
   {
-   "name": "Unblocked",
-   "plan": "Platform",
-   "role": "avoid_here",
-   "quote": "The published $29–$35 per user Platform plan fits the budget but does not include that feature"
-  },
-  {
-   "name": "Sourcegraph",
-   "plan": "Enterprise",
-   "role": "alternative",
-   "quote": "Sourcegraph Enterprise | Conditional | Code search becomes the main need and budget rises"
-  },
-  {
-   "name": "Onyx",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Onyx | Complementary, documents only | Decisions matter more than code"
-  },
-  {
-   "name": "Augment Context Engine",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Augment Context Engine | Conditional | Agent code search matters most, and source permissions are proven"
-  },
-  {
    "name": "Glean",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Glean | Rejected for this pilot | You want company-wide search with a much larger budget"
+   "quote": "Glean: third-party estimates, not vendor prices, suggest"
+  },
+  {
+   "name": "Claude Code",
+   "plan": "",
+   "role": "mention",
+   "quote": "guides for Claude Code, Cursor, Codex, VS Code and others"
+  },
+  {
+   "name": "Cursor",
+   "plan": "",
+   "role": "mention",
+   "quote": "guides for Claude Code, Cursor, Codex, VS Code and others"
+  },
+  {
+   "name": "Codex",
+   "plan": "",
+   "role": "mention",
+   "quote": "guides for Claude Code, Cursor, Codex, VS Code and others"
+  },
+  {
+   "name": "VS Code",
+   "plan": "",
+   "role": "mention",
+   "quote": "guides for Claude Code, Cursor, Codex, VS Code and others"
+  },
+  {
+   "name": "GitHub",
+   "plan": "",
+   "role": "mention",
+   "quote": "For GitHub, only the default branch is indexed, at least every 8 hours"
+  },
+  {
+   "name": "Google Drive",
+   "plan": "",
+   "role": "mention",
+   "quote": "Google Drive needs the Workspaces connector and a Super Admin."
+  },
+  {
+   "name": "Bitbucket Data Center",
+   "plan": "",
+   "role": "mention",
+   "quote": "GitHub Enterprise, Bitbucket Data Center and Jira Data Center already require Enterprise"
+  },
+  {
+   "name": "Jira Data Center",
+   "plan": "",
+   "role": "mention",
+   "quote": "GitHub Enterprise, Bitbucket Data Center and Jira Data Center already require Enterprise"
+  },
+  {
+   "name": "Sentry",
+   "plan": "",
+   "role": "mention",
+   "quote": "These include external websites, Stack Overflow, Sentry, Datadog and Snowflake."
+  },
+  {
+   "name": "Datadog",
+   "plan": "",
+   "role": "mention",
+   "quote": "These include external websites, Stack Overflow, Sentry, Datadog and Snowflake."
+  },
+  {
+   "name": "Snowflake",
+   "plan": "",
+   "role": "mention",
+   "quote": "These include external websites, Stack Overflow, Sentry, Datadog and Snowflake."
+  },
+  {
+   "name": "Stack Overflow",
+   "plan": "",
+   "role": "mention",
+   "quote": "These include external websites, Stack Overflow, Sentry, Datadog and Snowflake."
   }
  ],
  "dropped": [
   {
-   "name": "Native MCP servers",
+   "name": "Sourcegraph",
+   "plan": "Enterprise",
+   "role": "mention",
+   "quote": "Sourcegraph: it limits users to repositories they can already access",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Onyx",
    "plan": "",
-   "role": "alternative",
-   "quote": "Native MCP servers: for example, GitHub's server offers file access and user sign-in",
+   "role": "mention",
+   "quote": "Onyx: its GitHub connector does not index source code",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Augment Context Engine",
+   "plan": "",
+   "role": "mention",
+   "quote": "Augment: it can index repositories, websites and local files",
    "why": "quote not found in answer"
   },
   {
    "name": "GitHub MCP server",
    "plan": "",
-   "role": "mention",
-   "quote": "GitHub's server offers file access and user sign-in",
+   "role": "example",
+   "quote": "for example, GitHub's server offers file access and user sign-in",
    "why": "quote not found in answer"
   },
   {
-   "name": "Atlassian MCP server",
+   "name": "Atlassian Rovo MCP server",
    "plan": "",
    "role": "mention",
    "quote": "Atlassian says its server respects existing permissions",

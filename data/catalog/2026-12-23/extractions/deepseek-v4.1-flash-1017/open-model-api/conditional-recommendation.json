@@ -1,42 +1,48 @@
 {
  "answer_hash": "934819fb6f7179c1",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000238,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Fireworks Inference Serverless",
-   "plan": "pay-as-you-go",
+   "name": "Fireworks AI",
+   "plan": "",
    "role": "first",
-   "quote": "Fireworks Inference Serverless, on the US-only endpoint, as the pay-per-token base-model API"
+   "quote": "choose Fireworks AI as the vendor, but make the solution a two-part Fireworks"
   },
   {
    "name": "Fireworks Specialized Model Inference",
    "plan": "",
-   "role": "first",
-   "quote": "Fireworks Specialized Model Inference, also serverless/per-token, to load your own LoRA adapters"
+   "role": "mention",
+   "quote": "to load your own LoRA adapters on supported base models."
+  },
+  {
+   "name": "Reserved Throughput",
+   "plan": "",
+   "role": "mention",
+   "quote": "through Reserved Throughput, which is a separate committed offering"
   },
   {
    "name": "Together AI",
    "plan": "",
    "role": "alternative",
-   "quote": "Together AI is the closest direct alternative for the base-model part of the job"
-  },
-  {
-   "name": "Groq",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "Groq is the option to reconsider only if TTFT becomes the dominant requirement"
+   "quote": "So Together is a direct alternative only if you separate the decision:"
   },
   {
    "name": "OpenRouter",
    "plan": "",
    "role": "mention",
-   "quote": "OpenRouter is useful as a routing, evaluation, and fallback layer, not as the adapter host"
+   "quote": "I would not make OpenRouter the primary provider for this job."
+  },
+  {
+   "name": "Groq",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Groq is the option to reconsider"
   },
   {
    "name": "vLLM",

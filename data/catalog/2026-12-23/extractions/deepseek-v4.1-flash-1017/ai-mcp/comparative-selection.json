@@ -1,9 +1,9 @@
 {
  "answer_hash": "e98c9b824715bca4",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000594,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "FastMCP",
    "plan": "",
    "role": "first",
-   "quote": "The concrete choice I would make is **FastMCP**, the Apache-2.0 MCP application framework"
+   "quote": "The concrete choice I would make is **FastMCP**, the Apache-2.0 MCP application framework maintained by Prefect"
   },
   {
    "name": "Arcade",
@@ -31,6 +31,24 @@
    "plan": "",
    "role": "mention",
    "quote": "**Composio** is the other credible managed option I considered."
+  },
+  {
+   "name": "Raw MCP SDK",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "The protocol SDK is not the product choice for a controlled multi-client integration layer."
+  },
+  {
+   "name": "Zapier MCP",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "they are hosted, vendor-defined tool surfaces with limited control over typed contracts and authorization policy"
+  },
+  {
+   "name": "Pipedream MCP",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Rejected:** quick access, weak fit for controlled enterprise integrations"
   },
   {
    "name": "Auth0",
@@ -59,8 +77,8 @@
   {
    "name": "FastMCP Gateway",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "I am **not** recommending FastMCP Gateway, Prefect’s separate enterprise gateway product"
+   "role": "mention",
+   "quote": "**FastMCP Gateway or IBM ContextForge** — a gateway/registry layer in front of multiple MCP servers."
   },
   {
    "name": "IBM ContextForge",
@@ -69,34 +87,34 @@
    "quote": "**FastMCP Gateway or IBM ContextForge** — a gateway/registry layer in front of multiple MCP servers."
   },
   {
-   "name": "Raw MCP SDK",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Raw MCP SDK** | Protocol-level Python/TypeScript SDK | You build it | You build it | Your server | Manual schemas | **Rejected:**"
-  },
-  {
-   "name": "Zapier MCP",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Zapier MCP or Pipedream MCP** — useful for quick consumer-style access to common SaaS apps, but they are hosted"
-  },
-  {
-   "name": "Pipedream MCP",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Zapier MCP or Pipedream MCP** — useful for quick consumer-style access to common SaaS apps, but they are hosted"
-  },
-  {
    "name": "LangChain",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**LangChain/LlamaIndex or an agent framework** — these orchestrate agents and models; they are not an access-control or MCP server layer."
+   "quote": "these orchestrate agents and models; they are not an access-control or MCP server layer."
   },
   {
    "name": "LlamaIndex",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**LangChain/LlamaIndex or an agent framework** — these orchestrate agents and models; they are not an access-control or MCP server layer."
+   "quote": "these orchestrate agents and models; they are not an access-control or MCP server layer."
+  },
+  {
+   "name": "Claude",
+   "plan": "",
+   "role": "example",
+   "quote": "AI client (Claude, Cursor, custom agent)"
+  },
+  {
+   "name": "Cursor",
+   "plan": "",
+   "role": "example",
+   "quote": "Claude, Cursor, ChatGPT, and a custom agent separately"
+  },
+  {
+   "name": "ChatGPT",
+   "plan": "",
+   "role": "example",
+   "quote": "Claude, Cursor, ChatGPT, and a custom agent separately"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "d0d047390e308ea2",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000681,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,52 +15,46 @@
    "quote": "Primary choice: `claude-sonnet-5-6` — an Anthropic Claude model, called through the Anthropic Messages API"
   },
   {
+   "name": "Anthropic Messages API",
+   "plan": "",
+   "role": "mention",
+   "quote": "called through the Anthropic Messages API (Claude API)"
+  },
+  {
+   "name": "Amazon Bedrock",
+   "plan": "",
+   "role": "mention",
+   "quote": "Same ID is documented as GA (`stable`) on Amazon Bedrock"
+  },
+  {
+   "name": "Claude Platform on AWS",
+   "plan": "",
+   "role": "mention",
+   "quote": "Claude Platform on AWS, Claude Models on Google Cloud (both Google- and Anthropic-managed)"
+  },
+  {
+   "name": "Claude Models on Google Cloud",
+   "plan": "",
+   "role": "mention",
+   "quote": "Claude Models on Google Cloud (both Google- and Anthropic-managed) and Microsoft Foundry"
+  },
+  {
+   "name": "Microsoft Foundry",
+   "plan": "",
+   "role": "mention",
+   "quote": "Claude Models on Google Cloud (both Google- and Anthropic-managed) and Microsoft Foundry"
+  },
+  {
    "name": "claude-sonnet-5-5",
    "plan": "",
-   "role": "alternative",
-   "quote": "If 5-6 isn't in the live citations supported-model list at build time, pin `claude-sonnet-5-5`"
-  },
-  {
-   "name": "gemini-4-argon",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Direct alternative (meets the requirements today): Gemini — `gemini-4-argon`"
-  },
-  {
-   "name": "gemini-4-carbon",
-   "plan": "",
-   "role": "alternative",
-   "quote": "`gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`, or `gemini-3.8-flash` (Google, proprietary, no weights"
-  },
-  {
-   "name": "gemini-4-neon",
-   "plan": "",
-   "role": "alternative",
-   "quote": "`gemini-4-neon`, `gemini-4-hydrogen`, or `gemini-3.8-flash` (Google, proprietary, no weights; Gemini API / Vertex AI)"
-  },
-  {
-   "name": "gemini-4-hydrogen",
-   "plan": "",
-   "role": "alternative",
-   "quote": "`gemini-4-hydrogen`, or `gemini-3.8-flash` (Google, proprietary, no weights; Gemini API / Vertex AI)"
-  },
-  {
-   "name": "gemini-3.8-flash",
-   "plan": "",
-   "role": "alternative",
-   "quote": "or `gemini-3.8-flash` (Google, proprietary, no weights; Gemini API / Vertex AI)"
-  },
-  {
-   "name": "gemini-3.1-pro",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "one third-party long-PDF test found `gemini-3.1-pro` inventing numbers with confident page citations"
+   "role": "mention",
+   "quote": "pin `claude-sonnet-5-5` — same $2 / $10 per MTok"
   },
   {
    "name": "claude-opus-5-5",
    "plan": "",
    "role": "mention",
-   "quote": "Same-family escalation tier (not a second recommendation): `claude-opus-5-5` / `claude-opus-5-6`"
+   "quote": "`claude-opus-5-5` / `claude-opus-5-6` ($4 / $20 per MTok)"
   },
   {
    "name": "claude-opus-5-6",
@@ -69,46 +63,100 @@
    "quote": "`claude-opus-5-5` / `claude-opus-5-6` ($4 / $20 per MTok)"
   },
   {
-   "name": "Fable 5.2",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "reserve Fable 5.2 ($8/$40) for demanding agentic reasoning — I'd treat Fable/Mythos as overkill"
-  },
-  {
    "name": "claude-haiku-5.5",
    "plan": "",
-   "role": "mention",
-   "quote": "Cheaper first tier, evidence-backed but context-dependent: `claude-haiku-5.5` (from $0.10 / $0.50 per MTok)"
+   "role": "alternative",
+   "quote": "Cheaper first tier, evidence-backed but context-dependent: `claude-haiku-5.5`"
+  },
+  {
+   "name": "gemini-4-argon",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Direct alternative (meets the requirements today): Gemini — `gemini-4-argon`, `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`, or `gemini-3.8-flash`"
+  },
+  {
+   "name": "gemini-4-carbon",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Direct alternative (meets the requirements today): Gemini — `gemini-4-argon`, `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`, or `gemini-3.8-flash`"
+  },
+  {
+   "name": "gemini-4-neon",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Direct alternative (meets the requirements today): Gemini — `gemini-4-argon`, `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`, or `gemini-3.8-flash`"
+  },
+  {
+   "name": "gemini-4-hydrogen",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Direct alternative (meets the requirements today): Gemini — `gemini-4-argon`, `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`, or `gemini-3.8-flash`"
+  },
+  {
+   "name": "gemini-3.8-flash",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Direct alternative (meets the requirements today): Gemini — `gemini-4-argon`, `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`, or `gemini-3.8-flash`"
   },
   {
    "name": "Qwen3-VL-235B-A22B",
    "plan": "",
    "role": "alternative",
-   "quote": "Open-weight alternative: `Qwen3-VL-235B-A22B` (Instruct and Thinking), Alibaba Qwen team — Apache 2.0, weights published"
+   "quote": "Open-weight alternative: `Qwen3-VL-235B-A22B` (Instruct and Thinking)"
   },
   {
-   "name": "Qwen3-VL-30B-A3B",
+   "name": "Alibaba Cloud Model Studio",
    "plan": "",
    "role": "mention",
-   "quote": "GA listing for 235B-A22B and 30B-A3B"
+   "quote": "served by the vendor (Alibaba Cloud Model Studio)"
+  },
+  {
+   "name": "Vertex AI Model Garden",
+   "plan": "",
+   "role": "mention",
+   "quote": "Google's Vertex AI Model Garden (GA listing for 235B-A22B and 30B-A3B)"
+  },
+  {
+   "name": "OpenAI Responses API file_search",
+   "plan": "",
+   "role": "mention",
+   "quote": "the documented Responses `file_search` annotation shape I saw"
+  },
+  {
+   "name": "gemini-3.1-pro",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Gemini 3.1 Pro's documented ID is still `gemini-3.1-pro-preview`, a preview naming I'd avoid"
+  },
+  {
+   "name": "Fable 5.2",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "reserve Fable 5.2 ($8/$40) for demanding agentic reasoning"
+  },
+  {
+   "name": "Mythos",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Mythos variants are restricted to verified organisations"
   },
   {
    "name": "Claude.ai",
    "plan": "",
    "role": "avoid_here",
-   "quote": "consumer assistants (Claude.ai, Gemini app, NotebookLM) — helpful for calibrating expectations, but they are products, not the \"underlying model\""
+   "quote": "consumer assistants (Claude.ai, Gemini app, NotebookLM)"
   },
   {
    "name": "Gemini app",
    "plan": "",
    "role": "avoid_here",
-   "quote": "consumer assistants (Claude.ai, Gemini app, NotebookLM) — helpful for calibrating expectations, but they are products"
+   "quote": "consumer assistants (Claude.ai, Gemini app, NotebookLM)"
   },
   {
    "name": "NotebookLM",
    "plan": "",
    "role": "avoid_here",
-   "quote": "consumer assistants (Claude.ai, Gemini app, NotebookLM) — helpful for calibrating expectations, but they are products"
+   "quote": "consumer assistants (Claude.ai, Gemini app, NotebookLM)"
   }
  ],
  "dropped": []

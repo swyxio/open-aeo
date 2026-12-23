@@ -1,9 +1,9 @@
 {
  "answer_hash": "56ca6f42626e8bea",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000241,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,85 +12,61 @@
    "name": "CodeRabbit",
    "plan": "Essentials",
    "role": "first",
-   "quote": "Select CodeRabbit (vendor: CodeRabbit), on its Essentials subscription plan, as a single standalone offering"
+   "quote": "Recommending CodeRabbit Essentials does not endorse every CodeRabbit product"
   },
   {
    "name": "Greptile",
    "plan": "Pro",
    "role": "alternative",
-   "quote": "Greptile — Pro Plan (vendor: Greptile; single standalone offering)"
+   "quote": "Greptile builds a persistent semantic graph of the entire repository"
   },
   {
    "name": "Qodo Merge",
    "plan": "Pro Team",
    "role": "alternative",
-   "quote": "Qodo Merge — Pro Team Plan (vendor: Qodo, formerly CodiumAI; product: Qodo Merge)"
+   "quote": "Uses a multi-agent PR review architecture with a codebase Context Engine"
   },
   {
    "name": "GitHub Copilot Code Review",
-   "plan": "",
+   "plan": "Business",
    "role": "mention",
-   "quote": "GitHub Copilot Code Review (vendor: GitHub / Microsoft; plans: Copilot Business at $19/user/month"
+   "quote": "Dual-meter billing (seats + AI credits averaging ~$1.50 at Balanced effort + Actions minutes) and strict GitHub lock-in make it a poor standalone pick otherwise."
   },
   {
    "name": "Cursor Bugbot",
    "plan": "",
    "role": "mention",
-   "quote": "Cursor Bugbot (vendor: Cursor; usage-based add-on averaging ~$1.00–$1.50/review)"
+   "quote": "Relevant if the team already standardizes on Cursor and configures push triggers carefully"
   },
   {
    "name": "Graphite Agent",
    "plan": "Team",
    "role": "mention",
-   "quote": "Graphite Agent (formerly Graphite Diamond; vendor: Graphite; Team plan at $40/seat/month"
+   "quote": "specifically wants Graphite's stacked-PR workflow and merge queue alongside AI review"
   },
   {
-   "name": "CodeRabbit Enterprise",
+   "name": "Augment Code",
    "plan": "",
    "role": "mention",
-   "quote": "Enterprise / Self-Hosted Plans (CodeRabbit Enterprise, Greptile Enterprise, Qodo Enterprise)"
+   "quote": "Search summaries cite strong context-engine benchmark performance"
   },
   {
-   "name": "Greptile Enterprise",
+   "name": "PR-Agent",
    "plan": "",
-   "role": "mention",
-   "quote": "Enterprise / Self-Hosted Plans (CodeRabbit Enterprise, Greptile Enterprise, Qodo Enterprise)"
-  },
-  {
-   "name": "Qodo Enterprise",
-   "plan": "",
-   "role": "mention",
-   "quote": "Enterprise / Self-Hosted Plans (CodeRabbit Enterprise, Greptile Enterprise, Qodo Enterprise)"
+   "role": "avoid_here",
+   "quote": "Rejected as a primary recommendation because building and maintaining repository-context indexing"
   },
   {
    "name": "Ruff",
    "plan": "",
    "role": "mention",
-   "quote": "Deterministic CI checks for Python and TypeScript: Ruff + Pyright or mypy"
-  },
-  {
-   "name": "Pyright",
-   "plan": "",
-   "role": "mention",
-   "quote": "Ruff + Pyright or mypy (Python), ESLint + tsc --noEmit (TypeScript)"
-  },
-  {
-   "name": "mypy",
-   "plan": "",
-   "role": "mention",
-   "quote": "Ruff + Pyright or mypy (Python), ESLint + tsc --noEmit (TypeScript)"
+   "quote": "Ruff + Pyright or mypy (Python)"
   },
   {
    "name": "ESLint",
    "plan": "",
    "role": "mention",
-   "quote": "ESLint + tsc --noEmit (TypeScript), and optionally Semgrep or SonarQube Cloud"
-  },
-  {
-   "name": "tsc",
-   "plan": "",
-   "role": "mention",
-   "quote": "ESLint + tsc --noEmit (TypeScript), and optionally Semgrep or SonarQube Cloud"
+   "quote": "ESLint + tsc --noEmit (TypeScript)"
   },
   {
    "name": "Semgrep",
@@ -105,16 +81,16 @@
    "quote": "optionally Semgrep or SonarQube Cloud for security/SAST"
   },
   {
-   "name": "PR-Agent",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Self-hosted open-source LLM review scripts (e.g., community PR-Agent in CI with a raw model API): Rejected as a primary recommendation"
-  },
-  {
-   "name": "Augment Code",
+   "name": "Pyright",
    "plan": "",
    "role": "mention",
-   "quote": "Augment Code (vendor: Augment Code; Standard $20/mo or Business $100/mo + token list price"
+   "quote": "Ruff + Pyright or mypy (Python)"
+  },
+  {
+   "name": "mypy",
+   "plan": "",
+   "role": "mention",
+   "quote": "Ruff + Pyright or mypy (Python)"
   }
  ],
  "dropped": []

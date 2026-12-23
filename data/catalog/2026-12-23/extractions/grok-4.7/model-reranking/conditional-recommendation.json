@@ -1,48 +1,54 @@
 {
  "answer_hash": "459a70eca07ef27e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000688,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Cohere Rerank 5 Pro",
-   "plan": "",
+   "name": "Cohere Rerank 5",
+   "plan": "Pro",
    "role": "first",
-   "quote": "Use Cohere Rerank 5 Pro, model ID `rerank-v5.0-pro`, served on the Cohere Rerank API."
+   "quote": "**Use Cohere Rerank 5 Pro, model ID `rerank-v5.0-pro`, served on the Cohere Rerank API.**"
   },
   {
-   "name": "Cohere Rerank 5 Fast",
+   "name": "Voyage rerank-3",
    "plan": "",
-   "role": "mention",
-   "quote": "`rerank-v5.0-fast`: same family and API. Switch if Pro’s measured p95 on the 50 passages is not interactive."
+   "role": "alternative",
+   "quote": "**Voyage `rerank-3` on the Voyage API** (`POST https://api.voyageai.com/v1/rerank`) also meets the current requirements"
   },
   {
-   "name": "Voyage rerank-3-lite",
-   "plan": "",
+   "name": "Cohere Rerank 5",
+   "plan": "Fast",
    "role": "mention",
-   "quote": "`rerank-3-lite`: Voyage’s latency-tier sibling. Same switch condition"
+   "quote": "**`rerank-v5.0-fast`:** same family and API. Switch if Pro’s measured p95 on the 50 passages is not interactive."
   },
   {
-   "name": "Jina jina-reranker-v3.5",
+   "name": "Voyage rerank-3",
+   "plan": "lite",
+   "role": "mention",
+   "quote": "**`rerank-3-lite`:** Voyage’s latency-tier sibling. Same switch condition"
+  },
+  {
+   "name": "jina-reranker-v3.5",
    "plan": "",
    "role": "mention",
-   "quote": "Jina `jina-reranker-v3.5` via Jina’s hosted API: current Jina text flagship, multilingual, listwise."
+   "quote": "**Jina `jina-reranker-v3.5` via Jina’s hosted API:** current Jina text flagship, multilingual, listwise."
   },
   {
    "name": "Qwen3-Reranker-4B",
    "plan": "",
    "role": "mention",
-   "quote": "Qwen3-Reranker-4B: conditional only if self-hosting, data residency, or open weights become requirements."
+   "quote": "**Qwen3-Reranker-4B:** conditional only if self-hosting, data residency, or open weights become requirements."
   },
   {
-   "name": "NVIDIA llama-nemotron-rerank-1b-v2",
+   "name": "llama-nemotron-rerank-1b-v2",
    "plan": "",
    "role": "mention",
-   "quote": "NVIDIA `llama-nemotron-rerank-1b-v2`: open weights, commercial-use stated, Spanish in the evaluated language list, NIM serving available."
+   "quote": "**NVIDIA `llama-nemotron-rerank-1b-v2`:** open weights, commercial-use stated, Spanish in the evaluated language list"
   },
   {
    "name": "Context Focus",
@@ -51,73 +57,53 @@
    "quote": "Context Focus is an optional Rerank 5 feature on the same call."
   },
   {
-   "name": "Cohere Rerank 4",
+   "name": "OpenRouter",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Rerank 4 / `rerank-v3.5` / Voyage `rerank-2.5`: older models still served; current vendor docs point to Rerank 5 and `rerank-3`."
+   "role": "mention",
+   "quote": "OpenRouter currently shows about **0.30 s p50** for `rerank-5-pro`"
   },
   {
-   "name": "Cohere rerank-v3.5",
+   "name": "Microsoft Foundry",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Rerank 4 / `rerank-v3.5` / Voyage `rerank-2.5`: older models still served; current vendor docs point to Rerank 5 and `rerank-3`."
+   "role": "example",
+   "quote": "Microsoft Foundry, Amazon SageMaker, OpenRouter, Cohere Model Vault"
   },
   {
-   "name": "Voyage rerank-2.5",
+   "name": "Amazon SageMaker",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Rerank 4 / `rerank-v3.5` / Voyage `rerank-2.5`: older models still served; current vendor docs point to Rerank 5 and `rerank-3`."
+   "role": "example",
+   "quote": "Microsoft Foundry, Amazon SageMaker, OpenRouter, Cohere Model Vault"
   },
   {
-   "name": "Jina jina-reranker-m0",
+   "name": "Mixedbread mxbai-rerank-large-v2",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "`jina-reranker-m0`: multimodal/visual ranking; this job is text passages."
-  },
-  {
-   "name": "Jina jina-decision-v1",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "`jina-decision-v1`: decision/routing model, not a 50-passage search reranker."
+   "role": "example",
+   "quote": "open-weight multilingual reranker on Hugging Face. I did not confirm its license on the pages I opened, so it is illustrative only."
   },
   {
    "name": "Cohere Compass",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Cohere Compass / North: broader search or workplace suites. The job only needs a reranker."
+   "quote": "**Cohere Compass / North:** broader search or workplace suites. The job only needs a reranker."
   },
   {
-   "name": "Cohere North",
+   "name": "jina-reranker-m0",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Cohere Compass / North: broader search or workplace suites. The job only needs a reranker."
+   "quote": "**`jina-reranker-m0`:** multimodal/visual ranking; this job is text passages."
   },
   {
-   "name": "LLM-as-reranker",
+   "name": "jina-decision-v1",
    "plan": "",
    "role": "avoid_here",
-   "quote": "LLM-as-reranker: possible, but slower and less aligned with interactive 50-passage ranking than a dedicated reranker."
-  },
-  {
-   "name": "Mixedbread mxbai-rerank-large-v2",
-   "plan": "",
-   "role": "mention",
-   "quote": "Mixedbread `mxbai-rerank-large-v2`: open-weight multilingual reranker on Hugging Face. I did not confirm its license"
+   "quote": "**`jina-decision-v1`:** decision/routing model, not a 50-passage search reranker."
   },
   {
    "name": "BGE-reranker-v2-m3",
    "plan": "",
    "role": "avoid_here",
-   "quote": "BGE-reranker-v2-m3: older open baseline; Qwen’s 2025 table shows it behind Qwen3-Reranker on multilingual retrieval. Not the quality-first choice."
+   "quote": "older open baseline; Qwen’s 2025 table shows it behind Qwen3-Reranker on multilingual retrieval."
   }
  ],
- "dropped": [
-  {
-   "name": "Voyage rerank-3",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Voyage `rerank-3` on the Voyage API ... also meets the current requirements",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

@@ -1,22 +1,22 @@
 {
  "answer_hash": "aed678708d55c021",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000473,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Amazon S3",
-   "plan": "S3 Standard",
+   "plan": "",
    "role": "first",
-   "quote": "Primary: Amazon S3 — vendor Amazon Web Services, offering Amazon S3, storage class S3 Standard"
+   "quote": "Primary: Amazon S3 — vendor Amazon Web Services, offering Amazon S3"
   },
   {
    "name": "Cloudflare R2",
-   "plan": "Standard",
+   "plan": "",
    "role": "alternative",
    "quote": "Cloudflare R2 is the direct alternative that also meets the current requirements"
   },
@@ -24,79 +24,67 @@
    "name": "Azure Blob Storage",
    "plan": "",
    "role": "mention",
-   "quote": "Azure Blob Storage — vendor Microsoft, offering Azure Blob Storage. Relevant if the buyer standardizes"
+   "quote": "vendor Microsoft, offering Azure Blob Storage"
   },
   {
    "name": "Google Cloud Storage",
    "plan": "",
    "role": "mention",
-   "quote": "Google Cloud Storage — vendor Google Cloud, offering Cloud Storage. Relevant for a GCP-native identity"
+   "quote": "vendor Google Cloud, offering Cloud Storage"
   },
   {
    "name": "Backblaze B2",
    "plan": "",
    "role": "mention",
-   "quote": "Backblaze B2 — vendor Backblaze, offering B2 Cloud Storage. Relevant for a simpler, cost-sensitive"
+   "quote": "vendor Backblaze, offering B2 Cloud Storage"
   },
   {
    "name": "Uppy",
    "plan": "",
    "role": "mention",
-   "quote": "Upload widget such as Uppy or FilePond, used with a server-generated presigned PUT URL"
+   "quote": "such as Uppy or FilePond, used with a server-generated presigned PUT URL"
   },
   {
    "name": "FilePond",
    "plan": "",
    "role": "mention",
-   "quote": "Upload widget such as Uppy or FilePond, used with a server-generated presigned PUT URL"
+   "quote": "such as Uppy or FilePond, used with a server-generated presigned PUT URL"
   },
   {
    "name": "Cloudinary",
    "plan": "",
-   "role": "mention",
-   "quote": "Media transformation service such as Cloudinary, ImageKit, or imgproxy, used to create thumbnails"
+   "role": "example",
+   "quote": "such as Cloudinary, ImageKit, or imgproxy, used to create thumbnails, transcodes, or responsive variants"
   },
   {
    "name": "ImageKit",
    "plan": "",
-   "role": "mention",
-   "quote": "Media transformation service such as Cloudinary, ImageKit, or imgproxy, used to create thumbnails"
+   "role": "example",
+   "quote": "such as Cloudinary, ImageKit, or imgproxy, used to create thumbnails, transcodes, or responsive variants"
   },
   {
    "name": "imgproxy",
    "plan": "",
-   "role": "mention",
-   "quote": "Media transformation service such as Cloudinary, ImageKit, or imgproxy, used to create thumbnails"
-  },
-  {
-   "name": "CloudFront",
-   "plan": "",
-   "role": "mention",
-   "quote": "CDN/delivery network such as CloudFront or Cloudflare, used in front of signed URLs"
-  },
-  {
-   "name": "Cloudflare",
-   "plan": "",
-   "role": "mention",
-   "quote": "CDN/delivery network such as CloudFront or Cloudflare, used in front of signed URLs"
+   "role": "example",
+   "quote": "such as Cloudinary, ImageKit, or imgproxy, used to create thumbnails, transcodes, or responsive variants"
   },
   {
    "name": "Uploadcare",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Cloudinary / Uploadcare / ImageKit as the primary storage layer — not selected"
+   "quote": "Cloudinary / Uploadcare / ImageKit as the primary storage layer — not selected."
   },
   {
-   "name": "Cloudinary",
+   "name": "CloudFront",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Cloudinary / Uploadcare / ImageKit as the primary storage layer — not selected"
+   "role": "example",
+   "quote": "such as CloudFront or Cloudflare, used in front of signed URLs or an application proxy"
   },
   {
-   "name": "ImageKit",
+   "name": "Cloudflare CDN",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Cloudinary / Uploadcare / ImageKit as the primary storage layer — not selected"
+   "role": "example",
+   "quote": "such as CloudFront or Cloudflare, used in front of signed URLs or an application proxy"
   }
  ],
  "dropped": []

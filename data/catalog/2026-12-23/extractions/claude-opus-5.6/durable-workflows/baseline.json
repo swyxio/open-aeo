@@ -1,16 +1,16 @@
 {
  "answer_hash": "a594175cdadcb4fe",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000346,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Temporal Cloud",
-   "plan": "pay-as-you-go",
+   "plan": "Pay-as-you-go",
    "role": "first",
    "quote": "Use Temporal Cloud, the managed service from the vendor Temporal Technologies, starting on its pay-as-you-go plan."
   },
@@ -18,7 +18,7 @@
    "name": "AWS Step Functions",
    "plan": "Standard Workflows",
    "role": "alternative",
-   "quote": "AWS Step Functions, Standard Workflows | You are committed to AWS and prefer managed state machines"
+   "quote": "Step Functions is the strongest alternative, and I would switch to it for an AWS-only team with fairly simple workflows."
   },
   {
    "name": "DBOS",
@@ -33,51 +33,39 @@
    "quote": "Azure Durable Functions | You are committed to Azure Functions"
   },
   {
-   "name": "Temporal",
+   "name": "Conductor",
    "plan": "",
    "role": "mention",
-   "quote": "Self-hosted Temporal becomes relevant if policy rules out a managed control plane"
+   "quote": "Its optional Conductor control plane coordinates recovery across servers."
   },
   {
    "name": "Amazon SQS",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Amazon SQS, Celery, Sidekiq or BullMQ: These are illustrative queues that can complement an orchestrator but don't replace one here."
+   "role": "example",
+   "quote": "Amazon SQS, Celery, Sidekiq or BullMQ: These are illustrative queues that can complement an orchestrator"
   },
   {
    "name": "Celery",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Amazon SQS, Celery, Sidekiq or BullMQ: These are illustrative queues that can complement an orchestrator but don't replace one here."
+   "role": "example",
+   "quote": "Amazon SQS, Celery, Sidekiq or BullMQ: These are illustrative queues that can complement an orchestrator"
   },
   {
    "name": "Sidekiq",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Amazon SQS, Celery, Sidekiq or BullMQ: These are illustrative queues that can complement an orchestrator but don't replace one here."
+   "role": "example",
+   "quote": "Amazon SQS, Celery, Sidekiq or BullMQ: These are illustrative queues that can complement an orchestrator"
   },
   {
    "name": "BullMQ",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Amazon SQS, Celery, Sidekiq or BullMQ: These are illustrative queues that can complement an orchestrator but don't replace one here."
+   "role": "example",
+   "quote": "Amazon SQS, Celery, Sidekiq or BullMQ: These are illustrative queues that can complement an orchestrator"
   },
   {
    "name": "Slack",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Slack, email or an internal admin page: These can collect approvals, but shouldn't hold the workflow state."
-  },
-  {
-   "name": "email",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Slack, email or an internal admin page: These can collect approvals, but shouldn't hold the workflow state."
-  },
-  {
-   "name": "internal admin page",
-   "plan": "",
-   "role": "avoid_here",
+   "role": "mention",
    "quote": "Slack, email or an internal admin page: These can collect approvals, but shouldn't hold the workflow state."
   }
  ],

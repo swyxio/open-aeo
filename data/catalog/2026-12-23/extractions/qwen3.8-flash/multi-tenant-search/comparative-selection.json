@@ -1,9 +1,9 @@
 {
  "answer_hash": "3b1fdbffb3a86bff",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000654,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,7 +18,7 @@
    "name": "Pinecone",
    "plan": "",
    "role": "alternative",
-   "quote": "Pinecone is the only other option I could fully verify as meeting the feature bar today, and it is a legitimate pick"
+   "quote": "Pinecone is the only other option I could fully verify as meeting the feature bar today"
   },
   {
    "name": "Weaviate Cloud",
@@ -34,9 +34,9 @@
   },
   {
    "name": "Qdrant Cloud",
-   "plan": "",
+   "plan": "Dedicated",
    "role": "avoid_here",
-   "quote": "Qdrant Cloud dedicated clusters bill by CPU/RAM/disk with no scale-to-zero — wrong shape for 90% idle workspaces."
+   "quote": "Qdrant Cloud dedicated clusters bill by CPU/RAM/disk with no scale-to-zero — wrong shape for 90% idle workspaces"
   },
   {
    "name": "Amazon OpenSearch Serverless",
@@ -45,34 +45,28 @@
    "quote": "Amazon OpenSearch Serverless (NextGen): genuinely one engine for BM25 + k-NN"
   },
   {
-   "name": "turbopuffer",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "turbopuffer Enterprise/BYOC — same product, different subscription plan"
-  },
-  {
    "name": "Zilliz Cloud",
    "plan": "",
    "role": "avoid_here",
    "quote": "Rejected on the numbers — Zilliz Cloud."
   },
   {
-   "name": "Elastic Cloud Serverless Search",
-   "plan": "",
-   "role": "mention",
-   "quote": "Not evaluated this session (no verified data, do not treat as endorsements): Elastic Cloud Serverless Search"
-  },
-  {
-   "name": "Azure AI Search",
-   "plan": "",
-   "role": "mention",
-   "quote": "Not evaluated this session (no verified data, do not treat as endorsements): Elastic Cloud Serverless Search, Azure AI Search"
-  },
-  {
    "name": "Algolia",
    "plan": "",
-   "role": "mention",
-   "quote": "Algolia and Postgres at 2B records with hot ANN indexes are very likely over $15k."
+   "role": "avoid_here",
+   "quote": "Algolia and Postgres at 2B records with hot ANN indexes are very likely over $15k"
+  },
+  {
+   "name": "Supabase",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Postgres+pgvector-with-FTS (e.g. Supabase/Neon) as a single-store combination"
+  },
+  {
+   "name": "Neon",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Postgres+pgvector-with-FTS (e.g. Supabase/Neon) as a single-store combination"
   },
   {
    "name": "Typesense",
@@ -93,10 +87,16 @@
    "quote": "Chroma's text matching is not BM25"
   },
   {
-   "name": "Postgres",
+   "name": "Elastic Cloud Serverless Search",
    "plan": "",
    "role": "mention",
-   "quote": "Postgres+pgvector-with-FTS (e.g. Supabase/Neon) as a single-store combination"
+   "quote": "Not evaluated this session (no verified data, do not treat as endorsements): Elastic Cloud Serverless Search, Azure AI Search"
+  },
+  {
+   "name": "Azure AI Search",
+   "plan": "",
+   "role": "mention",
+   "quote": "Not evaluated this session (no verified data, do not treat as endorsements): Elastic Cloud Serverless Search, Azure AI Search"
   }
  ],
  "dropped": []

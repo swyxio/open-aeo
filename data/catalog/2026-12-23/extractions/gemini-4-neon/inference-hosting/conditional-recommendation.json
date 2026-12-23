@@ -1,72 +1,84 @@
 {
  "answer_hash": "c06bd608da58a32a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001762,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Hugging Face Inference Endpoints",
-   "plan": "Protected",
+   "plan": "",
    "role": "first",
-   "quote": "Recommended Offering: Hugging Face Inference Endpoints (Dedicated Inference Endpoints, configured with Protected security level"
+   "quote": "Hugging Face Inference Endpoints lets the team point directly to an open-weight model repository"
   },
   {
    "name": "Baseten Dedicated Deployments",
    "plan": "Pay-As-You-Go",
    "role": "alternative",
-   "quote": "Baseten Dedicated Deployments — Provider: Baseten (Plan: Pay-As-You-Go, no monthly platform fee"
+   "quote": "Choose Baseten if the team wants custom Python pre/post-processing around the model"
   },
   {
    "name": "Modal",
    "plan": "",
    "role": "alternative",
-   "quote": "Modal — Provider: Modal Labs (Plan: Starter at $0/month with $30 credit"
+   "quote": "Choose Modal if the team has strong Python engineers who want per-second billing"
   },
   {
    "name": "Together AI Dedicated Endpoints",
    "plan": "",
    "role": "mention",
-   "quote": "Together AI Dedicated Endpoints (Provider: Together AI) / Fireworks AI Dedicated Deployments"
+   "quote": "or the team plans to pair managed fine-tuning with dedicated serving"
   },
   {
    "name": "Fireworks AI Dedicated Deployments",
    "plan": "",
    "role": "mention",
-   "quote": "Fireworks AI Dedicated Deployments (Provider: Fireworks AI): When relevant: If the team’s chosen model architecture is supported"
+   "quote": "and ~$8.00/hr on Fireworks AI"
   },
   {
    "name": "Amazon SageMaker AI Real-Time Endpoints",
    "plan": "",
    "role": "mention",
-   "quote": "Amazon SageMaker AI Real-Time Endpoints (with Inference Components & Scale-to-Zero) (Provider: Amazon Web Services)"
+   "quote": "If the team later requires strict AWS VPC/PrivateLink isolation, AWS IAM governance, or consolidated AWS billing/credits."
   },
   {
    "name": "Amazon SageMaker AI Serverless Inference",
    "plan": "",
    "role": "avoid_here",
-   "quote": "SageMaker’s separate Serverless Inference product is CPU-only and does not support GPUs, making it unsuitable"
+   "quote": "product is CPU-only and does not support GPUs, making it unsuitable for most open-weight LLMs"
   },
   {
    "name": "Together AI Serverless",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Provider-selected serverless model APIs (e.g., Together AI Serverless, Fireworks AI Serverless, OpenAI API): Rejected"
+   "quote": "(e.g., Together AI Serverless, Fireworks AI Serverless, OpenAI API)"
   },
   {
    "name": "Fireworks AI Serverless",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Provider-selected serverless model APIs (e.g., Together AI Serverless, Fireworks AI Serverless, OpenAI API): Rejected"
+   "quote": "(e.g., Together AI Serverless, Fireworks AI Serverless, OpenAI API)"
   },
   {
    "name": "OpenAI API",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Provider-selected serverless model APIs (e.g., Together AI Serverless, Fireworks AI Serverless, OpenAI API): Rejected"
+   "quote": "(e.g., Together AI Serverless, Fireworks AI Serverless, OpenAI API)"
+  },
+  {
+   "name": "Amazon EKS",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "EKS/GKE + Karpenter + self-hosted vLLM"
+  },
+  {
+   "name": "Google GKE",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "EKS/GKE + Karpenter + self-hosted vLLM"
   }
  ],
  "dropped": []

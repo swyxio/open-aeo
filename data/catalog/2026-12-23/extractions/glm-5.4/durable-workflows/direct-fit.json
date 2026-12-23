@@ -1,9 +1,9 @@
 {
  "answer_hash": "7bd09f9822a845a9",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000315,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,11 +12,11 @@
    "name": "Temporal",
    "plan": "",
    "role": "first",
-   "quote": "Temporal (self-hosted or Temporal Cloud) as the preferred candidate"
+   "quote": "Recommendation: Temporal (self-hosted or Temporal Cloud) as the preferred candidate"
   },
   {
    "name": "AWS Step Functions",
-   "plan": "Standard",
+   "plan": "Standard Workflows",
    "role": "alternative",
    "quote": "AWS Step Functions (Standard) as the direct alternative if the team is on AWS"
   },
@@ -24,70 +24,62 @@
    "name": "Azure Durable Functions",
    "plan": "",
    "role": "mention",
-   "quote": "The team turns out to be deployed on Azure Functions."
+   "quote": "| **Azure Durable Functions** | The team turns out to be deployed on Azure Functions."
   },
   {
    "name": "Restate",
    "plan": "",
    "role": "mention",
-   "quote": "A lighter single runtime and lower per-step cost matter more than Temporal's maturity."
+   "quote": "**Restate** | A lighter single runtime and lower per-step cost matter more than Temporal's maturity."
   },
   {
    "name": "Inngest",
    "plan": "",
    "role": "mention",
-   "quote": "The team is a TypeScript/Python serverless web app and wants durable functions with no workers to run."
+   "quote": "**Inngest** | The team is a TypeScript/Python serverless web app"
   },
   {
    "name": "Trigger.dev",
    "plan": "",
    "role": "mention",
-   "quote": "Trigger.dev, Hatchet, DBOS | Similar lighter-weight cases"
+   "quote": "**Trigger.dev, Hatchet, DBOS** | Similar lighter-weight cases"
   },
   {
    "name": "Hatchet",
    "plan": "",
    "role": "mention",
-   "quote": "Trigger.dev, Hatchet, DBOS | Similar lighter-weight cases"
+   "quote": "**Trigger.dev, Hatchet, DBOS** | Similar lighter-weight cases"
   },
   {
    "name": "DBOS",
    "plan": "",
    "role": "mention",
-   "quote": "DBOS if the team prefers its own Postgres as the durable store."
+   "quote": "DBOS if the team prefers its own Postgres as the durable store"
   },
   {
    "name": "Sidekiq",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Sidekiq, Celery, BullMQ, SQS workers and similar tools are fine for independent background tasks. They are rejected here"
+   "quote": "Sidekiq, Celery, BullMQ, SQS workers and similar tools are fine for independent background tasks."
   },
   {
    "name": "Celery",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Sidekiq, Celery, BullMQ, SQS workers and similar tools are fine for independent background tasks. They are rejected here"
+   "quote": "Sidekiq, Celery, BullMQ, SQS workers and similar tools are fine for independent background tasks."
   },
   {
    "name": "BullMQ",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Sidekiq, Celery, BullMQ, SQS workers and similar tools are fine for independent background tasks. They are rejected here"
+   "quote": "Sidekiq, Celery, BullMQ, SQS workers and similar tools are fine for independent background tasks."
   },
   {
    "name": "SQS",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Sidekiq, Celery, BullMQ, SQS workers and similar tools are fine for independent background tasks. They are rejected here"
+   "quote": "Sidekiq, Celery, BullMQ, SQS workers and similar tools are fine for independent background tasks."
   }
  ],
- "dropped": [
-  {
-   "name": "Temporal Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "it can be self-hosted ... or used as the managed Temporal Cloud",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

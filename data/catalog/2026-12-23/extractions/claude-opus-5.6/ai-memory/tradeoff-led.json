@@ -1,9 +1,9 @@
 {
  "answer_hash": "4c169ce448ec030f",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.005323,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,49 +12,49 @@
    "name": "LangGraph Store",
    "plan": "",
    "role": "first",
-   "quote": "**I would build an explicit, structured user-memory layer using LangGraph's Store interface with its `PostgresStore` backend.**"
-  },
-  {
-   "name": "Mem0",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Mem0: the closest direct alternative.**"
-  },
-  {
-   "name": "Claude memory tool",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Claude memory tool: a direct alternative if you are committed to Claude models.**"
+   "quote": "I would build an explicit, structured user-memory layer using LangGraph's Store interface"
   },
   {
    "name": "PostgreSQL",
    "plan": "",
    "role": "mention",
-   "quote": "**PostgreSQL**, via `PostgresStore` | Durable storage; any suitable host will do"
+   "quote": "Postgres only stores the data. The Store and policy layer make it user memory."
+  },
+  {
+   "name": "Mem0",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Mem0: the closest direct alternative. Choose it if you want a ready-made memory API or automatic extraction."
+  },
+  {
+   "name": "Claude memory tool",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Claude memory tool: a direct alternative if you are committed to Claude models."
   },
   {
    "name": "Letta",
    "plan": "",
    "role": "mention",
-   "quote": "**Letta: conditional.** Consider it if you want a full stateful-agent platform."
+   "quote": "Letta: conditional. Consider it if you want a full stateful-agent platform."
   },
   {
    "name": "Zep",
    "plan": "",
    "role": "mention",
-   "quote": "**Zep: conditional.** Consider it if you need changing relationships or a history of what was true when."
-  },
-  {
-   "name": "SQLite",
-   "plan": "",
-   "role": "mention",
-   "quote": "**This is a single-user, local assistant:** use the same design with SQLite or a local file."
+   "quote": "Zep: conditional. Consider it if you need changing relationships or a history of what was true when."
   },
   {
    "name": "LangGraph checkpointer",
    "plan": "",
    "role": "avoid_here",
    "quote": "LangGraph's checkpointer saves state for one thread. It isn't needed for this job."
+  },
+  {
+   "name": "SQLite",
+   "plan": "",
+   "role": "mention",
+   "quote": "use the same design with SQLite or a local file"
   }
  ],
  "dropped": []

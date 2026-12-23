@@ -1,9 +1,9 @@
 {
  "answer_hash": "691fc0526d153c44",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 9.4e-05,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,22 +15,16 @@
    "quote": "**Choose PostgreSQL as the application’s primary database.**"
   },
   {
-   "name": "MySQL with InnoDB",
-   "plan": "",
+   "name": "MySQL",
+   "plan": "InnoDB",
    "role": "alternative",
-   "quote": "Direct alternative | **MySQL with InnoDB**"
+   "quote": "**MySQL with InnoDB** | It meets the current requirements with durable transactions, foreign keys, joins, and schema migrations."
   },
   {
    "name": "SQLite",
    "plan": "",
    "role": "alternative",
-   "quote": "Conditional alternative | **SQLite**"
-  },
-  {
-   "name": "cache",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "I recommend no cache for the stated needs."
+   "quote": "**SQLite** | I’d reconsider it for an embedded deployment or a web app that can keep the database local to one application host"
   }
  ],
  "dropped": []

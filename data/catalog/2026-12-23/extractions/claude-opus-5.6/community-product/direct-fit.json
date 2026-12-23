@@ -1,9 +1,9 @@
 {
  "answer_hash": "8d6112b930e6374a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000239,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,11 +12,17 @@
    "name": "Friends of Lenny's Newsletter",
    "plan": "",
    "role": "first",
-   "quote": "join Friends of Lenny's Newsletter, the member community included with a paid Lenny's Newsletter subscription"
+   "quote": "join Friends of Lenny's Newsletter, the member community included with a paid Lenny's Newsletter subscription."
+  },
+  {
+   "name": "Lenny's Newsletter",
+   "plan": "",
+   "role": "mention",
+   "quote": "The provider is Lenny's Newsletter, the paid subscription is how you get in, and the community is what I'm recommending."
   },
   {
    "name": "Mind the Product Slack",
-   "plan": "",
+   "plan": "free",
    "role": "alternative",
    "quote": "Mind the Product Slack: the best free choice"
   },
@@ -25,31 +31,29 @@
    "plan": "",
    "role": "alternative",
    "quote": "Product Talk's CDH Membership: the best discovery-focused choice"
-  },
+  }
+ ],
+ "dropped": [
   {
    "name": "Women In Product",
    "plan": "",
    "role": "mention",
-   "quote": "consider it if you identify as a woman or femme and want that peer network"
+   "quote": "Women In Product (conditional): consider it if you identify as a woman or femme",
+   "why": "quote not found in answer"
   },
   {
    "name": "ProductTank",
    "plan": "",
    "role": "mention",
-   "quote": "these free local meetups are run under Mind the Product, with 36 US chapters listed"
+   "quote": "ProductTank (complement): these free local meetups are run under Mind the Product",
+   "why": "quote not found in answer"
   },
   {
    "name": "Rands Leadership Slack",
    "plan": "",
    "role": "mention",
-   "quote": "consider it if cross-functional leadership becomes the main concern"
-  },
-  {
-   "name": "Lenny's Newsletter",
-   "plan": "free tier",
-   "role": "avoid_here",
-   "quote": "Free newsletters, including Lenny's free tier: these are for reading, not participating"
+   "quote": "Rands Leadership Slack (complement): consider it if cross-functional leadership becomes the main concern.",
+   "why": "quote not found in answer"
   }
- ],
- "dropped": []
+ ]
 }

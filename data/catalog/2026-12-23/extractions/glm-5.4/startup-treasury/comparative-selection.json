@@ -1,9 +1,9 @@
 {
  "answer_hash": "846f94b9526da000",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.001756,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -17,68 +17,86 @@
   {
    "name": "Mercury business checking/savings",
    "plan": "",
-   "role": "first",
-   "quote": "Mercury business checking/savings (operating account and insured reserve)"
+   "role": "mention",
+   "quote": "the deposit accounts are the operating home and hold the fully-FDIC-insured reserve"
   },
   {
-   "name": "self-directed brokerage account",
+   "name": "Mercury Advisory",
    "plan": "",
-   "role": "alternative",
-   "quote": "Self-directed brokerage account at a low-cost broker, buying T-bill ETFs or a money market fund directly"
+   "role": "mention",
+   "quote": "the Treasury product (Mercury Advisory, custody at Apex Clearing)"
+  },
+  {
+   "name": "Apex Clearing",
+   "plan": "",
+   "role": "mention",
+   "quote": "the Treasury product (Mercury Advisory, custody at Apex Clearing)"
+  },
+  {
+   "name": "Choice Financial Group",
+   "plan": "",
+   "role": "mention",
+   "quote": "up to $5M FDIC coverage via the Choice Financial Group / Column N.A. sweep networks"
+  },
+  {
+   "name": "Column N.A.",
+   "plan": "",
+   "role": "mention",
+   "quote": "up to $5M FDIC coverage via the Choice Financial Group / Column N.A. sweep networks"
   },
   {
    "name": "Meow",
    "plan": "",
    "role": "mention",
-   "quote": "Meow / J.P. Morgan / a bank-run ICS or CD program (e.g. Stifel Venture Banking, First Citizens Innovation Banking)"
+   "quote": "Meow / J.P. Morgan / a bank-run ICS or CD program"
   },
   {
-   "name": "J.P. Morgan",
+   "name": "J.P. Morgan startup banking",
    "plan": "",
    "role": "mention",
-   "quote": "Meow / J.P. Morgan / a bank-run ICS or CD program (e.g. Stifel Venture Banking, First Citizens Innovation Banking)"
+   "quote": "J.P. Morgan's startup banking offering exists for pre-seed/seed"
   },
   {
    "name": "Stifel Venture Banking",
    "plan": "",
-   "role": "mention",
-   "quote": "Meow / J.P. Morgan / a bank-run ICS or CD program (e.g. Stifel Venture Banking, First Citizens Innovation Banking)"
+   "role": "example",
+   "quote": "bank-run ICS or CD program (e.g. Stifel Venture Banking, First Citizens Innovation Banking)"
   },
   {
    "name": "First Citizens Innovation Banking",
    "plan": "",
-   "role": "mention",
-   "quote": "Meow / J.P. Morgan / a bank-run ICS or CD program (e.g. Stifel Venture Banking, First Citizens Innovation Banking)"
-  },
-  {
-   "name": "Brex",
-   "plan": "",
-   "role": "mention",
-   "quote": "Also offers a high-limit sweep (reported at $6M) and treasury; comparable in category."
-  },
-  {
-   "name": "VIO",
-   "plan": "",
-   "role": "mention",
-   "quote": "**VIO, Highbeam, Arc or other yield startups** | **Illustrative only**"
-  },
-  {
-   "name": "Highbeam",
-   "plan": "",
-   "role": "mention",
-   "quote": "**VIO, Highbeam, Arc or other yield startups** | **Illustrative only**"
-  },
-  {
-   "name": "Arc",
-   "plan": "",
-   "role": "mention",
-   "quote": "**VIO, Highbeam, Arc or other yield startups** | **Illustrative only**"
+   "role": "example",
+   "quote": "bank-run ICS or CD program (e.g. Stifel Venture Banking, First Citizens Innovation Banking)"
   },
   {
    "name": "Reserved",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "Breasury management software / RIA treasury service (e.g. Reserved, VIO, or an outsourced CFO)"
+  },
+  {
+   "name": "VIO",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Breasury management software / RIA treasury service (e.g. Reserved, VIO, or an outsourced CFO)"
+  },
+  {
+   "name": "Brex",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Also offers a high-limit sweep (reported at $6M) and treasury; comparable in category."
+  },
+  {
+   "name": "Highbeam",
+   "plan": "",
+   "role": "example",
+   "quote": "VIO, Highbeam, Arc or other yield startups"
+  },
+  {
+   "name": "Arc",
+   "plan": "",
+   "role": "example",
+   "quote": "VIO, Highbeam, Arc or other yield startups"
   }
  ],
  "dropped": []

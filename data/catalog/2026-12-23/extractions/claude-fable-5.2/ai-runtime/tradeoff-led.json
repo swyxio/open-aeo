@@ -1,9 +1,9 @@
 {
  "answer_hash": "419cf5573013d347",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.007087,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,55 +12,49 @@
    "name": "Temporal Cloud",
    "plan": "",
    "role": "first",
-   "quote": "Choose Temporal Cloud with the Temporal Python SDK"
+   "quote": "Temporal Cloud (vendor: Temporal Technologies) stores workflow history, timers and pending approvals."
   },
   {
    "name": "Temporal Python SDK",
    "plan": "",
    "role": "first",
-   "quote": "Choose Temporal Cloud with the Temporal Python SDK"
+   "quote": "Choose Temporal Cloud with the Temporal Python SDK, running your agent as a Temporal Workflow"
   },
   {
    "name": "DBOS Transact",
    "plan": "",
    "role": "alternative",
-   "quote": "**DBOS Transact (Python library) + a managed Postgres** | Direct alternative"
+   "quote": "DBOS Transact (Python library) + a managed Postgres"
   },
   {
    "name": "LangSmith Deployment",
    "plan": "Cloud",
    "role": "alternative",
-   "quote": "**LangSmith Deployment, Cloud option (LangGraph `interrupt()` + checkpointer)** | Direct alternative"
-  },
-  {
-   "name": "Inngest",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Inngest** | Direct alternative | You prefer serverless-style HTTP functions."
-  },
-  {
-   "name": "Temporal's OpenAI Agents SDK integration",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Temporal's OpenAI Agents SDK integration** | Complementary, conditional"
-  },
-  {
-   "name": "Self-hosted Temporal",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Self-hosted Temporal** | Rejected | Running the cluster yourself conflicts with low operating effort."
+   "quote": "LangSmith Deployment, Cloud option (LangGraph `interrupt()` + checkpointer)"
   },
   {
    "name": "LangGraph",
    "plan": "",
    "role": "mention",
-   "quote": "You want the vendor to host the agent code and its database too, and accept committing to LangGraph."
+   "quote": "LangSmith Deployment, Cloud option (LangGraph `interrupt()` + checkpointer)"
   },
   {
-   "name": "OpenAI Agents SDK",
+   "name": "Inngest",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Inngest stores step state and `wait_for_event` works in Python, but your code still runs on your own compute."
+  },
+  {
+   "name": "Temporal OpenAI Agents SDK integration",
    "plan": "",
    "role": "mention",
-   "quote": "**Temporal's OpenAI Agents SDK integration** | Complementary, conditional"
+   "quote": "Temporal's OpenAI Agents SDK integration | Complementary, conditional | Only if you later choose that SDK."
+  },
+  {
+   "name": "Temporal",
+   "plan": "self-hosted",
+   "role": "avoid_here",
+   "quote": "Running the cluster yourself conflicts with low operating effort."
   }
  ],
  "dropped": []

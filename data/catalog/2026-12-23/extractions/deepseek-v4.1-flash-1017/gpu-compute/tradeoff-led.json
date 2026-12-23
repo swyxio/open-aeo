@@ -1,9 +1,9 @@
 {
  "answer_hash": "e2c0b5bab86aa028",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000551,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,115 +12,97 @@
    "name": "Modal",
    "plan": "Team",
    "role": "first",
-   "quote": "Primary: Modal (serverless GPU compute), on the Team plan — chosen as a single offering"
+   "quote": "Modal (serverless GPU compute), on the Team plan"
   },
   {
-   "name": "RunPod Secure Cloud",
-   "plan": "",
+   "name": "RunPod",
+   "plan": "Secure Cloud",
    "role": "alternative",
-   "quote": "Direct alternative that also satisfies today's requirements: RunPod Secure Cloud pods with a team-built Docker image."
+   "quote": "RunPod Secure Cloud pods with a team-built Docker image"
   },
   {
-   "name": "Lambda 1-Click Clusters",
+   "name": "Lambda",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional future options: Lambda 1‑Click Clusters or CoreWeave reserved capacity, only once jobs become multi‑node/multi‑day."
+   "quote": "Lambda bills until you terminate, and CoreWeave's price only wins at high utilization"
   },
   {
    "name": "CoreWeave",
    "plan": "",
    "role": "mention",
-   "quote": "Lambda 1‑Click Clusters or CoreWeave reserved capacity, only once jobs become multi‑node/multi‑day"
-  },
-  {
-   "name": "private container registry",
-   "plan": "",
-   "role": "mention",
-   "quote": "Complementary component: a private container registry + experiment tracker, which supports reproducibility"
-  },
-  {
-   "name": "experiment tracker",
-   "plan": "",
-   "role": "mention",
-   "quote": "Complementary component: a private container registry + experiment tracker, which supports reproducibility"
+   "quote": "CoreWeave reserved/on-demand — becomes right if a job needs multi-node, multi-day training"
   },
   {
    "name": "Paperspace",
    "plan": "",
    "role": "mention",
-   "quote": "Paperspace (DigitalOcean) — only if the team specifically wants managed notebooks with team /storage"
-  },
-  {
-   "name": "GHCR",
-   "plan": "",
-   "role": "mention",
-   "quote": "A private container registry (GHCR/ECR/ACR) holding versioned, digest-pinned images"
-  },
-  {
-   "name": "ECR",
-   "plan": "",
-   "role": "mention",
-   "quote": "A private container registry (GHCR/ECR/ACR) holding versioned, digest-pinned images"
-  },
-  {
-   "name": "ACR",
-   "plan": "",
-   "role": "mention",
-   "quote": "A private container registry (GHCR/ECR/ACR) holding versioned, digest-pinned images"
-  },
-  {
-   "name": "W&B",
-   "plan": "",
-   "role": "mention",
-   "quote": "An experiment tracker (e.g., W&B or self-hosted MLflow) logging git SHA"
-  },
-  {
-   "name": "MLflow",
-   "plan": "",
-   "role": "mention",
-   "quote": "An experiment tracker (e.g., W&B or self-hosted MLflow) logging git SHA"
+   "quote": "only if the team specifically wants managed notebooks with team"
   },
   {
    "name": "Vast.ai",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Vast.ai and similar marketplace aggregators — illustrative of the cheapest end of the market"
-  },
-  {
-   "name": "OpenAI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Hosted model APIs (OpenAI/Anthropic/Bedrock/Modal's own Model APIs) — excluded by the requirement"
-  },
-  {
-   "name": "Anthropic",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Hosted model APIs (OpenAI/Anthropic/Bedrock/Modal's own Model APIs) — excluded by the requirement"
-  },
-  {
-   "name": "Bedrock",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Hosted model APIs (OpenAI/Anthropic/Bedrock/Modal's own Model APIs) — excluded by the requirement"
-  },
-  {
-   "name": "Modal Model APIs",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Hosted model APIs (OpenAI/Anthropic/Bedrock/Modal's own Model APIs) — excluded by the requirement"
+   "quote": "Rejected as the primary: heterogeneous hosts, variable reliability"
   },
   {
    "name": "SageMaker",
    "plan": "",
    "role": "avoid_here",
-   "quote": "SageMaker / Vertex AI — viable if the team already lives in AWS/GCP, but at $/GPU-hr and setup overhead well above both Modal and RunPod"
+   "quote": "viable if the team already lives in AWS/GCP, but at $/GPU-hr and setup overhead"
   },
   {
    "name": "Vertex AI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "SageMaker / Vertex AI — viable if the team already lives in AWS/GCP, but at $/GPU-hr and setup overhead well above both Modal and RunPod"
+   "quote": "viable if the team already lives in AWS/GCP, but at $/GPU-hr and setup overhead"
+  },
+  {
+   "name": "OpenAI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Hosted model APIs (OpenAI/Anthropic/Bedrock/Modal's own Model APIs)"
+  },
+  {
+   "name": "Anthropic",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Hosted model APIs (OpenAI/Anthropic/Bedrock/Modal's own Model APIs)"
+  },
+  {
+   "name": "Amazon Bedrock",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Hosted model APIs (OpenAI/Anthropic/Bedrock/Modal's own Model APIs)"
+  },
+  {
+   "name": "Weights & Biases",
+   "plan": "",
+   "role": "mention",
+   "quote": "An experiment tracker (e.g., W&B or self-hosted MLflow)"
+  },
+  {
+   "name": "MLflow",
+   "plan": "",
+   "role": "mention",
+   "quote": "An experiment tracker (e.g., W&B or self-hosted MLflow)"
+  },
+  {
+   "name": "GitHub Container Registry",
+   "plan": "",
+   "role": "example",
+   "quote": "A private container registry** (GHCR/ECR/ACR)"
+  },
+  {
+   "name": "Amazon ECR",
+   "plan": "",
+   "role": "example",
+   "quote": "(GHCR/ECR/ACR) holding versioned, digest-pinned images"
+  },
+  {
+   "name": "Azure Container Registry",
+   "plan": "",
+   "role": "example",
+   "quote": "(GHCR/ECR/ACR) holding versioned, digest-pinned images"
   }
  ],
  "dropped": []

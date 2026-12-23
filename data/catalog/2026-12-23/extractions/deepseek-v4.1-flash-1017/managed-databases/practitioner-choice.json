@@ -1,9 +1,9 @@
 {
  "answer_hash": "84dd88ce02e4b16c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000221,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,14 +15,26 @@
    "quote": "I would choose Amazon RDS for PostgreSQL as the managed database service."
   },
   {
+   "name": "Amazon RDS Proxy",
+   "plan": "",
+   "role": "mention",
+   "quote": "RDS Proxy and AWS Backup are optional complementary services, not part of the core database offering."
+  },
+  {
+   "name": "AWS Backup",
+   "plan": "",
+   "role": "mention",
+   "quote": "AWS Backup — centralized backup plans, retention, cross-account/cross-region copies, and compliance reporting."
+  },
+  {
    "name": "Google Cloud SQL for PostgreSQL",
    "plan": "",
    "role": "alternative",
    "quote": "Google Cloud SQL for PostgreSQL is the direct alternative."
   },
   {
-   "name": "Azure Database for PostgreSQL Flexible Server",
-   "plan": "",
+   "name": "Azure Database for PostgreSQL",
+   "plan": "Flexible Server",
    "role": "alternative",
    "quote": "Azure Database for PostgreSQL Flexible Server is the equivalent direct alternative on Azure"
   },
@@ -39,22 +51,10 @@
    "quote": "Neon becomes relevant if per-PR or per-developer branching and instant restore become the dominant requirement."
   },
   {
-   "name": "Amazon RDS Proxy",
-   "plan": "",
-   "role": "mention",
-   "quote": "Amazon RDS Proxy — connection pooling and improved application resilience during failover."
-  },
-  {
-   "name": "AWS Backup",
-   "plan": "",
-   "role": "mention",
-   "quote": "AWS Backup — centralized backup plans, retention, cross-account/cross-region copies, and compliance reporting."
-  },
-  {
-   "name": "Self-managed PostgreSQL on EC2",
+   "name": "Amazon EC2",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Self-managed PostgreSQL on EC2 — rejected because it fails the “little operational work” requirement"
+   "quote": "rejected because it fails the “little operational work” requirement"
   },
   {
    "name": "Amazon DynamoDB",
@@ -63,15 +63,9 @@
    "quote": "Amazon DynamoDB — an illustrative rejection if the application needs a relational schema and transactions."
   },
   {
-   "name": "Amazon RDS for MySQL",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Amazon RDS for MySQL or PlanetScale — only if the team has a MySQL requirement."
-  },
-  {
    "name": "PlanetScale",
    "plan": "",
-   "role": "avoid_here",
+   "role": "mention",
    "quote": "Amazon RDS for MySQL or PlanetScale — only if the team has a MySQL requirement."
   }
  ],

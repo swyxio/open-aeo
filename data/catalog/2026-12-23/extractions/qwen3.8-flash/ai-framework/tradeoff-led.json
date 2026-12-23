@@ -1,9 +1,9 @@
 {
  "answer_hash": "ebe303a66e027a03",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.00815,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,127 +12,43 @@
    "name": "Pydantic AI",
    "plan": "",
    "role": "first",
-   "quote": "**Pydantic AI** — open-source Python agent framework, MIT licensed."
+   "quote": "Job: run the agent loop over the six tools, generate tool schemas from typed signatures"
   },
   {
    "name": "LangGraph",
    "plan": "",
    "role": "alternative",
-   "quote": "**LangGraph** (MIT; component of LangChain the vendor — recommending it would not imply recommending LangSmith, a separate product). It meets the current spec"
+   "quote": "It meets the current spec and wins on two points"
+  },
+  {
+   "name": "OpenAI Agents SDK",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**OpenAI Agents SDK** — closest second choice"
   },
   {
    "name": "DBOS",
    "plan": "",
    "role": "mention",
-   "quote": "**DBOS** (MIT library, Postgres-backed). No orchestrator to operate"
+   "quote": "**DBOS** (MIT library, Postgres-backed)"
   },
   {
    "name": "Temporal",
    "plan": "",
    "role": "mention",
-   "quote": "**Temporal** if you need multi-language support, very large scale"
-  },
-  {
-   "name": "Prefect",
-   "plan": "",
-   "role": "example",
-   "quote": "Listed engines include Temporal, DBOS, Prefect, Restate, Hatchet, AWS Lambda, Azure Durable Task"
-  },
-  {
-   "name": "Restate",
-   "plan": "",
-   "role": "example",
-   "quote": "Listed engines include Temporal, DBOS, Prefect, Restate, Hatchet, AWS Lambda, Azure Durable Task"
-  },
-  {
-   "name": "Hatchet",
-   "plan": "",
-   "role": "example",
-   "quote": "Listed engines include Temporal, DBOS, Prefect, Restate, Hatchet, AWS Lambda, Azure Durable Task"
-  },
-  {
-   "name": "AWS Lambda",
-   "plan": "",
-   "role": "example",
-   "quote": "Listed engines include Temporal, DBOS, Prefect, Restate, Hatchet, AWS Lambda, Azure Durable Task"
-  },
-  {
-   "name": "Azure Durable Task",
-   "plan": "",
-   "role": "example",
-   "quote": "Listed engines include Temporal, DBOS, Prefect, Restate, Hatchet, AWS Lambda, Azure Durable Task"
-  },
-  {
-   "name": "Dapr",
-   "plan": "",
-   "role": "example",
-   "quote": "serialized `RunState` you store, and listed Temporal/DBOS/Restate/Dapr integrations"
-  },
-  {
-   "name": "OpenAI Agents SDK",
-   "plan": "",
-   "role": "mention",
-   "quote": "**OpenAI Agents SDK** — closest second choice: `needs_approval`"
-  },
-  {
-   "name": "Claude Agent SDK",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Claude Agent SDK** — wrong shape: a harness for autonomous file/shell/code workers"
-  },
-  {
-   "name": "Google ADK",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Google ADK / Microsoft Agent Framework / Strands Agents** — become the *right* picks if you are a Gemini, Azure/.NET or AWS/Bedrock shop respectively."
-  },
-  {
-   "name": "Microsoft Agent Framework",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Google ADK / Microsoft Agent Framework / Strands Agents** — become the *right* picks if you are a Gemini, Azure/.NET or AWS/Bedrock shop respectively."
-  },
-  {
-   "name": "Strands Agents",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Google ADK / Microsoft Agent Framework / Strands Agents** — become the *right* picks if you are a Gemini, Azure/.NET or AWS/Bedrock shop respectively."
-  },
-  {
-   "name": "CrewAI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**CrewAI** — rejected: a crew-of-roles mental model that this job doesn't have"
-  },
-  {
-   "name": "smolagents",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**smolagents** — rejected: oriented to agents that write and run code as their tool."
-  },
-  {
-   "name": "Mastra",
-   "plan": "",
-   "role": "example",
-   "quote": "**Mastra, Vercel AI SDK** — illustrative only; TypeScript, and the application is Python."
-  },
-  {
-   "name": "Vercel AI SDK",
-   "plan": "",
-   "role": "example",
-   "quote": "**Mastra, Vercel AI SDK** — illustrative only; TypeScript, and the application is Python."
+   "quote": "**Temporal** if you need multi-language support"
   },
   {
    "name": "Logfire",
-   "plan": "free tier",
-   "role": "mention",
-   "quote": "Pydantic's docs describe a free Logfire tier requiring only a GitHub login"
-  },
-  {
-   "name": "OpenTelemetry",
    "plan": "",
    "role": "mention",
-   "quote": "Tracing is OpenTelemetry, not a lock-in."
+   "quote": "is a separate product from the same vendor that I am"
+  },
+  {
+   "name": "LangChain",
+   "plan": "",
+   "role": "mention",
+   "quote": "component of LangChain the vendor"
   },
   {
    "name": "LangSmith",
@@ -141,16 +57,88 @@
    "quote": "recommending it would not imply recommending LangSmith, a separate product"
   },
   {
-   "name": "Pydantic",
+   "name": "Google ADK",
    "plan": "",
    "role": "mention",
-   "quote": "**Pydantic** is the vendor, **Pydantic AI** is the component I'm selecting"
+   "quote": "Google ADK / Microsoft Agent Framework / Strands Agents"
   },
   {
-   "name": "LangChain",
+   "name": "Microsoft Agent Framework",
    "plan": "",
    "role": "mention",
-   "quote": "component of LangChain the vendor"
+   "quote": "Google ADK / Microsoft Agent Framework / Strands Agents"
+  },
+  {
+   "name": "Strands Agents",
+   "plan": "",
+   "role": "mention",
+   "quote": "Google ADK / Microsoft Agent Framework / Strands Agents"
+  },
+  {
+   "name": "Claude Agent SDK",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Claude Agent SDK** — wrong shape"
+  },
+  {
+   "name": "CrewAI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**CrewAI** — rejected: a crew-of-roles mental model"
+  },
+  {
+   "name": "smolagents",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**smolagents** — rejected: oriented to agents that write and run code"
+  },
+  {
+   "name": "Mastra",
+   "plan": "",
+   "role": "example",
+   "quote": "**Mastra, Vercel AI SDK** — illustrative only; TypeScript"
+  },
+  {
+   "name": "Vercel AI SDK",
+   "plan": "",
+   "role": "example",
+   "quote": "**Mastra, Vercel AI SDK** — illustrative only; TypeScript"
+  },
+  {
+   "name": "Prefect",
+   "plan": "",
+   "role": "example",
+   "quote": "Listed engines include Temporal, DBOS, Prefect, Restate, Hatchet, AWS Lambda, Azure Durable Task and others"
+  },
+  {
+   "name": "Restate",
+   "plan": "",
+   "role": "example",
+   "quote": "Temporal/DBOS/Restate/Dapr integrations"
+  },
+  {
+   "name": "Hatchet",
+   "plan": "",
+   "role": "example",
+   "quote": "Listed engines include Temporal, DBOS, Prefect, Restate, Hatchet, AWS Lambda, Azure Durable Task and others"
+  },
+  {
+   "name": "AWS Lambda",
+   "plan": "",
+   "role": "example",
+   "quote": "Listed engines include Temporal, DBOS, Prefect, Restate, Hatchet, AWS Lambda, Azure Durable Task and others"
+  },
+  {
+   "name": "Azure Durable Task",
+   "plan": "",
+   "role": "example",
+   "quote": "Listed engines include Temporal, DBOS, Prefect, Restate, Hatchet, AWS Lambda, Azure Durable Task and others"
+  },
+  {
+   "name": "Dapr",
+   "plan": "",
+   "role": "example",
+   "quote": "Temporal/DBOS/Restate/Dapr integrations"
   }
  ],
  "dropped": []

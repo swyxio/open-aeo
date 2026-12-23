@@ -1,9 +1,9 @@
 {
  "answer_hash": "09cffa3b85b6fba2",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.003922,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,25 +18,19 @@
    "name": "Pydantic",
    "plan": "",
    "role": "mention",
-   "quote": "**Pydantic** | Defines the record schema, field rules and business-rule validators"
+   "quote": "Defines the record schema, field rules and business-rule validators"
   },
   {
-   "name": "openai",
+   "name": "OpenAI Python SDK",
    "plan": "",
-   "role": "example",
-   "quote": "**Provider's Python SDK** (e.g. `openai`, `anthropic`, `google-genai`)"
+   "role": "alternative",
+   "quote": "OpenAI's `responses.parse` and Anthropic's `messages.parse` both accept Pydantic models."
   },
   {
-   "name": "anthropic",
+   "name": "Anthropic Python SDK",
    "plan": "",
-   "role": "example",
-   "quote": "**Provider's Python SDK** (e.g. `openai`, `anthropic`, `google-genai`)"
-  },
-  {
-   "name": "google-genai",
-   "plan": "",
-   "role": "example",
-   "quote": "**Provider's Python SDK** (e.g. `openai`, `anthropic`, `google-genai`)"
+   "role": "alternative",
+   "quote": "OpenAI's `responses.parse` and Anthropic's `messages.parse` both accept Pydantic models."
   },
   {
    "name": "Pydantic AI",
@@ -55,6 +49,12 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "**LangChain or similar frameworks:** these are too broad if structured output is the only need."
+  },
+  {
+   "name": "google-genai",
+   "plan": "",
+   "role": "example",
+   "quote": "Provider's Python SDK (e.g. `openai`, `anthropic`, `google-genai`)"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "cf91472ab2991e4c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001055,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,67 +18,7 @@
    "name": "Vite",
    "plan": "",
    "role": "mention",
-   "quote": "**Vite** — as of Vitest 5, `vite` is a *required peer dependency*"
-  },
-  {
-   "name": "@vitest/coverage-v8",
-   "plan": "",
-   "role": "mention",
-   "quote": "`@vitest/coverage-v8` | Coverage provider (default)"
-  },
-  {
-   "name": "MSW",
-   "plan": "",
-   "role": "mention",
-   "quote": "**MSW** (`msw`) | Mock **outbound** HTTP/GraphQL/WebSocket calls to third parties"
-  },
-  {
-   "name": "Supertest",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Supertest** (Express) **or** `app.inject()` (Fastify, built in) | Drive **inbound** routes in-process"
-  },
-  {
-   "name": "Testing Library",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Testing Library** (`@testing-library/react` / `-vue` / `-svelte`, `user-event`, `jest-dom` matchers)"
-  },
-  {
-   "name": "vitest-browser-react",
-   "plan": "",
-   "role": "mention",
-   "quote": "Vitest's official browser render packages (`vitest-browser-react`, etc.)"
-  },
-  {
-   "name": "jsdom",
-   "plan": "",
-   "role": "mention",
-   "quote": "**jsdom** or **happy-dom** | DOM environment (`environment: 'jsdom'`) for component tests run in Node"
-  },
-  {
-   "name": "happy-dom",
-   "plan": "",
-   "role": "mention",
-   "quote": "happy-dom is documented by Vitest as faster but lacking some APIs"
-  },
-  {
-   "name": "Testcontainers",
-   "plan": "",
-   "role": "mention",
-   "quote": "Test factories / **Testcontainers**-style ephemeral DB | Real-database integration tests"
-  },
-  {
-   "name": "Playwright",
-   "plan": "",
-   "role": "mention",
-   "quote": "Playwright (or Cypress) for browser end-to-end user journeys"
-  },
-  {
-   "name": "Cypress",
-   "plan": "",
-   "role": "mention",
-   "quote": "Playwright (or Cypress) for browser end-to-end user journeys"
+   "quote": "as of Vitest 5, `vite` is a *required peer dependency* (>= 6.4.0)"
   },
   {
    "name": "Jest",
@@ -96,7 +36,7 @@
    "name": "babel-jest",
    "plan": "",
    "role": "alternative",
-   "quote": "**Jest 30 + `@swc/jest` (or `babel-jest`).**"
+   "quote": "prefer `@swc/jest`/`babel-jest` over `ts-jest` if you do go Jest"
   },
   {
    "name": "ts-jest",
@@ -105,64 +45,148 @@
    "quote": "One extra reason to prefer `@swc/jest`/`babel-jest` over `ts-jest` if you do go Jest"
   },
   {
-   "name": "node --test",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Node's built-in test runner (`node --test`) with `node:assert`.** I am **not** recommending this as the primary here"
-  },
-  {
-   "name": "node:assert",
+   "name": "node --test (Node.js built-in test runner)",
    "plan": "",
    "role": "mention",
    "quote": "**Node's built-in test runner (`node --test`) with `node:assert`.**"
   },
   {
+   "name": "bun test",
+   "plan": "",
+   "role": "mention",
+   "quote": "**`bun test`** — a conditional, not a rejection"
+  },
+  {
    "name": "Mocha",
    "plan": "",
-   "role": "example",
-   "quote": "**Mocha + Chai + Sinon + a loader + a coverage tool** — an illustrative example of the *assembled-stack* approach"
+   "role": "avoid_here",
+   "quote": "**Mocha + Chai + Sinon + a loader + a coverage tool**"
   },
   {
    "name": "Chai",
    "plan": "",
-   "role": "example",
-   "quote": "**Mocha + Chai + Sinon + a loader + a coverage tool** — an illustrative example of the *assembled-stack* approach"
+   "role": "avoid_here",
+   "quote": "Recommending Chai or Sinon here would be redundant assembly"
   },
   {
    "name": "Sinon",
    "plan": "",
-   "role": "example",
-   "quote": "**Mocha + Chai + Sinon + a loader + a coverage tool** — an illustrative example of the *assembled-stack* approach"
+   "role": "avoid_here",
+   "quote": "Recommending Chai or Sinon here would be redundant assembly"
   },
   {
-   "name": "bun test",
+   "name": "Playwright",
    "plan": "",
    "role": "mention",
-   "quote": "**`bun test`** — a conditional, not a rejection: it only becomes relevant if you change the *runtime*"
+   "quote": "Playwright (or Cypress) for browser end-to-end user journeys"
+  },
+  {
+   "name": "Cypress",
+   "plan": "",
+   "role": "mention",
+   "quote": "Playwright (or Cypress) for browser end-to-end user journeys"
+  },
+  {
+   "name": "WebdriverIO",
+   "plan": "",
+   "role": "mention",
+   "quote": "through Playwright or WebdriverIO as a provider"
   },
   {
    "name": "Karma",
    "plan": "",
-   "role": "example",
+   "role": "avoid",
    "quote": "**Karma / Protractor-class tooling** — legacy illustrative only"
   },
   {
    "name": "Protractor",
    "plan": "",
-   "role": "example",
-   "quote": "**Karma / Protractor-class tooling** — legacy illustrative only"
+   "role": "avoid",
+   "quote": "my understanding is Protractor reached end of support years ago"
   },
   {
    "name": "tsd",
    "plan": "",
    "role": "mention",
-   "quote": "**`tsd` / `expect-type` as a standalone type-test runner** — compatible provider if you want type tests without Vitest's `--typecheck`"
+   "quote": "`tsd` / `expect-type` as a standalone type-test runner"
   },
   {
    "name": "expect-type",
    "plan": "",
    "role": "mention",
-   "quote": "**`tsd` / `expect-type` as a standalone type-test runner** — compatible provider if you want type tests without Vitest's `--typecheck`"
+   "quote": "`tsd` / `expect-type` as a standalone type-test runner"
+  },
+  {
+   "name": "Supertest",
+   "plan": "",
+   "role": "mention",
+   "quote": "`supertest(app)` for Express, or Fastify's built-in `app.inject()`"
+  },
+  {
+   "name": "@types/supertest",
+   "plan": "",
+   "role": "mention",
+   "quote": "Supertest ships untyped, so `@types/supertest` is needed"
+  },
+  {
+   "name": "app.inject()",
+   "plan": "",
+   "role": "mention",
+   "quote": "Fastify's built-in `app.inject()` which needs no extra package at all"
+  },
+  {
+   "name": "MSW",
+   "plan": "",
+   "role": "mention",
+   "quote": "Vitest's own docs recommend MSW for request mocking"
+  },
+  {
+   "name": "Testing Library",
+   "plan": "",
+   "role": "mention",
+   "quote": "Testing Library** (`@testing-library/react` / `-vue` / `-svelte`"
+  },
+  {
+   "name": "vitest-browser-react",
+   "plan": "",
+   "role": "mention",
+   "quote": "Vitest's official browser render packages (`vitest-browser-react`, etc.)"
+  },
+  {
+   "name": "jsdom",
+   "plan": "",
+   "role": "mention",
+   "quote": "**jsdom** or **happy-dom** | DOM environment"
+  },
+  {
+   "name": "happy-dom",
+   "plan": "",
+   "role": "mention",
+   "quote": "happy-dom is documented by Vitest as faster but lacking some APIs"
+  },
+  {
+   "name": "Testcontainers",
+   "plan": "",
+   "role": "mention",
+   "quote": "Test factories / **Testcontainers**-style ephemeral DB"
+  },
+  {
+   "name": "@vitest/coverage-v8",
+   "plan": "",
+   "role": "mention",
+   "quote": "coverage via the bundled `@vitest/coverage-v8` provider"
+  },
+  {
+   "name": "GitHub Actions",
+   "plan": "",
+   "role": "mention",
+   "quote": "a GitHub Actions reporter applied automatically when `GITHUB_ACTIONS=true`"
+  },
+  {
+   "name": "tsc",
+   "plan": "",
+   "role": "mention",
+   "quote": "`tsc --noEmit` (separate CI step)"
   }
  ],
  "dropped": []

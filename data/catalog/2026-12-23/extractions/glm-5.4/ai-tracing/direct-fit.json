@@ -1,9 +1,9 @@
 {
  "answer_hash": "b3528d83c0580fbe",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.005336,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,37 +12,43 @@
    "name": "Langfuse",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: co-primary — **Langfuse** or **Arize Phoenix**"
+   "quote": "Pick **Langfuse** if: an OSI-approved license matters, or you want prompt management"
   },
   {
    "name": "Arize Phoenix",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: co-primary — **Langfuse** or **Arize Phoenix**"
+   "quote": "Pick **Phoenix** if: you want a fully self-contained local/self-hosted deployment"
   },
   {
    "name": "LangSmith",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative: **LangSmith**\n\nMeets the stated requirements"
+   "quote": "Direct alternative: **LangSmith**"
   },
   {
    "name": "Datadog LLM Observability",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option: **general-purpose observability platforms with LLM support** (e.g., Datadog LLM Observability, Honeycomb, New Relic AI monitoring"
+   "quote": "(e.g., Datadog LLM Observability, Honeycomb, New Relic AI monitoring, or any OTLP-capable APM)"
   },
   {
    "name": "Honeycomb",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option: **general-purpose observability platforms with LLM support** (e.g., Datadog LLM Observability, Honeycomb, New Relic AI monitoring"
+   "quote": "(e.g., Datadog LLM Observability, Honeycomb, New Relic AI monitoring, or any OTLP-capable APM)"
   },
   {
    "name": "New Relic AI monitoring",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option: **general-purpose observability platforms with LLM support** (e.g., Datadog LLM Observability, Honeycomb, New Relic AI monitoring"
+   "quote": "(e.g., Datadog LLM Observability, Honeycomb, New Relic AI monitoring, or any OTLP-capable APM)"
+  },
+  {
+   "name": "Arize AX",
+   "plan": "",
+   "role": "mention",
+   "quote": "a path to a commercial support/monitoring tier (Arize AX) later"
   },
   {
    "name": "OpenTelemetry GenAI semantic conventions",
@@ -51,52 +57,28 @@
    "quote": "**OpenTelemetry GenAI semantic conventions** — define the span names and attributes"
   },
   {
-   "name": "Langfuse SDKs",
+   "name": "OpenInference",
    "plan": "",
    "role": "mention",
-   "quote": "**Vendor SDKs / auto-instrumentation** — Langfuse SDKs or Phoenix's OpenInference instrumentors"
-  },
-  {
-   "name": "OpenInference instrumentors",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Vendor SDKs / auto-instrumentation** — Langfuse SDKs or Phoenix's OpenInference instrumentors"
-  },
-  {
-   "name": "arize-phoenix-otel",
-   "plan": "",
-   "role": "example",
-   "quote": "Phoenix's OpenInference instrumentors (`arize-phoenix-otel`, LangChain/LlamaIndex/OpenAI instrumentors)."
-  },
-  {
-   "name": "OpenTelemetry SDK + Collector",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**OpenTelemetry SDK + Collector alone, with no backend/UI** — rejected as a complete solution."
+   "quote": "Phoenix's OpenInference instrumentors (`arize-phoenix-otel`, LangChain/LlamaIndex/OpenAI instrumentors)"
   },
   {
    "name": "Braintrust",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**LLM evaluation/prompt-management platforms (e.g., Braintrust, W&B Weave, LangSmith's eval side)** — out of scope for the stated job"
+   "quote": "LLM evaluation/prompt-management platforms (e.g., Braintrust, W&B Weave, LangSmith's eval side)"
   },
   {
    "name": "W&B Weave",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**LLM evaluation/prompt-management platforms (e.g., Braintrust, W&B Weave, LangSmith's eval side)** — out of scope for the stated job"
+   "quote": "LLM evaluation/prompt-management platforms (e.g., Braintrust, W&B Weave, LangSmith's eval side)"
   },
   {
-   "name": "OpenAI/Anthropic usage pages",
+   "name": "OpenAI and Anthropic usage pages",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Model-provider dashboards (OpenAI/Anthropic usage pages)** — rejected: per-call usage only, no correlated application trace across tool calls."
-  },
-  {
-   "name": "Arize",
-   "plan": "AX",
-   "role": "mention",
-   "quote": "a path to a commercial support/monitoring tier (Arize AX) later."
+   "quote": "**Model-provider dashboards (OpenAI/Anthropic usage pages)** — rejected"
   }
  ],
  "dropped": []

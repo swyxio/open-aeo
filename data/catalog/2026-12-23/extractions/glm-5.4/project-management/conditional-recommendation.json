@@ -1,67 +1,57 @@
 {
  "answer_hash": "37b98a68e566a90a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.00069,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Jira Software Cloud",
+   "name": "Jira Cloud",
    "plan": "Standard",
    "role": "first",
-   "quote": "Preferred candidate: Jira Software Cloud, Standard plan, with the 20 engineers as paid members"
+   "quote": "Preferred candidate: Jira Software Cloud, Standard plan, with the 20 engineers as paid members and the 10 nontechnical collaborators as guests."
   },
   {
    "name": "Linear",
    "plan": "Basic",
-   "role": "alternative",
-   "quote": "Direct alternative that meets the current requirements"
-  },
-  {
-   "name": "Linear",
-   "plan": "Business",
-   "role": "alternative",
-   "quote": "Business, $16 per user per month billed yearly"
+   "role": "first",
+   "quote": "I cannot separate Jira Standard and Linear Basic on the stated information."
   },
   {
    "name": "GitHub Issues and Projects",
    "plan": "Free",
    "role": "mention",
-   "quote": "If the company's code already lives on GitHub, this covers issues and projects at $0"
+   "quote": "If the company's code already lives on GitHub, this covers issues and projects at $0."
   },
   {
    "name": "Asana",
    "plan": "Starter",
    "role": "mention",
-   "quote": "This becomes the primary choice if cross-team status and timeline planning for nontechnical people matter more"
+   "quote": "This becomes the primary choice if cross-team status and timeline planning for nontechnical people matter more than engineering issue tracking."
   },
   {
    "name": "ClickUp",
    "plan": "Unlimited",
    "role": "mention",
-   "quote": "This becomes relevant if you want one tool that also includes docs, chat and dashboards"
+   "quote": "This becomes relevant if you want one tool that also includes docs, chat and dashboards."
   },
   {
-   "name": "Jira",
-   "plan": "Premium",
-   "role": "mention",
-   "quote": "Switch to these if you need advanced roadmaps, cross-project planning, private teams or guests"
-  },
+   "name": "Plane",
+   "plan": "Community Edition",
+   "role": "avoid_here",
+   "quote": "Self-hosted Plane Community Edition. It is free with unlimited users, but it shifts cost to infrastructure and maintenance"
+  }
+ ],
+ "dropped": [
   {
    "name": "Monday.com Work Management",
    "plan": "Basic",
    "role": "avoid_here",
-   "quote": "This makes Basic a poor fit for cross-team status"
-  },
-  {
-   "name": "Plane Community Edition",
-   "plan": "",
-   "role": "mention",
-   "quote": "This is relevant only if the company wants self-hosting"
+   "quote": "Monday.com Work Management Basic. Basic lacks timeline views, automations and integrations",
+   "why": "quote not found in answer"
   }
- ],
- "dropped": []
+ ]
 }

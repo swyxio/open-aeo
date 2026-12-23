@@ -1,48 +1,24 @@
 {
  "answer_hash": "c87e462a35aaa7f0",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00041,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Labelbox Platform",
-   "plan": "Starter",
-   "role": "first",
-   "quote": "Labelbox Platform (software subscription) + Labelbox Labeling Services"
-  },
-  {
    "name": "Labelbox Labeling Services",
    "plan": "",
    "role": "first",
-   "quote": "Labelbox Labeling Services (managed expert labor and QC)"
-  },
-  {
-   "name": "Alignerr Services",
-   "plan": "",
-   "role": "first",
-   "quote": "Alignerr Services (curated expert AI trainers)"
-  },
-  {
-   "name": "Standard Services",
-   "plan": "",
-   "role": "first",
-   "quote": "Standard Services (on-demand labelers, \"cost-effective… standard CV, NLP and multilingual\")"
+   "quote": "Labelbox Labeling Services (job: experts + QC)"
   },
   {
    "name": "iMerit",
    "plan": "",
    "role": "alternative",
-   "quote": "iMerit (an EXL company) — Ango Hub platform plus managed delivery"
-  },
-  {
-   "name": "Ango Hub",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Ango Hub platform plus managed delivery"
+   "quote": "iMerit (an EXL company) — Ango Hub platform plus managed delivery."
   },
   {
    "name": "Surge AI",
@@ -57,20 +33,14 @@
    "quote": "Mercor (or Alignerr Connect, Labelbox's hire-your-own-experts channel)"
   },
   {
-   "name": "Alignerr Connect",
-   "plan": "",
-   "role": "mention",
-   "quote": "Alignerr Connect, Labelbox's hire-your-own-experts channel"
-  },
-  {
    "name": "Prodigy",
    "plan": "",
    "role": "mention",
    "quote": "Prodigy ($390 personal / $490 per seat, 5-seat pack ≈ $2,450)"
   },
   {
-   "name": "Label Studio Community",
-   "plan": "",
+   "name": "Label Studio",
+   "plan": "Community",
    "role": "mention",
    "quote": "Label Studio Community (free, Apache-2.0)"
   },
@@ -87,41 +57,37 @@
    "quote": "AWS SageMaker Ground Truth — a legitimate hybrid if you want to stay in AWS"
   },
   {
-   "name": "CVAT",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "CVAT, Roboflow, Prodigy, Label Studio, Kili: this is the exact category error"
-  },
-  {
-   "name": "Roboflow",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "CVAT, Roboflow, Prodigy, Label Studio, Kili: this is the exact category error"
-  },
-  {
-   "name": "Label Studio",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "CVAT, Roboflow, Prodigy, Label Studio, Kili: this is the exact category error"
-  },
-  {
-   "name": "Kili",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "CVAT, Roboflow, Prodigy, Label Studio, Kili: this is the exact category error"
-  },
-  {
    "name": "Scale AI",
    "plan": "",
    "role": "avoid_here",
    "quote": "Scale AI — no published price, quote-only"
   },
   {
-   "name": "Mechanical Turk",
+   "name": "CVAT",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Using Ground Truth + MTurk for the whole job — illustrative of cheap ≠ expert"
+   "quote": "Software-only products as the answer — CVAT, Roboflow, Prodigy, Label Studio, Kili: this is the exact category error"
+  },
+  {
+   "name": "Roboflow",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Software-only products as the answer — CVAT, Roboflow, Prodigy, Label Studio, Kili: this is the exact category error"
+  },
+  {
+   "name": "Kili",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Software-only products as the answer — CVAT, Roboflow, Prodigy, Label Studio, Kili: this is the exact category error"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Labelbox Platform",
+   "plan": "Starter",
+   "role": "first",
+   "quote": "Labelbox Platform (software subscription) + Labelbox Labeling Services, with the volume split between a Standard Services bulk tier",
+   "why": "quote not found in answer"
+  }
+ ]
 }

@@ -1,18 +1,24 @@
 {
  "answer_hash": "8bded5c71f9d8d7f",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000363,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Render Web Service",
-   "plan": "",
+   "name": "Render",
+   "plan": "Web Service",
    "role": "first",
    "quote": "Preferred candidate: Render Web Service (Node.js runtime, falling back to its Docker runtime if needed)."
+  },
+  {
+   "name": "Render managed PostgreSQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "Render also sells a managed PostgreSQL service."
   },
   {
    "name": "Railway",
@@ -30,13 +36,19 @@
    "name": "Google Cloud Run",
    "plan": "",
    "role": "mention",
-   "quote": "Google Cloud Run or ECS Express Mode: see the App Runner entry below for ECS."
+   "quote": "Google Cloud Run or ECS Express Mode"
+  },
+  {
+   "name": "AWS App Runner",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "AWS App Runner: it would have suited this job well (source-to-URL deployment with managed Node.js runtimes)"
   },
   {
    "name": "Amazon ECS Express Mode",
    "plan": "",
    "role": "mention",
-   "quote": "AWS's recommended replacement is Amazon ECS Express Mode, which provisions an ECS on Fargate service"
+   "quote": "AWS's recommended replacement is Amazon ECS Express Mode"
   },
   {
    "name": "Fly.io",
@@ -48,28 +60,14 @@
    "name": "Vercel",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Vercel or Netlify functions: suitable only if the app is rebuilt as static front end plus short serverless functions."
+   "quote": "Vercel or Netlify functions: suitable only if the app is rebuilt as static front end"
   },
   {
-   "name": "Netlify functions",
+   "name": "Netlify",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Vercel or Netlify functions: suitable only if the app is rebuilt as static front end plus short serverless functions."
-  },
-  {
-   "name": "Render managed PostgreSQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "Render also sells a managed PostgreSQL service. It is a complementary component"
+   "quote": "Vercel or Netlify functions: suitable only if the app is rebuilt as static front end"
   }
  ],
- "dropped": [
-  {
-   "name": "AWS App Runner",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "AWS App Runner: it would have suited this job well ... but AWS states that it \"is no longer open to new customers\"",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

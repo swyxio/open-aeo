@@ -1,9 +1,9 @@
 {
  "answer_hash": "ed5eb8ba03523ae7",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.002631,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,139 +12,229 @@
    "name": "Base UI",
    "plan": "",
    "role": "first",
-   "quote": "Base UI is an unstyled React component library — MIT-licensed, from the team behind Radix, Floating UI and Material UI, maintained by MUI."
+   "quote": "Primary choice: Base UI as the primitive layer, shadcn/ui as the styled layer"
   },
   {
    "name": "shadcn/ui",
    "plan": "",
    "role": "first",
-   "quote": "shadcn/ui is not a dependency in the usual sense: its CLI copies component source — markup, Tailwind classes, CVA variants — into your repo."
-  },
-  {
-   "name": "Tailwind CSS",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Tailwind is a styling tool, so it is a separate selection serving a separate job: design tokens and utility classes."
+   "quote": "so I'm naming both as co-primary rather than pretending shadcn/ui is a dependency"
   },
   {
    "name": "React Hook Form",
    "plan": "",
    "role": "first",
-   "quote": "For the forms lane I am recommending **React Hook Form with Zod via `@hookform/resolvers`** as the default"
+   "quote": "Forms: React Hook Form + Zod as the primary"
   },
   {
    "name": "Zod",
    "plan": "",
    "role": "first",
-   "quote": "For the forms lane I am recommending **React Hook Form with Zod via `@hookform/resolvers`** as the default"
+   "quote": "Forms: React Hook Form + Zod as the primary"
+  },
+  {
+   "name": "@hookform/resolvers",
+   "plan": "",
+   "role": "mention",
+   "quote": "React Hook Form with Zod via `@hookform/resolvers`"
+  },
+  {
+   "name": "Tailwind CSS",
+   "plan": "",
+   "role": "mention",
+   "quote": "Tailwind is a styling tool, so it is a separate selection serving a separate job"
+  },
+  {
+   "name": "Tailwind Plus",
+   "plan": "",
+   "role": "mention",
+   "quote": "Tailwind Plus is the paid arm"
   },
   {
    "name": "TanStack Form",
    "plan": "",
-   "role": "alternative",
-   "quote": "with **TanStack Form v1** as the conditional pick"
-  },
-  {
-   "name": "TanStack Table",
-   "plan": "",
    "role": "mention",
-   "quote": "**TanStack Table v9** (stable 4 Aug 2026, MIT, headless) plus **TanStack Virtual** if rows get long"
-  },
-  {
-   "name": "TanStack Virtual",
-   "plan": "",
-   "role": "mention",
-   "quote": "**TanStack Table v9** (stable 4 Aug 2026, MIT, headless) plus **TanStack Virtual** if rows get long"
-  },
-  {
-   "name": "AG Grid Community",
-   "plan": "",
-   "role": "mention",
-   "quote": "**AG Grid Community** (MIT)."
-  },
-  {
-   "name": "AG Grid Enterprise",
-   "plan": "",
-   "role": "mention",
-   "quote": "that is **AG Grid Enterprise**, a paid perpetual licence shown in vendor pricing excerpts at **$999 per developer**"
+   "quote": "Choose TanStack Form instead if:"
   },
   {
    "name": "React Aria Components",
    "plan": "",
    "role": "alternative",
-   "quote": "This is a **direct alternative, not a conditional one** — it meets today's requirements and would be a defensible primary choice."
+   "quote": "Direct alternative: React Aria Components (Adobe)"
   },
   {
    "name": "Material UI",
    "plan": "",
-   "role": "mention",
-   "quote": "Material UI v9 (free, MIT, 40+ components) with MUI X paid tiers for Data Grid, Charts, Tree View and Date/Time Pickers"
+   "role": "alternative",
+   "quote": "Material UI v9 (free, MIT, 40+ components)"
   },
   {
    "name": "MUI X",
-   "plan": "Pro",
+   "plan": "Pro/Premium",
    "role": "mention",
-   "quote": "with MUI X paid tiers for Data Grid, Charts, Tree View and Date/Time Pickers — pricing shown on MUI's page as Pro $299/year/dev"
-  },
-  {
-   "name": "MUI X",
-   "plan": "Premium",
-   "role": "mention",
-   "quote": "Premium $599/year/dev, Enterprise $1,399/year/dev with a 15-seat minimum"
-  },
-  {
-   "name": "MUI X",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "Premium $599/year/dev, Enterprise $1,399/year/dev with a 15-seat minimum"
+   "quote": "with MUI X paid tiers for Data Grid, Charts, Tree View and Date/Time Pickers"
   },
   {
    "name": "Ant Design",
    "plan": "",
    "role": "example",
-   "quote": "Ant Design, Mantine and Chakra/HeroUI sit in the same \"styled suite\" class"
+   "quote": "Ant Design, Mantine and Chakra/HeroUI sit in the same"
   },
   {
    "name": "Mantine",
    "plan": "",
    "role": "example",
-   "quote": "Ant Design, Mantine and Chakra/HeroUI sit in the same \"styled suite\" class"
+   "quote": "Ant Design, Mantine and Chakra/HeroUI sit in the same"
   },
   {
-   "name": "Chakra",
+   "name": "Chakra UI",
    "plan": "",
    "role": "example",
-   "quote": "Ant Design, Mantine and Chakra/HeroUI sit in the same \"styled suite\" class"
+   "quote": "Ant Design, Mantine and Chakra/HeroUI sit in the same"
   },
   {
    "name": "HeroUI",
    "plan": "",
    "role": "example",
-   "quote": "Ant Design, Mantine and Chakra/HeroUI sit in the same \"styled suite\" class"
+   "quote": "Ant Design, Mantine and Chakra/HeroUI sit in the same"
   },
   {
-   "name": "UI SDK",
+   "name": "Park UI",
    "plan": "",
-   "role": "mention",
-   "quote": "Vercel's **UI SDK** (shadcn's newer project, Vercel Labs) — the comparison lists it at 0.1.0-beta.2, React 19 only, not stable"
+   "role": "example",
+   "quote": "Mantine, Chakra, Ant Design, HeroUI and Park UI current status"
   },
   {
    "name": "Radix UI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "But for a *new* project I'd not start there on the stated needs: 30 components, no combobox or date picker"
+   "quote": "**Radix UI** is the most tempting wrong answer"
+  },
+  {
+   "name": "Vercel UI SDK",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Vercel's **UI SDK** (shadcn's newer project, Vercel Labs)"
   },
   {
    "name": "Headless UI",
    "plan": "",
-   "role": "example",
+   "role": "avoid_here",
    "quote": "Headless UI (component set too small for dialogs, menus, tables and pickers together)"
+  },
+  {
+   "name": "MUI Base",
+   "plan": "",
+   "role": "avoid",
+   "quote": "MUI Base is deprecated in its favour"
   },
   {
    "name": "Formik",
    "plan": "",
    "role": "example",
-   "quote": "Formik (one secondary source describes it as unmaintained — **not verified**; irrelevant either way since it predates modern TS inference)"
+   "quote": "Formik (one secondary source describes it as unmaintained"
+  },
+  {
+   "name": "shadcn-table",
+   "plan": "",
+   "role": "example",
+   "quote": "`shadcn-table` and `shadcn-form`-style community registries"
+  },
+  {
+   "name": "React Stately",
+   "plan": "",
+   "role": "mention",
+   "quote": "its own state layer, React Stately, and more explicit DOM ownership"
+  },
+  {
+   "name": "TanStack Table",
+   "plan": "",
+   "role": "mention",
+   "quote": "TanStack Table v9 moved its state engine onto TanStack Store"
+  },
+  {
+   "name": "TanStack Virtual",
+   "plan": "",
+   "role": "mention",
+   "quote": "plus **TanStack Virtual** if rows get long"
+  },
+  {
+   "name": "TanStack Store",
+   "plan": "",
+   "role": "mention",
+   "quote": "moved its state engine onto TanStack Store"
+  },
+  {
+   "name": "AG Grid",
+   "plan": "Community",
+   "role": "mention",
+   "quote": "**AG Grid Community** (MIT)"
+  },
+  {
+   "name": "AG Charts",
+   "plan": "",
+   "role": "mention",
+   "quote": "(bundle with AG Charts $1,498)"
+  },
+  {
+   "name": "TanStack Query",
+   "plan": "",
+   "role": "mention",
+   "quote": "React Hook Form's current version, maintenance health and resolver ecosystem; TanStack Query's current version"
+  },
+  {
+   "name": "Next.js",
+   "plan": "",
+   "role": "mention",
+   "quote": "Next.js or another RSC setup means client boundaries around every interactive component"
+  },
+  {
+   "name": "Vite",
+   "plan": "",
+   "role": "example",
+   "quote": "Next.js vs Vite vs another meta-framework"
+  },
+  {
+   "name": "React Router",
+   "plan": "",
+   "role": "example",
+   "quote": "client-side (React Router / TanStack Router)"
+  },
+  {
+   "name": "TanStack Router",
+   "plan": "",
+   "role": "example",
+   "quote": "client-side (React Router / TanStack Router)"
+  },
+  {
+   "name": "Redux",
+   "plan": "",
+   "role": "example",
+   "quote": "Adding Redux/Zustand-class client state is where small teams create"
+  },
+  {
+   "name": "Zustand",
+   "plan": "",
+   "role": "example",
+   "quote": "Adding Redux/Zustand-class client state is where small teams create"
+  },
+  {
+   "name": "Valibot",
+   "plan": "",
+   "role": "example",
+   "quote": "Zod 4 / Valibot / ArkType"
+  },
+  {
+   "name": "ArkType",
+   "plan": "",
+   "role": "example",
+   "quote": "Zod 4 / Valibot / ArkType"
+  },
+  {
+   "name": "CSS Modules",
+   "plan": "",
+   "role": "mention",
+   "quote": "Base UI + your own CSS Modules"
   }
  ],
  "dropped": []

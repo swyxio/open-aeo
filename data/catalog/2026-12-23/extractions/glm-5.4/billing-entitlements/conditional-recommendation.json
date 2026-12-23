@@ -1,9 +1,9 @@
 {
  "answer_hash": "8d1ddad1f1699eff",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000269,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,25 @@
    "name": "Lago",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: Lago as the billing and entitlement product."
+   "quote": "Primary choice: Lago** as the billing and entitlement product."
+  },
+  {
+   "name": "Metronome",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Metronome (a direct alternative): Stripe's own documentation calls it"
+  },
+  {
+   "name": "Orb",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Orb (a direct alternative, partly verified)"
+  },
+  {
+   "name": "Stripe Billing",
+   "plan": "Billing Meters",
+   "role": "mention",
+   "quote": "Stripe Billing with Billing Meters (a conditional option)"
   },
   {
    "name": "Stripe Invoicing",
@@ -21,40 +39,34 @@
    "quote": "Stripe Invoicing is a documented option for this kind of stack"
   },
   {
-   "name": "Metronome",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Metronome (a direct alternative): Stripe's own documentation calls it its primary usage-based billing platform"
-  },
-  {
-   "name": "Orb",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Orb (a direct alternative, partly verified): its pricing page lists Orb Invoicing"
-  },
-  {
-   "name": "Stripe Billing",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Stripe Billing with Billing Meters (a conditional option): it covers metering, invoicing and entitlements"
-  },
-  {
    "name": "Maxio",
    "plan": "",
-   "role": "alternative",
-   "quote": "Maxio (a conditional option): oriented to B2B SaaS finance (revenue recognition, accounts receivable)."
+   "role": "mention",
+   "quote": "Maxio (a conditional option): oriented to B2B SaaS finance"
   },
   {
-   "name": "Stigg",
+   "name": "Adyen",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Stigg and similar entitlement or feature-gating tools (rejected as the solution): an entitlement product is not a billing engine."
+   "role": "mention",
+   "quote": "with Stripe, Adyen or GoCardless as the payment connection"
+  },
+  {
+   "name": "GoCardless",
+   "plan": "",
+   "role": "mention",
+   "quote": "with Stripe, Adyen or GoCardless as the payment connection"
   },
   {
    "name": "OpenMeter",
    "plan": "",
    "role": "example",
-   "quote": "Lago with OpenMeter (illustrative only): an example of metering or entitlement components paired with a billing engine."
+   "quote": "Lago with OpenMeter (illustrative only): an example of metering or entitlement components"
+  },
+  {
+   "name": "Stigg",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Stigg and similar entitlement or feature-gating tools (rejected as the solution)"
   }
  ],
  "dropped": []

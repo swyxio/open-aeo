@@ -1,9 +1,9 @@
 {
  "answer_hash": "0b41d86ea6891bc7",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00031,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -19,6 +19,12 @@
    "plan": "",
    "role": "alternative",
    "quote": "UCSF Health Written Remote Second Opinion, powered by Summus"
+  },
+  {
+   "name": "Summus",
+   "plan": "",
+   "role": "mention",
+   "quote": "Summus is the intermediary platform for the UCSF-branded opinion"
   },
   {
    "name": "Teladoc Medical Experts",
@@ -57,29 +63,33 @@
    "quote": "Illustrative/rejected: \"a Mayo Clinic online second opinion.\""
   },
   {
+   "name": "LA Patient Advocates",
+   "plan": "",
+   "role": "mention",
+   "quote": "LA Patient Advocates"
+  }
+ ],
+ "dropped": [
+  {
    "name": "Patient Advocate Foundation",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Different job — do not buy for this purpose: insurance-denial and utilization-review appeal help"
+   "quote": "insurance-denial and utilization-review appeal help (e.g., Patient Advocate Foundation",
+   "why": "quote not found in answer"
   },
   {
    "name": "BellWell Health",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Combination, not a single solution: a private patient advocate"
+   "role": "mention",
+   "quote": "e.g., BellWell Health, California; Lifeline Patient Advocates",
+   "why": "quote not found in answer"
   },
   {
    "name": "Lifeline Patient Advocates",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Lifeline Patient Advocates"
-  },
-  {
-   "name": "LA Patient Advocates",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "LA Patient Advocates"
+   "role": "mention",
+   "quote": "e.g., BellWell Health, California; Lifeline Patient Advocates",
+   "why": "quote not found in answer"
   }
- ],
- "dropped": []
+ ]
 }

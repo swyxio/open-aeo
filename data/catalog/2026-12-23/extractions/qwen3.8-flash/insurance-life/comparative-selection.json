@@ -1,9 +1,9 @@
 {
  "answer_hash": "092c252257336f9a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000599,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Zander Insurance",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: Zander Insurance (Jeffrey J. Zander / JJZ Insurance Agency, Nashville) as the broker to investigate"
+   "quote": "Zander Insurance (Jeffrey J. Zander / JJZ Insurance Agency, Nashville) as the broker to investigate"
   },
   {
    "name": "SelectQuote",
@@ -24,19 +24,25 @@
    "name": "Banner Life",
    "plan": "",
    "role": "mention",
-   "quote": "Banner Life named only as the leading candidate issuer whose fit I have not verified"
+   "quote": "Banner Life Insurance Company. It is the recurring top pick for California term"
   },
   {
    "name": "Ethos",
    "plan": "",
    "role": "mention",
-   "quote": "Ethos becomes relevant only if (a) an exam is objectionable"
+   "quote": "Ethos — producer/insurtech, not an underwriter (conditional option, only if requirements change)"
+  },
+  {
+   "name": "Haven Life",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Haven Life is no longer accepting new applications"
   },
   {
    "name": "State Farm",
    "plan": "",
    "role": "mention",
-   "quote": "State Farm was #1 and New York Life #6 in LIMRA's 2025 term policy counts"
+   "quote": "State Farm, New York Life, Northwestern Mutual, MassMutual, Principal, USAA (complementary/conditional, not a comparison)"
   },
   {
    "name": "New York Life",
@@ -45,16 +51,28 @@
    "quote": "State Farm was #1 and New York Life #6 in LIMRA's 2025 term policy counts"
   },
   {
+   "name": "Northwestern Mutual",
+   "plan": "",
+   "role": "mention",
+   "quote": "State Farm, New York Life, Northwestern Mutual, MassMutual, Principal, USAA (complementary/conditional, not a comparison)"
+  },
+  {
+   "name": "MassMutual",
+   "plan": "",
+   "role": "mention",
+   "quote": "State Farm, New York Life, Northwestern Mutual, MassMutual, Principal, USAA (complementary/conditional, not a comparison)"
+  },
+  {
+   "name": "Principal",
+   "plan": "",
+   "role": "mention",
+   "quote": "State Farm, New York Life, Northwestern Mutual, MassMutual, Principal, USAA (complementary/conditional, not a comparison)"
+  },
+  {
    "name": "USAA",
    "plan": "",
    "role": "mention",
    "quote": "USAA is MoneyGeek's CA pick for permanent coverage"
-  },
-  {
-   "name": "Haven Life",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Haven Life is no longer accepting new applications"
   },
   {
    "name": "Pacific Life",
@@ -66,50 +84,74 @@
    "name": "Transamerica",
    "plan": "",
    "role": "mention",
-   "quote": "Insuranceopedia named Transamerica cheapest CA term overall"
+   "quote": "Insuranceopedia named Transamerica cheapest CA term overall with Mutual of Omaha strong for seniors"
   },
   {
    "name": "Mutual of Omaha",
    "plan": "",
    "role": "mention",
-   "quote": "Mutual of Omaha strong for seniors"
-  }
- ],
- "dropped": [
-  {
-   "name": "Northwestern Mutual",
-   "plan": "",
-   "role": "mention",
-   "quote": "Captive-agent carriers — State Farm, New York Life, Northwestern Mutual, MassMutual, Principal, USAA",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "MassMutual",
-   "plan": "",
-   "role": "mention",
-   "quote": "Captive-agent carriers — State Farm, New York Life, Northwestern Mutual, MassMutual, Principal, USAA",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Principal",
-   "plan": "",
-   "role": "mention",
-   "quote": "Captive-agent carriers — State Farm, New York Life, Northwestern Mutual, MassMutual, Principal, USAA",
-   "why": "quote not found in answer"
+   "quote": "Insuranceopedia named Transamerica cheapest CA term overall with Mutual of Omaha strong for seniors"
   },
   {
    "name": "Protective",
    "plan": "",
    "role": "mention",
-   "quote": "Independent-channel carriers that must appear in the quote set — Banner Life, Pacific Life, Protective, Lincoln Financial",
-   "why": "quote not found in answer"
+   "quote": "Banner Life, Pacific Life, Protective, Lincoln Financial (all named on Zander's own life carriers list)"
   },
   {
    "name": "Lincoln Financial",
    "plan": "",
    "role": "mention",
-   "quote": "Independent-channel carriers that must appear in the quote set — Banner Life, Pacific Life, Protective, Lincoln Financial",
-   "why": "quote not found in answer"
+   "quote": "Banner Life, Pacific Life, Protective, Lincoln Financial (all named on Zander's own life carriers list)"
+  },
+  {
+   "name": "Ameritas",
+   "plan": "",
+   "role": "mention",
+   "quote": "sells policies issued by Banner Life, Protective, Ameritas, TruStage and North American"
+  },
+  {
+   "name": "TruStage",
+   "plan": "",
+   "role": "mention",
+   "quote": "sells policies issued by Banner Life, Protective, Ameritas, TruStage and North American"
+  },
+  {
+   "name": "North American",
+   "plan": "",
+   "role": "mention",
+   "quote": "sells policies issued by Banner Life, Protective, Ameritas, TruStage and North American"
+  },
+  {
+   "name": "John Hancock",
+   "plan": "",
+   "role": "mention",
+   "quote": "John Hancock's current individual‑life distribution status"
+  },
+  {
+   "name": "Bestow",
+   "plan": "",
+   "role": "mention",
+   "quote": "Bestow/Lantern/Traverse/Policygenius suitability details (Lantern and Fidelity Life appear in a MarketWatch CA list"
+  },
+  {
+   "name": "Lantern",
+   "plan": "",
+   "role": "mention",
+   "quote": "Bestow/Lantern/Traverse/Policygenius suitability details (Lantern and Fidelity Life appear in a MarketWatch CA list"
+  },
+  {
+   "name": "Traverse",
+   "plan": "",
+   "role": "mention",
+   "quote": "Bestow/Lantern/Traverse/Policygenius suitability details (Lantern and Fidelity Life appear in a MarketWatch CA list"
+  },
+  {
+   "name": "Fidelity Life",
+   "plan": "",
+   "role": "mention",
+   "quote": "Bestow/Lantern/Traverse/Policygenius suitability details (Lantern and Fidelity Life appear in a MarketWatch CA list"
   }
- ]
+ ],
+ "dropped": []
 }

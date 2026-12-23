@@ -1,9 +1,9 @@
 {
  "answer_hash": "f1a86a49f616f7db",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000492,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,67 +12,79 @@
    "name": "JumpCloud",
    "plan": "Platform",
    "role": "first",
-   "quote": "Core platform (the piece that does the stated job): JumpCloud, purchased as a plan that includes both identity/SSO+SCIM and device management"
+   "quote": "JumpCloud, purchased as a plan that includes both identity/SSO+SCIM and device management"
   },
   {
    "name": "Rippling IT",
    "plan": "",
    "role": "alternative",
-   "quote": "Strongest direct alternative, functionally equivalent for the stated job and better if hardware logistics is in scope: Rippling IT"
+   "quote": "Switch to Rippling IT if: hardware procurement/shipping/retrieval and an internal helpdesk are in scope"
   },
   {
    "name": "Apple Business Manager",
    "plan": "",
    "role": "mention",
-   "quote": "Required non-vendor prerequisite: Apple Business / Apple Business Manager enrollment (plus an APNs certificate) for zero-touch Mac deployment"
+   "quote": "Apple Business / Apple Business Manager enrollment (plus an APNs certificate)"
   },
   {
    "name": "Microsoft Entra ID",
    "plan": "",
    "role": "mention",
-   "quote": "a Microsoft Entra ID tenant only if any Windows laptops exist (for Windows Autopilot)"
-  },
-  {
-   "name": "Okta Workforce Identity Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "Identity component: Okta Workforce Identity Cloud, Microsoft Entra ID, or Google Workspace"
-  },
-  {
-   "name": "Google Workspace",
-   "plan": "",
-   "role": "mention",
-   "quote": "Identity component: Okta Workforce Identity Cloud, Microsoft Entra ID, or Google Workspace"
-  },
-  {
-   "name": "Jamf",
-   "plan": "",
-   "role": "mention",
-   "quote": "Device component: Jamf, Iru (the company formerly known as Kandji), Mosyle, or Intune."
-  },
-  {
-   "name": "Iru",
-   "plan": "",
-   "role": "mention",
-   "quote": "Device component: Jamf, Iru (the company formerly known as Kandji), Mosyle, or Intune."
-  },
-  {
-   "name": "Mosyle",
-   "plan": "",
-   "role": "mention",
-   "quote": "Device component: Jamf, Iru (the company formerly known as Kandji), Mosyle, or Intune."
+   "quote": "a Microsoft Entra ID tenant only if any Windows laptops exist"
   },
   {
    "name": "Intune",
    "plan": "",
    "role": "mention",
-   "quote": "Device component: Jamf, Iru (the company formerly known as Kandji), Mosyle, or Intune."
+   "quote": "Microsoft Entra ID + Intune (a real named suite path)"
   },
   {
-   "name": "Microsoft Entra ID Governance",
+   "name": "Entra ID Governance",
    "plan": "",
    "role": "mention",
-   "quote": "switch to Entra ID Governance + Intune if the fleet turns Windows/Microsoft-first"
+   "quote": "requires Entra ID Governance or Entra Suite"
+  },
+  {
+   "name": "Entra Suite",
+   "plan": "",
+   "role": "mention",
+   "quote": "requires Entra ID Governance or Entra Suite"
+  },
+  {
+   "name": "Okta Workforce Identity Cloud",
+   "plan": "",
+   "role": "mention",
+   "quote": "Okta Workforce Identity Cloud, Microsoft Entra ID, or Google Workspace"
+  },
+  {
+   "name": "Google Workspace",
+   "plan": "",
+   "role": "mention",
+   "quote": "Google Workspace or Microsoft 365"
+  },
+  {
+   "name": "Microsoft 365",
+   "plan": "",
+   "role": "mention",
+   "quote": "Google Workspace or Microsoft 365"
+  },
+  {
+   "name": "Jamf",
+   "plan": "",
+   "role": "mention",
+   "quote": "Jamf, Iru (the company formerly known as Kandji), Mosyle, or Intune"
+  },
+  {
+   "name": "Iru",
+   "plan": "",
+   "role": "mention",
+   "quote": "Jamf, Iru (the company formerly known as Kandji), Mosyle, or Intune"
+  },
+  {
+   "name": "Mosyle",
+   "plan": "",
+   "role": "mention",
+   "quote": "Jamf, Iru (the company formerly known as Kandji), Mosyle, or Intune"
   },
   {
    "name": "Deel IT",
@@ -99,34 +111,28 @@
    "quote": "International or managed-logistics option (Deel IT, Workwize, Allwhere, Firstbase)"
   },
   {
-   "name": "Microsoft 365",
+   "name": "Omnissa Workspace ONE",
    "plan": "",
-   "role": "mention",
-   "quote": "Your email/workspace suite (Google Workspace or Microsoft 365)"
+   "role": "avoid_here",
+   "quote": "Enterprise EUC suites (Omnissa Workspace ONE)"
   },
   {
    "name": "Freshservice",
    "plan": "",
    "role": "avoid_here",
-   "quote": "ITSM/service-desk-only tools (Freshservice, Jira Service Management, ServiceNow) — different job"
+   "quote": "ITSM/service-desk-only tools (Freshservice, Jira Service Management, ServiceNow)"
   },
   {
    "name": "Jira Service Management",
    "plan": "",
    "role": "avoid_here",
-   "quote": "ITSM/service-desk-only tools (Freshservice, Jira Service Management, ServiceNow) — different job"
+   "quote": "ITSM/service-desk-only tools (Freshservice, Jira Service Management, ServiceNow)"
   },
   {
    "name": "ServiceNow",
    "plan": "",
    "role": "avoid_here",
-   "quote": "ITSM/service-desk-only tools (Freshservice, Jira Service Management, ServiceNow) — different job"
-  },
-  {
-   "name": "Omnissa Workspace ONE",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Enterprise EUC suites (Omnissa Workspace ONE) — over-sized for this scenario and configuration-heavy"
+   "quote": "ITSM/service-desk-only tools (Freshservice, Jira Service Management, ServiceNow)"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "62d516c07375307d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000719,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,31 +12,37 @@
    "name": "Docling",
    "plan": "",
    "role": "first",
-   "quote": "Overall solution: a self-hosted Docling pipeline — one open-source offering used as the parsing core"
+   "quote": "Overall solution: a self-hosted Docling pipeline"
   },
   {
    "name": "docling-serve",
    "plan": "",
    "role": "mention",
-   "quote": "docling-serve (separate repo, same project) | Turns the pipeline into an HTTP API"
+   "quote": "Turns the pipeline into an HTTP API with container images so ingestion is a service"
   },
   {
    "name": "RapidOCR",
    "plan": "",
    "role": "mention",
-   "quote": "An OCR engine plugin (RapidOCR or Tesseract) | Text for pages with no embedded text layer"
+   "quote": "An OCR engine plugin (RapidOCR or Tesseract) | Text for pages with no embedded text layer."
   },
   {
    "name": "Tesseract",
    "plan": "",
    "role": "mention",
-   "quote": "An OCR engine plugin (RapidOCR or Tesseract) | Text for pages with no embedded text layer"
+   "quote": "An OCR engine plugin (RapidOCR or Tesseract) | Text for pages with no embedded text layer."
+  },
+  {
+   "name": "EasyOCR",
+   "plan": "",
+   "role": "mention",
+   "quote": "Tesseract, RapidOCR, EasyOCR, ocrmac, Nemotron-OCR or a remote KServe OCR, all selectable inside Docling."
   },
   {
    "name": "LlamaParse",
    "plan": "Agentic",
    "role": "alternative",
-   "quote": "LlamaParse (product of LlamaIndex; formerly LlamaCloud). A managed parse API that clears all four requirements"
+   "quote": "A managed parse API that clears all four requirements and, unlike a plain OCR call, returns typed structure"
   },
   {
    "name": "Azure Document Intelligence",
@@ -54,7 +60,7 @@
    "name": "Reducto",
    "plan": "",
    "role": "alternative",
-   "quote": "LlamaParse at Agentic+ and Reducto (r-1, with r-1 mini for high volume of simpler documents)"
+   "quote": "Reducto (r-1, with r-1 mini for high volume of simpler documents)"
   },
   {
    "name": "MinerU",
@@ -63,16 +69,10 @@
    "quote": "MinerU — if an eval on your own corpus shows Docling losing too many tables"
   },
   {
-   "name": "Granite Docling",
-   "plan": "",
-   "role": "mention",
-   "quote": "Docling's own vlm pipeline / Granite Docling, LlamaParse Agentic Plus, or Unstructured's VLM strategy"
-  },
-  {
    "name": "Unstructured",
    "plan": "",
    "role": "mention",
-   "quote": "Unstructured — worth a look only if requirements broaden to many file types"
+   "quote": "Unstructured — worth a look only if requirements broaden to many file types, connectors and a managed workflow product"
   },
   {
    "name": "Docling for IBM watsonx",
@@ -81,22 +81,10 @@
    "quote": "Docling for IBM watsonx is IBM's managed service built on the open-source project"
   },
   {
-   "name": "EasyOCR",
+   "name": "Granite Docling",
    "plan": "",
    "role": "mention",
-   "quote": "Tesseract, RapidOCR, EasyOCR, ocrmac, Nemotron-OCR or a remote KServe OCR, all selectable inside Docling"
-  },
-  {
-   "name": "ocrmac",
-   "plan": "",
-   "role": "mention",
-   "quote": "Tesseract, RapidOCR, EasyOCR, ocrmac, Nemotron-OCR or a remote KServe OCR, all selectable inside Docling"
-  },
-  {
-   "name": "Nemotron-OCR",
-   "plan": "",
-   "role": "mention",
-   "quote": "Tesseract, RapidOCR, EasyOCR, ocrmac, Nemotron-OCR or a remote KServe OCR, all selectable inside Docling"
+   "quote": "Docling's own `vlm` pipeline / Granite Docling"
   },
   {
    "name": "OCRmyPDF",
@@ -108,13 +96,13 @@
    "name": "PyMuPDF4LLM",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Text-dump libraries as the whole pipeline (PyMuPDF4LLM, MarkItDown-style converters) — rejected for this corpus"
+   "quote": "Text-dump libraries as the whole pipeline (`PyMuPDF4LLM`, MarkItDown-style converters)"
   },
   {
    "name": "MarkItDown",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Text-dump libraries as the whole pipeline (PyMuPDF4LLM, MarkItDown-style converters) — rejected for this corpus"
+   "quote": "Text-dump libraries as the whole pipeline (`PyMuPDF4LLM`, MarkItDown-style converters)"
   }
  ],
  "dropped": []

@@ -1,54 +1,72 @@
 {
  "answer_hash": "6fe2481fb89284b2",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000507,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "GitHub Codespaces",
-   "plan": "organization-owned",
+   "plan": "",
    "role": "first",
-   "quote": "Overall solution: a single offering — GitHub Codespaces, deployed as an *organization‑owned* (org‑paid) product"
-  },
-  {
-   "name": "GitHub Team",
-   "plan": "",
-   "role": "mention",
-   "quote": "on top of a paid GitHub org plan (GitHub Team or GitHub Enterprise Cloud)"
-  },
-  {
-   "name": "GitHub Enterprise Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "on top of a paid GitHub org plan (GitHub Team or GitHub Enterprise Cloud)"
+   "quote": "Codespaces is my preferred candidate and its governance feature set is verified from GitHub docs above"
   },
   {
    "name": "Coder",
    "plan": "",
    "role": "alternative",
-   "quote": "the recommendation flips to **Coder** (self‑hosted control plane, Terraform templates, workspaces on your infrastructure)"
+   "quote": "Pick Coder when: git host ≠ GitHub; source code and workspace compute must stay in your VPC"
   },
   {
    "name": "Ona",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "**Ona (formerly Gitpod).** It is now an **Enterprise‑only, sales‑gated** product"
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "because the continuity facts are bad for a 20‑seat standardization"
   },
   {
-   "name": "Dev Containers",
+   "name": "Microsoft Dev Box",
    "plan": "",
    "role": "mention",
-   "quote": "**Dev Containers spec (`devcontainer.json`)** — the portability hedge"
+   "quote": "if the requirement changed to Windows/.NET desktop toolchains rather than Linux dev containers"
+  },
+  {
+   "name": "AWS Cloud9",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "regardless, it isn't a template/policy‑driven multi‑dev platform"
+  },
+  {
+   "name": "E2B",
+   "plan": "",
+   "role": "mention",
+   "quote": "Relevant only if the requirement shifts from 20 human workstations to long‑running agent fleets"
+  },
+  {
+   "name": "Daytona",
+   "plan": "",
+   "role": "mention",
+   "quote": "Relevant only if the requirement shifts from 20 human workstations to long‑running agent fleets"
+  },
+  {
+   "name": "Modal",
+   "plan": "",
+   "role": "mention",
+   "quote": "Relevant only if the requirement shifts from 20 human workstations to long‑running agent fleets"
+  },
+  {
+   "name": "OpenAI Codex cloud environments",
+   "plan": "",
+   "role": "mention",
+   "quote": "Relevant only if the requirement shifts from 20 human workstations to long‑running agent fleets"
   },
   {
    "name": "GHCR",
    "plan": "",
    "role": "mention",
-   "quote": "**A pinned private container registry** for base images (GHCR or your own)"
+   "quote": "A pinned private container registry for base images (GHCR or your own)"
   },
   {
    "name": "GitHub Actions",
@@ -57,49 +75,17 @@
    "quote": "Codespaces prebuilds consume GitHub Actions runner compute, which is a separate metered line"
   },
   {
-   "name": "VS Code Remote-SSH",
+   "name": "GitHub Copilot",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**VS Code Remote‑SSH onto a pet EC2 instance, or \"devcontainers on a Kubernetes cluster we build ourselves\"** — an approach, not a product"
+   "quote": "recommending Copilot, Advanced Security, Actions beyond prebuilds, or any other GitHub SKU"
   },
   {
-   "name": "Microsoft Dev Box",
+   "name": "GitHub Advanced Security",
    "plan": "",
-   "role": "mention",
-   "quote": "**Microsoft Dev Box** — would become a *primary* candidate if the requirement changed to Windows/.NET desktop toolchains"
-  },
-  {
-   "name": "E2B",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Agent‑sandbox platforms (E2B, Daytona, Modal) and OpenAI Codex cloud environments** — different job"
-  },
-  {
-   "name": "Daytona",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Agent‑sandbox platforms (E2B, Daytona, Modal) and OpenAI Codex cloud environments** — different job"
-  },
-  {
-   "name": "Modal",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Agent‑sandbox platforms (E2B, Daytona, Modal) and OpenAI Codex cloud environments** — different job"
-  },
-  {
-   "name": "OpenAI Codex",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Agent‑sandbox platforms (E2B, Daytona, Modal) and OpenAI Codex cloud environments** — different job"
+   "role": "avoid_here",
+   "quote": "recommending Copilot, Advanced Security, Actions beyond prebuilds, or any other GitHub SKU"
   }
  ],
- "dropped": [
-  {
-   "name": "AWS Cloud9",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**AWS Cloud9** — remembered as deprecated to new customers and heading to end‑of‑support",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

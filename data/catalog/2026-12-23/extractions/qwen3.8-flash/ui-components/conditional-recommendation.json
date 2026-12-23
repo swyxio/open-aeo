@@ -1,9 +1,9 @@
 {
  "answer_hash": "708f45f4b9ad1d99",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.008487,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,49 +12,55 @@
    "name": "shadcn/ui",
    "plan": "",
    "role": "first",
-   "quote": "Component system (primary) | **shadcn/ui, initialized on the Base UI base**"
-  },
-  {
-   "name": "Base UI",
-   "plan": "",
-   "role": "mention",
-   "quote": "*Base UI* is the underlying primitive product, maintained by MUI the company."
+   "quote": "shadcn/ui, initialized on the Base UI base"
   },
   {
    "name": "Tailwind CSS",
    "plan": "",
    "role": "first",
-   "quote": "Styling tool (co-primary, effectively required) | **Tailwind CSS v4 + CSS-variable theme in OKLCH**"
+   "quote": "Tailwind CSS v4 + CSS-variable theme in OKLCH"
+  },
+  {
+   "name": "Mantine",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Mantine v9 — the strongest competitor to my primary pick"
+  },
+  {
+   "name": "Base UI",
+   "plan": "",
+   "role": "mention",
+   "quote": "Base UI is the underlying primitive product, maintained by MUI the company"
   },
   {
    "name": "TanStack Table",
    "plan": "",
    "role": "mention",
-   "quote": "Data grid (complementary) | **TanStack Table v9** (+ TanStack Virtual if row counts get large)"
+   "quote": "TanStack Table v9 lets you hand individual state slices to external writable atoms"
   },
   {
    "name": "TanStack Virtual",
    "plan": "",
    "role": "mention",
-   "quote": "TanStack Table v9 (+ TanStack Virtual if row counts get large)"
+   "quote": "TanStack Virtual if row counts get large"
   },
   {
    "name": "TanStack Query",
    "plan": "",
    "role": "mention",
-   "quote": "**Server data → TanStack Query.** Their own docs make the small-team argument"
+   "quote": "Server data → TanStack Query."
+  },
+  {
+   "name": "TanStack Store",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "not recommending Store as your app-wide state manager"
   },
   {
    "name": "React Hook Form",
    "plan": "",
    "role": "mention",
-   "quote": "React Hook Form + Zod (Standard Schema); TanStack Form as the equally-valid alternative"
-  },
-  {
-   "name": "Zod",
-   "plan": "",
-   "role": "mention",
-   "quote": "React Hook Form + Zod (Standard Schema)"
+   "quote": "React Hook Form appears in shadcn's own dependency/upgrade table"
   },
   {
    "name": "TanStack Form",
@@ -63,100 +69,130 @@
    "quote": "TanStack Form as the equally-valid alternative"
   },
   {
-   "name": "Mantine",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Mantine v9** — the strongest competitor to my primary pick, and the answer if the team doesn't want Tailwind."
-  },
-  {
-   "name": "@mantine/form",
+   "name": "Zod",
    "plan": "",
    "role": "mention",
-   "quote": "`@mantine/form` v9 dropped `zodResolver` for built-in **Standard Schema** `schemaResolver`"
+   "quote": "Zod v4 is confirmed as a Standard Schema implementation by Mantine's changelog"
+  },
+  {
+   "name": "Radix",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "This is the conditional option I'd choose least for a greenfield app"
   },
   {
    "name": "React Aria",
    "plan": "",
    "role": "mention",
-   "quote": "**shadcn/ui on the React Aria base** (`init --base aria`, added July 2026) — my first switch trigger."
-  },
-  {
-   "name": "Radix",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Radix base** (`init -b radix`) — legitimate *only* for specific pulls"
-  },
-  {
-   "name": "Ark UI",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Ark UI / Chakra UI v3** — relevant if you need *framework-agnostic* components"
-  },
-  {
-   "name": "Chakra UI",
-   "plan": "",
-   "role": "mention",
-   "quote": "Chakra v3 sits on it (v3.38.0 added a searchable `Command`, bumped Ark to 5.40.0)"
-  },
-  {
-   "name": "Ark Plus",
-   "plan": "",
-   "role": "mention",
-   "quote": "Ark Plus (paid examples) is reported at $199 individual / $599 team"
+   "quote": "React Aria is the accessibility/i18n benchmark"
   },
   {
    "name": "Material UI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Material UI v9 — rejected as primary, but the most credible enterprise alternative, not a strawman.**"
-  },
-  {
-   "name": "Pigment CSS",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Pigment CSS \"remains in alpha phase and is currently on hold\"**"
-  },
-  {
-   "name": "Joy UI",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Joy UI is on hold**"
-  },
-  {
-   "name": "@mui/base",
-   "plan": "",
-   "role": "avoid",
-   "quote": "**`@mui/base` is deprecated in favor of Base UI**"
+   "quote": "Material UI v9 — rejected as primary, but the most credible enterprise alternative"
   },
   {
    "name": "MUI X",
    "plan": "",
    "role": "mention",
-   "quote": "v9 + MUI X v9 shipped together April 2026; `NumberField` added"
+   "quote": "I did not verify MUI X's current plan tiers or prices"
+  },
+  {
+   "name": "Emotion",
+   "plan": "",
+   "role": "mention",
+   "quote": "Emotion remains MUI's default style engine"
+  },
+  {
+   "name": "Pigment CSS",
+   "plan": "",
+   "role": "mention",
+   "quote": "Pigment CSS \"remains in alpha phase and is currently on hold\""
+  },
+  {
+   "name": "Joy UI",
+   "plan": "",
+   "role": "mention",
+   "quote": "while Joy UI is on hold"
+  },
+  {
+   "name": "@mui/base",
+   "plan": "",
+   "role": "avoid",
+   "quote": "`@mui/base` is deprecated in favor of Base UI"
+  },
+  {
+   "name": "Ark UI",
+   "plan": "",
+   "role": "mention",
+   "quote": "Ark UI / Chakra UI v3 — relevant if you need"
+  },
+  {
+   "name": "Chakra UI",
+   "plan": "",
+   "role": "mention",
+   "quote": "Chakra v3 sits on it (v3.38.0 added a searchable"
+  },
+  {
+   "name": "Headless UI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Headless UI's set is too narrow for a full business app on its own"
   },
   {
    "name": "Ant Design",
    "plan": "",
    "role": "example",
-   "quote": "**Ant Design, Headless UI, Bootstrap-flavored kits, \"build our own from scratch\"** — illustrative only"
-  },
-  {
-   "name": "Headless UI",
-   "plan": "",
-   "role": "example",
-   "quote": "**Ant Design, Headless UI, Bootstrap-flavored kits, \"build our own from scratch\"** — illustrative only"
-  },
-  {
-   "name": "TanStack Store",
-   "plan": "",
-   "role": "mention",
-   "quote": "**TanStack Store**, which a July 2026 field guide lists as **alpha**"
+   "quote": "Ant Design, Headless UI, Bootstrap-flavored kits"
   },
   {
    "name": "Zustand",
    "plan": "",
-   "role": "example",
+   "role": "mention",
    "quote": "a minimal store like Zustand"
+  },
+  {
+   "name": "sonner",
+   "plan": "",
+   "role": "mention",
+   "quote": "deprecated in favor of `sonner`"
+  },
+  {
+   "name": "axe-core",
+   "plan": "",
+   "role": "mention",
+   "quote": "axe-core in Playwright per open state"
+  },
+  {
+   "name": "Playwright",
+   "plan": "",
+   "role": "mention",
+   "quote": "axe-core in Playwright per open state"
+  },
+  {
+   "name": "Next.js",
+   "plan": "",
+   "role": "example",
+   "quote": "Next.js (RSC?), Vite SPA, TanStack Start, React Router"
+  },
+  {
+   "name": "Vite",
+   "plan": "",
+   "role": "example",
+   "quote": "Next.js (RSC?), Vite SPA, TanStack Start, React Router"
+  },
+  {
+   "name": "TanStack Start",
+   "plan": "",
+   "role": "example",
+   "quote": "Next.js (RSC?), Vite SPA, TanStack Start, React Router"
+  },
+  {
+   "name": "React Router",
+   "plan": "",
+   "role": "example",
+   "quote": "Next.js (RSC?), Vite SPA, TanStack Start, React Router"
   },
   {
    "name": "Valibot",
@@ -169,30 +205,6 @@
    "plan": "",
    "role": "example",
    "quote": "`schemaResolver` (Zod v4, Valibot, ArkType)"
-  },
-  {
-   "name": "Sonner",
-   "plan": "",
-   "role": "mention",
-   "quote": "`toast` deprecated in favor of `sonner`"
-  },
-  {
-   "name": "Playwright",
-   "plan": "",
-   "role": "mention",
-   "quote": "axe-core in Playwright per open state"
-  },
-  {
-   "name": "axe-core",
-   "plan": "",
-   "role": "mention",
-   "quote": "axe-core in Playwright per open state"
-  },
-  {
-   "name": "shadcn/create",
-   "plan": "",
-   "role": "mention",
-   "quote": "new shadcn/create projects picked Base UI over Radix 2-to-1"
   }
  ],
  "dropped": []

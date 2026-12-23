@@ -1,9 +1,9 @@
 {
  "answer_hash": "44f4c6a8bc421cfb",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000422,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,42 +15,6 @@
    "quote": "Choose Zapier's Team plan, with the workflows built as Classic Zaps."
   },
   {
-   "name": "Human in the Loop",
-   "plan": "",
-   "role": "mention",
-   "quote": "Pauses a workflow until someone approves or edits the data"
-  },
-  {
-   "name": "Custom error notifications",
-   "plan": "",
-   "role": "mention",
-   "quote": "Emails the team about failures"
-  },
-  {
-   "name": "Classic Zaps",
-   "plan": "",
-   "role": "mention",
-   "quote": "Build approval workflows as Classic Zaps, not Next Gen Zaps."
-  },
-  {
-   "name": "Next Gen Zaps",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Build approval workflows as Classic Zaps, not Next Gen Zaps."
-  },
-  {
-   "name": "Zapier",
-   "plan": "Professional",
-   "role": "avoid_here",
-   "quote": "The cheaper Professional plan only lets you send requests to yourself, so it fails this job."
-  },
-  {
-   "name": "Zapier",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "The central Alerts page is Enterprise-only."
-  },
-  {
    "name": "Microsoft Power Automate",
    "plan": "Premium",
    "role": "alternative",
@@ -59,37 +23,61 @@
   {
    "name": "n8n",
    "plan": "Cloud Pro",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Conditional option: n8n Cloud Pro"
+  },
+  {
+   "name": "Human in the Loop",
+   "plan": "",
+   "role": "mention",
+   "quote": "Human in the Loop | Pauses a workflow until someone approves or edits the data"
+  },
+  {
+   "name": "Custom error notifications",
+   "plan": "",
+   "role": "mention",
+   "quote": "Custom error notifications | Emails the team about failures"
+  },
+  {
+   "name": "Slack",
+   "plan": "",
+   "role": "mention",
+   "quote": "involves request URLs and permission scopes, which is a poor fit for non-engineers alone"
+  },
+  {
+   "name": "Dataverse",
+   "plan": "",
+   "role": "mention",
+   "quote": "environments, licensing and Dataverse add administration"
   }
  ],
  "dropped": [
   {
-   "name": "Salesforce",
-   "plan": "",
-   "role": "example",
-   "quote": "The Salesforce and Zendesk connectors, as examples, are premium.",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Zendesk",
-   "plan": "",
-   "role": "example",
-   "quote": "The Salesforce and Zendesk connectors, as examples, are premium.",
-   "why": "quote not found in answer"
-  },
-  {
    "name": "Make",
    "plan": "Teams",
    "role": "avoid_here",
-   "quote": "Make Teams: the price is attractive, but Make's own approval app is Enterprise-only and in closed beta.",
+   "quote": "but Make's own approval app is Enterprise-only and in closed beta",
    "why": "quote not found in answer"
   },
   {
    "name": "Relay.app",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Relay.app: its site says it shut down in September 2026.",
+   "quote": "its site says it shut down in September 2026",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Salesforce",
+   "plan": "",
+   "role": "example",
+   "quote": "The Salesforce and Zendesk connectors, as examples, are premium",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Zendesk",
+   "plan": "",
+   "role": "example",
+   "quote": "The Salesforce and Zendesk connectors, as examples, are premium",
    "why": "quote not found in answer"
   }
  ]

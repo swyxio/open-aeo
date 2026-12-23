@@ -1,9 +1,9 @@
 {
  "answer_hash": "ce9d80f0dc2cff38",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000329,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,19 @@
    "name": "Nova-3 Multilingual",
    "plan": "",
    "role": "first",
-   "quote": "I recommend Deepgram’s Nova-3 Multilingual as the transcription model"
+   "quote": "I recommend Deepgram’s Nova-3 Multilingual as the transcription model, served through Deepgram’s pre-recorded Speech-to-Text API"
   },
   {
-   "name": "Deepgram pre-recorded Speech-to-Text API",
+   "name": "Deepgram",
    "plan": "",
-   "role": "first",
-   "quote": "served through Deepgram’s pre-recorded Speech-to-Text API"
+   "role": "mention",
+   "quote": "via `POST https://api.deepgram.com/v1/listen` for recorded audio"
   },
   {
    "name": "Deepgram batch diarization v2",
    "plan": "",
-   "role": "first",
-   "quote": "Deepgram batch diarization v2, selected with `diarize_model=v2`, assigns speakers"
+   "role": "mention",
+   "quote": "Deepgram batch diarization v2, selected with `diarize_model=v2`, assigns speakers to the transcript."
   },
   {
    "name": "AssemblyAI-STT-3.7",
@@ -33,16 +33,10 @@
    "quote": "Direct technical alternative — AssemblyAI-STT-3.7 with AssemblyAI’s batch diarizer."
   },
   {
-   "name": "AssemblyAI batch diarizer",
-   "plan": "",
-   "role": "alternative",
-   "quote": "AssemblyAI-STT-3.7 with AssemblyAI’s batch diarizer"
-  },
-  {
    "name": "Whisper large-v3",
    "plan": "",
    "role": "mention",
-   "quote": "Use OpenAI’s **Whisper large-v3** for multilingual audio transcription"
+   "quote": "Use OpenAI’s Whisper large-v3 for multilingual audio transcription, WhisperX with language-specific"
   },
   {
    "name": "WhisperX",
@@ -51,10 +45,10 @@
    "quote": "WhisperX with language-specific forced-alignment models for word timing"
   },
   {
-   "name": "speaker-diarization-community-1",
+   "name": "pyannote speaker-diarization-community-1",
    "plan": "",
    "role": "mention",
-   "quote": "pyannote’s **`speaker-diarization-community-1`** for speaker attribution"
+   "quote": "pyannote’s `speaker-diarization-community-1` for speaker attribution"
   }
  ],
  "dropped": []

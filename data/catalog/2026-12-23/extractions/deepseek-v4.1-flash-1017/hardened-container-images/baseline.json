@@ -1,9 +1,9 @@
 {
  "answer_hash": "2edd18990d55500d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00153,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Docker Hardened Images",
    "plan": "Select",
    "role": "first",
-   "quote": "Overall solution: one vendor offering — Docker Hardened Images (DHI) from Docker, Inc., bought on the paid DHI Select plan"
+   "quote": "one vendor offering — Docker Hardened Images (DHI) from Docker, Inc."
   },
   {
    "name": "Chainguard Containers",
@@ -21,184 +21,136 @@
    "quote": "Chainguard Containers (Enterprise plan) is a co-equal direct alternative"
   },
   {
-   "name": "dhi.io/python",
+   "name": "Red Hat Universal Base Image (UBI)",
    "plan": "",
    "role": "mention",
-   "quote": "dhi.io/python (incl. -fips variants) | Python build/runtime base replacing python from Docker Hub"
-  },
-  {
-   "name": "dhi.io/node",
-   "plan": "",
-   "role": "mention",
-   "quote": "dhi.io/node (incl. -fips) | Node runtime base replacing node"
-  },
-  {
-   "name": "dhi.io/eclipse-temurin",
-   "plan": "",
-   "role": "mention",
-   "quote": "dhi.io/eclipse-temurin (or dhi.io/amazoncorretto) with -fips tags | Java JDK/JRE base"
-  },
-  {
-   "name": "dhi.io/amazoncorretto",
-   "plan": "",
-   "role": "mention",
-   "quote": "dhi.io/eclipse-temurin (or dhi.io/amazoncorretto) with -fips tags | Java JDK/JRE base"
-  },
-  {
-   "name": "Docker Scout",
-   "plan": "",
-   "role": "mention",
-   "quote": "Docker Scout is bundled with Select — useful, but it is one input, not assurance"
-  },
-  {
-   "name": "DHI Community",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "it has no SLA and no FIPS variants, so it is not the answer, only a trial path"
-  },
-  {
-   "name": "Red Hat Universal Base Image",
-   "plan": "",
-   "role": "mention",
-   "quote": "Red Hat Universal Base Image (UBI), micro/minimal + RHEL FIPS crypto — becomes relevant if you standardise on OpenShift"
+   "quote": "Red Hat Universal Base Image (UBI), micro/minimal + RHEL FIPS crypto"
   },
   {
    "name": "DoD Platform One / Iron Bank",
    "plan": "",
    "role": "mention",
-   "quote": "DoD Platform One / Iron Bank — relevant only if a Department of Defense customer contractually requires Platform One-sourced images"
+   "quote": "DoD Platform One / Iron Bank"
   },
   {
-   "name": "DHI Extended Lifecycle Support",
+   "name": "DHI Extended Lifecycle Support (ELS)",
    "plan": "",
    "role": "mention",
-   "quote": "DHI Extended Lifecycle Support (ELS) add-on — relevant only when you must keep an end-of-life runtime"
-  },
-  {
-   "name": "Grype",
-   "plan": "",
-   "role": "mention",
-   "quote": "Independent scanner for verification — Grype/Trivy (free) or Anchore Enterprise"
-  },
-  {
-   "name": "Trivy",
-   "plan": "",
-   "role": "mention",
-   "quote": "Independent scanner for verification — Grype/Trivy (free) or Anchore Enterprise"
-  },
-  {
-   "name": "Anchore Enterprise",
-   "plan": "",
-   "role": "mention",
-   "quote": "Independent scanner for verification — Grype/Trivy (free) or Anchore Enterprise"
-  },
-  {
-   "name": "Wiz",
-   "plan": "",
-   "role": "mention",
-   "quote": "or Wiz/Snyk if already licensed"
-  },
-  {
-   "name": "Snyk",
-   "plan": "",
-   "role": "mention",
-   "quote": "or Wiz/Snyk if already licensed"
-  },
-  {
-   "name": "cosign",
-   "plan": "",
-   "role": "mention",
-   "quote": "Sigstore cosign verification (both candidates sign) enforced by Kyverno or OPA Gatekeeper"
-  },
-  {
-   "name": "Kyverno",
-   "plan": "",
-   "role": "mention",
-   "quote": "Sigstore cosign verification (both candidates sign) enforced by Kyverno or OPA Gatekeeper"
-  },
-  {
-   "name": "OPA Gatekeeper",
-   "plan": "",
-   "role": "mention",
-   "quote": "Sigstore cosign verification (both candidates sign) enforced by Kyverno or OPA Gatekeeper"
-  },
-  {
-   "name": "Dependency-Track",
-   "plan": "",
-   "role": "mention",
-   "quote": "SBOM consumption / VEX tracking — e.g. Dependency-Track"
-  },
-  {
-   "name": "RapidFort",
-   "plan": "",
-   "role": "example",
-   "quote": "Image-slimming tools (RapidFort, Slim.AI-style) — illustrative only"
-  },
-  {
-   "name": "Slim.AI",
-   "plan": "",
-   "role": "example",
-   "quote": "Image-slimming tools (RapidFort, Slim.AI-style) — illustrative only"
+   "quote": "DHI Extended Lifecycle Support (ELS) add-on"
   },
   {
    "name": "Docker Official Images",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Docker Official Images, Alpine, or DIY distroless — rejected: the vulnerability volume, the absence of a fix SLA and the absence of FIPS validation"
+   "quote": "Docker Official Images, Alpine, or DIY distroless"
   },
   {
-   "name": "Alpine",
+   "name": "Ubuntu Pro / Canonical FIPS",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Docker Official Images, Alpine, or DIY distroless — rejected: the vulnerability volume, the absence of a fix SLA and the absence of FIPS validation"
+   "quote": "Ubuntu Pro / Canonical FIPS"
   },
   {
-   "name": "Chainguard Free",
+   "name": "BellSoft Liberica/Alpaquita",
    "plan": "",
    "role": "avoid_here",
-   "quote": "DHI Community or Chainguard Free/Team tiers — illustrative trial paths only: no SLA, no FIPS"
+   "quote": "BellSoft Liberica/Alpaquita"
   },
   {
-   "name": "Chainguard Team",
+   "name": "Azure Linux / Mariner",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "DHI Community or Chainguard Free/Team tiers — illustrative trial paths only: no SLA, no FIPS"
+   "role": "mention",
+   "quote": "Azure Linux / Mariner container images"
   },
   {
-   "name": "Ubuntu Pro",
+   "name": "Grype",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Ubuntu Pro / Canonical FIPS — plausible on paper (validated crypto modules) but images are not minimal"
+   "role": "mention",
+   "quote": "Grype/Trivy (free) or Anchore Enterprise, or Wiz/Snyk if already licensed"
   },
   {
-   "name": "Canonical FIPS",
+   "name": "Trivy",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Ubuntu Pro / Canonical FIPS — plausible on paper (validated crypto modules) but images are not minimal"
+   "role": "mention",
+   "quote": "Grype/Trivy (free) or Anchore Enterprise, or Wiz/Snyk if already licensed"
   },
   {
-   "name": "BellSoft Liberica",
+   "name": "Anchore Enterprise",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "BellSoft Liberica/Alpaquita — Java-only; would only make sense in a Java-only scenario"
+   "role": "mention",
+   "quote": "Grype/Trivy (free) or Anchore Enterprise, or Wiz/Snyk if already licensed"
   },
   {
-   "name": "BellSoft Alpaquita",
+   "name": "Wiz",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "BellSoft Liberica/Alpaquita — Java-only; would only make sense in a Java-only scenario"
+   "role": "mention",
+   "quote": "Grype/Trivy (free) or Anchore Enterprise, or Wiz/Snyk if already licensed"
   },
   {
-   "name": "Azure Linux",
+   "name": "Snyk",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Azure Linux / Mariner container images — an OS-vendor option if you are Azure-committed; not evaluated here"
+   "role": "mention",
+   "quote": "Grype/Trivy (free) or Anchore Enterprise, or Wiz/Snyk if already licensed"
   },
   {
-   "name": "Mariner",
+   "name": "Docker Scout",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Azure Linux / Mariner container images — an OS-vendor option if you are Azure-committed; not evaluated here"
+   "role": "mention",
+   "quote": "Docker Scout is bundled with Select"
+  },
+  {
+   "name": "Sigstore cosign",
+   "plan": "",
+   "role": "mention",
+   "quote": "Sigstore **cosign** verification (both candidates sign)"
+  },
+  {
+   "name": "Kyverno",
+   "plan": "",
+   "role": "mention",
+   "quote": "enforced by Kyverno or OPA Gatekeeper"
+  },
+  {
+   "name": "OPA Gatekeeper",
+   "plan": "",
+   "role": "mention",
+   "quote": "enforced by Kyverno or OPA Gatekeeper"
+  },
+  {
+   "name": "Dependency-Track",
+   "plan": "",
+   "role": "mention",
+   "quote": "e.g. Dependency-Track. Job: continuous component inventory"
+  },
+  {
+   "name": "Amazon ECR",
+   "plan": "",
+   "role": "mention",
+   "quote": "ECR/GHCR/Artifactory). Job: availability and supply-chain control"
+  },
+  {
+   "name": "GitHub Container Registry",
+   "plan": "",
+   "role": "mention",
+   "quote": "ECR/GHCR/Artifactory). Job: availability and supply-chain control"
+  },
+  {
+   "name": "Artifactory",
+   "plan": "",
+   "role": "mention",
+   "quote": "ECR/GHCR/Artifactory). Job: availability and supply-chain control"
+  },
+  {
+   "name": "RapidFort",
+   "plan": "",
+   "role": "example",
+   "quote": "(RapidFort, Slim.AI-style) — illustrative only"
+  },
+  {
+   "name": "Slim.AI",
+   "plan": "",
+   "role": "example",
+   "quote": "(RapidFort, Slim.AI-style) — illustrative only"
   }
  ],
  "dropped": []

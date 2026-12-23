@@ -1,9 +1,9 @@
 {
  "answer_hash": "8fd773037ea8bb0b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000348,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,52 +15,64 @@
    "quote": "Use OpenAI's `gpt-realtime-2.1` as the underlying speech-to-speech model."
   },
   {
+   "name": "OpenAI Realtime API",
+   "plan": "",
+   "role": "mention",
+   "quote": "served by OpenAI through its Realtime API (`v1/realtime`, WebRTC, WebSocket or SIP)"
+  },
+  {
    "name": "gemini-live-1",
    "plan": "",
    "role": "alternative",
-   "quote": "**`gemini-live-1`** (Google, Gemini Live API) | Direct alternative"
+   "quote": "**`gemini-live-1`** (Google, Gemini Live API)"
   },
   {
    "name": "gpt-live-1.1",
    "plan": "",
    "role": "alternative",
-   "quote": "**`gpt-live-1.1` / `gpt-live-1.2`** (OpenAI) | Direct alternative, less verified"
+   "quote": "OpenAI lists these as full-duplex voice models (1.2 adds live video)"
   },
   {
    "name": "gpt-live-1.2",
    "plan": "",
    "role": "alternative",
-   "quote": "**`gpt-live-1.1` / `gpt-live-1.2`** (OpenAI) | Direct alternative, less verified"
+   "quote": "OpenAI lists these as full-duplex voice models (1.2 adds live video)"
   },
   {
    "name": "gemini-live-duplex-1",
    "plan": "",
-   "role": "alternative",
-   "quote": "**`gemini-live-duplex-1`** (Google) | Conditional"
+   "role": "mention",
+   "quote": "**`gemini-live-duplex-1`** (Google)"
   },
   {
    "name": "qwen3.8-omni-flash-realtime",
    "plan": "",
    "role": "alternative",
-   "quote": "**`qwen3.8-omni-flash-realtime`** (Qwen team, Alibaba Cloud Model Studio) | Direct alternative"
+   "quote": "**`qwen3.8-omni-flash-realtime`** (Qwen team, Alibaba Cloud Model Studio)"
   },
   {
    "name": "gpt-realtime-2.1-mini",
    "plan": "",
-   "role": "alternative",
-   "quote": "**`gpt-realtime-2.1-mini`** (OpenAI) | Variant"
+   "role": "mention",
+   "quote": "**`gpt-realtime-2.1-mini`** (OpenAI)"
   },
   {
-   "name": "Moshi",
-   "plan": "v0.1",
-   "role": "alternative",
-   "quote": "**Moshi v0.1** (Kyutai) | Conditional open-weight option"
+   "name": "Moshi v0.1",
+   "plan": "",
+   "role": "mention",
+   "quote": "Choose it only if self-hosting or a permissive license becomes a requirement"
   },
   {
    "name": "Unmute",
    "plan": "",
    "role": "example",
    "quote": "**Unmute** (Kyutai) | Illustrative composed pipeline, not a speech-to-speech model"
+  },
+  {
+   "name": "Scaleway",
+   "plan": "",
+   "role": "mention",
+   "quote": "Scaleway is one host shown in the results."
   },
   {
    "name": "gemini-live-2.5-flash-native-audio",
@@ -70,20 +82,20 @@
   },
   {
    "name": "gpt-realtime",
-   "plan": "gpt-realtime-2025-08-28",
-   "role": "avoid",
+   "plan": "",
+   "role": "avoid_here",
    "quote": "**`gpt-realtime` (snapshot `gpt-realtime-2025-08-28`), `gpt-realtime-2`, `gpt-live-1`** | Rejected"
   },
   {
    "name": "gpt-realtime-2",
    "plan": "",
-   "role": "avoid",
+   "role": "avoid_here",
    "quote": "**`gpt-realtime` (snapshot `gpt-realtime-2025-08-28`), `gpt-realtime-2`, `gpt-live-1`** | Rejected"
   },
   {
    "name": "gpt-live-1",
    "plan": "",
-   "role": "avoid",
+   "role": "avoid_here",
    "quote": "**`gpt-realtime` (snapshot `gpt-realtime-2025-08-28`), `gpt-realtime-2`, `gpt-live-1`** | Rejected"
   }
  ],

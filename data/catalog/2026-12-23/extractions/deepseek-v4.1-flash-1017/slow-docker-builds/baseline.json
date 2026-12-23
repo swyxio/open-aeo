@@ -1,9 +1,9 @@
 {
  "answer_hash": "ca42813243ad89e1",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00054,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,25 +12,13 @@
    "name": "Depot",
    "plan": "Startup",
    "role": "first",
-   "quote": "Buy Depot’s Startup plan at $200/month and use Depot’s container-build service as the remote builder"
+   "quote": "Depot’s container-build service as the remote builder for the four image builds in GitHub Actions"
   },
   {
    "name": "Docker Build Cloud",
    "plan": "Docker Team",
    "role": "alternative",
-   "quote": "Direct alternative that also meets the current requirements: Docker Build Cloud on a Docker Team plan."
-  },
-  {
-   "name": "Depot CLI",
-   "plan": "",
-   "role": "mention",
-   "quote": "Depot CLI or `depot/build-push-action` — the client that submits builds from GitHub Actions"
-  },
-  {
-   "name": "depot/build-push-action",
-   "plan": "",
-   "role": "mention",
-   "quote": "Depot CLI or `depot/build-push-action` — the client that submits builds from GitHub Actions"
+   "quote": "Docker Build Cloud on a Docker Team plan"
   },
   {
    "name": "Blacksmith",
@@ -41,84 +29,63 @@
   {
    "name": "WarpBuild",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "A runner platform such as Blacksmith, WarpBuild, Namespace, or RunsOn"
   },
   {
    "name": "Namespace",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "A runner platform such as Blacksmith, WarpBuild, Namespace, or RunsOn"
   },
   {
    "name": "RunsOn",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "A runner platform such as Blacksmith, WarpBuild, Namespace, or RunsOn"
   },
   {
-   "name": "BuildKit",
+   "name": "Depot CI",
    "plan": "",
-   "role": "mention",
-   "quote": "Self-hosted BuildKit on EC2/EBS or Kubernetes"
+   "role": "avoid_here",
+   "quote": "endorse Depot CI, Depot Sandboxes, Depot Review Agents, or Depot’s GitHub Actions runner products"
   },
   {
-   "name": "type=gha",
+   "name": "GitHub Actions cache",
    "plan": "",
    "role": "avoid_here",
    "quote": "This is the cheapest baseline and is genuinely useful, but it is not the recommended solution."
   },
   {
-   "name": "type=registry",
+   "name": "GitHub-hosted ARM runners",
+   "plan": "",
+   "role": "alternative",
+   "quote": "use `ubuntu-24.04-arm` and `ubuntu-latest` in a matrix and push cache to GHCR/ECR"
+  },
+  {
+   "name": "GitHub Actions",
    "plan": "",
    "role": "mention",
-   "quote": "This is a legitimate DIY alternative: use `ubuntu-24.04-arm` and `ubuntu-latest` in a matrix"
+   "quote": "Depot or Docker Build Cloud replaces the build execution, not GitHub Actions."
   },
   {
-   "name": "QEMU",
+   "name": "GHCR",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected because it conflicts with the explicit native ARM requirement"
+   "role": "example",
+   "quote": "Docker Hub, GHCR, ECR, or whatever the team uses"
   },
   {
-   "name": "Depot",
-   "plan": "Developer",
-   "role": "avoid_here",
-   "quote": "Rejected for this team: it is one user, 500 build minutes, and a 16-vCPU builder."
-  },
-  {
-   "name": "Docker Build Cloud",
-   "plan": "Personal",
-   "role": "avoid_here",
-   "quote": "Rejected because the plan is single-user or small-team oriented"
-  },
-  {
-   "name": "Docker Build Cloud",
-   "plan": "Pro",
-   "role": "avoid_here",
-   "quote": "Rejected because the plan is single-user or small-team oriented"
-  },
-  {
-   "name": "BuildKit",
+   "name": "ECR",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected on the stated “nothing to host” requirement."
+   "role": "example",
+   "quote": "Docker Hub, GHCR, ECR, or whatever the team uses"
+  },
+  {
+   "name": "Docker Hub",
+   "plan": "",
+   "role": "example",
+   "quote": "Docker Hub, GHCR, ECR, or whatever the team uses"
   }
  ],
- "dropped": [
-  {
-   "name": "Depot",
-   "plan": "Business",
-   "role": "mention",
-   "quote": "Depot Business or Docker Business — Relevant only if requirements expand to SSO/SCIM",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Docker",
-   "plan": "Business",
-   "role": "mention",
-   "quote": "Depot Business or Docker Business — Relevant only if requirements expand to SSO/SCIM",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

@@ -1,9 +1,9 @@
 {
  "answer_hash": "94a762082874475c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000327,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,34 +15,40 @@
    "quote": "I recommend **Whisper large-v3** as the transcription model for this job."
   },
   {
-   "name": "wav2vec2-based forced aligner",
+   "name": "Cohere Transcribe 2",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Switch to Transcribe 2 if independent testing shows equal or better EN/ES call accuracy with simpler operations"
+  },
+  {
+   "name": "wav2vec2",
    "plan": "",
    "role": "mention",
-   "quote": "Complementary alignment component — wav2vec2-based forced aligner, e.g. as used in WhisperX"
+   "quote": "wav2vec2-based forced aligner, e.g. as used in WhisperX"
   },
   {
    "name": "pyannote-audio",
    "plan": "",
    "role": "mention",
-   "quote": "Complementary diarization component — speaker-diarization pipeline, e.g. pyannote-audio family"
-  },
-  {
-   "name": "Cohere Transcribe 2",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Cohere Transcribe 2 / `cohere-transcribe-2.0` — Cohere / Cohere Labs, Transcribe family."
+   "quote": "speaker-diarization pipeline, e.g. pyannote-audio family"
   },
   {
    "name": "NVIDIA Parakeet TDT 0.6B v3",
    "plan": "",
    "role": "mention",
-   "quote": "NVIDIA Parakeet TDT 0.6B v3 — NVIDIA, Parakeet family."
+   "quote": "Consider it only if efficiency, throughput, or on-device / low-latency operation becomes more important"
   },
   {
    "name": "Deepgram Nova-3",
    "plan": "",
    "role": "mention",
-   "quote": "Proprietary managed transcription model, e.g. Deepgram Nova-3 — Deepgram, Nova family."
+   "quote": "Consider this class only if you later decide you prefer to buy managed timestamps plus provider diarization"
+  },
+  {
+   "name": "NVIDIA Parakeet TDT 0.6B v2",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Do not select the English-only v2 for this EN/ES job"
   }
  ],
  "dropped": []

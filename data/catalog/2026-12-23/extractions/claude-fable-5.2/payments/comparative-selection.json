@@ -1,162 +1,102 @@
 {
  "answer_hash": "eea2afe60f204844",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.006217,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Stripe Payments",
-   "plan": "",
+   "name": "Stripe",
+   "plan": "Stripe Payments",
    "role": "first",
-   "quote": "Recommendation: Stripe Payments, integrated through Stripe Checkout"
-  },
-  {
-   "name": "Stripe Checkout",
-   "plan": "",
-   "role": "mention",
-   "quote": "integrated through Stripe Checkout (the hosted payment page)"
-  },
-  {
-   "name": "Payment Element",
-   "plan": "",
-   "role": "mention",
-   "quote": "Checkout to start, or the embeddable Payment Element"
+   "quote": "**Recommendation: Stripe Payments, integrated through Stripe Checkout (the hosted payment page).**"
   },
   {
    "name": "Adyen",
    "plan": "",
    "role": "alternative",
-   "quote": "**Adyen** | Enterprise processor with negotiated interchange-plus pricing"
+   "quote": "| **Adyen** | Enterprise processor with negotiated interchange-plus pricing; I recall minimum invoice requirements and a sales-led onboarding. |"
   },
   {
    "name": "Braintree",
    "plan": "",
    "role": "alternative",
-   "quote": "**Braintree** (owned by PayPal) | Similar developer-oriented processing with native PayPal and Venmo"
+   "quote": "| **Braintree** (owned by PayPal) | Similar developer-oriented processing with native PayPal and Venmo; slower-moving tooling. |"
   },
   {
    "name": "Checkout.com",
    "plan": "",
    "role": "alternative",
-   "quote": "**Checkout.com** | Comparable to Adyen, aimed at mid-market and enterprise"
+   "quote": "| **Checkout.com** | Comparable to Adyen, aimed at mid-market and enterprise, strong in Europe and the Middle East. |"
   },
   {
    "name": "Square",
    "plan": "",
    "role": "alternative",
-   "quote": "**Square** (online payments APIs) | Workable online, but its strength is combined in-person and online selling"
+   "quote": "| **Square** (online payments APIs) | Workable online, but its strength is combined in-person and online selling. |"
   },
   {
-   "name": "PayPal Checkout",
-   "plan": "",
+   "name": "PayPal",
+   "plan": "PayPal Checkout",
    "role": "avoid_here",
    "quote": "Rejected as the primary choice: PayPal Checkout alone."
-  },
-  {
-   "name": "Stripe Tax",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Stripe Billing, Connect, Tax and Terminal are separate products that I'm not recommending for this job"
   },
   {
    "name": "Paddle",
    "plan": "",
    "role": "mention",
-   "quote": "Paddle, or Lemon Squeezy (owned by Stripe), becomes the legal seller"
+   "quote": "**Merchant of record:** Paddle, or Lemon Squeezy (owned by Stripe), becomes the legal seller"
   },
   {
    "name": "Lemon Squeezy",
    "plan": "",
    "role": "mention",
-   "quote": "Lemon Squeezy (owned by Stripe), becomes the legal seller"
+   "quote": "**Merchant of record:** Paddle, or Lemon Squeezy (owned by Stripe), becomes the legal seller"
   },
   {
    "name": "Stripe Billing",
    "plan": "",
    "role": "mention",
-   "quote": "add Stripe Billing as a complement, or use Chargebee or Recurly"
+   "quote": "add Stripe Billing as a complement, or use Chargebee or Recurly on top of a processor."
   },
   {
    "name": "Chargebee",
    "plan": "",
    "role": "mention",
-   "quote": "use Chargebee or Recurly on top of a processor"
+   "quote": "add Stripe Billing as a complement, or use Chargebee or Recurly on top of a processor."
   },
   {
    "name": "Recurly",
    "plan": "",
    "role": "mention",
-   "quote": "use Chargebee or Recurly on top of a processor"
+   "quote": "add Stripe Billing as a complement, or use Chargebee or Recurly on top of a processor."
   },
   {
    "name": "Stripe Connect",
    "plan": "",
    "role": "mention",
-   "quote": "Stripe Connect or Adyen for Platforms, only if you pay out to third-party sellers"
+   "quote": "**Marketplace payouts:** Stripe Connect or Adyen for Platforms, only if you pay out to third-party sellers."
   },
   {
    "name": "Adyen for Platforms",
    "plan": "",
    "role": "mention",
-   "quote": "Stripe Connect or Adyen for Platforms, only if you pay out to third-party sellers"
+   "quote": "**Marketplace payouts:** Stripe Connect or Adyen for Platforms, only if you pay out to third-party sellers."
   },
   {
    "name": "Stripe Terminal",
    "plan": "",
    "role": "mention",
-   "quote": "Stripe Terminal or Square hardware, only if you take payments in person"
+   "quote": "**Point of sale:** Stripe Terminal or Square hardware, only if you take payments in person."
   },
   {
-   "name": "Square hardware",
+   "name": "Stripe Tax",
    "plan": "",
    "role": "mention",
-   "quote": "Stripe Terminal or Square hardware, only if you take payments in person"
-  },
-  {
-   "name": "PayPal",
-   "plan": "",
-   "role": "mention",
-   "quote": "Stripe can offer PayPal in some regions"
-  },
-  {
-   "name": "Venmo",
-   "plan": "",
-   "role": "mention",
-   "quote": "Similar developer-oriented processing with native PayPal and Venmo"
-  },
-  {
-   "name": "Apple Pay",
-   "plan": "",
-   "role": "mention",
-   "quote": "handles 3D Secure and Apple Pay/Google Pay"
-  },
-  {
-   "name": "Google Pay",
-   "plan": "",
-   "role": "mention",
-   "quote": "handles 3D Secure and Apple Pay/Google Pay"
-  },
-  {
-   "name": "iDEAL",
-   "plan": "",
-   "role": "example",
-   "quote": "methods such as iDEAL, Pix or UPI"
-  },
-  {
-   "name": "Pix",
-   "plan": "",
-   "role": "example",
-   "quote": "methods such as iDEAL, Pix or UPI"
-  },
-  {
-   "name": "UPI",
-   "plan": "",
-   "role": "example",
-   "quote": "methods such as iDEAL, Pix or UPI"
+   "quote": "**Not included:** Stripe Billing, Connect, Tax and Terminal are separate products that I'm not recommending for this job."
   }
  ],
  "dropped": []

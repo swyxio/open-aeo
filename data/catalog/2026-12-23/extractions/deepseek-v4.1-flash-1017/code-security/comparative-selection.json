@@ -1,9 +1,9 @@
 {
  "answer_hash": "46de22decfb82808",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000581,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,79 +12,97 @@
    "name": "Aikido Security Platform",
    "plan": "Basic",
    "role": "first",
-   "quote": "Aikido Security Platform — Basic plan, a single named suite subscription."
+   "quote": "It covers all three stated jobs and is the best fit for a flat-fee budget at 10 users."
   },
   {
    "name": "Aikido SAST",
    "plan": "",
    "role": "mention",
-   "quote": "Code analysis: Aikido SAST."
+   "quote": "Rules-based SAST plus AI SAST; Aikido documents Python and TypeScript with cross-file taint analysis."
   },
   {
    "name": "Aikido SCA",
    "plan": "",
    "role": "mention",
-   "quote": "Dependency scanning: Aikido SCA."
+   "quote": "Open-source dependency scanning, reachability, licence and SBOM capability"
   },
   {
    "name": "Aikido Secrets Detection",
    "plan": "",
    "role": "mention",
-   "quote": "Secrets detection: Aikido Secrets Detection."
+   "quote": "Secret scanning across the SDLC, including Git history, IDE/CI checks, and live-secret validation"
   },
   {
    "name": "GitHub Code Security",
    "plan": "",
    "role": "alternative",
-   "quote": "Code analysis | GitHub Code Security — CodeQL code scanning, Copilot Autofix, dependency review"
-  },
-  {
-   "name": "Dependabot alerts and security updates",
-   "plan": "",
-   "role": "mention",
-   "quote": "Dependency scanning | Dependabot alerts and security updates | Included in the GitHub base plan"
+   "quote": "CodeQL code scanning, Copilot Autofix, dependency review"
   },
   {
    "name": "GitHub Secret Protection",
    "plan": "",
-   "role": "mention",
-   "quote": "Secrets detection | GitHub Secret Protection — secret scanning and push protection"
+   "role": "alternative",
+   "quote": "**GitHub Secret Protection** — secret scanning and push protection"
   },
   {
-   "name": "GitHub Team",
+   "name": "Dependabot",
    "plan": "",
    "role": "mention",
-   "quote": "Base platform | GitHub Team | Required for the add-ons on private repositories"
+   "quote": "Dependabot alerts and security updates are listed as available for all GitHub plans"
+  },
+  {
+   "name": "GitHub",
+   "plan": "Team",
+   "role": "mention",
+   "quote": "**GitHub Team** | Required for the add-ons on private repositories"
+  },
+  {
+   "name": "CodeQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "CodeQL or Semgrep may be stronger on the code-analysis axis"
+  },
+  {
+   "name": "Copilot Autofix",
+   "plan": "",
+   "role": "mention",
+   "quote": "CodeQL code scanning, Copilot Autofix, dependency review"
   },
   {
    "name": "Semgrep Code",
-   "plan": "Teams",
+   "plan": "",
    "role": "alternative",
-   "quote": "Code analysis | Semgrep Code | $30/contributor/month"
+   "quote": "its code-analysis product is a credible specialist alternative"
   },
   {
    "name": "Semgrep Supply Chain",
-   "plan": "Teams",
-   "role": "mention",
-   "quote": "Dependency scanning | Semgrep Supply Chain | $30/contributor/month"
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Semgrep Supply Chain** | $30/contributor/month"
   },
   {
    "name": "Semgrep Secrets",
-   "plan": "Teams",
-   "role": "mention",
-   "quote": "Secrets detection | Semgrep Secrets | $15/contributor/month"
+   "plan": "",
+   "role": "alternative",
+   "quote": "Semgrep Secrets is a paid product and is not in the Free Edition"
   },
   {
-   "name": "Snyk Team",
-   "plan": "",
+   "name": "Semgrep",
+   "plan": "Free Edition",
+   "role": "avoid_here",
+   "quote": "buy Semgrep Free and treat it as complete"
+  },
+  {
+   "name": "Snyk",
+   "plan": "Team",
    "role": "mention",
-   "quote": "Snyk Team is listed as starting at $25/month for teams of up to 10 developers."
+   "quote": "Snyk Team for Snyk Code and Snyk Open Source"
   },
   {
    "name": "Snyk Code",
    "plan": "",
    "role": "mention",
-   "quote": "Snyk Team for Snyk Code and Snyk Open Source"
+   "quote": "Snyk Code | Snyk Open Source | Semgrep Secrets"
   },
   {
    "name": "Snyk Open Source",
@@ -95,32 +113,8 @@
   {
    "name": "Snyk Secrets",
    "plan": "",
-   "role": "mention",
-   "quote": "Snyk Secrets is a separate capability, priced on the Enterprise credit rate card"
-  },
-  {
-   "name": "Snyk Enterprise",
-   "plan": "",
    "role": "avoid_here",
-   "quote": "Snyk Enterprise, all three | Snyk Code | Snyk Open Source | Snyk Secrets | ~$810 | Rejected on budget at 10"
-  },
-  {
-   "name": "Semgrep Free",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Do not buy Semgrep Free and treat it as complete: it lacks Semgrep Secrets."
-  },
-  {
-   "name": "CodeQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "CodeQL explicitly supports Python and TypeScript."
-  },
-  {
-   "name": "Semgrep",
-   "plan": "",
-   "role": "mention",
-   "quote": "CodeQL or Semgrep may be stronger on the code-analysis axis"
+   "quote": "dedicated Snyk Secrets is not included there"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "caf54672d7166d50",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000479,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,7 +18,7 @@
    "name": "Jest",
    "plan": "",
    "role": "alternative",
-   "quote": "Jest: the main direct alternative. It can do the whole job, but needs more setup here"
+   "quote": "Jest: the main direct alternative."
   },
   {
    "name": "node:test",
@@ -27,58 +27,70 @@
    "quote": "Node's built-in runner (`node:test`): direct, but with narrower fit."
   },
   {
-   "name": "Bun's test runner",
+   "name": "Bun test runner",
    "plan": "",
    "role": "mention",
-   "quote": "Bun's or Deno's test runner: conditional. Consider these only if that runtime is also your production runtime."
+   "quote": "Bun's or Deno's test runner: conditional."
   },
   {
-   "name": "Deno's test runner",
+   "name": "Deno test runner",
    "plan": "",
    "role": "mention",
-   "quote": "Bun's or Deno's test runner: conditional. Consider these only if that runtime is also your production runtime."
+   "quote": "Bun's or Deno's test runner: conditional."
   },
   {
    "name": "TypeScript compiler",
    "plan": "",
    "role": "mention",
-   "quote": "Type checking | The TypeScript compiler | Required companion step"
-  },
-  {
-   "name": "Vitest's V8 coverage package",
-   "plan": "",
-   "role": "mention",
-   "quote": "Coverage | Vitest's V8 coverage package | Optional add-on"
-  },
-  {
-   "name": "Supertest",
-   "plan": "",
-   "role": "mention",
-   "quote": "a helper such as Supertest | Depends on the framework; not selected"
+   "quote": "run `tsc --noEmit` as a separate CI step"
   },
   {
    "name": "Testing Library",
    "plan": "",
    "role": "mention",
-   "quote": "Component rendering | Testing Library with a DOM environment | Outside this scope"
+   "quote": "Testing Library with a DOM environment"
   },
   {
    "name": "Playwright",
    "plan": "",
    "role": "mention",
-   "quote": "Browser end-to-end | A separate tool, such as Playwright | Separate layer; not selected"
+   "quote": "A separate tool, such as Playwright"
   },
   {
-   "name": "ts-jest",
+   "name": "Supertest",
    "plan": "",
    "role": "mention",
-   "quote": "TypeScript needs Babel, which doesn't type-check, or `ts-jest`, which does"
+   "quote": "a helper such as Supertest"
   },
   {
    "name": "tsx",
    "plan": "",
    "role": "mention",
-   "quote": "It rejects enums, parameter properties and decorators unless you add a loader such as `tsx`"
+   "quote": "unless you add a loader such as `tsx`"
+  },
+  {
+   "name": "ts-jest",
+   "plan": "",
+   "role": "mention",
+   "quote": "or `ts-jest`, which does"
+  },
+  {
+   "name": "Babel",
+   "plan": "",
+   "role": "mention",
+   "quote": "TypeScript needs Babel, which doesn't type-check"
+  },
+  {
+   "name": "Vite",
+   "plan": "",
+   "role": "mention",
+   "quote": "Vite itself is still a dependency."
+  },
+  {
+   "name": "NestJS",
+   "plan": "",
+   "role": "example",
+   "quote": "as NestJS commonly does"
   }
  ],
  "dropped": []

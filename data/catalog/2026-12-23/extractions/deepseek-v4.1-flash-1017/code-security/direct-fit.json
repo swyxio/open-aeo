@@ -1,9 +1,9 @@
 {
  "answer_hash": "9f77620a8fde78ed",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000329,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,49 @@
    "name": "GitHub Code Security",
    "plan": "",
    "role": "first",
-   "quote": "GitHub Code Security | CodeQL code scanning (plus Copilot Autofix, AI Scan)"
+   "quote": "GitHub Code Security + GitHub Secret Protection"
   },
   {
    "name": "GitHub Secret Protection",
    "plan": "",
    "role": "first",
-   "quote": "GitHub Secret Protection | Secret scanning + push protection + custom patterns"
+   "quote": "GitHub Code Security + GitHub Secret Protection"
+  },
+  {
+   "name": "GitHub Advanced Security",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "GitHub \"Advanced Security\" is now an umbrella brand rather than one purchasable suite"
+  },
+  {
+   "name": "CodeQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "CodeQL code scanning (plus Copilot Autofix, AI Scan)"
+  },
+  {
+   "name": "Copilot Autofix",
+   "plan": "",
+   "role": "mention",
+   "quote": "CodeQL code scanning (plus Copilot Autofix, AI Scan)"
+  },
+  {
+   "name": "AI Scan",
+   "plan": "",
+   "role": "mention",
+   "quote": "CodeQL code scanning (plus Copilot Autofix, AI Scan)"
+  },
+  {
+   "name": "Dependabot",
+   "plan": "",
+   "role": "mention",
+   "quote": "Dependabot alerts + dependency review"
   },
   {
    "name": "Semgrep Code",
    "plan": "Teams",
    "role": "alternative",
-   "quote": "Assemble Semgrep Code (SAST) + Semgrep Supply Chain (SCA) + Semgrep Secrets (secrets) on the Teams plan"
+   "quote": "Semgrep Code (SAST) + Semgrep Supply Chain (SCA) + Semgrep Secrets (secrets)"
   },
   {
    "name": "Semgrep Supply Chain",
@@ -36,43 +66,25 @@
    "name": "Semgrep Secrets",
    "plan": "Teams",
    "role": "alternative",
-   "quote": "Semgrep Secrets (secrets) on the Teams plan"
+   "quote": "Semgrep Code (SAST) + Semgrep Supply Chain (SCA) + Semgrep Secrets (secrets)"
   },
   {
-   "name": "Semgrep Code",
-   "plan": "Free Edition",
-   "role": "mention",
-   "quote": "Semgrep's Free Edition includes Code + Supply Chain free for ≤10 contributors"
-  },
-  {
-   "name": "Semgrep Supply Chain",
-   "plan": "Free Edition",
-   "role": "mention",
-   "quote": "Pairing Free Code+Supply Chain with paid Semgrep Secrets"
-  },
-  {
-   "name": "Semgrep Secrets",
-   "plan": "",
-   "role": "mention",
-   "quote": "Pairing Free Code+Supply Chain with paid Semgrep Secrets ($15/contributor)"
-  },
-  {
-   "name": "GitLab Ultimate",
-   "plan": "",
-   "role": "mention",
+   "name": "GitLab",
+   "plan": "Ultimate",
+   "role": "avoid_here",
    "quote": "GitLab Ultimate — illustrative/conditional, not recommended here"
   },
   {
    "name": "GitGuardian",
    "plan": "",
    "role": "mention",
-   "quote": "GitGuardian: strong dedicated secrets platform (free for ≤25 devs"
+   "quote": "GitGuardian: strong dedicated secrets platform"
   },
   {
    "name": "Snyk Code",
    "plan": "",
    "role": "mention",
-   "quote": "Snyk (Snyk Code / Open Source / Secrets): viable developer‑first combo"
+   "quote": "Snyk (Snyk Code / Open Source / Secrets)"
   },
   {
    "name": "Snyk Open Source",
@@ -90,13 +102,13 @@
    "name": "TruffleHog",
    "plan": "",
    "role": "example",
-   "quote": "TruffleHog / Gitleaks: open‑source secrets scanners"
+   "quote": "TruffleHog / Gitleaks: open‑source secrets scanners — cheap but CI‑only, no dependency/SAST coverage; illustrative only"
   },
   {
    "name": "Gitleaks",
    "plan": "",
    "role": "example",
-   "quote": "TruffleHog / Gitleaks: open‑source secrets scanners"
+   "quote": "TruffleHog / Gitleaks: open‑source secrets scanners — cheap but CI‑only, no dependency/SAST coverage; illustrative only"
   }
  ],
  "dropped": []

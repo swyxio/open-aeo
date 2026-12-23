@@ -1,9 +1,9 @@
 {
  "answer_hash": "803c40eddbb44b20",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000129,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,7 +18,19 @@
    "name": "llama.cpp",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that also meets current requirements: llama.cpp"
+   "quote": "`llama.cpp` also satisfies offline Apple Silicon execution through its Metal backend and quantized open-weight model support."
+  },
+  {
+   "name": "LM Studio",
+   "plan": "",
+   "role": "mention",
+   "quote": "LM Studio needs care here: to the extent it bundles its own inference engine, it can function as another direct runtime alternative"
+  },
+  {
+   "name": "vLLM",
+   "plan": "",
+   "role": "mention",
+   "quote": "**3. Conditional option — relevant only if requirements change: Linux/NVIDIA server runtime such as vLLM**"
   },
   {
    "name": "Metal",
@@ -31,18 +43,6 @@
    "plan": "",
    "role": "mention",
    "quote": "Apple acceleration frameworks such as Metal / MLX used underneath a runtime"
-  },
-  {
-   "name": "LM Studio",
-   "plan": "",
-   "role": "mention",
-   "quote": "LM Studio needs care here: to the extent it bundles its own inference engine"
-  },
-  {
-   "name": "vLLM",
-   "plan": "",
-   "role": "mention",
-   "quote": "Linux/NVIDIA server runtime such as vLLM"
   }
  ],
  "dropped": []

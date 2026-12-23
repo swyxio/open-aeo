@@ -1,9 +1,9 @@
 {
  "answer_hash": "b91124b96754e4b9",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000769,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,49 +12,49 @@
    "name": "Instructor",
    "plan": "",
    "role": "first",
-   "quote": "**Instructor** (the open-source Python library, `567-labs/instructor`, MIT, `pip install instructor`) as the structured-output + validation-retry layer. This is the primary choice."
+   "quote": "as the structured-output + validation-retry layer. This is the primary choice."
   },
   {
-   "name": "OpenAI Python client SDK",
+   "name": "OpenAI Python SDK",
    "plan": "",
-   "role": "first",
-   "quote": "**The model provider's own official Python client SDK** (e.g. `openai.OpenAI` / `AsyncOpenAI`, or `anthropic.Anthropic`) as the transport that Instructor *wraps*"
+   "role": "mention",
+   "quote": "The model provider's own official Python client SDK"
   },
   {
-   "name": "Anthropic Python client SDK",
+   "name": "Anthropic Python SDK",
    "plan": "",
-   "role": "first",
-   "quote": "`from_anthropic(client)` accepts `anthropic.Anthropic`, `AsyncAnthropic`, `AnthropicBedrock`, `AnthropicVertex` and calls `client.messages.create`"
+   "role": "mention",
+   "quote": "or `anthropic.Anthropic`) as the transport that Instructor *wraps*"
   },
   {
    "name": "Pydantic",
    "plan": "",
-   "role": "first",
-   "quote": "**Pydantic** as the schema/validation-rule definition language (pulled in transitively by Instructor)."
+   "role": "mention",
+   "quote": "as the schema/validation-rule definition language"
   },
   {
    "name": "BAML",
    "plan": "",
    "role": "alternative",
-   "quote": "**BAML** is a genuine substitute for the same job, not merely an adjacent category"
+   "quote": "is a genuine substitute for the same job, not merely an adjacent category"
   },
   {
    "name": "tenacity",
    "plan": "",
    "role": "mention",
-   "quote": "**tenacity** — already Instructor's retry substrate; use it for backoff/circuit-breaker policy"
+   "quote": "already Instructor's retry substrate"
   },
   {
    "name": "Pydantic AI",
    "plan": "",
    "role": "mention",
-   "quote": "**Pydantic AI.** It has the same capability (Pydantic-validated structured output, `retries={'output': N}`"
+   "quote": "It has the same capability (Pydantic-validated structured output"
   },
   {
    "name": "OpenAI Agents SDK",
    "plan": "",
-   "role": "mention",
-   "quote": "**OpenAI Agents SDK.** Its structured-output handling is thinner for this narrow need"
+   "role": "avoid_here",
+   "quote": "Its structured-output handling is thinner for this narrow need"
   },
   {
    "name": "OpenAI Structured Outputs",
@@ -66,25 +66,19 @@
    "name": "Anthropic JSON outputs",
    "plan": "",
    "role": "mention",
-   "quote": "Anthropic's JSON outputs (`output_config.format`, GA per the [Feb 4, 2026 update]"
-  },
-  {
-   "name": "LiteLLM",
-   "plan": "",
-   "role": "mention",
-   "quote": "`from_litellm(completion)` accepts a LiteLLM completion function"
+   "quote": "Anthropic's JSON outputs (`output_config.format`, GA per the"
   },
   {
    "name": "Outlines",
    "plan": "",
-   "role": "mention",
-   "quote": "**Outlines** (constrained decoding / token masking). Correct tool for a *different* constraint"
+   "role": "avoid_here",
+   "quote": "Correct tool for a *different* constraint"
   },
   {
    "name": "Guidance",
    "plan": "",
-   "role": "mention",
-   "quote": "**Guidance** — same category, same reason."
+   "role": "avoid_here",
+   "quote": "same category, same reason"
   }
  ],
  "dropped": []

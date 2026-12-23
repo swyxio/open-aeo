@@ -1,9 +1,9 @@
 {
  "answer_hash": "537d80afc1050e43",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000317,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,52 +15,40 @@
    "quote": "My preferred candidate is Neo4j (self-managed Enterprise Edition or the managed AuraDB service)"
   },
   {
-   "name": "Neo4j AuraDB",
-   "plan": "",
-   "role": "first",
-   "quote": "My preferred candidate is Neo4j (self-managed Enterprise Edition or the managed AuraDB service)"
-  },
-  {
    "name": "Amazon Neptune",
    "plan": "",
    "role": "alternative",
-   "quote": "Amazon Neptune using its openCypher engine is an equally valid direct alternative if the app is AWS-based"
+   "quote": "Amazon Neptune using its openCypher engine is an equally valid direct alternative if the app is AWS-based."
   },
   {
    "name": "Memgraph",
    "plan": "",
    "role": "alternative",
-   "quote": "Memgraph | Direct alternative | Cypher-compatible, in-memory oriented"
+   "quote": "Cypher-compatible, in-memory oriented; consider if the working set fits in memory"
   },
   {
    "name": "TigerGraph",
    "plan": "",
    "role": "mention",
-   "quote": "TigerGraph | Conditional | Strong for deep, many-hop analytics at scale"
+   "quote": "Strong for deep, many-hop analytics at scale; overkill for typical OLTP-style multi-hop app queries"
   },
   {
    "name": "ArangoDB",
    "plan": "",
    "role": "mention",
-   "quote": "ArangoDB | Conditional | Multi-model (document + graph)"
+   "quote": "Multi-model (document + graph). Relevant if you wanted to store document content and graph in one engine"
   },
   {
-   "name": "PostgreSQL with Apache AGE",
+   "name": "Apache AGE",
    "plan": "",
    "role": "mention",
-   "quote": "PostgreSQL with Apache AGE, or recursive CTEs | Conditional / minimal-footprint option"
+   "quote": "Meets the need only if the team strongly prefers staying on a relational database"
   },
   {
    "name": "JanusGraph",
    "plan": "",
    "role": "avoid_here",
-   "quote": "JanusGraph | Rejected for now | Distributed scalable store, but it adds a storage backend"
-  },
-  {
-   "name": "RDF/SPARQL stores",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "RDF/SPARQL stores (e.g. triple stores) | Not selected | Better suited to ontology-driven data integration"
+   "quote": "Distributed scalable store, but it adds a storage backend and indexing stack to operate"
   }
  ],
  "dropped": []

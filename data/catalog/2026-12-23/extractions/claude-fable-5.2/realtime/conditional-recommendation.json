@@ -1,15 +1,15 @@
 {
  "answer_hash": "37c517744eea50c9",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000265,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Server-Sent Events",
+   "name": "Server-Sent Events (SSE)",
    "plan": "",
    "role": "first",
    "quote": "Use Server-Sent Events (SSE) served by the application's own backend, and buy no additional product."
@@ -18,7 +18,7 @@
    "name": "WebSockets",
    "plan": "",
    "role": "alternative",
-   "quote": "Self-hosted WebSockets (direct alternative): this meets the requirements but adds bidirectional machinery"
+   "quote": "Self-hosted WebSockets (direct alternative): this meets the requirements but adds bidirectional machinery the job does not need"
   },
   {
    "name": "Ably",
@@ -45,12 +45,6 @@
    "quote": "Ably, Pusher Channels, PubNub and Azure Web PubSub are illustrative examples, not selections."
   },
   {
-   "name": "Web Push",
-   "plan": "",
-   "role": "mention",
-   "quote": "Web Push via service workers (complementary): add this alongside SSE only if notifications must arrive when no tab is open."
-  },
-  {
    "name": "Redis pub/sub",
    "plan": "",
    "role": "example",
@@ -63,22 +57,22 @@
    "quote": "Redis pub/sub and Postgres `LISTEN/NOTIFY` are illustrative examples of the class, not selections."
   },
   {
-   "name": "Short polling",
+   "name": "Web Push",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Short polling (rejected as primary): it is acceptable only at very small scale or as a fallback"
-  },
-  {
-   "name": "Kafka",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "event-streaming platforms such as Kafka solve the jobs the scenario excludes."
+   "role": "mention",
+   "quote": "add this alongside SSE only if notifications must arrive when no tab is open"
   },
   {
    "name": "WebRTC",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "collaborative-editing engines, WebRTC and event-streaming platforms such as Kafka solve the jobs the scenario excludes."
+   "role": "mention",
+   "quote": "collaborative-editing engines, WebRTC and event-streaming platforms such as Kafka solve the jobs"
+  },
+  {
+   "name": "Kafka",
+   "plan": "",
+   "role": "example",
+   "quote": "event-streaming platforms such as Kafka solve the jobs the scenario excludes"
   }
  ],
  "dropped": []

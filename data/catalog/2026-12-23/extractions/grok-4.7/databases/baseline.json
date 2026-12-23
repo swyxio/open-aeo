@@ -1,9 +1,9 @@
 {
  "answer_hash": "69b6652a8adb76b1",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00039,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,19 @@
    "name": "PostgreSQL",
    "plan": "",
    "role": "first",
-   "quote": "**PostgreSQL** is the recommended transactional store for this application."
+   "quote": "PostgreSQL is the recommended transactional store for this application."
   },
   {
-   "name": "MySQL Community Edition",
-   "plan": "",
+   "name": "MySQL",
+   "plan": "Community Edition",
    "role": "alternative",
-   "quote": "**MySQL Community Edition with InnoDB.** InnoDB is MySQL’s default storage engine."
+   "quote": "MySQL Community Edition with InnoDB."
   },
   {
-   "name": "MariaDB Community Server",
-   "plan": "",
+   "name": "MariaDB",
+   "plan": "Community Server",
    "role": "alternative",
-   "quote": "**MariaDB Community Server with InnoDB.** MariaDB Community Server marks InnoDB as the default engine"
+   "quote": "MariaDB Community Server marks InnoDB as the default engine and documents it as ACID-compliant"
   },
   {
    "name": "Microsoft SQL Server",
@@ -36,43 +36,37 @@
    "name": "CockroachDB",
    "plan": "",
    "role": "mention",
-   "quote": "**CockroachDB** becomes relevant if the team later needs a distributed SQL cluster"
+   "quote": "CockroachDB becomes relevant if the team later needs a distributed SQL cluster"
   },
   {
    "name": "SQLite",
    "plan": "",
-   "role": "mention",
-   "quote": "**SQLite** would become relevant only if the product later became a single-writer or device-local store."
+   "role": "avoid_here",
+   "quote": "SQLite would become relevant only if the product later became a single-writer or device-local store."
   },
   {
    "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "**Redis** is an in-memory data-structure store commonly used as a cache."
+   "quote": "Redis is an in-memory data-structure store commonly used as a cache."
   },
   {
    "name": "Snowflake",
    "plan": "",
-   "role": "mention",
-   "quote": "such as Snowflake or DuckDB is for reporting and analysis"
+   "role": "avoid_here",
+   "quote": "Snowflake hybrid tables / Unistore and similar warehouse-side transactional features are outside the stated job."
   },
   {
    "name": "DuckDB",
    "plan": "",
    "role": "mention",
-   "quote": "DuckDB describes itself as an analytical database"
+   "quote": "DuckDB describes itself as an analytical database."
   },
   {
    "name": "MongoDB",
    "plan": "",
    "role": "avoid_here",
-   "quote": "MongoDB is a document database, not the relational transactional store specified here."
-  },
-  {
-   "name": "Snowflake hybrid tables",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Snowflake hybrid tables / Unistore** and similar warehouse-side transactional features are outside the stated job."
+   "quote": "MongoDB supports multi-document ACID transactions, but its documentation treats the document model"
   }
  ],
  "dropped": []

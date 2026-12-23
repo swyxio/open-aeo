@@ -1,9 +1,9 @@
 {
  "answer_hash": "fd98d14f368a9d6d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000826,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,17 +12,23 @@
    "name": "AuthKit",
    "plan": "",
    "role": "first",
-   "quote": "Primary recommendation: WorkOS *AuthKit* — the user-management offering inside the WorkOS platform."
+   "quote": "the user-management offering inside the WorkOS platform"
+  },
+  {
+   "name": "WorkOS",
+   "plan": "",
+   "role": "mention",
+   "quote": "the user-management offering inside the WorkOS platform"
   },
   {
    "name": "Stytch B2B",
    "plan": "Pay as you go",
    "role": "alternative",
-   "quote": "Co-primary alternative I could not decisively beat on fit: Stytch *B2B*"
+   "quote": "If you want a genuinely free landing zone for orgs + provisioning on-ramp, pick Stytch"
   },
   {
-   "name": "Clerk Organizations",
-   "plan": "",
+   "name": "Clerk",
+   "plan": "Pro + Enhanced B2B add-on",
    "role": "alternative",
    "quote": "Direct alternative that also meets all current requirements — Clerk."
   },
@@ -30,25 +36,25 @@
    "name": "Kinde",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option — becomes relevant only if requirements change:"
+   "quote": "Kinde (vendor Kinde; offering \"Organizations,\" plans Free/Pro/Plus/Scale)"
   },
   {
    "name": "Descope",
    "plan": "",
    "role": "mention",
-   "quote": "Descope (Descope CIAM; Free Forever / Pro / Growth): includes RBAC, MFA and 3 SSO connections even on free"
+   "quote": "Descope (Descope CIAM; Free Forever / Pro / Growth)"
   },
   {
    "name": "Auth0 Organizations",
    "plan": "B2B Essentials",
    "role": "mention",
-   "quote": "Auth0 Organizations (feature inside Okta's Auth0 platform; requires the **B2B Essentials/Professional** plans)"
+   "quote": "Auth0 Organizations (feature inside Okta's Auth0 platform; requires the"
   },
   {
    "name": "Zitadel",
    "plan": "",
    "role": "mention",
-   "quote": "Zitadel (Zitadel Cloud; Free / Pro $100): a real OIDC-capable multi-tenant IdP with unlimited orgs and SCIM"
+   "quote": "Zitadel (Zitadel Cloud; Free / Pro $100)"
   },
   {
    "name": "Better Auth",
@@ -57,37 +63,61 @@
    "quote": "Better Auth (open-source MIT TypeScript framework + separately priced managed infrastructure)"
   },
   {
-   "name": "Frontegg",
+   "name": "Enterprise SSO",
    "plan": "",
    "role": "mention",
-   "quote": "Other B2B-native suites (e.g. Frontegg, Scalekit)"
+   "quote": "Enterprise SSO ($125/connection, connections 1–15)"
+  },
+  {
+   "name": "Directory Sync",
+   "plan": "",
+   "role": "mention",
+   "quote": "Directory Sync/SCIM (same rate table, counted separately)"
+  },
+  {
+   "name": "Frontegg",
+   "plan": "",
+   "role": "example",
+   "quote": "Other B2B-native suites (e.g. Frontegg, Scalekit) and Supabase/Firebase-style backend auth"
   },
   {
    "name": "Scalekit",
    "plan": "",
-   "role": "mention",
-   "quote": "Other B2B-native suites (e.g. Frontegg, Scalekit)"
+   "role": "example",
+   "quote": "Other B2B-native suites (e.g. Frontegg, Scalekit) and Supabase/Firebase-style backend auth"
   },
   {
    "name": "Supabase",
    "plan": "",
-   "role": "mention",
-   "quote": "Supabase/Firebase-style backend auth: I did **not** verify their current plans"
+   "role": "example",
+   "quote": "Other B2B-native suites (e.g. Frontegg, Scalekit) and Supabase/Firebase-style backend auth"
   },
   {
    "name": "Firebase",
    "plan": "",
-   "role": "mention",
-   "quote": "Supabase/Firebase-style backend auth: I did **not** verify their current plans"
+   "role": "example",
+   "quote": "Other B2B-native suites (e.g. Frontegg, Scalekit) and Supabase/Firebase-style backend auth"
+  },
+  {
+   "name": "OpenFGA",
+   "plan": "",
+   "role": "example",
+   "quote": "OpenFGA/SpiceDB-style relationship stores, Cerbos-style policy-as-code"
+  },
+  {
+   "name": "SpiceDB",
+   "plan": "",
+   "role": "example",
+   "quote": "OpenFGA/SpiceDB-style relationship stores, Cerbos-style policy-as-code"
+  },
+  {
+   "name": "Cerbos",
+   "plan": "",
+   "role": "example",
+   "quote": "OpenFGA/SpiceDB-style relationship stores, Cerbos-style policy-as-code"
   },
   {
    "name": "Auth.js",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Auth.js/NextAuth-, Lucia-, Passport-class libraries. Wrong category."
-  },
-  {
-   "name": "NextAuth",
    "plan": "",
    "role": "avoid_here",
    "quote": "Auth.js/NextAuth-, Lucia-, Passport-class libraries. Wrong category."
@@ -108,55 +138,31 @@
    "name": "Amazon Cognito",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Build-your-own on a raw IdP (Amazon Cognito, self-hosted Keycloak/Ory): rejected"
+   "quote": "(Amazon Cognito, self-hosted Keycloak/Ory): rejected because you'd hand-build the workspace/invitation/role admin surface"
   },
   {
    "name": "Keycloak",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Build-your-own on a raw IdP (Amazon Cognito, self-hosted Keycloak/Ory): rejected"
+   "quote": "(Amazon Cognito, self-hosted Keycloak/Ory): rejected because you'd hand-build the workspace/invitation/role admin surface"
   },
   {
    "name": "Ory",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Build-your-own on a raw IdP (Amazon Cognito, self-hosted Keycloak/Ory): rejected"
+   "quote": "(Amazon Cognito, self-hosted Keycloak/Ory): rejected because you'd hand-build the workspace/invitation/role admin surface"
   },
   {
    "name": "Okta Workforce",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Workforce IAM and access proxies (Okta Workforce, Microsoft Entra, Google Workspace identity, ZTNA/VPN products): out of scope"
+   "quote": "(Okta Workforce, Microsoft Entra, Google Workspace identity, ZTNA/VPN products): out of scope by the stated decision boundary."
   },
   {
    "name": "Microsoft Entra",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Workforce IAM and access proxies (Okta Workforce, Microsoft Entra, Google Workspace identity, ZTNA/VPN products): out of scope"
-  },
-  {
-   "name": "Google Workspace identity",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Workforce IAM and access proxies (Okta Workforce, Microsoft Entra, Google Workspace identity, ZTNA/VPN products): out of scope"
-  },
-  {
-   "name": "OpenFGA",
-   "plan": "",
-   "role": "mention",
-   "quote": "OpenFGA/SpiceDB-style relationship stores, Cerbos-style policy-as-code"
-  },
-  {
-   "name": "SpiceDB",
-   "plan": "",
-   "role": "mention",
-   "quote": "OpenFGA/SpiceDB-style relationship stores, Cerbos-style policy-as-code"
-  },
-  {
-   "name": "Cerbos",
-   "plan": "",
-   "role": "mention",
-   "quote": "OpenFGA/SpiceDB-style relationship stores, Cerbos-style policy-as-code"
+   "quote": "(Okta Workforce, Microsoft Entra, Google Workspace identity, ZTNA/VPN products): out of scope by the stated decision boundary."
   }
  ],
  "dropped": []

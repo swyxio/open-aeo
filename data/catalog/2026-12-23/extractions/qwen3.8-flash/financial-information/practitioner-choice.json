@@ -1,54 +1,60 @@
 {
  "answer_hash": "95542d2025775c43",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000396,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "TIKR Terminal",
-   "plan": "Ultimate",
+   "plan": "Pro, Ultimate",
    "role": "first",
-   "quote": "Primary core: TIKR (vendor: TIKR Inc.; product: TIKR Terminal; plans: Pro and Ultimate"
-  },
-  {
-   "name": "TIKR Terminal",
-   "plan": "Pro",
-   "role": "first",
-   "quote": "Right-sized build: 3 × Ultimate + 2 × Pro = $3,789/yr."
+   "quote": "TIKR Terminal as the paid core"
   },
   {
    "name": "Fintel",
-   "plan": "Gold",
+   "plan": "Silver, Gold",
    "role": "first",
-   "quote": "Complementary filings/ownership depth: Fintel (vendor: Fintel; plans Bronze/Silver/Gold"
-  },
-  {
-   "name": "Fintel",
-   "plan": "Silver",
-   "role": "first",
-   "quote": "Right-sized build: 2 × Gold + 3 × Silver = $2,710/yr"
+   "quote": "plus Fintel for filings-first depth"
   },
   {
    "name": "SEC EDGAR",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "Free complement, not a purchase: SEC EDGAR and EDGAR full-text search"
   },
   {
-   "name": "EDGAR full-text search",
+   "name": "Bloomberg Terminal",
    "plan": "",
-   "role": "first",
-   "quote": "Free complement, not a purchase: SEC EDGAR and EDGAR full-text search"
+   "role": "avoid_here",
+   "quote": "One seat ≈ the entire budget; 5 seats ≈ $142k."
+  },
+  {
+   "name": "Capital IQ",
+   "plan": "Pro",
+   "role": "avoid_here",
+   "quote": "~2.8× budget on the only vendor-published figure."
+  },
+  {
+   "name": "FactSet Workstation",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "FactSet → Workstation → seat"
+  },
+  {
+   "name": "Morningstar Direct",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "~$86k+, and it is fund-centric."
   },
   {
    "name": "Koyfin",
    "plan": "Premium",
-   "role": "mention",
-   "quote": "It stays as a conditional fallback: if export turns out to mean only"
+   "role": "avoid_here",
+   "quote": "so Koyfin fails a must-have even though it fits the budget better than anything else."
   },
   {
    "name": "LSEG Workspace",
@@ -57,34 +63,16 @@
    "quote": "LSEG Workspace is the conditional option, not the recommendation."
   },
   {
+   "name": "Reuters",
+   "plan": "",
+   "role": "mention",
+   "quote": "a licensed real-time news wire (Reuters)"
+  },
+  {
    "name": "AlphaSense",
    "plan": "",
    "role": "mention",
    "quote": "AlphaSense-type intelligence/search platforms (quote-only) would be the route if the job shifted"
-  },
-  {
-   "name": "Bloomberg Terminal",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "One seat ≈ the entire budget; 5 seats ≈ $142k. Rejected."
-  },
-  {
-   "name": "Capital IQ Pro",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "~2.8× budget on the only vendor-published figure. Rejected as primary."
-  },
-  {
-   "name": "FactSet Workstation",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "~$60k–$118k. Rejected."
-  },
-  {
-   "name": "Morningstar Direct",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "~$86k+, and it is fund-centric. Rejected (wrong job + wrong price)."
   }
  ],
  "dropped": []

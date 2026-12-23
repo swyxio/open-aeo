@@ -1,9 +1,9 @@
 {
  "answer_hash": "03528a87de10d0e2",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000365,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,97 +12,97 @@
    "name": "Vitest",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: Vitest (open-source test framework from the Vitest/Vite team, vitest.dev)"
+   "quote": "**Primary choice: Vitest** (open-source test framework from the Vitest/Vite team, vitest.dev) as the single test runner"
   },
   {
    "name": "Jest",
    "plan": "",
    "role": "alternative",
-   "quote": "Jest (open-source, jestjs.io) also does the whole job as a single offering."
-  },
-  {
-   "name": "ts-jest",
-   "plan": "",
-   "role": "mention",
-   "quote": "the alternative is the third-party `ts-jest` preprocessor"
+   "quote": "**Jest** (open-source, jestjs.io) also does the whole job as a single offering."
   },
   {
    "name": "Node.js built-in test runner",
    "plan": "",
    "role": "mention",
-   "quote": "Node.js built-in test runner (`node:test`) is marked \"Stability: 2 - Stable\""
+   "quote": "**Node.js built-in test runner (`node:test`)** is marked \"Stability: 2 - Stable\" in the Node v26.15.1 docs"
   },
   {
-   "name": "Supertest",
+   "name": "Mocha",
    "plan": "",
-   "role": "mention",
-   "quote": "HTTP-level API testing: Supertest, or the framework's own request-injection helper"
+   "role": "avoid_here",
+   "quote": "**Mocha with Chai and Sinon** is workable, but it is a combination of three independently chosen pieces"
   },
   {
-   "name": "MSW (Mock Service Worker)",
+   "name": "Chai",
    "plan": "",
-   "role": "mention",
-   "quote": "Network mocking: MSW (Mock Service Worker) stubs outbound calls to third-party services."
+   "role": "avoid_here",
+   "quote": "**Mocha with Chai and Sinon** is workable, but it is a combination of three independently chosen pieces"
   },
   {
-   "name": "Testcontainers for Node",
+   "name": "Sinon",
    "plan": "",
-   "role": "mention",
-   "quote": "Real dependencies in integration tests: Testcontainers for Node starts a real database or queue."
-  },
-  {
-   "name": "Testing Library",
-   "plan": "",
-   "role": "mention",
-   "quote": "Component rendering: Testing Library plus a DOM environment"
-  },
-  {
-   "name": "jsdom",
-   "plan": "",
-   "role": "mention",
-   "quote": "Testing Library plus a DOM environment (jsdom or happy-dom)"
-  },
-  {
-   "name": "happy-dom",
-   "plan": "",
-   "role": "mention",
-   "quote": "Testing Library plus a DOM environment (jsdom or happy-dom)"
+   "role": "avoid_here",
+   "quote": "**Mocha with Chai and Sinon** is workable, but it is a combination of three independently chosen pieces"
   },
   {
    "name": "Playwright",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Playwright and Cypress are browser end-to-end tools."
+   "quote": "**Playwright and Cypress** are browser end-to-end tools. As you stated, they are a different layer and are not candidates here."
   },
   {
    "name": "Cypress",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Playwright and Cypress are browser end-to-end tools."
+   "quote": "**Playwright and Cypress** are browser end-to-end tools. As you stated, they are a different layer and are not candidates here."
   },
   {
-   "name": "Mocha",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Mocha with Chai and Sinon is workable, but it is a combination of three independently chosen pieces"
-  },
-  {
-   "name": "Chai",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Mocha with Chai and Sinon is workable, but it is a combination of three independently chosen pieces"
-  },
-  {
-   "name": "Sinon",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Mocha with Chai and Sinon is workable, but it is a combination of three independently chosen pieces"
-  },
-  {
-   "name": "Bun's test runner",
+   "name": "Bun test runner",
    "plan": "",
    "role": "mention",
-   "quote": "Bun's test runner is relevant only if the app runs on Bun"
+   "quote": "**Bun's test runner** is relevant only if the app runs on Bun, which the scenario does not say."
+  },
+  {
+   "name": "Supertest",
+   "plan": "",
+   "role": "mention",
+   "quote": "**HTTP-level API testing:** Supertest, or the framework's own request-injection helper, drives API requests inside Vitest tests."
+  },
+  {
+   "name": "MSW",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Network mocking:** MSW (Mock Service Worker) stubs outbound calls to third-party services."
+  },
+  {
+   "name": "Testcontainers for Node",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Real dependencies in integration tests:** Testcontainers for Node starts a real database or queue."
+  },
+  {
+   "name": "Testing Library",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Component rendering:** Testing Library plus a DOM environment (jsdom or happy-dom), only if UI components are in scope."
+  },
+  {
+   "name": "jsdom",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Component rendering:** Testing Library plus a DOM environment (jsdom or happy-dom), only if UI components are in scope."
+  },
+  {
+   "name": "happy-dom",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Component rendering:** Testing Library plus a DOM environment (jsdom or happy-dom), only if UI components are in scope."
+  },
+  {
+   "name": "ts-jest",
+   "plan": "",
+   "role": "mention",
+   "quote": "the alternative is the third-party `ts-jest` preprocessor (checked today)"
   }
  ],
  "dropped": []

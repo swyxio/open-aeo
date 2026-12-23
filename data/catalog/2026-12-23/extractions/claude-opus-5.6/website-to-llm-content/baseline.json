@@ -1,9 +1,9 @@
 {
  "answer_hash": "00db39ef4516a029",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.0002,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,10 +12,10 @@
    "name": "Spider",
    "plan": "Unlimited",
    "role": "first",
-   "quote": "Choose Spider (spider.cloud), using its crawl API on the Unlimited plan at 25 concurrent requests"
+   "quote": "Choose Spider (spider.cloud), using its crawl API on the Unlimited plan"
   },
   {
-   "name": "Apify's Website Content Crawler",
+   "name": "Apify Website Content Crawler",
    "plan": "",
    "role": "alternative",
    "quote": "Direct alternative: Apify's Website Content Crawler"
@@ -23,14 +23,8 @@
   {
    "name": "Cloudflare Browser Run",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "Conditional: Cloudflare Browser Run `/crawl`"
-  },
-  {
-   "name": "Firecrawl",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Conditional: Firecrawl"
   },
   {
    "name": "Context.dev",
@@ -41,9 +35,17 @@
   {
    "name": "Crawl4AI",
    "plan": "",
-   "role": "alternative",
-   "quote": "Conditional: self-hosted Crawl4AI."
+   "role": "mention",
+   "quote": "Conditional: self-hosted Crawl4AI. This open-source option suits a team that needs full control"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Firecrawl",
+   "plan": "Scale",
+   "role": "mention",
+   "quote": "Conditional: Firecrawl\n- **Fit:** strong, including scheduled website crawls with change status",
+   "why": "quote not found in answer"
+  }
+ ]
 }

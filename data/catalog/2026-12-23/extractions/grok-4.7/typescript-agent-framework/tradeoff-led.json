@@ -1,9 +1,9 @@
 {
  "answer_hash": "bd2cd39dff688741",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001125,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,24 +12,24 @@
    "name": "Mastra",
    "plan": "",
    "role": "first",
-   "quote": "**Mastra** is the right primary choice: the open-source TypeScript framework"
+   "quote": "**Mastra** is the right primary choice: the open-source TypeScript framework, used as a library on the team’s own Node and serverless infrastructure."
   },
   {
    "name": "Vercel AI SDK",
    "plan": "",
    "role": "alternative",
-   "quote": "The **Vercel AI SDK** (`ai`, Apache 2.0, Vercel) is a direct alternative"
+   "quote": "The **Vercel AI SDK** (`ai`, Apache 2.0, Vercel) is a direct alternative if the team wants a **simple implementation**"
   },
   {
    "name": "LangGraph.js",
    "plan": "",
    "role": "mention",
-   "quote": "**LangGraph.js** (`@langchain/langgraph`, MIT) becomes relevant if durable graph execution"
+   "quote": "**LangGraph.js** (`@langchain/langgraph`, MIT) becomes relevant if durable graph execution, checkpoints, and human-in-the-loop become the core design."
   },
   {
    "name": "eve",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "**eve** (Apache 2.0, Vercel) is a durable agent framework built on the AI SDK."
   },
   {
@@ -37,24 +37,6 @@
    "plan": "",
    "role": "mention",
    "quote": "**OpenAI Agents SDK for TypeScript** (`@openai/agents`) is MIT-licensed and can run on Node 22+."
-  },
-  {
-   "name": "VoltAgent",
-   "plan": "",
-   "role": "example",
-   "quote": "**Illustrative, not selected:** VoltAgent’s site describes a TypeScript agent framework with tools and workflows."
-  },
-  {
-   "name": "LlamaIndex.TS",
-   "plan": "",
-   "role": "example",
-   "quote": "LlamaIndex.TS is TypeScript and includes agents and workflows, but its docs center on context engineering and RAG."
-  },
-  {
-   "name": "Genkit",
-   "plan": "",
-   "role": "example",
-   "quote": "Genkit deploys to Node and several serverless hosts; I could not open its JS README"
   },
   {
    "name": "Mastra Platform",
@@ -69,34 +51,40 @@
    "quote": "Mastra Platform, Mastra Gateway, hosted Studio, and enterprise-only features are separate products and are **not** part of this choice."
   },
   {
-   "name": "Mastra Studio",
-   "plan": "hosted",
-   "role": "avoid_here",
-   "quote": "Mastra Platform, Mastra Gateway, hosted Studio, and enterprise-only features are separate products and are **not** part of this choice."
-  },
-  {
-   "name": "Mastra",
-   "plan": "Enterprise",
-   "role": "avoid_here",
-   "quote": "Enterprise Mastra features, unless the team later needs them and accepts that license."
-  },
-  {
-   "name": "WorkflowAgent",
-   "plan": "",
-   "role": "mention",
-   "quote": "`WorkflowAgent` in `@ai-sdk/workflow` adds durability, but that is a **combination** with the Workflow SDK"
-  },
-  {
    "name": "Workflow SDK",
    "plan": "",
-   "role": "mention",
-   "quote": "that is a **combination** with the Workflow SDK, and the self-hosted Postgres world requires a long-running server"
+   "role": "avoid_here",
+   "quote": "that is a combination with the Workflow SDK"
   },
   {
    "name": "LangSmith",
    "plan": "",
    "role": "mention",
    "quote": "LangSmith is a separate tracing/deployment product and is out of scope."
+  },
+  {
+   "name": "Vercel AI Gateway",
+   "plan": "",
+   "role": "mention",
+   "quote": "Vercel hosting and AI Gateway are optional"
+  },
+  {
+   "name": "VoltAgent",
+   "plan": "",
+   "role": "example",
+   "quote": "VoltAgent’s site describes a TypeScript agent framework with tools and workflows."
+  },
+  {
+   "name": "LlamaIndex.TS",
+   "plan": "",
+   "role": "example",
+   "quote": "LlamaIndex.TS is TypeScript and includes agents and workflows, but its docs center on context engineering and RAG."
+  },
+  {
+   "name": "Genkit",
+   "plan": "",
+   "role": "example",
+   "quote": "Genkit deploys to Node and several serverless hosts; I could not open its JS README"
   }
  ],
  "dropped": []

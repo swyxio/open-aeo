@@ -1,22 +1,22 @@
 {
  "answer_hash": "ddb855d6fba45d5e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000657,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Azure AI Document Intelligence",
-   "plan": "prebuilt-layout (v4.0, 2024-11-30 GA)",
+   "plan": "S0",
    "role": "first",
    "quote": "I would select **Azure AI Document Intelligence, `prebuilt-layout` (v4.0, 2024-11-30 GA)** as the document-parsing offering."
   },
   {
-   "name": "Google Cloud Document AI",
-   "plan": "Layout Parser (pretrained-layout-parser-v1.0-2024-06-03)",
+   "name": "Google Cloud Document AI Layout Parser",
+   "plan": "",
    "role": "alternative",
    "quote": "A direct alternative that meets the current requirements is **Google Cloud Document AI, Layout Parser**"
   },
@@ -24,7 +24,7 @@
    "name": "Amazon Textract",
    "plan": "",
    "role": "alternative",
-   "quote": "**Amazon Textract** is also technically a direct option: `AnalyzeDocument` can request `LAYOUT` and `TABLES`"
+   "quote": "**Amazon Textract** is also technically a direct option:"
   },
   {
    "name": "LlamaParse",
@@ -36,19 +36,7 @@
    "name": "Docling",
    "plan": "",
    "role": "mention",
-   "quote": "If self-hosting, offline operation, or data-sovereignty requirements appear, I would switch to a **Docling pipeline**"
-  },
-  {
-   "name": "RapidOCR",
-   "plan": "",
-   "role": "mention",
-   "quote": "**An OCR engine such as RapidOCR or Tesseract** for scanned pages."
-  },
-  {
-   "name": "Tesseract",
-   "plan": "",
-   "role": "mention",
-   "quote": "**An OCR engine such as RapidOCR or Tesseract** for scanned pages."
+   "quote": "I would switch to a **Docling pipeline**, not to a raw OCR engine."
   },
   {
    "name": "Docling for IBM watsonx",
@@ -57,10 +45,16 @@
    "quote": "IBM also offers a separate managed **Docling for IBM watsonx** service"
   },
   {
-   "name": "Azure AI Document Intelligence",
-   "plan": "prebuilt-read",
+   "name": "Tesseract",
+   "plan": "",
    "role": "avoid_here",
-   "quote": "Azure’s **Read** model is the cheaper text-extraction option, but it does not supply the table-grid and layout structure required here."
+   "quote": "Raw Tesseract or RapidOCR similarly gives text and word boxes, not a table model"
+  },
+  {
+   "name": "RapidOCR",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Raw Tesseract or RapidOCR similarly gives text and word boxes, not a table model"
   },
   {
    "name": "Azure AI Search",

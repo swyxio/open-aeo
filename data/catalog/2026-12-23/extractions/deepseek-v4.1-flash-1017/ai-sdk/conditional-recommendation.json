@@ -1,9 +1,9 @@
 {
  "answer_hash": "b1a8293e7257e399",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000381,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,55 +12,79 @@
    "name": "Instructor",
    "plan": "",
    "role": "first",
-   "quote": "Primary: use Instructor — the MIT-licensed Python library maintained by 567 Labs — as the structured-output layer"
-  },
-  {
-   "name": "Pydantic",
-   "plan": "",
-   "role": "first",
-   "quote": "with Pydantic models as the schema"
+   "quote": "Primary: use Instructor"
   },
   {
    "name": "OpenAI Python SDK",
    "plan": "",
    "role": "alternative",
-   "quote": "The provider SDK's own parse helper — e.g. client.responses.parse(..., text_format=MyModel)"
+   "quote": "e.g. `client.responses.parse(..., text_format=MyModel)` or `client.chat.completions.parse(..., response_format=MyModel)` in the OpenAI Python SDK"
+  },
+  {
+   "name": "OpenAI Python SDK",
+   "plan": "",
+   "role": "mention",
+   "quote": "Provider Python SDK (e.g. `openai.OpenAI` / `AsyncOpenAI`, or the Anthropic/Google equivalents)"
+  },
+  {
+   "name": "Pydantic",
+   "plan": "",
+   "role": "mention",
+   "quote": "(c) Pydantic as the schema/validation engine"
   },
   {
    "name": "Pydantic AI",
    "plan": "",
    "role": "mention",
-   "quote": "Becomes relevant if the model starts calling tools or chaining steps"
+   "quote": "Pydantic's agent framework"
   },
   {
    "name": "BAML",
    "plan": "",
    "role": "mention",
-   "quote": "Relevant if the schema-and-prompt contract must be shared across services or languages"
+   "quote": "(BoundaryML; Apache-2.0; `.baml` type/function definitions"
   },
   {
    "name": "Outlines",
    "plan": "",
    "role": "mention",
-   "quote": "complementary, and only if hosting becomes your decision"
+   "quote": "(dottxt-ai; constrained decoding / token masking)"
   },
   {
    "name": "tenacity",
    "plan": "",
    "role": "mention",
-   "quote": "tenacity (already Instructor's retry engine — use it directly if you want a custom predicate"
+   "quote": "`tenacity` (already Instructor's retry engine"
+  },
+  {
+   "name": "vLLM",
+   "plan": "",
+   "role": "mention",
+   "quote": "self-host on vLLM/SGLang/Transformers"
+  },
+  {
+   "name": "SGLang",
+   "plan": "",
+   "role": "mention",
+   "quote": "self-host on vLLM/SGLang/Transformers"
+  },
+  {
+   "name": "Transformers",
+   "plan": "",
+   "role": "mention",
+   "quote": "self-host on vLLM/SGLang/Transformers"
   },
   {
    "name": "LangChain",
    "plan": "",
    "role": "avoid_here",
-   "quote": "they pull in the orchestration decision this scenario excludes"
+   "quote": "(LangChain/LangGraph being the canonical examples)"
   },
   {
    "name": "LangGraph",
    "plan": "",
    "role": "avoid_here",
-   "quote": "they pull in the orchestration decision this scenario excludes"
+   "quote": "(LangChain/LangGraph being the canonical examples)"
   }
  ],
  "dropped": []

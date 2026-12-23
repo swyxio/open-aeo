@@ -1,9 +1,9 @@
 {
  "answer_hash": "b8e373f75a69c0ed",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000514,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,13 +18,7 @@
    "name": "QuickBooks Bill Pay",
    "plan": "Premium",
    "role": "first",
-   "quote": "plus the same‑vendor add‑on QuickBooks Bill Pay Premium at $15/month = $155/month"
-  },
-  {
-   "name": "QuickBooks Bill Pay",
-   "plan": "Elite",
-   "role": "alternative",
-   "quote": "take Bill Pay Elite at $45/month instead → $185/month"
+   "quote": "QuickBooks Bill Pay Premium at $15/month"
   },
   {
    "name": "Xero",
@@ -33,28 +27,22 @@
    "quote": "Xero — Growing $59/month or Established $97/month"
   },
   {
-   "name": "Xero",
-   "plan": "Established",
-   "role": "alternative",
-   "quote": "Pick Established ($97) only if you want multi-currency, projects"
-  },
-  {
-   "name": "Zoho Books",
-   "plan": "Professional",
-   "role": "mention",
-   "quote": "Zoho Books Professional — $50/month billed monthly ($40 annually)"
-  },
-  {
-   "name": "Zoho Books BillPay",
+   "name": "Xero Payroll",
    "plan": "",
    "role": "mention",
-   "quote": "the BillPay add‑on at $69 monthly / $59 annually"
+   "quote": "Xero Payroll (powered by Gusto, $36 + $6/person ≈ $78 for seven people)"
+  },
+  {
+   "name": "Melio",
+   "plan": "",
+   "role": "mention",
+   "quote": "domestic standard ACH free on Early/Growing/Established, powered by Melio"
   },
   {
    "name": "QuickBooks Workforce Payroll",
    "plan": "",
    "role": "mention",
-   "quote": "QuickBooks Workforce Payroll $50 + $7/employee"
+   "quote": "QuickBooks Workforce payroll lives inside QBO (no sync, journals post directly)"
   },
   {
    "name": "Gusto",
@@ -72,73 +60,67 @@
    "name": "Rippling",
    "plan": "",
    "role": "mention",
-   "quote": "Rippling from $8/employee plus an unpublished base fee"
+   "quote": "Rippling from $8/employee plus an unpublished base fee (quote only)"
   },
   {
-   "name": "Xero Payroll",
+   "name": "Patriot",
+   "plan": "",
+   "role": "example",
+   "quote": "Third-party payroll (Gusto, OnPay, Rippling, Patriot, Square) also syncs journals to QBO."
+  },
+  {
+   "name": "Square",
+   "plan": "",
+   "role": "example",
+   "quote": "Third-party payroll (Gusto, OnPay, Rippling, Patriot, Square) also syncs journals to QBO."
+  },
+  {
+   "name": "Zoho Books",
+   "plan": "Professional",
+   "role": "mention",
+   "quote": "Zoho Books Professional — $50/month billed monthly ($40 annually)"
+  },
+  {
+   "name": "Zoho BillPay",
    "plan": "",
    "role": "mention",
-   "quote": "Xero Payroll (powered by Gusto, $36 + $6/person ≈ $78 for seven people)"
-  },
-  {
-   "name": "QuickBooks Online",
-   "plan": "Simple Start",
-   "role": "avoid_here",
-   "quote": "QBO Simple Start ($38) — 1 user; cannot be shared with two founders plus advisers. Rejected."
-  },
-  {
-   "name": "QuickBooks Online",
-   "plan": "Essentials",
-   "role": "mention",
-   "quote": "QBO Essentials ($85) — 3 users + 2 accountants, includes bill management and AP aging"
-  },
-  {
-   "name": "QuickBooks Online",
-   "plan": "Advanced",
-   "role": "avoid_here",
-   "quote": "QBO Advanced ($340) — over the $200 cap"
-  },
-  {
-   "name": "Xero",
-   "plan": "Early",
-   "role": "avoid_here",
-   "quote": "Xero Early ($27) — 5 bills/month makes it unusable"
+   "quote": "the BillPay add‑on at $69 monthly / $59 annually"
   },
   {
    "name": "NetSuite",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Quote-only enterprise ledgers (NetSuite-class) — far beyond $200"
+   "role": "example",
+   "quote": "Quote-only enterprise ledgers (NetSuite-class) — far beyond $200; also unverified."
   },
   {
    "name": "Zeni",
    "plan": "",
-   "role": "mention",
-   "quote": "\"Software + human bookkeeping\" bundles (Zeni/Pilot/Bench-class"
+   "role": "example",
+   "quote": "bundles (Zeni/Pilot/Bench-class, and Digits/Puzzle-style AI ledgers)"
   },
   {
    "name": "Pilot",
    "plan": "",
-   "role": "mention",
-   "quote": "\"Software + human bookkeeping\" bundles (Zeni/Pilot/Bench-class"
+   "role": "example",
+   "quote": "bundles (Zeni/Pilot/Bench-class, and Digits/Puzzle-style AI ledgers)"
   },
   {
    "name": "Bench",
    "plan": "",
-   "role": "mention",
-   "quote": "\"Software + human bookkeeping\" bundles (Zeni/Pilot/Bench-class"
+   "role": "example",
+   "quote": "bundles (Zeni/Pilot/Bench-class, and Digits/Puzzle-style AI ledgers)"
   },
   {
    "name": "Digits",
    "plan": "",
-   "role": "mention",
-   "quote": "Digits/Puzzle-style AI ledgers"
+   "role": "example",
+   "quote": "bundles (Zeni/Pilot/Bench-class, and Digits/Puzzle-style AI ledgers)"
   },
   {
    "name": "Puzzle",
    "plan": "",
-   "role": "mention",
-   "quote": "Digits/Puzzle-style AI ledgers"
+   "role": "example",
+   "quote": "bundles (Zeni/Pilot/Bench-class, and Digits/Puzzle-style AI ledgers)"
   }
  ],
  "dropped": []

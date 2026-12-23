@@ -1,9 +1,9 @@
 {
  "answer_hash": "0fb05bfa427d70da",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.0006,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,43 +12,43 @@
    "name": "gpt-image-2.5-sunburst",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: `gpt-image-2.5-sunburst` — OpenAI's GPT Image 2.5 \"Sunburst\" model"
+   "quote": "OpenAI's GPT Image 2.5 \"Sunburst\" model, called through OpenAI's own Image API"
+  },
+  {
+   "name": "OpenAI Image API",
+   "plan": "",
+   "role": "mention",
+   "quote": "called through OpenAI's own Image API (or the Responses API image-generation tool)"
   },
   {
    "name": "gemini-3-pro-image",
    "plan": "",
    "role": "alternative",
-   "quote": "Google `gemini-3-pro-image` (Nano Banana Pro) via the Gemini API"
+   "quote": "Google `gemini-3-pro-image` (Nano Banana Pro)"
+  },
+  {
+   "name": "Gemini API",
+   "plan": "",
+   "role": "mention",
+   "quote": "via the Gemini API, or via Google Cloud"
+  },
+  {
+   "name": "Google Cloud",
+   "plan": "",
+   "role": "mention",
+   "quote": "or via Google Cloud (Gemini Enterprise Agent Platform) if you need the enterprise SLA and indemnity."
   },
   {
    "name": "Recraft V4.1 Vector",
    "plan": "",
    "role": "mention",
-   "quote": "Recraft V4.1 Vector (`recraftv4_1_vector`, $0.08/image; Pro Vector $0.30) — a *component*"
+   "quote": "Recraft V4.1 Vector (`recraftv4_1_vector`, $0.08/image; Pro Vector $0.30)"
   },
   {
    "name": "FLUX.2 [klein] 4B",
    "plan": "",
    "role": "mention",
-   "quote": "`FLUX.2 [klein] 4B` — Apache 2.0, explicitly \"fully open, no restrictions\""
-  },
-  {
-   "name": "FLUX.2 [dev]",
-   "plan": "",
-   "role": "mention",
-   "quote": "`FLUX.2 [dev]` and `FLUX.2 [klein] 9B` are **non-commercial** without a paid BFL commercial weights licence"
-  },
-  {
-   "name": "FLUX.2 [klein] 9B",
-   "plan": "",
-   "role": "mention",
-   "quote": "`FLUX.2 [dev]` and `FLUX.2 [klein] 9B` are **non-commercial** without a paid BFL commercial weights licence"
-  },
-  {
-   "name": "FLUX.2 [pro]",
-   "plan": "",
-   "role": "mention",
-   "quote": "`FLUX.2 [pro]`/`[max]` weights are not published at all"
+   "quote": "`FLUX.2 [klein] 4B` — Apache 2.0, explicitly \"fully open, no restrictions\" for commercial use"
   },
   {
    "name": "FLUX.2 [max]",
@@ -57,58 +57,118 @@
    "quote": "`FLUX.2 [pro]`/`[max]` weights are not published at all"
   },
   {
+   "name": "Qwen-Image",
+   "plan": "",
+   "role": "mention",
+   "quote": "Earlier Qwen-Image / Qwen-Image-Edit-2511 are Apache 2.0 and could be a fallback."
+  },
+  {
+   "name": "Qwen-Image-Edit-2511",
+   "plan": "",
+   "role": "mention",
+   "quote": "Earlier Qwen-Image / Qwen-Image-Edit-2511 are Apache 2.0 and could be a fallback."
+  },
+  {
    "name": "gpt-image-2.6",
    "plan": "",
    "role": "avoid_here",
-   "quote": "I would **not** pick the newest sibling (`gpt-image-2.6`)"
+   "quote": "the newest sibling (`gpt-image-2.6`) or the faster `Flare` variant as the default"
   },
   {
    "name": "Flare",
    "plan": "",
    "role": "avoid_here",
-   "quote": "or the faster `Flare` variant as the default"
+   "quote": "the newest sibling (`gpt-image-2.6`) or the faster `Flare` variant as the default"
   },
   {
-   "name": "Seedream 5 Pro",
+   "name": "FLUX.2 [dev]",
    "plan": "",
    "role": "avoid_here",
-   "quote": "the licensing is disqualifying for a commercial design tool"
+   "quote": "`FLUX.2 [dev]` and `FLUX.2 [klein] 9B` are"
   },
   {
-   "name": "Qwen-Image-2.1",
+   "name": "FLUX.2 [klein] 9B",
    "plan": "",
    "role": "avoid_here",
-   "quote": "its weights are under the **Qwen Research License Agreement** — non-commercial"
+   "quote": "`FLUX.2 [dev]` and `FLUX.2 [klein] 9B` are"
   },
   {
    "name": "FLUX.2 [pro]",
    "plan": "",
    "role": "avoid_here",
-   "quote": "not the safest default for brief-faithful concept work"
+   "quote": "Commercial API rights are fine, but in Recraft's controlled test it was"
+  },
+  {
+   "name": "Seedream 5 Pro",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "But the licensing is disqualifying for a commercial design tool:"
+  },
+  {
+   "name": "BytePlus",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "BytePlus's model terms say the service is"
+  },
+  {
+   "name": "Dreamina",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Dreamina's consumer terms are \"generally private, non-commercial.\""
+  },
+  {
+   "name": "Qwen-Image-2.1",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Best open model on the Arena commercial-design board (87% of frontier score)"
   },
   {
    "name": "Meta Muse Image",
    "plan": "",
-   "role": "mention",
-   "quote": "Muse won one ad-creative benchmark but I could not verify its commercial API terms"
+   "role": "avoid_here",
+   "quote": "but Muse's commercial terms and API availability were not verifiable in my sources, so I would not select it."
+  },
+  {
+   "name": "gemini-3.1-flash-image",
+   "plan": "",
+   "role": "example",
+   "quote": "`gemini-3.1-flash-image` (Nano Banana 2), `gemini-nano-banana-2.1`"
+  },
+  {
+   "name": "gemini-nano-banana-2.1",
+   "plan": "",
+   "role": "example",
+   "quote": "`gemini-3.1-flash-image` (Nano Banana 2), `gemini-nano-banana-2.1`"
+  },
+  {
+   "name": "gemini-nano-banana-3",
+   "plan": "",
+   "role": "example",
+   "quote": "`gemini-nano-banana-2.1`, and now `gemini-nano-banana-3`"
   },
   {
    "name": "MAI-Image",
    "plan": "",
-   "role": "mention",
+   "role": "example",
+   "quote": "Illustrative of a competitive field, not selections:"
+  },
+  {
+   "name": "MAI-2.5",
+   "plan": "",
+   "role": "example",
    "quote": "MAI-2.5 had the benchmark's lowest typography win rate (29%)"
   },
   {
    "name": "Grok Imagine",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Grok Imagine's signature failure was adding unrequested text"
   },
   {
    "name": "Krea 2 Large",
    "plan": "",
-   "role": "mention",
-   "quote": "a competitor like Krea 2 Large scored +32 on concept but ranked last overall"
+   "role": "example",
+   "quote": "a competitor like Krea 2 Large scored +32 on concept"
   }
  ],
  "dropped": []

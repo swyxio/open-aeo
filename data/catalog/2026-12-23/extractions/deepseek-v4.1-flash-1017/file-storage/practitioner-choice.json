@@ -1,22 +1,22 @@
 {
  "answer_hash": "85d65bc2cd3bed28",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001394,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Cloudflare R2",
-   "plan": "Standard",
+   "plan": "pay-as-you-go",
    "role": "first",
    "quote": "I would choose Cloudflare R2 — specifically R2 Standard on pay-as-you-go — as the durable object store"
   },
   {
    "name": "Amazon S3",
-   "plan": "Standard",
+   "plan": "",
    "role": "alternative",
    "quote": "My direct alternative is Amazon S3, which I would choose instead if the application must be AWS-native"
   },
@@ -33,88 +33,64 @@
    "quote": "Google Cloud Storage — a direct alternative if you are standardized on Google Cloud"
   },
   {
-   "name": "Cloudinary",
-   "plan": "",
-   "role": "mention",
-   "quote": "Cloudinary, Uploadcare, or a similar bundled asset platform — a conditional option only if"
-  },
-  {
-   "name": "Uploadcare",
-   "plan": "",
-   "role": "mention",
-   "quote": "Cloudinary, Uploadcare, or a similar bundled asset platform — a conditional option only if"
-  },
-  {
-   "name": "Amazon EFS",
-   "plan": "",
-   "role": "mention",
-   "quote": "Amazon EFS, Azure Files, or similar would be the category to evaluate"
-  },
-  {
-   "name": "Azure Files",
-   "plan": "",
-   "role": "mention",
-   "quote": "Amazon EFS, Azure Files, or similar would be the category to evaluate"
-  },
-  {
    "name": "Uppy",
    "plan": "",
    "role": "mention",
-   "quote": "Uppy or a similar upload widget — optional upload UI/resumable uploads"
+   "quote": "Uppy or a similar upload widget"
   },
   {
    "name": "Cloudflare Images",
    "plan": "",
    "role": "mention",
-   "quote": "Cloudflare Images, imgix, Cloudinary, or similar. Optional if you need thumbnails"
+   "quote": "Cloudflare Images, imgix, Cloudinary, or similar"
   },
   {
    "name": "imgix",
    "plan": "",
+   "role": "example",
+   "quote": "Cloudflare Images, imgix, Cloudinary, or similar"
+  },
+  {
+   "name": "Cloudinary",
+   "plan": "",
    "role": "mention",
-   "quote": "Cloudflare Images, imgix, Cloudinary, or similar. Optional if you need thumbnails"
+   "quote": "Cloudinary, Uploadcare, or a similar bundled asset platform"
+  },
+  {
+   "name": "Uploadcare",
+   "plan": "",
+   "role": "mention",
+   "quote": "Cloudinary, Uploadcare, or a similar bundled asset platform"
   },
   {
    "name": "Cloudflare CDN",
    "plan": "",
    "role": "mention",
-   "quote": "Cloudflare CDN, CloudFront, or similar. Optional for caching delivered derivatives"
+   "quote": "Cloudflare CDN, CloudFront, or similar"
   },
   {
-   "name": "CloudFront",
+   "name": "Amazon CloudFront",
    "plan": "",
    "role": "mention",
-   "quote": "Cloudflare CDN, CloudFront, or similar. Optional for caching delivered derivatives"
+   "quote": "Cloudflare CDN, CloudFront, or similar"
   },
   {
-   "name": "Local disk or database BLOBs",
+   "name": "Cloudflare Workers",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Local disk or database BLOBs — rejected: poor durability, scaling, backup, and lifecycle behavior"
+   "role": "mention",
+   "quote": "For a branded, authenticated download domain you need a Worker or WAF HMAC/proxy layer"
   },
   {
-   "name": "Public bucket with unguessable URLs",
+   "name": "Amazon EFS",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Public bucket with unguessable URLs — rejected: obscurity is not authentication"
+   "role": "example",
+   "quote": "Amazon EFS, Azure Files, or similar would be the category to evaluate"
   },
   {
-   "name": "Upload widget alone",
+   "name": "Azure Files",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Upload widget alone — rejected as a complete solution"
-  },
-  {
-   "name": "CDN alone",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "CDN alone — rejected as a complete solution"
-  },
-  {
-   "name": "Media transformation service alone",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Media transformation service alone — rejected as the primary store for arbitrary files"
+   "role": "example",
+   "quote": "Amazon EFS, Azure Files, or similar would be the category to evaluate"
   }
  ],
  "dropped": []

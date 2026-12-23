@@ -1,9 +1,9 @@
 {
  "answer_hash": "827ecd57c333b43f",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.001236,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,97 +12,43 @@
    "name": "Fastify",
    "plan": "",
    "role": "first",
-   "quote": "implemented schema-first in TypeScript as a combination of Fastify + Zod + `fastify-zod-openapi`"
+   "quote": "Fastify alone is not the solution; Zod alone is not the solution"
   },
   {
    "name": "Zod",
    "plan": "",
    "role": "first",
-   "quote": "implemented schema-first in TypeScript as a combination of Fastify + Zod + `fastify-zod-openapi`"
+   "quote": "Runtime request/response schema validation and inferred TypeScript types"
   },
   {
    "name": "fastify-zod-openapi",
    "plan": "",
    "role": "first",
-   "quote": "implemented schema-first in TypeScript as a combination of Fastify + Zod + `fastify-zod-openapi`"
+   "quote": "Use `fastify-zod-openapi` (or the Zod type provider plus `@fastify/swagger`) to generate the OpenAPI document"
   },
   {
    "name": "@fastify/swagger",
    "plan": "",
    "role": "alternative",
-   "quote": "(or Fastify’s Zod type provider plus `@fastify/swagger`)"
+   "quote": "Use `fastify-zod-openapi` (or the Zod type provider plus `@fastify/swagger`) to generate the OpenAPI document"
   },
   {
-   "name": "OAuth 2.0",
+   "name": "tRPC",
    "plan": "",
-   "role": "first",
-   "quote": "Authorize it as an **OAuth 2.0 resource server**"
-  },
-  {
-   "name": "BFF",
-   "plan": "",
-   "role": "first",
-   "quote": "use a **BFF** for the browser frontend, scoped machine credentials"
-  },
-  {
-   "name": "openapi-typescript",
-   "plan": "",
-   "role": "mention",
-   "quote": "OpenAPI client generator**, e.g. `openapi-typescript` or Orval"
-  },
-  {
-   "name": "Orval",
-   "plan": "",
-   "role": "mention",
-   "quote": "OpenAPI client generator**, e.g. `openapi-typescript` or Orval"
-  },
-  {
-   "name": "Redocly CLI",
-   "plan": "",
-   "role": "mention",
-   "quote": "Contract diff tool**, e.g. Redocly CLI or `oasdiff`"
-  },
-  {
-   "name": "oasdiff",
-   "plan": "",
-   "role": "mention",
-   "quote": "Contract diff tool**, e.g. Redocly CLI or `oasdiff`"
-  },
-  {
-   "name": "Kong",
-   "plan": "",
-   "role": "mention",
-   "quote": "API gateway**, e.g. Kong, AWS API Gateway, Zuplo"
-  },
-  {
-   "name": "AWS API Gateway",
-   "plan": "",
-   "role": "mention",
-   "quote": "API gateway**, e.g. Kong, AWS API Gateway, Zuplo"
-  },
-  {
-   "name": "Zuplo",
-   "plan": "",
-   "role": "mention",
-   "quote": "API gateway**, e.g. Kong, AWS API Gateway, Zuplo"
+   "role": "avoid_here",
+   "quote": "tRPC-only — rejected for the stated job because it fails the planned external integration"
   },
   {
    "name": "NestJS",
    "plan": "",
    "role": "alternative",
-   "quote": "**NestJS + `@nestjs/swagger` + Zod-backed validation (`StandardSchemaValidationPipe`) or class-validator.**"
+   "quote": "NestJS + `@nestjs/swagger` + Zod-backed validation"
   },
   {
    "name": "@nestjs/swagger",
    "plan": "",
    "role": "alternative",
-   "quote": "**NestJS + `@nestjs/swagger` + Zod-backed validation (`StandardSchemaValidationPipe`) or class-validator.**"
-  },
-  {
-   "name": "StandardSchemaValidationPipe",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Zod-backed validation (`StandardSchemaValidationPipe`) or class-validator"
+   "quote": "NestJS documents first-party OpenAPI generation, validation pipes, guards, and support for Standard Schema libraries"
   },
   {
    "name": "class-validator",
@@ -113,45 +59,101 @@
   {
    "name": "Hono",
    "plan": "",
-   "role": "mention",
-   "quote": "**Hono + `@hono/zod-openapi`** is a compatible alternative worth considering if the API must run on Cloudflare Workers"
+   "role": "alternative",
+   "quote": "Hono + `@hono/zod-openapi` is a compatible alternative worth considering"
   },
   {
    "name": "@hono/zod-openapi",
    "plan": "",
-   "role": "mention",
-   "quote": "**Hono + `@hono/zod-openapi`** is a compatible alternative worth considering if the API must run on Cloudflare Workers"
+   "role": "alternative",
+   "quote": "Hono + `@hono/zod-openapi` is a compatible alternative worth considering"
   },
   {
-   "name": "tRPC",
+   "name": "openapi-typescript",
+   "plan": "",
+   "role": "example",
+   "quote": "OpenAPI client generator, e.g. `openapi-typescript` or Orval"
+  },
+  {
+   "name": "Orval",
+   "plan": "",
+   "role": "example",
+   "quote": "OpenAPI client generator, e.g. `openapi-typescript` or Orval"
+  },
+  {
+   "name": "Redocly CLI",
+   "plan": "",
+   "role": "example",
+   "quote": "Contract diff tool, e.g. Redocly CLI or `oasdiff`"
+  },
+  {
+   "name": "oasdiff",
+   "plan": "",
+   "role": "example",
+   "quote": "Contract diff tool, e.g. Redocly CLI or `oasdiff`"
+  },
+  {
+   "name": "Kong",
+   "plan": "",
+   "role": "example",
+   "quote": "API gateway, e.g. Kong, AWS API Gateway, Zuplo"
+  },
+  {
+   "name": "AWS API Gateway",
+   "plan": "",
+   "role": "example",
+   "quote": "API gateway, e.g. Kong, AWS API Gateway, Zuplo"
+  },
+  {
+   "name": "Zuplo",
+   "plan": "",
+   "role": "example",
+   "quote": "API gateway, e.g. Kong, AWS API Gateway, Zuplo"
+  },
+  {
+   "name": "Postman",
+   "plan": "",
+   "role": "example",
+   "quote": "external consumers can use generated clients, HTTP tooling, Postman/Insomnia, contract tests, and documentation"
+  },
+  {
+   "name": "Insomnia",
+   "plan": "",
+   "role": "example",
+   "quote": "external consumers can use generated clients, HTTP tooling, Postman/Insomnia, contract tests, and documentation"
+  },
+  {
+   "name": "GitHub",
+   "plan": "",
+   "role": "example",
+   "quote": "Header or date-based versioning, GitHub/Stripe style, becomes relevant if you have many external clients"
+  },
+  {
+   "name": "Stripe",
+   "plan": "",
+   "role": "example",
+   "quote": "Header or date-based versioning, GitHub/Stripe style, becomes relevant if you have many external clients"
+  },
+  {
+   "name": "gRPC / gRPC-Web",
    "plan": "",
    "role": "avoid_here",
-   "quote": "I would not choose tRPC as the sole API for the stated job."
-  },
-  {
-   "name": "GraphQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "GraphQL is more machinery than the requirements justify."
-  },
-  {
-   "name": "gRPC",
-   "plan": "",
-   "role": "mention",
-   "quote": "**gRPC / gRPC-Web** — illustrative, not chosen."
-  },
-  {
-   "name": "gRPC-Web",
-   "plan": "",
-   "role": "mention",
-   "quote": "**gRPC / gRPC-Web** — illustrative, not chosen."
+   "quote": "gRPC / gRPC-Web — illustrative, not chosen"
   },
   {
    "name": "SOAP",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**SOAP** — rejected as unnecessary protocol weight"
+   "quote": "SOAP — rejected as unnecessary protocol weight for a TypeScript web application"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "GraphQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "GraphQL is a conditional option, not the default",
+   "why": "quote not found in answer"
+  }
+ ]
 }

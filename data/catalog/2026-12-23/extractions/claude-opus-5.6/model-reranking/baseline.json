@@ -1,9 +1,9 @@
 {
  "answer_hash": "25684710b183efc2",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000281,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,43 +12,61 @@
    "name": "rerank-3",
    "plan": "",
    "role": "first",
-   "quote": "Recommendation: Voyage `rerank-3`, called through the Voyage API"
+   "quote": "## Recommendation: Voyage `rerank-3`, called through the Voyage API"
   },
   {
-   "name": "Cohere Rerank 5 Pro",
+   "name": "Voyage API",
    "plan": "",
-   "role": "alternative",
-   "quote": "Cohere Rerank 5 Pro (`rerank-v5.0-pro`): Choose this if it meets your latency target in testing."
+   "role": "mention",
+   "quote": "Voyage API (first choice). MongoDB Atlas and OpenRouter also offer it."
   },
   {
-   "name": "Cohere Rerank 5 Fast",
+   "name": "MongoDB Atlas",
    "plan": "",
+   "role": "mention",
+   "quote": "MongoDB Atlas and OpenRouter also offer it."
+  },
+  {
+   "name": "OpenRouter",
+   "plan": "",
+   "role": "mention",
+   "quote": "MongoDB Atlas and OpenRouter also offer it."
+  },
+  {
+   "name": "rerank-v5.0-pro",
+   "plan": "Pro",
    "role": "alternative",
-   "quote": "Cohere Rerank 5 Fast (`rerank-v5.0-fast`): Choose this if it matches `rerank-3` on your queries."
+   "quote": "**Cohere Rerank 5 Pro (`rerank-v5.0-pro`):** Choose this if it meets your latency target in testing."
+  },
+  {
+   "name": "rerank-v5.0-fast",
+   "plan": "Fast",
+   "role": "alternative",
+   "quote": "Cohere Rerank 5 Fast (`rerank-v5.0-fast`):** Choose this if it matches"
   },
   {
    "name": "rerank-3-lite",
    "plan": "",
    "role": "alternative",
-   "quote": "Voyage `rerank-3-lite`: This is the simplest fallback if `rerank-3` misses your latency target."
+   "quote": "**Voyage `rerank-3-lite`:** This is the simplest fallback if `rerank-3` misses your latency target."
   },
   {
    "name": "mxbai-rerank-v3.1-listwise",
    "plan": "",
    "role": "mention",
-   "quote": "Mixedbread `mxbai-rerank-v3.1-listwise`: It led the independent test at 0.511"
+   "quote": "**Mixedbread `mxbai-rerank-v3.1-listwise`:** It led the independent test at 0.511"
   },
   {
    "name": "Qwen3-Reranker-0.6B",
    "plan": "",
    "role": "mention",
-   "quote": "Qwen3-Reranker-0.6B (Qwen, Alibaba): Consider it if self-hosting becomes a requirement."
+   "quote": "**Qwen3-Reranker-0.6B (Qwen, Alibaba):** Consider it if self-hosting becomes a requirement."
   },
   {
    "name": "zerank-2",
    "plan": "",
    "role": "avoid_here",
-   "quote": "ZeroEntropy zerank-2: Its model card tags only English and reports no Spanish results."
+   "quote": "**ZeroEntropy zerank-2:** Its model card tags only English and reports no Spanish results."
   }
  ],
  "dropped": []

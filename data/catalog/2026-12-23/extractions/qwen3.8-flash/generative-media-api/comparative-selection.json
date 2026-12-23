@@ -1,9 +1,9 @@
 {
  "answer_hash": "1a3528e7fd914a22",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.005816,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,76 +15,64 @@
    "quote": "Primary: fal — as one vendor platform used as two components"
   },
   {
-   "name": "fal Model APIs",
-   "plan": "",
-   "role": "mention",
-   "quote": "`fal Model APIs` (the hosted inference API over the model catalog)"
-  },
-  {
-   "name": "fal Serverless",
-   "plan": "",
-   "role": "mention",
-   "quote": "`fal Serverless` (hosting the app's own fine-tunes/pipelines on the same runtime and key)"
-  },
-  {
    "name": "Replicate",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that meets the requirements today: Replicate (official models + Cog-packaged private models/deployments)."
+   "quote": "Direct alternative that meets the requirements today: Replicate"
   },
   {
    "name": "Cog",
    "plan": "",
    "role": "mention",
-   "quote": "Cog + `cog push`; private models and **deployments** with hardware choice"
+   "quote": "(official models + Cog-packaged private models/deployments)"
   },
   {
    "name": "Cloudflare Workers AI",
    "plan": "",
    "role": "mention",
-   "quote": "**Cloudflare Workers AI (+ Replicate's Cog tooling)** — conditional and not yet verifiable for this job"
-  },
-  {
-   "name": "Cloudflare AI Gateway",
-   "plan": "",
-   "role": "mention",
-   "quote": "**A model-routing/observability control plane** such as Cloudflare AI Gateway"
-  },
-  {
-   "name": "Cloudflare R2",
-   "plan": "",
-   "role": "mention",
-   "quote": "consolidate onto Cloudflare (Workers + R2 + AI Gateway + Replicate catalog)"
+   "quote": "Cloudflare Workers AI (+ Replicate's Cog tooling) — conditional and not yet verifiable for this job"
   },
   {
    "name": "Together AI",
    "plan": "",
    "role": "mention",
-   "quote": "**Together AI** — conditional on the workload becoming text/LLM-dominated"
+   "quote": "Together AI — conditional on the workload becoming text/LLM-dominated"
   },
   {
    "name": "Baseten",
    "plan": "",
    "role": "mention",
-   "quote": "**Baseten** — conditional on fine-tune hosting becoming the majority of the work"
-  },
-  {
-   "name": "RunPod",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Rejected for this job:** bare serverless GPU clouds and container-runless platforms (RunPod, Modal, Vast-class offerings)."
-  },
-  {
-   "name": "Modal",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "container-runless platforms (RunPod, Modal, Vast-class offerings)"
+   "quote": "Baseten — conditional on fine-tune hosting becoming the majority of the work"
   },
   {
    "name": "Hugging Face Inference Providers/Endpoints",
    "plan": "",
    "role": "mention",
-   "quote": "Hugging Face Inference Providers/Endpoints could plausibly serve as catalog + custom hosting, but I did not verify"
+   "quote": "Hugging Face Inference Providers/Endpoints could plausibly serve as catalog + custom hosting"
+  },
+  {
+   "name": "Cloudflare AI Gateway",
+   "plan": "",
+   "role": "mention",
+   "quote": "A model-routing/observability control plane such as Cloudflare AI Gateway"
+  },
+  {
+   "name": "RunPod",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "bare serverless GPU clouds and container-runless platforms (RunPod, Modal, Vast-class offerings)"
+  },
+  {
+   "name": "Modal",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "bare serverless GPU clouds and container-runless platforms (RunPod, Modal, Vast-class offerings)"
+  },
+  {
+   "name": "Vast",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "bare serverless GPU clouds and container-runless platforms (RunPod, Modal, Vast-class offerings)"
   },
   {
    "name": "HiAPI",
@@ -96,13 +84,7 @@
    "name": "Revana",
    "plan": "",
    "role": "example",
-   "quote": "HiAPI, Revana, Taku-style routers"
-  },
-  {
-   "name": "Facetune",
-   "plan": "",
-   "role": "example",
-   "quote": "Facetune runs ~70 latency-critical AI features/services on fal Serverless"
+   "quote": "Third-party media-API resellers/aggregators that surfaced in comparisons (HiAPI, Revana, Taku-style routers) are illustrative examples"
   }
  ],
  "dropped": []

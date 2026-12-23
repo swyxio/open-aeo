@@ -1,9 +1,9 @@
 {
  "answer_hash": "da7b9eb15a28fe41",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.002862,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,146 +12,131 @@
    "name": "Statista",
    "plan": "Personal",
    "role": "first",
-   "quote": "**Statista Personal**: strongest audit trail of the cheap options — each statistic names its originating publisher and date"
-  },
-  {
-   "name": "IBISWorld",
-   "plan": "Industry Research Report",
-   "role": "first",
-   "quote": "**IBISWorld**: unusual and useful transparency — it discloses its forecasting technique (multi‑variant regression) and report update cadence"
+   "quote": "Statista → Personal account, 1 seat"
   },
   {
    "name": "CB Insights",
    "plan": "Insights Edge",
    "role": "mention",
-   "quote": "**Then, only after a written quote:** add **CB Insights → Insights Edge, single user license"
+   "quote": "add **CB Insights → Insights Edge, single user license"
   },
   {
    "name": "IDC",
    "plan": "",
    "role": "alternative",
-   "quote": "**Direct alternative that meets today's requirements (same job, different route): IDC.**"
+   "quote": "Direct alternative that meets today's requirements (same job, different route): IDC."
   },
   {
    "name": "Forrester",
    "plan": "Decisions Team",
    "role": "mention",
-   "quote": "**Forrester (Decisions Team, 1 seat)** — vendor‑submitted state‑contract pricing shows a single‑seat Team MSRP of **$21,524**"
+   "quote": "Forrester (Decisions Team, 1 seat)"
   },
   {
    "name": "Gartner",
    "plan": "",
-   "role": "mention",
-   "quote": "**Gartner** — the cheapest technology‑research seats I can evidence from vendor‑submitted state schedules are $33,685"
-  },
-  {
-   "name": "Omdia",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Omdia** (Informa TechTarget) — report‑and‑tracker depth in software/cloud/telecom with a named principal analyst"
-  },
-  {
-   "name": "Statista",
-   "plan": "Professional",
-   "role": "mention",
-   "quote": "**Statista Professional** — the only way to get Statista's own Market Insights forecasts and publication rights"
+   "role": "avoid_here",
+   "quote": "Out of budget at list, and not sold to individuals."
   },
   {
    "name": "GLG",
    "plan": "",
    "role": "mention",
-   "quote": "**Expert networks (GLG, Guidepoint, AlphaSights)** — here keep the distinctions straight"
+   "quote": "Expert networks (GLG, Guidepoint, AlphaSights)"
   },
   {
    "name": "Guidepoint",
    "plan": "",
    "role": "mention",
-   "quote": "**Expert networks (GLG, Guidepoint, AlphaSights)** — here keep the distinctions straight"
+   "quote": "Expert networks (GLG, Guidepoint, AlphaSights)"
   },
   {
    "name": "AlphaSights",
    "plan": "",
    "role": "mention",
-   "quote": "**Expert networks (GLG, Guidepoint, AlphaSights)** — here keep the distinctions straight"
+   "quote": "Expert networks (GLG, Guidepoint, AlphaSights)"
   },
   {
    "name": "Klue",
    "plan": "",
    "role": "mention",
-   "quote": "**Klue / Crayon** (competitive *enablement*, not sizing): reported $16k–$20k starting and ~$30k median contracts"
+   "quote": "Klue / Crayon (competitive enablement, not sizing)"
   },
   {
    "name": "Crayon",
    "plan": "",
    "role": "mention",
-   "quote": "**Klue / Crayon** (competitive *enablement*, not sizing): reported $16k–$20k starting and ~$30k median contracts"
-  },
-  {
-   "name": "Similarweb",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Similarweb** free/entry tiers for web‑traffic demand proxies"
-  },
-  {
-   "name": "G2",
-   "plan": "",
-   "role": "mention",
-   "quote": "**G2/TrustRadius reviews** for qualitative competitor positioning"
-  },
-  {
-   "name": "TrustRadius",
-   "plan": "",
-   "role": "mention",
-   "quote": "**G2/TrustRadius reviews** for qualitative competitor positioning"
+   "quote": "Klue / Crayon (competitive enablement, not sizing)"
   },
   {
    "name": "Statista Connect API",
    "plan": "",
    "role": "mention",
-   "quote": "**Statista Connect API or CB Insights' MCP/Data Solutions** if you need the data piped into internal tools"
-  },
-  {
-   "name": "CB Insights MCP",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Statista Connect API or CB Insights' MCP/Data Solutions** if you need the data piped into internal tools"
+   "quote": "Statista Connect API or CB Insights' MCP/Data Solutions"
   },
   {
    "name": "Info-Tech Research Group",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Info‑Tech Research Group** — has the most complete *public* price list in the category"
+   "quote": "Rejected on fit, not on price."
+  }
+ ],
+ "dropped": [
+  {
+   "name": "IBISWorld",
+   "plan": "US Industry Research Report",
+   "role": "mention",
+   "quote": "IBISWorld → US Industry Research Report, pay-per-report",
+   "why": "quote not found in answer"
   },
   {
-   "name": "Grand View Research",
+   "name": "Omdia",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**Grand View / Mordor / MarketsandMarkets‑style report marketplaces** — I did not price these"
+   "role": "mention",
+   "quote": "Omdia (Informa TechTarget) — report-and-tracker depth",
+   "why": "quote not found in answer"
   },
   {
-   "name": "Mordor Intelligence",
+   "name": "Similarweb",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**Grand View / Mordor / MarketsandMarkets‑style report marketplaces** — I did not price these"
+   "role": "mention",
+   "quote": "Similarweb free/entry tiers for web-traffic demand proxies",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Grand View",
+   "plan": "",
+   "role": "example",
+   "quote": "Grand View / Mordor / MarketsandMarkets-style report marketplaces",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Mordor",
+   "plan": "",
+   "role": "example",
+   "quote": "Grand View / Mordor / MarketsandMarkets-style report marketplaces",
+   "why": "quote not found in answer"
   },
   {
    "name": "MarketsandMarkets",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**Grand View / Mordor / MarketsandMarkets‑style report marketplaces** — I did not price these"
+   "role": "example",
+   "quote": "Grand View / Mordor / MarketsandMarkets-style report marketplaces",
+   "why": "quote not found in answer"
   },
   {
    "name": "ZoomInfo",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**ZoomInfo/Cognism‑class sales intelligence** — contact and firmographic data, a different job."
+   "role": "example",
+   "quote": "ZoomInfo/Cognism-class sales intelligence",
+   "why": "quote not found in answer"
   },
   {
    "name": "Cognism",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**ZoomInfo/Cognism‑class sales intelligence** — contact and firmographic data, a different job."
+   "role": "example",
+   "quote": "ZoomInfo/Cognism-class sales intelligence",
+   "why": "quote not found in answer"
   }
- ],
- "dropped": []
+ ]
 }

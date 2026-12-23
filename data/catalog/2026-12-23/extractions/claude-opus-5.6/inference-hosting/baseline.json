@@ -1,9 +1,9 @@
 {
  "answer_hash": "493cd10956ff2e09",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000271,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,46 +12,44 @@
    "name": "Hugging Face Inference Endpoints",
    "plan": "dedicated",
    "role": "first",
-   "quote": "Primary choice: Hugging Face Inference Endpoints (dedicated)."
+   "quote": "**Primary choice: Hugging Face Inference Endpoints (dedicated).**"
   },
   {
-   "name": "Baseten Dedicated Inference",
-   "plan": "",
+   "name": "Baseten",
+   "plan": "Dedicated Inference",
    "role": "alternative",
-   "quote": "Baseten Dedicated Inference (provider: Baseten) is my runner-up."
+   "quote": "**Baseten Dedicated Inference (provider: Baseten)** is my runner-up."
   },
-  {
-   "name": "Fireworks on-demand deployments",
-   "plan": "",
-   "role": "mention",
-   "quote": "Fireworks on-demand deployments (provider: Fireworks AI) suit larger models used for limited hours."
-  },
-  {
-   "name": "Hugging Face Inference Providers",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Inference Providers is a separate API that routes to partner-hosted models, and it isn't what I'm recommending."
-  },
-  {
-   "name": "Baseten Model APIs",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Per-token model APIs, such as Baseten Model APIs or Fireworks serverless."
-  },
-  {
-   "name": "Fireworks serverless",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Per-token model APIs, such as Baseten Model APIs or Fireworks serverless."
-  }
- ],
- "dropped": [
   {
    "name": "Modal",
    "plan": "",
    "role": "alternative",
-   "quote": "Modal (provider: Modal) offers scalable GPU compute with token-protected endpoints.",
-   "why": "quote not found in answer"
+   "quote": "**Modal (provider: Modal)** offers scalable GPU compute with"
+  },
+  {
+   "name": "Fireworks",
+   "plan": "on-demand deployments",
+   "role": "mention",
+   "quote": "**Fireworks on-demand deployments (provider: Fireworks AI)** suit larger models used for limited hours."
+  },
+  {
+   "name": "vLLM",
+   "plan": "",
+   "role": "mention",
+   "quote": "vLLM on one 48 GB L40S per replica"
+  },
+  {
+   "name": "Inference Providers",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Inference Providers** is a separate API that routes to partner-hosted models, and it isn't what I'm recommending."
+  },
+  {
+   "name": "AWS PrivateLink",
+   "plan": "",
+   "role": "mention",
+   "quote": "Consider Hugging Face on AWS with PrivateLink"
   }
- ]
+ ],
+ "dropped": []
 }

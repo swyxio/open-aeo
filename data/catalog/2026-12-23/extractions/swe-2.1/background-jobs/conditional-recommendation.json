@@ -1,9 +1,9 @@
 {
  "answer_hash": "ab9a942eea588b34",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.003982,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "BullMQ",
    "plan": "",
    "role": "first",
-   "quote": "Use BullMQ backed by Redis, with separate Node.js worker service(s)"
+   "quote": "Use BullMQ backed by Redis, with separate Node.js worker service(s), plus Bull Board for failed-job visibility"
   },
   {
    "name": "Redis",
@@ -24,67 +24,43 @@
    "name": "Bull Board",
    "plan": "",
    "role": "mention",
-   "quote": "plus Bull Board for failed-job visibility and manual intervention"
-  },
-  {
-   "name": "BullMQ",
-   "plan": "Pro",
-   "role": "avoid_here",
-   "quote": "I am **not** recommending BullMQ Pro or any particular subscription plan."
+   "quote": "Bull Board runs as an authenticated internal admin service, or is mounted behind existing admin authentication."
   },
   {
    "name": "Graphile Worker",
    "plan": "",
    "role": "alternative",
-   "quote": "**Graphile Worker** is a real alternative, not merely a future option."
-  },
-  {
-   "name": "PostgreSQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "It uses **PostgreSQL as the queue store/transport** and executes jobs on Node.js."
+   "quote": "Graphile Worker is a real alternative, not merely a future option."
   },
   {
    "name": "Trigger.dev",
    "plan": "",
    "role": "alternative",
-   "quote": "**Trigger.dev** is a more productized TypeScript platform rather than just a queue library."
+   "quote": "Trigger.dev is a more productized TypeScript platform rather than just a queue library."
   },
   {
    "name": "Temporal",
    "plan": "",
-   "role": "mention",
-   "quote": "Temporal — only if the workflow requirements materially change"
+   "role": "avoid_here",
+   "quote": "I would not choose Temporal for the stated jobs."
   },
   {
    "name": "RabbitMQ",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**RabbitMQ, Amazon SQS or another broker alone:** these are transports, not the complete solution."
+   "quote": "RabbitMQ, Amazon SQS or another broker alone: these are transports, not the complete solution."
   },
   {
    "name": "Amazon SQS",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**RabbitMQ, Amazon SQS or another broker alone:** these are transports, not the complete solution."
-  },
-  {
-   "name": "EventBridge",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "SQS plus EventBridge plus CloudWatch could be assembled on AWS, but that is a cloud-specific combination and I am not recommending it"
-  },
-  {
-   "name": "CloudWatch",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "SQS plus EventBridge plus CloudWatch could be assembled on AWS, but that is a cloud-specific combination and I am not recommending it"
+   "quote": "RabbitMQ, Amazon SQS or another broker alone: these are transports, not the complete solution."
   },
   {
    "name": "node-cron",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**`node-cron` or in-process timers:** rejected for this job."
+   "quote": "`node-cron` or in-process timers: rejected for this job."
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "75cc390e8b4f68b8",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001009,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,7 @@
    "name": "llama.cpp",
    "plan": "",
    "role": "first",
-   "quote": "Choose `llama.cpp` — specifically the macOS Metal build, using `llama-server`"
-  },
-  {
-   "name": "llama-server",
-   "plan": "",
-   "role": "mention",
-   "quote": "`llama-server` is an executable shipped as part of `llama.cpp`"
-  },
-  {
-   "name": "llama-cli",
-   "plan": "",
-   "role": "mention",
-   "quote": "using `llama-server` for a local API or `llama-cli` for terminal use"
+   "quote": "specifically the macOS Metal build, using `llama-server` for a local API or `llama-cli` for terminal use."
   },
   {
    "name": "Ollama",
@@ -48,7 +36,7 @@
    "name": "vLLM",
    "plan": "",
    "role": "mention",
-   "quote": "vLLM / vLLM-Metal is the option I would revisit only if the job changes"
+   "quote": "is the option I would revisit only if the job changes from single-user laptop inference"
   },
   {
    "name": "vLLM-Metal",
@@ -57,28 +45,28 @@
    "quote": "Apple Silicon GPU acceleration supplied through the community-maintained `vLLM-Metal` plugin"
   },
   {
-   "name": "Homebrew",
-   "plan": "",
-   "role": "mention",
-   "quote": "Homebrew is an installation channel, not the runtime."
-  },
-  {
    "name": "Metal",
    "plan": "",
    "role": "mention",
-   "quote": "Metal is Apple’s acceleration framework used by the macOS `llama.cpp` build"
+   "quote": "is Apple’s acceleration framework used by the macOS `llama.cpp` build"
   },
   {
-   "name": "GGUF",
+   "name": "MLX",
    "plan": "",
    "role": "mention",
-   "quote": "The GGUF model file is an asset selected separately"
+   "quote": "It is more than the MLX acceleration framework itself"
   },
   {
-   "name": "hosted or cloud inference API",
+   "name": "Homebrew",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "A hosted or cloud inference API is rejected because it does not meet the offline execution requirement."
+   "role": "mention",
+   "quote": "Homebrew is an installation channel, not the runtime"
+  },
+  {
+   "name": "conda-forge",
+   "plan": "",
+   "role": "mention",
+   "quote": "Homebrew and conda-forge are listed Mac install channels."
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "60dae2e64ac1dc48",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00025,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Aikido Security",
    "plan": "Basic",
    "role": "first",
-   "quote": "Choose Aikido Security's platform on the Basic plan"
+   "quote": "Choose Aikido Security's platform on the Basic plan, provided you need 10 or fewer Aikido users."
   },
   {
    "name": "Aikido SAST",
@@ -21,22 +21,34 @@
    "quote": "Aikido SAST (Aikido Engine + Opengrep)"
   },
   {
+   "name": "Opengrep",
+   "plan": "",
+   "role": "mention",
+   "quote": "Aikido SAST (Aikido Engine + Opengrep)"
+  },
+  {
    "name": "Aikido SCA",
    "plan": "",
    "role": "mention",
-   "quote": "Aikido SCA"
+   "quote": "Vulnerable dependencies | Aikido SCA | Reads common npm, Yarn, pnpm, Bun, pip"
   },
   {
    "name": "Aikido Secrets Detection",
    "plan": "",
    "role": "mention",
-   "quote": "Aikido Secrets Detection (Aikido engine + Betterleaks)"
+   "quote": "Leaked secrets | Aikido Secrets Detection (Aikido engine + Betterleaks)"
   },
   {
    "name": "PR Security & Quality Checks",
    "plan": "",
    "role": "mention",
-   "quote": "PR Security & Quality Checks"
+   "quote": "Blocking pull requests | PR Security & Quality Checks"
+  },
+  {
+   "name": "Broker for Internal Apps",
+   "plan": "",
+   "role": "mention",
+   "quote": "The listed \"Broker for Internal Apps\" starts at Advanced."
   },
   {
    "name": "GitHub Code Security",
@@ -45,52 +57,52 @@
    "quote": "GitHub Code Security + Secret Protection + Dependabot"
   },
   {
-   "name": "Secret Protection",
+   "name": "GitHub Secret Protection",
    "plan": "",
    "role": "alternative",
-   "quote": "Secret Protection handles secrets and push protection"
+   "quote": "GitHub Code Security + Secret Protection + Dependabot"
   },
   {
    "name": "Dependabot",
    "plan": "",
    "role": "alternative",
-   "quote": "Dependabot handles dependencies"
+   "quote": "GitHub Code Security + Secret Protection + Dependabot"
   },
   {
    "name": "CodeQL",
    "plan": "",
-   "role": "alternative",
-   "quote": "CodeQL handles code"
+   "role": "mention",
+   "quote": "CodeQL handles code, Dependabot handles dependencies, and Secret Protection handles secrets and push protection."
   },
   {
-   "name": "Semgrep Teams",
-   "plan": "",
+   "name": "Semgrep",
+   "plan": "Teams",
    "role": "alternative",
    "quote": "Semgrep Teams: Code + Supply Chain + Secrets"
   },
   {
-   "name": "Semgrep Free",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Semgrep Free (Code + Supply Chain) + Betterleaks"
-  },
-  {
    "name": "Betterleaks",
    "plan": "",
-   "role": "alternative",
-   "quote": "Betterleaks is MIT-licensed and covers only secrets"
-  },
-  {
-   "name": "Snyk Team",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Snyk Secrets is listed only under Enterprise, so secrets need another tool"
+   "role": "mention",
+   "quote": "Betterleaks is MIT-licensed and covers only secrets."
   },
   {
    "name": "Gitleaks",
    "plan": "",
-   "role": "avoid",
-   "quote": "I prefer it to Gitleaks, whose maintainer now plans security patches only"
+   "role": "avoid_here",
+   "quote": "I prefer it to Gitleaks, whose maintainer now plans security patches only."
+  },
+  {
+   "name": "Snyk",
+   "plan": "Team",
+   "role": "avoid_here",
+   "quote": "Snyk Team | Incomplete for this job"
+  },
+  {
+   "name": "Snyk Secrets",
+   "plan": "",
+   "role": "mention",
+   "quote": "Snyk Secrets is listed only under Enterprise, so secrets need another tool"
   }
  ],
  "dropped": []

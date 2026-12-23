@@ -1,18 +1,18 @@
 {
  "answer_hash": "d6426db18592ac64",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000646,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "LlamaParse Parse",
-   "plan": "agentic",
+   "plan": "",
    "role": "first",
-   "quote": "Primary choice: LlamaParse Parse, using the `agentic` parsing tier."
+   "quote": "Submit each PDF to LlamaParse Parse."
   },
   {
    "name": "Azure AI Document Intelligence",
@@ -27,7 +27,7 @@
    "quote": "Amazon Textract — direct alternative"
   },
   {
-   "name": "Document AI",
+   "name": "Google Cloud Document AI Layout Parser",
    "plan": "",
    "role": "mention",
    "quote": "Google Cloud Document AI Layout Parser"
@@ -37,6 +37,12 @@
    "plan": "",
    "role": "mention",
    "quote": "Unstructured is potentially relevant if the input scope expands beyond PDFs"
+  },
+  {
+   "name": "OCRia-1",
+   "plan": "",
+   "role": "mention",
+   "quote": "OCRia-1 is an implementation detail of current Parse tiers"
   },
   {
    "name": "Tesseract",
@@ -60,7 +66,13 @@
    "name": "LlamaExtract",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Not selected: LlamaIndex’s retrieval/indexing products, LlamaExtract, the wider LlamaCloud platform"
+   "quote": "LlamaIndex’s retrieval/indexing products, LlamaExtract, the wider LlamaCloud platform, and downstream LLM services"
+  },
+  {
+   "name": "LlamaCloud",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "LlamaParse documents an Enterprise BYOC deployment of the wider LlamaCloud platform"
   }
  ],
  "dropped": []

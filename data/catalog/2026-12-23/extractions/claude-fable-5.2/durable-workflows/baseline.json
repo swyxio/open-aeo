@@ -1,9 +1,9 @@
 {
  "answer_hash": "212649a58021380e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000187,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,52 +15,46 @@
    "quote": "Primary choice: Temporal, consumed as Temporal Cloud (vendor: Temporal Technologies)."
   },
   {
-   "name": "Temporal Cloud",
-   "plan": "",
-   "role": "first",
-   "quote": "Temporal Cloud hosts only the orchestration service and workflow history."
-  },
-  {
    "name": "AWS Step Functions",
-   "plan": "Standard",
+   "plan": "",
    "role": "alternative",
-   "quote": "AWS Step Functions, Standard workflows. Choose this instead if the team is already on AWS"
+   "quote": "Choose this instead if the team is already on AWS and prefers a fully managed, declarative state machine"
   },
   {
    "name": "Inngest",
    "plan": "",
    "role": "alternative",
-   "quote": "Inngest. Choose this if the team is small, serverless or TypeScript-leaning"
+   "quote": "Choose this if the team is small, serverless or TypeScript-leaning and wants less operational and conceptual overhead."
   },
   {
    "name": "Restate",
    "plan": "",
    "role": "alternative",
-   "quote": "Restate. A newer durable-execution engine with a journal-and-replay model"
+   "quote": "I'd treat it as a credible second look, not the default, because my impression"
   },
   {
    "name": "DBOS",
    "plan": "",
    "role": "mention",
-   "quote": "DBOS. Consider it if the team wants durability as a library with no separate orchestration cluster."
+   "quote": "Consider it if the team wants durability as a library with no separate orchestration cluster."
   },
   {
    "name": "Azure Durable Functions",
    "plan": "",
    "role": "mention",
-   "quote": "Azure Durable Functions or Google Cloud Workflows. Relevant only if the team turns out to be committed to Azure or GCP."
+   "quote": "Relevant only if the team turns out to be committed to Azure or GCP."
   },
   {
    "name": "Google Cloud Workflows",
    "plan": "",
    "role": "mention",
-   "quote": "Azure Durable Functions or Google Cloud Workflows. Relevant only if the team turns out to be committed to Azure or GCP."
+   "quote": "Relevant only if the team turns out to be committed to Azure or GCP."
   },
   {
    "name": "Camunda",
    "plan": "",
    "role": "mention",
-   "quote": "Camunda (BPMN engine). Relevant if human tasks become the centre of the work"
+   "quote": "Relevant if human tasks become the centre of the work"
   },
   {
    "name": "Sidekiq",
@@ -81,22 +75,22 @@
    "quote": "the class that includes Sidekiq, Celery, BullMQ and SQS-plus-workers, named only as illustrations"
   },
   {
-   "name": "SQS-plus-workers",
+   "name": "SQS",
    "plan": "",
    "role": "example",
    "quote": "the class that includes Sidekiq, Celery, BullMQ and SQS-plus-workers, named only as illustrations"
   },
   {
-   "name": "job queue plus hand-rolled state tables",
+   "name": "Slack",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "A job queue plus hand-rolled state tables: it rebuilds an orchestrator, badly."
+   "role": "example",
+   "quote": "An approval surface, such as a Slack or email action or an internal admin page"
   },
   {
-   "name": "Airflow-style data pipeline schedulers",
+   "name": "Airflow",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Airflow-style data pipeline schedulers: built for scheduled batch pipelines, not long-lived, event-driven business workflows."
+   "quote": "Airflow-style data pipeline schedulers: built for scheduled batch pipelines"
   }
  ],
  "dropped": []

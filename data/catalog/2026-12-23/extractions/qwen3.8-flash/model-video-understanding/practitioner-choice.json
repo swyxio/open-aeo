@@ -1,9 +1,9 @@
 {
  "answer_hash": "694b7e25affe71e7",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000825,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,13 @@
    "name": "gemini-4-carbon",
    "plan": "",
    "role": "first",
-   "quote": "Recommended: `gemini-4-carbon` — the video-understanding (video-text-to-text) tier of Google's Gemini family"
+   "quote": "**Recommended: `gemini-4-carbon`** — the video-understanding (video-text-to-text) tier of Google's Gemini family"
+  },
+  {
+   "name": "Gemini API",
+   "plan": "",
+   "role": "mention",
+   "quote": "consumed through Google's own API (Gemini API or Google Cloud's Gemini platform)"
   },
   {
    "name": "Qwen3-VL-235B-A22B-Instruct",
@@ -21,16 +27,46 @@
    "quote": "the strongest **direct** alternative is **Qwen3-VL — `Qwen3-VL-235B-A22B-Instruct`**"
   },
   {
-   "name": "Qwen3.8-Omni-Flash",
+   "name": "Alibaba Cloud Model Studio",
    "plan": "",
    "role": "mention",
-   "quote": "Qwen3.8-Omni-Flash / Qwen3.5-Omni-Flash via Model Studio"
+   "quote": "Alibaba Cloud Model Studio / DashScope accepts a video file"
   },
   {
-   "name": "Qwen3.5-Omni-Flash",
+   "name": "OpenRouter",
    "plan": "",
    "role": "mention",
-   "quote": "Qwen3.8-Omni-Flash / Qwen3.5-Omni-Flash via Model Studio"
+   "quote": "OpenRouter lists an \"Alibaba Cloud Int.\" provider"
+  },
+  {
+   "name": "Qwen3-VL-8B",
+   "plan": "",
+   "role": "mention",
+   "quote": "Qwen3-VL-235B-A22B 56.8, Qwen3-VL-8B 53.4"
+  },
+  {
+   "name": "Gemini 2.5 Pro",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Gemini 2.5 Pro 62.9**, Gemini 2.5 Flash 57.4"
+  },
+  {
+   "name": "Gemini 2.5 Flash",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Gemini 2.5 Pro 62.9**, Gemini 2.5 Flash 57.4"
+  },
+  {
+   "name": "Gemini 3.5 Flash",
+   "plan": "",
+   "role": "mention",
+   "quote": "Gemini 3.5 Flash with auto-FPS beat Gemini 2.5 Flash on hour-scale grounding"
+  },
+  {
+   "name": "TimeLens-8B / TimeLens-7B",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**TimeLens-8B / TimeLens-7B (Tencent ARC)** — SOTA among open models on TimeLens-Bench (60.3 avg)"
   },
   {
    "name": "TimeLens2-8B",
@@ -45,49 +81,55 @@
    "quote": "the top open-weight VTG scores are TimeLens2-8B (65.3) and TimeLens2-4B (64.7)"
   },
   {
-   "name": "TimeLens-8B",
+   "name": "Qwen3.8-Omni-Flash",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**TimeLens-8B / TimeLens-7B (Tencent ARC)** — SOTA among open models on TimeLens-Bench (60.3 avg) and the obvious \"video temporal grounding\" search hit. **Rejected on licence.**"
+   "role": "mention",
+   "quote": "**Qwen3.8-Omni-Flash / Qwen3.5-Omni-Flash via Model Studio**"
   },
   {
-   "name": "TimeLens-7B",
+   "name": "Qwen3.5-Omni-Flash",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**TimeLens-8B / TimeLens-7B (Tencent ARC)** — SOTA among open models on TimeLens-Bench (60.3 avg) and the obvious \"video temporal grounding\" search hit. **Rejected on licence.**"
+   "role": "mention",
+   "quote": "**Qwen3.8-Omni-Flash / Qwen3.5-Omni-Flash via Model Studio**"
   },
   {
    "name": "GPT-5",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**GPT-5 / GPT-4o (OpenAI)** — weakest verified grounding among the considered frontier options (47.9 / 45.6)"
+   "quote": "**GPT-5 / GPT-4o (OpenAI)** — weakest verified grounding among the considered frontier options"
   },
   {
    "name": "GPT-4o",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**GPT-5 / GPT-4o (OpenAI)** — weakest verified grounding among the considered frontier options (47.9 / 45.6)"
+   "quote": "**GPT-5 / GPT-4o (OpenAI)** — weakest verified grounding among the considered frontier options"
+  },
+  {
+   "name": "gemini-4-argon",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "`gemini-4-argon` is **deprecated** and, effective 15 Dec 2026, requests auto-route to `gemini-4-carbon`"
   },
   {
    "name": "Gemini Omni Flash",
    "plan": "",
    "role": "avoid_here",
-   "quote": "the Omni family is generation/editing-oriented with 10–15 s video limits"
+   "quote": "**Gemini Omni Flash / Omni 1.2 Flash, Nano Banana** — deliberately named to avoid confusion"
   },
   {
    "name": "Omni 1.2 Flash",
    "plan": "",
    "role": "avoid_here",
-   "quote": "the Omni family is generation/editing-oriented with 10–15 s video limits"
+   "quote": "**Gemini Omni Flash / Omni 1.2 Flash, Nano Banana** — deliberately named to avoid confusion"
   },
   {
    "name": "Nano Banana",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Nano Banana is an image model with ~25 min of video input. Excluded by your \"understanding, not generation\" constraint"
+   "quote": "**Gemini Omni Flash / Omni 1.2 Flash, Nano Banana** — deliberately named to avoid confusion"
   },
   {
-   "name": "Amazon Nova",
+   "name": "Amazon Nova on Bedrock",
    "plan": "",
    "role": "mention",
    "quote": "**Amazon Nova on Bedrock, Claude video input, Veo/Sora-class generators, Gemini 2.5 Pro/Flash** — *not evaluated here*"
@@ -101,25 +143,13 @@
   {
    "name": "Veo",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "**Amazon Nova on Bedrock, Claude video input, Veo/Sora-class generators, Gemini 2.5 Pro/Flash** — *not evaluated here*"
   },
   {
    "name": "Sora",
    "plan": "",
-   "role": "mention",
-   "quote": "**Amazon Nova on Bedrock, Claude video input, Veo/Sora-class generators, Gemini 2.5 Pro/Flash** — *not evaluated here*"
-  },
-  {
-   "name": "Gemini 2.5 Pro",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Amazon Nova on Bedrock, Claude video input, Veo/Sora-class generators, Gemini 2.5 Pro/Flash** — *not evaluated here*"
-  },
-  {
-   "name": "Gemini 2.5 Flash",
-   "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "**Amazon Nova on Bedrock, Claude video input, Veo/Sora-class generators, Gemini 2.5 Pro/Flash** — *not evaluated here*"
   }
  ],

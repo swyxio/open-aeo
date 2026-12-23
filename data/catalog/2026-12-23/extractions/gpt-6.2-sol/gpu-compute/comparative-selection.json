@@ -1,16 +1,16 @@
 {
  "answer_hash": "f035383130eefe1f",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000131,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Runpod GPU Pods",
-   "plan": "Secure Cloud, On-Demand",
+   "plan": "Secure Cloud",
    "role": "first",
    "quote": "Choose Runpod GPU Pods on Secure Cloud, using On-Demand billing in a US data center."
   },
@@ -24,10 +24,10 @@
    "name": "AWS Batch",
    "plan": "",
    "role": "mention",
-   "quote": "Revisit this combination if the team needs managed scheduling for distributed jobs"
+   "quote": "AWS Batch queues and schedules the containerized jobs, and EC2 supplies the GPU instances."
   },
   {
-   "name": "Amazon EC2 GPU instances",
+   "name": "Amazon EC2",
    "plan": "",
    "role": "mention",
    "quote": "AWS Batch queues and schedules the containerized jobs, and EC2 supplies the GPU instances."
@@ -39,10 +39,22 @@
    "quote": "Runpod Network Volumes can provide persistent storage as an optional add-on"
   },
   {
+   "name": "Docker",
+   "plan": "",
+   "role": "mention",
+   "quote": "includes Docker and NVIDIA Container Toolkit on its default image."
+  },
+  {
+   "name": "NVIDIA Container Toolkit",
+   "plan": "",
+   "role": "mention",
+   "quote": "includes Docker and NVIDIA Container Toolkit on its default image."
+  },
+  {
    "name": "Runpod Model APIs",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Runpod Model APIs expose hosted model endpoints. The team needs GPU instances"
+   "quote": "Runpod Model APIs expose hosted model endpoints."
   }
  ],
  "dropped": []

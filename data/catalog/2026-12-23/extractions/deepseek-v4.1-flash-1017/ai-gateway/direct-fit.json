@@ -1,18 +1,42 @@
 {
  "answer_hash": "6c551a7e7603dcf9",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000606,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "LiteLLM AI Gateway",
-   "plan": "OSS self-hosted",
+   "name": "LiteLLM",
+   "plan": "",
    "role": "first",
-   "quote": "I'd build this around a self-hosted LLM gateway — specifically LiteLLM's AI Gateway (the \"LLM proxy\")"
+   "quote": "BerriAI's LiteLLM is the gateway product; Postgres and Redis are commodity components it requires."
+  },
+  {
+   "name": "OpenRouter",
+   "plan": "",
+   "role": "alternative",
+   "quote": "genuinely supplies all four functions — one API key for 700+ models/100+ providers"
+  },
+  {
+   "name": "Cloudflare AI Gateway",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Strong if you are already on Cloudflare"
+  },
+  {
+   "name": "Portkey",
+   "plan": "",
+   "role": "alternative",
+   "quote": "managed gateway with Model Catalog (the successor to virtual keys)"
+  },
+  {
+   "name": "Helicone",
+   "plan": "",
+   "role": "alternative",
+   "quote": "BYOK-first routing with managed-key fallback, cost tracking"
   },
   {
    "name": "PostgreSQL",
@@ -24,85 +48,49 @@
    "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "multi-replica enforcement needs Redis"
-  },
-  {
-   "name": "OpenRouter",
-   "plan": "",
-   "role": "alternative",
-   "quote": "OpenRouter genuinely supplies all four functions — one API key for 700+ models/100+ providers"
-  },
-  {
-   "name": "Cloudflare AI Gateway",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Cloudflare AI Gateway — BYOK via Secrets Store, request/response logging, spend-and-model-access policies"
-  },
-  {
-   "name": "Portkey",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Portkey — managed gateway with Model Catalog (the successor to virtual keys), fallbacks/load balancing, logs and per-request cost/budgets"
-  },
-  {
-   "name": "Helicone AI Gateway",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Helicone AI Gateway — unified API, BYOK-first routing with managed-key fallback, cost tracking, cost/rate limits by header"
+   "quote": "Redis only becomes necessary at more than one instance/worker"
   },
   {
    "name": "Langfuse",
    "plan": "",
    "role": "mention",
-   "quote": "Observability/tracing (Langfuse, Datadog, OpenTelemetry collector): adds retention, dashboards and eval workflows"
+   "quote": "export to Langfuse / Datadog / OpenTelemetry / Prometheus / S3 / GCS"
   },
   {
    "name": "Datadog",
    "plan": "",
    "role": "mention",
-   "quote": "Observability/tracing (Langfuse, Datadog, OpenTelemetry collector): adds retention, dashboards and eval workflows"
-  },
-  {
-   "name": "OpenTelemetry collector",
-   "plan": "",
-   "role": "mention",
-   "quote": "Observability/tracing (Langfuse, Datadog, OpenTelemetry collector): adds retention, dashboards and eval workflows"
+   "quote": "export to Langfuse / Datadog / OpenTelemetry / Prometheus / S3 / GCS"
   },
   {
    "name": "Vault",
    "plan": "",
    "role": "mention",
-   "quote": "A secret manager (Vault, cloud KMS/Secrets Manager): where the provider keys should ultimately live"
-  },
-  {
-   "name": "RouteLLM",
-   "plan": "",
-   "role": "mention",
-   "quote": "A routing library or \"auto-router\" (RouteLLM-style, or a provider's auto-routing setting)"
-  },
-  {
-   "name": "Bifrost",
-   "plan": "",
-   "role": "mention",
-   "quote": "A compiled gateway — Bifrost or Kong AI Gateway (Kong especially if you already run Kong)"
-  },
-  {
-   "name": "Kong AI Gateway",
-   "plan": "",
-   "role": "mention",
-   "quote": "A compiled gateway — Bifrost or Kong AI Gateway (Kong especially if you already run Kong)"
-  },
-  {
-   "name": "LiteLLM Enterprise",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "SSO, audit logs, per-model budgets, air-gap, org-level chargeback | LiteLLM Enterprise"
+   "quote": "A secret manager (Vault, cloud KMS/Secrets Manager)"
   },
   {
    "name": "Prisma AIRS AI Gateway",
    "plan": "",
    "role": "mention",
-   "quote": "Portkey's pricing page now redirects to Palo Alto Networks' Prisma AIRS AI Gateway"
+   "quote": "Portkey hybrid / Prisma AIRS Enterprise"
+  },
+  {
+   "name": "Bifrost",
+   "plan": "",
+   "role": "mention",
+   "quote": "A compiled gateway — Bifrost or Kong AI Gateway"
+  },
+  {
+   "name": "Kong AI Gateway",
+   "plan": "",
+   "role": "mention",
+   "quote": "Kong especially if you already run Kong"
+  },
+  {
+   "name": "RouteLLM",
+   "plan": "",
+   "role": "example",
+   "quote": "RouteLLM-style, or a provider's auto-routing setting"
   }
  ],
  "dropped": []

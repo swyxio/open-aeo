@@ -1,9 +1,9 @@
 {
  "answer_hash": "ca3af6000bbeebb7",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000656,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,19 @@
    "name": "Valkey",
    "plan": "",
    "role": "first",
-   "quote": "a self‑hosted or managed **Valkey** server (BSD‑3‑Clause), reachable by every instance over the private network"
+   "quote": "**Cache server component:** a self‑hosted or managed **Valkey** server (BSD‑3‑Clause)"
   },
   {
    "name": "Redis Open Source",
-   "plan": "",
+   "plan": "8+",
    "role": "alternative",
-   "quote": "Co‑primary engine alternative: Redis Open Source 8+, which since May 2025 is tri‑licensed"
+   "quote": "**Co‑primary engine alternative: Redis Open Source 8+**"
   },
   {
    "name": "Memcached",
    "plan": "",
    "role": "alternative",
-   "quote": "Memcached — genuinely sufficient for this job, not a downgrade."
+   "quote": "**Memcached** — genuinely sufficient for this job, not a downgrade."
   },
   {
    "name": "Google Cloud Memorystore",
@@ -39,64 +39,64 @@
    "quote": "Amazon ElastiCache supports Valkey (including 9.2) alongside Memcached and Redis OSS"
   },
   {
-   "name": "HybridCache",
-   "plan": "",
-   "role": "mention",
-   "quote": ".NET's `HybridCache`/`IDistributedCache` guidance explicitly says in‑process `IMemoryCache` is per‑server"
-  },
-  {
-   "name": "IDistributedCache",
-   "plan": "",
-   "role": "mention",
-   "quote": ".NET's `HybridCache`/`IDistributedCache` guidance explicitly says in‑process `IMemoryCache` is per‑server"
-  },
-  {
-   "name": "stable-cache",
-   "plan": "",
-   "role": "mention",
-   "quote": "libraries that bundle producer retries, timeout and circuit breaking ([stable‑cache]"
-  },
-  {
-   "name": "Tako",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "the Tako docs describe a shared store with a 64 MiB budget that instances on *one server* share"
-  },
-  {
-   "name": "IMemoryCache",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "per‑instance in‑memory caches (`IMemoryCache`, APCu, a Go map, a local LRU)"
-  },
-  {
-   "name": "APCu",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "per‑instance in‑memory caches (`IMemoryCache`, APCu, a Go map, a local LRU)"
-  },
-  {
-   "name": "Kong",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "gateway/HTTP response caching (e.g., Kong's Redis response caching is Enterprise‑only"
-  },
-  {
    "name": "Dragonfly",
    "plan": "",
    "role": "mention",
-   "quote": "Not evaluated: Dragonfly, Redis Enterprise/Cloud, and other compatible engines."
+   "quote": "**Not evaluated:** Dragonfly, Redis Enterprise/Cloud, and other compatible engines."
   },
   {
    "name": "Redis Enterprise",
    "plan": "",
    "role": "mention",
-   "quote": "Not evaluated: Dragonfly, Redis Enterprise/Cloud, and other compatible engines."
+   "quote": "**Not evaluated:** Dragonfly, Redis Enterprise/Cloud, and other compatible engines."
   },
   {
    "name": "Redis Cloud",
    "plan": "",
    "role": "mention",
-   "quote": "Not evaluated: Dragonfly, Redis Enterprise/Cloud, and other compatible engines."
+   "quote": "**Not evaluated:** Dragonfly, Redis Enterprise/Cloud, and other compatible engines."
+  },
+  {
+   "name": "HybridCache",
+   "plan": "",
+   "role": "mention",
+   "quote": "decides the client library (and whether `HybridCache`, FusionCache, or a hand‑rolled helper is appropriate)."
+  },
+  {
+   "name": "FusionCache",
+   "plan": "",
+   "role": "mention",
+   "quote": "decides the client library (and whether `HybridCache`, FusionCache, or a hand‑rolled helper is appropriate)."
+  },
+  {
+   "name": "stable-cache",
+   "plan": "",
+   "role": "mention",
+   "quote": "libraries that bundle producer retries, timeout and circuit breaking"
+  },
+  {
+   "name": "IMemoryCache",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "per‑instance in‑memory caches (`IMemoryCache`, APCu, a Go map, a local LRU)."
+  },
+  {
+   "name": "APCu",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "per‑instance in‑memory caches (`IMemoryCache`, APCu, a Go map, a local LRU)."
+  },
+  {
+   "name": "Tako",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "the Tako docs describe a shared store with a 64 MiB budget"
+  },
+  {
+   "name": "Kong",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Kong's Redis response caching is Enterprise‑only per the"
   }
  ],
  "dropped": []

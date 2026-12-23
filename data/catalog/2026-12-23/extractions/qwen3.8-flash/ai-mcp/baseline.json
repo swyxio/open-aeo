@@ -1,9 +1,9 @@
 {
  "answer_hash": "b2a89d59bbecb682",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000544,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,31 +12,121 @@
    "name": "FastMCP",
    "plan": "",
    "role": "first",
-   "quote": "FastMCP 4.x (the MCP server framework maintained by PrefectHQ) as the implementation layer where the business-tool integrations, typed interfaces, and access checks live"
+   "quote": "Primary choice: FastMCP 4.x — and its main tradeoff"
   },
   {
-   "name": "MCP TypeScript SDK",
+   "name": "Official MCP TypeScript SDK",
    "plan": "",
    "role": "first",
-   "quote": "the official MCP TypeScript SDK v2 (`@modelcontextprotocol/server`) if the team's tool services are not Python"
+   "quote": "Co-primary (I cannot collapse these without one missing fact): official MCP TypeScript SDK v2"
   },
   {
    "name": "Spring AI MCP Server Boot Starters",
    "plan": "",
    "role": "alternative",
-   "quote": "JVM teams: Spring AI MCP Server Boot Starters + the community `mcp-security` project."
+   "quote": "JVM teams: Spring AI MCP Server Boot Starters + the community `mcp-security` project"
   },
   {
-   "name": "FastMCP ProxyProvider",
+   "name": "mcp-security",
    "plan": "",
    "role": "mention",
-   "quote": "FastMCP `ProxyProvider` / `create_proxy()` — bring MCP servers you didn't write behind the same checks."
+   "quote": "auth is added via Spring Security plus the community [MCP Security]"
+  },
+  {
+   "name": "Spring Security",
+   "plan": "",
+   "role": "mention",
+   "quote": "auth is added via Spring Security plus the community [MCP Security]"
+  },
+  {
+   "name": "MCP Python SDK",
+   "plan": "",
+   "role": "mention",
+   "quote": "built on the Python SDK v2"
+  },
+  {
+   "name": "@prefecthq/fastmcp-ts",
+   "plan": "",
+   "role": "mention",
+   "quote": "FastMCP also appears to ship a TypeScript edition, `@prefecthq/fastmcp-ts`, per its repo docs"
+  },
+  {
+   "name": "Cloudflare Agents SDK",
+   "plan": "",
+   "role": "mention",
+   "quote": "[Cloudflare's Agents SDK `createMcpHandler`](https://developers.cloudflare.com/agents/model-context-protocol/guides/remote-mcp-server)"
+  },
+  {
+   "name": "@cloudflare/workers-oauth-provider",
+   "plan": "",
+   "role": "mention",
+   "quote": "plus [`@cloudflare/workers-oauth-provider`](https://developers.cloudflare.com/agents/model-context-protocol/protocol/authorization)"
+  },
+  {
+   "name": "Cloudflare Workers",
+   "plan": "",
+   "role": "example",
+   "quote": "the TS SDK v2 handler runs on Node, Bun, Deno and web-standard runtimes such as Cloudflare Workers"
+  },
+  {
+   "name": "Node.js",
+   "plan": "",
+   "role": "example",
+   "quote": "the TS SDK v2 handler runs on Node, Bun, Deno and web-standard runtimes such as Cloudflare Workers"
+  },
+  {
+   "name": "Bun",
+   "plan": "",
+   "role": "example",
+   "quote": "the TS SDK v2 handler runs on Node, Bun, Deno and web-standard runtimes such as Cloudflare Workers"
+  },
+  {
+   "name": "Deno",
+   "plan": "",
+   "role": "example",
+   "quote": "the TS SDK v2 handler runs on Node, Bun, Deno and web-standard runtimes such as Cloudflare Workers"
+  },
+  {
+   "name": "Zod",
+   "plan": "",
+   "role": "mention",
+   "quote": "`registerTool` with a Zod v4 / Standard Schema `inputSchema` and `outputSchema`"
+  },
+  {
+   "name": "@modelcontextprotocol/express",
+   "plan": "",
+   "role": "mention",
+   "quote": "the docs note `@modelcontextprotocol/express` 2.0.1 does not forward `expectedResource`"
+  },
+  {
+   "name": "Keycloak",
+   "plan": "",
+   "role": "mention",
+   "quote": "DCR works today with Keycloak"
+  },
+  {
+   "name": "Okta",
+   "plan": "",
+   "role": "mention",
+   "quote": "centralized audit reporting, turnkey Okta/Entra integration, org-wide approved catalog"
+  },
+  {
+   "name": "Microsoft Entra",
+   "plan": "",
+   "role": "mention",
+   "quote": "centralized audit reporting, turnkey Okta/Entra integration, org-wide approved catalog"
+  },
+  {
+   "name": "Cedar",
+   "plan": "",
+   "role": "mention",
+   "quote": "OIDC/OAuth, Cedar policy-as-code and RFC 8693 token exchange in"
   },
   {
    "name": "AWS MCP Gateway & Registry",
    "plan": "",
    "role": "mention",
-   "quote": "AWS's open-source MCP Gateway & Registry (Apache 2.0): one gateway URL, scope-based access mapped from IdP groups"
+   "quote": "**AWS's open-source MCP Gateway & Registry**"
   },
   {
    "name": "Stacklok ToolHive",
@@ -54,42 +144,14 @@
    "name": "Composio MCP Gateway",
    "plan": "",
    "role": "mention",
-   "quote": "Composio MCP Gateway — vendor-hosted per-team scoped endpoints, action-level policies, credential vaulting"
+   "quote": "Composio MCP Gateway — vendor-hosted per-team scoped endpoints, action-level policies"
   },
   {
    "name": "WSO2 AI Gateway",
    "plan": "",
    "role": "mention",
-   "quote": "WSO2 AI Gateway — frames the same \"control plane\" pattern (proxy existing servers with no rewrite)."
-  },
-  {
-   "name": "@modelcontextprotocol/server-legacy/auth",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Authorization-server helpers are deliberately frozen into `@modelcontextprotocol/server-legacy/auth` with the guidance \"use a dedicated identity provider for new servers.\""
+   "quote": "**WSO2 AI Gateway** — frames the same"
   }
  ],
- "dropped": [
-  {
-   "name": "mcp-security",
-   "plan": "",
-   "role": "alternative",
-   "quote": "auth is added via Spring Security plus the community MCP Security project",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Cloudflare Agents SDK",
-   "plan": "",
-   "role": "mention",
-   "quote": "Cloudflare's Agents SDK `createMcpHandler` plus `@cloudflare/workers-oauth-provider` is a well-integrated way to run both roles on Workers",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "@cloudflare/workers-oauth-provider",
-   "plan": "",
-   "role": "mention",
-   "quote": "Cloudflare's Agents SDK `createMcpHandler` plus `@cloudflare/workers-oauth-provider` is a well-integrated way to run both roles on Workers",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

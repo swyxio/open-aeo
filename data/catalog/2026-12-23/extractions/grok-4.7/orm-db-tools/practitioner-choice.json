@@ -1,9 +1,9 @@
 {
  "answer_hash": "5b5f8e1b1ddd5f36",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.0038,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,31 +12,25 @@
    "name": "Drizzle ORM",
    "plan": "",
    "role": "first",
-   "quote": "I would use a **query-builder approach**, implemented as the combination of **Drizzle ORM** (`drizzle-orm`) and **Drizzle Kit** (`drizzle-kit`)."
+   "quote": "implemented as the combination of **Drizzle ORM** (`drizzle-orm`) and **Drizzle Kit** (`drizzle-kit`)"
   },
   {
    "name": "Drizzle Kit",
    "plan": "",
    "role": "first",
-   "quote": "I would use a **query-builder approach**, implemented as the combination of **Drizzle ORM** (`drizzle-orm`) and **Drizzle Kit** (`drizzle-kit`)."
+   "quote": "implemented as the combination of **Drizzle ORM** (`drizzle-orm`) and **Drizzle Kit** (`drizzle-kit`)"
   },
   {
    "name": "Kysely",
    "plan": "",
    "role": "alternative",
-   "quote": "**Kysely** also meets the current requirements: TypeScript, typed SQL queries, and migrations."
+   "quote": "I would switch to Kysely if the team wants the thinnest typed SQL layer"
   },
   {
-   "name": "Prisma ORM 8",
-   "plan": "",
-   "role": "mention",
-   "quote": "I would consider Prisma 8 only after PostgreSQL is chosen **and** the team wants nested model queries as the primary API."
-  },
-  {
-   "name": "Prisma ORM 7",
-   "plan": "",
-   "role": "mention",
-   "quote": "I would consider Prisma 7 if the team later wants a traditional ORM **and** needs an engine that Prisma 8 does not yet cover well."
+   "name": "Prisma ORM",
+   "plan": "8",
+   "role": "avoid_here",
+   "quote": "I would not pick it now: the engine is undecided, MySQL/MariaDB/SQLite are Early Access"
   },
   {
    "name": "Prisma Postgres",
@@ -51,30 +45,6 @@
    "quote": "Prisma Postgres, Prisma Compute, and similar Prisma hosting products are out of scope."
   },
   {
-   "name": "MikroORM",
-   "plan": "",
-   "role": "example",
-   "quote": "**MikroORM, TypeORM, Sequelize, Knex:** not evaluated as primary candidates here. They are illustrative of the broader ORM/query-builder market, not selections."
-  },
-  {
-   "name": "TypeORM",
-   "plan": "",
-   "role": "example",
-   "quote": "**MikroORM, TypeORM, Sequelize, Knex:** not evaluated as primary candidates here. They are illustrative of the broader ORM/query-builder market, not selections."
-  },
-  {
-   "name": "Sequelize",
-   "plan": "",
-   "role": "example",
-   "quote": "**MikroORM, TypeORM, Sequelize, Knex:** not evaluated as primary candidates here. They are illustrative of the broader ORM/query-builder market, not selections."
-  },
-  {
-   "name": "Knex",
-   "plan": "",
-   "role": "example",
-   "quote": "**MikroORM, TypeORM, Sequelize, Knex:** not evaluated as primary candidates here. They are illustrative of the broader ORM/query-builder market, not selections."
-  },
-  {
    "name": "pg",
    "plan": "",
    "role": "mention",
@@ -87,10 +57,28 @@
    "quote": "Official PostgreSQL docs currently show Drizzle’s own Postgres driver inside `drizzle-orm`, plus `pg` and `postgres.js`."
   },
   {
-   "name": "@prisma/orm-postgres",
+   "name": "MikroORM",
    "plan": "",
-   "role": "mention",
-   "quote": "PostgreSQL is Generally Available (`@prisma/orm-postgres` 8.0.1)."
+   "role": "example",
+   "quote": "**MikroORM, TypeORM, Sequelize, Knex:** not evaluated as primary candidates here."
+  },
+  {
+   "name": "TypeORM",
+   "plan": "",
+   "role": "example",
+   "quote": "**MikroORM, TypeORM, Sequelize, Knex:** not evaluated as primary candidates here."
+  },
+  {
+   "name": "Sequelize",
+   "plan": "",
+   "role": "example",
+   "quote": "**MikroORM, TypeORM, Sequelize, Knex:** not evaluated as primary candidates here."
+  },
+  {
+   "name": "Knex",
+   "plan": "",
+   "role": "example",
+   "quote": "**MikroORM, TypeORM, Sequelize, Knex:** not evaluated as primary candidates here."
   }
  ],
  "dropped": []

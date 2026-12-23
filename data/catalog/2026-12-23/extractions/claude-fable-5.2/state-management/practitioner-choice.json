@@ -1,9 +1,9 @@
 {
  "answer_hash": "b82a39cd6f6b1ac0",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000177,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Zustand",
    "plan": "",
    "role": "first",
-   "quote": "Recommendation: Zustand, as a single open-source library, for the shared client UI state."
+   "quote": "**Recommendation: Zustand, as a single open-source library, for the shared client UI state.**"
   },
   {
    "name": "React Context with useReducer",
@@ -24,25 +24,19 @@
    "name": "Jotai",
    "plan": "",
    "role": "alternative",
-   "quote": "Jotai | Direct alternative | You prefer atom-based state"
+   "quote": "Jotai | Direct alternative | You prefer atom-based state built up from small pieces over a store with actions."
   },
   {
    "name": "Redux Toolkit",
    "plan": "",
    "role": "mention",
-   "quote": "Redux Toolkit | Conditional | Requirements grow to a large team"
+   "quote": "Redux Toolkit | Conditional | Requirements grow to a large team needing enforced conventions"
   },
   {
    "name": "XState",
    "plan": "",
    "role": "mention",
-   "quote": "XState | Conditional | The multi-step form gains real branching"
-  },
-  {
-   "name": "URL search parameters",
-   "plan": "",
-   "role": "mention",
-   "quote": "URL search parameters for filters | Complementary | Filters should be shareable"
+   "quote": "XState | Conditional | The multi-step form gains real branching, guards or async steps"
   },
   {
    "name": "React Hook Form",
@@ -54,25 +48,31 @@
    "name": "TanStack Query",
    "plan": "",
    "role": "mention",
-   "quote": "TanStack Query, SWR, RTK Query | Out of scope"
+   "quote": "TanStack Query, SWR, RTK Query | Out of scope | These are server-cache tools, which you have said is a separate decision."
   },
   {
    "name": "SWR",
    "plan": "",
    "role": "mention",
-   "quote": "TanStack Query, SWR, RTK Query | Out of scope"
+   "quote": "TanStack Query, SWR, RTK Query | Out of scope | These are server-cache tools, which you have said is a separate decision."
   },
   {
    "name": "RTK Query",
    "plan": "",
    "role": "mention",
-   "quote": "TanStack Query, SWR, RTK Query | Out of scope"
+   "quote": "TanStack Query, SWR, RTK Query | Out of scope | These are server-cache tools, which you have said is a separate decision."
   },
   {
    "name": "Recoil",
    "plan": "",
-   "role": "avoid",
+   "role": "avoid_here",
    "quote": "Recoil | Rejected | As I recall, Meta archived the project."
+  },
+  {
+   "name": "Next.js",
+   "plan": "",
+   "role": "example",
+   "quote": "with Next.js or another SSR framework, module-scope stores need per-request handling"
   }
  ],
  "dropped": []

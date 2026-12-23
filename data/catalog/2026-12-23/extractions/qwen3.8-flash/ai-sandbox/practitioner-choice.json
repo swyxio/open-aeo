@@ -1,81 +1,85 @@
 {
  "answer_hash": "f80ef7b5174b2fb3",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.005025,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "E2B Cloud sandboxes / e2b-code-interpreter",
+   "name": "E2B",
    "plan": "",
    "role": "first",
-   "quote": "I would choose E2B's managed cloud, used via its Code Interpreter SDK, with egress turned off at create time."
+   "quote": "I would choose E2B's managed cloud, used via its Code Interpreter SDK"
   },
   {
    "name": "Vercel Sandbox",
    "plan": "",
    "role": "alternative",
-   "quote": "**Vercel Sandbox** — not an example, a genuine second pick"
+   "quote": "a genuine second pick, and it beats E2B on two specific axes:"
   },
   {
    "name": "Modal Sandboxes",
    "plan": "",
    "role": "mention",
-   "quote": "**Modal Sandboxes.** Switch if runs become I/O-bound with long waits"
+   "quote": "Switch if runs become I/O-bound with long waits, if you need GPUs"
   },
   {
-   "name": "Cloudflare Sandboxes (Containers)",
+   "name": "Cloudflare Sandboxes",
    "plan": "",
    "role": "mention",
-   "quote": "**Cloudflare Sandboxes (Containers).** Switch if default-deny egress from first boot is a hard requirement"
-  },
-  {
-   "name": "Daytona",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Daytona.** Only for macOS/Windows or lowest idle-heavy cost, and I would not put untrusted code there today"
+   "quote": "Switch if default-deny egress from first boot is a hard requirement"
   },
   {
    "name": "E2B Embed",
    "plan": "",
    "role": "mention",
-   "quote": "**Self-hosted (E2B Embed, or your own Firecracker/gVisor on Kubernetes).** Only if data must not leave your VPC."
+   "quote": "Only if data must not leave your VPC"
   },
   {
-   "name": "AWS Lambda",
+   "name": "E2B BYOP",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**AWS Lambda / Fargate as a code runner.** Rejected: a 5-minute untrusted script wants a writable Linux filesystem"
+   "role": "mention",
+   "quote": "E2B's BYOP runs tunneling on the host after filtering"
   },
   {
-   "name": "AWS Fargate",
+   "name": "Daytona",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**AWS Lambda / Fargate as a code runner.** Rejected: a 5-minute untrusted script wants a writable Linux filesystem"
+   "quote": "I would not put untrusted code there today"
+  },
+  {
+   "name": "Docker / Kubernetes Jobs",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected as the primary: containers share a host kernel"
+  },
+  {
+   "name": "AWS Lambda / Fargate",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected: a 5-minute untrusted script wants a writable Linux filesystem"
   },
   {
    "name": "Pyodide",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Pyodide/WebAssembly in the browser.** Rejected: no OS subprocesses, no shell, and native wheels without WASM builds"
+   "quote": "Pyodide/WebAssembly in the browser. Rejected: no OS subprocesses"
+  },
+  {
+   "name": "OpenAI code interpreter",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "OpenAI's container expires after 20 idle minutes"
   },
   {
    "name": "microsandbox",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**microsandbox.** Local/experimental only; its authors label it beta."
+   "quote": "microsandbox. Local/experimental only; its authors label it beta"
   }
  ],
- "dropped": [
-  {
-   "name": "OpenAI hosted code interpreter",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "OpenAI's container expires after 20 idle minutes, taking its files and variables.",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

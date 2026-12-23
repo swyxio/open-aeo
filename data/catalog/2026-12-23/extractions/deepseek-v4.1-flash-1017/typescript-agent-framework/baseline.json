@@ -1,9 +1,9 @@
 {
  "answer_hash": "0441f81134ed6eae",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 9.6e-05,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,16 +15,34 @@
    "quote": "Recommendation: use Mastra as the agent framework."
   },
   {
-   "name": "Mastra storage adapter",
-   "plan": "",
-   "role": "mention",
-   "quote": "A remote Mastra storage adapter is therefore a complementary component required for reliable snapshot/resume and memory"
-  },
-  {
    "name": "LangGraph.js",
    "plan": "",
    "role": "alternative",
    "quote": "LangGraph.js is a direct alternative that meets the current requirements now"
+  },
+  {
+   "name": "Mastra Platform",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "I would also not purchase Mastra Platform or an enterprise plan as part of this decision."
+  },
+  {
+   "name": "LibSQL",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Mastra’s docs explicitly warn that local LibSQL storage must be replaced with a remote store"
+  },
+  {
+   "name": "LangGraph",
+   "plan": "Python package",
+   "role": "avoid_here",
+   "quote": "Do not confuse this with the Python LangGraph package: the Python package is not usable under the “no Python” constraint."
+  },
+  {
+   "name": "Vercel AI SDK",
+   "plan": "",
+   "role": "mention",
+   "quote": "A custom TypeScript implementation using the Vercel AI SDK is a credible illustrative simple approach"
   },
   {
    "name": "Inngest",
@@ -39,22 +57,70 @@
    "quote": "a Temporal integration for durable execution. The Temporal integration is documented as experimental"
   },
   {
-   "name": "Vercel AI SDK",
+   "name": "Hyperdrive",
    "plan": "",
    "role": "mention",
-   "quote": "A custom TypeScript implementation using the Vercel AI SDK is a credible illustrative simple approach"
+   "quote": "recommends Hyperdrive or an HTTP-based database driver"
   },
   {
-   "name": "Mastra Platform",
+   "name": "Vercel",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "I would also not purchase Mastra Platform or an enterprise plan as part of this decision."
+   "role": "example",
+   "quote": "It can be deployed through native deployers including Vercel, Netlify, Cloudflare, and AWS Lambda"
   },
   {
-   "name": "LangGraph",
+   "name": "Netlify",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "the Python package is not usable under the “no Python” constraint"
+   "role": "example",
+   "quote": "It can be deployed through native deployers including Vercel, Netlify, Cloudflare, and AWS Lambda"
+  },
+  {
+   "name": "Cloudflare",
+   "plan": "",
+   "role": "example",
+   "quote": "It can be deployed through native deployers including Vercel, Netlify, Cloudflare, and AWS Lambda"
+  },
+  {
+   "name": "AWS Lambda",
+   "plan": "",
+   "role": "example",
+   "quote": "It can be deployed through native deployers including Vercel, Netlify, Cloudflare, and AWS Lambda"
+  },
+  {
+   "name": "Node.js",
+   "plan": "",
+   "role": "example",
+   "quote": "its docs list Node.js 22.13+, Bun, Deno, and Cloudflare as supported runtimes"
+  },
+  {
+   "name": "Bun",
+   "plan": "",
+   "role": "example",
+   "quote": "its docs list Node.js 22.13+, Bun, Deno, and Cloudflare as supported runtimes"
+  },
+  {
+   "name": "Deno",
+   "plan": "",
+   "role": "example",
+   "quote": "its docs list Node.js 22.13+, Bun, Deno, and Cloudflare as supported runtimes"
+  },
+  {
+   "name": "OpenAI",
+   "plan": "",
+   "role": "example",
+   "quote": "The docs cover OpenAI, Anthropic, Google, gateways, and local models."
+  },
+  {
+   "name": "Anthropic",
+   "plan": "",
+   "role": "example",
+   "quote": "The docs cover OpenAI, Anthropic, Google, gateways, and local models."
+  },
+  {
+   "name": "Google",
+   "plan": "",
+   "role": "example",
+   "quote": "The docs cover OpenAI, Anthropic, Google, gateways, and local models."
   }
  ],
  "dropped": []

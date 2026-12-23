@@ -1,48 +1,54 @@
 {
  "answer_hash": "75e5da4b94a826d3",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000385,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Render Web Services",
-   "plan": "Pro",
+   "plan": "Pro Workspace with Compute Plan",
    "role": "first",
-   "quote": "Offering / Component: Render Web Services"
+   "quote": "Render Web Services fits the stated job"
   },
   {
    "name": "Railway",
    "plan": "Pro",
    "role": "alternative",
-   "quote": "Railway — Application Hosting / Services"
+   "quote": "Railway bills per second for actual CPU and RAM consumed"
   },
   {
    "name": "Fly.io",
-   "plan": "",
+   "plan": "Pay-as-you-go / Team",
    "role": "alternative",
-   "quote": "Fly.io — Fly Apps on Fly Machines"
+   "quote": "Runs standard containers on lightweight Firecracker micro-VMs with per-second compute billing"
+  },
+  {
+   "name": "Render Postgres",
+   "plan": "",
+   "role": "mention",
+   "quote": "choosing Render Web Services does not require using Render Postgres"
   },
   {
    "name": "Vercel",
    "plan": "Pro",
    "role": "mention",
-   "quote": "Vercel — Vercel Hosting / Functions (Fluid Compute)"
+   "quote": "Best-in-class Next.js integration and Fluid Compute concurrency"
   },
   {
    "name": "Google Cloud Run",
    "plan": "",
    "role": "mention",
-   "quote": "Google Cloud Run (Vendor: Google Cloud; Component: Cloud Run)"
+   "quote": "It adds GCP project/IAM/billing ceremony compared to a pure PaaS."
   },
   {
    "name": "Cloudflare Workers",
    "plan": "",
    "role": "mention",
-   "quote": "Cloudflare Workers (Vendor: Cloudflare; Component: Workers)"
+   "quote": "Global low-latency edge execution and high request volume at low cost become top priorities"
   },
   {
    "name": "AWS App Runner",
@@ -51,7 +57,7 @@
    "quote": "AWS App Runner / ECS Fargate or Azure Container Apps"
   },
   {
-   "name": "ECS Fargate",
+   "name": "Amazon ECS Fargate",
    "plan": "",
    "role": "mention",
    "quote": "AWS App Runner / ECS Fargate or Azure Container Apps"
@@ -63,31 +69,43 @@
    "quote": "AWS App Runner / ECS Fargate or Azure Container Apps"
   },
   {
-   "name": "EKS",
+   "name": "Cloud SQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "the team decides to adopt Google Cloud (for example, pairing with Cloud SQL)"
+  },
+  {
+   "name": "AWS RDS",
+   "plan": "",
+   "role": "mention",
+   "quote": "requires private VPC peering to an AWS RDS or Azure relational database"
+  },
+  {
+   "name": "Hyperdrive",
+   "plan": "",
+   "role": "example",
+   "quote": "(such as Hyperdrive or HTTP-based DB drivers)"
+  },
+  {
+   "name": "Amazon EKS",
    "plan": "",
    "role": "avoid_here",
    "quote": "Self-managed Kubernetes (EKS, GKE, AKS, k3s) or raw cloud VMs"
   },
   {
-   "name": "GKE",
+   "name": "Google GKE",
    "plan": "",
    "role": "avoid_here",
    "quote": "Self-managed Kubernetes (EKS, GKE, AKS, k3s) or raw cloud VMs"
   },
   {
-   "name": "AKS",
+   "name": "Azure AKS",
    "plan": "",
    "role": "avoid_here",
    "quote": "Self-managed Kubernetes (EKS, GKE, AKS, k3s) or raw cloud VMs"
   },
   {
-   "name": "k3s",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-managed Kubernetes (EKS, GKE, AKS, k3s) or raw cloud VMs"
-  },
-  {
-   "name": "AWS EC2",
+   "name": "Amazon EC2",
    "plan": "",
    "role": "avoid_here",
    "quote": "raw cloud VMs (AWS EC2, DigitalOcean Droplets)"
@@ -105,7 +123,7 @@
    "quote": "Static-only hosting (GitHub Pages, S3 + CloudFront static)"
   },
   {
-   "name": "S3 + CloudFront",
+   "name": "Amazon S3 with CloudFront",
    "plan": "",
    "role": "avoid_here",
    "quote": "Static-only hosting (GitHub Pages, S3 + CloudFront static)"

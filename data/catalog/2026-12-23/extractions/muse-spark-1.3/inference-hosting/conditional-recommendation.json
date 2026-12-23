@@ -1,9 +1,9 @@
 {
  "answer_hash": "012e77352e61056b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000291,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,25 +12,13 @@
    "name": "Inference Endpoints",
    "plan": "",
    "role": "first",
-   "quote": "Recommended solution: a single managed offering — Inference Endpoints, from provider Hugging Face."
+   "quote": "Inference Endpoints, from provider Hugging Face."
   },
   {
-   "name": "Baseten dedicated deployments",
-   "plan": "",
+   "name": "Baseten",
+   "plan": "dedicated deployments",
    "role": "alternative",
-   "quote": "Direct alternative that also meets current requirements:"
-  },
-  {
-   "name": "AWS SageMaker AI real-time inference",
-   "plan": "",
-   "role": "mention",
-   "quote": "Team-VPC managed endpoint such as AWS SageMaker AI real-time inference"
-  },
-  {
-   "name": "Azure Machine Learning managed online endpoints",
-   "plan": "",
-   "role": "mention",
-   "quote": "or Azure Machine Learning managed online endpoints"
+   "quote": "from provider Baseten: deploy an open-source, private, or custom model on managed dedicated GPUs"
   },
   {
    "name": "Hugging Face Model Hub",
@@ -39,22 +27,40 @@
    "quote": "Hugging Face Model Hub for weights/versioning plus the application’s own API keys"
   },
   {
-   "name": "OpenAI chat APIs",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Provider-selected model APIs such as OpenAI or Anthropic chat APIs"
+   "name": "AWS SageMaker AI",
+   "plan": "real-time inference",
+   "role": "mention",
+   "quote": "Team-VPC managed endpoint such as AWS SageMaker AI real-time inference or Azure Machine Learning managed online endpoints"
   },
   {
-   "name": "Anthropic chat APIs",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Provider-selected model APIs such as OpenAI or Anthropic chat APIs"
+   "name": "Azure Machine Learning",
+   "plan": "managed online endpoints",
+   "role": "mention",
+   "quote": "Team-VPC managed endpoint such as AWS SageMaker AI real-time inference or Azure Machine Learning managed online endpoints"
   },
   {
    "name": "Hugging Face Serverless Inference API",
    "plan": "",
    "role": "avoid_here",
-   "quote": "similarly Hugging Face Serverless Inference API when used to call a provider-hosted shared model"
+   "quote": "not Hugging Face Serverless Inference API, not Hugging Face Model Hub alone"
+  },
+  {
+   "name": "OpenAI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Provider-selected model APIs such as OpenAI or Anthropic chat APIs"
+  },
+  {
+   "name": "Anthropic",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Provider-selected model APIs such as OpenAI or Anthropic chat APIs"
+  },
+  {
+   "name": "Google",
+   "plan": "",
+   "role": "example",
+   "quote": "OpenAI, Anthropic, Google, or similar models"
   }
  ],
  "dropped": []

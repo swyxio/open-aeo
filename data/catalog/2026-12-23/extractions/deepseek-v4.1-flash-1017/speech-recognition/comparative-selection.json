@@ -1,30 +1,24 @@
 {
  "answer_hash": "9dbd137606bb1c42",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.005292,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "AssemblyAI pre-recorded Speech-to-Text API",
+   "name": "AssemblyAI Speech-to-Text API",
    "plan": "pay-as-you-go",
-   "role": "first",
-   "quote": "Use AssemblyAI's pre-recorded Speech-to-Text API — the `AssemblyAI-STT-3.7` model — with `speaker_labels: true`"
-  },
-  {
-   "name": "AssemblyAI-STT-3.7",
-   "plan": "",
    "role": "first",
    "quote": "Use AssemblyAI's pre-recorded Speech-to-Text API — the `AssemblyAI-STT-3.7` model"
   },
   {
-   "name": "Deepgram Nova-3 multilingual pre-recorded",
-   "plan": "",
+   "name": "Deepgram Nova-3",
+   "plan": "multilingual pre-recorded",
    "role": "alternative",
-   "quote": "the **direct alternative to fall back to is Deepgram Nova-3 multilingual pre-recorded**"
+   "quote": "the direct alternative to fall back to is Deepgram Nova-3 multilingual pre-recorded"
   },
   {
    "name": "Speechmatics Melia 1",
@@ -36,61 +30,19 @@
    "name": "AssemblyAI Universal-2",
    "plan": "",
    "role": "mention",
-   "quote": "**A cheaper same-vendor variant worth knowing:** `Universal-2` at **$0.15/hr"
+   "quote": "A cheaper same-vendor variant worth knowing: `Universal-2`"
   },
   {
-   "name": "AssemblyAI-STT-3.7-Realtime",
+   "name": "AssemblyAI STT-3.7 Realtime",
    "plan": "",
    "role": "mention",
-   "quote": "AssemblyAI `AssemblyAI-STT-3.7-Realtime`: **$0.30/hr + $0.12/hr streaming diarization = $0.42/hr**"
+   "quote": "AssemblyAI `AssemblyAI-STT-3.7-Realtime`: $0.30/hr + $0.12/hr streaming diarization"
   },
   {
-   "name": "Deepgram Flux/Nova-3 streaming",
+   "name": "AssemblyAI PII redaction",
    "plan": "",
    "role": "mention",
-   "quote": "Deepgram Flux/Nova-3 streaming with the +$0.002/min diarization add-on."
-  },
-  {
-   "name": "Amazon Transcribe",
-   "plan": "batch",
-   "role": "avoid_here",
-   "quote": "**Amazon Transcribe (batch)** — meets the features on paper"
-  },
-  {
-   "name": "Amazon Transcribe synchronous API",
-   "plan": "",
-   "role": "mention",
-   "quote": "The newer synchronous API at **$0.0070/min (~$0.42/hr) with diarization and language ID included**"
-  },
-  {
-   "name": "OpenAI audio transcription models",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**OpenAI's audio transcription models** — I could not verify their current diarization support"
-  },
-  {
-   "name": "ElevenLabs Scribe v3",
-   "plan": "",
-   "role": "example",
-   "quote": "ahead of ElevenLabs Scribe v3, Speechmatics Enhanced, Gladia, AWS Transcribe, Deepgram Nova-3, Soniox"
-  },
-  {
-   "name": "Speechmatics Enhanced",
-   "plan": "",
-   "role": "example",
-   "quote": "ahead of ElevenLabs Scribe v3, Speechmatics Enhanced, Gladia, AWS Transcribe, Deepgram Nova-3, Soniox"
-  },
-  {
-   "name": "Gladia",
-   "plan": "",
-   "role": "example",
-   "quote": "ahead of ElevenLabs Scribe v3, Speechmatics Enhanced, Gladia, AWS Transcribe, Deepgram Nova-3, Soniox"
-  },
-  {
-   "name": "Soniox",
-   "plan": "",
-   "role": "example",
-   "quote": "ahead of ElevenLabs Scribe v3, Speechmatics Enhanced, Gladia, AWS Transcribe, Deepgram Nova-3, Soniox"
+   "quote": "PII redaction / guardrails — as an AssemblyAI add-on parameter, not a separate product."
   },
   {
    "name": "AssemblyAI LLM Gateway",
@@ -99,34 +51,34 @@
    "quote": "AssemblyAI's LLM Gateway / topic and sentiment add-ons"
   },
   {
-   "name": "AssemblyAI topic and sentiment add-ons",
+   "name": "ElevenLabs Scribe v3",
    "plan": "",
    "role": "mention",
-   "quote": "AssemblyAI's LLM Gateway / topic and sentiment add-ons"
+   "quote": "ahead of ElevenLabs Scribe v3, Speechmatics Enhanced, Gladia, AWS Transcribe, Deepgram Nova-3, Soniox"
   },
   {
-   "name": "AssemblyAI speaker identification / voice enrolment",
+   "name": "Gladia",
    "plan": "",
    "role": "mention",
-   "quote": "**Speaker identification / voice enrolment** (+$0.02/hr low effort)"
+   "quote": "ahead of ElevenLabs Scribe v3, Speechmatics Enhanced, Gladia, AWS Transcribe, Deepgram Nova-3, Soniox"
   },
   {
-   "name": "Deepgram Nova-3 monolingual",
+   "name": "Soniox",
    "plan": "",
    "role": "mention",
-   "quote": "Deepgram Nova-3 monolingual at ~$258/month"
+   "quote": "ahead of ElevenLabs Scribe v3, Speechmatics Enhanced, Gladia, AWS Transcribe, Deepgram Nova-3, Soniox"
   },
   {
-   "name": "Speechmatics Spanish–English bilingual pack",
-   "plan": "",
-   "role": "mention",
-   "quote": "dedicated **Spanish–English bilingual pack** (`language=es, domain=bilingual-en`)"
+   "name": "Amazon Transcribe",
+   "plan": "batch",
+   "role": "avoid_here",
+   "quote": "Amazon Transcribe (batch) — meets the features on paper (word timestamps, diarization up to 30 speakers"
   },
   {
-   "name": "AssemblyAI PII redaction",
+   "name": "OpenAI audio transcription models",
    "plan": "",
-   "role": "mention",
-   "quote": "PII redaction / guardrails — as an AssemblyAI add-on parameter, not a separate product."
+   "role": "avoid_here",
+   "quote": "OpenAI's audio transcription models — I could not verify their current diarization support"
   }
  ],
  "dropped": []

@@ -1,48 +1,60 @@
 {
  "answer_hash": "96311fe1822ede85",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000247,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "@modelcontextprotocol/server",
+   "name": "MCP TypeScript SDK",
    "plan": "",
    "role": "first",
-   "quote": "official MCP TypeScript SDK v2, from the Model Context Protocol project) — primary choice"
+   "quote": "with the official MCP TypeScript SDK as the framework and a separate authorization server for token issuance."
   },
   {
-   "name": "External OAuth 2.0/2.1 authorization server",
+   "name": "Zod",
    "plan": "",
-   "role": "first",
-   "quote": "External OAuth 2.0/2.1 authorization server (required component; no vendor selected)"
+   "role": "mention",
+   "quote": "schemas use Standard Schema, so Zod v4, Valibot or ArkType provide the typed interfaces"
   },
   {
-   "name": "FastMCP",
+   "name": "Valibot",
    "plan": "",
-   "role": "alternative",
-   "quote": "A Python-based custom MCP server on **FastMCP** or the **official Python SDK**"
+   "role": "example",
+   "quote": "schemas use Standard Schema, so Zod v4, Valibot or ArkType provide the typed interfaces"
   },
   {
-   "name": "official Python SDK",
+   "name": "ArkType",
    "plan": "",
-   "role": "alternative",
-   "quote": "A Python-based custom MCP server on **FastMCP** or the **official Python SDK**"
-  },
-  {
-   "name": "Cloudflare's MCP toolkit / remote MCP servers on Workers",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Cloudflare's MCP toolkit / remote MCP servers on Workers**"
+   "role": "example",
+   "quote": "schemas use Standard Schema, so Zod v4, Valibot or ArkType provide the typed interfaces"
   },
   {
    "name": "@modelcontextprotocol/hono",
    "plan": "",
    "role": "alternative",
-   "quote": "**`@modelcontextprotocol/hono`** on a web-standard runtime"
+   "quote": "or **`@modelcontextprotocol/hono`** on a web-standard runtime"
+  },
+  {
+   "name": "FastMCP",
+   "plan": "",
+   "role": "alternative",
+   "quote": "A Python-based custom MCP server on **FastMCP** or the **official Python SDK**, same architecture."
+  },
+  {
+   "name": "Official Python SDK",
+   "plan": "",
+   "role": "alternative",
+   "quote": "A Python-based custom MCP server on **FastMCP** or the **official Python SDK**, same architecture."
+  },
+  {
+   "name": "Cloudflare Workers",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Cloudflare's MCP toolkit / remote MCP servers on Workers**, or"
   },
   {
    "name": "Composio",
@@ -57,28 +69,16 @@
    "quote": "Hosted connector/action platforms such as Composio or Pipedream"
   },
   {
-   "name": "MCP gateway or registry",
+   "name": "Deno",
    "plan": "",
-   "role": "mention",
-   "quote": "An **MCP gateway or registry** (for example, an API gateway with MCP support)"
+   "role": "example",
+   "quote": "hosts such as Cloudflare Workers, Deno, Bun, and Hono"
   },
   {
-   "name": "MCP",
+   "name": "Bun",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected as a complete answer: MCP, OAuth 2.1, or RFC 9728 on their own"
-  },
-  {
-   "name": "OAuth 2.1",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected as a complete answer: MCP, OAuth 2.1, or RFC 9728 on their own"
-  },
-  {
-   "name": "RFC 9728",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected as a complete answer: MCP, OAuth 2.1, or RFC 9728 on their own"
+   "role": "example",
+   "quote": "hosts such as Cloudflare Workers, Deno, Bun, and Hono"
   }
  ],
  "dropped": []

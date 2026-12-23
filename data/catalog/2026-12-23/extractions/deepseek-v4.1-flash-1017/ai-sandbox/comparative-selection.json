@@ -1,84 +1,54 @@
 {
  "answer_hash": "77326aebddf74616",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000829,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "E2B",
-   "plan": "Hobby",
+   "plan": "",
    "role": "first",
-   "quote": "I would choose **E2B** as the isolated code-execution service"
-  },
-  {
-   "name": "E2B",
-   "plan": "Pro",
-   "role": "alternative",
-   "quote": "use **E2B Pro** if you need concurrency headroom or runs longer than one hour"
+   "quote": "E2B is the closest fit because it is purpose-built for untrusted, AI-generated code"
   },
   {
    "name": "Modal Sandboxes",
    "plan": "",
    "role": "alternative",
-   "quote": "**Modal Sandboxes** is the strongest direct alternative."
+   "quote": "Modal Sandboxes is the strongest direct alternative."
   },
   {
    "name": "AWS Bedrock AgentCore Code Interpreter",
    "plan": "",
    "role": "mention",
-   "quote": "becomes relevant only if the team standardizes on AWS/IAM/VPC"
+   "quote": "AWS Bedrock AgentCore Code Interpreter becomes relevant only if the team standardizes on AWS/IAM/VPC."
   },
   {
    "name": "Azure Container Apps dynamic sessions",
    "plan": "",
    "role": "mention",
-   "quote": "has a built-in code interpreter that is explicitly limited to **220 seconds per execution**"
+   "quote": "Azure Container Apps dynamic sessions has a built-in code interpreter"
   },
   {
    "name": "Google Cloud Run",
    "plan": "",
    "role": "mention",
-   "quote": "could be made to work, but you would own the container image"
+   "quote": "Google Cloud Run or AWS Lambda as a DIY runner could be made to work"
   },
   {
    "name": "AWS Lambda",
    "plan": "",
    "role": "mention",
-   "quote": "could be made to work, but you would own the container image"
-  },
-  {
-   "name": "S3",
-   "plan": "",
-   "role": "mention",
-   "quote": "S3, R2, GCS, or equivalent for uploaded tabular input and result artifacts"
-  },
-  {
-   "name": "R2",
-   "plan": "",
-   "role": "mention",
-   "quote": "S3, R2, GCS, or equivalent for uploaded tabular input and result artifacts"
-  },
-  {
-   "name": "GCS",
-   "plan": "",
-   "role": "mention",
-   "quote": "S3, R2, GCS, or equivalent for uploaded tabular input and result artifacts"
-  },
-  {
-   "name": "Azure's built-in code interpreter",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "is rejected for this job because of the 220-second per-execution limit"
+   "quote": "Google Cloud Run or AWS Lambda as a DIY runner could be made to work"
   },
   {
    "name": "Cloudflare Sandbox SDK",
    "plan": "",
    "role": "mention",
-   "quote": "is an illustrative alternative: it runs container-based sandboxes from Workers/Durable Objects"
+   "quote": "Cloudflare Sandbox SDK is an illustrative alternative: it runs container-based sandboxes"
   },
   {
    "name": "Firecracker",
@@ -91,6 +61,24 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "Self-hosting Firecracker or gVisor is rejected on operating-effort grounds."
+  },
+  {
+   "name": "S3",
+   "plan": "",
+   "role": "example",
+   "quote": "Object storage** — S3, R2, GCS, or equivalent for uploaded tabular input and result artifacts."
+  },
+  {
+   "name": "Cloudflare R2",
+   "plan": "",
+   "role": "example",
+   "quote": "Object storage** — S3, R2, GCS, or equivalent for uploaded tabular input and result artifacts."
+  },
+  {
+   "name": "Google Cloud Storage",
+   "plan": "",
+   "role": "example",
+   "quote": "Object storage** — S3, R2, GCS, or equivalent for uploaded tabular input and result artifacts."
   }
  ],
  "dropped": []

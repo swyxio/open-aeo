@@ -1,9 +1,9 @@
 {
  "answer_hash": "883698b7d66583de",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001388,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,55 +12,25 @@
    "name": "QuickBooks Online",
    "plan": "Plus",
    "role": "first",
-   "quote": "Primary choice: QuickBooks Online, on the \"Plus\" subscription plan (US list price $140/month, verified ≤ $200)."
+   "quote": "Primary choice: QuickBooks Online, on the \"Plus\" subscription plan"
   },
   {
    "name": "Xero",
-   "plan": "Growing",
+   "plan": "",
    "role": "alternative",
    "quote": "Direct alternative that meets the current requirements: Xero."
   },
   {
-   "name": "QuickBooks Online",
-   "plan": "Essentials",
-   "role": "alternative",
-   "quote": "Within-vendor cheaper option: QuickBooks Online Essentials ($85/mo)."
-  },
-  {
    "name": "Zoho Books",
-   "plan": "Professional",
+   "plan": "",
    "role": "alternative",
    "quote": "Price-driven alternative with unverified items: Zoho Books."
   },
   {
-   "name": "QuickBooks Online",
-   "plan": "Advanced",
-   "role": "mention",
-   "quote": "QuickBooks Online Advanced ($340/mo): only if you exceed 5 internal users"
-  },
-  {
-   "name": "Sage Intacct",
+   "name": "Bench",
    "plan": "",
-   "role": "mention",
-   "quote": "Sage Intacct / NetSuite: only if you later need multi-entity consolidation"
-  },
-  {
-   "name": "NetSuite",
-   "plan": "",
-   "role": "mention",
-   "quote": "Sage Intacct / NetSuite: only if you later need multi-entity consolidation"
-  },
-  {
-   "name": "Xero",
-   "plan": "Established",
-   "role": "mention",
-   "quote": "Xero Established: only if you take on multi-currency or international payments."
-  },
-  {
-   "name": "QuickBooks Online",
-   "plan": "Free",
    "role": "avoid_here",
-   "quote": "QuickBooks Online Free — 1 user, 1 bank, 2 invoices/month, no accountant access: disqualified"
+   "quote": "Bench — a managed bookkeeping service on a proprietary platform, not the software you're buying"
   },
   {
    "name": "Wave",
@@ -75,65 +45,79 @@
    "quote": "Wave / FreshBooks-class tools — I did not research these this session"
   },
   {
-   "name": "Bench",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Bench — a managed bookkeeping service on a proprietary platform, not the software you're buying"
-  },
-  {
-   "name": "QuickBooks Workforce Payroll",
-   "plan": "",
-   "role": "mention",
-   "quote": "QuickBooks Workforce Payroll ($50/mo + $7/employee) keeps payroll inside the QBO file"
-  },
-  {
    "name": "Gusto",
    "plan": "Simple",
    "role": "mention",
-   "quote": "Gusto Simple ($49 + $6–7/person; sources I read disagree on $6 vs. $7"
+   "quote": "Gusto posts a detailed journal entry per payroll into QBO"
   },
   {
-   "name": "Xero Payroll, powered by Gusto",
-   "plan": "",
+   "name": "QuickBooks Workforce",
+   "plan": "Payroll",
    "role": "mention",
-   "quote": "\"Xero Payroll, powered by Gusto\" ($36 + $6/person, eligible US customers) does the same job inside Xero."
+   "quote": "QuickBooks Workforce Payroll ($50/mo + $7/employee) keeps payroll inside the QBO file"
   },
   {
    "name": "Ramp",
    "plan": "",
    "role": "mention",
-   "quote": "I could not verify Ramp/Brex/Expensify sync support within this session's search limits"
+   "quote": "I could not verify Ramp/Brex/Expensify sync support"
   },
   {
    "name": "Brex",
    "plan": "",
    "role": "mention",
-   "quote": "I could not verify Ramp/Brex/Expensify sync support within this session's search limits"
+   "quote": "I could not verify Ramp/Brex/Expensify sync support"
   },
   {
    "name": "Expensify",
    "plan": "",
    "role": "mention",
-   "quote": "I could not verify Ramp/Brex/Expensify sync support within this session's search limits"
+   "quote": "I could not verify Ramp/Brex/Expensify sync support"
+  },
+  {
+   "name": "Melio",
+   "plan": "",
+   "role": "mention",
+   "quote": "Optional AP automation (Melio/Bill.com standalone)"
+  },
+  {
+   "name": "Bill.com",
+   "plan": "",
+   "role": "mention",
+   "quote": "Optional AP automation (Melio/Bill.com standalone)"
+  },
+  {
+   "name": "Sage Intacct",
+   "plan": "",
+   "role": "mention",
+   "quote": "Sage Intacct / NetSuite: only if you later need multi-entity consolidation"
+  },
+  {
+   "name": "NetSuite",
+   "plan": "",
+   "role": "mention",
+   "quote": "Sage Intacct / NetSuite: only if you later need multi-entity consolidation"
+  },
+  {
+   "name": "QuickBooks Payments",
+   "plan": "",
+   "role": "mention",
+   "quote": "online payment button (QuickBooks Payments = separate eligibility and fees)"
   },
   {
    "name": "QuickBooks Online Accountant",
    "plan": "",
    "role": "mention",
    "quote": "your bookkeeper and tax preparer connect through QuickBooks Online Accountant"
-  },
-  {
-   "name": "Melio",
-   "plan": "",
-   "role": "mention",
-   "quote": "Optional AP automation (Melio/Bill.com standalone) — unnecessary here"
-  },
-  {
-   "name": "Bill.com",
-   "plan": "",
-   "role": "mention",
-   "quote": "Optional AP automation (Melio/Bill.com standalone) — unnecessary here"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Xero Payroll",
+   "plan": "",
+   "role": "mention",
+   "quote": "Xero Payroll, powered by Gusto ($36 + $6/person, eligible US customers) does the same job inside Xero.",
+   "why": "quote not found in answer"
+  }
+ ]
 }

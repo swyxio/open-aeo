@@ -1,9 +1,9 @@
 {
  "answer_hash": "8d8766d2090a13d4",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000814,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,97 +12,85 @@
    "name": "Cloudflare R2",
    "plan": "",
    "role": "first",
-   "quote": "Cloudflare R2 — the durable storage of record (objects, durability, lifecycle, retention locks)."
+   "quote": "**Cloudflare R2** — the durable storage of record (objects, durability, lifecycle, retention locks)."
   },
   {
    "name": "Amazon S3",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that meets the same requirements: Amazon S3"
+   "quote": "S3 satisfies every current requirement"
   },
   {
    "name": "Supabase Storage",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option — relevant only if requirements change: Supabase Storage"
-  },
-  {
-   "name": "Cloudflare Images",
-   "plan": "",
-   "role": "mention",
-   "quote": "Optionally, a transformation/CDN layer in front of R2 (Cloudflare Images or Image Resizing"
-  },
-  {
-   "name": "Image Resizing",
-   "plan": "",
-   "role": "mention",
-   "quote": "Cloudflare Images or Image Resizing, or your CDN of choice"
-  },
-  {
-   "name": "Cloudflare CDN",
-   "plan": "",
-   "role": "mention",
-   "quote": "Cloudflare's CDN in front of an R2 custom domain, or CloudFront in front of S3."
-  },
-  {
-   "name": "CloudFront",
-   "plan": "",
-   "role": "mention",
-   "quote": "Cloudflare's CDN in front of an R2 custom domain, or CloudFront in front of S3."
-  },
-  {
-   "name": "Uppy",
-   "plan": "",
-   "role": "mention",
-   "quote": "Upload widget: Uppy, FilePond, Dropzone, or a framework-native uploader."
-  },
-  {
-   "name": "FilePond",
-   "plan": "",
-   "role": "mention",
-   "quote": "Upload widget: Uppy, FilePond, Dropzone, or a framework-native uploader."
-  },
-  {
-   "name": "Dropzone",
-   "plan": "",
-   "role": "mention",
-   "quote": "Upload widget: Uppy, FilePond, Dropzone, or a framework-native uploader."
-  },
-  {
-   "name": "imgix",
-   "plan": "",
-   "role": "mention",
-   "quote": "Media transformations: Cloudflare Images / Image Resizing, imgix, or Cloudinary's transformation API."
-  },
-  {
-   "name": "Cloudinary",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Cloudinary, Uploadcare, ImageKit as \"the storage.\" These are media platforms"
-  },
-  {
-   "name": "Uploadcare",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Cloudinary, Uploadcare, ImageKit as \"the storage.\" These are media platforms"
-  },
-  {
-   "name": "ImageKit",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Cloudinary, Uploadcare, ImageKit as \"the storage.\" These are media platforms"
-  },
-  {
-   "name": "MinIO",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "MinIO (self-hosted S3-compatible). Rejected absent an on-prem or data-sovereignty mandate"
+   "quote": "This is the one candidate where access control is native rather than app-built"
   },
   {
    "name": "Backblaze B2",
    "plan": "",
    "role": "mention",
-   "quote": "Backblaze B2 (budget S3-compatible alternative). $6.95/TB-month with free egress"
+   "quote": "Keep as a cost fallback, not a default."
+  },
+  {
+   "name": "MinIO",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected absent an on-prem or data-sovereignty mandate"
+  },
+  {
+   "name": "Cloudinary",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Cloudinary, Uploadcare, ImageKit as \"the storage.\""
+  },
+  {
+   "name": "Uploadcare",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Cloudinary, Uploadcare, ImageKit as \"the storage.\""
+  },
+  {
+   "name": "ImageKit",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Cloudinary, Uploadcare, ImageKit as \"the storage.\""
+  },
+  {
+   "name": "Cloudflare Images",
+   "plan": "",
+   "role": "mention",
+   "quote": "Cloudflare Images / Image Resizing, imgix, or Cloudinary's transformation API."
+  },
+  {
+   "name": "imgix",
+   "plan": "",
+   "role": "mention",
+   "quote": "Cloudflare Images / Image Resizing, imgix, or Cloudinary's transformation API."
+  },
+  {
+   "name": "CloudFront",
+   "plan": "",
+   "role": "mention",
+   "quote": "A CloudFront layer cuts egress roughly in half but doesn't reach R2's zero."
+  },
+  {
+   "name": "Uppy",
+   "plan": "",
+   "role": "mention",
+   "quote": "Uppy, FilePond, Dropzone, or a framework-native uploader."
+  },
+  {
+   "name": "FilePond",
+   "plan": "",
+   "role": "mention",
+   "quote": "Uppy, FilePond, Dropzone, or a framework-native uploader."
+  },
+  {
+   "name": "Dropzone",
+   "plan": "",
+   "role": "mention",
+   "quote": "Uppy, FilePond, Dropzone, or a framework-native uploader."
   }
  ],
  "dropped": []

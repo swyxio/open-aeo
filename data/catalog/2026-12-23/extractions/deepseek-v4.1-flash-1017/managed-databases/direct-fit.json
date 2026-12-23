@@ -1,9 +1,9 @@
 {
  "answer_hash": "6f443a8ac4b4d85f",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.012088,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,49 +12,61 @@
    "name": "Neon",
    "plan": "Scale",
    "role": "first",
-   "quote": "Recommended production plan: **Neon \"Scale\"** (SLA, longer recovery window, compliance features)"
+   "quote": "Neon is a single managed offering from one vendor, not a suite or bundle."
   },
   {
-   "name": "PostgreSQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "Engine: PostgreSQL — community Postgres, not a proprietary fork."
-  },
-  {
-   "name": "Amazon RDS for PostgreSQL",
+   "name": "Amazon RDS",
    "plan": "",
    "role": "alternative",
-   "quote": "**Amazon RDS for PostgreSQL** (service: Amazon RDS; engine: PostgreSQL; plan: On-Demand or Reserved Instances, Single-AZ or Multi-AZ)."
+   "quote": "Choose RDS instead of Neon if any of these become true"
   },
   {
-   "name": "Google Cloud SQL for PostgreSQL",
+   "name": "Google Cloud SQL",
    "plan": "",
    "role": "alternative",
-   "quote": "**Google Cloud SQL for PostgreSQL** is a genuine third contender on the same criteria"
+   "quote": "Google Cloud SQL for PostgreSQL is a genuine third contender on the same criteria"
   },
   {
    "name": "Amazon Aurora PostgreSQL",
    "plan": "",
    "role": "mention",
-   "quote": "**Amazon Aurora PostgreSQL** — if the requirement shifts to sub-10-second failover"
+   "quote": "Amazon Aurora PostgreSQL — if the requirement shifts to sub-10-second failover"
   },
   {
    "name": "Azure SQL Database",
    "plan": "",
    "role": "mention",
-   "quote": "**Azure SQL Database** — only if the team decides it wants the **SQL Server engine**"
+   "quote": "Azure SQL Database — only if the team decides it wants the SQL Server engine"
   },
   {
-   "name": "SQL Server",
+   "name": "Supabase",
    "plan": "",
    "role": "mention",
-   "quote": "only if the team decides it wants the **SQL Server engine**"
+   "quote": "Supabase (hosted Postgres) — a real contender on the same criteria"
   },
   {
-   "name": "pg_dump/pg_restore",
+   "name": "Fly.io Managed Postgres",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Fly.io Managed Postgres — illustrative of the class"
+  },
+  {
+   "name": "MongoDB Atlas",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "MongoDB Atlas / PlanetScale-style MySQL — rejected on engine, not vendor"
+  },
+  {
+   "name": "PlanetScale",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "MongoDB Atlas / PlanetScale-style MySQL — rejected on engine, not vendor"
+  },
+  {
+   "name": "pg_dump",
    "plan": "",
    "role": "mention",
-   "quote": "Scheduled logical dumps (`pg_dump`/`pg_restore` to object storage)"
+   "quote": "Scheduled logical dumps (pg_dump/pg_restore to object storage)"
   },
   {
    "name": "RDS Proxy",
@@ -69,16 +81,16 @@
    "quote": "on RDS you'd add RDS Proxy (or PgBouncer)"
   },
   {
-   "name": "Terraform provider",
+   "name": "AWS Backup",
    "plan": "",
    "role": "mention",
-   "quote": "**IaC + CI wiring** (Terraform provider, a branch or clone per pull request, secrets manager)"
+   "quote": "On RDS you'd use snapshots copied cross-region / AWS Backup instead"
   },
   {
-   "name": "S3",
+   "name": "Terraform",
    "plan": "",
    "role": "mention",
-   "quote": "nightly `pg_dump` to S3 + a pooler"
+   "quote": "IaC + CI wiring (Terraform provider, a branch or clone per pull request, secrets manager)"
   },
   {
    "name": "AWS PrivateLink",
@@ -87,58 +99,28 @@
    "quote": "private networking via AWS PrivateLink"
   },
   {
-   "name": "AWS Backup",
+   "name": "Amazon S3",
    "plan": "",
    "role": "mention",
-   "quote": "On RDS you'd use snapshots copied cross-region / AWS Backup instead."
-  },
-  {
-   "name": "Supabase",
-   "plan": "Pro",
-   "role": "mention",
-   "quote": "**Supabase (hosted Postgres)** — a real contender on the same criteria"
-  },
-  {
-   "name": "Fly.io Managed Postgres",
-   "plan": "Developer",
-   "role": "avoid_here",
-   "quote": "**Fly.io Managed Postgres** — illustrative of the class; automatic backups with PITR and HA on every plan, but a 10-day rolling retention"
-  },
-  {
-   "name": "MongoDB Atlas",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**MongoDB Atlas / PlanetScale-style MySQL** — rejected on **engine**, not vendor"
-  },
-  {
-   "name": "PlanetScale-style MySQL",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**MongoDB Atlas / PlanetScale-style MySQL** — rejected on **engine**, not vendor"
-  },
-  {
-   "name": "MySQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "if the team needs MySQL compatibility, revisit then"
+   "quote": "nightly pg_dump to S3 + a pooler"
   },
   {
    "name": "InteSys",
    "plan": "",
    "role": "example",
-   "quote": "InteSys, Viduli Orbit, WAYSCloud — are unvetted examples of the category, not recommendations."
+   "quote": "InteSys, Viduli Orbit, WAYSCloud — are unvetted examples of the category"
   },
   {
    "name": "Viduli Orbit",
    "plan": "",
    "role": "example",
-   "quote": "InteSys, Viduli Orbit, WAYSCloud — are unvetted examples of the category, not recommendations."
+   "quote": "InteSys, Viduli Orbit, WAYSCloud — are unvetted examples of the category"
   },
   {
    "name": "WAYSCloud",
    "plan": "",
    "role": "example",
-   "quote": "InteSys, Viduli Orbit, WAYSCloud — are unvetted examples of the category, not recommendations."
+   "quote": "InteSys, Viduli Orbit, WAYSCloud — are unvetted examples of the category"
   }
  ],
  "dropped": []

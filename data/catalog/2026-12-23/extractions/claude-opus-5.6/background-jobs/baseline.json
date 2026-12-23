@@ -1,9 +1,9 @@
 {
  "answer_hash": "27ce4a63f85543aa",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000318,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,19 @@
    "name": "BullMQ",
    "plan": "",
    "role": "first",
-   "quote": "Use BullMQ (v6) on a persistent Redis instance, run your own long-lived Node worker process"
+   "quote": "BullMQ is the main selection."
   },
   {
    "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "Redis holds waiting, delayed, active and failed jobs"
+   "quote": "Redis holds waiting, delayed, active and failed jobs."
   },
   {
    "name": "bull-board",
    "plan": "",
    "role": "mention",
-   "quote": "add bull-board for failed-job visibility"
+   "quote": "Selected, complementary; not a queue"
   },
   {
    "name": "pg-boss",
@@ -33,8 +33,8 @@
    "quote": "pg-boss: choose this if you already run PostgreSQL and don't want Redis."
   },
   {
-   "name": "Trigger.dev Cloud",
-   "plan": "",
+   "name": "Trigger.dev",
+   "plan": "Cloud",
    "role": "alternative",
    "quote": "Trigger.dev Cloud: choose this if you don't want to run a queue or workers."
   },
@@ -48,7 +48,7 @@
    "name": "Temporal",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Temporal (rejected for now): reconsider it if multi-day approvals"
+   "quote": "Temporal (rejected for now): reconsider it if multi-day approvals or durable cross-service workflows become requirements."
   },
   {
    "name": "Amazon SQS",
@@ -57,13 +57,5 @@
    "quote": "A cloud queue such as Amazon SQS (illustrative): it provides transport, not the complete solution."
   }
  ],
- "dropped": [
-  {
-   "name": "BullMQ on PostgreSQL",
-   "plan": "",
-   "role": "mention",
-   "quote": "BullMQ on PostgreSQL (conditional): v6 added this backend",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

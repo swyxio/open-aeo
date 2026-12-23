@@ -1,9 +1,9 @@
 {
  "answer_hash": "a1bec3f7deeb67e7",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000681,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -17,68 +17,56 @@
   {
    "name": "Pydantic AI",
    "plan": "",
-   "role": "first",
-   "quote": "name **Pydantic AI** as a co-primary option"
+   "role": "alternative",
+   "quote": "Pydantic AI also meets the current requirements"
   },
   {
    "name": "Pydantic",
    "plan": "",
    "role": "mention",
-   "quote": "Pydantic | Defines the schema for the records and performs the validation"
+   "quote": "Defines the schema for the records and performs the validation"
   },
   {
-   "name": "openai",
-   "plan": "",
-   "role": "mention",
-   "quote": "Provider client, for example `openai`, `anthropic` or `google-genai`"
-  },
-  {
-   "name": "anthropic",
-   "plan": "",
-   "role": "mention",
-   "quote": "Provider client, for example `openai`, `anthropic` or `google-genai`"
-  },
-  {
-   "name": "google-genai",
-   "plan": "",
-   "role": "mention",
-   "quote": "Provider client, for example `openai`, `anthropic` or `google-genai`"
-  },
-  {
-   "name": "LangChain with_structured_output",
+   "name": "LangChain",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative: LangChain `with_structured_output`"
-  },
-  {
-   "name": "LangChain create_agent",
-   "plan": "",
-   "role": "mention",
-   "quote": "LangChain's `create_agent` with a `ToolStrategy` does retry, but that is an agent orchestrator"
-  },
-  {
-   "name": "OpenAI native structured output",
-   "plan": "",
-   "role": "mention",
-   "quote": "Providers such as OpenAI offer native schema enforcement in their API"
+   "quote": "LangChain's model-level method returns a Pydantic object from a schema and validates the fields"
   },
   {
    "name": "BAML",
    "plan": "",
    "role": "mention",
-   "quote": "**BAML (BoundaryML):** Conditional."
+   "quote": "**BAML (BoundaryML):** Conditional. It uses a DSL with a build step"
   },
   {
    "name": "Marvin",
    "plan": "",
-   "role": "mention",
-   "quote": "**Marvin (PrefectHQ):** Illustrative."
+   "role": "example",
+   "quote": "**Marvin (PrefectHQ):** Illustrative. Its `cast` function returns Pydantic objects"
   },
   {
-   "name": "Hand-written loop",
+   "name": "OpenAI",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**Hand-written loop:** Rejected."
+   "role": "example",
+   "quote": "Providers such as OpenAI offer native schema enforcement in their API"
+  },
+  {
+   "name": "openai",
+   "plan": "",
+   "role": "example",
+   "quote": "Provider client, for example `openai`, `anthropic` or `google-genai`"
+  },
+  {
+   "name": "anthropic",
+   "plan": "",
+   "role": "example",
+   "quote": "Provider client, for example `openai`, `anthropic` or `google-genai`"
+  },
+  {
+   "name": "google-genai",
+   "plan": "",
+   "role": "example",
+   "quote": "Provider client, for example `openai`, `anthropic` or `google-genai`"
   }
  ],
  "dropped": []

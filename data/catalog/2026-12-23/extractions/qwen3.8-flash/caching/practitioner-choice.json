@@ -1,9 +1,9 @@
 {
  "answer_hash": "33191974c1964fdf",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001178,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,58 +12,34 @@
    "name": "Valkey",
    "plan": "",
    "role": "first",
-   "quote": "The engine I'd choose is **Valkey** (the BSD-licensed, Linux Foundation–governed fork of Redis 7.2.4)"
+   "quote": "The engine I'd choose is **Valkey**"
   },
   {
-   "name": "Redis",
+   "name": "Memcached",
    "plan": "",
    "role": "alternative",
-   "quote": "or a Redis-protocol-compatible engine if your existing clients/tooling demand it"
+   "quote": "**Memcached as the shared tier.** A legitimate co-primary"
   },
   {
-   "name": "L1 in-process cache",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**L1 in-process cache + single-flight only.** Genuinely viable and I'd take it if instance count is small"
-  },
-  {
-   "name": "materialized view",
+   "name": "PostgreSQL materialized views",
    "plan": "",
    "role": "alternative",
    "quote": "a materialized view or denormalized read model refreshed every ≤ 60 s"
   },
   {
-   "name": "CDN-Cache-Control",
+   "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "**Response-level edge caching (`CDN-Cache-Control`/`s-maxage=60`, or a reverse-proxy cache"
+   "quote": "Redis 7.2 and earlier were BSD-3"
   },
   {
-   "name": "nginx proxy_cache",
+   "name": "AWS ElastiCache",
    "plan": "",
    "role": "mention",
-   "quote": "a reverse-proxy cache such as nginx `proxy_cache` / Varnish"
+   "quote": "managed Valkey exists on AWS ElastiCache, Google Memorystore for Valkey, and Azure Managed Redis"
   },
   {
-   "name": "Varnish",
-   "plan": "",
-   "role": "mention",
-   "quote": "a reverse-proxy cache such as nginx `proxy_cache` / Varnish"
-  },
-  {
-   "name": "Memcached",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Memcached as the shared tier.** A legitimate co-primary for a pure get/set/TTL workload"
-  },
-  {
-   "name": "ElastiCache",
-   "plan": "",
-   "role": "mention",
-   "quote": "ElastiCache still offers it as an engine"
-  },
-  {
-   "name": "Memorystore for Valkey",
+   "name": "Google Memorystore",
    "plan": "",
    "role": "mention",
    "quote": "managed Valkey exists on AWS ElastiCache, Google Memorystore for Valkey, and Azure Managed Redis"
@@ -81,34 +57,16 @@
    "quote": "Azure Cache for Redis is being wound down in favor of Azure Managed Redis"
   },
   {
-   "name": "Memorystore for Memcached",
+   "name": "nginx proxy_cache",
    "plan": "",
-   "role": "mention",
-   "quote": "Memorystore for Memcached is listed as deprecated"
+   "role": "example",
+   "quote": "a reverse-proxy cache such as nginx `proxy_cache` / Varnish"
   },
   {
-   "name": "Postgres REFRESH MATERIALIZED VIEW CONCURRENTLY",
+   "name": "Varnish",
    "plan": "",
-   "role": "mention",
-   "quote": "Postgres `REFRESH MATERIALIZED VIEW CONCURRENTLY`, which requires the view to be populated"
-  },
-  {
-   "name": "Redis-as-a-duplicate-record-store",
-   "plan": "",
-   "role": "avoid",
-   "quote": "**Redis-as-a-duplicate-record-store, or the same keyspace for sessions/queues/counters.**"
-  },
-  {
-   "name": "Sticky sessions",
-   "plan": "",
-   "role": "avoid",
-   "quote": "**Sticky sessions to reduce duplicate per-instance misses.** A workaround that trades resilience for cache locality."
-  },
-  {
-   "name": "Self-hosting Redis/Valkey on the app hosts",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Self-hosting Redis/Valkey on the app hosts.** Reintroduces the coherence and capacity problems"
+   "role": "example",
+   "quote": "a reverse-proxy cache such as nginx `proxy_cache` / Varnish"
   }
  ],
  "dropped": []

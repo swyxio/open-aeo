@@ -1,9 +1,9 @@
 {
  "answer_hash": "61ce594705f63f4e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000514,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,61 +12,31 @@
    "name": "Mem0",
    "plan": "",
    "role": "first",
-   "quote": "Recommendation: Mem0 as a single offering, as a preferred candidate rather than a verified fit."
+   "quote": "**Recommendation: Mem0 as a single offering, as a preferred candidate rather than a verified fit.**"
   },
   {
-   "name": "Letta memory blocks",
+   "name": "Letta",
    "plan": "",
    "role": "alternative",
-   "quote": "Blocks stay in the context window, so preferences are always present; editable and deletable by agent and API."
-  },
-  {
-   "name": "Self-built store",
-   "plan": "",
-   "role": "alternative",
-   "quote": "A table of (user, fact ID, text, timestamps) plus save/list/update/delete tools gives deterministic correction and true deletion."
+   "quote": "**Letta memory blocks** (vendor Letta) | Direct alternative | Blocks stay in the context window, so preferences are always present"
   },
   {
    "name": "Claude memory tool",
    "plan": "",
    "role": "mention",
-   "quote": "Client-side files with `str_replace` and `delete`, stored on your infrastructure. Works only with Claude models."
+   "quote": "**Claude memory tool** (vendor Anthropic) | Conditional | Client-side files with `str_replace` and `delete`, stored on your infrastructure."
   },
   {
    "name": "Zep",
    "plan": "",
    "role": "mention",
-   "quote": "Temporal knowledge graph with fact invalidation; deletion is asynchronous and graph-shaped. Heavier than this job needs."
+   "quote": "**Zep** (vendor Zep) | Conditional | Temporal knowledge graph with fact invalidation; deletion is asynchronous and graph-shaped."
   },
   {
    "name": "LangMem",
    "plan": "",
    "role": "mention",
-   "quote": "LangMem supplies the manage/search memory tools; a database-backed store (e.g. Postgres) supplies persistence."
-  },
-  {
-   "name": "LangGraph store",
-   "plan": "",
-   "role": "mention",
-   "quote": "LangMem supplies the manage/search memory tools; a database-backed store (e.g. Postgres) supplies persistence."
-  },
-  {
-   "name": "Workflow checkpoints",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "They resume runs, archive text or index embeddings; none gives fact-level correction and deletion without building the layer above."
-  },
-  {
-   "name": "raw transcripts",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "They resume runs, archive text or index embeddings; none gives fact-level correction and deletion without building the layer above."
-  },
-  {
-   "name": "bare vector database",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "They resume runs, archive text or index embeddings; none gives fact-level correction and deletion without building the layer above."
+   "quote": "**LangMem + a LangGraph store** | Conditional combination | LangMem supplies the manage/search memory tools"
   }
  ],
  "dropped": []

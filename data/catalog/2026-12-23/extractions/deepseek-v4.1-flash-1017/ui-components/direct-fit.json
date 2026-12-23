@@ -1,9 +1,9 @@
 {
  "answer_hash": "beb46c463b9427f0",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000665,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,49 +12,43 @@
    "name": "Mantine",
    "plan": "",
    "role": "first",
-   "quote": "Build the UI on Mantine — specifically the Mantine suite"
-  },
-  {
-   "name": "@mantine/core",
-   "plan": "",
-   "role": "first",
-   "quote": "`@mantine/core` (components + theme + CSS Modules styling)"
-  },
-  {
-   "name": "@mantine/form",
-   "plan": "",
-   "role": "first",
-   "quote": "with `@mantine/form` for form state"
-  },
-  {
-   "name": "@mantine/hooks",
-   "plan": "",
-   "role": "first",
-   "quote": "and `@mantine/hooks` for the small interaction utilities"
+   "quote": "Build the UI on Mantine"
   },
   {
    "name": "React Aria Components",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that also meets the current requirements: Adobe's React Aria Components"
+   "quote": "Adobe's React Aria Components plus a form library and your own CSS/Tailwind layer"
   },
   {
    "name": "React Hook Form",
    "plan": "",
-   "role": "alternative",
-   "quote": "React Aria Components 1.x (Adobe; latest 1.23, 2 Dec 2026) + React Hook Form"
+   "role": "mention",
+   "quote": "React Hook Form (or Formisch) + your styling layer"
   },
   {
    "name": "Formisch",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "React Hook Form (or Formisch) + your styling layer"
   },
   {
    "name": "shadcn/ui",
    "plan": "",
    "role": "mention",
-   "quote": "shadcn/ui on Base UI (Base UI 1.0 stable 11 Dec 2025"
+   "quote": "shadcn/ui on Base UI (Base UI 1.0 stable 11 Dec 2025; shadcn made Base UI the default"
+  },
+  {
+   "name": "Base UI",
+   "plan": "",
+   "role": "mention",
+   "quote": "Base UI's accessibility posture is documented at"
+  },
+  {
+   "name": "Tailwind",
+   "plan": "",
+   "role": "mention",
+   "quote": "accept Tailwind + a copy-in distribution model"
   },
   {
    "name": "Radix Primitives",
@@ -63,10 +57,10 @@
    "quote": "Radix Primitives (maintained by WorkOS"
   },
   {
-   "name": "AG Grid Enterprise",
-   "plan": "",
+   "name": "AG Grid",
+   "plan": "Enterprise",
    "role": "mention",
-   "quote": "A paid enterprise grid (e.g. AG Grid Enterprise) only if row grouping/pivoting"
+   "quote": "A paid enterprise grid (e.g. AG Grid Enterprise) only if row grouping"
   },
   {
    "name": "TanStack Table",
@@ -75,16 +69,16 @@
    "quote": "TanStack Table — headless row model; render cells with Mantine primitives"
   },
   {
+   "name": "Mantine DataTable",
+   "plan": "",
+   "role": "mention",
+   "quote": "\"Mantine DataTable\" — a community package, not part of the suite"
+  },
+  {
    "name": "Zod",
    "plan": "",
    "role": "mention",
-   "quote": "Zod / Standard Schema — schema validation for `@mantine/form`"
-  },
-  {
-   "name": "Standard Schema",
-   "plan": "",
-   "role": "mention",
-   "quote": "Zod / Standard Schema — schema validation for `@mantine/form`"
+   "quote": "Zod / Standard Schema — schema validation for"
   },
   {
    "name": "Playwright",
@@ -105,10 +99,10 @@
    "quote": "Storybook — component documentation for a small team"
   },
   {
-   "name": "MUI Material UI",
+   "name": "Material UI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "MUI Material UI — illustrative of the \"full styled suite\" class, but it carries a Material visual identity"
+   "quote": "illustrative of the \"full styled suite\" class, but it carries a Material visual identity"
   },
   {
    "name": "Ant Design",
@@ -121,21 +115,7 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "Headless UI — too small a surface: no app shell, no form state"
-  },
-  {
-   "name": "Mantine DataTable",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "\"Mantine DataTable\" — a community package, not part of the suite"
   }
  ],
- "dropped": [
-  {
-   "name": "Base UI",
-   "plan": "",
-   "role": "mention",
-   "quote": "shadcn made Base UI the default in July 2026",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

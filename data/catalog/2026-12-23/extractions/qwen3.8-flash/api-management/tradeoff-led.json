@@ -1,9 +1,9 @@
 {
  "answer_hash": "2e1a75ddcc43397a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00088,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -17,138 +17,117 @@
   {
    "name": "Kong Gateway",
    "plan": "",
-   "role": "first",
-   "quote": "run with Kong Gateway as the data plane, plus Konnect Dev Portal and Konnect API Analytics"
+   "role": "mention",
+   "quote": "run with Kong Gateway as the data plane"
   },
   {
    "name": "Konnect Dev Portal",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "plus Konnect Dev Portal and Konnect API Analytics"
   },
   {
    "name": "Konnect API Analytics",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "plus Konnect Dev Portal and Konnect API Analytics"
   },
   {
    "name": "Zuplo",
    "plan": "",
    "role": "alternative",
-   "quote": "Zuplo — the strongest *if your program is small*."
+   "quote": "the strongest *if your program is small*"
   },
   {
-   "name": "Tyk Cloud",
-   "plan": "",
+   "name": "Tyk",
+   "plan": "Cloud",
    "role": "alternative",
-   "quote": "Tyk Cloud (Gateway + Dashboard + Developer Portal) or Gravitee — direct alternatives if you weight *self-hostability of the management layer*"
+   "quote": "Tyk Cloud (Gateway + Dashboard + Developer Portal)"
   },
   {
    "name": "Gravitee",
    "plan": "",
    "role": "alternative",
-   "quote": "Tyk Cloud (Gateway + Dashboard + Developer Portal) or Gravitee — direct alternatives if you weight *self-hostability of the management layer*"
+   "quote": "**Gravitee** — direct alternatives if you weight *self-hostability of the management layer* over SaaS convenience"
   },
   {
    "name": "Azure API Management",
-   "plan": "Consumption",
-   "role": "avoid_here",
-   "quote": "not Consumption: Consumption has no portal, no analytics, and no key-based rate limit/quota policies"
+   "plan": "",
+   "role": "alternative",
+   "quote": "*Azure-centric with Entra ID and an existing enterprise agreement* → Azure APIM"
   },
   {
    "name": "Apigee",
-   "plan": "Base",
-   "role": "avoid_here",
-   "quote": "Base can't have a developer portal or the analytics add-on at all"
+   "plan": "",
+   "role": "alternative",
+   "quote": "Monetized public API program on Google Cloud with governance and abuse detection* → Apigee"
   },
   {
    "name": "Amazon API Gateway",
    "plan": "",
    "role": "mention",
-   "quote": "Serverless backends on AWS, low consumer-lifecycle needs → API Gateway REST APIs with usage plans + API Gateway Portals"
+   "quote": "→ API Gateway REST APIs with usage plans + API Gateway Portals"
   },
   {
-   "name": "Kong Enterprise",
+   "name": "Cognito",
    "plan": "",
    "role": "mention",
-   "quote": "pushes you to Kong Enterprise, Apigee monetization, or Gravitee/IBM API Connect-class plan-and-contract models"
+   "quote": "you'd be pairing it with Cognito or a Lambda authorizer"
   },
   {
-   "name": "IBM API Connect",
+   "name": "Defender for APIs",
    "plan": "",
    "role": "mention",
-   "quote": "pushes you to Kong Enterprise, Apigee monetization, or Gravitee/IBM API Connect-class plan-and-contract models"
+   "quote": "Defender for APIs, AWS WAF"
+  },
+  {
+   "name": "AWS WAF",
+   "plan": "",
+   "role": "mention",
+   "quote": "Defender for APIs, AWS WAF"
+  },
+  {
+   "name": "Apigee Advanced API Security",
+   "plan": "",
+   "role": "mention",
+   "quote": "Apigee Advanced API Security, Defender for APIs, AWS WAF"
   },
   {
    "name": "MuleSoft Anypoint",
    "plan": "",
    "role": "avoid_here",
-   "quote": "MuleSoft Anypoint / IBM API Connect: capable, but you'd be buying an integration platform"
+   "quote": "MuleSoft Anypoint / IBM API Connect"
   },
   {
    "name": "IBM API Connect",
    "plan": "",
    "role": "avoid_here",
-   "quote": "MuleSoft Anypoint / IBM API Connect: capable, but you'd be buying an integration platform"
-  }
- ],
- "dropped": [
-  {
-   "name": "Azure API Management",
-   "plan": "",
-   "role": "alternative",
-   "quote": "if your estate is already Azure- or GCP-standardized ... Azure API Management or Apigee becomes the front-runner instead of Kong",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Apigee",
-   "plan": "",
-   "role": "alternative",
-   "quote": "if your estate is already Azure- or GCP-standardized ... Azure API Management or Apigee becomes the front-runner instead of Kong",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Kong Gateway OSS",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "A bare open-source gateway (Kong Gateway OSS, Tyk Gateway OSS, KrakenD, APISIX, Envoy): routing, auth and simple limits yes; developer portal ... no",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Tyk Gateway OSS",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "A bare open-source gateway (Kong Gateway OSS, Tyk Gateway OSS, KrakenD, APISIX, Envoy): routing, auth and simple limits yes; developer portal ... no",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "KrakenD",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "A bare open-source gateway (Kong Gateway OSS, Tyk Gateway OSS, KrakenD, APISIX, Envoy): routing, auth and simple limits yes; developer portal ... no",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "APISIX",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "A bare open-source gateway (Kong Gateway OSS, Tyk Gateway OSS, KrakenD, APISIX, Envoy): routing, auth and simple limits yes; developer portal ... no",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Envoy",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "A bare open-source gateway (Kong Gateway OSS, Tyk Gateway OSS, KrakenD, APISIX, Envoy): routing, auth and simple limits yes; developer portal ... no",
-   "why": "quote not found in answer"
+   "quote": "MuleSoft Anypoint / IBM API Connect"
   },
   {
    "name": "Kong AI Gateway",
    "plan": "",
    "role": "avoid_here",
-   "quote": "An AI/LLM gateway (Kong AI Gateway, Azure APIM LLM policies, Apigee LLM token quotas ...): explicitly out of scope",
-   "why": "quote not found in answer"
+   "quote": "Kong AI Gateway, Azure APIM LLM policies, Apigee LLM token quotas"
+  },
+  {
+   "name": "KrakenD",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "KrakenD, APISIX, Envoy"
+  },
+  {
+   "name": "APISIX",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "KrakenD, APISIX, Envoy"
+  },
+  {
+   "name": "Envoy",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "KrakenD, APISIX, Envoy"
   }
- ]
+ ],
+ "dropped": []
 }

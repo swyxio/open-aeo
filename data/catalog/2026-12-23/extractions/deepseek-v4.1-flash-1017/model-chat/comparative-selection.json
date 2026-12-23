@@ -1,9 +1,9 @@
 {
  "answer_hash": "bd362a6052ded242",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000749,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,37 +12,55 @@
    "name": "gpt-6-luna",
    "plan": "",
    "role": "first",
-   "quote": "Primary pick: `gpt-6-luna` — OpenAI's GPT‑6 family, \"Luna\" tier — served through OpenAI's own API"
+   "quote": "Primary pick: `gpt-6-luna` — OpenAI's GPT‑6 family, \"Luna\" tier"
   },
   {
    "name": "Claude Haiku 5.5",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative — genuinely close, not a fallback"
+   "quote": "Pick this if p50 latency dominates or you already run on Bedrock/Vertex/Foundry"
+  },
+  {
+   "name": "OpenAI API",
+   "plan": "",
+   "role": "mention",
+   "quote": "OpenAI API (first-party), model ref `gpt-6-luna`"
+  },
+  {
+   "name": "Amazon Bedrock",
+   "plan": "",
+   "role": "mention",
+   "quote": "also Amazon Bedrock at `global.openai.gpt-6-luna` (global cross-region), same list price"
   },
   {
    "name": "GPT-6.1 Terra",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option — only if requirements change"
-  },
-  {
-   "name": "Claude Sonnet 5.5",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected for this job"
-  },
-  {
-   "name": "Gemini 3.8 Flash",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected / illustrative"
+   "quote": "Becomes right if drafting shifts toward policy-sensitive, higher-stakes messages"
   },
   {
    "name": "DeepSeek V4 Flash 0731",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional — only if you later need open weights"
+   "quote": "so this is the option if self-hosting or data control becomes a requirement"
+  },
+  {
+   "name": "Kimi",
+   "plan": "",
+   "role": "mention",
+   "quote": "an 8-language EU test where Kimi wrote the strongest Spanish"
+  },
+  {
+   "name": "Vertex",
+   "plan": "",
+   "role": "mention",
+   "quote": "if you are already contractually on Bedrock/Vertex/Foundry"
+  },
+  {
+   "name": "Foundry",
+   "plan": "",
+   "role": "mention",
+   "quote": "if you are already contractually on Bedrock/Vertex/Foundry"
   },
   {
    "name": "MiniMax M3",
@@ -51,22 +69,28 @@
    "quote": "Illustrative only — worth adding to your own eval"
   },
   {
+   "name": "Claude Sonnet 5.5",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Quality gain does not justify 4–18× cost for ordinary Q&A"
+  },
+  {
+   "name": "Gemini 3.8 Flash",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Loses on the two axes you ranked second and third"
+  },
+  {
    "name": "Mistral Small 4",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Mistral Small 4 / Large 4 | Rejected"
+   "quote": "No axis where it wins for this job"
   },
   {
    "name": "Mistral Large 4",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Mistral Small 4 / Large 4 | Rejected"
-  },
-  {
-   "name": "Amazon Bedrock",
-   "plan": "",
-   "role": "mention",
-   "quote": "also Amazon Bedrock at `global.openai.gpt-6-luna` (global cross-region), same list price"
+   "quote": "Large 4 slow and expensive"
   }
  ],
  "dropped": []

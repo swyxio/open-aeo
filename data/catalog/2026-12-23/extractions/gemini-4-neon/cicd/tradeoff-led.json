@@ -1,9 +1,9 @@
 {
  "answer_hash": "ca8ebcd482500d63",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000695,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,100 +12,236 @@
    "name": "GitHub Actions",
    "plan": "",
    "role": "first",
-   "quote": "GitHub Actions — pipeline orchestration (running pull-request test suites, building artifacts, and executing deployment workflows)"
+   "quote": "**GitHub Actions** — pipeline orchestration"
   },
   {
-   "name": "GitHub Repositories & Pull Requests",
+   "name": "GitHub",
    "plan": "",
    "role": "first",
-   "quote": "GitHub Repositories & Pull Requests (and optionally GitHub Releases) — source hosting, pull-request triggers/required status checks"
+   "quote": "the **GitHub** suite (vendor: **GitHub, Inc.**, a subsidiary of Microsoft)"
   },
   {
    "name": "GitLab CI/CD",
    "plan": "",
    "role": "alternative",
-   "quote": "GitLab CI/CD (pipeline orchestration) and GitLab Repositories / Merge Requests (source hosting and review)"
+   "quote": "GitLab Suite: GitLab CI/CD + GitLab Repositories/Merge Requests (Named Suite)"
   },
   {
-   "name": "GitLab Repositories / Merge Requests",
+   "name": "GitLab",
    "plan": "",
    "role": "alternative",
-   "quote": "GitLab CI/CD (pipeline orchestration) and GitLab Repositories / Merge Requests (source hosting and review)"
+   "quote": "**GitLab Repositories / Merge Requests** (source hosting and review)"
   },
   {
    "name": "CircleCI",
    "plan": "",
    "role": "alternative",
-   "quote": "CircleCI (vendor: Circle Internet Services, Inc.) — pipeline orchestration"
+   "quote": "CircleCI + an Independently Selected Git Host (Combination)"
+  },
+  {
+   "name": "Bitbucket",
+   "plan": "",
+   "role": "mention",
+   "quote": "compatible providers include GitHub, GitLab, or Bitbucket"
+  },
+  {
+   "name": "GitHub Copilot",
+   "plan": "",
+   "role": "mention",
+   "quote": "such as GitHub Copilot, GitHub Advanced Security, or Microsoft Azure"
+  },
+  {
+   "name": "GitHub Advanced Security",
+   "plan": "",
+   "role": "mention",
+   "quote": "such as GitHub Copilot, GitHub Advanced Security, or Microsoft Azure"
+  },
+  {
+   "name": "Microsoft Azure",
+   "plan": "",
+   "role": "mention",
+   "quote": "such as GitHub Copilot, GitHub Advanced Security, or Microsoft Azure"
   },
   {
    "name": "Buildkite",
    "plan": "",
    "role": "mention",
-   "quote": "Buildkite (hybrid CI/CD orchestrator: managed control plane + self-hosted agents): Relevant if you later require builds/deploys to run strictly inside your own private VPC"
+   "quote": "**Buildkite** (hybrid CI/CD orchestrator: managed control plane + self-hosted agents)"
   },
   {
    "name": "AWS CodePipeline",
    "plan": "",
    "role": "mention",
-   "quote": "Cloud-native pipelines (e.g., AWS CodePipeline / CodeBuild, Google Cloud Build, Azure Pipelines): Relevant if you standardize on a single cloud provider"
+   "quote": "(e.g., **AWS CodePipeline / CodeBuild**, **Google Cloud Build**, **Azure Pipelines**)"
   },
   {
    "name": "AWS CodeBuild",
    "plan": "",
    "role": "mention",
-   "quote": "Cloud-native pipelines (e.g., AWS CodePipeline / CodeBuild, Google Cloud Build, Azure Pipelines): Relevant if you standardize on a single cloud provider"
+   "quote": "(e.g., **AWS CodePipeline / CodeBuild**, **Google Cloud Build**, **Azure Pipelines**)"
   },
   {
    "name": "Google Cloud Build",
    "plan": "",
    "role": "mention",
-   "quote": "Cloud-native pipelines (e.g., AWS CodePipeline / CodeBuild, Google Cloud Build, Azure Pipelines): Relevant if you standardize on a single cloud provider"
+   "quote": "(e.g., **AWS CodePipeline / CodeBuild**, **Google Cloud Build**, **Azure Pipelines**)"
   },
   {
    "name": "Azure Pipelines",
    "plan": "",
    "role": "mention",
-   "quote": "Cloud-native pipelines (e.g., AWS CodePipeline / CodeBuild, Google Cloud Build, Azure Pipelines): Relevant if you standardize on a single cloud provider"
+   "quote": "(e.g., **AWS CodePipeline / CodeBuild**, **Google Cloud Build**, **Azure Pipelines**)"
   },
   {
    "name": "Argo CD",
    "plan": "",
    "role": "mention",
-   "quote": "Argo CD or Flux (Kubernetes GitOps CD controllers): Relevant only if your deployment target is Kubernetes"
+   "quote": "**Argo CD** or **Flux** (Kubernetes GitOps CD controllers)"
   },
   {
    "name": "Flux",
    "plan": "",
    "role": "mention",
-   "quote": "Argo CD or Flux (Kubernetes GitOps CD controllers): Relevant only if your deployment target is Kubernetes"
+   "quote": "**Argo CD** or **Flux** (Kubernetes GitOps CD controllers)"
   },
   {
    "name": "Jenkins",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Self-hosted Jenkins: Rejected as the default recommendation for a greenfield team with no on-premises mandate"
+   "quote": "**Self-hosted Jenkins:** Rejected as the default recommendation for a greenfield team"
   },
   {
    "name": "Turborepo",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Task runners & monorepo build tools (Make, Turborepo, Nx, tox, nox): Rejected as pipeline orchestration alternatives"
+   "quote": "`Make`, `Turborepo`, `Nx`, `tox`, `nox`):** Rejected as pipeline orchestration alternatives."
   },
   {
    "name": "Nx",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Task runners & monorepo build tools (Make, Turborepo, Nx, tox, nox): Rejected as pipeline orchestration alternatives"
+   "quote": "`Make`, `Turborepo`, `Nx`, `tox`, `nox`):** Rejected as pipeline orchestration alternatives."
+  },
+  {
+   "name": "pnpm",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g., `pnpm`/`npm`, `tsc`/`Vite`/`esbuild`"
+  },
+  {
+   "name": "npm",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g., npm, PyPI, container registries (GHCR, Docker Hub, ECR, Artifact Registry)"
+  },
+  {
+   "name": "tsc",
+   "plan": "",
+   "role": "example",
+   "quote": "`tsc`/`Vite`/`esbuild`"
+  },
+  {
+   "name": "Vite",
+   "plan": "",
+   "role": "example",
+   "quote": "`tsc`/`Vite`/`esbuild`"
+  },
+  {
+   "name": "esbuild",
+   "plan": "",
+   "role": "example",
+   "quote": "`tsc`/`Vite`/`esbuild`"
+  },
+  {
+   "name": "Vitest",
+   "plan": "",
+   "role": "example",
+   "quote": "`Vitest`/`Jest`"
+  },
+  {
+   "name": "Jest",
+   "plan": "",
+   "role": "example",
+   "quote": "`Vitest`/`Jest`"
+  },
+  {
+   "name": "uv",
+   "plan": "",
+   "role": "example",
+   "quote": "`uv`/`Poetry`/`pip`"
+  },
+  {
+   "name": "Poetry",
+   "plan": "",
+   "role": "example",
+   "quote": "`uv`/`Poetry`/`pip`"
+  },
+  {
+   "name": "pip",
+   "plan": "",
+   "role": "example",
+   "quote": "`uv`/`Poetry`/`pip`"
+  },
+  {
+   "name": "pytest",
+   "plan": "",
+   "role": "example",
+   "quote": "`pytest`, `Docker`"
+  },
+  {
+   "name": "Docker",
+   "plan": "",
+   "role": "example",
+   "quote": "`pytest`, `Docker`"
+  },
+  {
+   "name": "Changesets",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g., `Changesets`, `semantic-release`, `python-semantic-release`"
+  },
+  {
+   "name": "semantic-release",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g., `Changesets`, `semantic-release`, `python-semantic-release`"
+  },
+  {
+   "name": "python-semantic-release",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g., `Changesets`, `semantic-release`, `python-semantic-release`"
+  },
+  {
+   "name": "PyPI",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g., npm, PyPI, container registries (GHCR, Docker Hub, ECR, Artifact Registry)"
+  },
+  {
+   "name": "GHCR",
+   "plan": "",
+   "role": "example",
+   "quote": "container registries (GHCR, Docker Hub, ECR, Artifact Registry)"
+  },
+  {
+   "name": "Docker Hub",
+   "plan": "",
+   "role": "example",
+   "quote": "container registries (GHCR, Docker Hub, ECR, Artifact Registry)"
+  },
+  {
+   "name": "Amazon ECR",
+   "plan": "",
+   "role": "example",
+   "quote": "container registries (GHCR, Docker Hub, ECR, Artifact Registry)"
+  },
+  {
+   "name": "Google Artifact Registry",
+   "plan": "",
+   "role": "example",
+   "quote": "container registries (GHCR, Docker Hub, ECR, Artifact Registry)"
   }
  ],
- "dropped": [
-  {
-   "name": "GitHub Releases",
-   "plan": "",
-   "role": "mention",
-   "quote": "and optionally GitHub Releases — source hosting, pull-request triggers/required status checks, and release tagging/management",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

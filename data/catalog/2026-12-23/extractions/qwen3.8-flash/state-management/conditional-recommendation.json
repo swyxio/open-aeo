@@ -1,9 +1,9 @@
 {
  "answer_hash": "14de5561435b1a28",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001172,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,37 +12,43 @@
    "name": "Zustand",
    "plan": "",
    "role": "first",
-   "quote": "Recommended overall solution: a small external store with selector subscriptions — specifically Zustand"
+   "quote": "Zustand is the only product I'm selecting; the router and the form library are slots"
   },
   {
    "name": "Redux Toolkit",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that meets the current requirements: Redux Toolkit"
+   "quote": "Direct alternative that meets the current requirements: Redux Toolkit (2.16.x + react-redux 9.3.x)."
   },
   {
-   "name": "React Context",
+   "name": "React Context + useReducer",
    "plan": "",
    "role": "alternative",
-   "quote": "No-extra-library option: Context + `useReducer`."
-  },
-  {
-   "name": "useReducer",
-   "plan": "",
-   "role": "alternative",
-   "quote": "No-extra-library option: Context + `useReducer`."
+   "quote": "No-extra-library option: Context + `useReducer`. This is a legitimate answer for this scenario"
   },
   {
    "name": "Jotai",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option — becomes relevant only if requirements change: Jotai"
+   "quote": "Conditional option — becomes relevant only if requirements change: Jotai (v3.1.x)."
   },
   {
    "name": "XState",
    "plan": "",
    "role": "mention",
    "quote": "Conditional option: XState (state machines)."
+  },
+  {
+   "name": "zustand persist middleware",
+   "plan": "",
+   "role": "mention",
+   "quote": "`zustand/middleware` `persist` for the refresh-surviving draft"
+  },
+  {
+   "name": "React Compiler",
+   "plan": "",
+   "role": "mention",
+   "quote": "React Compiler (v1.0 stable, Oct 2025) removes most `useMemo`/`useCallback` toil"
   },
   {
    "name": "React Hook Form",
@@ -59,20 +65,20 @@
   {
    "name": "TanStack Query",
    "plan": "",
-   "role": "mention",
-   "quote": "a separate server-state cache such as TanStack Query or RTK Query"
+   "role": "example",
+   "quote": "a separate server-state cache such as TanStack Query or RTK Query — out of scope here by design"
   },
   {
    "name": "RTK Query",
    "plan": "",
-   "role": "mention",
-   "quote": "a separate server-state cache such as TanStack Query or RTK Query"
+   "role": "example",
+   "quote": "a separate server-state cache such as TanStack Query or RTK Query — out of scope here by design"
   },
   {
-   "name": "Redux",
+   "name": "Recoil",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "putting keystroke-level form state into Redux"
+   "role": "example",
+   "quote": "Recoil (illustrative of the atom idea, but Jotai/Sigai occupy that space in current recommendations"
   },
   {
    "name": "Redux-Form",
@@ -85,12 +91,6 @@
    "plan": "",
    "role": "avoid",
    "quote": "Redux-Form and React-Redux-Form (officially no longer actively maintained, not recommended for new projects)"
-  },
-  {
-   "name": "Recoil",
-   "plan": "",
-   "role": "mention",
-   "quote": "Recoil (illustrative of the atom idea, but Jotai/Sigai occupy that space"
   }
  ],
  "dropped": []

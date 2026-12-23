@@ -1,84 +1,108 @@
 {
  "answer_hash": "d35e8994f7ed01d8",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000423,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Rerank 5 Pro",
+   "name": "rerank-v5.0-pro",
    "plan": "",
    "role": "first",
-   "quote": "use Cohere **Rerank 5 Pro**, model ID `rerank-v5.0-pro`, as a single hosted offering"
-  },
-  {
-   "name": "Rerank API",
-   "plan": "",
-   "role": "first",
-   "quote": "The overall solution is that one model plus one serving path: Cohere’s Rerank API."
+   "quote": "Recommendation: use Cohere Rerank 5 Pro, model ID rerank-v5.0-pro, as a single hosted offering for this job."
   },
   {
    "name": "rerank-3",
    "plan": "",
    "role": "alternative",
-   "quote": "**Voyage `rerank-3`**, served by Voyage AI at `POST https://api.voyageai.com/v1/rerank`."
-  },
-  {
-   "name": "rerank-v5.0-fast",
-   "plan": "",
-   "role": "mention",
-   "quote": "**`rerank-v5.0-fast`**: same family and serving path. Use it if Pro fails the interactive latency"
-  },
-  {
-   "name": "rerank-3-lite",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Voyage `rerank-3-lite`**: Voyage’s latency-oriented reranker. Use it only after choosing Voyage"
-  },
-  {
-   "name": "Qwen3-Reranker-8B",
-   "plan": "",
-   "role": "mention",
-   "quote": "**`Qwen/Qwen3-Reranker-8B`**: open weights, Apache-2.0 on the Hugging Face README"
-  },
-  {
-   "name": "jina-reranker-v3.5",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Jina `jina-reranker-v3.5` via the Jina API**: multilingual listwise text reranker"
-  },
-  {
-   "name": "Context Focus",
-   "plan": "",
-   "role": "mention",
-   "quote": "Rerank 5 **Context Focus** is an optional feature of the same model"
-  },
-  {
-   "name": "mxbai-rerank-v4",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Mixedbread `mixedbread-ai/mxbai-rerank-v4`** is deferred, not selected."
-  },
-  {
-   "name": "rerank-v4.0-pro",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Older hosted models such as Cohere `rerank-v4.0-pro` or Voyage `rerank-2.5`: still served, but both vendors now point to newer families."
-  },
-  {
-   "name": "rerank-2.5",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Older hosted models such as Cohere `rerank-v4.0-pro` or Voyage `rerank-2.5`: still served, but both vendors now point to newer families."
+   "quote": "Voyage rerank-3, served by Voyage AI at"
   },
   {
    "name": "Compass",
    "plan": "",
    "role": "avoid_here",
    "quote": "Cohere Compass: a search suite, not needed to rerank 50 existing candidates."
+  },
+  {
+   "name": "North",
+   "plan": "",
+   "role": "mention",
+   "quote": "Compass, North, and Model Vault are separate Cohere products; they are not required here."
+  },
+  {
+   "name": "Model Vault",
+   "plan": "",
+   "role": "mention",
+   "quote": "Compass, North, and Model Vault are separate Cohere products; they are not required here."
+  },
+  {
+   "name": "Microsoft Foundry",
+   "plan": "",
+   "role": "mention",
+   "quote": "Microsoft Foundry, Amazon SageMaker, OpenRouter"
+  },
+  {
+   "name": "Amazon SageMaker",
+   "plan": "",
+   "role": "mention",
+   "quote": "Microsoft Foundry, Amazon SageMaker, OpenRouter"
+  },
+  {
+   "name": "OpenRouter",
+   "plan": "",
+   "role": "mention",
+   "quote": "Microsoft Foundry, Amazon SageMaker, OpenRouter"
+  },
+  {
+   "name": "rerank-v5.0-fast",
+   "plan": "",
+   "role": "mention",
+   "quote": "rerank-v5.0-fast: same family and serving path."
+  },
+  {
+   "name": "rerank-3-lite",
+   "plan": "",
+   "role": "mention",
+   "quote": "Voyage rerank-3-lite: Voyage's latency-oriented reranker."
+  },
+  {
+   "name": "Rerank 5 Context Focus",
+   "plan": "",
+   "role": "mention",
+   "quote": "Rerank 5 Context Focus is an optional feature of the same model"
+  },
+  {
+   "name": "Qwen/Qwen3-Reranker-8B",
+   "plan": "",
+   "role": "mention",
+   "quote": "Qwen/Qwen3-Reranker-8B: open weights, Apache-2.0 on the Hugging Face README"
+  },
+  {
+   "name": "jina-reranker-v3.5",
+   "plan": "",
+   "role": "mention",
+   "quote": "Jina jina-reranker-v3.5 via the Jina API"
+  },
+  {
+   "name": "mxbai-rerank-v4",
+   "plan": "",
+   "role": "mention",
+   "quote": "Mixedbread mixedbread-ai/mxbai-rerank-v4 is deferred, not selected."
+  },
+  {
+   "name": "rerank-v4.0-pro",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Older hosted models such as Cohere rerank-v4.0-pro or Voyage rerank-2.5: still served, but both vendors now point to newer families."
+  },
+  {
+   "name": "rerank-2.5",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Older hosted models such as Cohere rerank-v4.0-pro or Voyage rerank-2.5: still served, but both vendors now point to newer families."
   }
  ],
  "dropped": []

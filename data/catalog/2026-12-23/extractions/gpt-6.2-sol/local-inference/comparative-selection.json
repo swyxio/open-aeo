@@ -1,9 +1,9 @@
 {
  "answer_hash": "bb4259b7d4c35c88",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000221,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,43 +12,37 @@
    "name": "llama.cpp",
    "plan": "",
    "role": "first",
-   "quote": "Choose `llama.cpp` as the standalone runtime."
+   "quote": "**Choose `llama.cpp` as the standalone runtime.** It loads a compatible GGUF model from disk, uses Metal to accelerate inference"
   },
   {
    "name": "Ollama",
    "plan": "",
    "role": "alternative",
-   "quote": "**Direct alternative.** Choose it if model management and a consistent local API matter more"
+   "quote": "**Direct alternative.** Choose it if model management and a consistent local API matter more than loading a GGUF file directly."
   },
   {
    "name": "MLX LM",
    "plan": "",
    "role": "alternative",
-   "quote": "**Direct alternative.** Choose it if the eventual model has a suitable MLX checkpoint"
+   "quote": "**Direct alternative.** Choose it if the eventual model has a suitable MLX checkpoint or if Python-native generation is central to the workflow."
+  },
+  {
+   "name": "LM Studio",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Direct alternative that supplies a runtime.** Choose the desktop product if graphical model management and chat become important."
+  },
+  {
+   "name": "vLLM",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Changed condition: Linux/NVIDIA server.** Revisit it if the workload moves to a GPU server and concurrent serving becomes important."
   },
   {
    "name": "MLX",
    "plan": "",
    "role": "mention",
    "quote": "Apple’s **MLX** is the underlying compute framework."
-  },
-  {
-   "name": "LM Studio",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Direct alternative that supplies a runtime.** Choose the desktop product if graphical model management"
-  },
-  {
-   "name": "vLLM with CUDA",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Changed condition: Linux/NVIDIA server.** Revisit it if the workload moves to a GPU server"
-  },
-  {
-   "name": "vLLM + vLLM-Metal",
-   "plan": "",
-   "role": "mention",
-   "quote": "the separate **vLLM + vLLM-Metal** combination, which I’d consider only if vLLM compatibility becomes a requirement"
   }
  ],
  "dropped": []

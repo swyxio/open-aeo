@@ -1,9 +1,9 @@
 {
  "answer_hash": "3768bcb71970d345",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000617,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,43 +12,49 @@
    "name": "Orb",
    "plan": "",
    "role": "first",
-   "quote": "Primary Component — Usage Metering + Billing/Invoicing Integration (Preferred Candidate, Unverified Plan/Budget Fit): Orb"
+   "quote": "#### 1. Primary Component: Orb (Usage Metering + Billing & Invoicing)"
+  },
+  {
+   "name": "Redis",
+   "plan": "",
+   "role": "mention",
+   "quote": "Redis token buckets + local feature cache synced from Orb webhooks and subscription state"
   },
   {
    "name": "Stigg",
    "plan": "",
    "role": "mention",
-   "quote": "Managed complementary option (preferred candidate if you want managed feature gating/UI): Stigg"
+   "quote": "**Stigg** (vendor: Stigg, Inc.), **only if** you either pair it with a billing engine"
   },
   {
    "name": "Lago",
-   "plan": "",
+   "plan": "Lago Open Source or Lago Cloud",
    "role": "alternative",
-   "quote": "Lago (vendor: Lago — available as Lago Open Source under AGPLv3 or Lago Cloud managed service)"
+   "quote": "**Lago** (vendor: Lago — available as **Lago Open Source** under AGPLv3 or **Lago Cloud** managed service)"
   },
   {
    "name": "Chargebee Billing",
-   "plan": "",
+   "plan": "Usage-Based Billing & Entitlements",
    "role": "alternative",
-   "quote": "Chargebee Billing (with Usage-Based Billing & Entitlements) (vendor: Chargebee, Inc.)"
+   "quote": "**Chargebee Billing (with Usage-Based Billing & Entitlements)** (vendor: Chargebee, Inc.)"
   },
   {
    "name": "Metronome",
    "plan": "",
    "role": "mention",
-   "quote": "Metronome (vendor: Stripe, Inc., which finalized its acquisition of Metronome on January 14, 2026)"
+   "quote": "**Metronome** (vendor: **Stripe, Inc.**, which finalized its acquisition of Metronome on January 14, 2026)"
   },
   {
    "name": "Stripe Billing",
-   "plan": "",
+   "plan": "Stripe Meters & Stripe Entitlements",
    "role": "mention",
-   "quote": "Stripe Billing (with Stripe Meters & Stripe Entitlements) (vendor: Stripe, Inc.)"
+   "quote": "**Stripe Billing (with Stripe Meters & Stripe Entitlements)** (vendor: **Stripe, Inc.**)"
   },
   {
    "name": "OpenMeter",
-   "plan": "",
+   "plan": "Kong Konnect Metering & Billing",
    "role": "mention",
-   "quote": "OpenMeter / Kong Konnect Metering & Billing (vendor: Kong Inc., which acquired OpenMeter in September 2025"
+   "quote": "**OpenMeter / Kong Konnect Metering & Billing** (vendor: **Kong Inc.**, which acquired OpenMeter in September 2025"
   },
   {
    "name": "Schematic",
@@ -61,7 +67,45 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "Pure feature-flagging tools (e.g., LaunchDarkly) — Illustrative/Rejected"
+  },
+  {
+   "name": "NetSuite",
+   "plan": "",
+   "role": "example",
+   "quote": "downstream ERPs (e.g., NetSuite with line-level service periods for ASC 606, QuickBooks)"
+  },
+  {
+   "name": "QuickBooks",
+   "plan": "",
+   "role": "example",
+   "quote": "downstream ERPs (e.g., NetSuite with line-level service periods for ASC 606, QuickBooks)"
+  },
+  {
+   "name": "Avalara",
+   "plan": "",
+   "role": "example",
+   "quote": "tax engines (e.g., Anrok, Avalara, Stripe Tax)"
+  },
+  {
+   "name": "Anrok",
+   "plan": "",
+   "role": "example",
+   "quote": "tax engines (e.g., Anrok, Avalara, Stripe Tax)"
+  },
+  {
+   "name": "Adyen",
+   "plan": "",
+   "role": "example",
+   "quote": "integrates with multiple payment gateways (e.g., Stripe, Adyen)"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Zuora",
+   "plan": "",
+   "role": "example",
+   "quote": "native connectors to Stripe Billing, Chargebee, and Zuora",
+   "why": "quote not found in answer"
+  }
+ ]
 }

@@ -1,9 +1,9 @@
 {
  "answer_hash": "c868b2905c66bee5",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000301,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -24,68 +24,29 @@
    "name": "Cloudflare AI Gateway",
    "plan": "",
    "role": "alternative",
-   "quote": "Cloudflare AI Gateway"
+   "quote": "Choose it if prompt and response logging matters most."
   },
   {
    "name": "LiteLLM Proxy",
    "plan": "",
    "role": "mention",
    "quote": "LiteLLM Proxy becomes relevant if traffic or credentials must stay in infrastructure you control."
-  },
+  }
+ ],
+ "dropped": [
   {
-   "name": "LiteLLM Proxy",
-   "plan": "Enterprise",
+   "name": "Secrets Store",
+   "plan": "",
    "role": "mention",
-   "quote": "audit logs and secret-manager integrations require Enterprise"
+   "quote": "stores provider keys in Secrets Store",
+   "why": "quote not found in answer"
   },
   {
    "name": "Portkey",
    "plan": "",
    "role": "avoid_here",
-   "quote": "I could not verify current standalone plans, so I'm deferring it."
-  },
-  {
-   "name": "Direct implementation",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Direct implementation: Calling two providers with a simple retry is easy."
-  },
-  {
-   "name": "routing algorithm",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "A routing algorithm or observability tool alone: The first only selects a model"
-  },
-  {
-   "name": "observability tool",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "the second only records activity. Neither covers all four needs."
-  },
-  {
-   "name": "Secret manager",
-   "plan": "",
-   "role": "mention",
-   "quote": "Secret manager: protects the gateway key, which the application must still hold."
-  },
-  {
-   "name": "Provider-side limits and alerts",
-   "plan": "",
-   "role": "mention",
-   "quote": "Provider-side limits and alerts: a backstop, where providers offer them"
-  },
-  {
-   "name": "Log store or observability backend",
-   "plan": "",
-   "role": "mention",
-   "quote": "Log store or observability backend: needed only for longer retention or payload capture."
-  },
-  {
-   "name": "Application safeguards",
-   "plan": "",
-   "role": "mention",
-   "quote": "Application safeguards: timeouts, 402 handling, and quality tests for each fallback model."
+   "quote": "Portkey: Its pricing page now redirects to Palo Alto Networks",
+   "why": "quote not found in answer"
   }
- ],
- "dropped": []
+ ]
 }

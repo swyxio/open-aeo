@@ -1,9 +1,9 @@
 {
  "answer_hash": "88894465437f5ab8",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00121,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,37 +12,79 @@
    "name": "GitHub Advanced Security",
    "plan": "",
    "role": "first",
-   "quote": "Primary: a single named suite — GitHub Advanced Security, purchased as its two separately licensed SKUs"
+   "quote": "a single named suite — GitHub Advanced Security, purchased as its two separately licensed SKUs"
   },
   {
    "name": "GitHub Code Security",
    "plan": "",
-   "role": "first",
-   "quote": "GitHub Code Security ($30/active committer/mo) and GitHub Secret Protection ($19/active committer/mo)"
+   "role": "mention",
+   "quote": "GitHub Code Security — CodeQL code scanning + Copilot Autofix."
   },
   {
    "name": "GitHub Secret Protection",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "GitHub Secret Protection — secret scanning, push protection, AI-detected secrets, custom patterns"
+  },
+  {
+   "name": "CodeQL",
+   "plan": "",
+   "role": "mention",
+   "quote": "CodeQL code scanning + Copilot Autofix"
+  },
+  {
+   "name": "Copilot Autofix",
+   "plan": "",
+   "role": "mention",
+   "quote": "Copilot Autofix is listed as included; AI Scan is not"
+  },
+  {
+   "name": "Dependabot",
+   "plan": "",
+   "role": "mention",
+   "quote": "premium Dependabot (security updates, grouped updates)"
   },
   {
    "name": "Semgrep Code",
    "plan": "",
-   "role": "first",
-   "quote": "Co-primary, named explicitly: an independently assembled combination — Semgrep Code + Semgrep Supply Chain + Semgrep Secrets."
+   "role": "alternative",
+   "quote": "Semgrep Code — cross-file analysis with Pro rules"
   },
   {
    "name": "Semgrep Supply Chain",
    "plan": "",
-   "role": "first",
-   "quote": "Semgrep Supply Chain — separate SKU; 14 ecosystems/languages stated for Supply Chain."
+   "role": "alternative",
+   "quote": "Semgrep Supply Chain — separate SKU; 14 ecosystems/languages stated for Supply Chain"
   },
   {
    "name": "Semgrep Secrets",
    "plan": "",
-   "role": "first",
-   "quote": "Semgrep Secrets — separate SKU, language-agnostic, PR/MR comments to GitHub, GitLab, Bitbucket"
+   "role": "alternative",
+   "quote": "Semgrep Secrets — separate SKU, language-agnostic"
+  },
+  {
+   "name": "Semgrep Community Edition",
+   "plan": "",
+   "role": "mention",
+   "quote": "Semgrep Community Edition or an OSS fork"
+  },
+  {
+   "name": "OSV",
+   "plan": "",
+   "role": "mention",
+   "quote": "OSV/pip-audit/npm audit, a secrets regex/entropy scanner"
+  },
+  {
+   "name": "pip-audit",
+   "plan": "",
+   "role": "mention",
+   "quote": "OSV/pip-audit/npm audit, a secrets regex/entropy scanner"
+  },
+  {
+   "name": "npm audit",
+   "plan": "",
+   "role": "mention",
+   "quote": "OSV/pip-audit/npm audit, a secrets regex/entropy scanner"
   },
   {
    "name": "Aikido",
@@ -51,100 +93,70 @@
    "quote": "Aikido Basic — direct alternative (single plan, not a suite choice I'd make first)."
   },
   {
-   "name": "GitHub Secret Protection",
-   "plan": "",
-   "role": "alternative",
-   "quote": "GitHub Team seats + GitHub Secret Protection only ($19/committer) + Semgrep Code + Supply Chain on the Free Edition"
-  },
-  {
-   "name": "Semgrep Code",
-   "plan": "Free Edition",
-   "role": "alternative",
-   "quote": "Semgrep Code + Supply Chain on the Free Edition ($0)"
-  },
-  {
-   "name": "Semgrep Supply Chain",
-   "plan": "Free Edition",
-   "role": "alternative",
-   "quote": "Semgrep Code + Supply Chain on the Free Edition ($0)"
-  },
-  {
-   "name": "Semgrep Community Edition",
-   "plan": "",
-   "role": "mention",
-   "quote": "Conditional future option — open-source DIY (Semgrep Community Edition or an OSS fork"
-  },
-  {
-   "name": "OSV",
-   "plan": "",
-   "role": "mention",
-   "quote": "OSV/pip-audit/npm audit, a secrets regex/entropy scanner) in CI at $0 license cost."
-  },
-  {
-   "name": "pip-audit",
-   "plan": "",
-   "role": "mention",
-   "quote": "OSV/pip-audit/npm audit, a secrets regex/entropy scanner) in CI at $0 license cost."
-  },
-  {
-   "name": "npm audit",
-   "plan": "",
-   "role": "mention",
-   "quote": "OSV/pip-audit/npm audit, a secrets regex/entropy scanner) in CI at $0 license cost."
-  },
-  {
    "name": "Snyk",
    "plan": "Team",
    "role": "avoid_here",
-   "quote": "I therefore do not select Snyk: the secrets requirement is unmet on the tier I could price."
+   "quote": "do not select Snyk: the secrets requirement is unmet on the tier I could price."
   },
   {
    "name": "GitGuardian",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected as an overall solution: any secrets-only tool (GitGuardian, TruffleHog class)"
+   "quote": "any secrets-only tool (GitGuardian, TruffleHog class)"
   },
   {
    "name": "TruffleHog",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected as an overall solution: any secrets-only tool (GitGuardian, TruffleHog class)"
+   "quote": "any secrets-only tool (GitGuardian, TruffleHog class)"
   },
   {
    "name": "Socket",
    "plan": "",
    "role": "avoid_here",
-   "quote": "or any SCA-only tool (Socket class)"
+   "quote": "any SCA-only tool (Socket class)"
+  },
+  {
+   "name": "Jit",
+   "plan": "",
+   "role": "mention",
+   "quote": "My search budget was exhausted before I could check GitGuardian, TruffleHog, Socket, Jit, Xygeni"
+  },
+  {
+   "name": "Xygeni",
+   "plan": "",
+   "role": "mention",
+   "quote": "My search budget was exhausted before I could check GitGuardian, TruffleHog, Socket, Jit, Xygeni"
   },
   {
    "name": "GitLab",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected on budget: GitLab's higher tiers and enterprise suites"
+   "quote": "Rejected on budget: GitLab's higher tiers and enterprise suites (Checkmarx/Veracode/Mend/Endor-class)"
   },
   {
    "name": "Checkmarx",
    "plan": "",
    "role": "avoid_here",
-   "quote": "enterprise suites (Checkmarx/Veracode/Mend/Endor-class)"
+   "quote": "Rejected on budget: GitLab's higher tiers and enterprise suites (Checkmarx/Veracode/Mend/Endor-class)"
   },
   {
    "name": "Veracode",
    "plan": "",
    "role": "avoid_here",
-   "quote": "enterprise suites (Checkmarx/Veracode/Mend/Endor-class)"
+   "quote": "Rejected on budget: GitLab's higher tiers and enterprise suites (Checkmarx/Veracode/Mend/Endor-class)"
   },
   {
    "name": "Mend",
    "plan": "",
    "role": "avoid_here",
-   "quote": "enterprise suites (Checkmarx/Veracode/Mend/Endor-class)"
+   "quote": "Rejected on budget: GitLab's higher tiers and enterprise suites (Checkmarx/Veracode/Mend/Endor-class)"
   },
   {
    "name": "Endor",
    "plan": "",
    "role": "avoid_here",
-   "quote": "enterprise suites (Checkmarx/Veracode/Mend/Endor-class)"
+   "quote": "Rejected on budget: GitLab's higher tiers and enterprise suites (Checkmarx/Veracode/Mend/Endor-class)"
   }
  ],
  "dropped": []

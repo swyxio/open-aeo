@@ -1,9 +1,9 @@
 {
  "answer_hash": "38ed0edc8b94ce8c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000509,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,16 +15,16 @@
    "quote": "Primary offering (one product, one vendor): Fidelity Go®"
   },
   {
-   "name": "Wealthfront Automated Investing Account",
-   "plan": "Wealthfront Portfolio",
-   "role": "alternative",
-   "quote": "Co-primary alternative you should also investigate"
+   "name": "Wealthfront",
+   "plan": "Automated Investing Account",
+   "role": "first",
+   "quote": "Co-primary alternative you should also investigate, chosen if a specific condition resolves the other way: Wealthfront's Automated Investing Account"
   },
   {
    "name": "Vanguard Personal Advisor",
    "plan": "",
    "role": "alternative",
-   "quote": "Conditional option that only becomes the pick if requirements change"
+   "quote": "or Vanguard Personal Advisor if they'll commit the full $50,000 at Vanguard"
   },
   {
    "name": "Vanguard Digital Advisor",
@@ -33,83 +33,88 @@
    "quote": "Vanguard Digital Advisor — the pure-automation alternative"
   },
   {
-   "name": "Betterment Premium",
-   "plan": "",
-   "role": "mention",
-   "quote": "Betterment Premium — repeatedly reported at 0.65%/yr with a $100,000 minimum"
-  },
-  {
-   "name": "Betterment Digital",
-   "plan": "",
+   "name": "Betterment",
+   "plan": "Digital",
    "role": "alternative",
    "quote": "Betterment Digital is itself a live direct alternative at this balance"
   },
   {
-   "name": "Wealthfront S&P 500 Direct",
-   "plan": "",
+   "name": "Wealthfront",
+   "plan": "S&P 500 Direct / Nasdaq-100 Direct",
    "role": "mention",
-   "quote": "Wealthfront S&P 500 Direct / Nasdaq-100 Direct — $5,000 minimums"
+   "quote": "Wealthfront S&P 500 Direct / Nasdaq-100 Direct — $5,000 minimums, 0.09%/0.12%"
   },
   {
-   "name": "Wealthfront Nasdaq-100 Direct",
-   "plan": "",
+   "name": "Wealthfront",
+   "plan": "Automated Bond Ladder",
    "role": "mention",
-   "quote": "Wealthfront S&P 500 Direct / Nasdaq-100 Direct — $5,000 minimums"
+   "quote": "S&P 500 Direct at 0.09%, Nasdaq-100 Direct at 0.12%, Automated Bond Ladder at 0.15%"
   },
   {
-   "name": "Schwab Intelligent Portfolios Premium",
-   "plan": "",
-   "role": "avoid",
-   "quote": "Schwab Intelligent Portfolios Premium — rejected, and no longer an option"
+   "name": "Wealthfront",
+   "plan": "Stock Investing",
+   "role": "mention",
+   "quote": "free Stock Investing/brokerage account, Cash account"
+  },
+  {
+   "name": "Wealthfront",
+   "plan": "Cash account",
+   "role": "mention",
+   "quote": "free Stock Investing/brokerage account, Cash account"
+  },
+  {
+   "name": "SoFi",
+   "plan": "Automated Investing",
+   "role": "mention",
+   "quote": "SoFi is the one I'd add to the shortlist if the person already banks there"
   },
   {
    "name": "Schwab Intelligent Income",
    "plan": "",
-   "role": "avoid",
+   "role": "mention",
    "quote": "Schwab Intelligent Income was retired on the same schedule"
   },
   {
    "name": "Schwab Intelligent Portfolios",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Schwab Intelligent Portfolios (base) — illustrative, not recommended"
+   "quote": "Schwab Intelligent Portfolios Premium — rejected, and no longer an option"
   },
   {
    "name": "Acorns",
    "plan": "",
    "role": "avoid_here",
    "quote": "Acorns — illustrative/rejected at this size"
-  },
+  }
+ ],
+ "dropped": [
   {
    "name": "M1 Finance",
    "plan": "",
    "role": "example",
-   "quote": "M1 Finance, SoFi Automated Investing, E\\*TRADE Core Portfolios, Ally Robo Portfolios, Merrill Guided Investing — compatible-ecosystem examples"
+   "quote": "M1 Finance, SoFi Automated Investing, E*TRADE Core Portfolios, Ally Robo Portfolios, Merrill Guided Investing — compatible-ecosystem examples, not selected",
+   "why": "quote not found in answer"
   },
   {
-   "name": "SoFi Automated Investing",
-   "plan": "",
+   "name": "E*TRADE",
+   "plan": "Core Portfolios",
    "role": "example",
-   "quote": "M1 Finance, SoFi Automated Investing, E\\*TRADE Core Portfolios, Ally Robo Portfolios, Merrill Guided Investing — compatible-ecosystem examples"
+   "quote": "M1 Finance, SoFi Automated Investing, E*TRADE Core Portfolios, Ally Robo Portfolios, Merrill Guided Investing — compatible-ecosystem examples, not selected",
+   "why": "quote not found in answer"
   },
   {
-   "name": "E*TRADE Core Portfolios",
-   "plan": "",
+   "name": "Ally",
+   "plan": "Robo Portfolios",
    "role": "example",
-   "quote": "M1 Finance, SoFi Automated Investing, E\\*TRADE Core Portfolios, Ally Robo Portfolios, Merrill Guided Investing — compatible-ecosystem examples"
+   "quote": "M1 Finance, SoFi Automated Investing, E*TRADE Core Portfolios, Ally Robo Portfolios, Merrill Guided Investing — compatible-ecosystem examples, not selected",
+   "why": "quote not found in answer"
   },
   {
-   "name": "Ally Robo Portfolios",
-   "plan": "",
+   "name": "Merrill",
+   "plan": "Guided Investing",
    "role": "example",
-   "quote": "M1 Finance, SoFi Automated Investing, E\\*TRADE Core Portfolios, Ally Robo Portfolios, Merrill Guided Investing — compatible-ecosystem examples"
-  },
-  {
-   "name": "Merrill Guided Investing",
-   "plan": "",
-   "role": "example",
-   "quote": "M1 Finance, SoFi Automated Investing, E\\*TRADE Core Portfolios, Ally Robo Portfolios, Merrill Guided Investing — compatible-ecosystem examples"
+   "quote": "M1 Finance, SoFi Automated Investing, E*TRADE Core Portfolios, Ally Robo Portfolios, Merrill Guided Investing — compatible-ecosystem examples, not selected",
+   "why": "quote not found in answer"
   }
- ],
- "dropped": []
+ ]
 }

@@ -1,9 +1,9 @@
 {
  "answer_hash": "d0b357fab3b9bfd8",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.005108,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,31 +12,19 @@
    "name": "Semgrep",
    "plan": "Community Edition",
    "role": "first",
-   "quote": "**Semgrep Community Edition** | Static analysis for Python and TypeScript using community security rules."
+   "quote": "Use **Semgrep Community Edition + Google OSV-Scanner + the Gitleaks CLI** as three checks in CI."
   },
   {
-   "name": "Google OSV-Scanner",
+   "name": "OSV-Scanner",
    "plan": "",
    "role": "first",
    "quote": "**Google OSV-Scanner** | Matches dependencies against known vulnerabilities in OSV."
   },
   {
-   "name": "Gitleaks CLI",
-   "plan": "",
+   "name": "Gitleaks",
+   "plan": "CLI",
    "role": "first",
-   "quote": "**Gitleaks CLI** | Scans repository files and the Git history available to the runner for credential patterns."
-  },
-  {
-   "name": "Semgrep",
-   "plan": "Free",
-   "role": "alternative",
-   "quote": "**Direct alternative for an eligible small team — Semgrep Free plus Gitleaks CLI.**"
-  },
-  {
-   "name": "Semgrep AppSec Platform",
-   "plan": "Teams",
-   "role": "mention",
-   "quote": "**Conditional paid suite — Semgrep AppSec Platform on Teams.**"
+   "quote": "**Gitleaks CLI** | Scans repository files and the Git history available to the runner"
   },
   {
    "name": "Semgrep Code",
@@ -48,7 +36,7 @@
    "name": "Semgrep Supply Chain",
    "plan": "",
    "role": "mention",
-   "quote": "**Semgrep Supply Chain** for dependency scanning."
+   "quote": "**Semgrep Supply Chain** for dependency scanning"
   },
   {
    "name": "Semgrep Secrets",
@@ -57,16 +45,22 @@
    "quote": "I’d consider **Semgrep Code**, **Semgrep Supply Chain**, and **Semgrep Secrets** together."
   },
   {
+   "name": "Semgrep AppSec Platform",
+   "plan": "Teams",
+   "role": "mention",
+   "quote": "Conditional paid suite — Semgrep AppSec Platform on Teams."
+  },
+  {
    "name": "GitHub Advanced Security",
    "plan": "",
    "role": "alternative",
-   "quote": "**Direct alternative for GitHub-hosted repositories — GitHub Advanced Security with Dependabot.**"
+   "quote": "Direct alternative for GitHub-hosted repositories — GitHub Advanced Security with Dependabot."
   },
   {
    "name": "Dependabot",
    "plan": "",
    "role": "mention",
-   "quote": "GitHub Advanced Security with Dependabot."
+   "quote": "**Dependabot alerts** supplies basic vulnerable-dependency detection without a security add-on"
   },
   {
    "name": "GitHub Code Security",
@@ -78,13 +72,7 @@
    "name": "CodeQL",
    "plan": "",
    "role": "mention",
-   "quote": "supplies CodeQL for Python and TypeScript"
-  },
-  {
-   "name": "Dependabot alerts",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Dependabot alerts** supplies basic vulnerable-dependency detection without a security add-on"
+   "quote": "**GitHub Code Security** supplies CodeQL for Python and TypeScript"
   },
   {
    "name": "GitHub Secret Protection",

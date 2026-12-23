@@ -1,9 +1,9 @@
 {
  "answer_hash": "afb0118d38d3efd2",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000422,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,55 +18,31 @@
    "name": "Depot container builds",
    "plan": "Startup",
    "role": "alternative",
-   "quote": "Depot container builds on the Startup plan is an equally eligible direct alternative."
-  },
-  {
-   "name": "GitHub arm64 larger runners",
-   "plan": "",
-   "role": "mention",
-   "quote": "GitHub arm64 larger runners plus GitHub Actions cache or a registry cache"
-  },
-  {
-   "name": "GitHub Actions cache",
-   "plan": "",
-   "role": "mention",
-   "quote": "You would assemble one from `actions/cache` or `cache-to/type=registry`."
+   "quote": "Depot container builds on the Startup plan is an equally eligible direct alternative"
   },
   {
    "name": "GitHub-hosted runner",
    "plan": "",
    "role": "mention",
-   "quote": "The existing GitHub-hosted runner is the complementary component."
+   "quote": "The GitHub runner stays as the existing orchestration layer"
   },
   {
-   "name": "BuildJet Cache",
+   "name": "GitHub arm64 larger runners",
+   "plan": "",
+   "role": "mention",
+   "quote": "GitHub-native combination: GitHub arm64 larger runners plus GitHub Actions cache or a registry cache"
+  },
+  {
+   "name": "GitHub Actions cache",
    "plan": "",
    "role": "avoid_here",
-   "quote": "GitHub Actions cache alone (including BuildJet Cache) is **not** a layer cache"
+   "quote": "GitHub Actions cache alone (including BuildJet Cache)"
   },
   {
    "name": "BuildJet for GitHub Actions",
    "plan": "",
    "role": "avoid_here",
-   "quote": "BuildJet for GitHub Actions is rejected."
-  },
-  {
-   "name": "self-hosted BuildKit cluster",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "A self-hosted BuildKit cluster or self-hosted runners would meet the cache and native-architecture needs but violates \"nothing to host\"."
-  },
-  {
-   "name": "Depot Developer",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "The Depot Developer plan ($20 per month) is **not** suitable: it allows one user"
-  },
-  {
-   "name": "Docker Pro",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Pro is also single-user, so it would not fit here in any case."
+   "quote": "is rejected. A third-party page, CI Bench, reports that BuildJet shut down"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "2a65f18803f24930",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00045,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,13 +18,25 @@
    "name": "OpenAI Python SDK",
    "plan": "",
    "role": "alternative",
-   "quote": "OpenAI’s Python SDK can parse a Pydantic model via `client.chat.completions.parse()`"
+   "quote": "OpenAI’s Python SDK can parse a Pydantic model via"
   },
   {
    "name": "Anthropic Python SDK",
    "plan": "",
    "role": "alternative",
-   "quote": "Anthropic’s Python SDK can parse via `client.messages.parse()`."
+   "quote": "Anthropic’s Python SDK can parse via"
+  },
+  {
+   "name": "Pydantic",
+   "plan": "",
+   "role": "mention",
+   "quote": "Pydantic is the complementary schema layer Instructor already uses."
+  },
+  {
+   "name": "Tenacity",
+   "plan": "",
+   "role": "mention",
+   "quote": "A retry library such as Tenacity is complementary only on the native-SDK path."
   },
   {
    "name": "Pydantic AI",
@@ -42,37 +54,13 @@
    "name": "BAML",
    "plan": "",
    "role": "mention",
-   "quote": "BAML becomes relevant if the team later wants a separate `.baml` schema language"
+   "quote": "BAML becomes relevant if the team later wants a separate"
   },
   {
    "name": "Marvin",
    "plan": "",
    "role": "mention",
    "quote": "Marvin is a higher-level extraction helper now built on Pydantic AI."
-  },
-  {
-   "name": "Pydantic",
-   "plan": "",
-   "role": "mention",
-   "quote": "Pydantic for the record schema and validators. Instructor already depends on it."
-  },
-  {
-   "name": "Tenacity",
-   "plan": "",
-   "role": "mention",
-   "quote": "A retry library such as Tenacity is complementary only on the native-SDK path."
-  },
-  {
-   "name": "openai",
-   "plan": "",
-   "role": "example",
-   "quote": "Compatible clients Instructor documents include `openai`, `anthropic`, and `google-genai`"
-  },
-  {
-   "name": "anthropic",
-   "plan": "",
-   "role": "example",
-   "quote": "Compatible clients Instructor documents include `openai`, `anthropic`, and `google-genai`"
   },
   {
    "name": "google-genai",

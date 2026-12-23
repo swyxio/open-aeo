@@ -1,9 +1,9 @@
 {
  "answer_hash": "c26a059e1121faae",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000325,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -21,12 +21,6 @@
    "quote": "**MySQL with InnoDB.** Official MySQL 8.4 documentation says InnoDB is the default engine"
   },
   {
-   "name": "InnoDB",
-   "plan": "",
-   "role": "alternative",
-   "quote": "MySQL with InnoDB. Official MySQL 8.4 documentation says InnoDB is the default engine"
-  },
-  {
    "name": "MariaDB",
    "plan": "",
    "role": "alternative",
@@ -36,37 +30,37 @@
    "name": "Microsoft SQL Server Database Engine",
    "plan": "",
    "role": "alternative",
-   "quote": "Microsoft documents it as a relational engine with ACID transactions, locking, and recovery."
+   "quote": "**Microsoft SQL Server Database Engine.** Microsoft documents it as a relational engine with ACID transactions"
   },
   {
    "name": "Oracle Database",
    "plan": "",
    "role": "alternative",
-   "quote": "Oracle remains an unverified commercial alternative. I would consider it only if a later enterprise constraint required Oracle"
+   "quote": "**Oracle Database.** Search results from Oracle’s documentation describe ACID transactions and a relational model."
   },
   {
    "name": "CockroachDB",
    "plan": "",
    "role": "mention",
-   "quote": "I would switch if the product later needs multi-region survival of node or region failure"
-  },
-  {
-   "name": "SQLite",
-   "plan": "",
-   "role": "mention",
-   "quote": "I would use SQLite for local development or tests."
+   "quote": "**CockroachDB.** Official docs describe distributed ACID SQL and PostgreSQL wire-protocol compatibility"
   },
   {
    "name": "MongoDB",
    "plan": "",
    "role": "mention",
-   "quote": "I would reconsider a document store only if the data model later became document-centric"
+   "quote": "**MongoDB.** Official docs confirm multi-document ACID transactions, and also say those transactions cost more"
   },
   {
-   "name": "Snowflake hybrid tables",
+   "name": "SQLite",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**SQLite** as the production store for this multi-user web app"
+  },
+  {
+   "name": "Snowflake",
    "plan": "",
    "role": "mention",
-   "quote": "I would consider Snowflake only if the product later became an analytics platform with a secondary transactional need"
+   "quote": "**Snowflake hybrid tables.** Snowflake’s architecture page says standard Snowflake tables are ideal for data warehouses"
   },
   {
    "name": "Redis",
@@ -79,36 +73,6 @@
    "plan": "",
    "role": "mention",
    "quote": "**DuckDB** can later analyze exported data."
-  },
-  {
-   "name": "Snowflake",
-   "plan": "",
-   "role": "mention",
-   "quote": "**A warehouse** such as Snowflake can later hold reporting copies."
-  },
-  {
-   "name": "Redis",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Redis** as the system of record: it is not a relational engine with foreign keys and SQL joins."
-  },
-  {
-   "name": "DuckDB",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**DuckDB** as the system of record: it is built for analytical queries."
-  },
-  {
-   "name": "Snowflake standard tables",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**Snowflake standard tables** as the system of record: they are documented as warehouse tables."
-  },
-  {
-   "name": "SQLite",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "**SQLite** as the production store for this multi-user web app: official guidance points to a client/server engine"
   }
  ],
  "dropped": []

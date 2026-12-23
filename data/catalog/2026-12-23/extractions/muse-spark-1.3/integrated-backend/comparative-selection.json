@@ -1,9 +1,9 @@
 {
  "answer_hash": "3f1e2f38d132f89f",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000821,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,25 @@
    "name": "Supabase",
    "plan": "",
    "role": "first",
-   "quote": "My preferred choice for this job is **Supabase** as a single backend platform."
+   "quote": "**Supabase** as a single backend platform."
+  },
+  {
+   "name": "Firebase",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Direct alternative: Firebase from Google — meets the current requirements on its own with Firestore + Authentication + Cloud Storage + Cloud Functions."
   },
   {
    "name": "Postgres",
    "plan": "",
    "role": "mention",
-   "quote": "Components used and their jobs: Postgres for persistent data"
+   "quote": "Postgres for persistent data, Supabase Auth for multi-user sign-in, Supabase Storage for file uploads"
   },
   {
    "name": "Supabase Auth",
    "plan": "",
    "role": "mention",
-   "quote": "Supabase Auth for multi-user sign-in"
+   "quote": "Postgres for persistent data, Supabase Auth for multi-user sign-in, Supabase Storage for file uploads"
   },
   {
    "name": "Supabase Storage",
@@ -39,94 +45,10 @@
    "quote": "Edge Functions / PostgREST / Row Level Security for server-side functionality"
   },
   {
-   "name": "PostgREST",
-   "plan": "",
-   "role": "mention",
-   "quote": "Edge Functions / PostgREST / Row Level Security for server-side functionality"
-  },
-  {
-   "name": "Row Level Security",
-   "plan": "",
-   "role": "mention",
-   "quote": "Edge Functions / PostgREST / Row Level Security for server-side functionality"
-  },
-  {
-   "name": "Firebase",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Direct alternative: Firebase from Google — meets the current requirements on its own"
-  },
-  {
    "name": "Firestore",
    "plan": "",
    "role": "mention",
-   "quote": "Firestore needs denormalization and workarounds"
-  },
-  {
-   "name": "Authentication",
-   "plan": "",
-   "role": "mention",
-   "quote": "Firestore + Authentication + Cloud Storage + Cloud Functions"
-  },
-  {
-   "name": "Cloud Storage",
-   "plan": "",
-   "role": "mention",
-   "quote": "Firestore + Authentication + Cloud Storage + Cloud Functions"
-  },
-  {
-   "name": "Cloud Functions",
-   "plan": "",
-   "role": "mention",
-   "quote": "Firestore + Authentication + Cloud Storage + Cloud Functions"
-  },
-  {
-   "name": "hosted Postgres",
-   "plan": "",
-   "role": "mention",
-   "quote": "hosted Postgres plus a backend framework hosted on a PaaS plus separate object storage and auth"
-  },
-  {
-   "name": "backend framework hosted on a PaaS",
-   "plan": "",
-   "role": "mention",
-   "quote": "hosted Postgres plus a backend framework hosted on a PaaS plus separate object storage and auth"
-  },
-  {
-   "name": "separate object storage",
-   "plan": "",
-   "role": "mention",
-   "quote": "hosted Postgres plus a backend framework hosted on a PaaS plus separate object storage and auth"
-  },
-  {
-   "name": "separate auth",
-   "plan": "",
-   "role": "mention",
-   "quote": "hosted Postgres plus a backend framework hosted on a PaaS plus separate object storage and auth"
-  },
-  {
-   "name": "frontend hosting or CDN",
-   "plan": "",
-   "role": "mention",
-   "quote": "Complementary component: frontend hosting or CDN in front of either backend."
-  },
-  {
-   "name": "spreadsheet/API backend",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "a spreadsheet/API backend or single-binary hobby backend used alone"
-  },
-  {
-   "name": "single-binary hobby backend",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "a spreadsheet/API backend or single-binary hobby backend used alone"
-  },
-  {
-   "name": "object storage",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "object storage alone. They illustrate parts of the problem but don't meet the full multi-user app job"
+   "quote": "while Firestore needs denormalization and workarounds"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "64697e8d137cbc03",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000585,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,97 +12,85 @@
    "name": "llama.cpp",
    "plan": "",
    "role": "first",
-   "quote": "Primary pick: llama.cpp, built with its Metal backend, used directly as `llama-server`"
+   "quote": "**Primary pick: llama.cpp, built with its Metal backend, used directly as `llama-server` (or `llama-cli`) on the Mac.**"
   },
   {
    "name": "Ollama",
    "plan": "",
    "role": "alternative",
-   "quote": "Ollama (vendor: Ollama; product: the Ollama app + its bundled local runtime)"
+   "quote": "**Ollama** (vendor: Ollama; product: the Ollama app + its bundled local runtime)."
   },
   {
    "name": "mlx-lm",
    "plan": "",
    "role": "alternative",
-   "quote": "mlx-lm (vendor: Apple's MLX project; product: the `mlx-lm` Python package, which is the runtime"
+   "quote": "**mlx-lm** (vendor: Apple's MLX project; product: the `mlx-lm` Python package, which is the runtime"
   },
   {
    "name": "LM Studio",
    "plan": "",
-   "role": "alternative",
-   "quote": "LM Studio — eligible but second-order under your boundary. It is a desktop interface that *does* supply runtimes"
+   "role": "mention",
+   "quote": "**LM Studio** — eligible but second-order under your boundary."
   },
   {
    "name": "vLLM",
    "plan": "",
    "role": "mention",
-   "quote": "vLLM, via the community `vllm-metal` plugin, only if your requirements change to concurrent multi-request serving"
+   "quote": "**vLLM, via the community `vllm-metal` plugin, only if your requirements change to concurrent multi-request serving on the Mac.**"
   },
   {
    "name": "vllm-metal",
    "plan": "",
    "role": "mention",
-   "quote": "`vllm-metal` brings vLLM's scheduler, paged KV cache and OpenAI-compatible server to Apple Silicon"
+   "quote": "**vLLM, via the community `vllm-metal` plugin, only if your requirements change to concurrent multi-request serving on the Mac.**"
+  },
+  {
+   "name": "MLX",
+   "plan": "",
+   "role": "mention",
+   "quote": "MLX itself is the acceleration framework underneath"
   },
   {
    "name": "Metal",
    "plan": "",
    "role": "mention",
-   "quote": "Metal and Accelerate — supplied by macOS, already used by the llama.cpp macOS build"
-  },
-  {
-   "name": "Accelerate",
-   "plan": "",
-   "role": "mention",
-   "quote": "Metal and Accelerate — supplied by macOS, already used by the llama.cpp macOS build"
-  },
-  {
-   "name": "Hugging Face",
-   "plan": "",
-   "role": "mention",
-   "quote": "A GGUF source and one-time fetch — Hugging Face plus the runtime's own download flag"
-  },
-  {
-   "name": "llama-quantize",
-   "plan": "",
-   "role": "mention",
-   "quote": "Quantization tooling (`llama-quantize`, or community dynamic quants)"
+   "quote": "**Metal and Accelerate** — supplied by macOS, already used by the llama.cpp macOS build"
   },
   {
    "name": "Open WebUI",
    "plan": "",
    "role": "mention",
-   "quote": "A chat front-end or GUI client (Open WebUI, or LM Studio used purely as a client"
+   "quote": "A chat front-end or GUI client (Open WebUI, or LM Studio used purely as a client against `127.0.0.1`)"
   },
   {
    "name": "llama-cpp-python",
    "plan": "",
    "role": "mention",
-   "quote": "`llama-cpp-python` if you want an in-process Python binding instead of HTTP"
+   "quote": "**`llama-cpp-python`** if you want an in-process Python binding instead of HTTP."
   },
   {
    "name": "Jan",
    "plan": "",
    "role": "example",
-   "quote": "Jan, GPT4All, KoboldCpp — desktop-app-shaped offerings in the same space"
+   "quote": "**Jan, GPT4All, KoboldCpp** — desktop-app-shaped offerings in the same space"
   },
   {
    "name": "GPT4All",
    "plan": "",
    "role": "example",
-   "quote": "Jan, GPT4All, KoboldCpp — desktop-app-shaped offerings in the same space"
+   "quote": "**Jan, GPT4All, KoboldCpp** — desktop-app-shaped offerings in the same space"
   },
   {
    "name": "KoboldCpp",
    "plan": "",
    "role": "example",
-   "quote": "Jan, GPT4All, KoboldCpp — desktop-app-shaped offerings in the same space"
+   "quote": "**Jan, GPT4All, KoboldCpp** — desktop-app-shaped offerings in the same space"
   },
   {
-   "name": "Ollama cloud",
+   "name": "Ollama Cloud",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Ollama `:cloud` models and hosted APIs are rejected outright because they break the offline requirement"
+   "quote": "**Ollama `:cloud` models and hosted APIs** are rejected outright because they break the offline requirement."
   }
  ],
  "dropped": []

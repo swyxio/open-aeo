@@ -1,24 +1,30 @@
 {
  "answer_hash": "83d23e9350fa07a4",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000341,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "REST with JSON over HTTPS, described by OpenAPI 3.1",
+   "name": "OpenAPI",
    "plan": "",
    "role": "first",
-   "quote": "Use **versioned REST with JSON over HTTPS, described by OpenAPI 3.1**"
+   "quote": "An OpenAPI document gives the external integrator a stable contract"
+  },
+  {
+   "name": "OAuth 2.0 / OpenID Connect",
+   "plan": "",
+   "role": "mention",
+   "quote": "use OAuth 2.0 / OpenID Connect bearer tokens"
   },
   {
    "name": "tRPC",
    "plan": "",
    "role": "alternative",
-   "quote": "hybrid tRPC-internal plus REST-external. Use tRPC for the browser frontend"
+   "quote": "Use tRPC for the browser frontend for maximum TypeScript ergonomics"
   },
   {
    "name": "GraphQL",
@@ -29,62 +35,26 @@
   {
    "name": "Zod",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "a runtime schema validator such as Zod or TypeBox"
   },
   {
    "name": "TypeBox",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "a runtime schema validator such as Zod or TypeBox"
-  },
-  {
-   "name": "OAuth 2.0",
-   "plan": "",
-   "role": "mention",
-   "quote": "use OAuth 2.0 / OpenID Connect bearer tokens"
-  },
-  {
-   "name": "OpenID Connect",
-   "plan": "",
-   "role": "mention",
-   "quote": "use OAuth 2.0 / OpenID Connect bearer tokens"
-  },
-  {
-   "name": "RFC 9457 problem details",
-   "plan": "",
-   "role": "mention",
-   "quote": "for example RFC 9457 problem details with `400` for validation failures"
-  },
-  {
-   "name": "tRPC-only with no REST contract",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "tRPC-only with no REST contract, unversioned JSON endpoints, SOAP"
-  },
-  {
-   "name": "unversioned JSON endpoints",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "unversioned JSON endpoints, SOAP, or raw WebSockets"
   },
   {
    "name": "SOAP",
    "plan": "",
    "role": "avoid_here",
-   "quote": "SOAP, or raw WebSockets for ordinary business operations"
+   "quote": "unversioned JSON endpoints, SOAP, or raw WebSockets for ordinary business operations"
   },
   {
-   "name": "raw WebSockets",
+   "name": "WebSockets",
    "plan": "",
    "role": "avoid_here",
-   "quote": "raw WebSockets for ordinary business operations"
-  },
-  {
-   "name": "header-only or content-negotiation versioning",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Avoid header-only or content-negotiation versioning"
+   "quote": "unversioned JSON endpoints, SOAP, or raw WebSockets for ordinary business operations"
   }
  ],
  "dropped": []

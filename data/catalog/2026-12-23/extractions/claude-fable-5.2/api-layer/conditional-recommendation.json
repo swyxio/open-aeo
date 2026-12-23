@@ -1,9 +1,9 @@
 {
  "answer_hash": "a6b3d17094a4a2f2",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.003656,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,49 +12,43 @@
    "name": "OpenAPI 3.1",
    "plan": "",
    "role": "first",
-   "quote": "Build one resource-oriented HTTP/JSON API, described by an OpenAPI 3.1 document generated from runtime schemas written in TypeScript."
+   "quote": "described by an OpenAPI 3.1 document generated from runtime schemas written in TypeScript"
   },
   {
    "name": "Zod",
    "plan": "",
    "role": "first",
-   "quote": "Zod | Preferred, unverified; TypeBox is a direct alternative"
+   "quote": "Preferred, unverified; TypeBox is a direct alternative"
   },
   {
    "name": "TypeBox",
    "plan": "",
    "role": "alternative",
-   "quote": "TypeBox is a direct alternative"
+   "quote": "Preferred, unverified; TypeBox is a direct alternative"
   },
   {
    "name": "Hono",
    "plan": "",
-   "role": "first",
+   "role": "alternative",
    "quote": "Hono with its Zod-OpenAPI package, or Fastify with a schema type provider"
   },
   {
    "name": "Fastify",
    "plan": "",
-   "role": "first",
+   "role": "alternative",
    "quote": "Hono with its Zod-OpenAPI package, or Fastify with a schema type provider"
-  },
-  {
-   "name": "Zod-OpenAPI",
-   "plan": "",
-   "role": "mention",
-   "quote": "Hono with its Zod-OpenAPI package"
   },
   {
    "name": "openapi-typescript",
    "plan": "",
    "role": "mention",
-   "quote": "Typed frontend client | openapi-typescript with openapi-fetch | Complementary, preferred, unverified"
+   "quote": "openapi-typescript with openapi-fetch | Complementary, preferred, unverified"
   },
   {
    "name": "openapi-fetch",
    "plan": "",
    "role": "mention",
-   "quote": "Typed frontend client | openapi-typescript with openapi-fetch | Complementary, preferred, unverified"
+   "quote": "openapi-typescript with openapi-fetch | Complementary, preferred, unverified"
   },
   {
    "name": "oasdiff",
@@ -75,64 +69,28 @@
    "quote": "A contract-first library such as ts-rest or oRPC is also a direct alternative"
   },
   {
-   "name": "Problem Details (RFC 9457)",
-   "plan": "",
-   "role": "mention",
-   "quote": "I suggest Problem Details (RFC 9457), with stable machine-readable error codes"
-  },
-  {
-   "name": "OAuth 2.0 client credentials",
-   "plan": "",
-   "role": "mention",
-   "quote": "If it is machine-to-machine, use OAuth 2.0 client credentials"
-  },
-  {
-   "name": "OAuth 2.0 authorization code with PKCE",
-   "plan": "",
-   "role": "mention",
-   "quote": "If it acts on behalf of your users, use OAuth 2.0 authorization code with PKCE and scopes."
-  },
-  {
    "name": "tRPC",
    "plan": "",
    "role": "avoid_here",
-   "quote": "tRPC (rejected for now, conditional later)."
+   "quote": "tRPC (rejected for now, conditional later)"
   },
   {
    "name": "GraphQL",
    "plan": "",
    "role": "mention",
-   "quote": "**GraphQL (conditional).** Switch if you get several heterogeneous clients"
+   "quote": "GraphQL (conditional).** Switch if you get several heterogeneous clients"
   },
   {
    "name": "gRPC",
    "plan": "",
    "role": "mention",
-   "quote": "**gRPC or Connect (conditional).** This becomes relevant if the integration turns into high-volume service-to-service traffic"
+   "quote": "gRPC or Connect (conditional).** This becomes relevant if the integration turns into high-volume service-to-service traffic"
   },
   {
    "name": "Connect",
    "plan": "",
    "role": "mention",
-   "quote": "**gRPC or Connect (conditional).** This becomes relevant if the integration turns into high-volume service-to-service traffic"
-  },
-  {
-   "name": "Webhooks",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Webhooks or an event feed (complementary).** Add these if the integration needs to be notified of changes instead of polling."
-  },
-  {
-   "name": "backend-for-frontend",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Separate backend-for-frontend plus a distinct public API (conditional).** Switch if the frontend's needs diverge sharply"
-  },
-  {
-   "name": "Date-based or header-based versioning",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Date-based or header-based versioning (conditional).** This is worth it once you have many external consumers upgrading at different speeds."
+   "quote": "gRPC or Connect (conditional).** This becomes relevant if the integration turns into high-volume service-to-service traffic"
   }
  ],
  "dropped": []

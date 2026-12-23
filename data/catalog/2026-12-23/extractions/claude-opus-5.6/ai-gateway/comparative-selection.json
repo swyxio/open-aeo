@@ -1,9 +1,9 @@
 {
  "answer_hash": "02a83f240ffaa904",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000777,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,43 +12,43 @@
    "name": "Cloudflare AI Gateway",
    "plan": "",
    "role": "first",
-   "quote": "Choose Cloudflare AI Gateway, using your own provider API keys (BYOK)"
+   "quote": "Choose Cloudflare AI Gateway, using your own provider API keys (BYOK) rather than Cloudflare's resold credits."
   },
   {
    "name": "OpenRouter",
    "plan": "",
    "role": "alternative",
-   "quote": "OpenRouter | Direct alternative; runner-up"
+   "quote": "It is a reseller that also supports BYOK"
   },
   {
    "name": "Bifrost",
-   "plan": "",
+   "plan": "open source",
    "role": "alternative",
-   "quote": "Bifrost open source | Direct alternative if you will self-host"
+   "quote": "Direct alternative if you will self-host"
   },
   {
    "name": "Vercel AI Gateway",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Vercel AI Gateway | Rejected for BYOK; conditional otherwise"
+   "quote": "Rejected for BYOK; conditional otherwise"
   },
   {
    "name": "LiteLLM",
    "plan": "",
    "role": "avoid_here",
-   "quote": "LiteLLM | Not recommended for a new deployment now"
+   "quote": "Not recommended for a new deployment now"
   },
   {
    "name": "Portkey",
    "plan": "",
    "role": "mention",
-   "quote": "Portkey | Conditional"
+   "quote": "Consider it if you want a security-led enterprise purchase."
   },
   {
-   "name": "Secrets Store",
+   "name": "Workers Logs",
    "plan": "",
    "role": "mention",
-   "quote": "Keys sit in Secrets Store"
+   "quote": "New gateways use Workers Logs, which has"
   },
   {
    "name": "Logpush",
@@ -57,5 +57,13 @@
    "quote": "Logpush can export them to a destination you choose."
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Secrets Store",
+   "plan": "",
+   "role": "mention",
+   "quote": "Keys sit in Secrets Store, with aliases and rotation without code changes",
+   "why": "quote not found in answer"
+  }
+ ]
 }

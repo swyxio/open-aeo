@@ -1,9 +1,9 @@
 {
  "answer_hash": "aa3c27411d0f5788",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000221,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,37 +12,37 @@
    "name": "Depot container builds",
    "plan": "Startup",
    "role": "first",
-   "quote": "Choose Depot's container build service on its Startup plan ($200/month base)."
+   "quote": "**Choose Depot's container build service on its Startup plan ($200/month base).**"
   },
   {
    "name": "Docker Build Cloud",
    "plan": "",
    "role": "alternative",
-   "quote": "Docker Build Cloud (vendor: Docker, Inc.) does the same job: a hosted remote builder with shared cache"
+   "quote": "does the same job: a hosted remote builder with shared cache"
   },
   {
    "name": "Blacksmith",
    "plan": "",
    "role": "mention",
-   "quote": "Blacksmith (runners plus Docker layer caching add-on): relevant only if you decide to move your general CI runners too."
+   "quote": "The cache lives on Blacksmith's runners, so adopting it changes"
   },
   {
    "name": "Namespace",
-   "plan": "Team",
+   "plan": "",
    "role": "mention",
-   "quote": "Namespace (Team $100/month, Business $250/month): relevant if you run many short builds"
+   "quote": "Namespace (Team $100/month, Business $250/month):"
   },
   {
-   "name": "GitHub-hosted runners with BuildKit registry or Actions cache",
+   "name": "Depot hosted GitHub Actions runners",
    "plan": "",
    "role": "avoid_here",
-   "quote": "I rejected it as the answer because the cache must be exported and imported over the network on every run"
+   "quote": "Depot's hosted GitHub Actions runners come with the plan, but I am not recommending them"
   },
   {
-   "name": "Self-hosted BuildKit or self-hosted runners",
+   "name": "GitHub-hosted runners",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Self-hosted BuildKit or self-hosted runners: fails \"nothing to host\"."
+   "quote": "GitHub-hosted runners with BuildKit registry or Actions cache:"
   }
  ],
  "dropped": []

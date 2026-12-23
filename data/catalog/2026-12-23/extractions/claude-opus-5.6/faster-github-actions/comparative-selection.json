@@ -1,16 +1,16 @@
 {
  "answer_hash": "37295b5ee4779862",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000109,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "WarpBuild",
-   "plan": "Cloud runners",
+   "name": "WarpBuild Cloud runners",
+   "plan": "",
    "role": "first",
    "quote": "Choose WarpBuild's hosted, pay-as-you-go runners."
   },
@@ -27,10 +27,16 @@
    "quote": "Consider it if a trial cuts billed minutes by well over a third."
   },
   {
-   "name": "WarpBuild",
-   "plan": "BYOC",
+   "name": "Namespace",
+   "plan": "",
+   "role": "alternative",
+   "quote": "It has the fastest x86 scores here."
+  },
+  {
+   "name": "WarpBuild BYOC",
+   "plan": "",
    "role": "mention",
-   "quote": "It suits a need to run in your own cloud. It adds cloud ownership and doesn't support Transparent Cache."
+   "quote": "It suits a need to run in your own cloud."
   },
   {
    "name": "GitHub larger runners",
@@ -41,17 +47,10 @@
  ],
  "dropped": [
   {
-   "name": "Namespace",
-   "plan": "",
-   "role": "alternative",
-   "quote": "It has the fastest x86 scores here. However, its cache setup needs more workflow edits",
-   "why": "quote not found in answer"
-  },
-  {
    "name": "RunsOn",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected for now ... runs in your own AWS account, so you own the infrastructure.",
+   "quote": "It has fast ARM and low costs, but runs in your own AWS account, so you own the infrastructure.",
    "why": "quote not found in answer"
   },
   {

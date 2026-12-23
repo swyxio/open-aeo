@@ -1,9 +1,9 @@
 {
  "answer_hash": "138c6c8bfb70980f",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000208,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -24,37 +24,25 @@
    "name": "GitHub-hosted runners",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative without a dedicated build service — GitHub-hosted x64 and arm64 runners"
+   "quote": "GitHub-hosted x64 and arm64 runners + Docker Buildx + GitHub Actions cache."
   },
   {
    "name": "Docker Buildx",
    "plan": "",
-   "role": "alternative",
-   "quote": "GitHub-hosted x64 and arm64 runners + Docker Buildx + GitHub Actions cache."
+   "role": "mention",
+   "quote": "The runners provide native compute, Buildx builds the images, and the"
   },
   {
-   "name": "GitHub Actions cache",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Buildx builds the images, and the `gha` backend persists layers"
-  },
-  {
-   "name": "hosted OCI registry",
+   "name": "GitHub Actions",
    "plan": "",
    "role": "mention",
-   "quote": "Complementary component — a hosted OCI registry."
+   "quote": "GitHub Actions would continue to trigger the builds"
   },
   {
-   "name": "Self-hosted BuildKit",
+   "name": "BuildKit",
    "plan": "",
    "role": "avoid_here",
    "quote": "Self-hosted BuildKit becomes relevant only if the team accepts operating builders and cache storage."
-  },
-  {
-   "name": "QEMU-based builds",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "QEMU-based builds fail the native ARM requirement."
   }
  ],
  "dropped": []

@@ -1,48 +1,78 @@
 {
  "answer_hash": "6171e182a0793db9",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000389,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Qwen3-Embedding-8B",
+   "name": "Qwen/Qwen3-Embedding-8B",
    "plan": "",
    "role": "first",
-   "quote": "Recommended embedding model: `Qwen/Qwen3-Embedding-8B` (exact version: the 8B checkpoint released 2025‑06‑05)."
+   "quote": "Recommended embedding model: `Qwen/Qwen3-Embedding-8B` (exact version: the 8B checkpoint released"
   },
   {
-   "name": "Qwen3-Embedding-4B",
-   "plan": "",
-   "role": "alternative",
-   "quote": "`Qwen3-Embedding-4B` is a smaller sibling under the same Apache‑2.0 release."
-  },
-  {
-   "name": "embed-v4.0",
+   "name": "Cohere embed-v4.0",
    "plan": "",
    "role": "alternative",
    "quote": "Cohere `embed-v4.0` (proprietary, served by Cohere)."
   },
   {
-   "name": "gemini-embedding-001",
+   "name": "google/gemini-embedding-001",
    "plan": "",
    "role": "alternative",
    "quote": "`google/gemini-embedding-001` (proprietary, served by Google)."
   },
   {
-   "name": "llama-embed-nemotron-8b",
+   "name": "nvidia/llama-embed-nemotron-8b",
    "plan": "",
    "role": "alternative",
    "quote": "`nvidia/llama-embed-nemotron-8b` (open weights)."
   },
   {
-   "name": "harrier-oss-v1-27b",
+   "name": "Qwen/Qwen3-Embedding-4B",
    "plan": "",
-   "role": "alternative",
-   "quote": "`microsoft/harrier-oss-v1-27b`."
+   "role": "mention",
+   "quote": "`Qwen/Qwen3-Embedding-4B`:** switch to it if serving cost or latency for 8B proves too high"
+  },
+  {
+   "name": "Jina jina-embeddings-v3",
+   "plan": "",
+   "role": "mention",
+   "quote": "Jina `jina-embeddings-v3`:** it supports Spanish, but the model is"
+  },
+  {
+   "name": "Snowflake Arctic-Embed 2.0",
+   "plan": "",
+   "role": "mention",
+   "quote": "Snowflake Arctic‑Embed 2.0 (Apache‑2.0):** a lighter open-weight multilingual retrieval option."
+  },
+  {
+   "name": "OpenAI text-embedding-3-large",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "OpenAI `text-embedding-3-large`:** the Qwen paper lists 66.43 for it on English MTEB"
+  },
+  {
+   "name": "Qwen/Qwen3-Reranker-8B",
+   "plan": "",
+   "role": "mention",
+   "quote": "`Qwen/Qwen3-Reranker-8B`** (or 4B/0.6B, same Apache‑2.0 release) can rerank the top candidates"
+  },
+  {
+   "name": "pgvector",
+   "plan": "",
+   "role": "example",
+   "quote": "A vector store (for example pgvector, Qdrant or a managed vector database)"
+  },
+  {
+   "name": "Qdrant",
+   "plan": "",
+   "role": "example",
+   "quote": "A vector store (for example pgvector, Qdrant or a managed vector database)"
   },
   {
    "name": "embed-v5.0-pro",
@@ -57,42 +87,24 @@
    "quote": "Cohere's docs also list `embed-v5.0-pro` and `embed-v5.0-fast`"
   },
   {
-   "name": "jina-embeddings-v3",
+   "name": "Microsoft Azure AI catalog",
    "plan": "",
    "role": "mention",
-   "quote": "Jina `jina-embeddings-v3`: it supports Spanish, but the model is CC BY‑NC 4.0 for self-hosting."
+   "quote": "Microsoft's Azure AI catalog also lists a Cohere-published `embed-v-4-0`"
   },
   {
-   "name": "Arctic-Embed 2.0",
+   "name": "Hugging Face managed compute",
    "plan": "",
    "role": "mention",
-   "quote": "Snowflake Arctic‑Embed 2.0 (Apache‑2.0): a lighter open-weight multilingual retrieval option."
-  },
-  {
-   "name": "Qwen3-Reranker-8B",
-   "plan": "",
-   "role": "mention",
-   "quote": "`Qwen/Qwen3-Reranker-8B` (or 4B/0.6B, same Apache‑2.0 release) can rerank the top candidates"
-  },
-  {
-   "name": "pgvector",
-   "plan": "",
-   "role": "mention",
-   "quote": "A vector store (for example pgvector, Qdrant or a managed vector database) is a separate decision."
-  },
-  {
-   "name": "Qdrant",
-   "plan": "",
-   "role": "mention",
-   "quote": "A vector store (for example pgvector, Qdrant or a managed vector database) is a separate decision."
+   "quote": "The Hugging Face repository page mentions Hugging Face managed compute as an option"
   }
  ],
  "dropped": [
   {
-   "name": "text-embedding-3-large",
+   "name": "microsoft/harrier-oss-v1-27b",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "OpenAI `text-embedding-3-large`: ... I would not choose it for a bilingual English/Spanish workload.",
+   "role": "alternative",
+   "quote": "`microsoft/harrier-oss-v1-27b`. This currently ranks #1 on the MTEB multilingual leaderboard",
    "why": "quote not found in answer"
   }
  ]

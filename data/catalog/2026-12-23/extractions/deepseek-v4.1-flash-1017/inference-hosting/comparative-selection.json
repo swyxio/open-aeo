@@ -1,9 +1,9 @@
 {
  "answer_hash": "3317ec997c92bd1e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001067,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,80 +12,70 @@
    "name": "Hugging Face Inference Endpoints",
    "plan": "dedicated",
    "role": "first",
-   "quote": "my primary choice is **Hugging Face Inference Endpoints (dedicated)**, the managed hosting product sold by **Hugging Face**"
+   "quote": "primary choice is Hugging Face Inference Endpoints (dedicated), the managed hosting product sold by"
   },
   {
    "name": "Baseten Dedicated Inference",
    "plan": "",
    "role": "alternative",
-   "quote": "**Baseten Dedicated Inference.** It meets every stated requirement today"
+   "quote": "Baseten Dedicated Inference. It meets every stated requirement today: your own model"
   },
   {
    "name": "Modal",
    "plan": "",
    "role": "alternative",
-   "quote": "Honourable mention in the same tier: **Modal**."
+   "quote": "Honourable mention in the same tier: Modal"
+  },
+  {
+   "name": "Together AI",
+   "plan": "dedicated endpoints",
+   "role": "mention",
+   "quote": "Together AI or Fireworks dedicated, or HF IE with a committed/reserved discount"
+  },
+  {
+   "name": "Fireworks AI",
+   "plan": "dedicated",
+   "role": "mention",
+   "quote": "Fireworks offers reserved capacity and region pinning"
   },
   {
    "name": "Azure Foundry Managed Compute",
    "plan": "",
    "role": "mention",
-   "quote": "Team is Azure‑committed, needs Entra ID, private networking, or data‑zone processing | **Azure Foundry Managed Compute**"
+   "quote": "Managed Compute (Microsoft Foundry/Azure) | Yes — 150+ catalog open models, dedicated GPUs"
   },
   {
-   "name": "SageMaker AI real-time endpoint",
+   "name": "Amazon Bedrock Custom Model Import",
    "plan": "",
    "role": "mention",
-   "quote": "Team is AWS‑committed and wants the endpoint inside IAM/VPC | **SageMaker AI real‑time endpoint**"
-  },
-  {
-   "name": "Bedrock Custom Model Import",
-   "plan": "",
-   "role": "mention",
-   "quote": "SageMaker AI real‑time endpoint** (or Bedrock Custom Model Import)"
-  },
-  {
-   "name": "Together AI",
-   "plan": "",
-   "role": "mention",
-   "quote": "Sustained high volume (>~130k tokens/min, per Together’s own crossover claim) | **Together AI or Fireworks dedicated**"
-  },
-  {
-   "name": "Fireworks AI",
-   "plan": "",
-   "role": "mention",
-   "quote": "Together AI or Fireworks dedicated**, or HF IE with a committed/reserved discount"
-  },
-  {
-   "name": "Fireworks Sovereign",
-   "plan": "",
-   "role": "mention",
-   "quote": "Regulated data (HIPAA/BAA, FedRAMP, residency) | Azure Managed Compute Data Zone, Fireworks Sovereign, Baseten/BYOC"
+   "quote": "Bedrock CMI is elegant but ~$6.86/h for an 8B and limited to listed architectures"
   },
   {
    "name": "Amazon Bedrock",
-   "plan": "",
+   "plan": "on-demand models",
    "role": "avoid_here",
-   "quote": "Amazon Bedrock’s standard on‑demand models, Together AI serverless per‑token, Fireworks serverless per‑token, and Baseten Model APIs"
+   "quote": "Amazon Bedrock’s standard on‑demand models, Together AI serverless per‑token"
   },
   {
-   "name": "Together AI serverless",
+   "name": "Vertex AI Model Garden",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Together AI serverless per‑token, Fireworks serverless per‑token, and Baseten Model APIs"
+   "role": "mention",
+   "quote": "Vertex AI Model Garden self‑deployed endpoints and Replicate deployments"
   },
   {
-   "name": "Fireworks serverless",
+   "name": "Replicate",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Fireworks serverless per‑token, and Baseten Model APIs"
-  },
-  {
-   "name": "Baseten Model APIs",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "and Baseten Model APIs. All are cheap and zero‑ops, but they sell access to *the provider’s* model catalog"
+   "role": "mention",
+   "quote": "Vertex AI Model Garden self‑deployed endpoints and Replicate deployments"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Amazon SageMaker AI",
+   "plan": "real-time endpoint",
+   "role": "mention",
+   "quote": "SageMaker AI real-time endpoint (or Bedrock Custom Model Import)",
+   "why": "quote not found in answer"
+  }
+ ]
 }

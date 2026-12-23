@@ -1,28 +1,28 @@
 {
  "answer_hash": "66426ff3acf48f99",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00131,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Microsoft Power BI",
-   "plan": "Pro",
+   "plan": "Power BI Pro",
    "role": "first",
    "quote": "Microsoft Power BI, licensed as 10 × Power BI Pro per-user subscriptions"
   },
   {
    "name": "Tableau Cloud",
-   "plan": "Standard",
+   "plan": "",
    "role": "alternative",
    "quote": "Tableau Cloud — the genuine head-to-head, with an edition trap."
   },
   {
-   "name": "Metabase Cloud",
-   "plan": "Pro",
+   "name": "Metabase",
+   "plan": "Cloud Pro",
    "role": "alternative",
    "quote": "Metabase Cloud Pro — the value pick with a thinner semantic layer."
   },
@@ -30,103 +30,145 @@
    "name": "Amazon QuickSight",
    "plan": "Enterprise",
    "role": "alternative",
-   "quote": "Amazon QuickSight (Enterprise edition; AWS renamed QuickSight to \"AWS Quick Sight\" in late 2026)"
+   "quote": "Amazon QuickSight (Enterprise edition; AWS renamed QuickSight to"
   },
   {
    "name": "Preset",
-   "plan": "Professional",
+   "plan": "",
    "role": "avoid_here",
-   "quote": "For \"governed dashboards\" at this size I would not select it."
+   "quote": "Preset (managed Apache Superset) — cheap, but governance is edition-gated"
   },
   {
    "name": "Google Cloud Looker",
-   "plan": "Standard",
+   "plan": "",
    "role": "mention",
-   "quote": "Google Cloud Looker. Genuinely the strongest answer to \"governed semantic layer, version-controlled model, governed Explores\" — but it is not purchasable inside this brief today."
+   "quote": "**Google Cloud Looker.** Genuinely the strongest answer to"
   },
   {
    "name": "Lightdash",
    "plan": "Cloud Pro",
    "role": "mention",
-   "quote": "Lightdash. If the team standardizes on dbt and wants metrics-as-code with unlimited seats, Cloud Pro is listed at from $3,000/month (over budget)"
+   "quote": "**Lightdash.** If the team standardizes on **dbt** and wants metrics-as-code with unlimited seats"
   },
   {
    "name": "Sigma Computing",
    "plan": "",
-   "role": "mention",
-   "quote": "Sigma Computing. The right shape for warehouse-native, spreadsheet-style self-service with live pushdown — and out of reach here"
+   "role": "avoid_here",
+   "quote": "**Sigma Computing.** The right shape for warehouse-native, spreadsheet-style self-service"
   },
   {
    "name": "ThoughtSpot",
    "plan": "",
    "role": "mention",
-   "quote": "ThoughtSpot / Hex / Holistics — priced at roughly $25–$50/user/month"
+   "quote": "**ThoughtSpot / Hex / Holistics** — priced at roughly"
   },
   {
    "name": "Hex",
    "plan": "",
    "role": "mention",
-   "quote": "ThoughtSpot / Hex / Holistics — priced at roughly $25–$50/user/month"
+   "quote": "**ThoughtSpot / Hex / Holistics** — priced at roughly"
   },
   {
    "name": "Holistics",
    "plan": "",
    "role": "mention",
-   "quote": "ThoughtSpot / Hex / Holistics — priced at roughly $25–$50/user/month"
+   "quote": "**ThoughtSpot / Hex / Holistics** — priced at roughly"
+  },
+  {
+   "name": "Omni",
+   "plan": "",
+   "role": "mention",
+   "quote": "Quote-only vendors (Looker, Sigma, Omni, Tableau Cloud+/Tableau+)"
   },
   {
    "name": "Microsoft Fabric",
-   "plan": "F2",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "I am not recommending \"Microsoft Fabric\" as a product or a capacity purchase"
+  },
+  {
+   "name": "Power BI Embedded",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Not selected: Premium Per User, Fabric capacity (F SKUs), Power BI Embedded."
+  },
+  {
+   "name": "Microsoft 365",
+   "plan": "E5",
    "role": "mention",
-   "quote": "the fix is PPU seats or an F2 capacity (~$156 reserved / ~$263 pay-as-you-go)"
+   "quote": "whether anyone already holds **Microsoft 365 E5 / Office 365 E5**, which includes a Pro license"
+  },
+  {
+   "name": "Snowflake",
+   "plan": "",
+   "role": "example",
+   "quote": "Power BI connects to Snowflake, BigQuery, Redshift, Databricks, Postgres"
+  },
+  {
+   "name": "BigQuery",
+   "plan": "",
+   "role": "example",
+   "quote": "Power BI connects to Snowflake, BigQuery, Redshift, Databricks, Postgres"
+  },
+  {
+   "name": "Redshift",
+   "plan": "",
+   "role": "example",
+   "quote": "Power BI connects to Snowflake, BigQuery, Redshift, Databricks, Postgres"
+  },
+  {
+   "name": "Databricks",
+   "plan": "",
+   "role": "example",
+   "quote": "Power BI connects to Snowflake, BigQuery, Redshift, Databricks, Postgres"
+  },
+  {
+   "name": "Postgres",
+   "plan": "",
+   "role": "example",
+   "quote": "Power BI connects to Snowflake, BigQuery, Redshift, Databricks, Postgres"
   },
   {
    "name": "dbt",
    "plan": "",
    "role": "mention",
-   "quote": "dbt or warehouse-side modeling (views/marts): shapes and tests the tables the BI tool reads."
+   "quote": "**dbt or warehouse-side modeling (views/marts):**"
   },
   {
    "name": "Google Looker Studio",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Google Looker Studio / free tiers — free viewers, but no governed semantic layer, no centralized RLS, no certified-content model; it does not meet the brief"
-  },
-  {
-   "name": "Metabase",
-   "plan": "OSS",
-   "role": "avoid_here",
-   "quote": "Self-hosted open source (Metabase OSS, Apache Superset, Lightdash OSS) — the license is free, the total cost is your ops and security time"
+   "quote": "**Google Looker Studio / free tiers** — free viewers, but no governed semantic layer"
   },
   {
    "name": "Apache Superset",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Self-hosted open source (Metabase OSS, Apache Superset, Lightdash OSS) — the license is free, the total cost is your ops and security time"
+   "quote": "Self-hosted open source (Metabase OSS, Apache Superset, Lightdash OSS)"
   },
   {
    "name": "Domo",
    "plan": "",
    "role": "mention",
-   "quote": "Domo, Sisense, MicroStrategy, ThoughtSpot Enterprise, Qlik — not selected or evaluated here at list price for this seat count"
+   "quote": "**Domo, Sisense, MicroStrategy, ThoughtSpot Enterprise, Qlik** — not selected or evaluated here"
   },
   {
    "name": "Sisense",
    "plan": "",
    "role": "mention",
-   "quote": "Domo, Sisense, MicroStrategy, ThoughtSpot Enterprise, Qlik — not selected or evaluated here at list price for this seat count"
+   "quote": "**Domo, Sisense, MicroStrategy, ThoughtSpot Enterprise, Qlik** — not selected or evaluated here"
   },
   {
    "name": "MicroStrategy",
    "plan": "",
    "role": "mention",
-   "quote": "Domo, Sisense, MicroStrategy, ThoughtSpot Enterprise, Qlik — not selected or evaluated here at list price for this seat count"
+   "quote": "**Domo, Sisense, MicroStrategy, ThoughtSpot Enterprise, Qlik** — not selected or evaluated here"
   },
   {
    "name": "Qlik",
    "plan": "",
    "role": "mention",
-   "quote": "Domo, Sisense, MicroStrategy, ThoughtSpot Enterprise, Qlik — not selected or evaluated here at list price for this seat count"
+   "quote": "**Domo, Sisense, MicroStrategy, ThoughtSpot Enterprise, Qlik** — not selected or evaluated here"
   }
  ],
  "dropped": []

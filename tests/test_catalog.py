@@ -91,7 +91,7 @@ class Schedule(unittest.TestCase):
             job["path"].parent.mkdir(parents=True, exist_ok=True)
             catalog.save(job["path"], {
                 "answer_hash": aeo.sha(job["answer"]["answer"]), "valid": True,
-                "extract_prompt": aeo.sha(catalog.EXTRACT + aeo.EXTRACT_VERSION),
+                "extract_prompt": aeo.sha(catalog.EXTRACT + aeo.EXTRACT_VERSION), "extract_model": job["reader"]["id"],
                 "products": [{"name": "E2B", "role": "first", "quote": "Use E2B."},
                              {"name": "Modal", "role": "alternative", "quote": "Modal is an alternative."}]})
 

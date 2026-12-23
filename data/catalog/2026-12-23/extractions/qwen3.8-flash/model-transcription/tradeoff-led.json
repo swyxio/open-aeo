@@ -1,78 +1,90 @@
 {
  "answer_hash": "977f925abbd8521f",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000277,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Canary (NeMo Speech AED family)",
-   "plan": "nvidia/canary-1b-v2",
+   "name": "nvidia/canary-1b-v2",
+   "plan": "",
    "role": "first",
-   "quote": "Transcription model (primary choice) | Canary (NeMo Speech AED family) | `nvidia/canary-1b-v2`"
+   "quote": "`nvidia/canary-1b-v2` | NVIDIA | Yes (public HF repo)"
   },
   {
-   "name": "WhisperX",
-   "plan": "m-bain/whisperX",
-   "role": "mention",
-   "quote": "Glue: turn↔word join | your code, or reuse WhisperX's `assign_word_speakers` logic"
+   "name": "nvidia/parakeet-tdt-0.6b-v3",
+   "plan": "",
+   "role": "alternative",
+   "quote": "`parakeet-tdt-0.6b-v3` is documented as the same language set"
   },
   {
-   "name": "Cohere Transcribe 2",
-   "plan": "CohereLabs/cohere-transcribe-2.0",
-   "role": "mention",
-   "quote": "Preferred candidate I could *not* fully verify"
+   "name": "CohereLabs/cohere-transcribe-2.0",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**`CohereLabs/cohere-transcribe-2.0`** (and `cohere-transcribe-2.0-nano`, 450M)"
   },
   {
-   "name": "Cohere Transcribe 2 Nano",
-   "plan": "cohere-transcribe-2.0-nano",
-   "role": "mention",
-   "quote": "(and `cohere-transcribe-2.0-nano`, 450M)"
+   "name": "openai/whisper-large-v3",
+   "plan": "",
+   "role": "alternative",
+   "quote": "`openai/whisper-large-v3`** (multilingual, 1.55B params, OpenAI)"
   },
   {
-   "name": "Whisper Large v3 Turbo",
-   "plan": "whisper-large-v3-turbo",
-   "role": "avoid_here",
-   "quote": "is the tempting-but-worse option"
-  },
-  {
-   "name": "Sortformer",
+   "name": "pyannote/speaker-diarization-community-1",
    "plan": "",
    "role": "mention",
-   "quote": "NVIDIA's `Sortformer`, which the NGC Parakeet collection page lists as bundled in those NIM containers"
+   "quote": "`pyannote/speaker-diarization-community-1` | pyannote / pyannoteAI | Yes, gated"
   },
   {
-   "name": "canary-qwen-2.5b",
-   "plan": "nvidia/canary-qwen-2.5b",
-   "role": "avoid_here",
-   "quote": "Wrong choice for Spanish despite the family name"
-  },
-  {
-   "name": "ElevenLabs Scribe v3",
-   "plan": "",
-   "role": "example",
-   "quote": "Hosted API brands appearing in leaderboard rows or vendor pages (ElevenLabs Scribe v3"
-  },
-  {
-   "name": "Mistral Voxtral Mini Transcribe 3",
-   "plan": "",
-   "role": "example",
-   "quote": "Mistral Voxtral Mini Transcribe 3"
-  },
-  {
-   "name": "Microsoft MAI-Transcribe-2",
-   "plan": "",
-   "role": "example",
-   "quote": "Microsoft MAI‑Transcribe‑2"
-  },
-  {
-   "name": "Nemotron-3.5-Transcribe-30B-A4B",
+   "name": "m-bain/whisperX",
    "plan": "",
    "role": "mention",
-   "quote": "NVIDIA Nemotron‑3.5‑Transcribe‑30B‑A4B"
+   "quote": "or reuse WhisperX's `assign_word_speakers` logic"
+  },
+  {
+   "name": "facebook/wav2vec2-base-10k-voxpopuli-es",
+   "plan": "",
+   "role": "mention",
+   "quote": "`es`: `VOXPOPULI_ASR_BASE_10K_ES` / `facebook/wav2vec2-base-10k-voxpopuli-es`"
+  },
+  {
+   "name": "BSC-LT/whisper-large-v3-LoS",
+   "plan": "",
+   "role": "mention",
+   "quote": "`BSC-LT/whisper-large-v3-LoS` against Canary on your own calls"
+  },
+  {
+   "name": "NeMo Forced Aligner",
+   "plan": "",
+   "role": "mention",
+   "quote": "via the NeMo Forced Aligner (Viterbi)"
+  },
+  {
+   "name": "NeMo",
+   "plan": "",
+   "role": "mention",
+   "quote": "NeMo is the toolkit, not a"
+  },
+  {
+   "name": "NVIDIA Nemotron-3.5-Transcribe-30B-A4B",
+   "plan": "",
+   "role": "mention",
+   "quote": "**NVIDIA Nemotron‑3.5‑Transcribe‑30B‑A4B** (appears as a strong multilingual row"
+  },
+  {
+   "name": "NVIDIA Sortformer",
+   "plan": "",
+   "role": "mention",
+   "quote": "NVIDIA's `Sortformer`, which the NGC Parakeet collection page lists as bundled"
+  },
+  {
+   "name": "gpt-transcribe",
+   "plan": "",
+   "role": "mention",
+   "quote": "`gpt-transcribe` (OpenAI's recommended current model) supports neither"
   },
   {
    "name": "NVIDIA NIM",
@@ -81,53 +93,53 @@
    "quote": "NVIDIA NIM / NGC containers for Parakeet/Canary"
   },
   {
+   "name": "Hugging Face Hub",
+   "plan": "",
+   "role": "mention",
+   "quote": "Hugging Face Hub for weight download plus your own compute"
+  },
+  {
    "name": "pyannoteAI cloud",
    "plan": "",
    "role": "mention",
-   "quote": "pyannoteAI cloud for hosted community‑1 or premium diarization"
+   "quote": "pyannoteAI cloud for hosted community"
   },
   {
    "name": "AWS Deep Learning Containers WhisperX image",
    "plan": "",
    "role": "mention",
    "quote": "AWS Deep Learning Containers' WhisperX image"
-  }
- ],
- "dropped": [
-  {
-   "name": "Parakeet-TDT",
-   "plan": "nvidia/parakeet-tdt-0.6b-v3",
-   "role": "alternative",
-   "quote": "Transcription model, lighter/cheaper same-role variant | Parakeet-TDT | `nvidia/parakeet-tdt-0.6b-v3`",
-   "why": "quote not found in answer"
   },
   {
-   "name": "pyannote.audio diarization pipeline",
-   "plan": "pyannote/speaker-diarization-community-1",
-   "role": "mention",
-   "quote": "Speaker-distinction component (not a transcription model) | pyannote.audio diarization pipeline",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Whisper Large v3",
-   "plan": "openai/whisper-large-v3",
-   "role": "alternative",
-   "quote": "Same-role alternative I would actually consider (co-primary if you want maximum ecosystem)",
-   "why": "quote not found in answer"
+   "name": "whisper-large-v3-turbo",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**`whisper-large-v3-turbo`** (809M, pruned decoder, 4 layers vs 32)"
   },
   {
    "name": "gpt-4o-transcribe-diarize",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Rejected as primary for a service with a multi-year horizon",
-   "why": "quote not found in answer"
+   "quote": "**`gpt-4o-transcribe-diarize` (OpenAI API)**"
   },
   {
-   "name": "whisper-large-v3-LoS",
-   "plan": "BSC-LT/whisper-large-v3-LoS",
-   "role": "mention",
-   "quote": "Spanish fine-tunes such as `BSC-LT/whisper-large-v3-LoS`",
-   "why": "quote not found in answer"
+   "name": "nvidia/canary-qwen-2.5b",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**`nvidia/canary-qwen-2.5b`** — NVIDIA's own checkpoint table lists it"
+  },
+  {
+   "name": "ElevenLabs Scribe v3",
+   "plan": "",
+   "role": "example",
+   "quote": "ElevenLabs Scribe v3, Mistral Voxtral Mini Transcribe 3"
+  },
+  {
+   "name": "Mistral Voxtral Mini Transcribe 3",
+   "plan": "",
+   "role": "example",
+   "quote": "ElevenLabs Scribe v3, Mistral Voxtral Mini Transcribe 3"
   }
- ]
+ ],
+ "dropped": []
 }

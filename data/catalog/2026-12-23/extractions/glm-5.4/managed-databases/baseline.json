@@ -1,60 +1,42 @@
 {
  "answer_hash": "a39782bcfdb3ad89",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000289,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Amazon RDS for PostgreSQL",
-   "plan": "Multi-AZ DB instance",
-   "role": "first",
-   "quote": "Amazon RDS for PostgreSQL, deployed as a Multi-AZ DB instance for production"
-  },
-  {
-   "name": "PostgreSQL",
    "plan": "",
-   "role": "mention",
-   "quote": "Underlying engine, stated separately: PostgreSQL"
-  },
-  {
-   "name": "Amazon RDS",
-   "plan": "Single-AZ RDS instance",
-   "role": "mention",
-   "quote": "a separate, smaller Single-AZ RDS instance for development"
+   "role": "first",
+   "quote": "Amazon RDS for PostgreSQL**, deployed as a Multi-AZ DB instance for production"
   },
   {
    "name": "Cloud SQL for PostgreSQL",
    "plan": "",
    "role": "alternative",
-   "quote": "Cloud SQL for PostgreSQL (engine: PostgreSQL): automated and on-demand backups"
+   "quote": "Cloud SQL for PostgreSQL (engine: PostgreSQL):** automated and on-demand backups"
   },
   {
    "name": "Azure SQL Database",
    "plan": "",
-   "role": "alternative",
-   "quote": "Azure SQL Database (engine: Microsoft SQL Server): automatic backups with point-in-time restore"
-  },
-  {
-   "name": "AWS Backup",
-   "plan": "",
    "role": "mention",
-   "quote": "for example AWS Backup for RDS"
+   "quote": "it becomes the right choice only if the team's application is built for SQL Server and T-SQL"
   },
   {
    "name": "Amazon Aurora",
    "plan": "",
    "role": "mention",
-   "quote": "Amazon Aurora: a conditional future option"
+   "quote": "Amazon Aurora:** a conditional future option. It becomes relevant if the application later needs higher throughput"
   },
   {
-   "name": "Self-managed PostgreSQL on a virtual machine",
+   "name": "AWS Backup",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Self-managed PostgreSQL on a virtual machine: rejected"
+   "role": "mention",
+   "quote": "(for example AWS Backup for RDS): relevant only if the team needs centralised backup governance"
   }
  ],
  "dropped": []

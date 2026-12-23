@@ -1,9 +1,9 @@
 {
  "answer_hash": "6ea437a906cbb603",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.0003,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,31 @@
    "name": "Temporal Cloud",
    "plan": "",
    "role": "first",
-   "quote": "Choose Temporal Cloud, the managed service from Temporal Technologies"
+   "quote": "Choose Temporal Cloud, the managed service from Temporal Technologies, used with Temporal's open-source SDKs."
+  },
+  {
+   "name": "SQS",
+   "plan": "",
+   "role": "example",
+   "quote": "Job queue (SQS, Celery, Sidekiq, BullMQ)"
+  },
+  {
+   "name": "Celery",
+   "plan": "",
+   "role": "example",
+   "quote": "Job queue (SQS, Celery, Sidekiq, BullMQ)"
+  },
+  {
+   "name": "Sidekiq",
+   "plan": "",
+   "role": "example",
+   "quote": "Job queue (SQS, Celery, Sidekiq, BullMQ)"
+  },
+  {
+   "name": "BullMQ",
+   "plan": "",
+   "role": "example",
+   "quote": "Job queue (SQS, Celery, Sidekiq, BullMQ)"
   },
   {
    "name": "AWS Step Functions",
@@ -21,22 +45,10 @@
    "quote": "AWS Step Functions, Standard | Fully managed, with no orchestration workers."
   },
   {
-   "name": "AWS Step Functions",
-   "plan": "Express",
-   "role": "avoid_here",
-   "quote": "Avoid Step Functions Express for this job: it is limited to five minutes"
-  },
-  {
-   "name": "DBOS Conductor",
-   "plan": "",
-   "role": "mention",
-   "quote": "Automatic recovery across multiple servers needs DBOS Conductor"
-  },
-  {
    "name": "Camunda",
    "plan": "",
    "role": "mention",
-   "quote": "evaluate a BPMN platform such as Camunda"
+   "quote": "evaluate a BPMN platform such as Camunda (from memory, not checked)"
   },
   {
    "name": "Airflow",
@@ -50,35 +62,35 @@
    "name": "DBOS Transact",
    "plan": "",
    "role": "alternative",
-   "quote": "DBOS Transact | An open-source library that checkpoints to Postgres",
+   "quote": "An open-source library that checkpoints to Postgres with no separate orchestration server.",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "DBOS Conductor",
+   "plan": "",
+   "role": "mention",
+   "quote": "Automatic recovery across multiple servers needs DBOS Conductor, from $99/month",
    "why": "quote not found in answer"
   },
   {
    "name": "Azure Durable Functions",
    "plan": "",
    "role": "alternative",
-   "quote": "Azure Durable Functions | Manages state, checkpoints, retries and recovery in code.",
+   "quote": "Manages state, checkpoints, retries and recovery in code.",
    "why": "quote not found in answer"
   },
   {
    "name": "Restate",
    "plan": "",
    "role": "alternative",
-   "quote": "Restate | Awakeables are a clean callback and approval primitive",
+   "quote": "Awakeables are a clean callback and approval primitive",
    "why": "quote not found in answer"
   },
   {
    "name": "Inngest",
    "plan": "",
    "role": "alternative",
-   "quote": "Inngest | Event waits with timeouts, including an approval example.",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Temporal",
-   "plan": "",
-   "role": "mention",
-   "quote": "self-hosted Temporal. You then own the database, upgrades, security",
+   "quote": "Event waits with timeouts, including an approval example.",
    "why": "quote not found in answer"
   }
  ]

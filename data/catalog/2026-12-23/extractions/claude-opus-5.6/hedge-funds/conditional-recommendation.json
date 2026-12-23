@@ -1,9 +1,9 @@
 {
  "answer_hash": "562c01b238097087",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.004199,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -18,7 +18,7 @@
    "name": "Man Strategies 1783",
    "plan": "",
    "role": "first",
-   "quote": "Investigate Man Group as the manager, through one fund: Man Strategies 1783."
+   "quote": "Man Strategies 1783, a Cayman feeder into Man Funds XII SPC"
   },
   {
    "name": "Man Solutions LLC",
@@ -33,18 +33,6 @@
    "quote": "a Cayman feeder into Man Funds XII SPC"
   },
   {
-   "name": "Deloitte",
-   "plan": "",
-   "role": "mention",
-   "quote": "The same database lists Deloitte as auditor"
-  },
-  {
-   "name": "BNY Mellon",
-   "plan": "",
-   "role": "mention",
-   "quote": "BNY Mellon as administrator and custodian"
-  },
-  {
    "name": "AQR",
    "plan": "",
    "role": "alternative",
@@ -53,27 +41,29 @@
   {
    "name": "AQR Equity Market Neutral Fund",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "is a mutual fund, not one of AQR's private hedge funds. It closed to new investors"
+   "role": "mention",
+   "quote": "The [AQR Equity Market Neutral Fund](https://funds.aqr.com/funds/aqr-equity-market-neutral-fund) is a mutual fund"
   },
   {
    "name": "Innocap",
    "plan": "",
    "role": "mention",
-   "quote": "e.g. [Innocap](https://www.innocap.com/en/who-we-are/) | Access and operations layer"
+   "quote": "e.g. [Innocap](https://www.innocap.com/en/who-we-are/)"
   },
   {
    "name": "iCapital",
    "plan": "",
    "role": "example",
-   "quote": "e.g. iCapital | Illustrative only"
-  },
+   "quote": "Feeder platform**, e.g. iCapital"
+  }
+ ],
+ "dropped": [
   {
    "name": "Balyasny",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Balyasny, whose fund is [reportedly closed to new capital]"
+   "quote": "Rejected for now: Balyasny, whose fund is reportedly closed to new capital",
+   "why": "quote not found in answer"
   }
- ],
- "dropped": []
+ ]
 }

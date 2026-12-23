@@ -1,9 +1,9 @@
 {
  "answer_hash": "d3cf607030cdee0a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000825,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,25 +12,25 @@
    "name": "Cloudflare R2",
    "plan": "",
    "role": "first",
-   "quote": "Primary: Cloudflare R2 object storage, used as the durable bucket store"
+   "quote": "Cloudflare R2 object storage, used as the durable bucket store"
   },
   {
    "name": "Amazon S3",
    "plan": "",
    "role": "alternative",
-   "quote": "Co-primary if you already operate AWS or need S3-specific governance: Amazon S3 + presigned URLs + lifecycle rules"
+   "quote": "Co-primary if you already operate AWS or need S3-specific governance: Amazon S3"
+  },
+  {
+   "name": "Amazon CloudFront",
+   "plan": "",
+   "role": "mention",
+   "quote": "fronted by CloudFront when download volume is real"
   },
   {
    "name": "Cloudflare Workers",
    "plan": "",
    "role": "mention",
    "quote": "a Worker-fronted authenticated read path"
-  },
-  {
-   "name": "CloudFront",
-   "plan": "",
-   "role": "mention",
-   "quote": "fronted by CloudFront when download volume is real"
   },
   {
    "name": "Backblaze B2",
@@ -47,56 +47,80 @@
   {
    "name": "Vercel Blob",
    "plan": "",
-   "role": "mention",
-   "quote": "Vercel Blob (private store) — only if the app is Vercel-hosted."
+   "role": "avoid_here",
+   "quote": "I could not verify automatic lifecycle deletion/expiration for Vercel Blob in this session"
   },
   {
    "name": "Uppy",
    "plan": "",
    "role": "mention",
-   "quote": "Upload widget / client: Uppy (S3 multipart or tus), Dropzone, FilePond."
+   "quote": "Uppy (S3 multipart or tus), Dropzone, FilePond"
   },
   {
    "name": "Dropzone",
    "plan": "",
    "role": "mention",
-   "quote": "Upload widget / client: Uppy (S3 multipart or tus), Dropzone, FilePond."
+   "quote": "Uppy (S3 multipart or tus), Dropzone, FilePond"
   },
   {
    "name": "FilePond",
    "plan": "",
    "role": "mention",
-   "quote": "Upload widget / client: Uppy (S3 multipart or tus), Dropzone, FilePond."
+   "quote": "Uppy (S3 multipart or tus), Dropzone, FilePond"
   },
   {
-   "name": "Cloudflare Image Resizing",
+   "name": "UploadThing",
    "plan": "",
-   "role": "mention",
-   "quote": "Media transformation: Cloudflare Image Resizing/Images, imgix, or self-hosted imgproxy/Sharp."
+   "role": "example",
+   "quote": "hosted upload-widget products (UploadThing-style, Filestack, Cloudinary) often bundle their own storage and DAM"
+  },
+  {
+   "name": "Filestack",
+   "plan": "",
+   "role": "example",
+   "quote": "hosted upload-widget products (UploadThing-style, Filestack, Cloudinary) often bundle their own storage and DAM"
+  },
+  {
+   "name": "Cloudinary",
+   "plan": "",
+   "role": "example",
+   "quote": "hosted upload-widget products (UploadThing-style, Filestack, Cloudinary) often bundle their own storage and DAM"
+  },
+  {
+   "name": "Cloudflare Images",
+   "plan": "",
+   "role": "example",
+   "quote": "Media transformation: Cloudflare Image Resizing/Images, imgix, or self-hosted imgproxy/Sharp"
   },
   {
    "name": "imgix",
    "plan": "",
-   "role": "mention",
-   "quote": "Media transformation: Cloudflare Image Resizing/Images, imgix, or self-hosted imgproxy/Sharp."
+   "role": "example",
+   "quote": "Media transformation: Cloudflare Image Resizing/Images, imgix, or self-hosted imgproxy/Sharp"
   },
   {
    "name": "imgproxy",
    "plan": "",
-   "role": "mention",
-   "quote": "Media transformation: Cloudflare Image Resizing/Images, imgix, or self-hosted imgproxy/Sharp."
+   "role": "example",
+   "quote": "Media transformation: Cloudflare Image Resizing/Images, imgix, or self-hosted imgproxy/Sharp"
   },
   {
    "name": "Sharp",
    "plan": "",
-   "role": "mention",
-   "quote": "Media transformation: Cloudflare Image Resizing/Images, imgix, or self-hosted imgproxy/Sharp."
+   "role": "example",
+   "quote": "Media transformation: Cloudflare Image Resizing/Images, imgix, or self-hosted imgproxy/Sharp"
   },
   {
    "name": "Cloudflare CDN",
    "plan": "",
    "role": "mention",
-   "quote": "Delivery network: Cloudflare CDN in front of a custom domain with the Worker auth gate"
+   "quote": "Cloudflare CDN in front of a custom domain with the Worker auth gate"
+  },
+  {
+   "name": "Cloudflare WAF HMAC validation",
+   "plan": "",
+   "role": "mention",
+   "quote": "use the WAF HMAC validation feature, which Cloudflare states"
   },
   {
    "name": "Netlify Blobs",
@@ -111,16 +135,10 @@
    "quote": "Durable Objects are a state/coordination primitive, not a bucket store"
   },
   {
-   "name": "S3 Glacier",
+   "name": "S3 Glacier / Deep Archive",
    "plan": "",
    "role": "avoid_here",
-   "quote": "relevant only as a lifecycle destination for archive retention, not as the upload target"
-  },
-  {
-   "name": "S3 Deep Archive",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "relevant only as a lifecycle destination for archive retention, not as the upload target"
+   "quote": "S3 Glacier / Deep Archive: relevant only as a lifecycle"
   }
  ],
  "dropped": []

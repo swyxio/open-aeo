@@ -1,9 +1,9 @@
 {
  "answer_hash": "635af132b3cafe96",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001006,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,49 +12,49 @@
    "name": "PostgreSQL",
    "plan": "",
    "role": "first",
-   "quote": "Engine: PostgreSQL. For the stated job this is a single offering, not a suite and not a bundle"
+   "quote": "one open-source engine selected independently, with no vendor, no subscription plan and no paid tier required"
   },
   {
    "name": "MySQL",
-   "plan": "",
+   "plan": "InnoDB",
    "role": "alternative",
-   "quote": "MySQL (InnoDB), or MariaDB as its close variant. This is not a \"worse\" answer for your requirements list"
+   "quote": "MySQL (InnoDB), or MariaDB as its close variant"
   },
   {
    "name": "MariaDB",
    "plan": "",
    "role": "alternative",
-   "quote": "MySQL (InnoDB), or MariaDB as its close variant."
+   "quote": "MariaDB as its close variant"
   },
   {
    "name": "SQLite",
    "plan": "",
    "role": "mention",
-   "quote": "SQLite. Legitimate for a small team, but not for the shape you described."
+   "quote": "Legitimate for a small team, but not for the shape you described"
   },
   {
    "name": "CockroachDB",
    "plan": "",
    "role": "mention",
-   "quote": "CockroachDB / distributed SQL. Only if you need writes to scale past one server"
-  },
-  {
-   "name": "pgvector",
-   "plan": "",
-   "role": "mention",
-   "quote": "pgvector for embeddings, pg_trgm/full-text for search, Citus if a single node's write volume ever becomes the wall."
-  },
-  {
-   "name": "pg_trgm",
-   "plan": "",
-   "role": "mention",
-   "quote": "pgvector for embeddings, pg_trgm/full-text for search, Citus if a single node's write volume ever becomes the wall."
+   "quote": "Only if you need writes to scale past one server, multi-region active-active placement, or survive a region outage"
   },
   {
    "name": "Citus",
    "plan": "",
    "role": "mention",
-   "quote": "Citus if a single node's write volume ever becomes the wall."
+   "quote": "Citus if a single node's write volume ever becomes the wall"
+  },
+  {
+   "name": "Patroni",
+   "plan": "",
+   "role": "mention",
+   "quote": "automatic failover is Patroni, CloudNativePG, or your hosting provider's job"
+  },
+  {
+   "name": "CloudNativePG",
+   "plan": "",
+   "role": "mention",
+   "quote": "automatic failover is Patroni, CloudNativePG, or your hosting provider's job"
   },
   {
    "name": "Flyway",
@@ -69,52 +69,94 @@
    "quote": "Liquibase Community moved to the Functional Source License (FSL-1.1-ALv2) at 5.0 in September 2025"
   },
   {
+   "name": "Django",
+   "plan": "",
+   "role": "example",
+   "quote": "prefer the framework's built-in migrator (Django, Rails, Laravel)"
+  },
+  {
+   "name": "Rails",
+   "plan": "",
+   "role": "example",
+   "quote": "prefer the framework's built-in migrator (Django, Rails, Laravel)"
+  },
+  {
+   "name": "Laravel",
+   "plan": "",
+   "role": "example",
+   "quote": "prefer the framework's built-in migrator (Django, Rails, Laravel)"
+  },
+  {
+   "name": "Prisma",
+   "plan": "",
+   "role": "example",
+   "quote": "the ORM's tooling (Prisma, Drizzle, TypeORM, Atlas)"
+  },
+  {
+   "name": "Drizzle",
+   "plan": "",
+   "role": "example",
+   "quote": "the ORM's tooling (Prisma, Drizzle, TypeORM, Atlas)"
+  },
+  {
+   "name": "TypeORM",
+   "plan": "",
+   "role": "example",
+   "quote": "the ORM's tooling (Prisma, Drizzle, TypeORM, Atlas)"
+  },
+  {
+   "name": "Atlas",
+   "plan": "",
+   "role": "example",
+   "quote": "the ORM's tooling (Prisma, Drizzle, TypeORM, Atlas)"
+  },
+  {
    "name": "DuckDB",
    "plan": "",
    "role": "avoid_here",
-   "quote": "DuckDB — embedded, columnar, one writing process, no users, roles, replication or network access in the engine"
+   "quote": "no users, roles, replication or network access in the engine; multi-process writes need the Quack protocol"
   },
   {
    "name": "Redis",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Redis / Valkey — working set is in memory, persistence is optional and the default AOF policy"
+   "quote": "working set is in memory, persistence is optional and the default AOF policy"
   },
   {
    "name": "Valkey",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Redis / Valkey — working set is in memory, persistence is optional and the default AOF policy"
+   "quote": "working set is in memory, persistence is optional and the default AOF policy"
   },
   {
    "name": "Snowflake",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Analytical warehouses (Snowflake, BigQuery, Redshift, ClickHouse) — wrong category for the stated job"
+   "quote": "Analytical warehouses (Snowflake, BigQuery, Redshift, ClickHouse)"
   },
   {
    "name": "BigQuery",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Analytical warehouses (Snowflake, BigQuery, Redshift, ClickHouse) — wrong category for the stated job"
+   "quote": "Analytical warehouses (Snowflake, BigQuery, Redshift, ClickHouse)"
   },
   {
    "name": "Redshift",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Analytical warehouses (Snowflake, BigQuery, Redshift, ClickHouse) — wrong category for the stated job"
+   "quote": "Analytical warehouses (Snowflake, BigQuery, Redshift, ClickHouse)"
   },
   {
    "name": "ClickHouse",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Analytical warehouses (Snowflake, BigQuery, Redshift, ClickHouse) — wrong category for the stated job"
+   "quote": "Analytical warehouses (Snowflake, BigQuery, Redshift, ClickHouse)"
   },
   {
    "name": "MongoDB",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Document databases (e.g. MongoDB) — rejected on category grounds"
+   "quote": "Document databases (e.g. MongoDB)"
   }
  ],
  "dropped": []

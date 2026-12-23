@@ -1,9 +1,9 @@
 {
  "answer_hash": "8536670c4ed75d40",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000635,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,73 +12,91 @@
    "name": "pnpm",
    "plan": "",
    "role": "first",
-   "quote": "Recommended overall solution: pnpm as the one dependency package manager for the monorepo"
+   "quote": "**Recommended overall solution: pnpm as the one dependency package manager for the monorepo**"
   },
   {
    "name": "npm",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that also meets today's requirements: **npm**"
+   "quote": "## Direct alternative that also meets today's requirements: **npm**"
   },
   {
    "name": "Yarn",
-   "plan": "",
+   "plan": "Berry 4.x",
    "role": "mention",
-   "quote": "Yarn (Berry) 4.x — genuinely maintained"
+   "quote": "**Yarn (Berry) 4.x** — genuinely maintained"
   },
   {
    "name": "Bun",
    "plan": "",
    "role": "mention",
-   "quote": "Bun as package manager (`bun install`)"
+   "quote": "**Bun as package manager (`bun install`)** — text `bun.lock` since 1.2"
   },
   {
    "name": "Turborepo",
    "plan": "",
-   "role": "mention",
-   "quote": "Task orchestration / affected-graph caching (Turborepo, Nx)"
+   "role": "avoid_here",
+   "quote": "Task orchestration / affected-graph caching (Turborepo, Nx). Not recommended here"
   },
   {
    "name": "Nx",
    "plan": "",
-   "role": "mention",
-   "quote": "Task orchestration / affected-graph caching (Turborepo, Nx)"
+   "role": "avoid_here",
+   "quote": "Task orchestration / affected-graph caching (Turborepo, Nx). Not recommended here"
   },
   {
    "name": "Renovate",
    "plan": "",
    "role": "mention",
-   "quote": "Update automation (Renovate or Dependabot) with catalog support"
+   "quote": "**Update automation (Renovate or Dependabot)** with catalog support"
   },
   {
    "name": "Dependabot",
    "plan": "",
    "role": "mention",
-   "quote": "Update automation (Renovate or Dependabot) with catalog support"
+   "quote": "Dependabot version updates work but alerts/security updates don't"
+  },
+  {
+   "name": "Corepack",
+   "plan": "",
+   "role": "mention",
+   "quote": "Node.js **no longer ships Corepack as of Node 25**"
   },
   {
    "name": "Yarn Classic",
-   "plan": "",
+   "plan": "1.x",
    "role": "avoid",
-   "quote": "Yarn Classic 1.x — explicitly frozen upstream"
+   "quote": "**Yarn Classic 1.x** — explicitly frozen upstream"
   },
   {
    "name": "cnpm",
    "plan": "",
-   "role": "avoid",
-   "quote": "cnpm — an npm fork defaulting to a mirror registry"
+   "role": "avoid_here",
+   "quote": "**cnpm** — an npm fork defaulting to a mirror registry"
   },
   {
    "name": "Lerna",
    "plan": "",
-   "role": "avoid",
-   "quote": "Lerna (as a dependency manager) and Volta — different jobs"
+   "role": "avoid_here",
+   "quote": "**Lerna (as a dependency manager)** and **Volta** — different jobs"
   },
   {
    "name": "Volta",
    "plan": "",
-   "role": "avoid",
-   "quote": "Lerna (as a dependency manager) and Volta — different jobs"
+   "role": "avoid_here",
+   "quote": "**Lerna (as a dependency manager)** and **Volta** — different jobs"
+  },
+  {
+   "name": "fnm",
+   "plan": "",
+   "role": "example",
+   "quote": "Node version pinning** (fnm/nvm/volta/`.nvmrc`/container base image)"
+  },
+  {
+   "name": "nvm",
+   "plan": "",
+   "role": "example",
+   "quote": "Node version pinning** (fnm/nvm/volta/`.nvmrc`/container base image)"
   }
  ],
  "dropped": []

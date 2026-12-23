@@ -1,9 +1,9 @@
 {
  "answer_hash": "cee251fb3364806d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000639,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,85 +12,61 @@
    "name": "Deepgram nova-3",
    "plan": "",
    "role": "first",
-   "quote": "Underlying Transcription Model (primary role): Deepgram `nova-3`"
+   "quote": "Underlying Transcription Model (primary role):** **Deepgram `nova-3`**"
   },
   {
    "name": "Deepgram Diarization",
    "plan": "",
    "role": "mention",
-   "quote": "Complementary Speaker-Diarization Component (required for speaker distinctions): Deepgram Diarization"
+   "quote": "This is a **complementary diarization component**, not an alternative transcription model."
   },
   {
-   "name": "Deepgram",
+   "name": "Deepgram API",
    "plan": "",
    "role": "mention",
-   "quote": "Provider: Deepgram (managed API), or authorized channels such as AWS Marketplace"
+   "quote": "**Provider:** **Deepgram** (managed API)"
   },
   {
-   "name": "AWS Marketplace",
+   "name": "AWS Marketplace / Amazon SageMaker",
    "plan": "",
    "role": "mention",
-   "quote": "authorized channels such as AWS Marketplace / Amazon SageMaker"
+   "quote": "authorized channels such as **AWS Marketplace / Amazon SageMaker**"
   },
   {
-   "name": "Amazon SageMaker",
+   "name": "scribe_v3",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**ElevenLabs `scribe_v3` (Proprietary)**"
+  },
+  {
+   "name": "universal-3-pro",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**AssemblyAI `universal-3-pro` (or `universal-2`) (Proprietary)**"
+  },
+  {
+   "name": "gpt-4o-transcribe-diarize",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**OpenAI `gpt-4o-transcribe-diarize` (Proprietary — Conditional on Timestamp Granularity)**"
+  },
+  {
+   "name": "nvidia/parakeet-tdt-0.6b-v3",
    "plan": "",
    "role": "mention",
-   "quote": "authorized channels such as AWS Marketplace / Amazon SageMaker"
-  },
-  {
-   "name": "ElevenLabs scribe_v3",
-   "plan": "",
-   "role": "alternative",
-   "quote": "ElevenLabs `scribe_v3` (Proprietary)"
-  },
-  {
-   "name": "AssemblyAI universal-3-pro",
-   "plan": "",
-   "role": "alternative",
-   "quote": "AssemblyAI `universal-3-pro` (or `universal-2`) (Proprietary)"
-  },
-  {
-   "name": "AssemblyAI universal-2",
-   "plan": "",
-   "role": "alternative",
-   "quote": "AssemblyAI `universal-3-pro` (or `universal-2`) (Proprietary)"
-  },
-  {
-   "name": "OpenAI gpt-4o-transcribe-diarize",
-   "plan": "",
-   "role": "alternative",
-   "quote": "OpenAI `gpt-4o-transcribe-diarize` (Proprietary — Conditional on Timestamp Granularity)"
-  },
-  {
-   "name": "NVIDIA nvidia/parakeet-tdt-0.6b-v3",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Transcription + native word timestamps: NVIDIA `nvidia/parakeet-tdt-0.6b-v3`"
+   "quote": "**NVIDIA `nvidia/parakeet-tdt-0.6b-v3`**"
   },
   {
    "name": "pyannote/speaker-diarization-3.1",
    "plan": "",
    "role": "mention",
-   "quote": "Speaker diarization (complementary component): `pyannote/speaker-diarization-3.1`"
+   "quote": "**`pyannote/speaker-diarization-3.1`** (family: pyannote.audio;"
   },
   {
-   "name": "OpenAI whisper-large-v3",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Transcription: OpenAI `whisper-large-v3` (or `whisper-large-v3-turbo`"
-  },
-  {
-   "name": "OpenAI whisper-large-v3-turbo",
-   "plan": "",
-   "role": "alternative",
-   "quote": "OpenAI `whisper-large-v3` (or `whisper-large-v3-turbo`"
-  },
-  {
-   "name": "wav2vec 2.0",
+   "name": "whisper-large-v3",
    "plan": "",
    "role": "mention",
-   "quote": "Forced alignment (complementary component): A language-specific wav2vec 2.0 alignment model"
+   "quote": "**OpenAI `whisper-large-v3`** (or `whisper-large-v3-turbo`"
   },
   {
    "name": "WhisperX",
@@ -99,16 +75,10 @@
    "quote": "commonly orchestrated via the open-source WhisperX pipeline"
   },
   {
-   "name": "pyannote/speaker-diarization-3.1",
+   "name": "wav2vec 2.0",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "`pyannote/speaker-diarization-3.1` alone: Rejected as a transcription choice"
-  },
-  {
-   "name": "OpenAI whisper-large-v3",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Vanilla OpenAI `whisper-large-v3` alone: Rejected as a standalone solution"
+   "role": "mention",
+   "quote": "a language-specific **wav2vec 2.0** alignment model"
   }
  ],
  "dropped": []

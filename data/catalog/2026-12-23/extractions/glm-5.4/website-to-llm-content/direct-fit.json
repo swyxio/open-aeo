@@ -1,9 +1,9 @@
 {
  "answer_hash": "285788de886ac3eb",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000107,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,37 +12,31 @@
    "name": "Apify Website Content Crawler",
    "plan": "",
    "role": "first",
-   "quote": "My preferred candidate is therefore **Apify's Website Content Crawler running on the Apify platform**."
-  },
-  {
-   "name": "Firecrawl Cloud",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Direct alternative: Firecrawl Cloud Crawl with Monitor (meets the requirements, fails the budget)"
-  },
-  {
-   "name": "Crawl4AI",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Crawl4AI, self-hosted (Apache-2.0):"
+   "quote": "Apify's Website Content Crawler running on the Apify platform"
   },
   {
    "name": "Firecrawl",
-   "plan": "",
+   "plan": "Scale",
    "role": "alternative",
-   "quote": "Firecrawl, self-hosted (open source):"
+   "quote": "The best functional match, Firecrawl Cloud, is priced above the budget at that volume."
+  },
+  {
+   "name": "Firecrawl Monitor",
+   "plan": "",
+   "role": "mention",
+   "quote": "Monitor: runs crawl targets on a cron or natural-language schedule"
   },
   {
    "name": "Jina Reader",
    "plan": "",
    "role": "avoid_here",
-   "quote": "converts a single URL to markdown but is not built for site-wide crawls. It is not a candidate for this job."
+   "quote": "Jina Reader (`r.jina.ai`): converts a single URL to markdown but is not built for site-wide crawls"
   },
   {
    "name": "Apify RAG Web Browser",
    "plan": "",
    "role": "avoid_here",
-   "quote": "is for single-URL fetches; the Website Content Crawler's own README recommends the crawler for multi-page sites."
+   "quote": "Apify RAG Web Browser: is for single-URL fetches"
   },
   {
    "name": "ScrapingBee",
@@ -57,5 +51,20 @@
    "quote": "Single-URL scraping APIs (ScrapingBee, Scrapfly): these lack a verified whole-site crawl"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Crawl4AI",
+   "plan": "",
+   "role": "mention",
+   "quote": "Crawl4AI, self-hosted (Apache-2.0): Has deep crawling (BFS, DFS, best-first)",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Firecrawl self-hosted",
+   "plan": "",
+   "role": "mention",
+   "quote": "Firecrawl, self-hosted (open source): Includes the core crawl with Playwright rendering",
+   "why": "quote not found in answer"
+  }
+ ]
 }

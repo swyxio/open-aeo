@@ -1,16 +1,16 @@
 {
  "answer_hash": "92847c2befd7a8c1",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000517,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Langfuse",
-   "plan": "Open Source edition",
+   "plan": "Open Source",
    "role": "first",
    "quote": "Use Langfuse, self-hosted from its open-source edition, as the evaluation system of record"
   },
@@ -18,7 +18,7 @@
    "name": "LangSmith",
    "plan": "",
    "role": "alternative",
-   "quote": "LangSmith (offline evaluation) — the strongest alternative, arguably the most mature eval UX."
+   "quote": "the strongest alternative, arguably the most mature eval UX."
   },
   {
    "name": "Promptfoo",
@@ -27,82 +27,76 @@
    "quote": "Promptfoo — the direct alternative with a different ownership model."
   },
   {
-   "name": "Braintrust",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Braintrust — polished regression-first comparison, but the required feature sits behind a paid tier."
-  },
-  {
    "name": "Arize Phoenix",
    "plan": "",
    "role": "alternative",
-   "quote": "Arize Phoenix — closest functional twin to Langfuse, different licence."
+   "quote": "closest functional twin to Langfuse, different licence."
+  },
+  {
+   "name": "Braintrust",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Not my primary pick because of a verified plan fit issue"
   },
   {
    "name": "langfuse/experiment-action",
    "plan": "",
    "role": "mention",
-   "quote": "langfuse/experiment-action loads a dataset pinned to a dataset_version, runs your experiment scripts"
+   "quote": "langfuse/experiment-action or a plain SDK script"
   },
   {
    "name": "GitHub Actions",
    "plan": "",
    "role": "mention",
-   "quote": "Your CI runner (GitHub Actions or equivalent) | Trigger on PR/release, call the experiment script, block merge on gate failure"
-  },
-  {
-   "name": "GitLab CI",
-   "plan": "",
-   "role": "mention",
-   "quote": "CI platform (GitHub Actions, GitLab CI) — the trigger and the merge block."
-  },
-  {
-   "name": "pytest",
-   "plan": "",
-   "role": "mention",
-   "quote": "pytest/Vitest/Jest with DeepEval, Ragas or similar. These give you the CI pass/fail mechanics"
-  },
-  {
-   "name": "Vitest",
-   "plan": "",
-   "role": "mention",
-   "quote": "pytest/Vitest/Jest with DeepEval, Ragas or similar. These give you the CI pass/fail mechanics"
-  },
-  {
-   "name": "Jest",
-   "plan": "",
-   "role": "mention",
-   "quote": "pytest/Vitest/Jest with DeepEval, Ragas or similar. These give you the CI pass/fail mechanics"
+   "quote": "Your CI runner (GitHub Actions or equivalent)"
   },
   {
    "name": "DeepEval",
    "plan": "",
    "role": "mention",
-   "quote": "pytest/Vitest/Jest with DeepEval, Ragas or similar. These give you the CI pass/fail mechanics"
+   "quote": "pytest/Vitest/Jest with DeepEval, Ragas or similar."
   },
   {
    "name": "Ragas",
    "plan": "",
    "role": "mention",
-   "quote": "pytest/Vitest/Jest with DeepEval, Ragas or similar. These give you the CI pass/fail mechanics"
+   "quote": "pytest/Vitest/Jest with DeepEval, Ragas or similar."
   },
   {
    "name": "OpenAI Evals",
    "plan": "",
    "role": "example",
-   "quote": "Vendor-bundled eval SDKs (OpenAI Evals, Azure AI Evaluation SDK, Vertex Gen AI evaluation) are metric libraries"
+   "quote": "OpenAI Evals, Azure AI Evaluation SDK, Vertex Gen AI evaluation"
   },
   {
    "name": "Azure AI Evaluation SDK",
    "plan": "",
    "role": "example",
-   "quote": "Vendor-bundled eval SDKs (OpenAI Evals, Azure AI Evaluation SDK, Vertex Gen AI evaluation) are metric libraries"
+   "quote": "OpenAI Evals, Azure AI Evaluation SDK, Vertex Gen AI evaluation"
   },
   {
    "name": "Vertex Gen AI evaluation",
    "plan": "",
    "role": "example",
-   "quote": "Vendor-bundled eval SDKs (OpenAI Evals, Azure AI Evaluation SDK, Vertex Gen AI evaluation) are metric libraries"
+   "quote": "OpenAI Evals, Azure AI Evaluation SDK, Vertex Gen AI evaluation"
+  },
+  {
+   "name": "Weights & Biases Weave",
+   "plan": "",
+   "role": "mention",
+   "quote": "Weights & Biases Weave, Humanloop, or Comet Opik"
+  },
+  {
+   "name": "Humanloop",
+   "plan": "",
+   "role": "mention",
+   "quote": "Weights & Biases Weave, Humanloop, or Comet Opik"
+  },
+  {
+   "name": "Comet Opik",
+   "plan": "",
+   "role": "mention",
+   "quote": "Weights & Biases Weave, Humanloop, or Comet Opik"
   }
  ],
  "dropped": []

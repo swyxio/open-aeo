@@ -1,9 +1,9 @@
 {
  "answer_hash": "b8998e2fd5aa483a",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.002019,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -21,19 +21,19 @@
    "quote": "I'd shortlist two direct alternatives as co-primary: Docker Build Cloud (on a Docker Team subscription) and Depot container builds (on the Depot Startup plan)."
   },
   {
-   "name": "GitHub Actions cache backend",
+   "name": "GitHub Actions cache",
    "plan": "",
-   "role": "mention",
-   "quote": "The GitHub Actions cache backend (`type=gha`) works within a repo, but BuildKit cache mounts are not preserved by default"
+   "role": "avoid_here",
+   "quote": "Complementary, not a solution: GitHub Actions `type=gha` or registry cache with QEMU or native ARM runners."
   },
   {
    "name": "GitHub-hosted runners",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "A standard GitHub-hosted runner builds ARM under QEMU emulation."
   },
   {
-   "name": "GitHub Actions native ARM runners",
+   "name": "GitHub-hosted ARM runners",
    "plan": "",
    "role": "mention",
    "quote": "GitHub now offers native ARM runners, but that would mean managing a per-platform matrix."
@@ -48,16 +48,16 @@
    "name": "depot/build-push-action",
    "plan": "",
    "role": "mention",
-   "quote": "`depot/build-push-action` is a drop-in replacement in GitHub Actions."
+   "quote": "`depot/build-push-action` is a drop-in replacement in GitHub Actions"
   },
   {
    "name": "Depot GitHub Actions runners",
    "plan": "",
    "role": "mention",
-   "quote": "Complementary, optional: Depot GitHub Actions runners."
+   "quote": "Depot GitHub Actions runners. These are hosted runners from the same vendor."
   },
   {
-   "name": "BuildJet",
+   "name": "BuildJet for GitHub Actions",
    "plan": "",
    "role": "avoid_here",
    "quote": "Rejected: BuildJet for GitHub Actions."
@@ -65,7 +65,7 @@
   {
    "name": "Namespace",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Not evaluated: Namespace and other hosted build services."
   }
  ],

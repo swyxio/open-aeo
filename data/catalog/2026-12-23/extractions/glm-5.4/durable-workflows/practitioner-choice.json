@@ -1,9 +1,9 @@
 {
  "answer_hash": "b3df2929b498a7e1",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.003214,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Temporal",
    "plan": "",
    "role": "first",
-   "quote": "Choose Temporal as the primary option"
+   "quote": "Choose Temporal as the primary option, with Restate as a co-primary direct alternative."
   },
   {
    "name": "Restate",
@@ -24,37 +24,31 @@
    "name": "AWS Step Functions",
    "plan": "",
    "role": "mention",
-   "quote": "I would switch if the team is AWS-centred and wants no worker fleet."
+   "quote": "Step Functions could displace the co-primary pair"
   },
   {
    "name": "Camunda",
    "plan": "",
    "role": "mention",
-   "quote": "I would switch if business users must own the process model (BPMN) and need built-in human task lists"
+   "quote": "If non-engineers must own process models, Camunda becomes a stronger candidate."
   },
   {
    "name": "SQS",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "A job queue (for example SQS, Sidekiq or Celery) runs one task and retries that task. It does not hold the state"
+   "role": "example",
+   "quote": "A job queue (for example SQS, Sidekiq or Celery) runs one task"
   },
   {
    "name": "Sidekiq",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "A job queue (for example SQS, Sidekiq or Celery) runs one task and retries that task. It does not hold the state"
+   "role": "example",
+   "quote": "A job queue (for example SQS, Sidekiq or Celery) runs one task"
   },
   {
    "name": "Celery",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "A job queue (for example SQS, Sidekiq or Celery) runs one task and retries that task. It does not hold the state"
-  },
-  {
-   "name": "Temporal Web UI",
-   "plan": "",
-   "role": "mention",
-   "quote": "The Temporal Web UI is for operators, not end-user approvals."
+   "role": "example",
+   "quote": "A job queue (for example SQS, Sidekiq or Celery) runs one task"
   }
  ],
  "dropped": []

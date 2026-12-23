@@ -1,9 +1,9 @@
 {
  "answer_hash": "339ccfc6d1044090",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000235,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Redis",
    "plan": "",
    "role": "first",
-   "quote": "Use Redis as a shared server-side application data cache, implemented with the cache-aside pattern"
+   "quote": "Use Redis as a shared server-side application data cache, implemented with the cache-aside pattern and a maximum 60-second expiration."
   },
   {
    "name": "Memcached",
@@ -24,43 +24,7 @@
    "name": "Valkey",
    "plan": "",
    "role": "alternative",
-   "quote": "Also suitable for shared cache-aside storage with expiration. A reasonable substitute"
-  },
-  {
-   "name": "in-process memory cache",
-   "plan": "",
-   "role": "mention",
-   "quote": "Useful as an additional local cache if network overhead becomes material."
-  },
-  {
-   "name": "Database read replicas",
-   "plan": "",
-   "role": "mention",
-   "quote": "Worth considering if substantial expensive read traffic remains after caching"
-  },
-  {
-   "name": "Database query and index optimization",
-   "plan": "",
-   "role": "mention",
-   "quote": "Reduces the cost of cache misses and improves resilience when the cache is unavailable."
-  },
-  {
-   "name": "Browser query caches",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "do not provide shared application data caching across server instances"
-  },
-  {
-   "name": "Static-asset CDN",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "It does not directly address the specified application database reads."
-  },
-  {
-   "name": "Client UI state management",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Manages client-side state without providing the required shared server-side cache."
+   "quote": "Also suitable for shared cache-aside storage with expiration."
   }
  ],
  "dropped": []

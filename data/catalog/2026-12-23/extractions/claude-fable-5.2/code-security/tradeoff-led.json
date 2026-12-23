@@ -1,9 +1,9 @@
 {
  "answer_hash": "f571980f6e72cc4c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000421,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,43 +12,55 @@
    "name": "GitHub Secret Protection",
    "plan": "",
    "role": "first",
-   "quote": "a combination of two separately purchased GitHub products, **GitHub Secret Protection** and **GitHub Code Security**"
+   "quote": "a combination of two separately purchased GitHub products, GitHub Secret Protection and GitHub Code Security"
   },
   {
    "name": "GitHub Code Security",
    "plan": "",
    "role": "first",
-   "quote": "a combination of two separately purchased GitHub products, **GitHub Secret Protection** and **GitHub Code Security**"
+   "quote": "a combination of two separately purchased GitHub products, GitHub Secret Protection and GitHub Code Security"
+  },
+  {
+   "name": "Dependabot",
+   "plan": "",
+   "role": "first",
+   "quote": "GitHub Code Security, plus Dependabot"
   },
   {
    "name": "Aikido Security",
    "plan": "Basic",
-   "role": "alternative",
-   "quote": "**Aikido Security's Basic plan**, a single offering that lists all three scanners in one plan."
+   "role": "first",
+   "quote": "Co-primary if the host is not GitHub, or headcount is uncertain:"
   },
   {
    "name": "Semgrep",
    "plan": "Teams",
    "role": "alternative",
-   "quote": "**Semgrep (conditional alternative):** Teams lists Code at $30, Supply Chain at $30 and Secrets at $15 per contributor/month."
-  },
-  {
-   "name": "Semgrep",
-   "plan": "Free",
-   "role": "mention",
-   "quote": "**Semgrep Free plus a secrets tool (conditional combination):** Semgrep's Free edition includes Code and Supply Chain"
-  },
-  {
-   "name": "Dependabot",
-   "plan": "",
-   "role": "mention",
-   "quote": "Dependabot security and version updates (listed as available on all repos)"
+   "quote": "Semgrep (conditional alternative): Teams lists Code at $30"
   },
   {
    "name": "Snyk",
+   "plan": "Team",
+   "role": "mention",
+   "quote": "Snyk (component only, rejected as a complete solution): Free and Team include Snyk Code"
+  },
+  {
+   "name": "Snyk Code",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**Snyk (component only, rejected as a complete solution):**"
+   "role": "mention",
+   "quote": "Free and Team include Snyk Code and Snyk Open Source"
+  },
+  {
+   "name": "Snyk Open Source",
+   "plan": "",
+   "role": "mention",
+   "quote": "Free and Team include Snyk Code and Snyk Open Source"
+  },
+  {
+   "name": "Snyk Secrets",
+   "plan": "",
+   "role": "mention",
+   "quote": "the page lists Snyk Secrets only on the Enterprise rate card"
   }
  ],
  "dropped": []

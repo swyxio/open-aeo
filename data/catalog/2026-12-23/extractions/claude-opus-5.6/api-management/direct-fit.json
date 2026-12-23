@@ -1,24 +1,24 @@
 {
  "answer_hash": "25a6040a2bd5615b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000279,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Kong Konnect",
-   "plan": "",
+   "plan": "Plus",
    "role": "first",
-   "quote": "**Kong Konnect** (vendor: Kong Inc.) is my preferred candidate."
+   "quote": "Kong Konnect (vendor: Kong Inc.) is my preferred candidate."
   },
   {
-   "name": "Kong Konnect",
-   "plan": "Dedicated Cloud Gateways",
-   "role": "first",
-   "quote": "I would run it on its **Dedicated Cloud Gateways** option, where Kong operates the gateway"
+   "name": "Kong Dedicated Cloud Gateways",
+   "plan": "",
+   "role": "mention",
+   "quote": "run it on its Dedicated Cloud Gateways option, where Kong operates the gateway"
   },
   {
    "name": "Zuplo",
@@ -30,13 +30,13 @@
    "name": "Azure API Management",
    "plan": "",
    "role": "mention",
-   "quote": "**Azure API Management:** choose it if your APIs run mainly on Azure."
+   "quote": "choose it if your APIs run mainly on Azure"
   },
   {
    "name": "Google Apigee",
    "plan": "",
    "role": "mention",
-   "quote": "**Google Apigee:** choose it if you are on Google Cloud or need heavier enterprise governance."
+   "quote": "choose it if you are on Google Cloud or need heavier enterprise governance"
   },
   {
    "name": "Amazon API Gateway",
@@ -48,15 +48,15 @@
    "name": "Amazon Cognito",
    "plan": "",
    "role": "mention",
-   "quote": "You would need to combine it with an authorizer or Amazon Cognito, and probably more reporting."
+   "quote": "combine it with an authorizer or Amazon Cognito"
   }
  ],
  "dropped": [
   {
-   "name": "Azure API Management",
-   "plan": "Consumption",
-   "role": "avoid_here",
-   "quote": "Avoid the Consumption tier for this job, since it lacks the developer portal and built-in analytics",
+   "name": "Kong managed cache",
+   "plan": "",
+   "role": "mention",
+   "quote": "Kong sells a managed cache add-on for this.",
    "why": "quote not found in answer"
   },
   {
@@ -64,13 +64,6 @@
    "plan": "",
    "role": "mention",
    "quote": "The Rate Limiting Advanced plugin is marked Enterprise tier.",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "managed cache add-on",
-   "plan": "",
-   "role": "mention",
-   "quote": "Kong sells a managed cache add-on for this.",
    "why": "quote not found in answer"
   }
  ]

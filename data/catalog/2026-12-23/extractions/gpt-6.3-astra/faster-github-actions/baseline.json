@@ -1,54 +1,42 @@
 {
  "answer_hash": "ca28ee299c4236bf",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000524,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Blacksmith GitHub Actions runners",
+   "name": "Blacksmith",
    "plan": "Pay-as-you-go",
    "role": "first",
    "quote": "Choose Blacksmith managed GitHub Actions runners, starting with its Pay-as-you-go plan."
   },
   {
-   "name": "WarpBuild Cloud Runners",
+   "name": "WarpBuild",
    "plan": "",
    "role": "alternative",
    "quote": "WarpBuild is my second choice and a credible direct alternative under the existing requirements."
   },
   {
-   "name": "WarpBuild BYOC",
+   "name": "GitHub Actions",
    "plan": "",
    "role": "mention",
-   "quote": "WarpBuild BYOC | Conditional future option | If the company later requires execution inside its own cloud account"
-  },
-  {
-   "name": "Blacksmith Docker layer caching",
-   "plan": "",
-   "role": "mention",
-   "quote": "Blacksmith Docker layer caching | Optional complementary component | If Docker builds account for a substantial portion of pipeline time"
-  },
-  {
-   "name": "GitHub Actions Runner Controller (ARC) on Kubernetes",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "GitHub Actions Runner Controller (ARC) on Kubernetes | Rejected for this scenario | Requires operating supporting infrastructure"
+   "quote": "Keep GitHub Actions as the CI orchestrator and move job execution to Blacksmith's infrastructure."
   },
   {
    "name": "GitHub-hosted larger runners",
    "plan": "",
    "role": "avoid_here",
-   "quote": "GitHub-hosted larger runners | Rejected as the preferred approach | Could improve execution speed, but I have no evidence"
+   "quote": "GitHub-hosted larger runners | Rejected as the preferred approach"
   },
   {
-   "name": "standalone build cache",
+   "name": "GitHub Actions Runner Controller (ARC)",
    "plan": "",
-   "role": "mention",
-   "quote": "A standalone build cache | Complementary component only | Can accelerate cache-dependent workloads but does not supply the requested managed x86 and ARM execution infrastructure."
+   "role": "avoid_here",
+   "quote": "GitHub Actions Runner Controller (ARC) on Kubernetes | Rejected for this scenario"
   }
  ],
  "dropped": []

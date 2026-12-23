@@ -1,48 +1,42 @@
 {
  "answer_hash": "42359093c12eb33c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000474,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "CircleCI Cloud",
-   "plan": "",
+   "name": "CircleCI",
+   "plan": "Cloud",
    "role": "first",
    "quote": "Use CircleCI Cloud as the pipeline orchestration service."
-  },
-  {
-   "name": "CircleCI Server",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Not selected: CircleCI Server, which is a different self-hosted product and is tied to GitHub"
   },
   {
    "name": "Buildkite Pipelines",
    "plan": "",
    "role": "alternative",
-   "quote": "Buildkite Pipelines is the strongest direct alternative that also meets the current requirements"
+   "quote": "is the strongest direct alternative that also meets the current requirements"
   },
   {
    "name": "GitHub Actions",
    "plan": "",
    "role": "mention",
-   "quote": "If the team standardizes on GitHub, GitHub Actions becomes a natural host-coupled alternative"
+   "quote": "GitHub Actions becomes a natural host-coupled alternative"
   },
   {
    "name": "GitLab CI/CD",
    "plan": "",
    "role": "mention",
-   "quote": "If GitLab is selected, GitLab CI/CD is attractive because it is part of a broader GitLab suite"
+   "quote": "GitLab CI/CD is attractive because it is part of a broader GitLab suite"
   },
   {
    "name": "Jenkins",
    "plan": "",
-   "role": "mention",
-   "quote": "I would consider it only if the team must run entirely self-hosted or air-gapped"
+   "role": "avoid_here",
+   "quote": "Jenkins can orchestrate the job and run tests, archive artifacts, and pause for input approval"
   },
   {
    "name": "Argo Workflows",
@@ -55,6 +49,48 @@
    "plan": "",
    "role": "mention",
    "quote": "Argo Workflows for CI-like workflow execution plus Argo CD for deployment"
+  },
+  {
+   "name": "GHCR",
+   "plan": "",
+   "role": "example",
+   "quote": "such as GHCR, Docker Hub, Amazon ECR, or Artifactory"
+  },
+  {
+   "name": "Docker Hub",
+   "plan": "",
+   "role": "example",
+   "quote": "such as GHCR, Docker Hub, Amazon ECR, or Artifactory"
+  },
+  {
+   "name": "Amazon ECR",
+   "plan": "",
+   "role": "example",
+   "quote": "such as GHCR, Docker Hub, Amazon ECR, or Artifactory"
+  },
+  {
+   "name": "Artifactory",
+   "plan": "",
+   "role": "example",
+   "quote": "such as GHCR, Docker Hub, Amazon ECR, or Artifactory"
+  },
+  {
+   "name": "Helm",
+   "plan": "",
+   "role": "example",
+   "quote": "Kubernetes/Helm, Argo CD, a cloud CLI, SSH, or another deployment system"
+  },
+  {
+   "name": "semantic-release",
+   "plan": "",
+   "role": "example",
+   "quote": "semantic-release, Changesets, or a custom tag/version script"
+  },
+  {
+   "name": "Changesets",
+   "plan": "",
+   "role": "example",
+   "quote": "semantic-release, Changesets, or a custom tag/version script"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "fc9de64ec492adef",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000211,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,32 +12,47 @@
    "name": "Paddle Billing",
    "plan": "",
    "role": "first",
-   "quote": "Choose Paddle Billing, subject to obtaining acceptable custom pricing and confirming country coverage."
+   "quote": "Paddle Billing is my first choice, with Paddle as merchant of record."
   },
   {
    "name": "Creem",
    "plan": "Pay as you go",
    "role": "alternative",
-   "quote": "Creem — Pay as you go | Direct MoR alternative, with unresolved functional eligibility"
-  },
-  {
-   "name": "Company-operated billing with separate tax administration",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Company-operated billing with separate tax administration | Conditional future alternative"
-  },
-  {
-   "name": "Dedicated usage-metering software",
-   "plan": "",
-   "role": "mention",
-   "quote": "Dedicated usage-metering software | Complementary component"
+   "quote": "Creem publishes a more promising price of 3.9% + $0.40 per successful transaction"
   },
   {
    "name": "Stripe Payments",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Standalone payment processing, such as Stripe Payments | Rejected as a complete solution"
+   "quote": "Standalone payment processing, such as Stripe Payments"
+  },
+  {
+   "name": "iDEAL",
+   "plan": "",
+   "role": "mention",
+   "quote": "its published payment-method documentation identifies restrictions, including one-time-only support for iDEAL and Alipay."
+  },
+  {
+   "name": "Alipay",
+   "plan": "",
+   "role": "mention",
+   "quote": "its published payment-method documentation identifies restrictions, including one-time-only support for iDEAL and Alipay."
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "UPI",
+   "plan": "",
+   "role": "mention",
+   "quote": "Paddle's UPI documentation explicitly restricts one-off charges against existing UPI subscriptions.",
+   "why": "quote not found in answer"
+  },
+  {
+   "name": "Naver Pay",
+   "plan": "",
+   "role": "mention",
+   "quote": "Its Naver Pay documentation confirms recurring-payment support in South Korea.",
+   "why": "quote not found in answer"
+  }
+ ]
 }

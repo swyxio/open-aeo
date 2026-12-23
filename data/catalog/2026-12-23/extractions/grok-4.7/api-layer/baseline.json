@@ -1,19 +1,13 @@
 {
  "answer_hash": "59934b63429af07b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.003999,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
-  {
-   "name": "HTTP JSON API",
-   "plan": "",
-   "role": "first",
-   "quote": "expose one versioned HTTP JSON API, described with OpenAPI, implemented in the TypeScript application"
-  },
   {
    "name": "OpenAPI",
    "plan": "",
@@ -27,7 +21,7 @@
    "quote": "JSON Schema Draft 2020-12 is the current released schema dialect used with that contract"
   },
   {
-   "name": "RFC 9457",
+   "name": "RFC 9457 problem details",
    "plan": "",
    "role": "mention",
    "quote": "RFC 9457 defines that format so API clients can act on errors without scraping HTML"
@@ -45,16 +39,16 @@
    "quote": "tRPC can meet the current requirements if the external integration is also TypeScript"
   },
   {
-   "name": "tRPC OpenAPI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Official OpenAPI generation for tRPC is currently documented as alpha"
-  },
-  {
    "name": "GraphQL",
    "plan": "",
    "role": "mention",
    "quote": "GraphQL becomes relevant if the frontend later needs client-selected nested reads across many resources"
+  },
+  {
+   "name": "gRPC",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Rejected for this job: gRPC as the browser and partner contract"
   },
   {
    "name": "Zod",
@@ -81,28 +75,22 @@
    "quote": "Illustrative libraries such as Zod, TypeBox, Fastify, or NestJS are compatible examples, not selections."
   },
   {
-   "name": "gRPC",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Rejected for this job: gRPC as the browser and partner contract"
-  },
-  {
    "name": "Auth0",
    "plan": "",
-   "role": "mention",
-   "quote": "I am not selecting Auth0, Cognito, Keycloak, or any other product."
+   "role": "example",
+   "quote": "so I am not selecting Auth0, Cognito, Keycloak, or any other product"
   },
   {
    "name": "Cognito",
    "plan": "",
-   "role": "mention",
-   "quote": "I am not selecting Auth0, Cognito, Keycloak, or any other product."
+   "role": "example",
+   "quote": "so I am not selecting Auth0, Cognito, Keycloak, or any other product"
   },
   {
    "name": "Keycloak",
    "plan": "",
-   "role": "mention",
-   "quote": "I am not selecting Auth0, Cognito, Keycloak, or any other product."
+   "role": "example",
+   "quote": "so I am not selecting Auth0, Cognito, Keycloak, or any other product"
   }
  ],
  "dropped": []

@@ -1,42 +1,24 @@
 {
  "answer_hash": "b65855e008fa9f5b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "reasoning",
- "extract_cost": 0.008267,
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "BullMQ",
-   "plan": "OSS",
+   "plan": "",
    "role": "first",
    "quote": "Use **BullMQ**, the MIT-licensed open-source TypeScript/Node.js job library, as the task-execution layer."
   },
   {
-   "name": "pg-boss",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**pg-boss** | PostgreSQL tables; Node.js workers call `work()` in the application or a separate worker process. | **Direct alternative.**"
-  },
-  {
-   "name": "Graphile Worker",
-   "plan": "",
-   "role": "alternative",
-   "quote": "**Graphile Worker** | PostgreSQL; Node.js worker process executes tasks; crontab-style recurring jobs. | Another credible PostgreSQL-based alternative"
-  },
-  {
-   "name": "Temporal",
+   "name": "Redis",
    "plan": "",
    "role": "mention",
-   "quote": "**Temporal** | Temporal Service persists workflow state; Worker processes poll Task Queues and execute Workflow/Activity code. | **Conditional future option only.**"
-  },
-  {
-   "name": "Trigger.dev",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Trigger.dev** | Managed or self-hosted TypeScript task platform; queueing and worker execution are largely platform-managed. | **Illustrative managed option, not selected.**"
+   "quote": "**Redis-compatible server** — queue transport and persistence."
   },
   {
    "name": "Bull Board",
@@ -45,28 +27,40 @@
    "quote": "Add **Bull Board** if operators need a UI for inspecting and retrying failed jobs."
   },
   {
-   "name": "Redis",
+   "name": "pg-boss",
    "plan": "",
-   "role": "mention",
-   "quote": "**Redis** is the queue transport/infrastructure dependency, not the task executor."
+   "role": "alternative",
+   "quote": "**pg-boss’s decisive advantage:** it uses PostgreSQL and supports transactional enqueueing."
   },
   {
-   "name": "PostgreSQL",
+   "name": "Graphile Worker",
    "plan": "",
-   "role": "mention",
-   "quote": "PostgreSQL tables; Node.js workers call `work()` in the application or a separate worker process."
+   "role": "alternative",
+   "quote": "Another credible PostgreSQL-based alternative, with retries, backoff, cron, and `LISTEN/NOTIFY` low-latency dispatch."
   },
   {
-   "name": "BullMQ",
-   "plan": "Pro",
+   "name": "Temporal",
+   "plan": "",
    "role": "mention",
-   "quote": "**BullMQ Pro** and **Taskforce.sh** are separate commercial offerings from the BullMQ ecosystem. They are not required"
+   "quote": "**Switch condition:** add Temporal if jobs become long-lived business workflows with approvals"
+  },
+  {
+   "name": "Trigger.dev",
+   "plan": "",
+   "role": "alternative",
+   "quote": "It is an illustrative managed alternative that likely can handle TypeScript background tasks."
+  },
+  {
+   "name": "BullMQ Pro",
+   "plan": "",
+   "role": "mention",
+   "quote": "**BullMQ Pro** and **Taskforce.sh** are separate commercial offerings from the BullMQ ecosystem."
   },
   {
    "name": "Taskforce.sh",
    "plan": "",
    "role": "mention",
-   "quote": "**BullMQ Pro** and **Taskforce.sh** are separate commercial offerings from the BullMQ ecosystem. They are not required"
+   "quote": "**BullMQ Pro** and **Taskforce.sh** are separate commercial offerings from the BullMQ ecosystem."
   }
  ],
  "dropped": []

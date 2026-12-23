@@ -1,9 +1,9 @@
 {
  "answer_hash": "2683f73044bc3574",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000211,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -21,40 +21,46 @@
    "quote": "with **Weaviate** as a near-equal alternative I could not rule out"
   },
   {
+   "name": "FAISS",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "The Faiss paper states that Faiss is not a service and not a database"
+  },
+  {
    "name": "pgvector",
    "plan": "",
-   "role": "alternative",
-   "quote": "**pgvector (conditional):** becomes the choice if the documents and permissions already live in PostgreSQL"
+   "role": "mention",
+   "quote": "becomes the choice if the documents and permissions already live in PostgreSQL"
   },
   {
    "name": "Milvus",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "**Milvus (conditional):** relevant only at hundreds of millions to billions of vectors"
   },
   {
    "name": "Pinecone",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "**Pinecone (conditional):** relevant if you want a managed-only service"
   },
   {
    "name": "Elasticsearch",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "**Elasticsearch or OpenSearch (conditional):** relevant if you already run them for keyword search"
   },
   {
    "name": "OpenSearch",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "**Elasticsearch or OpenSearch (conditional):** relevant if you already run them for keyword search"
   },
   {
-   "name": "FAISS",
+   "name": "etcd",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "Why a library such as FAISS is rejected as the store"
+   "role": "mention",
+   "quote": "It requires running etcd, object storage and more"
   }
  ],
  "dropped": []

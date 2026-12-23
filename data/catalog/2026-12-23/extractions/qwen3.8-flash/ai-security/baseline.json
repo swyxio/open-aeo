@@ -1,114 +1,168 @@
 {
  "answer_hash": "6b113c213c3a3aad",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000621,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Bedrock AgentCore Policy",
+   "name": "Amazon Bedrock AgentCore Policy",
    "plan": "",
    "role": "first",
-   "quote": "Bedrock AgentCore \"Policy\" with Cedar, attached to an AgentCore Gateway in ENFORCE mode"
-  },
-  {
-   "name": "Cedar",
-   "plan": "",
-   "role": "first",
-   "quote": "a deterministic, deny-by-default tool-call policy engine that runs outside the agent code"
+   "quote": "Verified behaviour in AgentCore Policy"
   },
   {
    "name": "OpenAI Agents SDK",
    "plan": "",
    "role": "first",
-   "quote": "OpenAI Agents SDK / AgentKit tool approvals (needs_approval, interruptions, resumable state)"
+   "quote": "OpenAI Agents SDK / AgentKit tool approvals"
   },
   {
-   "name": "AgentKit",
+   "name": "Cedar",
    "plan": "",
-   "role": "first",
-   "quote": "OpenAI Agents SDK / AgentKit tool approvals (needs_approval, interruptions, resumable state)"
+   "role": "alternative",
+   "quote": "Cedar or OPA as an in-process/standalone policy engine"
   },
   {
    "name": "OPA",
    "plan": "",
    "role": "alternative",
-   "quote": "self-hosted Cedar or OPA as an in-process/standalone policy engine inside your own tool-execution proxy"
-  },
-  {
-   "name": "LlamaFirewall",
-   "plan": "",
-   "role": "alternative",
-   "quote": "LlamaFirewall's PromptGuard 2 for the detection layer"
-  },
-  {
-   "name": "PromptGuard 2",
-   "plan": "",
-   "role": "alternative",
-   "quote": "LlamaFirewall's PromptGuard 2 for the detection layer"
+   "quote": "Cedar or OPA as an in-process/standalone policy engine"
   },
   {
    "name": "NeMo Guardrails",
    "plan": "",
    "role": "alternative",
-   "quote": "NeMo Guardrails is a credible third option here for a specific shape"
+   "quote": "NeMo Guardrails is a credible third option here"
   },
   {
-   "name": "Prompt Shields",
+   "name": "Azure Prompt Shields",
    "plan": "",
    "role": "mention",
-   "quote": "Azure ships this as Prompt Shields document attacks, which is off by default"
+   "quote": "Azure ships this as Prompt Shields"
   },
   {
-   "name": "Model Armor",
+   "name": "Google Cloud Model Armor",
    "plan": "",
    "role": "mention",
-   "quote": "Google's Model Armor exposes a prompt-injection-and-jailbreak filter with INSPECT_ONLY vs INSPECT_AND_BLOCK"
+   "quote": "Google's Model Armor exposes a prompt-injection-and-jailbreak filter with"
   },
   {
-   "name": "Bedrock Guardrails",
+   "name": "AWS Bedrock Guardrails",
    "plan": "",
    "role": "mention",
-   "quote": "AWS Bedrock Guardrails invoked as a guardrail condition inside AgentCore policies"
+   "quote": "Guardrails are non-deterministic, so the same input can result in different outputs."
   },
   {
-   "name": "Agent Gateway",
+   "name": "PromptGuard 2",
    "plan": "",
    "role": "mention",
-   "quote": "add gateway-level egress screening — Google Agent Gateway + Model Armor"
+   "quote": "Self-hosted equivalent: PromptGuard 2, a BERT-style (DeBERTa-family) classifier"
   },
   {
-   "name": "AI Gateway",
-   "plan": "",
-   "role": "mention",
-   "quote": "Azure AI Gateway tool governance (preview per Foundry docs)"
-  },
-  {
-   "name": "Lakera Guard",
-   "plan": "",
-   "role": "mention",
-   "quote": "If you need a stack-neutral managed detector API and accept sending document text to a SaaS: Lakera Guard"
-  },
-  {
-   "name": "AlignmentCheck",
+   "name": "LlamaFirewall",
    "plan": "",
    "role": "mention",
    "quote": "LlamaFirewall's AlignmentCheck reasons over the whole trace"
   },
   {
+   "name": "Lakera Guard",
+   "plan": "",
+   "role": "mention",
+   "quote": "Lakera Guard, now under Check Point"
+  },
+  {
+   "name": "Azure AI Gateway",
+   "plan": "",
+   "role": "mention",
+   "quote": "Azure AI Gateway tool governance (preview per Foundry docs)"
+  },
+  {
+   "name": "Google Agent Gateway",
+   "plan": "",
+   "role": "mention",
+   "quote": "its Agent Gateway integration is described as GA"
+  },
+  {
+   "name": "AgentCore Gateway",
+   "plan": "",
+   "role": "mention",
+   "quote": "AgentCore Gateway as the single target with policy attached"
+  },
+  {
+   "name": "Foundry Agent Service",
+   "plan": "",
+   "role": "mention",
+   "quote": "Foundry Agent Service + Content Safety"
+  },
+  {
    "name": "CaMeL",
    "plan": "",
-   "role": "example",
+   "role": "mention",
    "quote": "This is the pattern behind CaMeL"
   },
   {
    "name": "AgentDojo",
    "plan": "",
    "role": "example",
-   "quote": "AgentDojo is the benchmark several of these vendors cite for themselves"
+   "quote": "AgentDojo (a benchmark, not a control you deploy)"
+  },
+  {
+   "name": "OpenAI Guardrails",
+   "plan": "",
+   "role": "mention",
+   "quote": "OpenAI's prompt-injection-detection check flags tool calls misaligned with the tracked user goal"
+  },
+  {
+   "name": "Amazon CloudWatch",
+   "plan": "",
+   "role": "mention",
+   "quote": "tracing/audit (CloudWatch, Cloud Logging, OpenTelemetry as Foundry recommends)"
+  },
+  {
+   "name": "Cloud Logging",
+   "plan": "",
+   "role": "mention",
+   "quote": "tracing/audit (CloudWatch, Cloud Logging, OpenTelemetry as Foundry recommends)"
+  },
+  {
+   "name": "Invariant",
+   "plan": "",
+   "role": "mention",
+   "quote": "agentgateway.dev, Invariant, Guardrails AI, Cisco/Robust Intelligence"
+  },
+  {
+   "name": "Guardrails AI",
+   "plan": "",
+   "role": "mention",
+   "quote": "agentgateway.dev, Invariant, Guardrails AI, Cisco/Robust Intelligence"
+  },
+  {
+   "name": "Robust Intelligence",
+   "plan": "",
+   "role": "mention",
+   "quote": "agentgateway.dev, Invariant, Guardrails AI, Cisco/Robust Intelligence"
+  },
+  {
+   "name": "Palo Alto Networks Prisma AIRS",
+   "plan": "",
+   "role": "mention",
+   "quote": "Palo Alto Prisma AIRS, Zenity"
+  },
+  {
+   "name": "Zenity",
+   "plan": "",
+   "role": "mention",
+   "quote": "Palo Alto Prisma AIRS, Zenity"
+  },
+  {
+   "name": "agentgateway",
+   "plan": "",
+   "role": "mention",
+   "quote": "agentgateway.dev, Invariant, Guardrails AI, Cisco/Robust Intelligence"
   }
  ],
  "dropped": []

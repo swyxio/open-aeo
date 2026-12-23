@@ -1,9 +1,9 @@
 {
  "answer_hash": "4627c6cee8522186",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000363,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,79 +12,55 @@
    "name": "Vitest",
    "plan": "",
    "role": "first",
-   "quote": "Recommendation: Vitest as the primary test runner for both the unit and the integration layer."
+   "quote": "**Recommendation: Vitest as the primary test runner for both the unit and the integration layer.**"
   },
   {
    "name": "Jest",
    "plan": "",
    "role": "alternative",
-   "quote": "Jest (current docs show 30.5) | Direct alternative; meets the requirements"
+   "quote": "| **Jest** (current docs show 30.5) | Direct alternative; meets the requirements | An existing large Jest suite, or a framework whose official preset is Jest-first"
   },
   {
-   "name": "Node.js built-in test runner",
+   "name": "Node.js built-in test runner (`node:test`)",
    "plan": "",
    "role": "mention",
-   "quote": "Node.js built-in test runner (`node:test`) | Conditional"
+   "quote": "| **Node.js built-in test runner (`node:test`)** | Conditional | A backend-only codebase where minimal dependencies outweigh richer mocking"
   },
   {
    "name": "Bun test",
    "plan": "",
    "role": "mention",
-   "quote": "Bun test | Conditional | Only if the app already runs on Bun."
+   "quote": "| **Bun test** | Conditional | Only if the app already runs on Bun. |"
   },
   {
    "name": "Mocha",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Mocha with Chai and Sinon | Rejected for a new setup"
-  },
-  {
-   "name": "Chai",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Mocha with Chai and Sinon | Rejected for a new setup"
-  },
-  {
-   "name": "Sinon",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Mocha with Chai and Sinon | Rejected for a new setup"
+   "quote": "| **Mocha with Chai and Sinon** | Rejected for a new setup | It works, but it is a combination you assemble and maintain yourself for no gain here. |"
   },
   {
    "name": "Testing Library",
    "plan": "",
    "role": "mention",
-   "quote": "Testing Library: component rendering helpers, if the app has UI components to unit-test."
-  },
-  {
-   "name": "jsdom",
-   "plan": "",
-   "role": "mention",
-   "quote": "jsdom or happy-dom: a simulated DOM environment for those component tests."
-  },
-  {
-   "name": "happy-dom",
-   "plan": "",
-   "role": "mention",
-   "quote": "jsdom or happy-dom: a simulated DOM environment for those component tests."
+   "quote": "- **Testing Library:** component rendering helpers, if the app has UI components to unit-test."
   },
   {
    "name": "MSW (Mock Service Worker)",
    "plan": "",
    "role": "mention",
-   "quote": "MSW (Mock Service Worker): network-level mocking of outbound HTTP calls."
+   "quote": "- **MSW (Mock Service Worker):** network-level mocking of outbound HTTP calls."
   },
   {
    "name": "Supertest",
    "plan": "",
    "role": "mention",
-   "quote": "Supertest, or the framework's own request-injection helper: exercising API endpoints in integration tests."
+   "quote": "- **Supertest, or the framework's own request-injection helper:** exercising API endpoints in integration tests."
   },
   {
    "name": "Playwright",
    "plan": "",
    "role": "mention",
-   "quote": "Playwright: the separate browser end-to-end layer, which sits outside this choice."
+   "quote": "- **Playwright:** the separate browser end-to-end layer, which sits outside this choice."
   }
  ],
  "dropped": []

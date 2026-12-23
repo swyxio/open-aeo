@@ -1,9 +1,9 @@
 {
  "answer_hash": "27bf38c33822c38c",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "reasoning",
- "extract_cost": 0.004179,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,13 +12,19 @@
    "name": "React built-in state (Context + useReducer/useState)",
    "plan": "",
    "role": "first",
-   "quote": "Recommendation: React built-in state (Context + `useReducer`/`useState`), with Zustand as co-primary"
+   "quote": "React built-in state (Context + `useReducer`/`useState`), with Zustand as co-primary"
   },
   {
    "name": "Zustand",
    "plan": "",
    "role": "first",
    "quote": "Zustand (a small third-party library), co-primary."
+  },
+  {
+   "name": "React Router",
+   "plan": "",
+   "role": "mention",
+   "quote": "React Router's search params, which the scenario does not confirm is installed"
   },
   {
    "name": "Jotai",
@@ -36,7 +42,7 @@
    "name": "Redux Toolkit",
    "plan": "",
    "role": "mention",
-   "quote": "Redux Toolkit: I would switch to it only if requirements grow"
+   "quote": "I would switch to it only if requirements grow to complex derived state"
   },
   {
    "name": "React Hook Form",
@@ -54,25 +60,19 @@
    "name": "TanStack Query",
    "plan": "",
    "role": "mention",
-   "quote": "TanStack Query / SWR: complementary for server cache. Out of scope"
+   "quote": "Server data fetching (e.g. TanStack Query) is explicitly out of scope here"
   },
   {
    "name": "SWR",
    "plan": "",
    "role": "mention",
-   "quote": "TanStack Query / SWR: complementary for server cache. Out of scope"
+   "quote": "TanStack Query / SWR: complementary for server cache."
   },
   {
    "name": "XState",
    "plan": "",
-   "role": "mention",
-   "quote": "XState: illustrative/rejected for now. It becomes relevant only if"
-  },
-  {
-   "name": "React Router",
-   "plan": "",
-   "role": "example",
-   "quote": "e.g. React Router's search params, which the scenario does not confirm is installed"
+   "role": "avoid_here",
+   "quote": "XState: illustrative/rejected for now. It becomes relevant only if the multi-step flow has genuinely complex, conditional transitions"
   }
  ],
  "dropped": []

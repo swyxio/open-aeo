@@ -1,9 +1,9 @@
 {
  "answer_hash": "f194baa2f76b6db7",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000372,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,46 +12,34 @@
    "name": "Chainguard Containers",
    "plan": "Enterprise",
    "role": "first",
-   "quote": "Chainguard Containers on the Chainguard Enterprise plan"
-  },
-  {
-   "name": "Chainguard Containers",
-   "plan": "Catalog",
-   "role": "alternative",
-   "quote": "Catalog — preferred if the engineering org is small enough that the headcount band stays under $60K"
-  },
-  {
-   "name": "Chainguard Containers",
-   "plan": "Per-Image",
-   "role": "alternative",
-   "quote": "Per-Image — the fallback if headcount-based pricing exceeds budget"
+   "quote": "Recommendation: Chainguard Containers (Enterprise plan) as the image source"
   },
   {
    "name": "Red Hat Universal Base Images",
-   "plan": "",
+   "plan": "UBI9-minimal / ubi9-micro",
    "role": "alternative",
-   "quote": "Red Hat Universal Base Images (UBI9-minimal / ubi9-micro) — direct alternative for some requirements, but a conditional option here."
+   "quote": "Red Hat Universal Base Images (UBI9-minimal / ubi9-micro) — direct alternative for some requirements"
   },
   {
    "name": "Trivy",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Vulnerability scanners (e.g., Trivy, Grype, Clair) — complementary, not a candidate."
   },
   {
    "name": "Grype",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Vulnerability scanners (e.g., Trivy, Grype, Clair) — complementary, not a candidate."
   },
   {
    "name": "Clair",
    "plan": "",
-   "role": "mention",
+   "role": "example",
    "quote": "Vulnerability scanners (e.g., Trivy, Grype, Clair) — complementary, not a candidate."
   },
   {
-   "name": "distroless",
+   "name": "Distroless",
    "plan": "",
    "role": "avoid_here",
    "quote": "Self-built hardened images in-house (e.g., building on distroless or UBI, signing with cosign, generating SBOMs with Syft) — rejected for this job."
@@ -67,6 +55,24 @@
    "plan": "",
    "role": "avoid_here",
    "quote": "Self-built hardened images in-house (e.g., building on distroless or UBI, signing with cosign, generating SBOMs with Syft) — rejected for this job."
+  },
+  {
+   "name": "Sigstore",
+   "plan": "",
+   "role": "mention",
+   "quote": "Sigstore signed artifacts with full build-time SBOMs and digital attestations"
+  },
+  {
+   "name": "OpenSSL FIPS provider",
+   "plan": "",
+   "role": "mention",
+   "quote": "the OpenSSL FIPS provider and Bouncy Castle FIPS for Java"
+  },
+  {
+   "name": "Bouncy Castle FIPS",
+   "plan": "",
+   "role": "mention",
+   "quote": "the OpenSSL FIPS provider and Bouncy Castle FIPS for Java"
   }
  ],
  "dropped": []

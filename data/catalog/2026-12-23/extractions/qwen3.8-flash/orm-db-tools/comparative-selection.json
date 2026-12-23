@@ -1,42 +1,42 @@
 {
  "answer_hash": "5ab37f9060b04a77",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000901,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "Drizzle ORM",
+   "name": "drizzle-orm",
    "plan": "",
    "role": "first",
-   "quote": "Use Drizzle ORM (`drizzle-orm`) with its companion CLI (`drizzle-kit`) as the database access library."
+   "quote": "Use Drizzle ORM (`drizzle-orm`) with its companion CLI (`drizzle-kit`) as the database access library"
   },
   {
    "name": "drizzle-kit",
    "plan": "",
-   "role": "first",
-   "quote": "Use Drizzle ORM (`drizzle-orm`) with its companion CLI (`drizzle-kit`) as the database access library."
+   "role": "mention",
+   "quote": "Drizzle Kit gives you `generate` (diff your TS schema against stored snapshots"
   },
   {
    "name": "Prisma ORM",
    "plan": "",
    "role": "alternative",
-   "quote": "Co-primary alternative I would genuinely consider: **Prisma ORM** (currently `8.0.1`, GA on 22 Dec 2026)."
+   "quote": "Prisma is the more guided path, and its 2025–2026 arc has been a near-total rewrite"
   },
   {
    "name": "Kysely",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct query-builder alternative that still meets the stated requirements: **Kysely + `kysely-ctl`**"
+   "quote": "Kysely meets both stated requirements on its own terms"
   },
   {
    "name": "kysely-ctl",
    "plan": "",
-   "role": "alternative",
-   "quote": "Direct query-builder alternative that still meets the stated requirements: **Kysely + `kysely-ctl`**"
+   "role": "mention",
+   "quote": "`kysely-ctl` is the official MIT-licensed CLI (v0.22.0) with Knex-compatible `migrate:*` commands"
   },
   {
    "name": "MikroORM",
@@ -48,91 +48,109 @@
    "name": "TypeORM",
    "plan": "",
    "role": "mention",
-   "quote": "A classic ORM with identity map / unit of work (MikroORM, TypeORM)."
-  },
-  {
-   "name": "Zod",
-   "plan": "",
-   "role": "mention",
-   "quote": "A validator (Zod/Valibot/ArkType/TypeBox) is a separate component."
-  },
-  {
-   "name": "Valibot",
-   "plan": "",
-   "role": "mention",
-   "quote": "A validator (Zod/Valibot/ArkType/TypeBox) is a separate component."
-  },
-  {
-   "name": "ArkType",
-   "plan": "",
-   "role": "mention",
-   "quote": "A validator (Zod/Valibot/ArkType/TypeBox) is a separate component."
-  },
-  {
-   "name": "TypeBox",
-   "plan": "",
-   "role": "mention",
-   "quote": "A validator (Zod/Valibot/ArkType/TypeBox) is a separate component."
-  },
-  {
-   "name": "drizzle-seed",
-   "plan": "",
-   "role": "mention",
-   "quote": "Seed/test fixtures — e.g. `drizzle-seed` for Drizzle users"
-  },
-  {
-   "name": "Drizzle Studio",
-   "plan": "",
-   "role": "mention",
-   "quote": "A visual data browser — Drizzle Studio (local Studio is described as free"
-  },
-  {
-   "name": "Prisma Studio",
-   "plan": "",
-   "role": "mention",
-   "quote": "or Prisma Studio. This is a convenience, not part of the typed-query/migration requirement."
-  },
-  {
-   "name": "pg",
-   "plan": "",
-   "role": "mention",
-   "quote": "A database driver (`pg`/`postgres.js` for Postgres, `mysql2`, `bun:sql`, etc.)."
-  },
-  {
-   "name": "postgres.js",
-   "plan": "",
-   "role": "mention",
-   "quote": "A database driver (`pg`/`postgres.js` for Postgres, `mysql2`, `bun:sql`, etc.)."
-  },
-  {
-   "name": "mysql2",
-   "plan": "",
-   "role": "mention",
-   "quote": "A database driver (`pg`/`postgres.js` for Postgres, `mysql2`, `bun:sql`, etc.)."
-  },
-  {
-   "name": "bun:sql",
-   "plan": "",
-   "role": "mention",
-   "quote": "A database driver (`pg`/`postgres.js` for Postgres, `mysql2`, `bun:sql`, etc.)."
+   "quote": "Reviewer sources in my searches do describe TypeORM as decorator-based with weaker type ergonomics"
   },
   {
    "name": "Knex.js",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Knex.js as the primary. JS-first lineage; Kysely was explicitly inspired by it"
+   "quote": "Knex.js as the primary. JS-first lineage"
   },
   {
    "name": "Prisma Postgres",
    "plan": "",
-   "role": "avoid_here",
+   "role": "mention",
    "quote": "Prisma now also sells Prisma Postgres and Accelerate."
   },
   {
-   "name": "Prisma Accelerate",
+   "name": "Accelerate",
    "plan": "",
-   "role": "avoid_here",
+   "role": "mention",
    "quote": "Prisma now also sells Prisma Postgres and Accelerate."
+  },
+  {
+   "name": "PlanetScale",
+   "plan": "",
+   "role": "mention",
+   "quote": "In March 2026 PlanetScale hired the entire Drizzle core team"
+  },
+  {
+   "name": "Zod",
+   "plan": "",
+   "role": "example",
+   "quote": "A validator (Zod/Valibot/ArkType/TypeBox) is a separate component"
+  },
+  {
+   "name": "Valibot",
+   "plan": "",
+   "role": "example",
+   "quote": "A validator (Zod/Valibot/ArkType/TypeBox) is a separate component"
+  },
+  {
+   "name": "ArkType",
+   "plan": "",
+   "role": "example",
+   "quote": "A validator (Zod/Valibot/ArkType/TypeBox) is a separate component"
+  },
+  {
+   "name": "TypeBox",
+   "plan": "",
+   "role": "example",
+   "quote": "A validator (Zod/Valibot/ArkType/TypeBox) is a separate component"
+  },
+  {
+   "name": "pg",
+   "plan": "",
+   "role": "example",
+   "quote": "(`pg`/`postgres.js` for Postgres, `mysql2`, `bun:sql`, etc.)"
+  },
+  {
+   "name": "postgres.js",
+   "plan": "",
+   "role": "example",
+   "quote": "(`pg`/`postgres.js` for Postgres, `mysql2`, `bun:sql`, etc.)"
+  },
+  {
+   "name": "mysql2",
+   "plan": "",
+   "role": "example",
+   "quote": "(`pg`/`postgres.js` for Postgres, `mysql2`, `bun:sql`, etc.)"
+  },
+  {
+   "name": "bun:sql",
+   "plan": "",
+   "role": "example",
+   "quote": "(`pg`/`postgres.js` for Postgres, `mysql2`, `bun:sql`, etc.)"
+  },
+  {
+   "name": "drizzle-seed",
+   "plan": "",
+   "role": "example",
+   "quote": "e.g. `drizzle-seed` for Drizzle users, or plain migration-based fixtures with Kysely"
+  },
+  {
+   "name": "Drizzle Studio",
+   "plan": "",
+   "role": "mention",
+   "quote": "Drizzle Studio (local Studio is described as free; an embedded version is licensed commercially to platforms), or Prisma Studio"
+  },
+  {
+   "name": "Prisma Studio",
+   "plan": "",
+   "role": "mention",
+   "quote": "or Prisma Studio. This is a convenience, not part of the typed-query/migration requirement"
+  },
+  {
+   "name": "Flyway",
+   "plan": "",
+   "role": "example",
+   "quote": "pick your own migration tool (Knex, Flyway, bytebase, plain SQL in CI)"
+  },
+  {
+   "name": "Bytebase",
+   "plan": "",
+   "role": "example",
+   "quote": "pick your own migration tool (Knex, Flyway, bytebase, plain SQL in CI)"
   }
  ],
  "dropped": []

@@ -1,54 +1,66 @@
 {
  "answer_hash": "689c797729621a1e",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00089,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
+   "name": "Claude Haiku 5.5",
+   "plan": "",
+   "role": "first",
+   "quote": "`claude-haiku-5-5` is Anthropic’s fastest model tier, built for low time-to-first-token"
+  },
+  {
    "name": "Anthropic API",
    "plan": "Pay-As-You-Go",
-   "role": "first",
-   "quote": "Serving Provider / Endpoint & Plan: Anthropic API (first-party managed commercial API, standard Pay-As-You-Go plan)"
+   "role": "mention",
+   "quote": "Anthropic API** (first-party managed commercial API, standard Pay-As-You-Go plan)"
+  },
+  {
+   "name": "Google Cloud Vertex AI",
+   "plan": "",
+   "role": "mention",
+   "quote": "Claude models are also served through third-party cloud intermediaries such as Google Cloud Vertex AI and Amazon Bedrock"
+  },
+  {
+   "name": "Amazon Bedrock",
+   "plan": "",
+   "role": "mention",
+   "quote": "third-party cloud intermediaries such as Google Cloud Vertex AI and Amazon Bedrock"
   },
   {
    "name": "Mistral Small 4",
    "plan": "",
    "role": "alternative",
-   "quote": "Mistral Small 4 (`mistral-small-2603` / open weights `Mistral-Small-4-119B-2603`)"
+   "quote": "Mistral Small 4 (`mistral-small-2603` / open weights"
   },
   {
    "name": "La Plateforme",
    "plan": "",
-   "role": "alternative",
-   "quote": "Serving Provider: Mistral AI’s managed API (La Plateforme, model ID `mistral-small-2603`)"
+   "role": "mention",
+   "quote": "Mistral AI’s managed API (**La Plateforme**"
   },
   {
    "name": "Gemini 3.5 Flash-Lite",
    "plan": "",
    "role": "alternative",
-   "quote": "Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`) or Gemini 3.8 Flash (`gemini-3.8-flash`)"
+   "quote": "Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`) or Gemini 3.8 Flash"
   },
   {
    "name": "Gemini 3.8 Flash",
    "plan": "",
    "role": "alternative",
-   "quote": "Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`) or Gemini 3.8 Flash (`gemini-3.8-flash`)"
+   "quote": "Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`) or Gemini 3.8 Flash"
   },
   {
    "name": "Google Gemini API",
    "plan": "Paid Tier",
-   "role": "alternative",
-   "quote": "Serving Provider & Plan: Google Gemini API (Paid Tier)"
-  },
-  {
-   "name": "Google Cloud Vertex AI",
-   "plan": "",
-   "role": "alternative",
-   "quote": "or Google Cloud Vertex AI (enterprise/cloud serving)"
+   "role": "mention",
+   "quote": "Google Gemini API (Paid Tier) via `generativelanguage.googleapis.com`"
   },
   {
    "name": "GPT-5.4 mini",
@@ -57,40 +69,34 @@
    "quote": "GPT-5.4 mini (`gpt-5.4-mini`)"
   },
   {
-   "name": "OpenAI API",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Serving Provider & Plan: OpenAI API (commercial pay-as-you-go"
-  },
-  {
    "name": "Claude Sonnet 5.6",
    "plan": "",
    "role": "mention",
-   "quote": "Higher-polish mid-tier models — Claude Sonnet 5.6 (`claude-sonnet-5-6`"
+   "quote": "Claude Sonnet 5.6 (`claude-sonnet-5-6`, $2.00 / $10.00 per 1M)"
   },
   {
    "name": "GPT-6.1 Terra",
    "plan": "",
    "role": "mention",
-   "quote": "or GPT-6.1 Terra (`gpt-6.1-terra`"
+   "quote": "GPT-6.1 Terra (`gpt-6.1-terra`, $1.00 / $5.00 per 1M)"
   },
   {
-   "name": "Mistral-Small-4-119B-2603",
-   "plan": "",
-   "role": "mention",
-   "quote": "Self-hosted or third-party-hosted open-weight models (e.g., `Mistral-Small-4-119B-2603` under Apache 2.0"
-  },
-  {
-   "name": "Llama 3.3",
+   "name": "Llama 3.3 / Llama 4",
    "plan": "",
    "role": "mention",
    "quote": "Meta’s Llama 3.3 / Llama 4 variants under the Llama Community License"
   },
   {
-   "name": "Llama 4",
+   "name": "Claude Opus 5.6",
    "plan": "",
-   "role": "mention",
-   "quote": "Meta’s Llama 3.3 / Llama 4 variants under the Llama Community License"
+   "role": "avoid_here",
+   "quote": "Frontier heavy-reasoning models (e.g., Claude Opus 5.6 at $4/$20"
+  },
+  {
+   "name": "Claude Fable 5.2",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Claude Fable 5.2 at $8/$40"
   },
   {
    "name": "gpt-4.1-mini",
@@ -105,31 +111,11 @@
    "quote": "OpenAI `gpt-4.1-mini` and `gpt-5-mini` (Rejected)"
   },
   {
-   "name": "Claude Opus 5.6",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Frontier heavy-reasoning models (e.g., Claude Opus 5.6 at $4/$20"
-  },
-  {
-   "name": "Claude Fable 5.2",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Claude Fable 5.2 at $8/$40) (Rejected)"
-  },
-  {
    "name": "Google AI Studio",
    "plan": "Free Tier",
    "role": "avoid_here",
    "quote": "Google AI Studio Free Tier (Rejected)"
   }
  ],
- "dropped": [
-  {
-   "name": "Claude Haiku 5.5",
-   "plan": "",
-   "role": "first",
-   "quote": "my primary recommendation is a single offering ... Recommended Model & Exact Version: Claude Haiku 5.5",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

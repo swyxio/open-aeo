@@ -1,9 +1,9 @@
 {
  "answer_hash": "ec6116088c7d685d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000162,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,46 +12,34 @@
    "name": "Temporal Cloud",
    "plan": "",
    "role": "first",
-   "quote": "Selection: Temporal Cloud, with an application-owned Python worker."
+   "quote": "I would use the managed Temporal Cloud service rather than self-hosted Temporal."
   },
   {
-   "name": "Temporal's Python SDK",
+   "name": "Temporal Python SDK",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "A Python worker using Temporal’s Python SDK — executes the agent workflow and its Activities."
   },
   {
    "name": "LangSmith Deployment",
    "plan": "",
    "role": "alternative",
-   "quote": "The strongest direct alternative is LangSmith Deployment, the managed Agent Server runtime from LangChain, used with LangGraph."
+   "quote": "strongest direct alternative is LangSmith Deployment, the managed Agent Server runtime from LangChain"
   },
   {
    "name": "Restate Cloud",
    "plan": "",
    "role": "alternative",
-   "quote": "A second credible direct alternative is Restate Cloud: fully managed durable execution, Python handlers, durable signals/promises for human approval, and durable timers."
+   "quote": "A second credible direct alternative is Restate Cloud"
   },
   {
    "name": "AWS Step Functions",
    "plan": "",
-   "role": "mention",
-   "quote": "AWS Step Functions becomes relevant only if AWS becomes the organization’s standard platform"
+   "role": "avoid_here",
+   "quote": "I would not choose it here because it introduces AWS coupling, a JSON state-machine DSL"
   },
   {
-   "name": "Temporal Serverless Workers",
-   "plan": "",
-   "role": "mention",
-   "quote": "Temporal Cloud also documents Serverless Workers, where Temporal starts and stops workers on supported compute"
-  },
-  {
-   "name": "Temporal's LangGraph plugin",
-   "plan": "",
-   "role": "mention",
-   "quote": "Temporal’s LangGraph plugin: if the team later standardizes on LangGraph, this adapter can run graph nodes as Temporal Activities."
-  },
-  {
-   "name": "LangGraph open source",
+   "name": "LangGraph",
    "plan": "",
    "role": "avoid_here",
    "quote": "LangGraph open source plus a Postgres checkpointer alone is not a complete low-ops runtime."
@@ -84,7 +72,49 @@
    "name": "Self-hosted Temporal",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Self-hosted Temporal has the same execution model but violates the low-operating-effort goal relative to Temporal Cloud."
+   "quote": "Self-hosted Temporal has the same execution model but violates the low-operating-effort goal"
+  },
+  {
+   "name": "Serverless Workers",
+   "plan": "",
+   "role": "mention",
+   "quote": "Temporal Cloud also documents Serverless Workers, where Temporal starts and stops workers"
+  },
+  {
+   "name": "AWS Lambda",
+   "plan": "",
+   "role": "example",
+   "quote": "such as AWS Lambda, Amazon Bedrock AgentCore, or GCP Cloud Run"
+  },
+  {
+   "name": "Amazon Bedrock AgentCore",
+   "plan": "",
+   "role": "example",
+   "quote": "such as AWS Lambda, Amazon Bedrock AgentCore, or GCP Cloud Run"
+  },
+  {
+   "name": "GCP Cloud Run",
+   "plan": "",
+   "role": "example",
+   "quote": "such as AWS Lambda, Amazon Bedrock AgentCore, or GCP Cloud Run"
+  },
+  {
+   "name": "Temporal LangGraph plugin",
+   "plan": "",
+   "role": "mention",
+   "quote": "Temporal’s LangGraph plugin: if the team later standardizes on LangGraph, this adapter can run graph nodes"
+  },
+  {
+   "name": "OpenTelemetry",
+   "plan": "",
+   "role": "mention",
+   "quote": "OpenTelemetry or an LLM tracing product can complement the runtime"
+  },
+  {
+   "name": "Slack",
+   "plan": "",
+   "role": "example",
+   "quote": "Slack, email, or an internal review console are application components."
   }
  ],
  "dropped": []

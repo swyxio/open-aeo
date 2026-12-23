@@ -1,108 +1,66 @@
 {
  "answer_hash": "d5bb5347db917c96",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000699,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Gusto",
-   "plan": "Gusto Plus",
+   "plan": "Plus",
    "role": "first",
-   "quote": "Core offering (the payroll system): Gusto — the vendor's full-service US payroll, running on a specific plan: Gusto Plus"
-  },
-  {
-   "name": "Gusto",
-   "plan": "Gusto Simple",
-   "role": "alternative",
-   "quote": "All employees in one state → Gusto Simple. Cheapest compliant option."
+   "quote": "Core offering (the payroll system): Gusto"
   },
   {
    "name": "OnPay",
    "plan": "",
    "role": "alternative",
-   "quote": "Direct alternative that meets today's requirements (not conditional) **OnPay**"
+   "quote": "OnPay — $49/month + $6 per worker, one plan, with"
   },
   {
-   "name": "QuickBooks Workforce Payroll",
-   "plan": "",
+   "name": "QuickBooks Payroll",
+   "plan": "Workforce Payroll",
    "role": "alternative",
-   "quote": "Second direct alternative, only situationally primary: **QuickBooks Workforce Payroll**"
+   "quote": "QuickBooks Workforce Payroll ($50 + $7/employee) if you have already decided"
   },
   {
    "name": "Justworks Payroll",
-   "plan": "",
+   "plan": "Payroll",
    "role": "alternative",
-   "quote": "Justworks Payroll ($50/mo + $8/employee, multi-state included, 1099s + employer tax filings on the plan) is also a compliant direct alternative"
+   "quote": "Justworks Payroll ($50/mo + $8/employee, multi-state included, 1099s"
+  },
+  {
+   "name": "Justworks PEO",
+   "plan": "",
+   "role": "mention",
+   "quote": "Justworks PEO (PEO Basic $79, PEO Plus $124 per employee/month"
   },
   {
    "name": "Rippling",
    "plan": "",
    "role": "mention",
-   "quote": "Rippling — becomes the right answer if you want payroll fused with HRIS depth and IT"
-  },
-  {
-   "name": "Justworks PEO",
-   "plan": "PEO Plus",
-   "role": "mention",
-   "quote": "Justworks PEO Plus (and accept co-employment + exit cost)"
+   "quote": "Rippling — becomes the right answer if you want payroll fused"
   },
   {
    "name": "Deel",
    "plan": "",
    "role": "mention",
-   "quote": "Separate EOR/global-payroll decision (Deel or Rippling global), domestic provider retained"
+   "quote": "Deel / Remote / Oyster (EOR)"
   },
   {
    "name": "Remote",
    "plan": "",
    "role": "mention",
-   "quote": "Gusto's own PEO/Global add-ons and Deel / Remote / Oyster (EOR) — out of scope today by design."
+   "quote": "Deel / Remote / Oyster (EOR)"
   },
   {
    "name": "Oyster",
    "plan": "",
    "role": "mention",
-   "quote": "Gusto's own PEO/Global add-ons and Deel / Remote / Oyster (EOR) — out of scope today by design."
-  },
-  {
-   "name": "ADP Run",
-   "plan": "",
-   "role": "mention",
-   "quote": "ADP Run / Paychex Flex — quote-based, stronger at regulated or 250+ employee scale"
-  },
-  {
-   "name": "Paychex Flex",
-   "plan": "",
-   "role": "mention",
-   "quote": "ADP Run / Paychex Flex — quote-based, stronger at regulated or 250+ employee scale"
-  },
-  {
-   "name": "Gusto",
-   "plan": "Gusto Premium",
-   "role": "avoid_here",
-   "quote": "Premium ($179 + $22/person) is not justified here."
-  },
-  {
-   "name": "Gusto",
-   "plan": "Gusto Solo",
-   "role": "avoid_here",
-   "quote": "Gusto Solo / owner-only plans — irrelevant to a funded company with employees."
-  },
-  {
-   "name": "QuickBooks Online",
-   "plan": "",
-   "role": "mention",
-   "quote": "The accounting system (QuickBooks Online or Xero, or a mid-market ledger later)."
-  },
-  {
-   "name": "Xero",
-   "plan": "",
-   "role": "mention",
-   "quote": "The accounting system (QuickBooks Online or Xero, or a mid-market ledger later)."
+   "quote": "Deel / Remote / Oyster (EOR)"
   },
   {
    "name": "Guideline",
@@ -111,22 +69,52 @@
    "quote": "the Gusto 401(k) signup path in the vendor page I saw routes to Guideline's domain"
   },
   {
-   "name": "Avalara Track1099",
+   "name": "IRS IRIS",
    "plan": "",
    "role": "mention",
-   "quote": "per-form tools like Avalara Track1099 ($3.10/form) or Tax1099 ($2.99/form) exist only if you file forms without paying contractors"
+   "quote": "IRS IRIS is free but requires a transmitter code"
   },
   {
-   "name": "Tax1099",
+   "name": "QuickBooks Online",
    "plan": "",
    "role": "mention",
-   "quote": "per-form tools like Avalara Track1099 ($3.10/form) or Tax1099 ($2.99/form) exist only if you file forms without paying contractors"
+   "quote": "The accounting system (QuickBooks Online or Xero, or a mid-market ledger later)"
+  },
+  {
+   "name": "Xero",
+   "plan": "",
+   "role": "mention",
+   "quote": "The accounting system (QuickBooks Online or Xero, or a mid-market ledger later)"
+  },
+  {
+   "name": "ADP Run",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "ADP Run / Paychex Flex — quote-based, stronger at regulated or 250+ employee scale"
+  },
+  {
+   "name": "Paychex Flex",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "ADP Run / Paychex Flex — quote-based, stronger at regulated or 250+ employee scale"
   },
   {
    "name": "QuickBooks Contractor Payments",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Standalone contractor-payment products (QuickBooks Contractor Payments at $25/mo incl. 20 contractors) — illustrative only"
+   "quote": "Standalone contractor-payment products (QuickBooks Contractor Payments at $25/mo incl. 20 contractors)"
+  },
+  {
+   "name": "Avalara Track1099",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "per-form tools like Avalara Track1099 ($3.10/form) or Tax1099 ($2.99/form)"
+  },
+  {
+   "name": "Tax1099",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "per-form tools like Avalara Track1099 ($3.10/form) or Tax1099 ($2.99/form)"
   }
  ],
  "dropped": []

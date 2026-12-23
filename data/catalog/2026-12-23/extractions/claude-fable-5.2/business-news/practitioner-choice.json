@@ -1,49 +1,39 @@
 {
  "answer_hash": "e4dbada8067a5a13",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000259,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "The Information",
-   "plan": "The Information Annual",
+   "plan": "Annual",
    "role": "first",
-   "quote": "Recommendation: The Information's standard annual subscription — a single offering, not a bundle or combination."
+   "quote": "The Information's standard annual subscription — a single offering, not a bundle or combination."
   },
   {
-   "name": "Bloomberg.com",
-   "plan": "digital subscription",
+   "name": "WSJ",
+   "plan": "Digital",
    "role": "alternative",
-   "quote": "Bloomberg.com digital subscription (Bloomberg): This is the pick if the founder wants broad business, markets and global coverage"
+   "quote": "WSJ Digital (Dow Jones): This is a strong fit for US business breadth, but I could not verify"
   },
   {
-   "name": "WSJ Digital",
-   "plan": "",
-   "role": "alternative",
-   "quote": "WSJ Digital (Dow Jones): This is a strong fit for US business breadth, but I could not verify that it fits the budget."
-  },
-  {
-   "name": "The Information Pro",
-   "plan": "Pro",
-   "role": "avoid_here",
-   "quote": "The Information Pro: rejected under the current budget at $749 / $999 per year."
-  },
-  {
-   "name": "Financial Times Standard Digital",
+   "name": "Financial Times",
    "plan": "Standard Digital",
    "role": "mention",
-   "quote": "Financial Times Standard Digital: not selected. I found no reliable US annual price"
-  },
-  {
-   "name": "Combination of The Information and Bloomberg",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Combination of The Information and Bloomberg: not recommended as a standing plan."
+   "quote": "Financial Times Standard Digital:** not selected. I found no reliable US annual price"
   }
  ],
- "dropped": []
+ "dropped": [
+  {
+   "name": "Bloomberg",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Bloomberg.com digital subscription (Bloomberg): This is the pick if the founder wants broad business, markets and global coverage.",
+   "why": "quote not found in answer"
+  }
+ ]
 }

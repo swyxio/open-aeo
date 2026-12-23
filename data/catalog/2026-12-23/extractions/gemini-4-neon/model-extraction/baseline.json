@@ -1,54 +1,72 @@
 {
  "answer_hash": "e44dc1b05db36774",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000659,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "gpt-5-mini",
+   "name": "gpt-5-mini-2025-08-07",
    "plan": "",
    "role": "first",
-   "quote": "OpenAI `gpt-5-mini` (pinned snapshot `gpt-5-mini-2025-08-07`)"
+   "quote": "Primary Choice: `gpt-5-mini` (`gpt-5-mini-2025-08-07`)"
   },
   {
    "name": "OpenAI API",
    "plan": "",
-   "role": "first",
+   "role": "mention",
    "quote": "served via the **OpenAI API** (Chat Completions API or Responses API)"
   },
   {
    "name": "Pydantic",
    "plan": "",
    "role": "example",
-   "quote": "typed validation library such as Pydantic or Zod—named here as illustrative examples"
+   "quote": "typed validation library such as Pydantic or Zod"
   },
   {
    "name": "Zod",
    "plan": "",
    "role": "example",
-   "quote": "typed validation library such as Pydantic or Zod—named here as illustrative examples"
+   "quote": "typed validation library such as Pydantic or Zod"
   },
   {
-   "name": "gpt-5-nano",
+   "name": "gpt-5-nano-2025-08-07",
    "plan": "",
    "role": "alternative",
-   "quote": "`gpt-5-nano` (`gpt-5-nano-2025-08-07`) via OpenAI API *(Lowest-cost proprietary alternative)*"
+   "quote": "`gpt-5-nano` (`gpt-5-nano-2025-08-07`) via OpenAI API"
   },
   {
    "name": "Qwen3-30B-A3B-Instruct-2507",
    "plan": "",
    "role": "alternative",
-   "quote": "`Qwen3-30B-A3B-Instruct-2507` via Fireworks AI *(Direct open-weight alternative)*"
+   "quote": "`Qwen3-30B-A3B-Instruct-2507` via Fireworks AI"
   },
   {
    "name": "Fireworks AI",
    "plan": "",
-   "role": "alternative",
-   "quote": "**Fireworks AI** serverless OpenAI-compatible endpoint, which supports constrained decoding"
+   "role": "mention",
+   "quote": "Fireworks AI serverless OpenAI-compatible endpoint, which supports constrained decoding"
+  },
+  {
+   "name": "Nebius AI Studio",
+   "plan": "",
+   "role": "example",
+   "quote": "such as Nebius AI Studio or aggregators like OpenRouter also host it"
+  },
+  {
+   "name": "OpenRouter",
+   "plan": "",
+   "role": "example",
+   "quote": "such as Nebius AI Studio or aggregators like OpenRouter also host it"
+  },
+  {
+   "name": "Together AI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "`Qwen3-30B-A3B-Instruct-2507` on Together AI"
   },
   {
    "name": "gemini-2.5-flash-lite",
@@ -58,45 +76,45 @@
   },
   {
    "name": "Google Gemini API",
+   "plan": "Free Tier",
+   "role": "avoid_here",
+   "quote": "Google Gemini API Free Tier:** **Rejected** for a commercial service"
+  },
+  {
+   "name": "Google Gemini API",
    "plan": "Paid Tier",
-   "role": "alternative",
-   "quote": "**Google Gemini API (Paid Tier)** or **Google Cloud Vertex AI**, with native Structured Outputs"
+   "role": "mention",
+   "quote": "via Google Gemini API (Paid Tier) or Google Cloud Vertex AI"
   },
   {
    "name": "Google Cloud Vertex AI",
    "plan": "",
-   "role": "alternative",
-   "quote": "**Google Gemini API (Paid Tier)** or **Google Cloud Vertex AI**, with native Structured Outputs"
+   "role": "mention",
+   "quote": "via Google Gemini API (Paid Tier) or Google Cloud Vertex AI"
   },
   {
    "name": "OpenAI Batch API",
    "plan": "",
    "role": "mention",
-   "quote": "**Async Batch API mode (OpenAI Batch API or Google Batch API):** Relevant if messages do not need real-time processing"
+   "quote": "Async Batch API mode (OpenAI Batch API or Google Batch API)"
   },
   {
    "name": "Google Batch API",
    "plan": "",
    "role": "mention",
-   "quote": "**Async Batch API mode (OpenAI Batch API or Google Batch API):** Relevant if messages do not need real-time processing"
+   "quote": "Async Batch API mode (OpenAI Batch API or Google Batch API)"
   },
   {
    "name": "Qwen3-8B",
    "plan": "",
    "role": "mention",
-   "quote": "Fine-tuned open-weight dense model (e.g., `Qwen3-8B` or `Qwen3-14B`, Apache 2.0)"
+   "quote": "`Qwen3-8B` or `Qwen3-14B`, Apache 2.0"
   },
   {
    "name": "Qwen3-14B",
    "plan": "",
    "role": "mention",
-   "quote": "Fine-tuned open-weight dense model (e.g., `Qwen3-8B` or `Qwen3-14B`, Apache 2.0)"
-  },
-  {
-   "name": "GPT-5",
-   "plan": "",
-   "role": "mention",
-   "quote": "Larger / higher-reasoning tier (e.g., flagship GPT-5 or Claude Sonnet tiers)"
+   "quote": "`Qwen3-8B` or `Qwen3-14B`, Apache 2.0"
   },
   {
    "name": "Claude Sonnet",
@@ -108,31 +126,13 @@
    "name": "Claude Opus",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Frontier / flagship models (e.g., Claude Opus / Sonnet tiers or flagship GPT-5): **Rejected**"
+   "quote": "Frontier / flagship models (e.g., Claude Opus / Sonnet tiers or flagship GPT-5)"
   },
   {
-   "name": "Google Gemini API",
-   "plan": "Free Tier",
-   "role": "avoid_here",
-   "quote": "**Google Gemini API Free Tier:** **Rejected** for a commercial service"
-  },
-  {
-   "name": "Qwen3-30B-A3B-Instruct-2507",
+   "name": "gpt-4.1-mini-2025-04-14",
    "plan": "",
    "role": "avoid_here",
-   "quote": "`Qwen3-30B-A3B-Instruct-2507` on Together AI:** **Rejected** because search results indicate Together AI deprecated"
-  },
-  {
-   "name": "Together AI",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "on Together AI:** **Rejected** because search results indicate Together AI deprecated and removed this model"
-  },
-  {
-   "name": "gpt-4.1-mini",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Legacy `gpt-4.1-mini` (`gpt-4.1-mini-2025-04-14`):** **Not preferred** over `gpt-5-mini`"
+   "quote": "Legacy `gpt-4.1-mini` (`gpt-4.1-mini-2025-04-14`)"
   }
  ],
  "dropped": []

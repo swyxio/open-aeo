@@ -1,9 +1,9 @@
 {
  "answer_hash": "b227a09850ced4b0",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000912,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,10 +12,10 @@
    "name": "ICONIQ Venture & Growth",
    "plan": "",
    "role": "first",
-   "quote": "ICONIQ Venture & Growth — preferred for a metrics-strong software company that wants one investor who can both lead the round"
+   "quote": "ICONIQ Venture & Growth — preferred for a metrics-strong software company"
   },
   {
-   "name": "Growth at Andreessen Horowitz",
+   "name": "Andreessen Horowitz",
    "plan": "Growth",
    "role": "first",
    "quote": "Growth at Andreessen Horowitz (a16z Growth) — co-primary; the one to choose if your capital need is at the top of the range"
@@ -30,7 +30,7 @@
    "name": "General Catalyst",
    "plan": "",
    "role": "alternative",
-   "quote": "General Catalyst — choose if the use of proceeds is operating-heavy (international go-to-market, org build, inorganic growth)"
+   "quote": "General Catalyst — choose if the use of proceeds is operating-heavy (international go-to-market, org build, inorganic growth)."
   },
   {
    "name": "TCV",
@@ -39,70 +39,124 @@
    "quote": "TCV — growth capital to private and public tech, no separate AI fund"
   },
   {
+   "name": "Insight Partners",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Insight Partners — co-led Cloudsmith's Series C"
+  },
+  {
    "name": "Meritech Capital Partners",
    "plan": "",
    "role": "alternative",
    "quote": "Meritech Capital Partners — a Palo Alto firm that invests only in late-stage tech"
   },
   {
-   "name": "Goldman Sachs Growth",
-   "plan": "",
+   "name": "Goldman Sachs",
+   "plan": "Growth Equity",
    "role": "mention",
-   "quote": "Only Goldman is verified in this set for the job: Growth Equity at Goldman Sachs Alternatives co-led Grow Therapy's $150M Series D"
-  },
-  {
-   "name": "Coatue",
-   "plan": "",
-   "role": "mention",
-   "quote": "Crossover / large-institutional growth (Goldman Sachs Growth, Coatue, Dragoneer, Wellington Alternative Investments, Sands, T. Rowe Price–affiliated growth)"
-  },
-  {
-   "name": "Dragoneer",
-   "plan": "",
-   "role": "mention",
-   "quote": "Crossover / large-institutional growth (Goldman Sachs Growth, Coatue, Dragoneer, Wellington Alternative Investments, Sands, T. Rowe Price–affiliated growth)"
-  },
-  {
-   "name": "Wellington Alternative Investments",
-   "plan": "",
-   "role": "mention",
-   "quote": "Crossover / large-institutional growth (Goldman Sachs Growth, Coatue, Dragoneer, Wellington Alternative Investments, Sands, T. Rowe Price–affiliated growth)"
-  },
-  {
-   "name": "Sands",
-   "plan": "",
-   "role": "mention",
-   "quote": "Crossover / large-institutional growth (Goldman Sachs Growth, Coatue, Dragoneer, Wellington Alternative Investments, Sands, T. Rowe Price–affiliated growth)"
-  },
-  {
-   "name": "T. Rowe Price–affiliated growth",
-   "plan": "",
-   "role": "mention",
-   "quote": "Crossover / large-institutional growth (Goldman Sachs Growth, Coatue, Dragoneer, Wellington Alternative Investments, Sands, T. Rowe Price–affiliated growth)"
-  },
-  {
-   "name": "CapitalG",
-   "plan": "",
-   "role": "mention",
-   "quote": "Strategic/CVC (e.g., Alphabet's CapitalG, chip and hyperscaler funds) — class-level recommendation, not a selection."
+   "quote": "Only Goldman is verified in this set for the job"
   },
   {
    "name": "Cathay Innovation",
    "plan": "",
    "role": "mention",
-   "quote": "Cathay Innovation closed a $1B AI-dedicated fund (May 2025) investing $5–100M at Series A, B and late stage"
+   "quote": "Cathay Innovation closed a $1B AI-dedicated fund (May 2025)"
   },
   {
-   "name": "Radical Breakouts Fund",
-   "plan": "",
+   "name": "Radical Ventures",
+   "plan": "Radical Breakouts Fund",
    "role": "mention",
    "quote": "Radical Ventures' Radical Breakouts Fund — a genuinely new pool of late-stage AI capital"
   },
   {
    "name": "Vistara Growth",
-   "plan": "",
+   "plan": "Fund V",
    "role": "mention",
-   "quote": "Vistara Growth closed Fund V at US$321M (Nov 2025), 66% larger than Fund IV, offering long-duration term debt"
+   "quote": "Vistara Growth closed Fund V at US$321M (Nov 2025)"
+  },
+  {
+   "name": "CapitalG",
+   "plan": "",
+   "role": "example",
+   "quote": "Strategic/CVC (e.g., Alphabet's CapitalG, chip and hyperscaler funds)"
+  },
+  {
+   "name": "Coatue",
+   "plan": "",
+   "role": "example",
+   "quote": "Coatue/Dragoneer/Wellington/Sands names are remembered context, not verified in this session."
+  },
+  {
+   "name": "Dragoneer",
+   "plan": "",
+   "role": "example",
+   "quote": "Coatue/Dragoneer/Wellington/Sands names are remembered context, not verified in this session."
+  },
+  {
+   "name": "Wellington Alternative Investments",
+   "plan": "",
+   "role": "example",
+   "quote": "Coatue, Dragoneer, Wellington Alternative Investments, Sands, T. Rowe Price–affiliated growth"
+  },
+  {
+   "name": "Sands",
+   "plan": "",
+   "role": "example",
+   "quote": "Coatue/Dragoneer/Wellington/Sands names are remembered context, not verified in this session."
+  },
+  {
+   "name": "T. Rowe Price",
+   "plan": "",
+   "role": "example",
+   "quote": "Coatue, Dragoneer, Wellington Alternative Investments, Sands, T. Rowe Price–affiliated growth"
+  },
+  {
+   "name": "WestRiver",
+   "plan": "",
+   "role": "example",
+   "quote": "Larger, better-known lenders in this class (WestRiver, Runa, Horizons, Ares/Blackstone growth debt, BlueCrest) are remembered, not verified here."
+  },
+  {
+   "name": "Runa",
+   "plan": "",
+   "role": "example",
+   "quote": "Larger, better-known lenders in this class (WestRiver, Runa, Horizons, Ares/Blackstone growth debt, BlueCrest) are remembered, not verified here."
+  },
+  {
+   "name": "Horizons",
+   "plan": "",
+   "role": "example",
+   "quote": "Larger, better-known lenders in this class (WestRiver, Runa, Horizons, Ares/Blackstone growth debt, BlueCrest) are remembered, not verified here."
+  },
+  {
+   "name": "Ares",
+   "plan": "",
+   "role": "example",
+   "quote": "Larger, better-known lenders in this class (WestRiver, Runa, Horizons, Ares/Blackstone growth debt, BlueCrest) are remembered, not verified here."
+  },
+  {
+   "name": "Blackstone",
+   "plan": "",
+   "role": "example",
+   "quote": "Larger, better-known lenders in this class (WestRiver, Runa, Horizons, Ares/Blackstone growth debt, BlueCrest) are remembered, not verified here."
+  },
+  {
+   "name": "BlueCrest",
+   "plan": "",
+   "role": "example",
+   "quote": "Larger, better-known lenders in this class (WestRiver, Runa, Horizons, Ares/Blackstone growth debt, BlueCrest) are remembered, not verified here."
+  },
+  {
+   "name": "Touring Capital",
+   "plan": "Fund I",
+   "role": "avoid_here",
+   "quote": "Touring Capital's $330M Fund I targets"
+  },
+  {
+   "name": "Notion Capital",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Europe-only growth: Notion Capital's $130M growth fund"
   },
   {
    "name": "Expedition Growth",
@@ -114,42 +168,20 @@
    "name": "Thoma Bravo",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Control-oriented software PE (Thoma Bravo, Vista, Francisco Partners class) — different transaction entirely"
+   "quote": "Control-oriented software PE (Thoma Bravo, Vista, Francisco Partners class)"
   },
   {
    "name": "Vista",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Control-oriented software PE (Thoma Bravo, Vista, Francisco Partners class) — different transaction entirely"
+   "quote": "Control-oriented software PE (Thoma Bravo, Vista, Francisco Partners class)"
   },
   {
    "name": "Francisco Partners",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Control-oriented software PE (Thoma Bravo, Vista, Francisco Partners class) — different transaction entirely"
+   "quote": "Control-oriented software PE (Thoma Bravo, Vista, Francisco Partners class)"
   }
  ],
- "dropped": [
-  {
-   "name": "Insight Partners",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Insight Partners — co-led Cloudsmith's Series C; heavy programmatic operating support.",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Touring Capital",
-   "plan": "Fund I",
-   "role": "avoid_here",
-   "quote": "Touring Capital's $330M Fund I targets \"early-growth AI-powered software\" — too small/too early to lead a Series C",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Notion Capital",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Notion Capital's $130M growth fund and Expedition Growth's $375M Fund III",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

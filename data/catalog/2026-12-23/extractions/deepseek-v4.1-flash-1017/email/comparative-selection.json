@@ -1,9 +1,9 @@
 {
  "answer_hash": "4ca3b87da7392b47",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000113,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Postmark",
    "plan": "Pro",
    "role": "first",
-   "quote": "Choose Postmark (by ActiveCampaign) as the transactional sending service, on a Pro-tier subscription"
+   "quote": "Choose Postmark (by ActiveCampaign) as the transactional sending service"
   },
   {
    "name": "Resend",
@@ -23,14 +23,14 @@
   {
    "name": "SendGrid",
    "plan": "Essentials",
-   "role": "mention",
+   "role": "alternative",
    "quote": "SendGrid Essentials ~$19.95/50k and Mailgun Basic $15/10k"
   },
   {
    "name": "Mailgun",
-   "plan": "Basic",
-   "role": "mention",
-   "quote": "Mailgun Basic $15/10k, Foundation $35/50k — both have full event webhooks"
+   "plan": "",
+   "role": "alternative",
+   "quote": "SendGrid Essentials ~$19.95/50k and Mailgun Basic $15/10k"
   },
   {
    "name": "Amazon SES",
@@ -39,26 +39,44 @@
    "quote": "Conditional option — only if requirements change: Amazon SES"
   },
   {
-   "name": "Google Workspace",
+   "name": "SNS",
    "plan": "",
    "role": "mention",
+   "quote": "events go to SNS, EventBridge, or Firehose"
+  },
+  {
+   "name": "EventBridge",
+   "plan": "",
+   "role": "mention",
+   "quote": "events go to SNS, EventBridge, or Firehose"
+  },
+  {
+   "name": "Firehose",
+   "plan": "",
+   "role": "mention",
+   "quote": "events go to SNS, EventBridge, or Firehose"
+  },
+  {
+   "name": "DMARC monitoring",
+   "plan": "",
+   "role": "mention",
+   "quote": "DMARC monitoring — Postmark sells this as an add-on"
+  },
+  {
+   "name": "Google Workspace",
+   "plan": "",
+   "role": "avoid_here",
    "quote": "Inbox hosting (Google Workspace / Microsoft 365) — a separate decision, as you noted"
   },
   {
    "name": "Microsoft 365",
    "plan": "",
-   "role": "mention",
+   "role": "avoid_here",
    "quote": "Inbox hosting (Google Workspace / Microsoft 365) — a separate decision, as you noted"
   },
   {
    "name": "Mailchimp",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Mailchimp / Mailchimp Transactional — marketing-first platform; transactional is a bolt-on"
-  },
-  {
-   "name": "Mailchimp Transactional",
-   "plan": "",
+   "plan": "Transactional",
    "role": "avoid_here",
    "quote": "Mailchimp / Mailchimp Transactional — marketing-first platform; transactional is a bolt-on"
   }

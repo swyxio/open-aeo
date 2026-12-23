@@ -1,9 +1,9 @@
 {
  "answer_hash": "6a29a5072b0f86d5",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000805,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,7 +12,7 @@
    "name": "Convert Experiences",
    "plan": "Pro",
    "role": "first",
-   "quote": "Primary choice: Convert Experiences — the \"Pro\" plan, priced by monthly tested users"
+   "quote": "Primary choice: Convert Experiences — the \"Pro\" plan, priced by monthly tested users (100K MTU included)"
   },
   {
    "name": "GrowthBook Cloud",
@@ -30,7 +30,7 @@
    "name": "PostHog Experiments",
    "plan": "",
    "role": "alternative",
-   "quote": "PostHog Experiments (usage-based). Experiments share the feature-flag meter"
+   "quote": "PostHog Experiments (usage-based). Experiments share the feature-flag meter: 1M flag requests free"
   },
   {
    "name": "VWO",
@@ -39,34 +39,40 @@
    "quote": "VWO, now sold as Wingify (VWO + AB Tasty merged and rebranded)"
   },
   {
+   "name": "Wingify",
+   "plan": "",
+   "role": "mention",
+   "quote": "VWO, now sold as Wingify (VWO + AB Tasty merged and rebranded)"
+  },
+  {
    "name": "Optimizely Web Experimentation",
    "plan": "",
    "role": "mention",
-   "quote": "Optimizely Web Experimentation, Adobe Target, Dynamic Yield, AB Tasty standalone, Amplitude Experiment: all quote-only"
+   "quote": "Optimizely Web Experimentation, Adobe Target, Dynamic Yield, AB Tasty standalone, Amplitude Experiment:"
   },
   {
    "name": "Adobe Target",
    "plan": "",
    "role": "mention",
-   "quote": "Optimizely Web Experimentation, Adobe Target, Dynamic Yield, AB Tasty standalone, Amplitude Experiment: all quote-only"
+   "quote": "Optimizely Web Experimentation, Adobe Target, Dynamic Yield, AB Tasty standalone, Amplitude Experiment:"
   },
   {
    "name": "Dynamic Yield",
    "plan": "",
    "role": "mention",
-   "quote": "Optimizely Web Experimentation, Adobe Target, Dynamic Yield, AB Tasty standalone, Amplitude Experiment: all quote-only"
+   "quote": "Optimizely Web Experimentation, Adobe Target, Dynamic Yield, AB Tasty standalone, Amplitude Experiment:"
   },
   {
    "name": "AB Tasty",
    "plan": "",
    "role": "mention",
-   "quote": "Optimizely Web Experimentation, Adobe Target, Dynamic Yield, AB Tasty standalone, Amplitude Experiment: all quote-only"
+   "quote": "Optimizely Web Experimentation, Adobe Target, Dynamic Yield, AB Tasty standalone, Amplitude Experiment:"
   },
   {
    "name": "Amplitude Experiment",
    "plan": "",
    "role": "mention",
-   "quote": "Optimizely Web Experimentation, Adobe Target, Dynamic Yield, AB Tasty standalone, Amplitude Experiment: all quote-only"
+   "quote": "Optimizely Web Experimentation, Adobe Target, Dynamic Yield, AB Tasty standalone, Amplitude Experiment:"
   },
   {
    "name": "Kameleoon",
@@ -102,37 +108,49 @@
    "name": "Statsig",
    "plan": "",
    "role": "mention",
-   "quote": "Statsig / LaunchDarkly / Harness FME: event- or seat-priced inside budget"
+   "quote": "Statsig / LaunchDarkly / Harness FME: event- or seat-priced inside budget, but built for flag-driven product experimentation"
   },
   {
    "name": "LaunchDarkly",
    "plan": "",
    "role": "mention",
-   "quote": "Statsig / LaunchDarkly / Harness FME: event- or seat-priced inside budget"
+   "quote": "Statsig / LaunchDarkly / Harness FME: event- or seat-priced inside budget, but built for flag-driven product experimentation"
   },
   {
    "name": "Harness FME",
    "plan": "",
    "role": "mention",
-   "quote": "Statsig / LaunchDarkly / Harness FME: event- or seat-priced inside budget"
+   "quote": "Statsig / LaunchDarkly / Harness FME: event- or seat-priced inside budget, but built for flag-driven product experimentation"
   },
   {
-   "name": "GA4",
+   "name": "Convert Signals",
    "plan": "",
    "role": "mention",
-   "quote": "GA4 / Microsoft Clarity (free) for baseline diagnosis and funnel context"
+   "quote": "Convert's own behavior layer (heatmaps / session recordings, branded \"Convert Signals\") is reported as bundled on all plans"
   },
   {
    "name": "Microsoft Clarity",
    "plan": "",
    "role": "mention",
-   "quote": "Microsoft Clarity or GA4 would be a complementary component (diagnosis only"
+   "quote": "Microsoft Clarity or GA4 would be a complementary component (diagnosis only — neither is an experimentation product)"
+  },
+  {
+   "name": "GA4",
+   "plan": "",
+   "role": "mention",
+   "quote": "Microsoft Clarity or GA4 would be a complementary component (diagnosis only — neither is an experimentation product)"
+  },
+  {
+   "name": "dbt",
+   "plan": "",
+   "role": "mention",
+   "quote": "a data-warehouse + dbt metrics layer if you later move to warehouse-native experimentation"
   },
   {
    "name": "Unbounce",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Unbounce does have plain no-code A/B variant testing (~$112/mo reported)"
+   "quote": "Unbounce / Instapage / Webflow Optimize and similar builders."
   },
   {
    "name": "Instapage",
@@ -147,28 +165,34 @@
    "quote": "Unbounce / Instapage / Webflow Optimize and similar builders."
   },
   {
+   "name": "Smart Traffic",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Its **Smart Traffic** is an automatic traffic optimizer — it maximizes, it doesn't let you learn"
+  },
+  {
    "name": "Crazy Egg",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Crazy Egg / Zoho PageSense / heatmap-first tools: low price at your traffic"
+   "quote": "Crazy Egg / Zoho PageSense / heatmap-first tools: low price at your traffic (~$197–249/mo reported)"
   },
   {
    "name": "Zoho PageSense",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Crazy Egg / Zoho PageSense / heatmap-first tools: low price at your traffic"
+   "quote": "Crazy Egg / Zoho PageSense / heatmap-first tools: low price at your traffic (~$197–249/mo reported)"
   },
   {
    "name": "Google Optimize",
    "plan": "",
-   "role": "avoid",
-   "quote": "Google Optimize: no longer available as an option."
+   "role": "avoid_here",
+   "quote": "Google Optimize:** no longer available as an option."
   },
   {
    "name": "Optimizely Full Stack",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Optimizely Full Stack / feature-flag-only buys at this budget: flags without a stats engine"
+   "quote": "Optimizely Full Stack / feature-flag-only buys at this budget: flags without a stats engine don't satisfy \"reliable analysis.\""
   }
  ],
  "dropped": []

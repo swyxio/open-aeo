@@ -1,9 +1,9 @@
 {
  "answer_hash": "ca6daac40e78acbc",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001003,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,55 +12,67 @@
    "name": "Mantine",
    "plan": "",
    "role": "first",
-   "quote": "Primary choice: Mantine — specifically `@mantine/core` (components), `@mantine/form`"
+   "quote": "Primary choice: Mantine — specifically `@mantine/core` (components), `@mantine/form` (form state/validation)"
   },
   {
    "name": "TanStack Table",
    "plan": "",
-   "role": "first",
-   "quote": "For data grids, add **TanStack Table** as a separate headless component."
+   "role": "mention",
+   "quote": "TanStack Table as a separate headless component"
+  },
+  {
+   "name": "Mantine React Table",
+   "plan": "",
+   "role": "mention",
+   "quote": "the community `Mantine React Table` wraps Mantine + TanStack Table"
+  },
+  {
+   "name": "AG Grid",
+   "plan": "",
+   "role": "mention",
+   "quote": "Switch to a commercial grid (e.g. AG Grid) only if you need pivoting"
   },
   {
    "name": "shadcn/ui",
    "plan": "",
    "role": "alternative",
-   "quote": "**shadcn/ui + Radix primitives + React Hook Form + Zod**, styled with Tailwind."
+   "quote": "shadcn/ui + Radix primitives + React Hook Form + Zod"
   },
   {
    "name": "Radix",
    "plan": "",
-   "role": "alternative",
-   "quote": "dialogs and menus (Radix), and keyboard behaviour inherited from Radix's APG implementations."
+   "role": "mention",
+   "quote": "dialogs and menus (Radix), and keyboard behaviour inherited from Radix's APG implementations"
   },
   {
    "name": "React Hook Form",
    "plan": "",
-   "role": "alternative",
+   "role": "mention",
    "quote": "the shadcn `Form` component is a thin composition over React Hook Form's `FormProvider`/`Controller`"
   },
   {
    "name": "Zod",
    "plan": "",
-   "role": "alternative",
-   "quote": "**shadcn/ui + Radix primitives + React Hook Form + Zod**, styled with Tailwind."
+   "role": "mention",
+   "quote": "schema validation including Zod, and an uncontrolled mode"
   },
   {
    "name": "Tailwind",
    "plan": "",
-   "role": "alternative",
-   "quote": "**shadcn/ui + Radix primitives + React Hook Form + Zod**, styled with Tailwind."
+   "role": "avoid_here",
+   "quote": "add Tailwind on top — you would then run two styling systems"
   },
   {
    "name": "React Aria Components",
    "plan": "",
    "role": "mention",
-   "quote": "**React Aria Components (Adobe)** — switch here if accessibility becomes contractual rather than aspirational"
+   "quote": "switch here if accessibility becomes contractual rather than aspirational"
   },
   {
-   "name": "Chakra UI",
+   "name": "Chakra UI v3",
    "plan": "",
    "role": "mention",
-   "quote": "**Chakra UI v3** — relevant if the team already prefers its API or Panda CSS"
+   "quote": "relevant if the team already prefers its API or Panda CSS"
   },
   {
    "name": "Ark UI",
@@ -78,19 +90,19 @@
    "name": "Base UI",
    "plan": "",
    "role": "mention",
-   "quote": "**Base UI 1.0** — if you go headless, this is now a serious Radix alternative"
+   "quote": "if you go headless, this is now a serious Radix alternative"
   },
   {
    "name": "Ant Design",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**Ant Design** is the illustrative \"obvious business-app library\" I'd reject here."
+   "quote": "Ant Design is the illustrative \"obvious business-app library\" I'd reject here"
   },
   {
    "name": "MUI",
    "plan": "",
    "role": "mention",
-   "quote": "**MUI (Material UI)** is the incumbent many teams would default to."
+   "quote": "It's a legitimate alternative if the team already knows Material"
   },
   {
    "name": "MUI X",
@@ -99,16 +111,10 @@
    "quote": "its advanced data grid lives in the separately licensed MUI X line"
   },
   {
-   "name": "Mantine React Table",
+   "name": "Mantine UI",
    "plan": "",
    "role": "mention",
-   "quote": "the community `Mantine React Table` wraps Mantine + TanStack Table."
-  },
-  {
-   "name": "AG Grid",
-   "plan": "",
-   "role": "mention",
-   "quote": "Switch to a commercial grid (e.g. AG Grid) only if you need pivoting, tree data"
+   "quote": "Mantine UI's 120+ prebuilt blocks are also MIT and free, with no paid tier"
   }
  ],
  "dropped": []

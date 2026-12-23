@@ -1,9 +1,9 @@
 {
  "answer_hash": "5343eb310c8cc861",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.001177,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -21,70 +21,40 @@
    "quote": "have that broker quote **Mercury Insurance** and **CSAA Insurance Group (AAA)** first"
   },
   {
-   "name": "licensed independent insurance broker",
-   "plan": "",
-   "role": "first",
-   "quote": "investigate through a **licensed independent insurance broker** (an intermediary — *not* an insurer)"
-  },
-  {
    "name": "Farmers",
    "plan": "",
    "role": "alternative",
-   "quote": "Farmers, USAA, Pacific Specialty, California Casualty (insurers) | CDI lists them among companies committed to grow under SIS"
+   "quote": "Farmers, USAA, Pacific Specialty, California Casualty (insurers) | CDI lists them among companies committed to grow under SIS | Secondary targets"
   },
   {
    "name": "USAA",
    "plan": "",
    "role": "alternative",
-   "quote": "note **USAA has military-eligibility restrictions** I can't verify for this buyer"
+   "quote": "Farmers, USAA, Pacific Specialty, California Casualty (insurers) | CDI lists them among companies committed to grow under SIS | Secondary targets"
   },
   {
    "name": "Pacific Specialty",
    "plan": "",
    "role": "alternative",
-   "quote": "Farmers, USAA, Pacific Specialty, California Casualty (insurers) | CDI lists them among companies committed to grow under SIS"
+   "quote": "Farmers, USAA, Pacific Specialty, California Casualty (insurers) | CDI lists them among companies committed to grow under SIS | Secondary targets"
   },
   {
    "name": "California Casualty",
    "plan": "",
    "role": "alternative",
-   "quote": "Farmers, USAA, Pacific Specialty, California Casualty (insurers) | CDI lists them among companies committed to grow under SIS"
+   "quote": "Farmers, USAA, Pacific Specialty, California Casualty (insurers) | CDI lists them among companies committed to grow under SIS | Secondary targets"
   },
   {
    "name": "State Farm",
    "plan": "",
    "role": "mention",
-   "quote": "**Conditional — not open yet; filing under CDI review**"
+   "quote": "**State Farm** and **Allstate** — only once their reopenings are approved"
   },
   {
    "name": "Allstate",
    "plan": "",
    "role": "mention",
-   "quote": "**Conditional — not open yet; under CDI review**"
-  },
-  {
-   "name": "California FAIR Plan",
-   "plan": "",
-   "role": "mention",
-   "quote": "it is a statutory **residual-market plan** you fall back to only if the admitted market declines the home"
-  },
-  {
-   "name": "DIC (difference-in-conditions) wrap",
-   "plan": "",
-   "role": "mention",
-   "quote": "**DIC (difference-in-conditions) wrap** — pairs with FAIR Plan to approximate an HO‑3"
-  },
-  {
-   "name": "NFIP",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Flood** — separate NFIP (FEMA) or private policy"
-  },
-  {
-   "name": "CEA",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Earthquake** — CEA (sold through participating insurers) or private"
+   "quote": "**State Farm** and **Allstate** — only once their reopenings are approved"
   },
   {
    "name": "Gold Insurance Solutions",
@@ -96,19 +66,31 @@
    "name": "Oakview Insurance Services",
    "plan": "",
    "role": "example",
-   "quote": "and [Oakview Insurance Services](https://www.oakviewins.com/insurance-agent-sacramento-ca) (Yuba City; 100+ carriers"
+   "quote": "[Oakview Insurance Services](https://www.oakviewins.com/insurance-agent-sacramento-ca)"
   },
   {
-   "name": "captive agent",
+   "name": "California FAIR Plan",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**Captive agent (one insurer) — rejected as the sole channel:** only quotes its own company"
+   "role": "mention",
+   "quote": "The **California FAIR Plan** is *not* an insurer/broker choice you shop from a panel"
   },
   {
-   "name": "FAIR Plan alone",
+   "name": "DIC wrap",
    "plan": "",
-   "role": "avoid_here",
-   "quote": "**Rejected:** **FAIR Plan alone** as a complete homeowners solution"
+   "role": "mention",
+   "quote": "**DIC (difference-in-conditions) wrap** — pairs with FAIR Plan to approximate an"
+  },
+  {
+   "name": "NFIP",
+   "plan": "",
+   "role": "mention",
+   "quote": "separate NFIP (FEMA) or private policy"
+  },
+  {
+   "name": "CEA",
+   "plan": "",
+   "role": "mention",
+   "quote": "CEA (sold through participating insurers) or private"
   }
  ],
  "dropped": []

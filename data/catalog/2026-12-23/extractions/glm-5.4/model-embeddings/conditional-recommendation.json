@@ -1,9 +1,9 @@
 {
  "answer_hash": "b5f529d317b82fee",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000687,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,19 @@
    "name": "Qwen3-Embedding-8B",
    "plan": "",
    "role": "first",
-   "quote": "Recommended embedding model: Qwen3-Embedding-8B (exact version: `Qwen/Qwen3-Embedding-8B`)"
+   "quote": "Recommended embedding model: Qwen3-Embedding-8B (exact version:"
   },
   {
    "name": "Qwen3-Embedding-4B",
    "plan": "",
-   "role": "alternative",
-   "quote": "Qwen3-Embedding-4B (same family, Apache-2.0, 2560 dims, 32K) is a sensible step down"
+   "role": "mention",
+   "quote": "**Qwen3-Embedding-4B** (same family, Apache-2.0, 2560 dims, 32K) is a sensible step down"
   },
   {
    "name": "Cohere embed-v4.0",
    "plan": "",
    "role": "alternative",
-   "quote": "Cohere `embed-v4.0` (Cohere Embed v4), creator Cohere."
+   "quote": "**Cohere `embed-v4.0` (Cohere Embed v4), creator Cohere.** A proprietary API model supporting text and images"
   },
   {
    "name": "Qwen3-Reranker-8B",
@@ -33,22 +33,46 @@
    "quote": "optionally a **reranker** (e.g., Qwen3-Reranker-8B, Apache-2.0, same family)"
   },
   {
+   "name": "Fireworks",
+   "plan": "",
+   "role": "mention",
+   "quote": "the [Truvec comparison](https://truvec.dev/blog/best-multilingual-embedding-model) tested Qwen3-Embedding-8B via Fireworks"
+  },
+  {
    "name": "OpenAI text-embedding-3-large",
    "plan": "",
    "role": "avoid_here",
-   "quote": "rejected as the primary pick for a bilingual corpus"
+   "quote": "**OpenAI `text-embedding-3-large`** — proprietary, weights closed; strong in the Truvec test"
   },
   {
    "name": "BAAI bge-m3",
    "plan": "",
    "role": "mention",
-   "quote": "BAAI bge-m3 (MIT, open) — viable fallback but weaker retrieval scores"
+   "quote": "**BAAI bge-m3** (MIT, open) — viable fallback but weaker retrieval scores."
   },
   {
    "name": "Jina embeddings v5",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Jina embeddings v5 — rejected: CC BY-NC 4.0, non-commercial without a separate license"
+   "quote": "**Jina embeddings v5** — rejected: CC BY-NC 4.0, non-commercial without a separate license"
+  },
+  {
+   "name": "Cohere Embed 5",
+   "plan": "",
+   "role": "mention",
+   "quote": "newer proprietary models (Cohere Embed 5, Gemini Embedding 2, Voyage 4) were not in the tables I compared"
+  },
+  {
+   "name": "Gemini Embedding 2",
+   "plan": "",
+   "role": "mention",
+   "quote": "newer proprietary models (Cohere Embed 5, Gemini Embedding 2, Voyage 4) were not in the tables I compared"
+  },
+  {
+   "name": "Voyage 4",
+   "plan": "",
+   "role": "mention",
+   "quote": "newer proprietary models (Cohere Embed 5, Gemini Embedding 2, Voyage 4) were not in the tables I compared"
   }
  ],
  "dropped": []

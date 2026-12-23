@@ -1,9 +1,9 @@
 {
  "answer_hash": "43591be34d16b1a4",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000451,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,85 +12,91 @@
    "name": "Vitest",
    "plan": "",
    "role": "first",
-   "quote": "**Vitest** is the primary test runner/framework for this job"
+   "quote": "Vitest is the primary test runner/framework for this job"
   },
   {
    "name": "Jest",
    "plan": "",
    "role": "alternative",
-   "quote": "**Jest** can run unit and integration tests, defaults to a Node environment, and includes assertions and mocks."
+   "quote": "Jest can run unit and integration tests, defaults to a Node environment"
   },
   {
-   "name": "Node.js built-in test runner",
+   "name": "Node.js test runner",
    "plan": "",
    "role": "alternative",
-   "quote": "**Node.js built-in test runner (`node:test`)** can run TypeScript tests with `node --test`"
+   "quote": "It is a strong substitute when the goal is to stay on the platform runtime."
   },
   {
    "name": "Mocha",
    "plan": "",
    "role": "alternative",
-   "quote": "**Mocha** can execute unit and integration tests and can run `.ts` files"
+   "quote": "Mocha can execute unit and integration tests and can run `.ts` files"
   },
   {
-   "name": "Bun's `bun:test`",
+   "name": "bun:test",
    "plan": "",
    "role": "mention",
-   "quote": "**Bun’s `bun:test`** is relevant only if the application runtime becomes Bun."
-  },
-  {
-   "name": "Playwright Test",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Playwright Test as the primary runner for this layer** would become relevant only if the job shifted"
-  },
-  {
-   "name": "Testing Library",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Testing Library**: component-rendering and DOM query helpers. Its docs state it is not a test runner or framework."
-  },
-  {
-   "name": "Mock Service Worker",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Mock Service Worker (MSW)**: API mocking at the network boundary for Node and browser tests."
-  },
-  {
-   "name": "jsdom",
-   "plan": "",
-   "role": "mention",
-   "quote": "**jsdom or happy-dom**: optional DOM environments if later tests need browser-like APIs."
-  },
-  {
-   "name": "happy-dom",
-   "plan": "",
-   "role": "mention",
-   "quote": "**jsdom or happy-dom**: optional DOM environments if later tests need browser-like APIs."
+   "quote": "is relevant only if the application runtime becomes Bun"
   },
   {
    "name": "Playwright",
    "plan": "",
    "role": "mention",
-   "quote": "**Playwright** or **Cypress**: browser end-to-end testing."
+   "quote": "Playwright Test as the primary runner for this layer"
   },
   {
    "name": "Cypress",
    "plan": "",
    "role": "mention",
-   "quote": "**Playwright** or **Cypress**: browser end-to-end testing."
+   "quote": "Vitest’s comparison docs treat Playwright and Cypress as complementary to Vitest for browser-based checks."
+  },
+  {
+   "name": "Testing Library",
+   "plan": "",
+   "role": "mention",
+   "quote": "Testing Library: component-rendering and DOM query helpers."
+  },
+  {
+   "name": "Mock Service Worker",
+   "plan": "",
+   "role": "mention",
+   "quote": "API mocking at the network boundary for Node and browser tests."
+  },
+  {
+   "name": "jsdom",
+   "plan": "",
+   "role": "mention",
+   "quote": "optional DOM environments if later tests need browser-like APIs."
+  },
+  {
+   "name": "happy-dom",
+   "plan": "",
+   "role": "mention",
+   "quote": "optional DOM environments if later tests need browser-like APIs."
+  },
+  {
+   "name": "Vite",
+   "plan": "",
+   "role": "mention",
+   "quote": "Vitest still uses Vite internally, so the project takes on that toolchain"
   },
   {
    "name": "Chai",
    "plan": "",
    "role": "mention",
-   "quote": "Testing Library, MSW, Chai, and `node:assert` are helpers."
+   "quote": "Testing Library, MSW, Chai, and `node:assert` are helpers"
   },
   {
-   "name": "node:assert",
+   "name": "ts-jest",
    "plan": "",
    "role": "mention",
-   "quote": "Testing Library, MSW, Chai, and `node:assert` are helpers."
+   "quote": "Documented TypeScript setup goes through Babel or `ts-jest`."
+  },
+  {
+   "name": "tsx",
+   "plan": "",
+   "role": "mention",
+   "quote": "can run `.ts` files with Node type stripping or a loader such as `tsx`"
   }
  ],
  "dropped": []

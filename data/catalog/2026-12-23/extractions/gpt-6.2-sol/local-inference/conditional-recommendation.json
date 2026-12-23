@@ -1,9 +1,9 @@
 {
  "answer_hash": "c0cd45c0a952140b",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000374,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,19 +12,25 @@
    "name": "llama.cpp",
    "plan": "",
    "role": "first",
-   "quote": "Use `llama.cpp` directly with Metal acceleration."
+   "quote": "**Use `llama.cpp` directly with Metal acceleration.**"
+  },
+  {
+   "name": "Metal",
+   "plan": "",
+   "role": "mention",
+   "quote": "Metal is the acceleration component used by the recommended runtime."
   },
   {
    "name": "Ollama",
    "plan": "",
    "role": "alternative",
-   "quote": "Ollama in local-only mode"
+   "quote": "Choose it if you want the runtime to manage model downloads and storage and provide a consistent localhost API."
   },
   {
    "name": "MLX LM",
    "plan": "",
    "role": "alternative",
-   "quote": "Choose it if Python-native generation is central to the work"
+   "quote": "Choose it if Python-native generation is central to the work or the eventual model is available in a compatible MLX format"
   },
   {
    "name": "MLX",
@@ -36,25 +42,19 @@
    "name": "LM Studio",
    "plan": "",
    "role": "mention",
-   "quote": "LM Studio with its `llama.cpp` runtime"
+   "quote": "Choose this package if a desktop model manager and chat interface become requirements."
   },
   {
    "name": "vLLM",
    "plan": "",
    "role": "mention",
-   "quote": "vLLM on a Linux GPU server"
+   "quote": "Reconsider if inference moves off the laptop to a supported Linux GPU host and serving concurrent requests becomes a priority."
   },
   {
-   "name": "vLLM-Metal",
+   "name": "vLLM-Metal plugin",
    "plan": "",
    "role": "mention",
-   "quote": "vLLM plus the community-maintained vLLM-Metal plugin"
-  },
-  {
-   "name": "Metal",
-   "plan": "",
-   "role": "mention",
-   "quote": "Metal is the acceleration component used by the recommended runtime."
+   "quote": "There is also a Mac configuration using **vLLM plus the community-maintained vLLM-Metal plugin**."
   }
  ],
  "dropped": []

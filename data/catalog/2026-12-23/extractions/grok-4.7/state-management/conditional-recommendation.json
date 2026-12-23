@@ -1,9 +1,9 @@
 {
  "answer_hash": "94752847e4b91de8",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.00047,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,43 +12,31 @@
    "name": "React",
    "plan": "",
    "role": "first",
-   "quote": "Recommend no additional client-state library. For shared filters and an unsaved multi-step form, React’s built-in state is enough"
+   "quote": "React’s built-in state is enough"
   },
   {
    "name": "Zustand",
    "plan": "",
    "role": "alternative",
-   "quote": "Zustand (zustand, from the Poimandres maintainers) is the library I would add if you later want a store without adopting Redux."
+   "quote": "is the library I would add if you later want a store without adopting Redux"
   },
   {
    "name": "Redux Toolkit",
    "plan": "",
    "role": "mention",
-   "quote": "Redux Toolkit plus React-Redux. Use this only if the app later has a large shared client state"
+   "quote": "Use this only if the app later has a large shared client state, complex update rules"
   },
   {
    "name": "React-Redux",
    "plan": "",
    "role": "mention",
-   "quote": "A React app would use both @reduxjs/toolkit and react-redux; Redux Toolkit alone is not the full React binding"
-  },
-  {
-   "name": "RTK Query",
-   "plan": "",
-   "role": "mention",
-   "quote": "RTK Query is a separate server-cache tool and is outside this decision"
+   "quote": "A React app would use both `@reduxjs/toolkit` and `react-redux`"
   },
   {
    "name": "Jotai",
    "plan": "",
    "role": "mention",
-   "quote": "Jotai. Consider it if the shared UI later becomes many small, independently updated pieces"
-  },
-  {
-   "name": "sessionStorage",
-   "plan": "",
-   "role": "mention",
-   "quote": "If that requirement appears, persist only the draft, for example in sessionStorage."
+   "quote": "Consider it if the shared UI later becomes many small, independently updated pieces"
   },
   {
    "name": "React Router",
@@ -59,14 +47,14 @@
   {
    "name": "React Hook Form",
    "plan": "",
-   "role": "mention",
-   "quote": "React Hook Form or TanStack Form can help with field UX and validation."
+   "role": "example",
+   "quote": "React Hook Form or TanStack Form can help with field UX and validation"
   },
   {
    "name": "TanStack Form",
    "plan": "",
-   "role": "mention",
-   "quote": "React Hook Form or TanStack Form can help with field UX and validation."
+   "role": "example",
+   "quote": "React Hook Form or TanStack Form can help with field UX and validation"
   },
   {
    "name": "TanStack Query",
@@ -75,22 +63,28 @@
    "quote": "TanStack Query is for fetching, caching, and synchronizing server state"
   },
   {
+   "name": "RTK Query",
+   "plan": "",
+   "role": "mention",
+   "quote": "RTK Query is a separate server-cache tool and is outside this decision"
+  },
+  {
    "name": "Recoil",
    "plan": "",
    "role": "avoid",
-   "quote": "Recoil: Zustand’s comparison page says the Recoil repository was archived in January 2025 and is no longer maintained"
+   "quote": "says the Recoil repository was archived in January 2025 and is no longer maintained"
   },
   {
    "name": "Valtio",
    "plan": "",
-   "role": "mention",
-   "quote": "Valtio or MobX: both can hold client UI state, but the stated job does not need a mutable-proxy model"
+   "role": "example",
+   "quote": "both can hold client UI state, but the stated job does not need a mutable-proxy model"
   },
   {
    "name": "MobX",
    "plan": "",
-   "role": "mention",
-   "quote": "Valtio or MobX: both can hold client UI state, but the stated job does not need a mutable-proxy model"
+   "role": "example",
+   "quote": "both can hold client UI state, but the stated job does not need a mutable-proxy model"
   }
  ],
  "dropped": []

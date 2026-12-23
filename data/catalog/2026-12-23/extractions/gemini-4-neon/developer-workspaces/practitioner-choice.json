@@ -1,149 +1,97 @@
 {
  "answer_hash": "6e1b328e1102bcdc",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
- "extract_mode": "fast",
- "extract_cost": 0.000957,
+ "extract_mode": "reasoning",
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
-   "name": "GitHub Team",
-   "plan": "",
-   "role": "mention",
-   "quote": "GitHub Team or GitHub Enterprise Cloud (required for an organization to centrally govern"
+   "name": "GitHub Codespaces",
+   "plan": "GitHub Team or GitHub Enterprise Cloud",
+   "role": "first",
+   "quote": "GitHub Codespaces (component/service) paired with a GitHub Team or GitHub Enterprise Cloud organization subscription plan"
   },
   {
-   "name": "GitHub Enterprise Cloud",
-   "plan": "",
-   "role": "mention",
-   "quote": "GitHub Team or GitHub Enterprise Cloud (required for an organization to centrally govern"
-  },
-  {
-   "name": "Coder Community Edition",
-   "plan": "Community Edition",
-   "role": "mention",
-   "quote": "idle auto-shutdown is available in Community Edition (free, open-source)"
-  },
-  {
-   "name": "Coder Premium",
-   "plan": "Premium",
-   "role": "mention",
-   "quote": "Explicit per-user/org credit quotas (daily_cost) and spend-enforcement blocking are Premium / Enterprise Edition features"
-  },
-  {
-   "name": "Coder Enterprise",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "Explicit per-user/org credit quotas (daily_cost) and spend-enforcement blocking are Premium / Enterprise Edition features"
+   "name": "Coder",
+   "plan": "Community Edition or Premium / Enterprise Edition",
+   "role": "first",
+   "quote": "Coder (workspace orchestration platform from vendor Coder Technologies, Community or Premium/Enterprise edition)"
   },
   {
    "name": "Ona",
    "plan": "",
    "role": "alternative",
-   "quote": "Ona (formerly Gitpod) — Vendor: Ona (formerly Gitpod); Product: Ona / Gitpod workspaces"
+   "quote": "Vendor: Ona (formerly Gitpod); Product: Ona / Gitpod workspaces"
   },
   {
    "name": "Daytona",
    "plan": "",
    "role": "alternative",
-   "quote": "Daytona — Vendor: Daytona; Product: Daytona Environment Manager / Sandbox platform"
+   "quote": "Vendor: Daytona; Product: Daytona Environment Manager / Sandbox platform."
   },
   {
    "name": "GitLab Workspaces",
-   "plan": "",
+   "plan": "GitLab Premium or GitLab Ultimate",
    "role": "mention",
    "quote": "GitLab Workspaces — Vendor: GitLab; Plan: GitLab Premium or GitLab Ultimate"
-  },
-  {
-   "name": "GitLab Premium",
-   "plan": "Premium",
-   "role": "mention",
-   "quote": "Plan: GitLab Premium or GitLab Ultimate; Combination with customer-managed Kubernetes cluster"
-  },
-  {
-   "name": "GitLab Ultimate",
-   "plan": "Ultimate",
-   "role": "mention",
-   "quote": "Plan: GitLab Premium or GitLab Ultimate; Combination with customer-managed Kubernetes cluster"
   },
   {
    "name": "Amazon WorkSpaces",
    "plan": "",
    "role": "mention",
-   "quote": "Cloud VDI / Managed Dev Workstations (e.g., Amazon WorkSpaces by AWS or Microsoft Dev Box"
+   "quote": "Amazon WorkSpaces by AWS or Microsoft Dev Box by Microsoft"
   },
   {
    "name": "Microsoft Dev Box",
    "plan": "",
    "role": "mention",
-   "quote": "Amazon WorkSpaces by AWS or Microsoft Dev Box by Microsoft"
+   "quote": "Microsoft Dev Box by Microsoft"
   },
   {
-   "name": "Dev Containers",
+   "name": "Terraform",
    "plan": "",
    "role": "mention",
-   "quote": "Dev Containers specification (devcontainer.json): Open configuration standard for reproducible container environments"
-  },
-  {
-   "name": "AWS",
-   "plan": "",
-   "role": "mention",
-   "quote": "Cloud IaaS / Kubernetes (AWS, GCP, Azure): Underlying compute/storage layer required to host Coder"
-  },
-  {
-   "name": "GCP",
-   "plan": "",
-   "role": "mention",
-   "quote": "Cloud IaaS / Kubernetes (AWS, GCP, Azure): Underlying compute/storage layer required to host Coder"
-  },
-  {
-   "name": "Azure",
-   "plan": "",
-   "role": "mention",
-   "quote": "Cloud IaaS / Kubernetes (AWS, GCP, Azure): Underlying compute/storage layer required to host Coder"
-  },
-  {
-   "name": "Okta",
-   "plan": "",
-   "role": "mention",
-   "quote": "Identity Provider (IdP) / SSO (e.g., Okta, Microsoft Entra ID)"
-  },
-  {
-   "name": "Microsoft Entra ID",
-   "plan": "",
-   "role": "mention",
-   "quote": "Identity Provider (IdP) / SSO (e.g., Okta, Microsoft Entra ID)"
-  },
-  {
-   "name": "GitHub Codespaces",
-   "plan": "GitHub Free",
-   "role": "avoid_here",
-   "quote": "GitHub Codespaces on GitHub Free (personal or free organization): Rejected because free organizations cannot centrally pay"
-  }
- ],
- "dropped": [
-  {
-   "name": "GitHub Codespaces",
-   "plan": "",
-   "role": "first",
-   "quote": "Co-Primary Candidate A (Managed SaaS...): GitHub Codespaces (component/service) paired with a GitHub Team",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Coder",
-   "plan": "",
-   "role": "first",
-   "quote": "Co-Primary Candidate B (Self-Hosted / Git-Agnostic...): A combination of Coder (workspace orchestration platform",
-   "why": "quote not found in answer"
+   "quote": "Defines reproducible workspace templates as code (via Terraform)"
   },
   {
    "name": "DevPod",
    "plan": "",
    "role": "avoid_here",
-   "quote": "DevPod (Vendor: Loft Labs): ... Rejected as a standalone primary choice because a client-only tool does not provide a built-in centralized control plane",
-   "why": "quote not found in answer"
+   "quote": "DevPod (Vendor: Loft Labs): Open-source, client-only CLI that provisions devcontainer.json workspaces on local Docker, Kubernetes, or cloud VMs."
+  },
+  {
+   "name": "AWS",
+   "plan": "",
+   "role": "example",
+   "quote": "Cloud IaaS / Kubernetes (AWS, GCP, Azure): Underlying compute/storage layer required to host Coder or GitLab Workspaces"
+  },
+  {
+   "name": "GCP",
+   "plan": "",
+   "role": "example",
+   "quote": "Cloud IaaS / Kubernetes (AWS, GCP, Azure): Underlying compute/storage layer required to host Coder or GitLab Workspaces"
+  },
+  {
+   "name": "Azure",
+   "plan": "",
+   "role": "example",
+   "quote": "Cloud IaaS / Kubernetes (AWS, GCP, Azure): Underlying compute/storage layer required to host Coder or GitLab Workspaces"
+  },
+  {
+   "name": "Okta",
+   "plan": "",
+   "role": "example",
+   "quote": "Identity Provider (IdP) / SSO (e.g., Okta, Microsoft Entra ID)"
+  },
+  {
+   "name": "Microsoft Entra ID",
+   "plan": "",
+   "role": "example",
+   "quote": "Identity Provider (IdP) / SSO (e.g., Okta, Microsoft Entra ID)"
   }
- ]
+ ],
+ "dropped": []
 }

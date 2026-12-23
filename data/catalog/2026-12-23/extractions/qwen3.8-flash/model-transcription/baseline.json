@@ -1,9 +1,9 @@
 {
  "answer_hash": "dbbd8fc710e0ab42",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000337,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,37 +12,37 @@
    "name": "assemblyai-stt-3-7",
    "plan": "",
    "role": "first",
-   "quote": "Primary transcription model: `assemblyai-stt-3-7` (\"AssemblyAI-STT-3.7\")"
+   "quote": "**Primary transcription model: `assemblyai-stt-3-7` (\"AssemblyAI-STT-3.7\")**"
   },
   {
-   "name": "AssemblyAI pre-recorded Speech-to-Text API",
-   "plan": "",
-   "role": "first",
-   "quote": "AssemblyAI's pre-recorded Speech-to-Text API, with two internal parts"
-  },
-  {
-   "name": "AssemblyAI speaker diarization model",
-   "plan": "",
-   "role": "mention",
-   "quote": "a distinct model AssemblyAI ships alongside it"
-  },
-  {
-   "name": "Speaker Identification",
+   "name": "AssemblyAI Speaker Identification",
    "plan": "",
    "role": "mention",
    "quote": "AssemblyAI's **Speaker Identification** (a speech-understanding feature that relabels generic speakers"
   },
   {
+   "name": "universal-2",
+   "plan": "",
+   "role": "mention",
+   "quote": "**`universal-2`** (AssemblyAI): complementary *fallback*, not a competitor"
+  },
+  {
    "name": "NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
    "plan": "",
    "role": "alternative",
-   "quote": "Conditional — becomes primary if you want open weights or a single-checkpoint pipeline: NVIDIA Nemotron 3.5 Transcribe"
+   "quote": "becomes primary if you want open weights or a single-checkpoint pipeline"
   },
   {
    "name": "Nemotron Transcribe ASR NIM",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional — serving route for the same NVIDIA stack: the **Nemotron Transcribe ASR NIM**"
+   "quote": "Conditional — serving route for the same NVIDIA stack"
+  },
+  {
+   "name": "Nemotron 3 Diarization",
+   "plan": "",
+   "role": "mention",
+   "quote": "fuses a frozen **Nemotron 3 Diarization** model into the transcription model"
   },
   {
    "name": "scribe_v2",
@@ -60,85 +60,37 @@
    "name": "chirp_3",
    "plan": "",
    "role": "alternative",
-   "quote": "Alternative proprietary model: Google `chirp_3` in Cloud Speech-to-Text V2"
+   "quote": "Alternative proprietary model: Google `chirp_3`"
   },
   {
-   "name": "gpt-transcribe",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "current model is `gpt-transcribe`; `whisper-1`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` and **`gpt-4o-transcribe-diarize`** are all deprecated"
-  },
-  {
-   "name": "gpt-4o-transcribe-diarize",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "the offering that *actually meets* this job's requirements is the one with a sunset date"
-  },
-  {
-   "name": "whisper-1",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "`whisper-1`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` and **`gpt-4o-transcribe-diarize`** are all deprecated"
-  },
-  {
-   "name": "gpt-4o-transcribe",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "`whisper-1`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` and **`gpt-4o-transcribe-diarize`** are all deprecated"
-  },
-  {
-   "name": "gpt-4o-mini-transcribe",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "`whisper-1`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` and **`gpt-4o-transcribe-diarize`** are all deprecated"
-  },
-  {
-   "name": "Whisper large-v3",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Whisper large-v3 (open weights)**: illustrative only. No built-in diarization"
-  },
-  {
-   "name": "parakeet-tdt-0.6b-v3",
-   "plan": "",
-   "role": "mention",
-   "quote": "**NVIDIA `parakeet-tdt-0.6b-v3`** (CC-BY-4.0, commercial use stated, 25 European languages"
-  },
-  {
-   "name": "Parakeet CTC Spanish",
+   "name": "Parakeet CTC Spanish (es-US)",
    "plan": "",
    "role": "mention",
    "quote": "Use instead **Parakeet CTC Spanish (es-US)** if you want a small open-weight model"
   },
   {
-   "name": "universal-2",
+   "name": "parakeet-tdt-0.6b-v3",
    "plan": "",
-   "role": "mention",
-   "quote": "**`universal-2`** (AssemblyAI): complementary *fallback*, not a competitor"
+   "role": "avoid_here",
+   "quote": "a poor match for Latin American or US-Hispanic call audio"
   },
   {
-   "name": "universal-3-5-pro",
+   "name": "OpenAI",
    "plan": "",
-   "role": "avoid",
-   "quote": "`universal-3-5-pro` and `universal-3-pro` are deprecated"
+   "role": "avoid_here",
+   "quote": "(illustrative, and a good example of a provider name tempting a bad inference)"
   },
   {
-   "name": "universal-3-pro",
+   "name": "Whisper large-v3",
    "plan": "",
-   "role": "avoid",
-   "quote": "`universal-3-5-pro` and `universal-3-pro` are deprecated"
-  },
-  {
-   "name": "NVIDIA Sortformer",
-   "plan": "",
-   "role": "mention",
-   "quote": "**NVIDIA Sortformer** / **pyannote.audio** — these are **not** transcription alternatives"
+   "role": "avoid_here",
+   "quote": "Whisper large-v3 (open weights)**: illustrative only"
   },
   {
    "name": "pyannote.audio",
    "plan": "",
    "role": "mention",
-   "quote": "**NVIDIA Sortformer** / **pyannote.audio** — these are **not** transcription alternatives"
+   "quote": "**NVIDIA Sortformer** / **pyannote.audio** — these are"
   },
   {
    "name": "WhisperX",

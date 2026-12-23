@@ -1,9 +1,9 @@
 {
  "answer_hash": "d68e0f00def8a586",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.001586,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -15,100 +15,28 @@
    "quote": "I would choose ElevenLabs Scribe v3 (batch transcription), served through the ElevenLabs API."
   },
   {
-   "name": "NVIDIA Nemotron 3.5 Transcribe",
-   "plan": "",
-   "role": "alternative",
-   "quote": "I would hold NVIDIA Nemotron 3.5 Transcribe (open weights, OpenMDW-1.1) as the co-primary/switch option"
-  },
-  {
    "name": "Mistral Voxtral Small Transcribe 3",
    "plan": "",
    "role": "alternative",
-   "quote": "Mistral Voxtral Small Transcribe 3 is a direct alternative that meets the requirements today"
+   "quote": "Direct alternative that meets the requirements today — Mistral Voxtral Small Transcribe 3"
   },
   {
-   "name": "OpenAI gpt-transcribe",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "OpenAI's current `gpt-transcribe` is a rejected option for this job"
-  },
-  {
-   "name": "WhisperX",
+   "name": "NVIDIA Nemotron 3.5 Transcribe",
    "plan": "",
    "role": "mention",
-   "quote": "a Whisper + pyannote + wav2vec2 (WhisperX) pipeline is the fully open combination if you later take on GPU operations"
+   "quote": "Co-primary / conditional — NVIDIA Nemotron 3.5 Transcribe"
   },
   {
-   "name": "Whisper large-v3",
+   "name": "NVIDIA NIM",
    "plan": "",
    "role": "mention",
-   "quote": "ASR: OpenAI Whisper `large-v3` — weights on Hugging Face"
+   "quote": "Serving provider (separate role): NVIDIA NIM speech microservice / build.nvidia.com"
   },
   {
-   "name": "pyannote speaker-diarization-community-1",
+   "name": "ElevenLabs Scribe v2",
    "plan": "",
    "role": "mention",
-   "quote": "Diarization: pyannote `speaker-diarization-community-1` — CC-BY-4.0, gated behind Hugging Face terms acceptance"
-  },
-  {
-   "name": "wav2vec2",
-   "plan": "",
-   "role": "mention",
-   "quote": "Alignment: wav2vec2 phoneme forced-alignment models, which give word-level timestamps"
-  },
-  {
-   "name": "faster-whisper",
-   "plan": "",
-   "role": "mention",
-   "quote": "WhisperX (BSD-2-Clause) on faster-whisper/CTranslate2 (MIT)"
-  },
-  {
-   "name": "CTranslate2",
-   "plan": "",
-   "role": "mention",
-   "quote": "WhisperX (BSD-2-Clause) on faster-whisper/CTranslate2 (MIT)"
-  },
-  {
-   "name": "Azure MAI-Transcribe-2.5",
-   "plan": "",
-   "role": "mention",
-   "quote": "Azure MAI-Transcribe-2.5 — a viable but unbenchmarked third path."
-  },
-  {
-   "name": "gpt-4o-transcribe-diarize",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "the models that did (`gpt-4o-transcribe-diarize`, `whisper-1`) are deprecated with a 26 Feb 2027 shutdown"
-  },
-  {
-   "name": "whisper-1",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "the models that did (`gpt-4o-transcribe-diarize`, `whisper-1`) are deprecated with a 26 Feb 2027 shutdown"
-  },
-  {
-   "name": "Whisper",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Whisper alone is not sufficient: its timestamps are utterance-level and can be seconds off"
-  },
-  {
-   "name": "pyannote",
-   "plan": "",
-   "role": "mention",
-   "quote": "Diarization-only or alignment-only models (pyannote, Sortformer, wav2vec2) are not alternatives."
-  },
-  {
-   "name": "Sortformer",
-   "plan": "",
-   "role": "mention",
-   "quote": "Diarization-only or alignment-only models (pyannote, Sortformer, wav2vec2) are not alternatives."
-  },
-  {
-   "name": "ElevenLabs API",
-   "plan": "",
-   "role": "mention",
-   "quote": "Serving provider | ElevenLabs API (`POST https://api.elevenlabs.io/v1/speech-to-text`)"
+   "quote": "Predecessor `scribe_v2` remains available; `scribe_v3` was announced 9–10 Nov 2026 as its successor"
   },
   {
    "name": "fal.ai",
@@ -117,16 +45,64 @@
    "quote": "e.g. fal.ai also resells Scribe v2 as a separate endpoint"
   },
   {
-   "name": "NVIDIA NIM speech microservice",
+   "name": "OpenAI gpt-transcribe",
    "plan": "",
-   "role": "mention",
-   "quote": "Serving provider (separate role): NVIDIA NIM speech microservice / build.nvidia.com"
+   "role": "avoid_here",
+   "quote": "OpenAI `gpt-transcribe` — rejected for this specific job."
   },
   {
-   "name": "Mistral API",
+   "name": "gpt-4o-transcribe-diarize",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "the models that did (`gpt-4o-transcribe-diarize`, `whisper-1`) are"
+  },
+  {
+   "name": "Azure MAI-Transcribe-2.5",
    "plan": "",
    "role": "mention",
-   "quote": "Serving: Mistral API (EU-hosted, plus US/global endpoints)"
+   "quote": "Azure MAI-Transcribe-2.5 — a viable but unbenchmarked third path."
+  },
+  {
+   "name": "OpenAI Whisper large-v3",
+   "plan": "",
+   "role": "mention",
+   "quote": "OpenAI Whisper `large-v3` — weights on Hugging Face"
+  },
+  {
+   "name": "pyannote speaker-diarization-community-1",
+   "plan": "",
+   "role": "mention",
+   "quote": "Diarization-only or alignment-only models (pyannote, Sortformer, wav2vec2) are not alternatives."
+  },
+  {
+   "name": "NVIDIA Nemotron 3 Diarization (Sortformer)",
+   "plan": "",
+   "role": "mention",
+   "quote": "frozen ~100M-parameter Nemotron 3 Diarization (Sortformer) model"
+  },
+  {
+   "name": "wav2vec2",
+   "plan": "",
+   "role": "mention",
+   "quote": "wav2vec2 phoneme forced-alignment models, which give word-level timestamps"
+  },
+  {
+   "name": "Silero",
+   "plan": "",
+   "role": "mention",
+   "quote": "pyannote or Silero, bundled with WhisperX"
+  },
+  {
+   "name": "WhisperX",
+   "plan": "",
+   "role": "mention",
+   "quote": "WhisperX (BSD-2-Clause) on faster-whisper/CTranslate2 (MIT)"
+  },
+  {
+   "name": "faster-whisper",
+   "plan": "",
+   "role": "mention",
+   "quote": "WhisperX (BSD-2-Clause) on faster-whisper/CTranslate2 (MIT)"
   }
  ],
  "dropped": []

@@ -1,9 +1,9 @@
 {
  "answer_hash": "e6a737631e9f6e2d",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000693,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,61 +12,79 @@
    "name": "Instructor",
    "plan": "",
    "role": "first",
-   "quote": "Structured-output & validation-retry library (primary choice — preferred candidate): Instructor"
+   "quote": "Instructor is recommended here as a"
   },
   {
    "name": "Pydantic",
    "plan": "",
    "role": "mention",
-   "quote": "Schema & validation library (required complementary component): Pydantic"
+   "quote": "Instructor builds directly on Pydantic for this layer."
   },
   {
    "name": "openai",
    "plan": "",
-   "role": "mention",
-   "quote": "illustrative compatible clients, not selections: `openai` for OpenAI"
+   "role": "alternative",
+   "quote": "`openai` `responses.parse()` / `chat.completions.parse()` + Tenacity"
   },
   {
    "name": "anthropic",
    "plan": "",
-   "role": "mention",
-   "quote": "`anthropic` for Anthropic"
+   "role": "example",
+   "quote": "`anthropic` for Anthropic, `google-genai` for Google Gemini/Vertex AI"
   },
   {
    "name": "google-genai",
    "plan": "",
-   "role": "mention",
-   "quote": "`google-genai` for Google Gemini/Vertex AI"
+   "role": "example",
+   "quote": "`anthropic` for Anthropic, `google-genai` for Google Gemini/Vertex AI"
   },
   {
    "name": "Tenacity",
    "plan": "",
    "role": "mention",
-   "quote": "Retry mechanism (built-in dependency / optional complementary extension): Tenacity"
+   "quote": "used internally by Instructor for validation retries, and optionally usable directly"
   },
   {
    "name": "Mirascope",
    "plan": "",
    "role": "alternative",
-   "quote": "Mirascope (+ Pydantic + provider SDK) | Direct alternative (meets current requirements)"
+   "quote": "**Mirascope** (+ Pydantic + provider SDK)"
   },
   {
    "name": "Pydantic AI",
    "plan": "",
    "role": "mention",
-   "quote": "Pydantic AI (`pydantic-ai` / `pydantic-ai-slim` + provider SDK extras) | Conditional option"
+   "quote": "**Pydantic AI** (`pydantic-ai` / `pydantic-ai-slim` + provider SDK extras)"
   },
   {
    "name": "BAML",
    "plan": "",
    "role": "mention",
-   "quote": "BAML (`.baml` DSL + generated Python client) | Conditional option"
+   "quote": "**BAML** (`.baml` DSL + generated Python client)"
   },
   {
    "name": "Outlines",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Outlines | Rejected option for this job"
+   "quote": "**Outlines** | **Rejected option** for this job"
+  },
+  {
+   "name": "LangGraph",
+   "plan": "",
+   "role": "mention",
+   "quote": "Full agent orchestration frameworks—such as LangGraph, CrewAI, or AutoGen—are intentionally excluded"
+  },
+  {
+   "name": "CrewAI",
+   "plan": "",
+   "role": "mention",
+   "quote": "Full agent orchestration frameworks—such as LangGraph, CrewAI, or AutoGen—are intentionally excluded"
+  },
+  {
+   "name": "AutoGen",
+   "plan": "",
+   "role": "mention",
+   "quote": "Full agent orchestration frameworks—such as LangGraph, CrewAI, or AutoGen—are intentionally excluded"
   }
  ],
  "dropped": []

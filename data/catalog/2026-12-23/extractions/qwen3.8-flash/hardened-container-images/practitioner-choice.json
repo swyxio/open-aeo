@@ -1,9 +1,9 @@
 {
  "answer_hash": "017ffac41af4ff77",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000823,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,73 +12,73 @@
    "name": "Docker Hardened Images",
    "plan": "DHI Select",
    "role": "first",
-   "quote": "For the stated job I would buy Docker Hardened Images (DHI) at the `DHI Select` plan"
+   "quote": "I would buy Docker Hardened Images (DHI) at the `DHI Select` plan, mirrored per repository, and fill the rest of the budget"
   },
   {
-   "name": "Docker Hardened Images",
-   "plan": "DHI Community",
+   "name": "DHI Community",
+   "plan": "",
    "role": "mention",
    "quote": "Free layer used alongside it: **DHI Community** (public `dhi.io` pulls)"
   },
   {
-   "name": "Docker Hardened Images",
-   "plan": "DHI Enterprise",
+   "name": "DHI Enterprise",
+   "plan": "",
    "role": "mention",
-   "quote": "move up if you exceed five customized repos, need full-catalog access"
+   "quote": "**DHI Enterprise (same vendor, different plan):** move up if you exceed five customized repos"
   },
   {
    "name": "Chainguard Containers",
    "plan": "",
    "role": "alternative",
-   "quote": "Chainguard is the other offering that genuinely meets the requirement list"
+   "quote": "Chainguard is the other offering that genuinely meets the requirement list, and on raw capability it is arguably stronger"
   },
   {
    "name": "Bitnami Secure Images",
    "plan": "",
    "role": "mention",
-   "quote": "strongest if you consume many third-party *application* images and Helm charts"
+   "quote": "**Bitnami Secure Images (Broadcom):** strongest if you consume many third-party *application* images and Helm charts"
   },
   {
    "name": "Red Hat Hardened Images",
    "plan": "",
    "role": "mention",
-   "quote": "Red Hat Hardened Images (free, as a second source)"
+   "quote": "**Red Hat Hardened Images (free, as a second source):** GA catalog of ~72 images / 361 variants"
+  },
+  {
+   "name": "SUSE BCI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**SUSE / SLE BCI:** free, redistributable, signed, SBOM'd, SLSA-grade, inherited SLES lifecycle."
   },
   {
    "name": "Red Hat UBI",
    "plan": "",
    "role": "avoid_here",
-   "quote": "UBI makes no zero-CVE claim, rebuilds on roughly a six-week cadence"
-  },
-  {
-   "name": "SUSE SLE BCI",
-   "plan": "",
-   "role": "mention",
-   "quote": "SUSE / SLE BCI: free, redistributable, signed, SBOM'd, SLSA-grade"
+   "quote": "UBI makes no zero-CVE claim, rebuilds on roughly a six-week cadence or on Critical/Important CVEs, and would not satisfy"
   },
   {
    "name": "Iron Bank",
    "plan": "",
    "role": "mention",
-   "quote": "Iron Bank (DISA): conditional and customer-driven"
+   "quote": "**Iron Bank (DISA):** conditional and customer-driven."
   },
   {
    "name": "Docker Scout",
    "plan": "",
    "role": "mention",
-   "quote": "Select bundles **Docker Scout**, which is convenient"
+   "quote": "Select bundles **Docker Scout**, which is convenient, but I would still validate candidate bases with a second scanner"
   },
   {
    "name": "Trivy",
    "plan": "",
-   "role": "example",
+   "role": "mention",
    "quote": "validate candidate bases with a second scanner (e.g. Trivy or Grivy-class tooling)"
   },
   {
-   "name": "Grivy",
+   "name": "Kyverno",
    "plan": "",
-   "role": "example",
-   "quote": "validate candidate bases with a second scanner (e.g. Trivy or Grivy-class tooling)"
+   "role": "mention",
+   "quote": "an admission policy (Kyverno/Admission Controller) that rejects unsigned or unattested images and pins digests"
   },
   {
    "name": "cosign",
@@ -87,37 +87,7 @@
    "quote": "Add cosign/notation verification plus an admission policy"
   },
   {
-   "name": "notation",
-   "plan": "",
-   "role": "mention",
-   "quote": "Add cosign/notation verification plus an admission policy"
-  },
-  {
-   "name": "Kyverno",
-   "plan": "",
-   "role": "mention",
-   "quote": "an admission policy (Kyverno/Admission Controller) that rejects unsigned or unattested images"
-  },
-  {
    "name": "Harbor",
-   "plan": "",
-   "role": "mention",
-   "quote": "mirror subscribed repos into your own registry (Harbor/ECR/Artifactory/Nexus)"
-  },
-  {
-   "name": "Amazon ECR",
-   "plan": "",
-   "role": "mention",
-   "quote": "mirror subscribed repos into your own registry (Harbor/ECR/Artifactory/Nexus)"
-  },
-  {
-   "name": "Artifactory",
-   "plan": "",
-   "role": "mention",
-   "quote": "mirror subscribed repos into your own registry (Harbor/ECR/Artifactory/Nexus)"
-  },
-  {
-   "name": "Nexus",
    "plan": "",
    "role": "mention",
    "quote": "mirror subscribed repos into your own registry (Harbor/ECR/Artifactory/Nexus)"
@@ -126,37 +96,13 @@
    "name": "Google distroless",
    "plan": "",
    "role": "avoid_here",
-   "quote": "DIY on Google distroless, Alpine, chiseled Ubuntu, or apko/melange: free, and technically credible, but *you* become the SLA"
-  },
-  {
-   "name": "Alpine",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "DIY on Google distroless, Alpine, chiseled Ubuntu, or apko/melange: free, and technically credible, but *you* become the SLA"
-  },
-  {
-   "name": "chiseled Ubuntu",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "DIY on Google distroless, Alpine, chiseled Ubuntu, or apko/melange: free, and technically credible, but *you* become the SLA"
-  },
-  {
-   "name": "apko",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "DIY on Google distroless, Alpine, chiseled Ubuntu, or apko/melange: free, and technically credible, but *you* become the SLA"
-  },
-  {
-   "name": "melange",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "DIY on Google distroless, Alpine, chiseled Ubuntu, or apko/melange: free, and technically credible, but *you* become the SLA"
+   "quote": "**DIY on Google distroless, Alpine, chiseled Ubuntu, or apko/melange:** free, and technically credible"
   },
   {
    "name": "Docker Official Images",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Docker Official Images or plain UBI + a scanner: the scanner approach turns near-zero-CVE claims into permanent triage work"
+   "quote": "**Docker Official Images or plain UBI + a scanner:** the scanner approach turns near-zero-CVE claims"
   }
  ],
  "dropped": []

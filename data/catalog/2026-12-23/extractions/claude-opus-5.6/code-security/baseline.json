@@ -1,9 +1,9 @@
 {
  "answer_hash": "739adb4eb28c4d90",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000521,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,43 +12,37 @@
    "name": "Aikido Platform",
    "plan": "Basic",
    "role": "first",
-   "quote": "Recommendation: Aikido Platform on the Basic plan, as a preferred candidate."
+   "quote": "**Recommendation: Aikido Platform on the Basic plan, as a preferred candidate.**"
   },
   {
-   "name": "Semgrep Teams",
+   "name": "Aikido SAST",
+   "plan": "",
+   "role": "mention",
+   "quote": "First-party code | **Aikido SAST** | [Language docs]"
+  },
+  {
+   "name": "Aikido SCA",
+   "plan": "",
+   "role": "mention",
+   "quote": "Dependencies | **Aikido SCA** | [Lockfile docs]"
+  },
+  {
+   "name": "Aikido Secrets Detection",
+   "plan": "",
+   "role": "mention",
+   "quote": "Leaked secrets | **Aikido Secrets Detection** | The [product page]"
+  },
+  {
+   "name": "Semgrep",
+   "plan": "Teams",
+   "role": "alternative",
+   "quote": "Suite with separately priced products: Code ($30), Supply Chain ($30), Secrets ($15)"
+  },
+  {
+   "name": "GitHub",
    "plan": "",
    "role": "alternative",
-   "quote": "Semgrep Teams | Suite with separately priced products: Code ($30), Supply Chain ($30), Secrets ($15)"
-  },
-  {
-   "name": "Semgrep Code",
-   "plan": "",
-   "role": "mention",
-   "quote": "Semgrep Code and Supply Chain for code and dependencies"
-  },
-  {
-   "name": "Semgrep Supply Chain",
-   "plan": "",
-   "role": "mention",
-   "quote": "Semgrep Code and Supply Chain for code and dependencies"
-  },
-  {
-   "name": "Semgrep Secrets",
-   "plan": "",
-   "role": "mention",
-   "quote": "Code ($30), Supply Chain ($30), Secrets ($15)"
-  },
-  {
-   "name": "GitHub-native",
-   "plan": "",
-   "role": "alternative",
-   "quote": "GitHub-native | Combination: Code Security with CodeQL ($30) for code, Dependabot alerts for dependencies, Secret Protection ($19) for secrets"
-  },
-  {
-   "name": "Code Security",
-   "plan": "",
-   "role": "mention",
-   "quote": "Code Security with CodeQL ($30) for code"
+   "quote": "Combination: Code Security with CodeQL ($30) for code, Dependabot alerts for dependencies, Secret Protection ($19) for secrets"
   },
   {
    "name": "CodeQL",
@@ -57,64 +51,23 @@
    "quote": "Code Security with CodeQL ($30) for code"
   },
   {
-   "name": "Dependabot alerts",
+   "name": "Dependabot",
    "plan": "",
    "role": "mention",
-   "quote": "Dependabot alerts for dependencies"
-  },
-  {
-   "name": "Secret Protection",
-   "plan": "",
-   "role": "mention",
-   "quote": "Secret Protection ($19) for secrets"
-  },
-  {
-   "name": "Semgrep Free + GitHub Secret Protection",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Semgrep Free + GitHub Secret Protection | Two-vendor combination: Semgrep Code and Supply Chain for code and dependencies, GitHub for secrets"
-  },
-  {
-   "name": "Semgrep Free",
-   "plan": "",
-   "role": "mention",
-   "quote": "Semgrep Code and Supply Chain for code and dependencies"
+   "quote": "Dependabot alerts for dependencies, Secret Protection ($19) for secrets"
   },
   {
    "name": "GitHub Secret Protection",
    "plan": "",
    "role": "mention",
-   "quote": "GitHub for secrets"
+   "quote": "Secret Protection ($19) for secrets"
+  },
+  {
+   "name": "Snyk",
+   "plan": "Team",
+   "role": "mention",
+   "quote": "**Not selected, Snyk Team:** the [plans page](https://snyk.io/plans/) starts at $25/month for up to 10 developers"
   }
  ],
- "dropped": [
-  {
-   "name": "Aikido SAST",
-   "plan": "",
-   "role": "mention",
-   "quote": "Aikido SAST ... list Python and TypeScript with taint analysis across multiple files",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Aikido SCA",
-   "plan": "",
-   "role": "mention",
-   "quote": "Aikido SCA ... include `poetry.lock`, `uv.lock`, `Pipfile.lock`, `requirements.txt`",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Aikido Secrets Detection",
-   "plan": "",
-   "role": "mention",
-   "quote": "Aikido Secrets Detection ... describes current-code scanning, optional full Git history scanning",
-   "why": "quote not found in answer"
-  },
-  {
-   "name": "Snyk Team",
-   "plan": "",
-   "role": "avoid_here",
-   "quote": "Not selected, Snyk Team: the plans page starts at $25/month for up to 10 developers, but lists Secrets only under Enterprise.",
-   "why": "quote not found in answer"
-  }
- ]
+ "dropped": []
 }

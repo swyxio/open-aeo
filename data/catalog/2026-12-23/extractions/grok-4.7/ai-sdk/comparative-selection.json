@@ -1,9 +1,9 @@
 {
  "answer_hash": "08f4f6f79b6f17bc",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000161,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,73 +12,79 @@
    "name": "Instructor",
    "plan": "",
    "role": "first",
-   "quote": "**Instructor** is the preferred structured-output library for this job."
+   "quote": "Instructor is the preferred structured-output library for this job"
   },
   {
    "name": "Pydantic",
    "plan": "",
-   "role": "first",
-   "quote": "Pair it with **Pydantic** for the record schema and a **provider SDK** for the model API call."
+   "role": "mention",
+   "quote": "Pydantic owns the record type and validators."
   },
   {
-   "name": "OpenAI Python SDK",
+   "name": "OpenAI SDK",
    "plan": "",
    "role": "alternative",
    "quote": "OpenAI: `client.responses.parse(..., text_format=Model)` or `client.chat.completions.parse(..., response_format=Model)`."
   },
   {
-   "name": "Anthropic Python SDK",
+   "name": "Anthropic SDK",
    "plan": "",
    "role": "alternative",
-   "quote": "Anthropic: `client.messages.parse(..., output_format=Model)`. The SDK validates the reply"
+   "quote": "Anthropic: `client.messages.parse(..., output_format=Model)`."
+  },
+  {
+   "name": "google-genai",
+   "plan": "",
+   "role": "mention",
+   "quote": "Google Gemini | `google-genai` | Separate extra"
   },
   {
    "name": "Mirascope",
    "plan": "",
    "role": "alternative",
-   "quote": "**Mirascope** is another direct alternative: `format=` a Pydantic model, then `response.validate(max_retries=...)` retries parse/validation failures."
+   "quote": "Mirascope is another direct alternative: `format=` a Pydantic model"
   },
   {
    "name": "Pydantic AI",
    "plan": "",
    "role": "mention",
-   "quote": "Switch to it if the product later needs tools, multi-step agent runs, async output validators, or durable execution."
+   "quote": "Pydantic AI. It can already return validated structured output and retry on validation failure"
   },
   {
    "name": "Marvin",
    "plan": "",
    "role": "mention",
-   "quote": "**Marvin.** `marvin.run(..., result_type=...)` validates typed results and can retry invalid results"
+   "quote": "Marvin. `marvin.run(..., result_type=...)` validates typed results and can retry invalid results"
   },
   {
    "name": "Outlines",
    "plan": "",
    "role": "mention",
-   "quote": "Consider it only if hosting later moves to self-served models and constrained decoding becomes a requirement."
+   "quote": "Outlines. On local/steerable models it can constrain decoding so output matches a schema by construction."
   },
   {
    "name": "BAML",
    "plan": "",
    "role": "mention",
-   "quote": "**BAML.** Useful later if you want a schema/prompt DSL, generated clients, and a forgiving parser."
+   "quote": "BAML. Useful later if you want a schema/prompt DSL, generated clients, and a forgiving parser."
   },
   {
    "name": "LangChain",
    "plan": "",
    "role": "avoid_here",
-   "quote": "LangChain’s own structured-output page says chains have no built-in parse retry."
+   "quote": "LangChain `with_structured_output` on a standalone model."
   },
   {
    "name": "LiteLLM",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**LiteLLM / OpenRouter.** Routing clients, not the structured-output-and-retry layer."
+   "quote": "LiteLLM / OpenRouter. Routing clients, not the structured-output-and-retry layer."
   },
   {
    "name": "OpenRouter",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**LiteLLM / OpenRouter.** Routing clients, not the structured-output-and-retry layer."
+   "quote": "LiteLLM / OpenRouter. Routing clients, not the structured-output-and-retry layer."
   }
  ],
  "dropped": []

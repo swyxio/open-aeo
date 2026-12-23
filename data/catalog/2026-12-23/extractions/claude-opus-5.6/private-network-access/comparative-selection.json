@@ -1,18 +1,30 @@
 {
  "answer_hash": "ce380fa0294eb9da",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000525,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
  "products": [
   {
    "name": "Cloudflare Zero Trust",
-   "plan": "pay-as-you-go",
+   "plan": "Pay-as-you-go",
    "role": "first",
-   "quote": "Choose Cloudflare Zero Trust on the pay-as-you-go plan: $7 per user per month"
+   "quote": "Choose Cloudflare Zero Trust on the pay-as-you-go plan"
+  },
+  {
+   "name": "Twingate",
+   "plan": "Business",
+   "role": "alternative",
+   "quote": "Twingate Business has the simpler model, but I couldn't confirm what SSH recording costs"
+  },
+  {
+   "name": "Tailscale",
+   "plan": "Premium",
+   "role": "avoid_here",
+   "quote": "Tailscale Premium | Rejected | At $18, it exceeds the budget."
   },
   {
    "name": "Cloudflare Access",
@@ -43,24 +55,6 @@
    "plan": "",
    "role": "mention",
    "quote": "Google Workspace remains your identity provider and isn't an extra purchase."
-  },
-  {
-   "name": "Twingate",
-   "plan": "Business",
-   "role": "alternative",
-   "quote": "Twingate Business | Conditional, closest runner-up"
-  },
-  {
-   "name": "Tailscale",
-   "plan": "Premium",
-   "role": "avoid_here",
-   "quote": "Tailscale Premium | Rejected | At $18, it exceeds the budget."
-  },
-  {
-   "name": "Cloudflare Zero Trust",
-   "plan": "Enterprise",
-   "role": "mention",
-   "quote": "To Cloudflare Enterprise or a dedicated privileged access product: you need automatic log export"
   }
  ],
  "dropped": [
@@ -74,8 +68,8 @@
   {
    "name": "NetBird",
    "plan": "Business",
-   "role": "mention",
-   "quote": "NetBird Business | Not selected | €12 per user per month with device checks.",
+   "role": "avoid_here",
+   "quote": "NetBird Business | Not selected | €12 per user per month",
    "why": "quote not found in answer"
   }
  ]

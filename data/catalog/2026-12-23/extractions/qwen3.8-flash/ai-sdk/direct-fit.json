@@ -1,9 +1,9 @@
 {
  "answer_hash": "7d3e99ebd2a92eb2",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000433,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,55 +12,61 @@
    "name": "Instructor",
    "plan": "",
    "role": "first",
-   "quote": "Primary recommendation: Instructor (the `instructor` PyPI package, 567‑labs/instructor, MIT‑licensed)"
+   "quote": "Primary recommendation: Instructor (the `instructor` PyPI package"
   },
   {
    "name": "OpenAI Python SDK",
    "plan": "",
-   "role": "mention",
-   "quote": "For an OpenAI or OpenAI‑compatible endpoint that is the **OpenAI Python SDK**"
+   "role": "alternative",
+   "quote": "Direct alternative that meets most of the requirement today"
   },
   {
    "name": "Pydantic",
    "plan": "",
    "role": "mention",
-   "quote": "Pydantic v2 models — the schema and rule definitions themselves"
+   "quote": "the schema and rule definitions themselves (`BaseModel`, `Field(...)` constraints"
   },
   {
-   "name": "OpenAI Python SDK .parse()",
-   "plan": "",
-   "role": "alternative",
-   "quote": "Direct alternative that meets most of the requirement today — OpenAI Python SDK `.parse()`"
-  },
-  {
-   "name": "native provider structured outputs",
+   "name": "OpenAI structured outputs",
    "plan": "",
    "role": "mention",
-   "quote": "Complementary component, not a solution by itself — native provider structured outputs / strict schema mode."
+   "quote": "Complementary component, not a solution by itself"
+  },
+  {
+   "name": "Anthropic SDK",
+   "plan": "",
+   "role": "example",
+   "quote": "the corresponding vendor SDK (`anthropic`, `google-genai`"
+  },
+  {
+   "name": "tenacity",
+   "plan": "",
+   "role": "mention",
+   "quote": "a custom tenacity `Retrying(...)` can also cover SDK errors"
   },
   {
    "name": "Pydantic AI",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option, relevant only if requirements change — Pydantic AI."
+   "quote": "`Agent(output_type=...)` plus output validators raising `ModelRetry`"
   },
   {
    "name": "Outlines",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option, gated on the hosting decision — Outlines."
+   "quote": "Guaranteed schema adherence by masking tokens during generation, so there is nothing to retry"
   },
   {
    "name": "BAML",
    "plan": "",
    "role": "mention",
-   "quote": "Conditional option for a different team shape — BAML."
+   "quote": "A typed prompt language that generates a client which parses, repairs and retries"
   },
   {
    "name": "LangChain",
    "plan": "",
    "role": "avoid_here",
-   "quote": "Illustrative / rejected as a fit — LangChain's structured‑output path."
+   "quote": "pulling in a framework for one validated call is the opposite of what this scenario describes"
   }
  ],
  "dropped": []

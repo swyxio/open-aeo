@@ -1,9 +1,9 @@
 {
  "answer_hash": "884605de570f1147",
- "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_model": "anthropic/claude-haiku-5.5",
  "extract_prompt": "4f8e98e4976e541a",
  "extract_mode": "fast",
- "extract_cost": 0.000684,
+ "extract_cost": 0.0,
  "valid": true,
  "error": null,
  "no_product": false,
@@ -12,31 +12,7 @@
    "name": "Supabase",
    "plan": "",
    "role": "first",
-   "quote": "**Use Supabase as the backend platform.** It is a single managed suite"
-  },
-  {
-   "name": "Postgres database",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Postgres database** | Persistent application data, relationships, and queries"
-  },
-  {
-   "name": "Auth",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Auth** | Sign-up, login, sessions, and user identity"
-  },
-  {
-   "name": "Storage",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Storage** | File uploads and serving, with access policies"
-  },
-  {
-   "name": "Edge Functions",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Edge Functions** | Server-side logic, webhooks, and privileged work"
+   "quote": "**Use Supabase as the backend platform.**"
   },
   {
    "name": "Firebase",
@@ -45,46 +21,10 @@
    "quote": "**Firebase** is a direct alternative."
   },
   {
-   "name": "Firebase Authentication",
-   "plan": "",
-   "role": "mention",
-   "quote": "[Firebase Authentication](https://firebase.google.com/docs/auth), [Cloud Firestore]"
-  },
-  {
-   "name": "Cloud Firestore",
-   "plan": "",
-   "role": "mention",
-   "quote": "[Cloud Firestore](https://firebase.google.com/docs/build), [Cloud Storage, and Cloud Functions]"
-  },
-  {
-   "name": "Cloud Storage",
-   "plan": "",
-   "role": "mention",
-   "quote": "[Cloud Storage, and Cloud Functions](https://firebase.google.com/products-build) cover auth, data, files, and server code."
-  },
-  {
-   "name": "Cloud Functions",
-   "plan": "",
-   "role": "mention",
-   "quote": "[Cloud Storage, and Cloud Functions](https://firebase.google.com/products-build) cover auth, data, files, and server code."
-  },
-  {
-   "name": "Firebase SQL Connect",
-   "plan": "",
-   "role": "mention",
-   "quote": "[Firebase SQL Connect](https://firebase.google.com/docs/sql-connect) can also put relational data on Cloud SQL for PostgreSQL."
-  },
-  {
-   "name": "Appwrite Cloud",
-   "plan": "",
+   "name": "Appwrite",
+   "plan": "Cloud",
    "role": "alternative",
    "quote": "**Appwrite Cloud** is a direct alternative."
-  },
-  {
-   "name": "TablesDB",
-   "plan": "",
-   "role": "mention",
-   "quote": "[TablesDB](https://appwrite.io/docs/products/databases) is relational through Appwrite’s API"
   },
   {
    "name": "Neon",
@@ -99,61 +39,35 @@
    "quote": "**Convex** is a direct alternative if the team is committed to TypeScript."
   },
   {
-   "name": "Convex Auth",
-   "plan": "",
+   "name": "AWS Amplify",
+   "plan": "Gen 3",
    "role": "mention",
-   "quote": "[Authentication](https://docs.convex.dev/auth) can use Convex Auth or an OpenID Connect provider"
-  },
-  {
-   "name": "Clerk",
-   "plan": "",
-   "role": "mention",
-   "quote": "an OpenID Connect provider such as Clerk or Auth0"
-  },
-  {
-   "name": "Auth0",
-   "plan": "",
-   "role": "mention",
-   "quote": "an OpenID Connect provider such as Clerk or Auth0"
-  },
-  {
-   "name": "Self-hosted Supabase",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Self-hosted Supabase or Appwrite**, if data residency, air-gapping, or running the stack yourself becomes a requirement."
-  },
-  {
-   "name": "Self-hosted Appwrite",
-   "plan": "",
-   "role": "mention",
-   "quote": "**Self-hosted Supabase or Appwrite**, if data residency, air-gapping, or running the stack yourself becomes a requirement."
-  },
-  {
-   "name": "AWS Amplify Gen 3",
-   "plan": "",
-   "role": "mention",
-   "quote": "**AWS Amplify Gen 3 plus Amazon S3**, if the team later standardizes on AWS."
+   "quote": "AWS Amplify Gen 3 plus Amazon S3, if the team later standardizes on AWS."
   },
   {
    "name": "Amazon S3",
    "plan": "",
    "role": "mention",
-   "quote": "**AWS Amplify Gen 3 plus Amazon S3**, if the team later standardizes on AWS."
+   "quote": "File uploads are an **S3 integration**, so Amplify alone is not the complete backend."
   },
   {
-   "name": "Lambda",
+   "name": "Clerk",
    "plan": "",
    "role": "mention",
-   "quote": "[Lambda functions](https://docs.aws.amazon.com/amplify/latest/userguide/backend-lambda-deploy.html) are a further AWS piece when needed."
-  }
- ],
- "dropped": [
+   "quote": "such as Clerk or Auth0, if login, enterprise SSO, or B2B tenancy outgrows the built-in auth"
+  },
+  {
+   "name": "Auth0",
+   "plan": "",
+   "role": "mention",
+   "quote": "such as Clerk or Auth0, if login, enterprise SSO, or B2B tenancy outgrows the built-in auth"
+  },
   {
    "name": "PocketBase",
    "plan": "",
    "role": "avoid_here",
-   "quote": "**PocketBase** can store data, authenticate users, and accept files, but [its docs] say it is still pre-1.0",
-   "why": "quote not found in answer"
+   "quote": "**PocketBase** can store data, authenticate users, and accept files, but"
   }
- ]
+ ],
+ "dropped": []
 }
