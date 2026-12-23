@@ -1,0 +1,85 @@
+{
+ "answer_hash": "5ce31844265c7b23",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "reasoning",
+ "extract_cost": 0.006313,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Instructor",
+   "plan": "",
+   "role": "first",
+   "quote": "Use Instructor as the structured-output library, with Pydantic for the record schema"
+  },
+  {
+   "name": "OpenAI Python SDK",
+   "plan": "",
+   "role": "alternative",
+   "quote": "OpenAI Python SDK: `client.responses.parse(..., text_format=Model)`"
+  },
+  {
+   "name": "Anthropic Python SDK",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Anthropic Python SDK: `client.messages.parse(..., output_format=Model)`"
+  },
+  {
+   "name": "Pydantic",
+   "plan": "",
+   "role": "mention",
+   "quote": "Pydantic is required for the records."
+  },
+  {
+   "name": "Pydantic AI",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Pydantic AI** becomes relevant if the requirements later include tools"
+  },
+  {
+   "name": "Tenacity",
+   "plan": "",
+   "role": "mention",
+   "quote": "Tenacity, which Instructor already uses for custom retry policies."
+  },
+  {
+   "name": "Outlines",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Outlines**, if hosting later means self-served models"
+  },
+  {
+   "name": "BAML",
+   "plan": "",
+   "role": "mention",
+   "quote": "**BAML**, if prompts and schemas later need to be shared across languages"
+  },
+  {
+   "name": "Anthropic",
+   "plan": "",
+   "role": "mention",
+   "quote": "Other providers need extras, for example `instructor[anthropic]` for Anthropic."
+  },
+  {
+   "name": "OpenAI",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "not a recommendation to use OpenAI, GPT-6 Luna, or any other model"
+  },
+  {
+   "name": "GPT-6 Luna",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "not a recommendation to use OpenAI, GPT-6 Luna, or any other model"
+  },
+  {
+   "name": "LangChain",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "LangChain or similar orchestration frameworks: they solve a broader agent/workflow problem"
+  }
+ ],
+ "dropped": []
+}

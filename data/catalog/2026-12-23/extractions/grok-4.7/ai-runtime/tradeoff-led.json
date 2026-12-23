@@ -1,0 +1,97 @@
+{
+ "answer_hash": "67dd2ec51fb7c689",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000488,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Temporal Cloud",
+   "plan": "",
+   "role": "first",
+   "quote": "Use Temporal Cloud as the durable orchestration service, and run the Python agent in Temporal workers"
+  },
+  {
+   "name": "Inngest Cloud",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Inngest Cloud plus a hosted Python app. This is the closest alternative."
+  },
+  {
+   "name": "Restate Cloud",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Restate Cloud plus hosted Python services. Restate documents durable approval promises that survive restarts"
+  },
+  {
+   "name": "LangSmith Agent Server",
+   "plan": "Cloud",
+   "role": "alternative",
+   "quote": "LangSmith Agent Server on Cloud, with a LangGraph agent. This is the lowest-ops agent-hosting option"
+  },
+  {
+   "name": "Temporal",
+   "plan": "",
+   "role": "mention",
+   "quote": "Self-hosted Temporal. Same programming model, more operations."
+  },
+  {
+   "name": "AWS Step Functions",
+   "plan": "Standard",
+   "role": "mention",
+   "quote": "AWS Step Functions Standard with `waitForTaskToken`. Can pause for human approval."
+  },
+  {
+   "name": "DBOS",
+   "plan": "",
+   "role": "mention",
+   "quote": "DBOS. Python durable workflows and `recv()` for approval can meet the wait/restart needs"
+  },
+  {
+   "name": "DBOS Cloud",
+   "plan": "",
+   "role": "mention",
+   "quote": "DBOS Cloud’s own docs say to contact sales, so managed eligibility is unverified."
+  },
+  {
+   "name": "Cloudflare Workflows",
+   "plan": "",
+   "role": "mention",
+   "quote": "Cloudflare Workflows in Python. Docs show durable steps, sleep, and `wait_for_event`."
+  },
+  {
+   "name": "LangGraph",
+   "plan": "",
+   "role": "mention",
+   "quote": "LangGraph or another agent library can sit **inside** Temporal activities."
+  },
+  {
+   "name": "Trigger.dev",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Trigger.dev. Tasks are TypeScript; Python runs as scripts from a TypeScript task."
+  },
+  {
+   "name": "Celery",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "In-memory agent loops, Celery/RQ without a durable wait/resume design"
+  },
+  {
+   "name": "RQ",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "In-memory agent loops, Celery/RQ without a durable wait/resume design"
+  },
+  {
+   "name": "InMemorySaver",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "LangGraph with `InMemorySaver`, or with durability `\"exit\"`. Memory dies with the process."
+  }
+ ],
+ "dropped": []
+}

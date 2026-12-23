@@ -1,0 +1,115 @@
+{
+ "answer_hash": "c26a059e1121faae",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000325,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "PostgreSQL",
+   "plan": "",
+   "role": "first",
+   "quote": "**PostgreSQL** is the database engine to use for this application."
+  },
+  {
+   "name": "MySQL",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**MySQL with InnoDB.** Official MySQL 8.4 documentation says InnoDB is the default engine"
+  },
+  {
+   "name": "InnoDB",
+   "plan": "",
+   "role": "alternative",
+   "quote": "MySQL with InnoDB. Official MySQL 8.4 documentation says InnoDB is the default engine"
+  },
+  {
+   "name": "MariaDB",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**MariaDB with InnoDB.** Official MariaDB documentation describes InnoDB as the default transactional"
+  },
+  {
+   "name": "Microsoft SQL Server Database Engine",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Microsoft documents it as a relational engine with ACID transactions, locking, and recovery."
+  },
+  {
+   "name": "Oracle Database",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Oracle remains an unverified commercial alternative. I would consider it only if a later enterprise constraint required Oracle"
+  },
+  {
+   "name": "CockroachDB",
+   "plan": "",
+   "role": "mention",
+   "quote": "I would switch if the product later needs multi-region survival of node or region failure"
+  },
+  {
+   "name": "SQLite",
+   "plan": "",
+   "role": "mention",
+   "quote": "I would use SQLite for local development or tests."
+  },
+  {
+   "name": "MongoDB",
+   "plan": "",
+   "role": "mention",
+   "quote": "I would reconsider a document store only if the data model later became document-centric"
+  },
+  {
+   "name": "Snowflake hybrid tables",
+   "plan": "",
+   "role": "mention",
+   "quote": "I would consider Snowflake only if the product later became an analytics platform with a secondary transactional need"
+  },
+  {
+   "name": "Redis",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Redis** can cache sessions or hot reads."
+  },
+  {
+   "name": "DuckDB",
+   "plan": "",
+   "role": "mention",
+   "quote": "**DuckDB** can later analyze exported data."
+  },
+  {
+   "name": "Snowflake",
+   "plan": "",
+   "role": "mention",
+   "quote": "**A warehouse** such as Snowflake can later hold reporting copies."
+  },
+  {
+   "name": "Redis",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Redis** as the system of record: it is not a relational engine with foreign keys and SQL joins."
+  },
+  {
+   "name": "DuckDB",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**DuckDB** as the system of record: it is built for analytical queries."
+  },
+  {
+   "name": "Snowflake standard tables",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Snowflake standard tables** as the system of record: they are documented as warehouse tables."
+  },
+  {
+   "name": "SQLite",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**SQLite** as the production store for this multi-user web app: official guidance points to a client/server engine"
+  }
+ ],
+ "dropped": []
+}

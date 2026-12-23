@@ -1,0 +1,121 @@
+{
+ "answer_hash": "dd405f411968654c",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000781,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Langfuse",
+   "plan": "",
+   "role": "first",
+   "quote": "**Langfuse** is the recommended trace collection and inspection backend for this job."
+  },
+  {
+   "name": "LangSmith Observability",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**LangSmith Observability** (LangChain). Runs of type `llm` and `tool` share a `trace_id`."
+  },
+  {
+   "name": "Braintrust",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Braintrust**. Traces contain nested `llm` and `tool` spans."
+  },
+  {
+   "name": "Weave",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Weave** (Weights & Biases; docs currently live under CoreWeave). The Trace view lists tokens, cost, and latency"
+  },
+  {
+   "name": "Arize AX",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Arize AX**. Managed tracing with OpenTelemetry/OpenInference, token, latency, and cost tracking."
+  },
+  {
+   "name": "Arize Phoenix",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Self-hosted Arize Phoenix**, if traces must stay in infrastructure the team operates, including air-gapped networks."
+  },
+  {
+   "name": "Datadog Agent Observability",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Datadog Agent Observability**, if the later requirement is to keep LLM/tool traces inside a broader Datadog APM estate"
+  },
+  {
+   "name": "Langfuse",
+   "plan": "self-hosted OSS",
+   "role": "mention",
+   "quote": "**Langfuse self-hosted OSS or Enterprise**, if data cannot leave the network."
+  },
+  {
+   "name": "Langfuse",
+   "plan": "Enterprise",
+   "role": "mention",
+   "quote": "**Langfuse self-hosted OSS or Enterprise**, if data cannot leave the network."
+  },
+  {
+   "name": "Helicone",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Helicone’s proxy path.** Changing the model base URL logs provider requests. Tool calls and retrieval steps need extra session or logger instrumentation."
+  },
+  {
+   "name": "Jaeger",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Generic trace stores** such as Jaeger or Grafana Tempo. They can store correlated spans, but they are not LLM inspection UIs"
+  },
+  {
+   "name": "Grafana Tempo",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**Generic trace stores** such as Jaeger or Grafana Tempo. They can store correlated spans, but they are not LLM inspection UIs"
+  },
+  {
+   "name": "OpenTelemetry GenAI semantic conventions",
+   "plan": "",
+   "role": "mention",
+   "quote": "OpenTelemetry GenAI semantic conventions | Standard span and attribute names for model inference, tool execution, and token usage"
+  },
+  {
+   "name": "OpenInference",
+   "plan": "",
+   "role": "mention",
+   "quote": "OpenInference | OpenTelemetry extension with `LLM` and `TOOL` span kinds, token-count attributes, and tool-call linkage."
+  },
+  {
+   "name": "Langfuse SDKs",
+   "plan": "",
+   "role": "mention",
+   "quote": "Langfuse SDKs, or instrumentors such as OpenLLMetry / OpenLIT | Emit and export spans to Langfuse."
+  },
+  {
+   "name": "OpenLLMetry",
+   "plan": "",
+   "role": "mention",
+   "quote": "Langfuse SDKs, or instrumentors such as OpenLLMetry / OpenLIT | Emit and export spans to Langfuse."
+  },
+  {
+   "name": "OpenLIT",
+   "plan": "",
+   "role": "mention",
+   "quote": "Langfuse SDKs, or instrumentors such as OpenLLMetry / OpenLIT | Emit and export spans to Langfuse."
+  },
+  {
+   "name": "OpenTelemetry",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "**OpenTelemetry, OpenInference, or an SDK by itself.** These collect or shape telemetry. They do not replace the backend and UI."
+  }
+ ],
+ "dropped": []
+}

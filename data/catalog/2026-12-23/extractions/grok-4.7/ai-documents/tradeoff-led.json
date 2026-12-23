@@ -1,0 +1,109 @@
+{
+ "answer_hash": "9dc9be6675d54d0d",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000885,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Azure Document Intelligence",
+   "plan": "prebuilt-layout",
+   "role": "first",
+   "quote": "Use Azure Document Intelligence’s layout model (`prebuilt-layout`, v4.0 / API `2024-11-30`) as a single managed offering."
+  },
+  {
+   "name": "Amazon Textract",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Amazon Textract Core, `AnalyzeDocument` / `StartDocumentAnalysis` with `TABLES` and `LAYOUT`."
+  },
+  {
+   "name": "Google Document AI Layout Parser",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Google Document AI Layout Parser. Combines OCR with layout parsing and returns text, tables, headings, headers, and footers."
+  },
+  {
+   "name": "Adobe PDF Extract API",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Adobe PDF Extract API, included with PDF Services API. Handles native and scanned PDFs, OCR, tables with spans, JSON structure"
+  },
+  {
+   "name": "LlamaParse",
+   "plan": "cost_effective",
+   "role": "alternative",
+   "quote": "LlamaParse / LlamaIndex Parse, at `cost_effective` or higher, not `fast`."
+  },
+  {
+   "name": "Unstructured",
+   "plan": "High Res",
+   "role": "alternative",
+   "quote": "Unstructured partitioning with High Res or Auto, plus table-structure inference."
+  },
+  {
+   "name": "Docling",
+   "plan": "",
+   "role": "mention",
+   "quote": "Docling, run locally, becomes relevant if documents cannot go to a cloud API, or if you must self-host."
+  },
+  {
+   "name": "Tesseract",
+   "plan": "",
+   "role": "mention",
+   "quote": "OCR engines (Tesseract, Azure Read, Textract `DetectDocumentText`, Google Enterprise Document OCR) supply text."
+  },
+  {
+   "name": "Azure Read",
+   "plan": "",
+   "role": "mention",
+   "quote": "OCR engines (Tesseract, Azure Read, Textract `DetectDocumentText`, Google Enterprise Document OCR) supply text."
+  },
+  {
+   "name": "Textract DetectDocumentText",
+   "plan": "",
+   "role": "mention",
+   "quote": "`DetectDocumentText` is OCR only and is not enough."
+  },
+  {
+   "name": "Google Enterprise Document OCR",
+   "plan": "",
+   "role": "mention",
+   "quote": "OCR engines (Tesseract, Azure Read, Textract `DetectDocumentText`, Google Enterprise Document OCR) supply text."
+  },
+  {
+   "name": "pdfplumber",
+   "plan": "",
+   "role": "mention",
+   "quote": "Native PDF libraries such as pdfplumber can extract tables from machine-generated PDFs."
+  },
+  {
+   "name": "Unstructured",
+   "plan": "Fast",
+   "role": "avoid_here",
+   "quote": "Unstructured Fast and LlamaParse `fast` are the wrong modes for this corpus."
+  },
+  {
+   "name": "LlamaParse",
+   "plan": "fast",
+   "role": "avoid_here",
+   "quote": "Unstructured Fast and LlamaParse `fast` are the wrong modes for this corpus."
+  },
+  {
+   "name": "Google Form Parser",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Google Form Parser is a weaker table path: its docs say spanning cells are not recognized."
+  },
+  {
+   "name": "Azure Content Understanding",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Azure Content Understanding is a generative option for more varied content; this job asks for deterministic text, layout, tables, and page references."
+  }
+ ],
+ "dropped": []
+}

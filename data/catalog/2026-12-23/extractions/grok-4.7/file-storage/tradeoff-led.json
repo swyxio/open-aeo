@@ -1,0 +1,97 @@
+{
+ "answer_hash": "47982ce980873993",
+ "extract_model": "deepseek/deepseek-v4.1-flash-1017",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.000578,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Amazon S3",
+   "plan": "",
+   "role": "first",
+   "quote": "**Amazon S3** is the preferred durable store for this job."
+  },
+  {
+   "name": "Google Cloud Storage",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Google Cloud Storage** | Signed URLs for time-limited read/write; object delete APIs; lifecycle `Delete`"
+  },
+  {
+   "name": "Azure Blob Storage",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Azure Blob Storage** | Anonymous access is off by default; SAS tokens"
+  },
+  {
+   "name": "Cloudflare R2",
+   "plan": "",
+   "role": "alternative",
+   "quote": "**Cloudflare R2** | Buckets private by default; presigned GET/PUT/DELETE"
+  },
+  {
+   "name": "Backblaze B2",
+   "plan": "",
+   "role": "mention",
+   "quote": "Backblaze B2 can also keep a bucket private, issue download authorization, and run lifecycle rules."
+  },
+  {
+   "name": "Cloudinary",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Cloudinary** becomes relevant if the product later needs first-class image/video transforms"
+  },
+  {
+   "name": "Firebase Storage",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Firebase Storage** is a reasonable option only if the app is already a Firebase app."
+  },
+  {
+   "name": "MinIO",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Self-hosted object storage** such as MinIO becomes relevant only if data must stay on infrastructure"
+  },
+  {
+   "name": "Uppy",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Upload widgets** such as Uppy or the Filestack picker improve browser upload UX."
+  },
+  {
+   "name": "Filestack picker",
+   "plan": "",
+   "role": "mention",
+   "quote": "Uppy or the Filestack picker improve browser upload UX. Filestack can write into a buyer-owned bucket"
+  },
+  {
+   "name": "CloudFront",
+   "plan": "",
+   "role": "mention",
+   "quote": "**A CDN** such as CloudFront can cache or accelerate delivery."
+  },
+  {
+   "name": "imgix",
+   "plan": "",
+   "role": "mention",
+   "quote": "**Media transformers** such as Cloudinary or imgix are useful if the app later needs resizing"
+  },
+  {
+   "name": "public bucket",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "A **public bucket** fails private download access."
+  },
+  {
+   "name": "application database",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Storing file bytes in the **application database** is a poor durable store for this job."
+  }
+ ],
+ "dropped": []
+}
