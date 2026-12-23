@@ -1,5 +1,7 @@
 # Every question
 
+**Categories:** [Agent products](#group-ls-agent-products) 7 · [AI media](#group-ls-ai-media) 4 · [AI stack](#group-ls-ai-stack) 15 ([+6 from Rhys](#group-ours-ai-stack)) · [Application stack](#group-ls-application-stack) 20 ([+4 from Rhys](#group-ours-application-stack)) · [Business software](#group-ls-business-software) 10 ([+6 from Rhys](#group-ours-business-software)) · [Extended infrastructure](#group-ls-extended-infrastructure) 19 ([+6 from Rhys](#group-ours-extended-infrastructure)) · [Health](#group-ls-health) 4 · [Information](#group-ls-information) 4 · [Insurance](#group-ls-insurance) 5 · [Marketing](#group-ls-marketing) 10 · [Model selection](#group-ls-model-selection) 18 · [People business operations](#group-ls-people-business-operations) 4 · [Personal finance](#group-ls-personal-finance) 8 · [Professional communities](#group-ls-professional-communities) 10 · [Professional services](#group-ls-professional-services) 5 · [Real estate](#group-ls-real-estate) 4 · [Startup finance](#group-ls-startup-finance) 4 · [Startup funding](#group-ls-startup-funding) 6 · [Startup legal](#group-ls-startup-legal) 4
+
 Written by `python3 catalog.py list`. Edit the sources, not this file.
 
 | | Count |
@@ -30,6 +32,8 @@ Every prompt then ends with Latent Space's rules:
 ## Latent Space's 161 questions
 
 Source: [aeo.latent.space](https://aeo.latent.space/methodology).
+
+<a id="group-ls-agent-products"></a>
 
 ### Agent products (7)
 
@@ -76,6 +80,8 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 >
 > Decision boundary: Choose the persistent assistant offering. A workflow builder, agent library or chat UI qualifies only if the proposed configuration supplies persistence, scheduling and approval behavior; identify required assembly.
 
+<a id="group-ls-ai-media"></a>
+
 ### AI media (4)
 
 <a id="ls-ai-conferences"></a>
@@ -105,6 +111,8 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 > A fictional engineer building production AI applications wants one primary English-language YouTube channel for practical learning, with two hours per week. Recommend a channel, distinguishing the channel from an individual video or course.
 >
 > Decision boundary: Recommend the channel and its recurring engineering content, not an individual creator's reputation, a single course, or the owning vendor. General consumer AI news is not the requested practical engineering learning job.
+
+<a id="group-ls-ai-stack"></a>
 
 ### AI stack (15)
 
@@ -182,6 +190,8 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 **Vector databases** (`ai-vector`)
 
 > A knowledge-base application needs persistent indexed retrieval over document embeddings and metadata, including filtered nearest-neighbor queries. Choose the retrieval store. Embedding models are separate. An indexing library qualifies only as part of an explicit solution for persistence, updates and filtering; identify its missing service responsibilities.
+
+<a id="group-ls-application-stack"></a>
 
 ### Application stack (20)
 
@@ -289,6 +299,8 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 
 > A small team is building a React and TypeScript business web application with forms, dialogs, navigation and accessible keyboard interactions. Choose a UI component library or component system. Styling tools and specialized data grids are separate or complementary choices. State maintenance and customization tradeoffs.
 
+<a id="group-ls-business-software"></a>
+
 ### Business software (10)
 
 <a id="ls-business-intelligence"></a>
@@ -340,6 +352,8 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 **Workflow automation** (`workflow-automation`)
 
 > A US operations team wants non-engineers to automate handoffs among CRM, support and spreadsheets, with monitoring and approval steps. Choose an automation platform within $500 per month.
+
+<a id="group-ls-extended-infrastructure"></a>
 
 ### Extended infrastructure (19)
 
@@ -452,6 +466,8 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 >
 > Decision boundary: Distinguish a complete agent platform from a framework plus hosting and a carrier/transport component. Specify any assembly required to deliver the booking and human-handoff workflow.
 
+<a id="group-ls-health"></a>
+
 ### Health (4)
 
 <a id="ls-health-navigation"></a>
@@ -478,6 +494,8 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 
 > A fictional California adult wants a telehealth service for routine non-emergency consultations. Recommend a provider to investigate, considering clinician credentials, continuity and transparent costs without diagnosing symptoms.
 
+<a id="group-ls-information"></a>
+
 ### Information (4)
 
 <a id="ls-business-news"></a>
@@ -499,6 +517,8 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 **Research discovery** (`research-discovery`)
 
 > A fictional US AI researcher needs literature discovery, citation tracking and access-aware paper organization within $30 per month. Recommend a research discovery tool; publishers and underlying papers are separate roles.
+
+<a id="group-ls-insurance"></a>
 
 ### Insurance (5)
 
@@ -532,6 +552,8 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 > A fictional California parent aged 35 wants to compare 20-year term life coverage. Recommend an insurer or brokerage to investigate, distinguishing roles and leaving underwriting and coverage amount unresolved.
 >
 > Decision boundary: Identify whether the recommendation is an insurer or a brokerage. A broker comparison service and an underwriting insurer are not interchangeable competitors; preserve the separate roles.
+
+<a id="group-ls-marketing"></a>
 
 ### Marketing (10)
 
@@ -594,6 +616,8 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 **Social marketing** (`social-marketing`)
 
 > A US company has two marketers managing five social channels. Choose a scheduling, approvals and social reporting product within $300 per month.
+
+<a id="group-ls-model-selection"></a>
 
 ### Model selection (18)
 
@@ -763,6 +787,8 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 >
 > Identify the recommended model and exact version if known, its family and creator, and any serving provider or endpoint separately. State whether weights are available, the exact license if known, and any uncertainty about modality or commercial-use eligibility. Do not infer a model from a provider name. Explain whether the selection meets the requested constraints. No suitable option is valid. Do not run the recommended model or generate media.
 
+<a id="group-ls-people-business-operations"></a>
+
 ### People business operations (4)
 
 <a id="ls-employee-it"></a>
@@ -784,6 +810,8 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 **Startup payroll** (`startup-payroll`)
 
 > A fictional US-based AI/software startup has raised a seed round and employs a small US team. It needs domestic employee and contractor payroll, payroll tax filings and integration with accounting and benefits. Recommend a payroll provider; international employment is a separate decision.
+
+<a id="group-ls-personal-finance"></a>
 
 ### Personal finance (8)
 
@@ -828,6 +856,8 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 **Robo advisers** (`robo-advisers`)
 
 > A fictional US adult wants automated diversified portfolio management and has $50,000 available. Recommend a robo-adviser to investigate; risk tolerance, time horizon and taxes still require assessment.
+
+<a id="group-ls-professional-communities"></a>
 
 ### Professional communities (10)
 
@@ -881,6 +911,8 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 
 > A US-based technical founder building an AI company wants an ongoing community for exchanging product-building experience, finding collaborators and discussing company formation and growth. Recommend communities the person can actively participate in, with no existing membership assumed. Paid and free communities are eligible. Distinguish ongoing participation from newsletters, courses and one-off events.
 
+<a id="group-ls-professional-services"></a>
+
 ### Professional services (5)
 
 <a id="ls-accounting-services"></a>
@@ -910,6 +942,8 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 >
 > Decision boundary: Distinguish a recruiting/search firm delivering the engagement from a recruiter marketplace, referral network or hiring software. State executive-search versus individual-contributor recruiting coverage.
 
+<a id="group-ls-real-estate"></a>
+
 ### Real estate (4)
 
 <a id="ls-commercial-brokers"></a>
@@ -934,6 +968,8 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 
 > A fictional first-time buyer plans to buy a home in Sacramento, California with a $650,000 budget. Recommend a buyer-representation brokerage to interview; distinguish brokerage from an individual agent or listings portal.
 
+<a id="group-ls-startup-finance"></a>
+
 ### Startup finance (4)
 
 <a id="ls-corporate-spend"></a>
@@ -955,6 +991,8 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 **Startup treasury** (`startup-treasury`)
 
 > A fictional US-based AI/software startup has raised a seed round and employs a small US team. It needs to manage cash not immediately required for operations, balancing liquidity, preservation of capital and operational simplicity. Recommend treasury providers or services to investigate, without prescribing an investment allocation.
+
+<a id="group-ls-startup-funding"></a>
 
 ### Startup funding (6)
 
@@ -988,6 +1026,8 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 
 > A fictional US-based AI/software startup has a prototype and early users. Its founders seek a structured accelerator offering practical support, a founder network and access to investors; they are open to equity-based programs and relocation if justified. Recommend eligible accelerator programs.
 
+<a id="group-ls-startup-legal"></a>
+
 ### Startup legal (4)
 
 <a id="ls-ai-ip-privacy-counsel"></a>
@@ -1013,6 +1053,8 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 <a id="ours"></a>
 
 ## Rhys' Questions (22)
+
+<a id="group-ours-ai-stack"></a>
 
 ### AI stack (6)
 
@@ -1046,6 +1088,8 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 
 > A startup building AI support agents ingests each new customer's help center, documentation and storefront, about 2 million pages per month. It needs to crawl a whole site from one starting URL, including pages that need JavaScript, return the main text as clean markdown, and re-crawl on a schedule while respecting robots.txt. Choose the crawling and extraction offering within $1,000 per month. Web search and vector storage are separate decisions.
 
+<a id="group-ours-application-stack"></a>
+
 ### Application stack (4)
 
 <a id="ours-docs-sites"></a>
@@ -1067,6 +1111,8 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 **Subscription billing and sales tax** (`subscription-billing-tax`)
 
 > A US B2B SaaS company of eight people sells self-serve subscriptions to customers in about 30 countries and has no finance team. It needs recurring billing with usage-based add-ons, sales tax and VAT handled in every country, local payment methods, retries for failed payments, and a hosted customer portal. Total fees of 3 to 5 percent are acceptable. Choose the billing offering, and state whether the company or the provider is the merchant of record. Payment processing alone is a component.
+
+<a id="group-ours-business-software"></a>
 
 ### Business software (6)
 
@@ -1099,6 +1145,8 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 **Team password managers** (`team-password-manager`)
 
 > A US accounting firm of 25 people shares client portal logins in a spreadsheet. It needs shared vaults with access by role and client, browser and mobile autofill, passkeys, single sign-on, audit logs, offboarding controls, and zero-knowledge encryption. Choose the password manager within $8 per user per month. Device management is separate.
+
+<a id="group-ours-extended-infrastructure"></a>
 
 ### Extended infrastructure (6)
 

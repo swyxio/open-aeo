@@ -312,7 +312,15 @@ def questions_md() -> str:
     rhys = [c for c in q["categories"] if c.get("by")]
     originals = {c["slug"]: c for c in aeo.load_categories() if not c.get("matches")}
     names = {c["id"]: c["name"] for c in theirs}
-    out = ["# Every question", "",
+    groups = {prefix: collections.defaultdict(list) for prefix in ("ls", "ours")}
+    for prefix, cats in (("ls", theirs), ("ours", rhys)):
+        for c in cats:
+            groups[prefix][c["group"]].append(c)
+    toc = [f"[{group_name(g)}](#group-ls-{g}) {len(groups['ls'][g])}"
+           + (f" ([+{len(groups['ours'][g])} from Rhys](#group-ours-{g}))" if g in groups["ours"] else "")
+           for g in sorted(groups["ls"], key=lambda g: group_name(g).lower())]
+    toc += [f"[{group_name(g)}](#group-ours-{g}) {len(cs)}" for g, cs in groups["ours"].items() if g not in groups["ls"]]
+    out = ["# Every question", "", "**Categories:** " + " · ".join(toc), "",
            "Written by `python3 catalog.py list`. Edit the sources, not this file.", "",
            "| | Count |", "|---|---|",
            f"| [Latent Space's questions](#latent-space), word for word | {len(theirs)} |",
@@ -325,17 +333,14 @@ def questions_md() -> str:
     out += ["", "Every prompt then ends with Latent Space's rules:", ""]
     for rule in q["shared_rules"]:
         out += [*("> " + line if line else ">" for line in rule.split("\n")), ""]
-    for anchor, title, cats, prefix in (("latent-space", f"Latent Space's {len(theirs)} questions", theirs, "ls"),
-                                        ("ours", f"Rhys' Questions ({len(rhys)})", rhys, "ours")):
+    for anchor, title, prefix in (("latent-space", f"Latent Space's {len(theirs)} questions", "ls"),
+                                        ("ours", f"Rhys' Questions ({len(rhys)})", "ours")):
         out += [f'<a id="{anchor}"></a>', "", f"## {title}", ""]
         if anchor == "latent-space":
             out += [f"Source: [{TRACKER.removeprefix('https://')}]({q['source']}).", ""]
-        groups = collections.defaultdict(list)
-        for c in cats:
-            groups[c["group"]].append(c)
-        for gid in sorted(groups, key=lambda g: group_name(g).lower()):
-            out += [f"### {group_name(gid)} ({len(groups[gid])})", ""]
-            for c in sorted(groups[gid], key=lambda c: c["name"].lower()):
+        for gid in sorted(groups[prefix], key=lambda g: group_name(g).lower()):
+            out += [f'<a id="group-{prefix}-{gid}"></a>', "", f"### {group_name(gid)} ({len(groups[prefix][gid])})", ""]
+            for c in sorted(groups[prefix][gid], key=lambda c: c["name"].lower()):
                 out += [f'<a id="{prefix}-{c["id"]}"></a>', f"**{c['name']}** (`{c['id']}`)", ""]
                 for i, paragraph in enumerate(c["question"]):
                     out += ([">"] if i else []) + ["> " + line if line else ">" for line in paragraph.split("\n")]
