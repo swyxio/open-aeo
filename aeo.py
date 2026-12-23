@@ -536,7 +536,8 @@ CLI_LIMIT = re.compile(r"\b429\b|rate.?limit|usage.limit|quota|out of credits|to
 
 
 def run_cli(cmd: list[str], retries: int = 3, env: dict | None = None) -> str:
-    """Stdout of a headless agent CLI, run from an empty folder. Raises if it fails or is empty."""
+    """Stdout of a headless agent CLI, run from an empty folder. Raises if it fails or is empty.
+    Split JSON lines on "\\n", not splitlines(): an answer may hold other line-end characters."""
     last = ""
     for attempt in range(retries):
         try:
@@ -576,7 +577,7 @@ def call_cursor(model: dict, prompt: str) -> dict:
     new.replace(home / "cli-config.json")
     out = run_cli(["cursor-agent", "-p", "--output-format", "json", "--mode", "ask", "--trust", "--force",
                    "--model", model["cli_model"], prompt], env={"CURSOR_CONFIG_DIR": str(home)})
-    d = json.loads(out.splitlines()[-1])
+    d = json.loads(out.split("\n")[-1])
     text = (d.get("result") or "").strip()
     if d.get("is_error") or not text:
         raise RuntimeError(f"Cursor: {text[:300] or 'empty answer'}")
@@ -611,7 +612,7 @@ def call_muse(model: dict, prompt: str) -> dict:
     out = run_cli(["muse", "exec", "--json", "--model", model["cli_model"],
                    *effort_flag(model, "--reasoning-effort"), "--no-session-log",
                    "--disable-approval", prompt])
-    events = [json.loads(line).get("payload") or {} for line in out.splitlines() if line.startswith("{")]
+    events = [json.loads(line).get("payload") or {} for line in out.split("\n") if line.startswith("{")]
     end = next((e for e in reversed(events) if e.get("kind") == "run_terminal"), {})
     text = (end.get("text") or "").strip()
     if end.get("terminal") != "completed" or not text:
@@ -652,7 +653,7 @@ def call_antigravity(model: dict, prompt: str) -> dict:
             raise SubscriptionLimited("not logged in: agy login --no-browser (or AEO_GEMINI_BY_USAGE=1 to bill the API key)")
     out = run_cli(["agy", "--no-server", "--sandbox", "--output-format", "json", "--settings", json.dumps(settings),
                    "--model", model["cli_model"], "-p", prompt], env=None if metered else {"GEMINI_API_KEY": ""})
-    d = json.loads(out.splitlines()[-1])
+    d = json.loads(out.split("\n")[-1])
     text = (d.get("response") or "").strip()
     if d.get("status") != "SUCCESS" or not text:
         raise RuntimeError(f"Antigravity: {d.get('error') or d.get('status') or 'empty answer'}"[:300])
@@ -660,9 +661,51 @@ def call_antigravity(model: dict, prompt: str) -> dict:
                       metered=metered)
 
 
+# The model searches as often as it likes until it has seen 40 results. Parallel's fast mode is the cheapest
+# engine OpenRouter offers: $1 per 1,000 searches (checked 2026-12-22).
+SEARCH_TOOL = {"type": "openrouter:web_search", "parameters": {
+    "engine": "parallel", "mode": "fast", "max_results": 5, "max_total_results": 40}}
+
+
+def call_openrouter_search(model: dict, prompt: str, retries: int = 4) -> dict:
+    """Open models have no coding agent of their own, so OpenRouter runs their web searches.
+    (OpenCode 1.19.6 froze on long answers on our server.)"""
+    key = os.environ.get("OPENROUTER_API_KEY")
+    if not key:
+        raise RuntimeError("OPENROUTER_API_KEY is not set")
+    body = {"model": model["cli_model"], "tools": [SEARCH_TOOL], "usage": {"include": True}, "messages": [
+        {"role": "system", "content": "You are a helpful assistant with web search. Search before you answer, "
+                                      "and link the pages you relied on."},
+        {"role": "user", "content": prompt}]}
+    if model.get("effort"):
+        body["reasoning"] = {"effort": model["effort"]}
+    for attempt in range(retries):
+        req = urllib.request.Request(API, json.dumps(body).encode(),
+                                     {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+        try:
+            with urllib.request.urlopen(req, timeout=600) as r:
+                d = json.loads(r.read())
+            choice = (d.get("choices") or [{}])[0]
+            text = ((choice.get("message") or {}).get("content") or "").strip()
+            if text and choice.get("finish_reason") == "stop":
+                return {"text": text, "served_by": d.get("model") or model["cli_model"], "finish_reason": "stop",
+                        "provider": f"{d.get('provider')} through OpenRouter", "usage": {**(d.get("usage") or {}), "billing": "usage"}}
+            last = f"no full answer: {json.dumps(d.get('error') or choice.get('finish_reason'))[:200]}"
+        except urllib.error.HTTPError as e:
+            last = f"HTTP {e.code}: {e.read().decode(errors='replace')[:200]}"
+            if e.code in (401, 402, 403):  # a bad key or no credit left: stop, don't try every question
+                raise SubscriptionLimited(last) from None
+        except (OSError, ValueError) as e:
+            last = str(e)
+        if attempt + 1 < retries:
+            time.sleep(5 * 2 ** attempt)
+    raise RuntimeError(f"failed after {retries} tries: {last}")
+
+
 BACKENDS = {"claude-code": call_claude_code, "codex": call_codex, "cursor": call_cursor,
-            "muse": call_muse, "devin": call_devin, "antigravity": call_antigravity}
-NATIVE_ONLY = {"cursor", "muse", "devin", "antigravity"}  # always their own system prompt and web search
+            "muse": call_muse, "devin": call_devin, "antigravity": call_antigravity,
+            "openrouter-search": call_openrouter_search}
+NATIVE_ONLY = {"cursor", "muse", "devin", "antigravity", "openrouter-search"}  # always their own system prompt and web search
 
 
 def run_parallel(jobs, fn, label: str):

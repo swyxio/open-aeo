@@ -11,9 +11,13 @@ system prompt and web search on. `catalog.py` does the same:
 | Muse Spark 1.3 | `muse exec` | `muse login` |
 | SWE-2.1 | `devin -p` | `devin auth login --force-manual-token-flow` |
 | Gemini 4 Neon (not in their tracker) | `agy -p` | `agy login --no-browser` |
+| DeepSeek V4.1 Flash, Qwen 3.8 Flash, GLM 5.4 (not in their tracker) | none, see below | `OPENROUTER_API_KEY` in `~/.config/keys.env` |
 
 Each uses the plan of the account you log in with. Which model goes with which command is set in
 `models.toml`.
+
+The open models have no coding agent of their own, so they answer through OpenRouter with its web
+search on, billed by usage. (OpenCode 1.19.6 froze on long answers on our server.)
 
 ### Paying by usage instead of a plan
 
@@ -24,7 +28,7 @@ Each uses the plan of the account you log in with. Which model goes with which c
 | Devin | Only on top of a paid plan (Pro, $20 a month): SWE-2.1 does not run on Free. If it still refuses after you upgrade, move `~/.cache/devin/cli/*.bin` aside: that is a saved copy of the old plan's models |
 | Cursor (Grok) | Only on top of a paid plan. Plus ($8 a month) fixes Grok 4.7 at medium effort; choosing high needs Premium ($30) |
 
-A Gemini key in that file is always used in place of a plan, so leave it out to use the plan. Usage-billed
+Usage-billed CLI
 answers record their cost as unknown, because the CLIs don't report it: watch the provider's own page.
 
 ## On a server
