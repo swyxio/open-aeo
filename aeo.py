@@ -583,9 +583,31 @@ def call_cursor(model: dict, prompt: str) -> dict:
     return cli_result(text, d.get("model") or f"{model['cli_model']} (requested)", "Cursor CLI", d.get("usage"))
 
 
+def leave_muse_room() -> bool:
+    """Whether the account pays by usage. Without a plan Meta bills every answer, and what happens past
+    a plan's limit is not documented, so stop short of it unless AEO_MUSE_BY_USAGE=1."""
+    if os.environ.get("AEO_MUSE_BY_USAGE") == "1":
+        return True
+    p = subprocess.run(["muse", "usage", "--json"], cwd=empty_dir(), capture_output=True, text=True,
+                       stdin=subprocess.DEVNULL, timeout=60)
+    try:
+        d = json.loads(p.stdout)
+    except json.JSONDecodeError:
+        raise SubscriptionLimited("cannot read the Muse Code plan's usage; stopping") from None
+    plan = d.get("allowance")
+    if plan:
+        used = max(plan["window"]["usedPercent"], plan["weekly"]["usedPercent"])
+        if used >= 90:
+            raise SubscriptionLimited(f"Muse Code plan at {used}%; stopping at 90%")
+    elif d.get("reason") != "server_sent_no_usage":  # that one means a plan not used yet in this window
+        raise SubscriptionLimited("no Muse Code plan on this login (or AEO_MUSE_BY_USAGE=1 to pay by usage)")
+    return False
+
+
 def call_muse(model: dict, prompt: str) -> dict:
     """Muse Spark through Muse Code. Nobody is there to approve tool calls, so prompts are off and
-    its sandbox stays on. Without a Muse Code subscription, Meta bills the account by usage."""
+    its sandbox stays on."""
+    metered = leave_muse_room()
     out = run_cli(["muse", "exec", "--json", "--model", model["cli_model"],
                    *effort_flag(model, "--reasoning-effort"), "--no-session-log",
                    "--disable-approval", prompt])
@@ -596,7 +618,7 @@ def call_muse(model: dict, prompt: str) -> dict:
         raise RuntimeError(f"Muse Code: {end.get('reason') or end.get('terminal') or 'empty answer'}"[:300])
     used = next((e["models"] for e in reversed(events) if e.get("kind") == "run_usage"), [])
     served = ",".join(u["model"] for u in used) or f"{model['cli_model']} (requested)"
-    return cli_result(text, served, "Muse Code", {"models": used}, metered=True)
+    return cli_result(text, served, "Muse Code", {"models": used}, metered=metered)
 
 
 def call_devin(model: dict, prompt: str) -> dict:
