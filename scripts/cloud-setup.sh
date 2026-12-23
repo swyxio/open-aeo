@@ -59,6 +59,7 @@ codex https://chatgpt.com/codex/install.sh
 cursor-agent https://cursor.com/install
 muse https://dev.meta.ai/install.sh
 devin https://cli.devin.ai/install.sh
+agy https://antigravity.google/cli/install.sh
 LIST
 python3 open-aeo/aeo.py check
 [ -z "$failed" ] || { echo "NOT INSTALLED:$failed (see ~/install-<name>.log)" >&2; exit 1; }

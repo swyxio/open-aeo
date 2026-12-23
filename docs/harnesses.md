@@ -1,4 +1,4 @@
-# Running the seven harnesses
+# Running the harnesses
 
 Latent Space's tracker asks each model through its maker's own coding agent, with that agent's
 system prompt and web search on. `catalog.py` does the same:
@@ -10,10 +10,22 @@ system prompt and web search on. `catalog.py` does the same:
 | Grok 4.7 | `cursor-agent -p` | `NO_OPEN_BROWSER=1 cursor-agent login` |
 | Muse Spark 1.3 | `muse exec` | `muse login` |
 | SWE-2.1 | `devin -p` | `devin auth login --force-manual-token-flow` |
+| Gemini 4 Neon (not in their tracker) | `agy -p` | `agy login --no-browser` |
 
-Each uses the subscription or credits of the account you log in with. Which model goes with which
-command is set in `models.toml`. The Grok and SWE model names there still need confirming against
-the logged-in CLIs: `cursor-agent --list-models` and `devin models list`.
+Each uses the plan of the account you log in with. Which model goes with which command is set in
+`models.toml`. The Grok model name there still needs confirming: `cursor-agent --list-models`.
+
+### Paying by usage instead of a plan
+
+| Harness | By usage? |
+|---|---|
+| Antigravity (Gemini) | Yes. Put `GEMINI_API_KEY=...` in `~/.config/keys.env`; no login needed |
+| Muse Code | Yes. Put `META_API_KEY=...` in the same file; no login needed |
+| Devin | Only on top of a paid plan (Pro, $20 a month): SWE-2.1 does not run on Free |
+| Cursor (Grok) | Only on top of a paid plan. Plus ($8 a month) fixes Grok 4.7 at medium effort; choosing high needs Premium ($30) |
+
+A key in that file is always used in place of the plan, so leave it out to use the plan. Usage-billed
+answers record their cost as unknown, because the CLIs don't report it: watch the provider's own page.
 
 ## On a server
 
@@ -27,7 +39,8 @@ A clean machine also keeps your own files, memories and skills out of the answer
 3. `su - aeo`, then log in to each CLI with the commands above.
 4. Reading the answers uses a cheap model on OpenRouter. Put `OPENROUTER_API_KEY=...` in
    `~/.config/keys.env` and run `chmod 600` on it.
-5. `cd ~/open-aeo && python3 catalog.py doctor` asks each model one tiny question. Fix any FAIL first.
+5. `cd ~/open-aeo && python3 catalog.py doctor --env-file ~/.config/keys.env` asks each model one
+   tiny question. Fix any FAIL first.
 6. Try one question: `python3 catalog.py run --category ai-sandbox`. Read the answers in
    `data/catalog/`. They count toward the first wave.
 7. Turn on the schedule with `crontab -e`:
@@ -40,7 +53,7 @@ A clean machine also keeps your own files, memories and skills out of the answer
 
 Cron runs `scripts/cloud-run.sh` every hour, and most hours it stops at once. It starts a new wave
 14 days after the last one started, once that one is complete. For weekly, put `EVERY=7` before the
-command. A wave is 6,762 answers, so expect subscription limits to interrupt it: finished answers
+command. A wave is 7,728 answers, so expect subscription limits to interrupt it: finished answers
 are kept and the next hour carries on. A wave's models are fixed when it starts, so to move to a
 newer model, edit `models.toml` before the next one.
 

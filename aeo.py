@@ -26,6 +26,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 
 if sys.version_info < (3, 11):
@@ -146,13 +147,15 @@ def sha(text: str) -> str:
 
 
 def load_env_file(path: str) -> None:
-    """Read OPENROUTER_API_KEY from a .env-style file without printing it."""
+    """Read OPENROUTER_API_KEY from a .env-style file without printing it, and the optional keys that
+    make Muse Code and Antigravity bill by usage."""
+    names = "OPENROUTER_API_KEY|META_API_KEY|GEMINI_API_KEY"
     for line in Path(path).expanduser().read_text().splitlines():
-        m = re.match(r"\s*(?:export\s+)?OPENROUTER_API_KEY\s*=\s*(.+?)\s*$", line)
+        m = re.match(rf"\s*(?:export\s+)?({names})\s*=\s*(.+?)\s*$", line)
         if m:
-            os.environ["OPENROUTER_API_KEY"] = m.group(1).strip().strip("'\"")
-            return
-    sys.exit(f"No OPENROUTER_API_KEY in {path}")
+            os.environ[m.group(1)] = m.group(2).strip().strip("'\"")
+    if not os.environ.get("OPENROUTER_API_KEY"):
+        sys.exit(f"No OPENROUTER_API_KEY in {path}")
 
 
 def check() -> int:
@@ -399,6 +402,28 @@ def codex_answer(process: subprocess.CompletedProcess, search: bool = False) -> 
     }
 
 
+CODEX_LIST = threading.Lock()
+
+
+def codex_model(cache: Path, model_id: str) -> dict:
+    """This account's settings for a model. Codex saves its model list whenever it runs, so on a new
+    machine, or for a new model, run it once to fetch the list."""
+    def find():
+        models = json.loads(cache.read_text())["models"] if cache.is_file() else []
+        return next((item for item in models if item["slug"] == model_id), None)
+
+    with CODEX_LIST:
+        entry = find()
+        if entry is None:
+            subprocess.run(["codex", "exec", "--skip-git-repo-check", "--sandbox", "read-only", "--ephemeral",
+                            "Reply with exactly the word READY."], cwd=empty_dir(), capture_output=True,
+                           stdin=subprocess.DEVNULL, timeout=180)
+            entry = find()
+    if entry is None:
+        raise RuntimeError(f"{model_id} is not in this Codex account's model list")
+    return entry
+
+
 def call_codex(model: dict, prompt: str, retries: int = 3) -> dict:
     """Run one ephemeral Codex turn using only the existing ChatGPT login."""
     model_id = model["cli_model"]
@@ -406,13 +431,7 @@ def call_codex(model: dict, prompt: str, retries: int = 3) -> dict:
     auth = source / "auth.json"
     if not auth.is_file():
         raise RuntimeError("Codex needs an existing file-backed ChatGPT login (codex login)")
-    cache = source / "models_cache.json"
-    if not cache.is_file():
-        raise RuntimeError("Codex model catalog is missing. Open Codex to refresh its model list.")
-    models = json.loads(cache.read_text())["models"]
-    entry = next((item for item in models if item["slug"] == model_id), None)
-    if entry is None:
-        raise RuntimeError(f"{model_id} is absent from the local Codex model catalog")
+    entry = codex_model(source / "models_cache.json", model_id)
 
     # Keep the account's model metadata, overriding only client-side agent tools.
     # The catalog otherwise forces Code Mode even with the feature disabled.
@@ -513,9 +532,12 @@ def run_cli(cmd: list[str], retries: int = 3) -> str:
     raise RuntimeError(f"failed after {retries} tries: {last}")
 
 
-def cli_result(text: str, served_by: str, provider: str, usage: dict | None = None) -> dict:
+def cli_result(text: str, served_by: str, provider: str, usage: dict | None = None, key: str = "") -> dict:
+    """`key` names the variable that, when set, makes this CLI bill an API key by usage instead of a
+    plan. The CLIs don't report what that cost, so it is recorded as unknown, not as free."""
+    paid = {"cost": None, "billing": "api key"} if os.environ.get(key) else {"cost": 0.0, "billing": "subscription"}
     return {"text": text, "served_by": served_by, "provider": provider,
-            "usage": {**(usage or {}), "cost": 0.0, "billing": "subscription"}, "finish_reason": "stop"}
+            "usage": {**(usage or {}), **paid}, "finish_reason": "stop"}
 
 
 def call_cursor(model: dict, prompt: str) -> dict:
@@ -533,7 +555,7 @@ def call_muse(model: dict, prompt: str) -> dict:
     """Muse Spark through Muse Code. Nobody is there to approve tool calls, so prompts are off and
     its sandbox stays on. It prints only the answer, so the model is the one we asked for."""
     text = run_cli(["muse", "exec", "--model", model["cli_model"], "--no-session-log", "--disable-approval", prompt])
-    return cli_result(text, f"{model['cli_model']} (requested)", "Muse Code")
+    return cli_result(text, f"{model['cli_model']} (requested)", "Muse Code", key="META_API_KEY")
 
 
 def call_devin(model: dict, prompt: str) -> dict:
@@ -542,9 +564,31 @@ def call_devin(model: dict, prompt: str) -> dict:
     return cli_result(text, f"{model['cli_model']} (requested)", "Devin CLI")
 
 
+def call_antigravity(model: dict, prompt: str) -> dict:
+    """Gemini through Antigravity CLI, Google's replacement for Gemini CLI. It may read web pages but
+    not run commands. An unknown model name is an error, so the model is the one we asked for."""
+    settings = {"permissions": {"allow": ["read_url(*)"], "deny": ["command(*)"]}}
+    if os.environ.get("GEMINI_API_KEY"):
+        settings["modelProvider"] = "gemini"  # without this the CLI ignores the key
+    else:  # logged out, `-p` waits for someone to sign in instead of failing
+        try:
+            status = subprocess.run(["agy", "login", "--status"], capture_output=True, stdin=subprocess.DEVNULL, timeout=60)
+        except FileNotFoundError:
+            raise RuntimeError("agy is not installed (see docs/harnesses.md)") from None
+        if status.returncode:
+            raise SubscriptionLimited("not logged in (agy login --no-browser), and no GEMINI_API_KEY")
+    out = run_cli(["agy", "--no-server", "--sandbox", "--output-format", "json", "--settings", json.dumps(settings),
+                   "--model", model["cli_model"], "-p", prompt])
+    d = json.loads(out.splitlines()[-1])
+    text = (d.get("response") or "").strip()
+    if d.get("status") != "SUCCESS" or not text:
+        raise RuntimeError(f"Antigravity: {d.get('error') or d.get('status') or 'empty answer'}"[:300])
+    return cli_result(text, f"{model['cli_model']} (requested)", "Antigravity CLI", d.get("usage"), "GEMINI_API_KEY")
+
+
 BACKENDS = {"claude-code": call_claude_code, "codex": call_codex, "cursor": call_cursor,
-            "muse": call_muse, "devin": call_devin}
-NATIVE_ONLY = {"cursor", "muse", "devin"}  # always their own system prompt and web search
+            "muse": call_muse, "devin": call_devin, "antigravity": call_antigravity}
+NATIVE_ONLY = {"cursor", "muse", "devin", "antigravity"}  # always their own system prompt and web search
 
 
 def run_parallel(jobs, fn, label: str):

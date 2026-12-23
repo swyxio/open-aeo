@@ -83,7 +83,7 @@ class Schedule(unittest.TestCase):
         is built until it is complete, and the report then serves the newest wave."""
         q = catalog.questions()
         small = {**q, "categories": [c for c in q["categories"] if c["id"] in ("ai-sandbox", "ai-podcasts")]}
-        calls, limit = [], [5]
+        calls, limit, wave = [], [5], len(catalog.lineup()) * 2 * 6
 
         def fake_backend(model, prompt):
             if len(calls) >= limit[0]:
@@ -113,18 +113,18 @@ class Schedule(unittest.TestCase):
                 self.assertFalse((tmp / "site").exists())
                 limit[0], day[0] = 10_000, "2026-12-23"
                 self.assertEqual(catalog.cmd_tick(args), 0)
-                self.assertEqual(len(calls), 7 * 2 * 6)          # no answer was asked twice
+                self.assertEqual(len(calls), wave)               # no answer was asked twice
                 self.assertEqual(catalog.cmd_tick(args), 0)      # not due: asks nothing
-                self.assertEqual(len(calls), 7 * 2 * 6)
+                self.assertEqual(len(calls), wave)
                 day[0] = "2027-01-05"
                 self.assertEqual(catalog.cmd_tick(args), 0)
-                self.assertEqual(len(calls), 2 * 7 * 2 * 6)
+                self.assertEqual(len(calls), 2 * wave)
             index = catalog.load(tmp / "site/data/catalog/index.json")
             self.assertEqual([w["id"] for w in index["waves"]], ["2026-09", "2026-12-22", "2027-01-05"])
             report = catalog.unpack(catalog.load(tmp / "site/data/report/ai-sandbox.json"))
             self.assertEqual({c["model"] for c in report["cells"]}, {m["id"] for m in catalog.lineup()})
             top, second = report["ranks"][:2]
-            self.assertEqual((top["name"], top["score"], top["primary"], top["validated"]), ("E2B", 100, 42, 42))
+            self.assertEqual((top["name"], top["score"], top["primary"], top["validated"]), ("E2B", 100, wave // 2, wave // 2))
             self.assertAlmostEqual(second["score"], 100 * (25 + 10) / 60)  # alternative, named second
 
 
