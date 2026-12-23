@@ -567,9 +567,17 @@ def call_muse(model: dict, prompt: str) -> dict:
 
 
 def call_devin(model: dict, prompt: str) -> dict:
-    """SWE through Devin CLI. It prints only the answer, so the model is the one we asked for."""
-    text = run_cli(["devin", "--model", model["cli_model"], "--respect-workspace-trust", "false", "-p", prompt])
-    return cli_result(text, f"{model['cli_model']} (requested)", "Devin CLI")
+    """SWE through Devin CLI. With nobody there to approve, it refuses tools that need a yes, so
+    allow reading web pages; commands stay refused. The exported session names the model used."""
+    with tempfile.TemporaryDirectory(prefix="aeo-devin-") as tmp:
+        config, log = Path(tmp) / "config.json", Path(tmp) / "session.json"
+        config.write_text(json.dumps({"version": 1, "permissions": {"allow": ["Fetch(https://*/*)"]}}))
+        text = run_cli(["devin", "--config", str(config), "--export", str(log), "--model", model["cli_model"],
+                        "--respect-workspace-trust", "false", "-p", prompt])
+        session = json.loads(log.read_text()) if log.is_file() else {}
+    served = sorted({s["model_name"] for s in session.get("steps", []) if s.get("model_name")})
+    return cli_result(text, ",".join(served) or f"{model['cli_model']} (requested)", "Devin CLI",
+                      session.get("final_metrics"))
 
 
 def call_antigravity(model: dict, prompt: str) -> dict:
