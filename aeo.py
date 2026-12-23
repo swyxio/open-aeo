@@ -304,6 +304,11 @@ def leave_claude_room() -> None:
             raise SubscriptionLimited(f"Claude plan at {CLAUDE_USAGE['used']}% (or unreadable); stopping at {CLAUDE_STOP}%")
 
 
+def effort_flag(model: dict, flag: str) -> list[str]:
+    """The reasoning level from models.toml. Unset, each CLI picks its own, which can change."""
+    return [flag, model["effort"]] if model.get("effort") else []
+
+
 def call_claude_code(model: dict, prompt: str, retries: int = 3) -> dict:
     """Claude through Claude Code (`claude -p`) on a Claude subscription.
 
@@ -315,7 +320,7 @@ def call_claude_code(model: dict, prompt: str, retries: int = 3) -> dict:
     cwd = empty_dir()
     tools = (["--tools", "WebSearch,WebFetch", "--allowedTools", "WebSearch,WebFetch"] if model.get("native")
              else ["--system-prompt", CLI_SYSTEM_PROMPT, "--tools", ""])
-    cmd = ["claude", "-p", prompt, "--model", model["cli_model"], *tools, "--strict-mcp-config",
+    cmd = ["claude", "-p", prompt, "--model", model["cli_model"], *effort_flag(model, "--effort"), *tools, "--strict-mcp-config",
            "--setting-sources", "", "--disable-slash-commands", "--no-session-persistence",
            "--output-format", "json"]
     last = None
@@ -487,6 +492,7 @@ def call_codex(model: dict, prompt: str, retries: int = 3) -> dict:
                     "-c", 'forced_login_method="chatgpt"',
                     "-c", 'cli_auth_credentials_store="file"',
                     "-c", 'model_provider="openai"',
+                    *(["-c", f'model_reasoning_effort="{model["effort"]}"'] if model.get("effort") else []),
                     "-c", 'web_search="live"' if model.get("native") else 'web_search="disabled"',
                     "-c", "mcp_servers={}",
                     "-c", "project_doc_max_bytes=0",
@@ -580,7 +586,8 @@ def call_cursor(model: dict, prompt: str) -> dict:
 def call_muse(model: dict, prompt: str) -> dict:
     """Muse Spark through Muse Code. Nobody is there to approve tool calls, so prompts are off and
     its sandbox stays on. Without a Muse Code subscription, Meta bills the account by usage."""
-    out = run_cli(["muse", "exec", "--json", "--model", model["cli_model"], "--no-session-log",
+    out = run_cli(["muse", "exec", "--json", "--model", model["cli_model"],
+                   *effort_flag(model, "--reasoning-effort"), "--no-session-log",
                    "--disable-approval", prompt])
     events = [json.loads(line).get("payload") or {} for line in out.splitlines() if line.startswith("{")]
     end = next((e for e in reversed(events) if e.get("kind") == "run_terminal"), {})
@@ -724,6 +731,7 @@ def collect_one(job: dict):
         "via": via,
         "system_prompt": None if via == "openrouter" else "CLI default" if native else CLI_SYSTEM_PROMPT,
         "search": native,
+        "effort": job["model"].get("effort"),
         "served_by": res["served_by"],
         "provider": res["provider"],
         "finish_reason": res["finish_reason"],
