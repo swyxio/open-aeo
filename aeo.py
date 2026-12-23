@@ -510,13 +510,13 @@ def call_codex(model: dict, prompt: str, retries: int = 3) -> dict:
 CLI_LIMIT = re.compile(r"\b429\b|rate.?limit|usage.limit|quota|out of credits|too many requests", re.I)
 
 
-def run_cli(cmd: list[str], retries: int = 3) -> str:
+def run_cli(cmd: list[str], retries: int = 3, env: dict | None = None) -> str:
     """Stdout of a headless agent CLI, run from an empty folder. Raises if it fails or is empty."""
     last = ""
     for attempt in range(retries):
         try:
             p = subprocess.run(cmd, cwd=empty_dir(), capture_output=True, text=True, timeout=900,
-                               stdin=subprocess.DEVNULL)
+                               stdin=subprocess.DEVNULL, env={**os.environ, **(env or {})})
         except FileNotFoundError:
             raise RuntimeError(f"{cmd[0]} is not installed (see docs/harnesses.md)") from None
         except subprocess.TimeoutExpired:
@@ -541,9 +541,13 @@ def cli_result(text: str, served_by: str, provider: str, usage: dict | None = No
 
 
 def call_cursor(model: dict, prompt: str) -> dict:
-    """Grok through Cursor CLI. `--mode ask` is read-only: no edits, no shell."""
-    out = run_cli(["cursor-agent", "-p", "--output-format", "json", "--mode", "ask", "--trust",
-                   "--model", model["cli_model"], prompt])
+    """Grok through Cursor CLI. With nobody there to approve, it refuses web search and web pages
+    unless `--force` allows whatever is not denied, so deny commands and edits by name."""
+    with tempfile.TemporaryDirectory(prefix="aeo-cursor-") as tmp:
+        (Path(tmp) / "cli-config.json").write_text(json.dumps(
+            {"version": 1, "permissions": {"allow": [], "deny": ["Shell(*)", "Write(**)"]}}))
+        out = run_cli(["cursor-agent", "-p", "--output-format", "json", "--mode", "ask", "--trust", "--force",
+                       "--model", model["cli_model"], prompt], env={"CURSOR_CONFIG_DIR": tmp})
     d = json.loads(out.splitlines()[-1])
     text = (d.get("result") or "").strip()
     if d.get("is_error") or not text:

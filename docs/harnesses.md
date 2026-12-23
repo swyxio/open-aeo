@@ -13,7 +13,7 @@ system prompt and web search on. `catalog.py` does the same:
 | Gemini 4 Neon (not in their tracker) | `agy -p` | `agy login --no-browser` |
 
 Each uses the plan of the account you log in with. Which model goes with which command is set in
-`models.toml`. The Grok model name there still needs confirming: `cursor-agent --list-models`.
+`models.toml`.
 
 ### Paying by usage instead of a plan
 
