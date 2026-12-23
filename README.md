@@ -23,7 +23,7 @@ model and rerun it.
 | `frames.toml` | The six phrasings every scenario is asked in. |
 | `models.toml` | Which models answer, by OpenRouter id, in two sets: `open` and `frontier`. |
 | `aliases.toml` | Spelling variants merged into one product. |
-| `catalog.py`, `catalog/` | Latent Space's 161 questions, their September 2026 wave, and the code that continues it. |
+| `catalog.py`, `catalog/` | The 183 questions we ask, Latent Space's September 2026 wave, and the code that continues it. |
 | `aeo.py` | The whole pipeline: run, extract, score. Python 3.11+, standard library only. |
 | `data/answers/` | Every raw answer, with its prompt, model, provider and cost. |
 | `data/extractions/` | Products, roles and supporting quotes pulled from each answer. |
@@ -33,11 +33,11 @@ model and rerun it.
 | `data/reasons/` | The coded reasons for each answer's picks, alternatives and warnings. |
 | `research/why/` | Product facts with sources (`facts_*.json`), our script checks (`signals.json`), mover research and the write-up text. |
 
-## Latent Space's 161 questions
+## The 183 questions
 
-`catalog.py` asks the questions from [Latent Space's tracker](https://aeo.latent.space), word for
-word, next to our own. [Read them all](catalog/QUESTIONS.md): 161 of theirs and 62 of Rhys', which
-cover 184 distinct topics.
+`catalog.py` asks one list of 183 questions with no repeats: all 161 from
+[Latent Space's tracker](https://aeo.latent.space), word for word, plus 22 of Rhys' that they don't
+ask, written in the same format. [Read them all](catalog/QUESTIONS.md).
 
 ```bash
 python3 catalog.py verify     # recompute every score they published in September 2026

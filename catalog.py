@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Latent Space question catalog: 161 buyer questions, asked word for word.
+"""The question catalog: Latent Space's 161 buyer questions, word for word, and 22 of Rhys'.
 
 Latent Space's Frontier AEO tracker (https://aeo.latent.space) published one wave of answers
 in September 2026. This file holds the same questions, the same scoring and the same report
@@ -40,6 +40,7 @@ CATALOG = ROOT / "catalog"
 QUESTIONS = CATALOG / "questions.json"
 WAVES = CATALOG / "waves"
 PAIRS = CATALOG / "pairs.json"  # which of our questions ask the same thing as one of theirs
+RHYS = CATALOG / "rhys.json"  # which of our questions ask the same thing as one of theirs
 QUESTIONS_MD = CATALOG / "QUESTIONS.md"
 DATA = ROOT / "data" / "catalog"
 SITE = ROOT / "site"
@@ -71,7 +72,9 @@ def save(path: Path, value, indent=None) -> None:
 # ------------------------------------------------------------ questions ----
 
 def questions() -> dict:
-    return load(QUESTIONS)
+    """The one list we ask: Latent Space's questions, then Rhys' Questions that they don't cover."""
+    q = load(QUESTIONS)
+    return {**q, "categories": q["categories"] + load(RHYS)["categories"]}
 
 
 def build_prompt(q: dict, cat: dict, frame: dict) -> str:
@@ -248,7 +251,7 @@ def wave_file(cat: str, cells: list[dict], **extra) -> dict:
 
 
 def cmd_import(_args) -> int:
-    old = questions() if QUESTIONS.exists() else None
+    old = load(QUESTIONS) if QUESTIONS.exists() else None
     report = unpack(fetch("api/report?view=debug&protocol=2"))
     published = unpack(fetch("api/report?view=entities&protocol=2"))
     prompts = fetch("data/prompt-context.json")
@@ -303,63 +306,51 @@ def group_name(gid: str) -> str:
 
 def questions_md() -> str:
     """Every question on one page. The test suite checks the saved file matches this."""
-    q, linked = questions(), load(PAIRS)
-    own = sorted((c for c in aeo.load_categories() if not c.get("matches")), key=lambda c: c["name"].lower())
-    official = {c["id"]: c for c in q["categories"]}
-    ours = {c["slug"]: c for c in own}
-    by_ours = {p["ours"]: p["official"] for p in linked["pairs"]}
-    by_official = collections.defaultdict(list)
-    for a, b in by_ours.items():
-        by_official[b].append(a)
-    groups = collections.defaultdict(list)
-    for c in q["categories"]:
-        groups[c["group"]].append(c)
-    topics = len(official) + len(ours) - len(by_ours)
+    q, covered = questions(), load(PAIRS)["pairs"]
+    theirs = [c for c in q["categories"] if not c.get("by")]
+    rhys = [c for c in q["categories"] if c.get("by")]
+    originals = {c["slug"]: c for c in aeo.load_categories() if not c.get("matches")}
+    names = {c["id"]: c["name"] for c in theirs}
     out = ["# Every question", "",
            "Written by `python3 catalog.py list`. Edit the sources, not this file.", "",
            "| | Count |", "|---|---|",
-           f"| [Latent Space's questions](#latent-space), word for word | {len(official)} |",
-           f"| [Rhys' Questions](#ours) | {len(ours)} |",
-           f"| Pairs that ask the same thing (both are kept) | {len(by_ours)} |",
-           f"| **Distinct topics** | **{topics}** |", "",
-           f"Each question is asked {len(q['frames'])} ways. For Latent Space's questions, one of these sentences is added:", ""]
+           f"| [Latent Space's questions](#latent-space), word for word | {len(theirs)} |",
+           f"| [Rhys' Questions](#ours) that Latent Space doesn't ask | {len(rhys)} |",
+           f"| **Questions asked** | **{len(theirs) + len(rhys)}** |", "",
+           f"No question is asked twice: {len(covered)} more of Rhys' were "
+           "[already covered](#covered) by Latent Space's, so only theirs is asked.", "",
+           f"Each question is asked {len(q['frames'])} ways, by adding one of these sentences:", ""]
     out += [f"- **{f['name']}:** {f['instruction'] or '(nothing added)'}" for f in q["frames"]]
-    out += ["", "Every Latent Space prompt then ends with the same rules:", ""]
+    out += ["", "Every prompt then ends with Latent Space's rules:", ""]
     for rule in q["shared_rules"]:
         out += [*("> " + line if line else ">" for line in rule.split("\n")), ""]
-    out += ['<a id="latent-space"></a>', "", f"## Latent Space's {len(official)} questions", "",
-            f"Source: [{TRACKER.removeprefix('https://')}]({q['source']}).", ""]
-    for gid in sorted(groups, key=lambda g: group_name(g).lower()):
-        out += [f"### {group_name(gid)} ({len(groups[gid])})", ""]
-        for c in sorted(groups[gid], key=lambda c: c["name"].lower()):
-            out += [f'<a id="ls-{c["id"]}"></a>', f"**{c['name']}** (`{c['id']}`)", ""]
-            for i, paragraph in enumerate(c["question"]):
-                out += ([">"] if i else []) + ["> " + line if line else ">" for line in paragraph.split("\n")]
-            out.append("")
-            if by_official[c["id"]]:
-                out += ["Same topic in Rhys' Questions: " + ", ".join(
-                    f"[{ours[s]['name']}](#ours-{s})" for s in by_official[c["id"]]), ""]
-    out += ['<a id="ours"></a>', "", f"## Rhys' Questions ({len(ours)})", "",
-            "Each one is a buyer, a need, must-haves and limits. `frames.toml` turns them into prompts.", ""]
-    for c in own:
-        out += [f'<a id="ours-{c["slug"]}"></a>', f"**{c['name']}** (`{c['slug']}`): {c['headline']}", "",
-                f"- **Buyer:** {c['buyer']}", f"- **Need:** {c['need']}",
-                f"- **Must have:** {'; '.join(c['requirements'])}", f"- **Limits:** {'; '.join(c['constraints'])}", ""]
-        if c["slug"] in by_ours:
-            o = official[by_ours[c["slug"]]]
-            out += [f"Same topic as Latent Space's: [{o['name']}](#ls-{o['id']})", ""]
-    out += ["## Close, but counted as separate topics", ""]
-    out += [f"- [{ours[p['ours']]['name']}](#ours-{p['ours']}) and Latent Space's "
-            f"[{official[p['official']]['name']}](#ls-{p['official']}): {p['why']}" for p in linked["doubtful"]]
+    for anchor, title, cats, prefix in (("latent-space", f"Latent Space's {len(theirs)} questions", theirs, "ls"),
+                                        ("ours", f"Rhys' Questions ({len(rhys)})", rhys, "ours")):
+        out += [f'<a id="{anchor}"></a>', "", f"## {title}", ""]
+        if anchor == "latent-space":
+            out += [f"Source: [{TRACKER.removeprefix('https://')}]({q['source']}).", ""]
+        groups = collections.defaultdict(list)
+        for c in cats:
+            groups[c["group"]].append(c)
+        for gid in sorted(groups, key=lambda g: group_name(g).lower()):
+            out += [f"### {group_name(gid)} ({len(groups[gid])})", ""]
+            for c in sorted(groups[gid], key=lambda c: c["name"].lower()):
+                out += [f'<a id="{prefix}-{c["id"]}"></a>', f"**{c['name']}** (`{c['id']}`)", ""]
+                for i, paragraph in enumerate(c["question"]):
+                    out += ([">"] if i else []) + ["> " + line if line else ">" for line in paragraph.split("\n")]
+                out.append("")
+    out += ['<a id="covered"></a>', "", f"## Rhys' questions already covered ({len(covered)})", "",
+            "| Rhys' question | Latent Space's question, which is asked |", "|---|---|"]
+    out += [f"| {originals[p['ours']]['name']} | [{names[p['official']]}](#ls-{p['official']}) |"
+            for p in sorted(covered, key=lambda p: originals[p["ours"]]["name"].lower())]
     return "\n".join(out) + "\n"
 
 
 def cmd_list(_args) -> int:
-    q, linked = questions(), load(PAIRS)
-    ours = sum(not c.get("matches") for c in aeo.load_categories())
     QUESTIONS_MD.write_text(questions_md())
-    print(f"{len(q['categories'])} Latent Space questions, {ours} of ours, {len(linked['pairs'])} pairs, "
-          f"{len(q['categories']) + ours - len(linked['pairs'])} distinct topics -> {QUESTIONS_MD.relative_to(ROOT)}")
+    cats = questions()["categories"]
+    rhys = sum(bool(c.get("by")) for c in cats)
+    print(f"{len(cats)} questions: {len(cats) - rhys} by Latent Space, {rhys} by Rhys -> {QUESTIONS_MD.relative_to(ROOT)}")
     return 0
 
 
@@ -475,16 +466,11 @@ def working_wave() -> dict:
 def cmd_run(args) -> int:
     wave = working_wave()
     q, models, cats, frames = selected(args, wave["models"])
-    ours = getattr(args, "ours", False)
-    if ours:  # Rhys' Questions, in their own six wordings. Collected here; not extracted or scored yet.
-        cats = [{**c, "id": c["slug"]} for c in aeo.load_categories() if not c.get("matches")]
-        frames, instructions = aeo.load_frames()
     jobs = []
     for m in models:
         for c in cats:
             for f in frames:
-                prompt = aeo.build_prompt(c, f, instructions) if ours else build_prompt(q, c, f)
-                path = answer_path(f"{wave['id']}/rhys" if ours else wave["id"], m, c, f)
+                prompt, path = build_prompt(q, c, f), answer_path(wave["id"], m, c, f)
                 if path.exists() and not args.force and load(path)["prompt_hash"] == aeo.sha(prompt):
                     continue
                 jobs.append({"model": m, "cat": {"slug": c["id"]}, "frame": f, "prompt": prompt, "path": path})
@@ -730,6 +716,8 @@ def cmd_build(_args) -> int:
                 e = products[r["id"]]
                 e.update(id=r["id"], name=r["name"])
                 e["in"].append([c["id"], wid, place, round(r["score"], 1), r["primary"], r["mention"], r["validated"]])
+        if not waves:  # one of Rhys' Questions, before the first wave that asks it is complete
+            continue
         latest = max(waves)
         save(SITE / "data" / "report" / f"{c['id']}.json", pack(report(q, metas[latest], c, files[latest][c["id"]], waves[latest]["detail"])))
         save(site_catalog / f"{c['id']}.json", {**c, "waves": waves})
@@ -755,7 +743,6 @@ def main() -> int:
     for name in ("model", "category", "frame"):
         ap.add_argument(f"--{name}", action="append", help="repeatable")
     ap.add_argument("--force", action="store_true", help="redo even if a saved result matches")
-    ap.add_argument("--ours", action="store_true", help="ask Rhys' Questions instead (run only)")
     ap.add_argument("--every", type=int, default=EVERY_DAYS, help="days between waves (tick only)")
     ap.add_argument("--env-file", help="read OPENROUTER_API_KEY from this file (extract and tick)")
     args = ap.parse_args()

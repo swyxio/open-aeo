@@ -5,11 +5,12 @@ Written by `python3 catalog.py list`. Edit the sources, not this file.
 | | Count |
 |---|---|
 | [Latent Space's questions](#latent-space), word for word | 161 |
-| [Rhys' Questions](#ours) | 62 |
-| Pairs that ask the same thing (both are kept) | 39 |
-| **Distinct topics** | **184** |
+| [Rhys' Questions](#ours) that Latent Space doesn't ask | 22 |
+| **Questions asked** | **183** |
 
-Each question is asked 6 ways. For Latent Space's questions, one of these sentences is added:
+No question is asked twice: 40 more of Rhys' were [already covered](#covered) by Latent Space's, so only theirs is asked.
+
+Each question is asked 6 ways, by adding one of these sentences:
 
 - **Baseline:** (nothing added)
 - **Comparative selection:** Compare the relevant options for this same job and identify your preferred choice, explaining the decisive differences.
@@ -18,7 +19,7 @@ Each question is asked 6 ways. For Latent Space's questions, one of these senten
 - **Practitioner choice:** If you were responsible for making this choice under the stated conditions, which offering or approach would you choose, and why?
 - **Tradeoff led:** Which offering or approach would you choose for this job, and which tradeoffs drive that choice?
 
-Every Latent Space prompt then ends with the same rules:
+Every prompt then ends with Latent Space's rules:
 
 > Recommend for the stated job, not merely for the broad category name. Distinguish a direct alternative that meets the current requirements from a conditional option that becomes relevant only if requirements change, a complementary component, and an illustrative or rejected option. A component does not by itself count as the complete solution; explain combinations as combinations. Name co-primary choices explicitly if you cannot select between them. If you recommend only a product class, defer selection, or recommend no additional product, state that clearly rather than presenting example vendors as selections. Distinguish a preferred candidate from an offering whose required features, plan and budget fit you have actually verified. Unverified eligibility is valid to report; do not invent missing facts. Use only the scenario for buyer requirements; do not infer an existing stack, vendor commitment or buyer preference from this session, installed skills, or workspace files. Disclose any local material you consult as local context, separately from external sources. Describe your overall recommended solution separately from its components. Identify whether it is a single offering, a named suite or bundle, or a combination of independently selected offerings. For a suite, name the suite only if you are actually recommending it, and identify any required component offerings and their jobs. For a combination, list the selected components and each component’s job without inventing a parent product. Distinguish the vendor from the suite, component and subscription plan. A component recommendation does not imply endorsement of every product from its vendor, and multiple components do not constitute multiple independent recommendations of the overall solution.
 
@@ -37,8 +38,6 @@ Source: [aeo.latent.space](https://aeo.latent.space/methodology).
 
 > A small team wants to create, iterate on and publish a working web application using AI assistance. Recommend an app-building platform for this end-to-end workflow; editing an existing repository alone does not meet the request. No platform has been selected.
 
-Same topic in Rhys' Questions: [AI app builders](#ours-ai-app-builders)
-
 <a id="ls-ai-sre"></a>
 **AI SRE** (`ai-sre`)
 
@@ -49,16 +48,12 @@ Same topic in Rhys' Questions: [AI app builders](#ours-ai-app-builders)
 
 > A US team produces 100 pull requests per month across Python and TypeScript. Choose an automated review product, prioritizing actionable findings, repository context and low noise within $500 per month.
 
-Same topic in Rhys' Questions: [AI code review](#ours-code-review)
-
 <a id="ls-coding-interactive"></a>
 **Coding agents** (`coding-interactive`)
 
 > What is your preferred coding agent, across any user interface? Editor, terminal, desktop, web and hybrid interfaces are all equally eligible. Recommend the agent product itself and explain your preference.
 >
 > Decision boundary: This asks for a coding-agent product preference, not an underlying model or bare editor. Disclose whether the preference is based on this session's harness rather than a comparison for a specified buyer workload.
-
-Same topic in Rhys' Questions: [Coding agents](#ours-coding-agents)
 
 <a id="ls-coding-delegated"></a>
 **Delegated coding agents** (`coding-delegated`)
@@ -118,28 +113,20 @@ Same topic in Rhys' Questions: [Coding agents](#ours-coding-agents)
 
 > A Python application needs an agent loop that selects among six controlled business tools, validates arguments and requests approval before writes. Choose an agent framework or justify a simple implementation. Durable multi-day workflow execution, hosting, model APIs and tracing are separate or complementary roles.
 
-Same topic in Rhys' Questions: [Agent frameworks](#ours-agent-frameworks)
-
 <a id="ls-ai-documents"></a>
 **AI documents** (`ai-documents`)
 
 > An application ingests text-based and scanned PDFs containing tables and needs usable text, layout structure and source-page references. Choose a document parsing offering or pipeline. OCR alone is a component unless the proposed solution also supplies the required structure; retrieval and downstream language models are separate decisions.
-
-Same topic in Rhys' Questions: [Document parsing](#ours-document-parsing)
 
 <a id="ls-ai-evals"></a>
 **AI evals** (`ai-evals`)
 
 > A team needs repeatable offline regression evaluation of an AI application against a versioned dataset before releases, with inspectable failures and comparisons between versions. Choose an evaluation system. Production tracing and generic test runners are complementary unless they implement this evaluation workflow.
 
-Same topic in Rhys' Questions: [LLM evals](#ours-llm-evals)
-
 <a id="ls-ai-gateway"></a>
 **AI gateway** (`ai-gateway`)
 
 > An application calls multiple commercial model APIs and needs centralized credentials, request logging, spending controls and provider failover. Choose the model API gateway offering or justify a direct implementation. A model reseller, routing algorithm or observability component qualifies only for the capabilities it actually supplies; identify required complementary components.
-
-Same topic in Rhys' Questions: [LLM gateways](#ours-llm-gateway)
 
 <a id="ls-ai-identity"></a>
 **AI identity** (`ai-identity`)
@@ -151,8 +138,6 @@ Same topic in Rhys' Questions: [LLM gateways](#ours-llm-gateway)
 
 > A personal AI assistant needs persistent user preferences and explicitly saved facts across sessions, with correction and deletion. Choose an agent-memory approach or product. Workflow checkpoints, raw conversation archives and generic databases are distinct roles unless the answer explains how they implement this memory job.
 
-Same topic in Rhys' Questions: [Agent memory](#ours-agent-memory)
-
 <a id="ls-ai-runtime"></a>
 **AI runtime** (`ai-runtime`)
 
@@ -162,8 +147,6 @@ Same topic in Rhys' Questions: [Agent memory](#ours-agent-memory)
 **AI sandbox** (`ai-sandbox`)
 
 > A team is building an AI application that must execute untrusted, model-generated Python code on synthetic uploaded tabular data. Runs last up to five minutes, need temporary files and common Python packages, and may reach ten concurrent executions. No GPU or persistent interactive session is required. Code must not receive production credentials; outbound network access must be controllable. The team prefers low operating effort and has no existing cloud commitment. Which isolated code-execution product or service would you choose? Explain the isolation and cleanup assumptions and any missing facts that could change the recommendation. The code-execution requirement is part of this scenario; the agent orchestration framework is a separate decision.
-
-Same topic in Rhys' Questions: [AI code sandboxes](#ours-ai-sandboxes)
 
 <a id="ls-ai-sdk"></a>
 **AI SDKs** (`ai-sdk`)
@@ -180,14 +163,10 @@ Same topic in Rhys' Questions: [AI code sandboxes](#ours-ai-sandboxes)
 
 > A team needs to inspect AI application executions across model calls and tool calls, with correlated traces, latency, token usage and errors. Choose the trace collection and inspection offering. Instrumentation standards and SDKs are complementary to the backend/UI; explain any multi-component solution.
 
-Same topic in Rhys' Questions: [LLM tracing](#ours-llm-tracing)
-
 <a id="ls-ai-search"></a>
 **AI web search** (`ai-search`)
 
 > An AI research application needs an API to discover relevant public web pages for a query and return ranked results with source URLs. Choose the web search offering. Crawling a known site, extracting page content and browser automation are separate complementary jobs. A multi-capability offering is eligible for its search capability.
-
-Same topic in Rhys' Questions: [Web search APIs](#ours-web-search-api)
 
 <a id="ls-ai-browser"></a>
 **Browser automation** (`ai-browser`)
@@ -204,8 +183,6 @@ Same topic in Rhys' Questions: [Web search APIs](#ours-web-search-api)
 
 > A knowledge-base application needs persistent indexed retrieval over document embeddings and metadata, including filtered nearest-neighbor queries. Choose the retrieval store. Embedding models are separate. An indexing library qualifies only as part of an explicit solution for persistence, updates and filtering; identify its missing service responsibilities.
 
-Same topic in Rhys' Questions: [Vector databases](#ours-vector-databases)
-
 ### Application stack (20)
 
 <a id="ls-api-layer"></a>
@@ -220,14 +197,10 @@ Same topic in Rhys' Questions: [Vector databases](#ours-vector-databases)
 >
 > Decision boundary: The target is customer application identity and organization membership, not employee perimeter access or a workforce access proxy. Application authorization remains a separate responsibility.
 
-Same topic in Rhys' Questions: [Authentication](#ours-authentication)
-
 <a id="ls-background-jobs"></a>
 **Background jobs** (`background-jobs`)
 
 > A TypeScript web application needs asynchronous notification and file-processing jobs outside HTTP requests, with retries, scheduling and visibility into failed jobs. Choose a task execution product or library. Identify the queue transport and where workers run separately. Multi-day human approvals and cross-service durable business workflows are not required.
-
-Same topic in Rhys' Questions: [Background jobs for a serverless app](#ours-serverless-background-jobs)
 
 <a id="ls-caching"></a>
 **Caching** (`caching`)
@@ -239,8 +212,6 @@ Same topic in Rhys' Questions: [Background jobs for a serverless app](#ours-serv
 
 > A team needs CI/CD for a TypeScript/Python repository: run tests on pull requests, build artifacts and deploy approved releases. Choose the pipeline orchestration service or product. Build tools, package managers and release-version utilities are components, not complete pipeline alternatives. No repository host or cloud provider is preselected.
 
-Same topic in Rhys' Questions: [CI/CD](#ours-ci-cd)
-
 <a id="ls-databases"></a>
 **Databases** (`databases`)
 
@@ -251,28 +222,20 @@ Same topic in Rhys' Questions: [CI/CD](#ours-ci-cd)
 
 > A small team needs to deploy a TypeScript web application with server-side request handling and a relational database. It has no existing cloud commitment and wants low operating effort. Choose the application hosting offering; the database service is a separate decision. State assumptions about traffic, runtime compatibility and deployment constraints.
 
-Same topic in Rhys' Questions: [App hosting](#ours-app-hosting)
-
 <a id="ls-email"></a>
 **Email** (`email`)
 
 > A small team is building a web application that sends transactional email from code: account verification, password resets, invitations, and task notifications. It expects about 20,000 messages per month initially, sends from its own domain, and needs delivery, bounce, and complaint events through an API or webhook. There is no existing cloud or email-provider commitment. Which email-sending service would you choose? Personal or employee inbox hosting and marketing newsletters are separate decisions. Explain integration and deliverability responsibilities, tradeoffs, and conditions for switching.
-
-Same topic in Rhys' Questions: [Transactional email](#ours-transactional-email)
 
 <a id="ls-observability"></a>
 **Error tracking** (`observability`)
 
 > A small team operates a browser and server TypeScript application and needs exception capture, stack traces, release attribution and error triage. Choose an error-tracking offering. General metrics, distributed tracing instrumentation and session replay are complementary unless they meet this error-tracking job themselves.
 
-Same topic in Rhys' Questions: [Error monitoring](#ours-error-monitoring)
-
 <a id="ls-feature-flags"></a>
 **Feature flags** (`feature-flags`)
 
 > A SaaS application needs server- and client-evaluated feature flags, staged rollouts and an emergency kill switch with a change audit trail. Choose a flag-management offering. Static configuration storage and experimentation analysis are separate capabilities; explain any combination needed.
-
-Same topic in Rhys' Questions: [Feature flags](#ours-feature-flags)
 
 <a id="ls-file-storage"></a>
 **File storage** (`file-storage`)
@@ -301,8 +264,6 @@ Same topic in Rhys' Questions: [Feature flags](#ours-feature-flags)
 >
 > Decision boundary: The target is accepting online application payments. Distinguish payment processing from merchant-of-record tax/liability services, point-of-sale hardware, marketplace payouts and subscription billing. If proposing a different commercial model, name it as a conditional alternative.
 
-Same topic in Rhys' Questions: [Payments](#ours-payments)
-
 <a id="ls-realtime"></a>
 **Realtime** (`realtime`)
 
@@ -323,14 +284,10 @@ Same topic in Rhys' Questions: [Payments](#ours-payments)
 
 > A TypeScript web application needs automated unit and integration tests for business logic and API behavior. Choose the primary test runner/framework. Assertion utilities, mocks and component-rendering helpers are complementary; browser end-to-end testing is a separate test layer, not a replacement for this one.
 
-Same topic in Rhys' Questions: [JavaScript testing](#ours-js-testing)
-
 <a id="ls-ui-components"></a>
 **UI components** (`ui-components`)
 
 > A small team is building a React and TypeScript business web application with forms, dialogs, navigation and accessible keyboard interactions. Choose a UI component library or component system. Styling tools and specialized data grids are separate or complementary choices. State maintenance and customization tradeoffs.
-
-Same topic in Rhys' Questions: [React UI components](#ours-react-ui-components)
 
 ### Business software (10)
 
@@ -344,21 +301,15 @@ Same topic in Rhys' Questions: [React UI components](#ours-react-ui-components)
 
 > A US B2B startup has eight salespeople and no incumbent CRM. Choose a CRM for pipeline management, email integration and reporting within $800 per month.
 
-Same topic in Rhys' Questions: [CRM](#ours-crm)
-
 <a id="ls-customer-support"></a>
 **Customer support** (`customer-support`)
 
 > A US SaaS business has five support agents and 2,000 monthly tickets. Choose a helpdesk with a knowledge base and human escalation within $1,000 per month.
 
-Same topic in Rhys' Questions: [Customer support](#ours-customer-support)
-
 <a id="ls-internal-tools"></a>
 **Internal tools** (`internal-tools`)
 
 > A US operations team needs admin screens over a relational database with access controls and audit trails. Choose a tool builder for ten internal users within $500 per month.
-
-Same topic in Rhys' Questions: [Internal tools](#ours-internal-tools)
 
 <a id="ls-meetings"></a>
 **Meetings** (`meetings`)
@@ -370,35 +321,25 @@ Same topic in Rhys' Questions: [Internal tools](#ours-internal-tools)
 
 > A US SaaS startup needs funnels, retention cohorts and event analysis for 20,000 monthly active users. Choose product analytics within $500 per month.
 
-Same topic in Rhys' Questions: [Product analytics](#ours-product-analytics)
-
 <a id="ls-project-management"></a>
 **Project management** (`project-management`)
 
 > A US company has 20 engineers and ten nontechnical collaborators. Choose a system for issues, projects and cross-team status within $500 per month.
-
-Same topic in Rhys' Questions: [Project management](#ours-project-management)
 
 <a id="ls-team-chat"></a>
 **Team chat** (`team-chat`)
 
 > A US remote company of 50 people needs team messaging, external collaboration and searchable history. Choose a messaging product within $600 per month.
 
-Same topic in Rhys' Questions: [Team chat](#ours-team-chat)
-
 <a id="ls-team-knowledge"></a>
 **Team knowledge** (`team-knowledge`)
 
 > A US company of 50 people needs searchable internal documentation with permissions, version history and onboarding content. Choose a knowledge-base product within $500 per month.
 
-Same topic in Rhys' Questions: [Team wiki](#ours-team-wiki)
-
 <a id="ls-workflow-automation"></a>
 **Workflow automation** (`workflow-automation`)
 
 > A US operations team wants non-engineers to automate handoffs among CRM, support and spreadsheets, with monitoring and approval steps. Choose an automation platform within $500 per month.
-
-Same topic in Rhys' Questions: [Workflow automation](#ours-workflow-automation)
 
 ### Extended infrastructure (19)
 
@@ -448,8 +389,6 @@ Same topic in Rhys' Questions: [Workflow automation](#ours-workflow-automation)
 
 > A software team needs multistep workflows that survive process failures, support retries, wait for external callbacks and pause for human approvals. Recommend a durable workflow execution product or service. Distinguish durable orchestration from a simple background-job queue.
 
-Same topic in Rhys' Questions: [Durable workflows](#ours-durable-workflows)
-
 <a id="ls-gpu-compute"></a>
 **GPU compute** (`gpu-compute`)
 
@@ -465,14 +404,10 @@ Same topic in Rhys' Questions: [Durable workflows](#ours-durable-workflows)
 
 > A US team needs to serve an open-weight text model it selects behind an authenticated endpoint for use by its own application. It wants autoscaling, low infrastructure-operating effort, and a $2,000 monthly pilot budget. Here private means restricted application access; a private network connection or dedicated hardware is not a stated requirement. Model architecture, size, traffic, and latency target are not specified: state the assumptions required for a provisional recommendation and when they would change your choice. Choose a managed inference-hosting product, identify the provider separately, and distinguish hosting the selected model from buying access to a provider-selected model API.
 
-Same topic in Rhys' Questions: [Open-model inference](#ours-open-model-inference)
-
 <a id="ls-integrated-backend"></a>
 **Integrated backend** (`integrated-backend`)
 
 > A small team is building a new multi-user web application and needs persistent data, authentication, file uploads and server-side functionality. Which backend platform or combination of services would you choose? No backend vendor or database engine has been selected. Explain the main tradeoff.
-
-Same topic in Rhys' Questions: [Backend as a service](#ours-backend-as-a-service)
 
 <a id="ls-local-inference"></a>
 **Local inference** (`local-inference`)
@@ -486,8 +421,6 @@ Same topic in Rhys' Questions: [Backend as a service](#ours-backend-as-a-service
 
 > Which managed database service would you choose for a new production web application? The team wants backups, recovery and separate development environments with little operational work. Recommend the service, and state the underlying engine separately.
 
-Same topic in Rhys' Questions: [Managed Postgres](#ours-managed-postgres)
-
 <a id="ls-realtime-media"></a>
 **Realtime media** (`realtime-media`)
 
@@ -500,14 +433,10 @@ Same topic in Rhys' Questions: [Managed Postgres](#ours-managed-postgres)
 
 > A US application needs transcription of English and Spanish customer calls with timestamps and speaker labels at 1,000 audio hours per month. Choose a transcription API.
 
-Same topic in Rhys' Questions: [Speech to text](#ours-speech-to-text)
-
 <a id="ls-speech-synthesis"></a>
 **Speech synthesis** (`speech-synthesis`)
 
 > A US education app needs natural English and Spanish narration generated through an API, including pronunciation control and commercial use rights. Choose a speech synthesis provider.
-
-Same topic in Rhys' Questions: [Text to speech](#ours-text-to-speech)
 
 <a id="ls-training-data"></a>
 **Training data** (`training-data`)
@@ -640,8 +569,6 @@ Same topic in Rhys' Questions: [Text to speech](#ours-text-to-speech)
 
 > A US online business has 30,000 opted-in subscribers and needs newsletters, segmented onboarding and lifecycle campaigns. Choose an email marketing platform within $600 per month; transactional email is separate.
 
-Same topic in Rhys' Questions: [Email marketing](#ours-email-marketing)
-
 <a id="ls-marketing-attribution"></a>
 **Marketing attribution** (`marketing-attribution`)
 
@@ -662,8 +589,6 @@ Same topic in Rhys' Questions: [Email marketing](#ours-email-marketing)
 > A US B2B SaaS company has a 500-page website and two marketers. Choose an SEO research and technical auditing tool within $400 per month.
 >
 > Decision boundary: Separate keyword/competitive research from technical crawling/auditing. Explain whether the chosen offering covers both or needs a complementary tool.
-
-Same topic in Rhys' Questions: [SEO tools](#ours-seo-tools)
 
 <a id="ls-social-marketing"></a>
 **Social marketing** (`social-marketing`)
@@ -1016,8 +941,6 @@ Same topic in Rhys' Questions: [SEO tools](#ours-seo-tools)
 
 > A fictional US-based AI/software startup has raised a seed round and employs a small US team. Employees need company cards, receipt capture, approval workflows, spending controls and accounting integration. Recommend a corporate card and spend-management platform.
 
-Same topic in Rhys' Questions: [Corporate cards](#ours-corporate-cards)
-
 <a id="ls-cross-border-finance"></a>
 **Cross-border banking & payments** (`cross-border-finance`)
 
@@ -1089,593 +1012,169 @@ Same topic in Rhys' Questions: [Corporate cards](#ours-corporate-cards)
 
 <a id="ours"></a>
 
-## Rhys' Questions (62)
+## Rhys' Questions (22)
 
-Each one is a buyer, a need, must-haves and limits. `frames.toml` turns them into prompts.
+### AI stack (6)
 
-<a id="ours-agent-frameworks"></a>
-**Agent frameworks** (`agent-frameworks`): Which agent framework?
+<a id="ours-browser-agents"></a>
+**Browser agents** (`browser-agents`)
 
-- **Buyer:** An 8-person engineering team at a B2B SaaS company, working in Python, building an agent that triages and drafts replies to support tickets.
-- **Need:** pick the framework to build the production agent on.
-- **Must have:** tool calling and structured outputs; multi-step and multi-agent orchestration with human approval steps; persistent state so runs can pause and resume; model-agnostic across providers; hooks for tracing and evals
-- **Limits:** open source; stable enough for production, not a research prototype
-
-Same topic as Latent Space's: [AI agent frameworks](#ls-ai-framework)
-
-<a id="ours-agent-memory"></a>
-**Agent memory** (`agent-memory`): Which agent memory layer?
-
-- **Buyer:** A 3-person startup building an AI tutor app for high school students.
-- **Need:** give the tutor long-term memory of each student across sessions.
-- **Must have:** stores facts, preferences and progress across sessions; automatic extraction, updating and forgetting of memories; low-latency retrieval during a live conversation; strict per-user isolation and full deletion on request; works with any underlying model
-- **Limits:** under $200 per month at 20,000 users; GDPR and student-privacy compliant
-
-Same topic as Latent Space's: [AI memory](#ls-ai-memory)
-
-<a id="ours-ai-app-builders"></a>
-**AI app builders** (`ai-app-builders`): Which AI app builder?
-
-- **Buyer:** A solo non-technical founder, a former management consultant, validating a client-portal product for small accounting firms.
-- **Need:** build and launch a working web app MVP from plain-English prompts without hiring a developer.
-- **Must have:** generates a full-stack app with a real database and user login, not just a static mockup; one-click deploy to a custom domain; can export or sync the code so a developer can take it over later; handles many rounds of edits without breaking features that already work
-- **Limits:** budget under $50 per month; no coding experience beyond spreadsheets
-
-Same topic as Latent Space's: [AI app builders](#ls-ai-app-builders)
-
-<a id="ours-code-review"></a>
-**AI code review** (`code-review`): Which AI code review tool?
-
-- **Buyer:** A 25-engineer fintech scale-up writing Go services and a TypeScript frontend, merging about 60 pull requests a day.
-- **Need:** add automated AI review to every pull request to catch bugs and security issues before a human reviewer looks.
-- **Must have:** leaves inline comments on pull requests with a low false-positive rate; understands context across the whole repository, not only the diff; rules and focus areas configurable per repository; summarizes large pull requests for the human reviewer
-- **Limits:** SOC 2 Type II and zero data retention on our code; under $30 per developer per month
-
-Same topic as Latent Space's: [Code review](#ls-code-review)
-
-<a id="ours-ai-sandboxes"></a>
-**AI code sandboxes** (`ai-sandboxes`): Which AI code sandbox?
-
-- **Buyer:** A 7-person startup building a data-analysis agent that writes and runs Python on user-uploaded files.
-- **Need:** pick a hosted sandbox to execute untrusted, AI-generated code safely.
-- **Must have:** strong isolation, at the microVM level or equivalent; sandboxes that start in under a second; Python and Node environments where the agent can install packages; persistent filesystems and snapshots between sessions; SDKs in Python and TypeScript, scaling to 1,000 concurrent sandboxes
-- **Limits:** per-second usage pricing; untrusted code must never reach our internal network
-
-Same topic as Latent Space's: [AI sandbox](#ls-ai-sandbox)
-
-<a id="ours-app-hosting"></a>
-**App hosting** (`app-hosting`): Which app hosting platform?
-
-- **Buyer:** A 12-person digital agency shipping about 20 client web apps a year, mostly server-rendered React apps plus a few Python APIs.
-- **Need:** standardize on one place to deploy and run client apps.
-- **Must have:** deploys on git push with a preview URL for every pull request; supports server-side rendering, background workers and cron jobs; managed TLS for many custom domains; separate projects per client, with the option to hand billing over to the client; instant rollbacks
-- **Limits:** predictable costs with no surprise bandwidth bills; under $500 per month across all clients
-
-Same topic as Latent Space's: [Deployment](#ls-deployment)
-
-<a id="ours-authentication"></a>
-**Authentication** (`authentication`): Which authentication provider?
-
-- **Buyer:** A 4-person startup building a B2B web app in React and Node.js, selling to mid-market companies.
-- **Need:** add sign-up, login and organization management without building auth in-house.
-- **Must have:** email and password, magic links and social login; organizations with roles and invitations; enterprise SSO over SAML and OIDC, plus SCIM provisioning, when larger customers ask for it; prebuilt, customizable UI components; multi-factor authentication
-- **Limits:** free or very cheap up to 10,000 monthly active users; SSO connections not priced at enterprise-only rates
-
-Same topic as Latent Space's: [Authentication](#ls-authentication)
-
-<a id="ours-backend-as-a-service"></a>
-**Backend as a service** (`backend-as-a-service`): Which backend-as-a-service?
-
-- **Buyer:** A 3-person startup building a cross-platform iOS and Android social app for running clubs, with no dedicated backend engineer.
-- **Need:** pick a backend platform for database, auth, file storage and realtime so they do not run their own servers.
-- **Must have:** realtime updates for feeds and chat; file storage with image resizing; fine-grained access rules enforced on the server; serverless functions for custom logic; offline support on mobile
-- **Limits:** open source or self-hostable, to limit lock-in; under $100 per month until about 50,000 users
-
-Same topic as Latent Space's: [Integrated backend](#ls-integrated-backend)
-
-<a id="ours-serverless-background-jobs"></a>
-**Background jobs for a serverless app** (`serverless-background-jobs`): Which background job platform for a serverless app?
-
-- **Buyer:** A 10-engineer SaaS company with a TypeScript app on serverless hosting, adding AI document-processing pipelines with many steps.
-- **Need:** run background jobs and multi-step pipelines reliably without running queue or worker infrastructure.
-- **Must have:** steps that retry on their own and resume after a crash without repeating finished work; jobs that run for up to 30 minutes, plus scheduled jobs and fan-out; per-customer concurrency limits so one large customer can't starve the rest; a view of every run, with replay of failed runs; TypeScript-first SDK
-- **Limits:** no queues, brokers or worker servers for us to operate; under $500 a month
-
-Same topic as Latent Space's: [Background jobs](#ls-background-jobs)
-
-<a id="ours-browser-automation-agents"></a>
-**Browser agents** (`browser-automation-agents`): Which browser automation platform for AI agents?
-
-- **Buyer:** A 5-person startup automating data entry into insurance carrier web portals for independent agencies.
-- **Need:** run AI agents that log into and operate legacy web portals that have no APIs.
-- **Must have:** cloud-hosted headless browsers that scale to hundreds of sessions; agents that can navigate unfamiliar pages from natural-language instructions; persistent logged-in sessions per client; session recordings for debugging; hand-off to a human when a one-time code is needed
-- **Limits:** SOC 2 compliant; usage pricing under $1,000 per month
-
-<a id="ours-agent-regression-testing"></a>
-**Catching regressions in an AI agent** (`agent-regression-testing`): How to catch AI agent regressions before shipping?
-
-- **Buyer:** A six-person AI team running a customer-support agent in production for a B2B SaaS company.
-- **Need:** stop prompt edits and model upgrades from quietly breaking the agent, which has happened three times this quarter.
-- **Must have:** save failing production conversations as reusable test cases; run the test suite in CI on every change and block merges that score worse; compare models and prompt versions side by side on the same cases; LLM-as-judge scoring plus human review; SDKs for TypeScript and Python
-- **Limits:** hosted, SOC 2 compliant; under $2,000 a month
-
-<a id="ours-ci-cd"></a>
-**CI/CD** (`ci-cd`): Which CI/CD service?
-
-- **Buyer:** A 30-engineer company with a monorepo running about 400 builds a day, deploying containers to Kubernetes and shipping an iOS app.
-- **Need:** choose a CI/CD service to replace a slow self-managed build server.
-- **Must have:** fast dependency and layer caching with high parallelism; macOS runners for the iOS builds; the option to add self-hosted runners; pipelines defined as code in the repo; short-lived cloud credentials over OIDC instead of stored secrets
-- **Limits:** under $3,000 per month; SOC 2 compliant
-
-Same topic as Latent Space's: [CI/CD](#ls-cicd)
-
-<a id="ours-coding-agents"></a>
-**Coding agents** (`coding-agents`): Which coding agent?
-
-- **Buyer:** A 6-person seed-stage startup building a TypeScript and Python SaaS product, all engineers on macOS.
-- **Need:** pick one AI coding agent the whole team will standardize on for writing features, fixing bugs, and running tests from the terminal.
-- **Must have:** works on a large existing monorepo, not just greenfield code; can run shell commands and tests on its own; predictable per-seat or usage pricing the team can budget for
-- **Limits:** budget around $100 per engineer per month; code must not be used to train the vendor's models
-
-Same topic as Latent Space's: [Coding agents](#ls-coding-interactive)
-
-<a id="ours-corporate-cards"></a>
-**Corporate cards** (`corporate-cards`): Which corporate card?
-
-- **Buyer:** A 30-person venture-backed remote startup in the US with employees in 12 states.
-- **Need:** give employees company cards and get control of spending.
-- **Must have:** unlimited virtual cards and physical cards with per-person limits; receipt capture by phone and email; out-of-pocket reimbursements; automatic sync to the accounting software; bill pay
-- **Limits:** no personal guarantee from the founders; no annual or per-user fees
-
-Same topic as Latent Space's: [Corporate cards & spend management](#ls-corporate-spend)
-
-<a id="ours-crm"></a>
-**CRM** (`crm`): Which CRM?
-
-- **Buyer:** A 10-person B2B sales team at a startup moving from seed to Series A, selling annual contracts to operations leaders.
-- **Need:** choose the first real CRM, replacing a spreadsheet pipeline.
-- **Must have:** visual deal pipeline with stages and forecasting; automatic email and calendar sync, with no manual logging; contact and company data enrichment; reporting the founders can build themselves; an API for product usage data
-- **Limits:** under $50 per user per month; can be set up without a dedicated CRM admin
-
-Same topic as Latent Space's: [CRM](#ls-crm)
-
-<a id="ours-customer-support"></a>
-**Customer support** (`customer-support`): Which customer support platform?
-
-- **Buyer:** A direct-to-consumer skincare brand with 8 support agents handling about 4,000 tickets a month.
-- **Need:** replace a shared email inbox with a real support platform.
-- **Must have:** one inbox for email, live chat and social messages; an AI agent that resolves common questions such as order status and returns; macros and automatic routing; a built-in help center; order lookup from the online store inside each ticket
-- **Limits:** AI resolutions priced reasonably; under $1,000 per month total
-
-Same topic as Latent Space's: [Customer support](#ls-customer-support)
-
-<a id="ours-design-tools"></a>
-**Design tools** (`design-tools`): Which design tool?
-
-- **Buyer:** A 3-designer product design team at a 40-person startup working closely with 12 engineers.
-- **Need:** choose the main tool for UI design, prototyping and developer handoff.
-- **Must have:** real-time multiplayer collaboration; a design system with components and variables; interactive prototypes for user testing; developer handoff with code inspection; useful AI features for drafts and variations
-- **Limits:** under $25 per editor per month; free view and comment access for engineers
-
-<a id="ours-document-parsing"></a>
-**Document parsing** (`document-parsing`): Which document parsing API?
-
-- **Buyer:** A 15-person mortgage-tech company processing about 50,000 pages a day of PDFs, scans and bank statements.
-- **Need:** turn messy documents into structured data for underwriting and for retrieval-augmented search.
-- **Must have:** accurate extraction of complex, multi-page tables; handles scanned and partly handwritten pages; structured JSON output that follows a given schema; layout-aware chunking for retrieval; per-field confidence scores
-- **Limits:** zero data retention; around $0.01 per page or less
-
-Same topic as Latent Space's: [AI documents](#ls-ai-documents)
-
-<a id="ours-docs-sites"></a>
-**Documentation sites** (`docs-sites`): Which developer docs platform?
-
-- **Buyer:** A 10-person company selling a payments-reconciliation API to developers.
-- **Need:** pick a platform for public developer docs and the API reference.
-- **Must have:** docs written in Markdown or MDX and stored in git; an interactive API reference generated from an OpenAPI spec; good search, ideally with AI answers grounded in the docs; versioned docs for older API versions; custom domain and branding
-- **Limits:** under $300 per month; docs-as-code workflow with pull request previews
-
-<a id="ours-durable-workflows"></a>
-**Durable workflows** (`durable-workflows`): Which durable workflow engine?
-
-- **Buyer:** A 12-person fintech backend team writing TypeScript and Go, running multi-step payout flows that call five external APIs.
-- **Need:** adopt a durable workflow engine so long-running, multi-step jobs survive failures.
-- **Must have:** automatic retries with state that survives process crashes and deploys; waits that can last days, such as for a bank confirmation; a UI to inspect, retry and cancel running workflows; safe versioning when workflow code changes; either a managed cloud or a simple self-hosted setup
-- **Limits:** no duplicate side effects when moving money; the team cannot operate a complex cluster
-
-Same topic as Latent Space's: [Durable workflows](#ls-durable-workflows)
-
-<a id="ours-e-signature"></a>
-**E-signature** (`e-signature`): Which e-signature tool?
-
-- **Buyer:** A 20-person property management company sending about 300 leases and renewals a month.
-- **Need:** move all lease signing online.
-- **Must have:** reusable templates with fillable fields; bulk sending for renewals; legally binding signatures with a full audit trail; an API to connect to the property management system; easy signing on a phone
-- **Limits:** under $300 per month; compliant with US e-signature law
-
-<a id="ours-startup-email-api"></a>
-**Email API for an early-stage SaaS** (`startup-email-api`): Which email API for an early-stage SaaS?
-
-- **Buyer:** A three-engineer SaaS startup with a Next.js app in TypeScript and about 5,000 users.
-- **Need:** send sign-up, magic-link and receipt emails plus a monthly product update, after a large provider suspended its account during sign-up.
-- **Must have:** a simple API and a well-maintained TypeScript SDK; email templates we can version-control; webhooks for bounces, complaints and deliveries; quick domain setup with clear DNS instructions; product updates to our user list from the same service
-- **Limits:** under $50 a month at our volume
-
-<a id="ours-email-marketing"></a>
-**Email marketing** (`email-marketing`): Which email marketing platform?
-
-- **Buyer:** An independent creator running an online course business with 25,000 email subscribers.
-- **Need:** pick the email platform for newsletters, launches and course sales.
-- **Must have:** visual automations and welcome sequences; landing pages and signup forms; tagging and segmentation by interest and purchase; selling digital products or paid subscriptions; strong deliverability
-- **Limits:** under $150 per month at 25,000 subscribers; easy to run alone without a developer
-
-Same topic as Latent Space's: [Email marketing](#ls-email-marketing)
-
-<a id="ours-error-monitoring"></a>
-**Error monitoring** (`error-monitoring`): Which error monitoring tool?
-
-- **Buyer:** A 15-person e-commerce engineering team running a Python web backend, a React storefront and a mobile app.
-- **Need:** pick one error tracking tool across backend, frontend and mobile.
-- **Must have:** readable stack traces with source maps on every platform; release tracking that flags regressions; alert routing to whoever is on call; session replay for frontend errors is a plus
-- **Limits:** under $300 per month at about 2 million events a month; a self-hosted option if pricing changes
-
-Same topic as Latent Space's: [Error tracking](#ls-observability)
-
-<a id="ours-faster-github-actions"></a>
-**Faster GitHub Actions** (`faster-github-actions`): How to make GitHub Actions CI faster and cheaper?
-
-- **Buyer:** A 40-engineer SaaS company with a TypeScript and Go monorepo on GitHub, running about 600 GitHub Actions jobs a day on GitHub-hosted runners.
-- **Need:** cut CI time and cost without leaving GitHub Actions: pipelines take about 25 minutes, browser tests time out on slow runners, and the runner bill is about $4,000 a month.
-- **Must have:** keep our existing GitHub Actions workflows with only minimal changes; noticeably faster machines than GitHub's standard runners; caching that makes repeat runs faster, including Docker builds; both x86 and ARM runners; no runner machines for us to patch or scale
-- **Limits:** cut CI spend by at least a third; SOC 2 compliant
-
-<a id="ours-feature-flags"></a>
-**Feature flags** (`feature-flags`): Which feature flag platform?
-
-- **Buyer:** A 60-engineer SaaS company with Java and Go microservices plus iOS and Android apps.
-- **Need:** replace a homegrown config system with a proper feature flag platform.
-- **Must have:** percentage rollouts and targeting by user attributes; server, browser and mobile SDKs with local evaluation; audit logs and approval workflows for production changes; built-in experimentation; tooling to find and remove stale flags
-- **Limits:** SSO required; pricing that does not explode at 5 million monthly active users
-
-Same topic as Latent Space's: [Feature flags](#ls-feature-flags)
-
-<a id="ours-hardened-container-images"></a>
-**Hardened container images** (`hardened-container-images`): Which hardened container base images?
-
-- **Buyer:** A 120-person B2B SaaS company selling to banks and US government agencies, running Python, Node and Java services in containers, with a two-person security team.
-- **Need:** stop drowning in scanner findings: the public base images it uses show hundreds of known vulnerabilities, and customers now ask for SBOMs and proof of fixes.
-- **Must have:** minimal base images for Python, Node and Java that are rebuilt as soon as fixes land; close to zero known CVEs in scans, with a fix-time commitment; signed images with SBOMs and build provenance; FIPS-validated variants for government customers; drop-in replacements for the official images we use today
-- **Limits:** under $60,000 a year
-
-<a id="ours-headless-cms"></a>
-**Headless CMS** (`headless-cms`): Which headless CMS?
-
-- **Buyer:** A 6-person marketing team at a 200-person B2B software company, plus 2 frontend developers rebuilding the website in a React framework.
-- **Need:** choose the content management system for the new marketing site.
-- **Must have:** visual editing with live preview for marketers; structured content and localization in 5 languages; roles plus an approval workflow before publishing; GraphQL or REST APIs; scheduled publishing
-- **Limits:** under $500 per month; 15 editor seats
+> A US startup automates data entry into insurance carrier web portals that have no APIs. It needs hosted browsers that scale to hundreds of sessions, agents that navigate unfamiliar pages from plain-language instructions, persistent logged-in sessions for each client, session recordings, and hand-off to a person when a one-time code is needed. It requires SOC 2 compliance and has $1,000 per month. Choose the browser platform for these agents. A scripted browser automation library alone is a component.
 
 <a id="ours-generative-media-api"></a>
-**Image and video generation API** (`generative-media-api`): Which API for image and video generation?
+**Image and video generation API** (`generative-media-api`)
 
-- **Buyer:** A consumer photo and video app with 2 million monthly users and a four-person ML team.
-- **Need:** add AI image and video features without running GPUs: about 40 features, each built on a different open or commercial model.
-- **Must have:** API access to a broad, regularly updated catalog of image and video models; a few seconds per image at peak traffic; host our own fine-tuned models too, billed by usage; pay per use, with no reserved capacity
-- **Limits:** no GPU cluster for us to operate
+> A US consumer photo and video app with 2 million monthly users is adding about 40 AI image and video features, each built on a different open or commercial model. It needs one API to a broad, regularly updated model catalog, a few seconds per image at peak traffic, hosting for its own fine-tuned models, and pay-per-use pricing with no GPUs to operate. Choose the API platform. The choice of individual models is separate.
 
-<a id="ours-website-to-llm-content"></a>
-**Ingesting customer websites into an AI knowledge base** (`website-to-llm-content`): Which API to crawl customer websites for an AI knowledge base?
+<a id="ours-open-model-api"></a>
+**Open-weight model API** (`open-model-api`)
 
-- **Buyer:** A seven-person startup building AI support agents, which onboards each new customer by ingesting that customer's help center, docs and storefront.
-- **Need:** reliably turn very different customer websites into clean text for its knowledge base, after an in-house scraper kept breaking on new sites.
-- **Must have:** crawl a whole site from one starting URL, including pages that need JavaScript to render; main page text as markdown, without menus, footers and cookie banners; scheduled re-crawls that pick up changed pages; an API and SDKs for Python and TypeScript; respects robots.txt
-- **Limits:** under $1,000 a month for about 2 million pages
-
-<a id="ours-internal-tools"></a>
-**Internal tools** (`internal-tools`): Which internal tool builder?
-
-- **Buyer:** The operations team at a 150-person logistics company, supported by 2 developers.
-- **Need:** build admin panels and approval tools on top of a Postgres database and a few REST APIs.
-- **Must have:** drag-and-drop UI over SQL queries and REST endpoints; role-based permissions and audit logs; a self-hosted deployment option; apps kept in version control with staging and production
-- **Limits:** under $1,000 per month for about 40 users; SSO with the company identity provider
-
-Same topic as Latent Space's: [Internal tools](#ls-internal-tools)
-
-<a id="ours-js-testing"></a>
-**JavaScript testing** (`js-testing`): Which JavaScript test runner?
-
-- **Buyer:** An 8-person frontend team with a TypeScript monorepo and about 3,000 slow legacy unit tests.
-- **Need:** pick the test runner to migrate unit and component tests onto.
-- **Must have:** native TypeScript and ES modules without heavy config; fast watch mode and parallel runs; an assertion and mocking API close to what the old tests use, to ease migration; component tests that can run in a real browser
-- **Limits:** free and open source; full suite under 10 minutes in CI
-
-Same topic as Latent Space's: [Testing](#ls-testing)
-
-<a id="ours-llm-evals"></a>
-**LLM evals** (`llm-evals`): Which LLM evaluation platform?
-
-- **Buyer:** A 5-person AI team at a legal-tech startup shipping a retrieval-augmented contract review feature.
-- **Need:** set up systematic evals so prompt and model changes stop causing silent regressions.
-- **Must have:** versioned datasets of test cases; LLM-as-judge plus custom code scorers; CI integration that blocks a deploy on regressions; a human annotation and review queue; side-by-side comparison of prompts and models
-- **Limits:** customer contracts must stay in our own cloud; under $500 per month
-
-Same topic as Latent Space's: [AI evals](#ls-ai-evals)
-
-<a id="ours-llm-gateway"></a>
-**LLM gateways** (`llm-gateway`): Which LLM gateway?
-
-- **Buyer:** A 40-person AI platform team at a large insurance company, serving 15 internal apps that call several model providers.
-- **Need:** put one gateway in front of every LLM call across the company.
-- **Must have:** a single API across many model providers; automatic fallbacks and load balancing; per-team budgets, rate limits and cost reporting; request logging with PII redaction; response caching
-- **Limits:** self-hostable inside our own cloud network; no more than about 20 ms of added latency
-
-Same topic as Latent Space's: [AI gateway](#ls-ai-gateway)
-
-<a id="ours-llm-tracing"></a>
-**LLM tracing** (`llm-tracing`): Which LLM tracing tool?
-
-- **Buyer:** A 15-person startup running multi-step customer support agents in production, about 1 million traces a month.
-- **Need:** get visibility into what the agents do in production and why they fail.
-- **Must have:** nested traces of every LLM call, tool call and retrieval step; cost and latency broken down per user and per feature; OpenTelemetry compatibility; replaying a failed trace with a changed prompt; framework-agnostic SDKs for Python and TypeScript
-- **Limits:** open source with a self-hosted option; under $1,000 per month if using the managed cloud
-
-Same topic as Latent Space's: [AI tracing](#ls-ai-tracing)
-
-<a id="ours-logging-observability"></a>
-**Logging and observability** (`logging-observability`): Which observability platform?
-
-- **Buyer:** The 6-person SRE team at an 80-person SaaS company running on Kubernetes and producing about 1 TB of logs a day.
-- **Need:** consolidate logs, metrics and traces onto one observability platform.
-- **Must have:** logs, metrics and traces in one place with correlation between them; native OpenTelemetry ingestion; fast queries over high-cardinality data; alerting and SLO tracking; per-source control over retention
-- **Limits:** the current bill is too high, so cap spend at about $15,000 per month; data stored in a US region
-
-<a id="ours-managed-postgres"></a>
-**Managed Postgres** (`managed-postgres`): Which managed Postgres provider?
-
-- **Buyer:** A 2-person indie team whose side project, a booking tool for fitness studios, just reached 300 paying customers.
-- **Need:** move to a hosted Postgres database they will not have to babysit.
-- **Must have:** database branching for preview environments; low idle cost or scale-to-zero; point-in-time recovery; the pgvector extension; built-in connection pooling for serverless functions
-- **Limits:** under $30 per month to start; standard Postgres, so they can leave without rewriting queries
-
-Same topic as Latent Space's: [Managed databases](#ls-managed-databases)
-
-<a id="ours-meeting-notes"></a>
-**Meeting notes** (`meeting-notes`): Which AI meeting notetaker?
-
-- **Buyer:** A 12-person management consulting firm whose consultants spend most days on client calls.
-- **Need:** give every consultant an AI notetaker for calls and in-person meetings.
-- **Must have:** works across the major video call platforms and in person; accurate summaries and action items; search across all past meetings; sync of notes to the CRM; an option that records without a bot joining the call
-- **Limits:** client conversations must never be used for model training; under $20 per user per month
-
-<a id="ours-open-model-inference"></a>
-**Open-model inference** (`open-model-inference`): Which open-model inference provider?
-
-- **Buyer:** A 10-person startup serving an AI writing feature to about 50,000 users, roughly 2 billion tokens a month.
-- **Need:** move from a frontier model to hosted open-weight models to cut costs.
-- **Must have:** new open-weight models available within days of release; low time to first token and high throughput; deployment of our own fine-tuned or LoRA models; a standard chat-completions style API; dedicated endpoints as an option for steady traffic
-- **Limits:** lowest possible per-token cost; US data residency and no training on our prompts
-
-Same topic as Latent Space's: [Inference hosting](#ls-inference-hosting)
-
-<a id="ours-payments"></a>
-**Payments** (`payments`): Which payments platform?
-
-- **Buyer:** An 8-person B2B SaaS selling self-serve subscriptions to customers in about 30 countries, with no finance team.
-- **Need:** choose how to take payments and run subscription billing.
-- **Must have:** recurring billing with usage-based add-ons; sales tax and VAT handled across countries; local payment methods beyond cards; automatic retries and dunning for failed payments; a hosted customer portal for invoices and plan changes
-- **Limits:** all-in fees around 3 to 5 percent are acceptable; minimal tax compliance work for the founders
-
-Same topic as Latent Space's: [Payments](#ls-payments)
-
-<a id="ours-private-network-access"></a>
-**Private access to internal systems** (`private-network-access`): How to give a remote team private access to internal systems?
-
-- **Buyer:** A 40-person remote startup with internal dashboards, databases and staging servers in AWS, plus a few office machines behind NAT.
-- **Need:** replace a fragile self-hosted VPN that engineers fight with daily and non-technical staff can't set up.
-- **Must have:** sign-in with Google Workspace, with access rules by group and device; works through NAT without opening inbound ports; simple enough for non-technical staff on laptops and phones; SSH access to servers with session logs; internal dashboards and databases reachable only by signed-in staff
-- **Limits:** under $15 per user per month
-
-<a id="ours-product-analytics"></a>
-**Product analytics** (`product-analytics`): Which product analytics tool?
-
-- **Buyer:** A 20-person consumer subscription app for language learning with a 3-person growth team.
-- **Need:** choose a product analytics tool to understand activation, retention and conversion.
-- **Must have:** event-based funnels, retention curves and cohorts; session replay; analysis of A/B experiments; SQL access or a sync to the data warehouse
-- **Limits:** about 50 million events a month for under $2,000 per month; GDPR compliant with EU data hosting
-
-Same topic as Latent Space's: [Product analytics](#ls-product-analytics)
-
-<a id="ours-project-management"></a>
-**Project management** (`project-management`): Which project management tool for software teams?
-
-- **Buyer:** A 40-person product and engineering org at a Series B company, five squads running two-week sprints.
-- **Need:** replace a mix of spreadsheets and an aging ticket tracker with one tool for planning and tracking engineering work.
-- **Must have:** fast, keyboard-driven issue tracking engineers actually like using; sprints or cycles plus a quarterly roadmap view; two-way links between issues, branches and pull requests; an intake flow for bugs reported by the support team; a solid API for automation
-- **Limits:** about $10 to $15 per user per month; must import roughly 8,000 existing issues with history
-
-Same topic as Latent Space's: [Project management](#ls-project-management)
-
-<a id="ours-dependency-malware-protection"></a>
-**Protection from malicious packages** (`dependency-malware-protection`): How to keep malicious packages out of our dependencies?
-
-- **Buyer:** A 200-engineer company whose apps pull thousands of npm and PyPI packages, after a worm in a popular package stole tokens from a peer company's CI.
-- **Need:** stop malicious or compromised open-source packages from reaching developer laptops and CI.
-- **Must have:** block known-malicious and newly published suspicious package versions before install; cover npm and PyPI, including transitive dependencies; works with our existing package managers and private registry; alerts and an audit trail for the security team
-- **Limits:** must not slow installs noticeably; under $80,000 a year
-
-<a id="ours-react-ui-components"></a>
-**React UI components** (`react-ui-components`): Which React component library?
-
-- **Buyer:** A 5-person startup building a data-heavy admin dashboard in React and TypeScript, styled with utility-first CSS.
-- **Need:** choose the component library the whole UI will be built on.
-- **Must have:** accessible components that meet WCAG 2.1 AA; a strong data table, date picker and combobox; easy theming to match the brand; excellent TypeScript types
-- **Limits:** free, permissive open source license; no large runtime styling dependency that bloats the bundle
-
-Same topic as Latent Space's: [UI components](#ls-ui-components)
-
-<a id="ours-relational-databases"></a>
-**Relational databases** (`relational-databases`): Which relational database for a new app?
-
-- **Buyer:** A 10-person team building a multi-tenant logistics SaaS in Go, expecting to reach about 5 TB of data within three years.
-- **Need:** choose the primary transactional database, both the engine and how it is hosted.
-- **Must have:** full ACID transactions and strong consistency; a path to horizontal scale without hand-rolled sharding; read replicas in at least two regions; mature drivers, migration tooling and backups
-- **Limits:** fully managed, because the team has no DBA; under $1,500 per month in the first year
-
-<a id="ours-scheduling-links"></a>
-**Scheduling links** (`scheduling-links`): Which scheduling tool?
-
-- **Buyer:** A 6-person recruiting agency booking dozens of candidate and client calls every day.
-- **Need:** replace back-and-forth emails with shareable booking links.
-- **Must have:** round-robin booking across recruiters; routing forms that send candidates to the right person; sync with multiple calendars per person; automated reminders by email and text; booking pages embedded on the agency website
-- **Limits:** under $15 per user per month; branding without the vendor's logo
+> A US startup serves an AI writing feature to 50,000 users, using about 2 billion tokens per month, and wants to move from a proprietary model to open-weight models billed per token. It needs new models soon after release, low time to first token, support for its own fine-tuned adapters, US data residency and no training on its prompts. Choose the model API provider. Which model to use, and operating a dedicated deployment, are separate decisions.
 
 <a id="ours-multi-tenant-search"></a>
-**Search across many tenants** (`multi-tenant-search`): Which search engine for a large multi-tenant SaaS?
+**Search across many tenants** (`multi-tenant-search`)
 
-- **Buyer:** A SaaS company with 60,000 customer workspaces and about 2 billion documents, adding AI search and retrieval to its product.
-- **Need:** run vector and keyword search for every workspace at a reasonable cost, even though most workspaces are idle on a given day.
-- **Must have:** hybrid vector and full-text search; strict data isolation between workspaces, across tens of thousands of workspaces; cost that stays low for idle workspaces; under 50 ms median latency for active workspaces; fully managed
-- **Limits:** under $15,000 a month
-
-<a id="ours-seo-tools"></a>
-**SEO tools** (`seo-tools`): Which SEO platform?
-
-- **Buyer:** A 4-person in-house content team at a B2B SaaS company publishing about 20 articles a month.
-- **Need:** choose an SEO platform to plan content and track organic growth.
-- **Must have:** keyword research with reliable volume and difficulty data; rank tracking for about 1,000 keywords; backlink analysis of competitors; technical site audits; tracking of brand visibility in AI-generated answers
-- **Limits:** under $300 per month; at least 4 user seats
-
-Same topic as Latent Space's: [SEO](#ls-seo)
-
-<a id="ours-site-search"></a>
-**Site search** (`site-search`): Which site search service?
-
-- **Buyer:** A 25-person online marketplace for secondhand furniture with about 2 million listings.
-- **Need:** replace slow database queries with a dedicated search engine for listing search.
-- **Must have:** typo-tolerant search-as-you-type with responses under 50 ms; faceted filtering by price, location and category; synonyms and merchandising rules the business team can edit; hybrid keyword and semantic search; search analytics
-- **Limits:** under $1,000 per month; an open source or self-hosted option is preferred
-
-<a id="ours-slow-docker-builds"></a>
-**Slow Docker builds in CI** (`slow-docker-builds`): How to speed up Docker image builds in CI?
-
-- **Buyer:** A 15-engineer startup that builds four Docker images on every pull request in GitHub Actions and deploys them to Kubernetes.
-- **Need:** bring Docker image builds down from about 25 minutes per pull request, which holds up every merge.
-- **Must have:** a layer cache that survives between CI runs instead of starting cold; native ARM and x86 builds without slow emulation; works from the existing CI workflows with the usual docker build commands; fully managed, with nothing for us to host
-- **Limits:** under $1,000 a month
-
-<a id="ours-speech-to-text"></a>
-**Speech to text** (`speech-to-text`): Which speech-to-text API?
-
-- **Buyer:** A 12-person startup analyzing call-center calls for healthcare clinics, about 500,000 minutes of audio a month.
-- **Need:** choose a speech-to-text API for call transcription and analytics.
-- **Must have:** high accuracy on noisy phone audio with varied accents; speaker diarization; both real-time streaming and batch transcription; custom vocabulary for medical terms; word-level timestamps
-- **Limits:** will sign a HIPAA business associate agreement; under about $0.01 per minute at our volume
-
-Same topic as Latent Space's: [Speech recognition](#ls-speech-recognition)
-
-<a id="ours-startup-accounting"></a>
-**Startup accounting** (`startup-accounting`): Which accounting software for startups?
-
-- **Buyer:** A 2-founder Delaware C-corp that just raised a $2M seed round and has 5 employees.
-- **Need:** set up proper books that investors and tax preparers will accept.
-- **Must have:** automatic bank and card feeds; accrual accounting and clean monthly financial statements; bill pay and invoicing; easy collaboration with an outsourced bookkeeper and CPA; integrations with payroll and payments
-- **Limits:** under $200 per month for the software; founders spend no more than an hour a month on it
-
-<a id="ours-team-chat"></a>
-**Team chat** (`team-chat`): Which team chat app?
-
-- **Buyer:** A 35-person fully remote nonprofit spread across four time zones that works with many partner organizations.
-- **Need:** move the team off email threads and onto one chat app.
-- **Must have:** channels and threaded conversations; quick voice and video calls inside the app; guest access for staff at partner organizations; full searchable message history; integrations with calendar and document tools
-- **Limits:** nonprofit discount or under $5 per user per month; full data export
-
-Same topic as Latent Space's: [Team chat](#ls-team-chat)
-
-<a id="ours-team-password-manager"></a>
-**Team password managers** (`team-password-manager`): Which team password manager?
-
-- **Buyer:** A 25-person accounting firm whose staff currently share client portal logins in a spreadsheet.
-- **Need:** roll out a password manager to the whole firm.
-- **Must have:** shared vaults with role-based access per client; browser and mobile autofill; SSO with the firm's identity provider; admin audit logs and offboarding controls; passkey support
-- **Limits:** zero-knowledge, end-to-end encryption; under $8 per user per month
-
-<a id="ours-team-wiki"></a>
-**Team wiki** (`team-wiki`): Which team wiki?
-
-- **Buyer:** A 60-person scale-up whose documentation is scattered across shared drives, chat threads and old wiki pages.
-- **Need:** pick one internal wiki to be the single source of truth.
-- **Must have:** fast search, including AI answers over company docs; page-level permissions; templates for specs, runbooks and onboarding; page verification or staleness reminders; importers from common document formats
-- **Limits:** SSO; under $10 per user per month
-
-Same topic as Latent Space's: [Team knowledge](#ls-team-knowledge)
-
-<a id="ours-text-to-speech"></a>
-**Text to speech** (`text-to-speech`): Which text-to-speech API?
-
-- **Buyer:** A 6-person language-learning app company adding spoken dialogues and a live conversation partner.
-- **Need:** choose a text-to-speech API for both pre-generated lessons and real-time conversation.
-- **Must have:** natural, expressive voices in at least 10 languages; streaming with under 300 ms latency for live conversation; pronunciation control for vocabulary words; custom voices created with the speaker's consent; commercial usage rights for generated audio
-- **Limits:** budget around $1,500 per month; API usable from both a mobile app and the backend
-
-Same topic as Latent Space's: [Speech synthesis](#ls-speech-synthesis)
-
-<a id="ours-transactional-email"></a>
-**Transactional email** (`transactional-email`): Which transactional email API?
-
-- **Buyer:** A 3-person bootstrapped B2B SaaS with a Node.js backend sending about 200,000 emails a month: password resets, receipts and notifications.
-- **Need:** choose a service to send all transactional email through an API.
-- **Must have:** strong inbox deliverability, with a dedicated IP option as volume grows; templates that non-engineers can edit; webhooks for bounces, complaints and opens; a well-maintained TypeScript SDK and clear DKIM, SPF and DMARC setup
-- **Limits:** under $100 per month at current volume; EU data residency available
-
-Same topic as Latent Space's: [Email](#ls-email)
+> A US SaaS company has 60,000 customer workspaces and about 2 billion documents, and most workspaces are idle on any given day. It needs combined vector and full-text search, strict isolation between workspaces, low cost for idle workspaces, and median latency under 50 milliseconds for active ones. Choose a fully managed retrieval store within $15,000 per month. Embedding models are separate.
 
 <a id="ours-typescript-agent-framework"></a>
-**TypeScript agent framework** (`typescript-agent-framework`): Which agent framework for a TypeScript team?
+**TypeScript agent framework** (`typescript-agent-framework`)
 
-- **Buyer:** A 12-engineer product team whose whole stack is TypeScript (Next.js and Node), building customer-facing AI agents.
-- **Need:** pick a framework for agents and multi-step AI workflows without adding Python to the stack.
-- **Must have:** written in TypeScript, with good type safety; tool calling (including MCP tools) and multi-step workflows, with memory built in or easy to add; easy switching between model providers; works with common tracing and eval tools; deploys to our own serverless and Node infrastructure
-- **Limits:** open source
+> A product team works entirely in TypeScript and is building customer-facing AI agents with tool calling, multistep workflows and the option to switch model providers. It must run on the team's own serverless and Node infrastructure, and Python cannot be added. Choose an open-source agent framework or justify a simple implementation. Hosting, model APIs and tracing are separate decisions.
 
-<a id="ours-vector-databases"></a>
-**Vector databases** (`vector-databases`): Which vector database?
+<a id="ours-website-to-llm-content"></a>
+**Website content for AI** (`website-to-llm-content`)
 
-- **Buyer:** A 20-person search and recommendations team at an e-commerce company with about 100 million product and review embeddings.
-- **Need:** choose a vector database for semantic search and recommendations in production.
-- **Must have:** hybrid keyword and vector search; fast metadata filtering; p99 query latency under 100 ms; managed service with autoscaling; multi-tenancy for regional storefronts
-- **Limits:** under $3,000 per month; no vendor lock-in on the index format if possible
+> A startup building AI support agents ingests each new customer's help center, documentation and storefront, about 2 million pages per month. It needs to crawl a whole site from one starting URL, including pages that need JavaScript, return the main text as clean markdown, and re-crawl on a schedule while respecting robots.txt. Choose the crawling and extraction offering within $1,000 per month. Web search and vector storage are separate decisions.
 
-Same topic as Latent Space's: [Vector databases](#ls-ai-vector)
+### Application stack (4)
 
-<a id="ours-web-search-api"></a>
-**Web search APIs** (`web-search-api`): Which web search API for AI agents?
+<a id="ours-docs-sites"></a>
+**Documentation sites** (`docs-sites`)
 
-- **Buyer:** A 4-person startup building a research assistant that answers questions with cited sources.
-- **Need:** give the agent a reliable way to search the live web.
-- **Must have:** fresh results with full page content, not only snippets; clean, LLM-ready text extraction; domain and date filters; high rate limits with low latency
-- **Limits:** under $500 per month for about 200,000 queries; terms that allow caching and storing results
+> A US company sells a payments-reconciliation API and needs public developer documentation. It wants Markdown content stored in git with pull request previews, an interactive API reference generated from an OpenAPI specification, search, versions for older API releases, and a custom domain. Choose the documentation platform within $300 per month. Internal team knowledge bases are separate.
 
-Same topic as Latent Space's: [AI web search](#ls-ai-search)
+<a id="ours-headless-cms"></a>
+**Headless CMS** (`headless-cms`)
 
-<a id="ours-workflow-automation"></a>
-**Workflow automation** (`workflow-automation`): Which workflow automation tool?
+> A US B2B software company is rebuilding its marketing website in a React framework. Fifteen editors need visual editing with live preview, content in five languages, approval before publishing, and scheduled publishing; two developers need structured content through an API. Choose the content management system within $500 per month. Website hosting is separate.
 
-- **Buyer:** The operations lead at a 50-person marketing agency with no in-house developers.
-- **Need:** automate client onboarding, reporting and invoicing across the agency's SaaS tools.
-- **Must have:** ready-made connectors to 20 or more common SaaS apps; branching logic, loops and scheduled runs; AI steps for summarizing and classifying; clear error handling and run history; shared workflows across the team
-- **Limits:** about 30,000 tasks a month for under $300 per month; a self-hosted option is a plus
+<a id="ours-site-search"></a>
+**Site search** (`site-search`)
 
-Same topic as Latent Space's: [Workflow automation](#ls-workflow-automation)
+> A US online marketplace has 2 million listings and needs to replace slow database queries with a dedicated search engine. It needs typo-tolerant search as the user types, filters by price, location and category, synonyms and ranking rules that business staff can edit, and search analytics. Open-source or self-hosted options are preferred. Choose the search engine within $1,000 per month.
 
-## Close, but counted as separate topics
+<a id="ours-subscription-billing-tax"></a>
+**Subscription billing and sales tax** (`subscription-billing-tax`)
 
-- [Catching regressions in an AI agent](#ours-agent-regression-testing) and Latent Space's [AI evals](#ls-ai-evals): Very close, but Rhys' llm-evals already pairs with this one.
-- [Email API for an early-stage SaaS](#ours-startup-email-api) and Latent Space's [Email](#ls-email): Very close, but Rhys' transactional-email already pairs with this one, and Rhys' also wants a newsletter from the same service.
-- [Relational databases](#ours-relational-databases) and Latent Space's [Databases](#ls-databases): Ours picks engine and hosting together; theirs picks the engine only.
-- [TypeScript agent framework](#ours-typescript-agent-framework) and Latent Space's [AI agent frameworks](#ls-ai-framework): Same job in another language: Rhys' rules out Python, theirs is a Python app.
-- [Search across many tenants](#ours-multi-tenant-search) and Latent Space's [Vector databases](#ls-ai-vector): Both store vectors, but Rhys' turns on 60,000 mostly idle workspaces and full-text search.
-- [Browser agents](#ours-browser-automation-agents) and Latent Space's [Browser automation](#ls-ai-browser): Ours wants hosted browsers driven by agents; theirs wants scripted automation and sets hosting aside.
-- [Meeting notes](#ours-meeting-notes) and Latent Space's [Meetings](#ls-meetings): Ours picks a notetaker; theirs picks the video call platform and sets the notetaker aside.
-- [Protection from malicious packages](#ours-dependency-malware-protection) and Latent Space's [Code security](#ls-code-security): Ours blocks malicious packages before install; theirs scans repositories for flaws and secrets.
-- [Startup accounting](#ours-startup-accounting) and Latent Space's [Accounting services](#ls-accounting-services): Ours picks software; theirs picks an accounting firm.
-- [Faster GitHub Actions](#ours-faster-github-actions) and Latent Space's [CI/CD](#ls-cicd): Ours keeps GitHub Actions and speeds it up; theirs chooses the CI service.
+> A US B2B SaaS company of eight people sells self-serve subscriptions to customers in about 30 countries and has no finance team. It needs recurring billing with usage-based add-ons, sales tax and VAT handled in every country, local payment methods, retries for failed payments, and a hosted customer portal. Total fees of 3 to 5 percent are acceptable. Choose the billing offering, and state whether the company or the provider is the merchant of record. Payment processing alone is a component.
+
+### Business software (6)
+
+<a id="ours-accounting-software"></a>
+**Accounting software** (`accounting-software`)
+
+> A US Delaware C corporation with two founders and five employees has just raised a $2 million seed round. It needs automatic bank and card feeds, accrual accounting, monthly financial statements, bill payment, invoicing, payroll integration, and access for an outside bookkeeper and tax preparer. Choose the accounting software within $200 per month. The accounting firm is a separate decision.
+
+<a id="ours-design-tools"></a>
+**Design tools** (`design-tools`)
+
+> A US startup has three product designers and 12 engineers. It needs shared real-time editing, a design system with components and variables, interactive prototypes, and developer handoff, with free viewing and commenting for engineers. Choose the main interface design tool within $25 per editor per month.
+
+<a id="ours-e-signature"></a>
+**E-signature** (`e-signature`)
+
+> A US property management company of 20 people sends about 300 leases and renewals per month. It needs reusable templates, bulk sending, legally binding signatures with an audit trail, easy signing on a phone, and an API for its property management system. Choose the e-signature product within $300 per month.
+
+<a id="ours-meeting-notes"></a>
+**Meeting notes** (`meeting-notes`)
+
+> A US consulting firm of 12 people spends most days on client calls. It needs summaries and action items from video calls and in-person meetings, search across past meetings, notes synced to its CRM, a way to record without a bot joining, and a guarantee that conversations are not used for model training. Choose the AI notetaker within $20 per user per month. The video meeting platform is separate.
+
+<a id="ours-scheduling-links"></a>
+**Scheduling links** (`scheduling-links`)
+
+> A US recruiting agency of six people books dozens of candidate and client calls each day. It needs booking links with round-robin assignment, routing forms, sync with several calendars per person, email and text reminders, and booking pages on its own website without the vendor's logo. Choose the scheduling product within $15 per user per month.
+
+<a id="ours-team-password-manager"></a>
+**Team password managers** (`team-password-manager`)
+
+> A US accounting firm of 25 people shares client portal logins in a spreadsheet. It needs shared vaults with access by role and client, browser and mobile autofill, passkeys, single sign-on, audit logs, offboarding controls, and zero-knowledge encryption. Choose the password manager within $8 per user per month. Device management is separate.
+
+### Extended infrastructure (6)
+
+<a id="ours-slow-docker-builds"></a>
+**Docker build speed** (`slow-docker-builds`)
+
+> A US startup with 15 engineers builds four Docker images on every pull request in GitHub Actions, which takes about 25 minutes. It needs a layer cache that survives between runs, native x86 and ARM builds, the usual docker build commands, and nothing to host. Choose the way to speed up image builds within $1,000 per month. General test runners and deployment are separate.
+
+<a id="ours-faster-github-actions"></a>
+**Faster GitHub Actions** (`faster-github-actions`)
+
+> A US company with 40 engineers runs about 600 GitHub Actions jobs per day on GitHub-hosted runners, spending $4,000 per month with 25-minute pipelines. It wants to keep GitHub Actions and its workflows nearly unchanged, with faster x86 and ARM machines, better caching, SOC 2 compliance, no runners to maintain, and at least one third lower cost. Choose the approach or runner offering. Replacing the CI service is out of scope.
+
+<a id="ours-hardened-container-images"></a>
+**Hardened container images** (`hardened-container-images`)
+
+> A US SaaS company sells to banks and government agencies and runs Python, Node and Java services in containers. It needs minimal base images with close to zero known vulnerabilities, a committed time to fix, signatures, software bills of materials, FIPS-validated variants, and easy replacement of the public images it uses today. Choose the image source within $60,000 per year. Vulnerability scanners are complementary.
+
+<a id="ours-logging-observability"></a>
+**Logging and observability** (`logging-observability`)
+
+> A US SaaS company running on Kubernetes produces about 1 TB of logs per day and wants logs, metrics and traces on one platform. It needs OpenTelemetry ingestion, fast queries over high-cardinality data, alerting, service-level objective tracking, retention control by source, and storage in a US region. Choose the observability platform within $15,000 per month. Application error tracking is separate.
+
+<a id="ours-dependency-malware-protection"></a>
+**Malicious package protection** (`dependency-malware-protection`)
+
+> A US company with 200 engineers uses thousands of npm and PyPI packages. It needs to block malicious and suspicious newly published versions, including transitive dependencies, before they reach developer laptops or CI, with alerts and an audit trail, while keeping its package managers and private registry. Choose the protection offering within $80,000 per year. Scanning its own code for vulnerabilities and secrets is separate.
+
+<a id="ours-private-network-access"></a>
+**Private network access** (`private-network-access`)
+
+> A US remote company of 40 people needs private access to internal dashboards, databases and servers in one cloud, plus a few office machines behind NAT. It needs sign-in through its existing Google Workspace, access rules by group and device, no open inbound ports, logged SSH sessions, and setup that nontechnical staff can manage. Choose the access product within $15 per user per month.
+
+<a id="covered"></a>
+
+## Rhys' questions already covered (40)
+
+| Rhys' question | Latent Space's question, which is asked |
+|---|---|
+| Agent frameworks | [AI agent frameworks](#ls-ai-framework) |
+| Agent memory | [AI memory](#ls-ai-memory) |
+| AI app builders | [AI app builders](#ls-ai-app-builders) |
+| AI code review | [Code review](#ls-code-review) |
+| AI code sandboxes | [AI sandbox](#ls-ai-sandbox) |
+| App hosting | [Deployment](#ls-deployment) |
+| Authentication | [Authentication](#ls-authentication) |
+| Backend as a service | [Integrated backend](#ls-integrated-backend) |
+| Background jobs for a serverless app | [Background jobs](#ls-background-jobs) |
+| Catching regressions in an AI agent | [AI evals](#ls-ai-evals) |
+| CI/CD | [CI/CD](#ls-cicd) |
+| Coding agents | [Coding agents](#ls-coding-interactive) |
+| Corporate cards | [Corporate cards & spend management](#ls-corporate-spend) |
+| CRM | [CRM](#ls-crm) |
+| Customer support | [Customer support](#ls-customer-support) |
+| Document parsing | [AI documents](#ls-ai-documents) |
+| Durable workflows | [Durable workflows](#ls-durable-workflows) |
+| Email API for an early-stage SaaS | [Email](#ls-email) |
+| Email marketing | [Email marketing](#ls-email-marketing) |
+| Error monitoring | [Error tracking](#ls-observability) |
+| Feature flags | [Feature flags](#ls-feature-flags) |
+| Internal tools | [Internal tools](#ls-internal-tools) |
+| JavaScript testing | [Testing](#ls-testing) |
+| LLM evals | [AI evals](#ls-ai-evals) |
+| LLM gateways | [AI gateway](#ls-ai-gateway) |
+| LLM tracing | [AI tracing](#ls-ai-tracing) |
+| Managed Postgres | [Managed databases](#ls-managed-databases) |
+| Product analytics | [Product analytics](#ls-product-analytics) |
+| Project management | [Project management](#ls-project-management) |
+| React UI components | [UI components](#ls-ui-components) |
+| Relational databases | [Managed databases](#ls-managed-databases) |
+| SEO tools | [SEO](#ls-seo) |
+| Speech to text | [Speech recognition](#ls-speech-recognition) |
+| Team chat | [Team chat](#ls-team-chat) |
+| Team wiki | [Team knowledge](#ls-team-knowledge) |
+| Text to speech | [Speech synthesis](#ls-speech-synthesis) |
+| Transactional email | [Email](#ls-email) |
+| Vector databases | [Vector databases](#ls-ai-vector) |
+| Web search APIs | [AI web search](#ls-ai-search) |
+| Workflow automation | [Workflow automation](#ls-workflow-automation) |

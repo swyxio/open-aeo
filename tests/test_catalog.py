@@ -22,7 +22,8 @@ class Questions(unittest.TestCase):
 
     def test_counts(self):
         ids = [c["id"] for c in self.q["categories"]]
-        self.assertEqual((len(ids), len(set(ids)), len(self.q["frames"])), (161, 161, 6))
+        self.assertEqual((len(ids), len(set(ids)), len(self.q["frames"])), (183, 183, 6))
+        self.assertEqual(sum(not c.get("by") for c in self.q["categories"]), 161)
 
     def test_prompt_rule(self):
         """Question, then the frame's sentence (none for baseline), then the shared rules."""
@@ -34,21 +35,15 @@ class Questions(unittest.TestCase):
                 self.assertEqual(parts[-2:], self.q["shared_rules"])
                 self.assertEqual(parts[n:-2], [] if frame["id"] == "baseline" else [frame["instruction"]])
 
-    def test_pairs_exist(self):
-        linked = catalog.load(catalog.PAIRS)
-        official = {c["id"] for c in self.q["categories"]}
-        cats = aeo.load_categories()
-        ours = {c["slug"] for c in cats if not c.get("matches")}
-        for p in linked["pairs"] + linked["doubtful"]:
-            self.assertIn(p["ours"], ours)
-            self.assertIn(p["official"], official)
-        paired = [p["ours"] for p in linked["pairs"]]
-        self.assertEqual(len(paired), len(set(paired)))
-        self.assertEqual(len(paired), len({p["official"] for p in linked["pairs"]}))
-        self.assertFalse(set(paired) & {p["ours"] for p in linked["doubtful"]})
-        # Every question already restated in categories/matched/ is paired the same way.
-        restated = {(c["matches"], c["source_id"]) for c in cats if c.get("matches")}
-        self.assertLessEqual(restated, {(p["ours"], p["official"]) for p in linked["pairs"]})
+    def test_no_question_is_asked_twice(self):
+        """Each of Rhys' original questions is either asked in the new format or covered by one of theirs."""
+        theirs = {c["id"] for c in self.q["categories"] if not c.get("by")}
+        rhys = [c for c in self.q["categories"] if c.get("by")]
+        covered = catalog.load(catalog.PAIRS)["pairs"]
+        originals = sorted(c["slug"] for c in aeo.load_categories() if not c.get("matches"))
+        self.assertEqual(sorted([c["from"] for c in rhys] + [p["ours"] for p in covered]), originals)
+        self.assertLessEqual({p["official"] for p in covered}, theirs)
+        self.assertLessEqual({c["group"] for c in rhys}, {c["group"] for c in self.q["categories"] if not c.get("by")})
 
     def test_question_list_is_current(self):
         self.assertEqual(catalog.QUESTIONS_MD.read_text(), catalog.questions_md(), "run: python3 catalog.py list")
@@ -58,7 +53,7 @@ class September(unittest.TestCase):
     def test_scores_reproduced(self):
         """Our scoring gives every score Latent Space published, and no extra products."""
         files = sorted((catalog.WAVES / catalog.SEPTEMBER).glob("[!_]*.json"))
-        self.assertEqual({f.stem for f in files}, {c["id"] for c in catalog.questions()["categories"]})
+        self.assertEqual({f.stem for f in files}, {c["id"] for c in catalog.questions()["categories"] if not c.get("by")})
         valid = 0
         for f in files:
             wave = catalog.load(f)
@@ -82,7 +77,7 @@ class Schedule(unittest.TestCase):
         """Two made-up waves: a usage limit cuts the first short, the next tick finishes it, nothing
         is built until it is complete, and the report then serves the newest wave."""
         q = catalog.questions()
-        small = {**q, "categories": [c for c in q["categories"] if c["id"] in ("ai-sandbox", "ai-podcasts")]}
+        small = {**q, "categories": [c for c in q["categories"] if c["id"] in ("ai-sandbox", "e-signature")]}
         calls, limit, wave = [], [5], len(catalog.lineup()) * 2 * 6
 
         def fake_backend(model, prompt):

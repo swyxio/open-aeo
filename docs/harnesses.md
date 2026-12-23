@@ -53,7 +53,7 @@ A clean machine also keeps your own files, memories and skills out of the answer
 
 Cron runs `scripts/cloud-run.sh` every hour, and most hours it stops at once. It starts a new wave
 14 days after the last one started, once that one is complete. For weekly, put `EVERY=7` before the
-command. A wave is 7,728 answers, so expect subscription limits to interrupt it: finished answers
+command. A wave is 8,784 answers, so expect subscription limits to interrupt it: finished answers
 are kept and the next hour carries on. A wave's models are fixed when it starts, so to move to a
 newer model, edit `models.toml` before the next one.
 
