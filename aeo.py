@@ -304,6 +304,54 @@ def leave_claude_room() -> None:
             raise SubscriptionLimited(f"Claude plan at {CLAUDE_USAGE['used']}% (or unreadable); stopping at {CLAUDE_STOP}%")
 
 
+CODEX_STOP = int(os.environ.get("AEO_CODEX_STOP", "85"))  # % of a plan limit
+CODEX_USAGE = {"checked": 0.0, "used": 100, "lock": threading.Lock()}
+
+
+def codex_used() -> float:
+    """The fuller of the ChatGPT plan's 5-hour and weekly limits, in %, live from Codex. The numbers in
+    ~/.codex/sessions are only as fresh as the last saved session."""
+    p = subprocess.Popen(["codex", "app-server"], cwd=empty_dir(), text=True, stdin=subprocess.PIPE,
+                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    timer = threading.Timer(30, p.kill)
+    timer.start()
+
+    def ask(number: int, method: str, params: dict | None = None) -> dict:
+        p.stdin.write(json.dumps({"jsonrpc": "2.0", "id": number, "method": method, "params": params}) + "\n")
+        p.stdin.flush()
+        for line in p.stdout:
+            d = json.loads(line) if line.startswith("{") else {}
+            if d.get("id") == number:
+                return d["result"]
+        raise RuntimeError("Codex closed without answering")
+
+    try:
+        ask(1, "initialize", {"clientInfo": {"name": "open-aeo", "version": "1"}})
+        p.stdin.write('{"jsonrpc": "2.0", "method": "initialized"}\n')
+        limits = ask(2, "account/rateLimits/read")["rateLimits"]
+        return max(limits[k]["usedPercent"] for k in ("primary", "secondary") if limits.get(k))
+    finally:
+        timer.cancel()
+        p.kill()
+        p.wait()
+
+
+def leave_codex_room() -> None:
+    """Stop before a ChatGPT plan limit: past it, Codex keeps going on the account's credits without
+    saying so. AEO_CODEX_CREDITS=1 allows that."""
+    if os.environ.get("AEO_CODEX_CREDITS") == "1":
+        return
+    with CODEX_USAGE["lock"]:
+        if time.time() - CODEX_USAGE["checked"] > 30:
+            try:
+                used = codex_used()
+            except (OSError, RuntimeError, ValueError, KeyError, TypeError):
+                used = 100  # cannot tell, so do not risk the credits
+            CODEX_USAGE.update(checked=time.time(), used=used)
+        if CODEX_USAGE["used"] >= CODEX_STOP:
+            raise SubscriptionLimited(f"ChatGPT plan at {CODEX_USAGE['used']}% (or unreadable); stopping at {CODEX_STOP}%")
+
+
 def effort_flag(model: dict, flag: str) -> list[str]:
     """The reasoning level from models.toml. Unset, each CLI picks its own, which can change."""
     return [flag, model["effort"]] if model.get("effort") else []
@@ -466,6 +514,7 @@ def call_codex(model: dict, prompt: str, retries: int = 3) -> dict:
     entry.pop("multi_agent_version", None)
 
     for attempt in range(retries):
+        leave_codex_room()
         try:
             with tempfile.TemporaryDirectory(prefix="aeo-codex-") as directory:
                 root = Path(directory)

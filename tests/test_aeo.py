@@ -8,6 +8,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -36,6 +37,24 @@ def fake_call(model, messages, json_mode=False, retries=4, think=False):
     if json_mode:
         return {"text": json.dumps(EXTRACTION), "served_by": model, "provider": "fake", "usage": {}, "finish_reason": "stop"}
     return {"text": ANSWER, "served_by": model, "provider": "fake", "usage": {"cost": 0.001}, "finish_reason": "stop"}
+
+
+class CodexPlan(unittest.TestCase):
+    def check(self, used, **env):
+        aeo.CODEX_USAGE["checked"] = 0.0
+        with mock.patch.object(aeo, "codex_used", used), mock.patch.dict(aeo.os.environ, env):
+            aeo.leave_codex_room()
+
+    def test_stops_before_credits(self):
+        self.check(lambda: 40)
+        with self.assertRaises(aeo.SubscriptionLimited):
+            self.check(lambda: 85)
+
+        def unreadable():
+            raise RuntimeError("no answer")
+        with self.assertRaises(aeo.SubscriptionLimited):
+            self.check(unreadable)
+        self.check(lambda: 100, AEO_CODEX_CREDITS="1")
 
 
 class EndToEnd(unittest.TestCase):

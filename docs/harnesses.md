@@ -24,6 +24,7 @@ search on, billed by usage. (OpenCode 1.19.6 froze on long answers on our server
 | Harness | By usage? |
 |---|---|
 | Antigravity (Gemini) | Yes. Put `GEMINI_API_KEY=...` in `~/.config/keys.env` and set `AEO_GEMINI_BY_USAGE=1`; otherwise it uses the Google AI Pro login, about $200 a round cheaper. The key's project needs billing on: the free tier has no quota for Gemini 4 Neon |
+| Codex (GPT) | Past the ChatGPT plan's limit, Codex spends the account's credits without saying so. A run stops at 85% of a limit; set `AEO_CODEX_CREDITS=1` to allow credits |
 | Muse Code | Yes. Set `AEO_MUSE_BY_USAGE=1` and `muse login` alone works, with Meta billing by usage (about $67 a round). Otherwise it needs a Muse Code plan and stops at 90% of its limits |
 | Devin | Only on top of a paid plan (Pro, $20 a month): SWE-2.1 does not run on Free. If it still refuses after you upgrade, move `~/.cache/devin/cli/*.bin` aside: that is a saved copy of the old plan's models |
 | Cursor (Grok) | Only on top of a paid plan. Plus ($8 a month) fixes Grok 4.7 at medium effort; choosing high needs Premium ($30) |
