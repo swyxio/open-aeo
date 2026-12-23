@@ -45,6 +45,7 @@ WAVES = CATALOG / "waves"
 PAIRS = CATALOG / "pairs.json"  # which of our questions ask the same thing as one of theirs
 RHYS = CATALOG / "rhys.json"  # which of our questions ask the same thing as one of theirs
 QUESTIONS_MD = CATALOG / "QUESTIONS.md"
+MERGES = CATALOG / "merges.json"  # names that count as one product, for each question
 DATA = ROOT / "data" / "catalog"
 SITE = ROOT / "site"
 TRACKER = "https://aeo.latent.space"
@@ -611,7 +612,8 @@ def cmd_tick(args) -> int:
 class Names:
     """Maps a name in a new answer to the tracker's product, so both waves rank the same thing.
 
-    First the September names for that category, then any category, then aliases.toml."""
+    First the September names for that category, then any category, then aliases.toml. Last, merges.json joins
+    products that go by two names in the same question, in both waves."""
 
     def __init__(self):
         self.by_cat, self.anywhere = collections.defaultdict(lambda: collections.defaultdict(collections.Counter)), \
@@ -628,8 +630,23 @@ class Names:
                     weight = uses[i] + (10_000 if raw == p["name"] else 0)
                     self.by_cat[w["category"]][aeo.norm_name(raw)][p["id"]] += weight
                     self.anywhere[aeo.norm_name(raw)][p["id"]] += weight
+        self.merged = collections.defaultdict(dict)
+        for cat, groups in (load(MERGES)["questions"] if MERGES.exists() else {}).items():
+            f = WAVES / SEPTEMBER / f"{cat}.json"
+            w = load(f) if f.exists() else {"products": [], "answers": []}
+            uses = collections.Counter(p[0] for a in w["answers"] for p in a["picks"])
+            for main, others in groups.items():
+                # Keep a September id if there is one, so the change since September can be shown.
+                known = [(uses[i], p["id"]) for i, p in enumerate(w["products"]) if p["name"] in (main, *others)]
+                pid = max(known)[1] if known else self.lookup(cat, main)[0]
+                for name in (main, *others):  # by name for September's products, by id for any spelling of ours
+                    self.merged[cat][name] = self.merged[cat][self.lookup(cat, name)[0]] = (pid, main)
 
     def find(self, cat: str, raw: str) -> tuple[str, str]:
+        pid, name = self.lookup(cat, raw)
+        return self.merged[cat].get(name) or self.merged[cat].get(pid, (pid, name))
+
+    def lookup(self, cat: str, raw: str) -> tuple[str, str]:
         n = aeo.norm_name(raw)
         for key in dict.fromkeys((n, aeo.norm_name(self.aliases.get(n, raw)))):
             for table in (self.by_cat[cat], self.anywhere):
@@ -657,6 +674,35 @@ def our_products(names: Names, cat: str, answer: str, products: list[dict]) -> l
                     "alternative": int(role == "alternative"), "mention": 1})
     set_positions(out)
     return out
+
+
+def merge_september(wave: dict, names: Names) -> dict:
+    """The September wave with the same products joined as in ours. The file itself stays as Latent Space
+    published it, which is what `verify` checks."""
+    cat = wave["category"]
+    if not names.merged[cat]:
+        return wave
+    products, place = {}, []
+    for p in wave["products"]:
+        pid, name = names.merged[cat].get(p["name"]) or names.merged[cat].get(p["id"], (p["id"], p["name"]))
+        e = products.setdefault(pid, {"id": pid, "name": name, "resolved": True, "raw": set()})
+        e["resolved"] &= p["resolved"]
+        e["raw"] |= set(p["raw"])
+        place.append(list(products).index(pid))
+    answers = []
+    for a in wave["answers"]:
+        found = {}
+        for i, *pick in a["picks"]:
+            found.setdefault(place[i], []).append(pick)
+        picks = []
+        for i, same in found.items():
+            best, worst = (f((p[0] for p in same), key=POINTS.get) for f in (max, min))
+            role = best if best in ("primary", "alternative") or POINTS[worst] >= 0 else worst
+            seen = [p[1] for p in same if p[1]]
+            picks.append([i, role, min(seen) if seen and RANK.get(role, -9) >= 1 else None, *(max(p[k] for p in same) for k in (2, 3, 4))])
+        order = sorted(p[2] for p in picks if p[2])
+        answers.append({**a, "picks": [[i, role, order.index(at) + 1 if at else None, *n] for i, role, at, *n in picks]})
+    return {**wave, "products": [{**p, "raw": sorted(p["raw"])} for p in products.values()], "answers": answers}
 
 
 def collect_wave(plan: dict, q: dict, names: Names) -> dict[str, dict]:
@@ -702,7 +748,7 @@ def cmd_score(_args) -> int:
         if c["id"] not in ours:
             continue
         w, september = ours[c["id"]]["wave"], WAVES / SEPTEMBER / f"{c['id']}.json"
-        before = {r["id"]: r["score"] for r in rank(load(september))} if september.exists() else {}
+        before = {r["id"]: r["score"] for r in rank(merge_september(load(september), names))} if september.exists() else {}
         got.update(a["model"] for a in w["answers"] if a["valid"])
         rows = [{**{k: r[k] for k in ("id", "name", "score", "primary", "alternative", "mention", "validated")},
                  "since_september": r["score"] - before[r["id"]] if r["id"] in before else None}
@@ -730,6 +776,9 @@ September 2026; there is none for a product September's answers didn't name, or 
 here. Most models that answered are newer versions, and there are eleven instead of seven. In a test
 on 44 of these answers the two readers gave the same first choice in 36, and {SEPTEMBER_READER} listed more products per
 answer, so products that are only mentioned can look lower here than in September.
+
+**Names are merged.** Two names for one product count as one, such as a plan or a hosted version, in both waves. The list
+is `catalog/merges.json`. So September's scores here can differ from the ones Latent Space published.
 
 **To check a number:** open the question's file in `scores/`. `answers` lists the products each model picked and their
 roles, in the format of `catalog/waves/2026-09/`. The full text is in `answers/<model>/<question>/<wording>.json`, and
@@ -778,7 +827,7 @@ def cmd_build(_args) -> int:
         plans[plan["id"]], ours[plan["id"]] = plan, collect_wave(plan, q, names)
         if ready < len(done):
             print(f"wave {plan['id']}: built unfinished, {sum(done.values())} of {full * len(done)} answers so far")
-    files = {SEPTEMBER: {p.stem: load(p) for p in (WAVES / SEPTEMBER).glob("[!_]*.json")},
+    files = {SEPTEMBER: {p.stem: merge_september(load(p), names) for p in (WAVES / SEPTEMBER).glob("[!_]*.json")},
              **{wid: {cid: w["wave"] for cid, w in by_cat.items()} for wid, by_cat in ours.items()}}
     metas = {SEPTEMBER: load(WAVES / SEPTEMBER / "_wave.json") | {"read_by": SEPTEMBER_READER}}
     for wid, by_cat in ours.items():

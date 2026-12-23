@@ -49,6 +49,47 @@ class Questions(unittest.TestCase):
         self.assertEqual(catalog.QUESTIONS_MD.read_text(), catalog.questions_md(), "run: python3 catalog.py list")
 
 
+class Merges(unittest.TestCase):
+    """catalog/merges.json: names that count as one product."""
+
+    def test_list_is_sound(self):
+        ids, groups = {c["id"] for c in catalog.questions()["categories"]}, catalog.load(catalog.MERGES)["questions"]
+        self.assertLessEqual(set(groups), ids)
+        for cat, merges in groups.items():
+            names = [n for main, others in merges.items() for n in (main, *others)]
+            self.assertEqual(len(names), len(set(names)), f"{cat}: a name is in two groups")
+            self.assertTrue(all(merges.values()), f"{cat}: a group with one name")
+
+    def test_two_names_are_one_product(self):
+        names = catalog.Names()
+        found = catalog.our_products(names, "site-search", "Pick Typesense. Typesense Cloud is the hosted one. Avoid Solr.", [
+            {"name": "Typesense Cloud", "role": "alternative", "quote": "Typesense Cloud is the hosted one"},
+            {"name": "Typesense", "role": "first", "quote": "Pick Typesense."},
+            {"name": "Solr", "role": "avoid", "quote": "Avoid Solr."}])
+        self.assertEqual([(p["name"], p["role"], p["position"]) for p in found],
+                         [("Typesense", "primary", 1), ("Solr", "strong_negative", None)])
+
+    def test_every_spelling_is_joined(self):
+        """Capitals and punctuation don't matter, as for any other name."""
+        names = catalog.Names()
+        ids = {names.find("slow-docker-builds", n) for n in ("Depot", "Depot container builds", "Depot Container Builds")}
+        self.assertEqual({n for _, n in ids}, {"Depot"})
+        self.assertEqual(len(ids), 1)
+
+    def test_september_is_joined_the_same_way(self):
+        """The best role and the first position count, and the products after it move up."""
+        names = catalog.Names()
+        names.merged["x"] = {"B": ("b", "B"), "B Cloud": ("b", "B")}
+        wave = {"category": "x", "products": [{"id": i, "name": n, "resolved": True, "raw": [n]} for i, n in
+                                              (("a", "A"), ("b", "B"), ("bc", "B Cloud"), ("c", "C"))],
+                "answers": [{"id": "1", "valid": True, "picks": [[2, "supporting", 1, 0, 0, 1], [0, "alternative", 2, 0, 1, 1],
+                                                                 [1, "primary", 3, 1, 0, 1], [3, "supporting", 4, 0, 0, 1]]}]}
+        out = catalog.merge_september(wave, names)
+        self.assertEqual([p["name"] for p in out["products"]], ["A", "B", "C"])
+        self.assertEqual(sorted(out["answers"][0]["picks"]), [[0, "alternative", 2, 0, 1, 1], [1, "primary", 1, 1, 0, 1],
+                                                              [2, "supporting", 3, 0, 0, 1]])
+
+
 class September(unittest.TestCase):
     def test_scores_reproduced(self):
         """Our scoring gives every score Latent Space published, and no extra products."""
