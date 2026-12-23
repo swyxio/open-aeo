@@ -19,12 +19,12 @@ Each uses the plan of the account you log in with. Which model goes with which c
 
 | Harness | By usage? |
 |---|---|
-| Antigravity (Gemini) | Yes. Put `GEMINI_API_KEY=...` in `~/.config/keys.env`; no login needed |
-| Muse Code | Yes. Put `META_API_KEY=...` in the same file; no login needed |
-| Devin | Only on top of a paid plan (Pro, $20 a month): SWE-2.1 does not run on Free |
+| Antigravity (Gemini) | Yes. Put `GEMINI_API_KEY=...` in `~/.config/keys.env`; no login needed. The key's project needs billing on: the free tier has no quota for Gemini 4 Neon |
+| Muse Code | Yes. Without a Muse Code subscription, `muse login` alone works and Meta bills by usage |
+| Devin | Only on top of a paid plan (Pro, $20 a month): SWE-2.1 does not run on Free. If it still refuses after you upgrade, move `~/.cache/devin/cli/*.bin` aside: that is a saved copy of the old plan's models |
 | Cursor (Grok) | Only on top of a paid plan. Plus ($8 a month) fixes Grok 4.7 at medium effort; choosing high needs Premium ($30) |
 
-A key in that file is always used in place of the plan, so leave it out to use the plan. Usage-billed
+A Gemini key in that file is always used in place of a plan, so leave it out to use the plan. Usage-billed
 answers record their cost as unknown, because the CLIs don't report it: watch the provider's own page.
 
 ## On a server

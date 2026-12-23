@@ -532,10 +532,10 @@ def run_cli(cmd: list[str], retries: int = 3) -> str:
     raise RuntimeError(f"failed after {retries} tries: {last}")
 
 
-def cli_result(text: str, served_by: str, provider: str, usage: dict | None = None, key: str = "") -> dict:
-    """`key` names the variable that, when set, makes this CLI bill an API key by usage instead of a
-    plan. The CLIs don't report what that cost, so it is recorded as unknown, not as free."""
-    paid = {"cost": None, "billing": "api key"} if os.environ.get(key) else {"cost": 0.0, "billing": "subscription"}
+def cli_result(text: str, served_by: str, provider: str, usage: dict | None = None, metered: bool = False) -> dict:
+    """`metered`: billed by usage, not a plan. The CLIs don't report what that cost, so it is recorded
+    as unknown, not as free."""
+    paid = {"cost": None, "billing": "usage"} if metered else {"cost": 0.0, "billing": "subscription"}
     return {"text": text, "served_by": served_by, "provider": provider,
             "usage": {**(usage or {}), **paid}, "finish_reason": "stop"}
 
@@ -553,9 +553,17 @@ def call_cursor(model: dict, prompt: str) -> dict:
 
 def call_muse(model: dict, prompt: str) -> dict:
     """Muse Spark through Muse Code. Nobody is there to approve tool calls, so prompts are off and
-    its sandbox stays on. It prints only the answer, so the model is the one we asked for."""
-    text = run_cli(["muse", "exec", "--model", model["cli_model"], "--no-session-log", "--disable-approval", prompt])
-    return cli_result(text, f"{model['cli_model']} (requested)", "Muse Code", key="META_API_KEY")
+    its sandbox stays on. Without a Muse Code subscription, Meta bills the account by usage."""
+    out = run_cli(["muse", "exec", "--json", "--model", model["cli_model"], "--no-session-log",
+                   "--disable-approval", prompt])
+    events = [json.loads(line).get("payload") or {} for line in out.splitlines() if line.startswith("{")]
+    end = next((e for e in reversed(events) if e.get("kind") == "run_terminal"), {})
+    text = (end.get("text") or "").strip()
+    if end.get("terminal") != "completed" or not text:
+        raise RuntimeError(f"Muse Code: {end.get('reason') or end.get('terminal') or 'empty answer'}"[:300])
+    used = next((e["models"] for e in reversed(events) if e.get("kind") == "run_usage"), [])
+    served = ",".join(u["model"] for u in used) or f"{model['cli_model']} (requested)"
+    return cli_result(text, served, "Muse Code", {"models": used}, metered=True)
 
 
 def call_devin(model: dict, prompt: str) -> dict:
@@ -583,7 +591,8 @@ def call_antigravity(model: dict, prompt: str) -> dict:
     text = (d.get("response") or "").strip()
     if d.get("status") != "SUCCESS" or not text:
         raise RuntimeError(f"Antigravity: {d.get('error') or d.get('status') or 'empty answer'}"[:300])
-    return cli_result(text, f"{model['cli_model']} (requested)", "Antigravity CLI", d.get("usage"), "GEMINI_API_KEY")
+    return cli_result(text, f"{model['cli_model']} (requested)", "Antigravity CLI", d.get("usage"),
+                      metered=bool(os.environ.get("GEMINI_API_KEY")))
 
 
 BACKENDS = {"claude-code": call_claude_code, "codex": call_codex, "cursor": call_cursor,
