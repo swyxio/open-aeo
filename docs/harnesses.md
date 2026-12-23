@@ -8,7 +8,7 @@ system prompt and web search on. `catalog.py` does the same:
 | GPT-6.2 Sol, GPT-6.3 Astra | `codex exec` | `codex login --device-auth` |
 | Claude Fable 5.2, Claude Opus 5.6 | `claude -p` | `claude auth login` |
 | Grok 4.7 | `cursor-agent -p` | `NO_OPEN_BROWSER=1 cursor-agent login` |
-| Muse Spark 1.3 | `muse exec` | `muse`, then follow its sign-in |
+| Muse Spark 1.3 | `muse exec` | `muse login` |
 | SWE-2.1 | `devin -p` | `devin auth login --force-manual-token-flow` |
 
 Each uses the subscription or credits of the account you log in with. Which model goes with which

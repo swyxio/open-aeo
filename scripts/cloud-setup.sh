@@ -47,9 +47,11 @@ while read -r cmd url; do
   command -v "$cmd" >/dev/null && { echo "have $cmd"; continue; }
   echo "installing $cmd"
   f=$(mktemp)
-  # setsid: no terminal, so an installer cannot stop to ask a question.
-  if curl -fsSL --proto '=https' --retry 3 -o "$f" "$url" && CODEX_NON_INTERACTIVE=1 setsid -w bash "$f" </dev/null >"$HOME/install-$cmd.log" 2>&1 \
-     && command -v "$cmd" >/dev/null; then :; else failed="$failed $cmd"; fi
+  # setsid: no terminal, so an installer cannot stop to ask a question. Some then fail at a login
+  # step after installing fine, so only the command being there counts.
+  curl -fsSL --proto '=https' --retry 3 -o "$f" "$url" &&
+    { CODEX_NON_INTERACTIVE=1 setsid -w bash "$f" </dev/null >"$HOME/install-$cmd.log" 2>&1 || true; }
+  hash -r; "$cmd" --version >/dev/null 2>&1 </dev/null || failed="$failed $cmd"
   rm -f "$f"
 done <<LIST
 claude https://claude.ai/install.sh
