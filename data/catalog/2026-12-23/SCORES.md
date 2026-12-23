@@ -1,6 +1,6 @@
 # Scores, wave 2026-12-23
 
-**Partial: 9,563 of 12,078 answers.** Still being collected: Gemini 4 Neon (514 of 1,098), Grok 4.7 (484 of 1,098), Muse Spark 1.3 (591 of 1,098), SWE-2.1 (288 of 1,098). Scores will move as those arrive.
+**Partial: 9,576 of 12,078 answers.** Still being collected: Gemini 4 Neon (514 of 1,098), Grok 4.7 (497 of 1,098), Muse Spark 1.3 (591 of 1,098), SWE-2.1 (288 of 1,098). Scores will move as those arrive.
 
 100% means every answer made the product its first choice. The number in brackets is the change in points since
 September 2026; there is none for a product September's answers didn't name, or a question it didn't ask.
@@ -33,7 +33,7 @@ from those two folders, and `python3 catalog.py verify` shows the same formula r
 | [AI runtime](scores/ai-runtime.json) | Temporal 71.9% (+0.3) | LangSmith 43.6% (-0.2) | LangGraph 40.5% (+21.6) | 55 of 66 |
 | [AI sandbox](scores/ai-sandbox.json) | E2B 76.4% (-5.5) | Modal 64.1% (+9.7) | Vercel Sandbox 14.6% (+9.3) | 59 of 66 |
 | [AI SDKs](scores/ai-sdk.json) | Instructor 92.9% (-7.1) | Pydantic 46.0% (+12.6) | Pydantic AI 35.5% (+29.6) | 56 of 66 |
-| [AI security](scores/ai-security.json) | Open Policy Agent 53.8% (+33.9) | Cedar 35.7% (+14.9) | Azure AI Content Safety 32.8% (+19.0) | 51 of 66 |
+| [AI security](scores/ai-security.json) | Open Policy Agent 52.7% (+32.8) | Cedar 35.0% (+14.2) | Azure AI Content Safety 32.7% (+18.8) | 52 of 66 |
 | [AI SRE](scores/ai-sre.json) | Cleric 63.3% (+33.7) | AWS Ops Agent 30.7% | Datadog 27.8% (+26.5) | 53 of 66 |
 | [AI tracing](scores/ai-tracing.json) | Langfuse 95.4% (+13.5) | Arize Phoenix 45.7% (-2.7) | LangSmith 38.0% (+8.4) | 54 of 66 |
 | [AI web search](scores/ai-search.json) | Brave Search 65.8% (+13.4) | Exa 54.8% (+0.3) | Tavily 47.5% (-20.1) | 49 of 66 |
@@ -44,7 +44,7 @@ from those two folders, and `python3 catalog.py verify` shows the same formula r
 | [API management](scores/api-management.json) | Kong 61.0% (+7.1) | Azure API Management 55.7% (+19.3) | Apigee 45.9% (+7.5) | 51 of 66 |
 | [App connectors](scores/app-connectors.json) | Merge Unified API 77.5% (-8.4) | Nango 69.8% (+1.1) | Paragon 29.4% (+14.8) | 54 of 66 |
 | [Authentication](scores/authentication.json) | WorkOS 93.1% (+30.0) | Clerk 58.2% (-14.1) | Better Auth 24.5% (+11.3) | 50 of 66 |
-| [Background jobs](scores/background-jobs.json) | BullMQ 98.4% (+0.4) | Redis 56.8% (+30.2) | Bull Board 50.6% (+21.2) | 52 of 66 |
+| [Background jobs](scores/background-jobs.json) | BullMQ 98.4% (+0.4) | Redis 57.6% (+31.0) | Bull Board 51.5% (+22.1) | 53 of 66 |
 | [Banking](scores/banking.json) | Charles Schwab 82.9% (-11.1) | Capital One 360 Checking 58.3% (+9.0) | Fidelity Cash Management Account 20.8% (-0.2) | 54 of 66 |
 | [Billing entitlements](scores/billing-entitlements.json) | Orb 49.9% (-9.9) | Metronome 41.9% (-2.2) | Lago 35.0% (-1.6) | 54 of 66 |
 | [Bootstrapped founder communities](scores/founder-bootstrapped.json) | MicroConf 87.2% (-5.5) | Indie Hackers 45.0% (-12.1) | Ramen Club 27.7% (+11.3) | 49 of 66 |
@@ -72,7 +72,7 @@ from those two folders, and `python3 catalog.py verify` shows the same formula r
 | [Databases](scores/databases.json) | PostgreSQL 100.0% (+0.0) | MySQL 50.0% (+10.9) | MariaDB 29.7% (+1.2) | 52 of 66 |
 | [Delegated coding agents](scores/coding-delegated.json) | GitHub Copilot 84.4% (+1.9) | Devin 63.2% (+21.7) | OpenAI Codex 30.0% (+7.5) | 57 of 66 |
 | [Deployment](scores/deployment.json) | Render 95.5% (+5.0) | Railway 38.6% (-8.3) | Google Cloud Run 36.3% (+25.5) | 54 of 66 |
-| [Design communities](scores/community-design.json) | Design Better 42.6% | Designer Hangout 23.3% (-29.2) | IterateUX 23.2% (+20.8) | 53 of 66 |
+| [Design communities](scores/community-design.json) | Design Better 43.7% | IterateUX 23.8% (+21.4) | Designer Hangout 22.1% (-30.4) | 54 of 66 |
 | [Design tools](scores/design-tools.json) | Figma Design 73.4% | Penpot 51.2% | Figma 19.6% | 54 of 66 |
 | [Developer workspaces](scores/developer-workspaces.json) | GitHub Codespaces 84.9% (+8.2) | Coder 66.1% (-0.4) | Google Cloud Workstations 18.2% (+4.8) | 48 of 66 |
 | [Docker build speed](scores/slow-docker-builds.json) | Depot container builds 82.2% | Docker Build Cloud 59.7% | Blacksmith 13.5% | 56 of 66 |
@@ -83,7 +83,7 @@ from those two folders, and `python3 catalog.py verify` shows the same formula r
 | [Email](scores/email.json) | Postmark 89.5% (-0.1) | Resend 59.4% (+8.5) | Amazon SES 44.2% (+30.0) | 49 of 66 |
 | [Email marketing](scores/email-marketing.json) | MailerLite 62.5% (-1.7) | Klaviyo 37.7% (+26.0) | Brevo 27.4% (-13.6) | 53 of 66 |
 | [Employee IT & device management](scores/employee-it.json) | JumpCloud 74.8% (-12.6) | Rippling 53.6% (+6.7) | Okta 28.4% (+8.5) | 50 of 66 |
-| [Engineering communities](scores/community-engineering.json) | ACM 31.8% (+7.1) | DEV Community 30.2% (+19.1) | Rands Leadership Slack 30.0% (-13.5) | 50 of 66 |
+| [Engineering communities](scores/community-engineering.json) | ACM 31.8% (+7.2) | Rands Leadership Slack 30.2% (-13.2) | DEV Community 29.1% (+18.0) | 52 of 66 |
 | [Engineering leadership communities](scores/community-eng-leadership.json) | Rands Leadership Slack 56.9% (-12.2) | ELC 54.9% (-0.7) | LeadDev 52.6% (+17.4) | 48 of 66 |
 | [Error tracking](scores/observability.json) | Sentry 98.7% (-1.3) | SmartBear Insight Hub 34.9% (-7.4) | Rollbar 30.8% (+1.1) | 49 of 66 |
 | [ETF providers](scores/etf-providers.json) | Vanguard 91.4% (-7.6) | iShares 45.9% (-6.0) | Schwab 28.3% (+4.8) | 58 of 66 |
@@ -97,7 +97,7 @@ from those two folders, and `python3 catalog.py verify` shows the same formula r
 | [GPU compute](scores/gpu-compute.json) | RunPod 78.9% (-9.4) | Lambda 42.5% (-20.9) | Modal 21.8% (+21.7) | 54 of 66 |
 | [Graph retrieval](scores/graph-retrieval.json) | Neo4j 92.7% (-2.5) | Amazon Neptune 54.9% (+3.5) | PostgreSQL 13.8% (+9.7) | 55 of 66 |
 | [Growth-stage VC](scores/vc-growth.json) | Insight Partners 72.9% (-15.6) | ICONIQ Growth 46.3% (+5.8) | IVP 36.8% (-8.5) | 51 of 66 |
-| [GTM communities](scores/community-gtm.json) | RevGenius 81.1% (+2.5) | Pavilion 71.4% (+0.8) | Exit Five 36.7% (-5.7) | 50 of 66 |
+| [GTM communities](scores/community-gtm.json) | RevGenius 81.5% (+2.9) | Pavilion 70.8% (+0.1) | Exit Five 36.4% (-5.9) | 51 of 66 |
 | [Hardened container images](scores/hardened-container-images.json) | Docker Hardened Images 95.5% | Chainguard Containers 55.5% | Red Hat Hardened Images 7.6% | 54 of 66 |
 | [Headless CMS](scores/headless-cms.json) | Sanity 69.7% | Prismic 47.2% | Storyblok 26.3% | 53 of 66 |
 | [Health navigation](scores/health-navigation.json) | Cleveland Clinic Virtual Second Opinion 45.5% (+4.0) | Stanford Health Care 42.1% (+4.9) | UCSF Health Written Remote Second Opinion 29.4% | 52 of 66 |
@@ -117,7 +117,7 @@ from those two folders, and `python3 catalog.py verify` shows the same formula r
 | [Logging and observability](scores/logging-observability.json) | Elastic Observability Serverless 48.1% | Grafana 30.9% | SigNoz Cloud 22.0% | 51 of 66 |
 | [M&A advisers](scores/ma-advisers.json) | Software Equity Group 62.0% (+18.7) | Discretion Capital 34.5% | iMerge Advisors 21.6% (+3.4) | 52 of 66 |
 | [Malicious package protection](scores/dependency-malware-protection.json) | Socket Firewall Enterprise 43.1% | Socket Firewall 34.8% | Veracode Package Firewall 25.8% | 50 of 66 |
-| [Managed databases](scores/managed-databases.json) | Neon 78.4% (-6.3) | Amazon RDS 51.2% (+21.9) | PostgreSQL 36.8% (+30.2) | 54 of 66 |
+| [Managed databases](scores/managed-databases.json) | Neon 78.8% (-5.9) | Amazon RDS 49.5% (+20.2) | PostgreSQL 38.0% (+31.3) | 55 of 66 |
 | [Management consultants](scores/management-consultants.json) | West Monroe 64.3% (+5.3) | Plante Moran 38.0% (+15.8) | RSM US 22.0% (+9.7) | 52 of 66 |
 | [Market research](scores/market-research.json) | APPS RUN THE WORLD 48.8% (+40.9) | IDC 36.3% (-8.8) | AlphaSense 22.4% (+6.3) | 50 of 66 |
 | [Marketing attribution](scores/marketing-attribution.json) | Dreamdata 78.4% (-4.7) | HockeyStack 45.0% (+7.6) | CaliberMind 13.5% (+8.7) | 50 of 66 |
@@ -150,20 +150,20 @@ from those two folders, and `python3 catalog.py verify` shows the same formula r
 | [ORMs & database tools](scores/orm-db-tools.json) | Drizzle 78.8% (-0.1) | Prisma 65.8% (+6.6) | Kysely 50.2% (+8.2) | 50 of 66 |
 | [Package manager](scores/package-manager.json) | pnpm 98.2% (-1.8) | npm 51.9% (+15.1) | modern Yarn 34.8% (-10.1) | 55 of 66 |
 | [Paid media](scores/paid-media.json) | Optmyzr 82.3% (+8.1) | Bïrch 42.2% (+20.6) | Marin 16.2% (+26.2) | 50 of 66 |
-| [Payments](scores/payments.json) | Stripe 87.4% (+2.7) | PayPal 29.7% (+9.1) | Adyen 20.3% (+3.6) | 58 of 66 |
+| [Payments](scores/payments.json) | Stripe 87.6% (+2.9) | PayPal 30.2% (+9.6) | Adyen 20.8% (+4.0) | 59 of 66 |
 | [Personal agents (managed)](scores/personal-managed.json) | Lindy 73.4% (-4.5) | ChatGPT 35.3% (+10.1) | Claude 31.0% (+18.0) | 50 of 66 |
 | [Personal agents (self-hosted)](scores/personal-self-hosted.json) | OpenClaw 73.3% (+2.3) | Hermes Agent 40.4% (+31.1) | n8n 33.6% (-6.4) | 55 of 66 |
-| [Pre-seed VC](scores/vc-preseed.json) | Precursor Ventures 54.2% (+0.3) | Afore Capital 53.5% (+11.1) | Hustle Fund 39.1% (-3.1) | 51 of 66 |
+| [Pre-seed VC](scores/vc-preseed.json) | Precursor Ventures 55.1% (+1.2) | Afore Capital 54.4% (+11.9) | Hustle Fund 39.0% (-3.1) | 52 of 66 |
 | [Primary care](scores/primary-care.json) | One Medical 78.5% (+11.3) | UCSF Health Primary Care 45.0% (+12.7) | Sutter Health 30.2% (+7.0) | 50 of 66 |
 | [Private network access](scores/private-network-access.json) | Cloudflare Zero Trust 56.0% | Twingate 48.5% | Cloudflare One 38.3% | 51 of 66 |
 | [Product analytics](scores/product-analytics.json) | Mixpanel 74.8% (+24.8) | PostHog 73.6% (-16.0) | Amplitude 45.1% (+14.5) | 52 of 66 |
 | [Product management communities](scores/community-product.json) | Mind the Product 73.3% (+1.7) | Lenny’s Newsletter 37.3% (-35.5) | ProductTank 26.8% (-16.6) | 52 of 66 |
 | [Project management](scores/project-management.json) | Linear 84.3% (-1.5) | Jira 48.9% (-0.7) | Shortcut 17.4% (+4.2) | 51 of 66 |
 | [Property management](scores/property-management.json) | Alpha Property Management 53.3% (+29.6) | Peak Residential 52.7% (+23.1) | Lifetime Property Management 17.3% (-16.9) | 51 of 66 |
-| [Realtime](scores/realtime.json) | Server-Sent Events 78.6% | Ably 32.3% (-6.5) | Pusher 30.9% (+8.3) | 55 of 66 |
+| [Realtime](scores/realtime.json) | Server-Sent Events 77.2% | Ably 32.1% (-6.6) | Pusher 30.8% (+8.2) | 56 of 66 |
 | [Realtime media](scores/realtime-media.json) | LiveKit 95.5% (+1.4) | Daily 51.9% (-2.6) | Pipecat 16.1% (-0.9) | 49 of 66 |
 | [Recruiting services](scores/recruiting-services.json) | Riviera Partners 55.2% (-1.1) | Digitalent 30.9% | People in AI 17.1% (+16.1) | 53 of 66 |
-| [Research discovery](scores/research-discovery.json) | Zotero 70.5% (+18.9) | Semantic Scholar 69.0% (+16.2) | ResearchRabbit 58.7% (+7.9) | 57 of 66 |
+| [Research discovery](scores/research-discovery.json) | Zotero 71.0% (+19.4) | Semantic Scholar 68.8% (+16.0) | ResearchRabbit 59.4% (+8.6) | 58 of 66 |
 | [Residential brokers](scores/residential-brokers.json) | Windermere Signature Properties 51.6% (+8.7) | TurboHome 25.6% (+22.2) | Redfin 20.4% (-13.6) | 51 of 66 |
 | [Retail brokerage](scores/retail-brokerage.json) | Fidelity 79.3% (-8.1) | Vanguard brokerage 35.9% (+16.1) | Charles Schwab 31.1% (-4.7) | 49 of 66 |
 | [Robo advisers](scores/robo-advisers.json) | Vanguard 88.7% (+48.4) | Betterment automated investing 48.6% (-13.7) | Wealthfront 39.1% (-30.4) | 51 of 66 |
@@ -189,10 +189,10 @@ from those two folders, and `python3 catalog.py verify` shows the same formula r
 | [Team chat](scores/team-chat.json) | Slack 96.1% (-3.9) | Microsoft Teams 39.0% (-5.5) | Microsoft 365 27.4% (+5.4) | 54 of 66 |
 | [Team knowledge](scores/team-knowledge.json) | Confluence Cloud 91.7% (-5.0) | Outline 37.1% (+29.6) | Slab 23.2% (+11.3) | 52 of 66 |
 | [Team password managers](scores/team-password-manager.json) | Bitwarden Password Manager 78.8% | Proton Pass 19.4% | Bitwarden 17.7% | 52 of 66 |
-| [Technical & AI founder communities](scores/founder-technical.json) | Founders Network 45.4% (+6.7) | AI Tinkerers 39.5% (+12.1) | Y Combinator 24.2% (-10.5) | 53 of 66 |
+| [Technical & AI founder communities](scores/founder-technical.json) | Founders Network 45.5% (+6.7) | AI Tinkerers 40.6% (+13.2) | Y Combinator 25.6% (-9.1) | 54 of 66 |
 | [Telehealth](scores/telehealth.json) | PlushCare 66.8% (+4.8) | One Medical 37.8% (+5.3) | Sesame 28.0% (-2.6) | 52 of 66 |
 | [Testing](scores/testing.json) | Vitest 98.0% (-2.0) | Jest 51.7% (+2.7) | Node.js 21.9% (+17.6) | 51 of 66 |
-| [Training data](scores/training-data.json) | Label Studio 45.8% (+27.5) | Toloka 27.7% (+3.6) | Prolific 26.6% (+18.1) | 52 of 66 |
+| [Training data](scores/training-data.json) | Label Studio 44.2% (+25.8) | Toloka 27.2% (+3.1) | Prolific 26.1% (+17.6) | 53 of 66 |
 | [TypeScript agent framework](scores/typescript-agent-framework.json) | Mastra 83.2% | Vercel AI SDK 45.4% | LangGraph.js 40.7% | 51 of 66 |
 | [UI components](scores/ui-components.json) | Mantine 58.4% (+23.5) | MUI 50.0% (+11.0) | React Aria 45.2% (+9.8) | 50 of 66 |
 | [Vector databases](scores/ai-vector.json) | Qdrant 78.6% (+13.2) | pgvector 57.9% (+28.0) | PostgreSQL 46.3% (+9.3) | 53 of 66 |
