@@ -66,3 +66,9 @@ address, and put `PUSH=1` before the command. It pulls before it pushes, so anyo
 this repo can change what runs on the server that holds your logins.
 
 If you retire the server, log out of each CLI before you delete it.
+
+## Reasoning level
+
+Every model runs at medium (`effort` in `models.toml`), and each answer records it. Latent Space's
+September round used low for GPT and high for Claude, Muse and Grok, so part of any change between
+September and our first round can come from the level, not only from the newer models.
