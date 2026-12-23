@@ -27,7 +27,8 @@ model and rerun it.
 | `aeo.py` | The whole pipeline: run, extract, score. Python 3.11+, standard library only. |
 | `data/answers/` | Every raw answer, with its prompt, model, provider and cost. |
 | `data/extractions/` | Products, roles and supporting quotes pulled from each answer. |
-| `site/` | The static results page (plain HTML/JS/CSS). `site/data/` is generated. |
+| `tracker/` | The website for the 183 questions, in two looks: `open-aeo/` and `latent-space/`. Plain HTML/JS/CSS, no build step. |
+| `site/` | The static results page for Rhys' earlier study (plain HTML/JS/CSS). `site/data/` is generated. |
 | `scripts/build_pages.py` | Writes one HTML file per clean path (`/aeo/<slug>`, `/aeo/method`, …) with its own title and social tags, plus `sitemap.xml`. `scripts/publish.sh` runs it. |
 | `research/why.py` | The "why tools win" study behind [/aeo/why](https://ai.rhyslindmark.com/aeo/why): codes the reasons in every answer into themes, checks public product signals, and tests them on held-out categories. |
 | `data/reasons/` | The coded reasons for each answer's picks, alternatives and warnings. |
@@ -42,13 +43,25 @@ ask, written in the same format. [Read them all](catalog/QUESTIONS.md).
 ```bash
 python3 catalog.py verify     # recompute every score they published in September 2026
 python3 catalog.py build      # write site data and report files in their API format
-python3 scripts/serve.py      # serve the site plus /api/report on http://localhost:8000
+python3 scripts/serve.py      # the website plus /api/report on http://localhost:8000
+python3 scripts/serve.py --latent-space   # the same in Latent Space's look
 ```
+
+Both looks show the same data and use the same page addresses as aeo.latent.space:
+`/categories?cat=<id>`, `/models`, `/entities`, `/compare` and `/methodology`. Not built: its Play,
+Sources and Debug pages, and the written findings on each category.
+`scripts/build_tracker.sh open-aeo|latent-space <folder>` puts one look and its data in a folder to host.
+
+[ai.rhyslindmark.com/aeo](https://ai.rhyslindmark.com/aeo/) is `python3 catalog.py build && python3 scripts/build_aeo.py`, then
+`npx wrangler deploy`. In that build each question has its own address (`/crm`), the first site's addresses redirect, and
+the first study is kept under `first/`.
 
 `catalog/waves/2026-09/` holds the role each product played in each of their September answers,
 from their public report API. Their raw answers are not included. The next wave asks the newest
 version of the same seven models plus Gemini, each through a coding agent with web search on:
-see [docs/harnesses.md](docs/harnesses.md). A cron job starts a new wave every two weeks. **Its answers have not been collected yet.**
+see [docs/harnesses.md](docs/harnesses.md). Three open-weight models answer too. The answers, products and scores so far are in
+`data/catalog/2026-12-23/`; its [SCORES.md](data/catalog/2026-12-23/SCORES.md) says which models are still being asked. The site
+shows a wave once more than half of its models have answered everything.
 
 ## Run it
 

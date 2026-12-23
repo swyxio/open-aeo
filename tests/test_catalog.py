@@ -75,7 +75,7 @@ class Schedule(unittest.TestCase):
 
     def test_waves_end_to_end(self):
         """Two made-up waves: a usage limit cuts the first short, the next tick finishes it, nothing
-        is built until it is complete, and the report then serves the newest wave."""
+        is shown until most models are done, and the report then serves the newest wave."""
         q = catalog.questions()
         small = {**q, "categories": [c for c in q["categories"] if c["id"] in ("ai-sandbox", "e-signature")]}
         calls, limit, wave = [], [5], len(catalog.lineup()) * 2 * 6
@@ -111,6 +111,13 @@ class Schedule(unittest.TestCase):
                 self.assertIn(f"**Partial: 5 of {wave} answers.**", early)
                 scores = catalog.load(tmp / "data/2026-12-22/scores/ai-sandbox.json")["scores"]
                 self.assertEqual([(r["name"], r["score"], r["primary"]) for r in scores][0], ("E2B", 100, scores[0]["validated"]))
+                self.assertEqual(catalog.cmd_build(args), 0)     # too few models are done for the site to show it
+                self.assertEqual([w["id"] for w in catalog.load(tmp / "site/data/catalog/index.json")["waves"]], ["2026-09"])
+                limit[0] = wave - 5                              # now most models are done
+                self.assertEqual(catalog.cmd_tick(args), 75)
+                self.assertEqual(catalog.cmd_build(args), 0)
+                unfinished = catalog.load(tmp / "site/data/catalog/index.json")["waves"][-1]
+                self.assertEqual((unfinished["id"], sum(unfinished["progress"].values()), unfinished["per_model"]), ("2026-12-22", wave - 5, 12))
                 limit[0], day[0] = 10_000, "2026-12-23"
                 self.assertEqual(catalog.cmd_tick(args), 0)
                 self.assertEqual(len(calls), wave)               # no answer was asked twice

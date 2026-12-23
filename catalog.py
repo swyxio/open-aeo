@@ -19,7 +19,8 @@ format, so new waves continue that series. Our own scenarios stay in categories/
 
 A wave is one round of every question to every model, named by the day it started. `tick` starts
 one when the last is finished and at least --every days old (14 by default); a wave cut short by a
-usage limit is picked up by the next tick. A wave is only built into the site once it is complete.
+usage limit is picked up by the next tick. `build` shows a wave once more than half of its models
+have answered everything, and the site says which models are still being asked.
 
 Filters for run/extract/doctor: --model <id or key>, --category <id>, --frame <id>.
 Answers are cached like aeo.py's: a rerun only asks what is missing.
@@ -459,10 +460,15 @@ def extraction_path(answer: Path) -> Path:
     return answer.parents[3] / "extractions" / model / cat / name
 
 
+def collected(wave: dict, q: dict) -> dict[str, int]:
+    """How many of this wave's answers are asked and extracted, by model."""
+    paths = {m["id"]: [answer_path(wave["id"], m, c, f) for c in q["categories"] for f in q["frames"]] for m in wave["models"]}
+    return {m: sum(p.exists() and extraction_path(p).exists() for p in ps) for m, ps in paths.items()}
+
+
 def missing(wave: dict, q: dict) -> int:
-    """How many answers this wave still needs (asked and extracted)."""
-    paths = [answer_path(wave["id"], m, c, f) for m in wave["models"] for c in q["categories"] for f in q["frames"]]
-    return sum(not (p.exists() and extraction_path(p).exists()) for p in paths)
+    """How many answers this wave still needs."""
+    return len(wave["models"]) * len(q["categories"]) * len(q["frames"]) - sum(collected(wave, q).values())
 
 
 def working_wave() -> dict:
@@ -761,29 +767,38 @@ def digest(*values) -> str:
 def cmd_build(_args) -> int:
     q = questions()
     names, plans, ours = Names(), {}, {}
+    progress = {}
     for plan in our_waves():
-        left = missing(plan, q)
-        if left:
-            print(f"wave {plan['id']}: not built, {left} answers still missing")
-        else:
-            plans[plan["id"]], ours[plan["id"]] = plan, collect_wave(plan, q, names)
+        progress[plan["id"]] = done = collected(plan, q)
+        full = len(q["categories"]) * len(q["frames"])
+        ready = sum(n == full for n in done.values())
+        if 2 * ready <= len(done):
+            print(f"wave {plan['id']}: not built, only {ready} of {len(done)} models have answered everything")
+            continue
+        plans[plan["id"]], ours[plan["id"]] = plan, collect_wave(plan, q, names)
+        if ready < len(done):
+            print(f"wave {plan['id']}: built unfinished, {sum(done.values())} of {full * len(done)} answers so far")
     files = {SEPTEMBER: {p.stem: load(p) for p in (WAVES / SEPTEMBER).glob("[!_]*.json")},
              **{wid: {cid: w["wave"] for cid, w in by_cat.items()} for wid, by_cat in ours.items()}}
-    metas = {SEPTEMBER: load(WAVES / SEPTEMBER / "_wave.json")}
+    metas = {SEPTEMBER: load(WAVES / SEPTEMBER / "_wave.json") | {"read_by": SEPTEMBER_READER}}
     for wid, by_cat in ours.items():
         stamps = [e["collected"] for w in by_cat.values() for e in w["evidence"]]
         metas[wid] = {"id": wid, "name": wid, "by": "Open AEO", "source": "https://github.com/swyxio/open-aeo",
                        "built_at": max(stamps), "snapshot_sha256": digest(files[wid]),
                        "protocol": "latent-space-questions-v5/open-aeo-extraction-1", "score_version": aeo.SCORE_VERSION,
-                       "series": "V5 across situations", "query_revision": digest(q), "answers_published": True}
+                       "series": "V5 across situations", "query_revision": digest(q), "answers_published": True,
+                       "read_by": READER, "progress": progress[wid], "per_model": len(q["categories"]) * len(q["frames"])}
     site_catalog, runtime = SITE / "data" / "catalog", SITE / "data" / "runtime" / "files"
     for folder in (site_catalog, runtime, SITE / "data" / "report"):
         for old in folder.glob("*.json"):
             old.unlink()
     index, products = [], collections.defaultdict(lambda: {"in": []})
+    sets = {m["id"]: m["set"] for plan in plans.values() for m in plan["models"]}
+    by_model = collections.defaultdict(dict)  # wave -> category -> model -> its own top three
     for c in q["categories"]:
         waves, summary = {}, {}
-        for wid, by_cat in files.items():
+        last: dict[str, float] = {}  # each product's score in the round before
+        for wid, by_cat in sorted(files.items()):
             w = by_cat.get(c["id"])
             if not w:
                 continue
@@ -795,12 +810,26 @@ def cmd_build(_args) -> int:
             url = f"data/runtime/files/{c['id']}-{hashlib.sha256(body.encode()).hexdigest()[:16]}.json"
             (SITE / url).parent.mkdir(parents=True, exist_ok=True)
             (SITE / url).write_text(body)
-            waves[wid] = {"products": [{"id": p["id"], "name": p["name"]} for p in w["products"]],
+            waves[wid] = {"products": [{"id": p["id"], "name": p["name"]} | ({} if p["resolved"] or p["id"].startswith("open:") else {"unsure": True})
+                                       for p in w["products"]],
                           "answers": [{k: a[k] for k in ("id", "model", "frame", "valid", "picks")} for a in w["answers"]],
                           "detail": url}
-            rows = [r for r in rank(w) if ranked(r)]
+            everyone = rank(w)
+            rows = [r for r in everyone if ranked(r)]
             summary[wid] = {"validated": rows[0]["validated"] if rows else 0, "planned": len(w["answers"]),
-                            "top": [[r["name"], round(r["score"], 1)] for r in rows[:5]]}
+                            "top": [[r["name"], round(r["score"], 1), r["id"],
+                                     round(r["score"] - last[r["id"]], 1) if r["id"] in last else None] for r in rows[:5]]}
+            last = {r["id"]: r["score"] for r in everyone}
+            # The same top five from only the open-weight or only the frontier models.
+            for kind in sorted({k for k in sets.values()}):
+                own = [r for r in rank(w, lambda a: sets.get(a["model"]) == kind) if ranked(r)]
+                if own:
+                    summary[wid][kind] = [[r["name"], round(r["score"], 1), r["id"], None] for r in own[:5]]
+            by_model[wid][c["id"]] = picks = {}
+            for m in sorted({a["model"] for a in w["answers"]}):
+                own = [r for r in rank(w, lambda a: a["model"] == m) if ranked(r)]
+                valid = sum(a["valid"] for a in w["answers"] if a["model"] == m)
+                picks[m] = [valid, [[r["id"], r["name"], r["primary"], round(r["score"], 1)] for r in own[:3]]]
             for place, r in enumerate(rows, 1):
                 e = products[r["id"]]
                 e.update(id=r["id"], name=r["name"])
@@ -810,10 +839,13 @@ def cmd_build(_args) -> int:
         latest = max(waves)
         save(SITE / "data" / "report" / f"{c['id']}.json", pack(report(q, metas[latest], c, files[latest][c["id"]], waves[latest]["detail"])))
         save(site_catalog / f"{c['id']}.json", {**c, "waves": waves})
-        index.append({"id": c["id"], "name": c["name"], "group": c["group"], "question": c["question"][0], "waves": summary})
+        index.append({"id": c["id"], "name": c["name"], "group": c["group"], "group_name": group_name(c["group"]),
+                      "by": c.get("by", "Latent Space"), "question": c["question"][0], "waves": summary})
     save(site_catalog / "index.json", {
-        "waves": [metas[w] for w in sorted(metas)], "frames": q["frames"], "categories": index,
+        "waves": [metas[w] for w in sorted(metas)], "frames": q["frames"], "shared_rules": q["shared_rules"], "categories": index,
+        "scoring": {"points": POINTS, "bonus_roles": sorted(BONUS), "full": aeo.FULL},
         "models": SEPTEMBER_MODELS | {m["id"]: m["name"] for plan in plans.values() for m in plan["models"]}})
+    save(site_catalog / "models.json", by_model)
     save(site_catalog / "products.json", sorted(products.values(), key=lambda p: p["name"].lower()))
     print(f"built {len(index)} questions, {len(products)} products, waves: {', '.join(files)}")
     return 0
