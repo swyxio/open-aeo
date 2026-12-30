@@ -1,0 +1,91 @@
+{
+ "answer_hash": "cfc563524c1ae2b3",
+ "extract_model": "anthropic/claude-haiku-5.5",
+ "extract_prompt": "4f8e98e4976e541a",
+ "extract_mode": "fast",
+ "extract_cost": 0.0,
+ "valid": true,
+ "error": null,
+ "no_product": false,
+ "products": [
+  {
+   "name": "Instructor",
+   "plan": "",
+   "role": "first",
+   "quote": "Use Instructor as the structured-output layer, wrapping whichever provider client you later choose."
+  },
+  {
+   "name": "Pydantic",
+   "plan": "",
+   "role": "mention",
+   "quote": "Pydantic is complementary: Instructor’s docs say it uses Pydantic models"
+  },
+  {
+   "name": "OpenAI Python SDK",
+   "plan": "",
+   "role": "alternative",
+   "quote": "OpenAI’s Python helpers document `chat.completions.parse()` and `responses.parse()` with Pydantic"
+  },
+  {
+   "name": "Anthropic SDK",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Anthropic’s docs document `client.messages.parse()` and say the SDK does **not** retry `schema_enforcement_failed`"
+  },
+  {
+   "name": "Mirascope",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Mirascope. Its structured-output docs show Pydantic `format=...`"
+  },
+  {
+   "name": "Guardrails AI",
+   "plan": "",
+   "role": "alternative",
+   "quote": "Guardrails AI. GitHub API material shows `Guard.for_pydantic` and `num_reasks`"
+  },
+  {
+   "name": "PydanticAI",
+   "plan": "",
+   "role": "mention",
+   "quote": "PydanticAI. Its output docs show Pydantic `output_type`, validation, and output retries"
+  },
+  {
+   "name": "LangChain",
+   "plan": "",
+   "role": "mention",
+   "quote": "LangChain. `with_structured_output(PydanticModel)` can return validated Pydantic instances."
+  },
+  {
+   "name": "BAML",
+   "plan": "",
+   "role": "mention",
+   "quote": "BAML. It can parse model output into typed records and has client retry policies"
+  },
+  {
+   "name": "Marvin",
+   "plan": "",
+   "role": "mention",
+   "quote": "Marvin. `marvin.extract` / `cast` can return typed records and is built on Pydantic AI."
+  },
+  {
+   "name": "Tenacity",
+   "plan": "",
+   "role": "mention",
+   "quote": "Tenacity: Instructor documents it for custom backoff and exception policies."
+  },
+  {
+   "name": "Outlines",
+   "plan": "",
+   "role": "avoid_here",
+   "quote": "Outlines: the quickstart I opened is local structured generation against loaded model weights"
+  },
+  {
+   "name": "google-genai",
+   "plan": "",
+   "role": "example",
+   "quote": "Compatible examples from Instructor’s docs, not selections: `openai`, `anthropic`, `google-genai`."
+  }
+ ],
+ "dropped": []
+}
